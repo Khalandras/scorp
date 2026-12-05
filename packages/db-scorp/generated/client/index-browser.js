@@ -618,6 +618,18 @@ exports.Prisma.PatronAttachmentRequestScalarFieldEnum = {
   resolvedAt: 'resolvedAt'
 };
 
+exports.Prisma.HostedAssetScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  byteSize: 'byteSize',
+  label: 'label',
+  originalName: 'originalName',
+  source: 'source',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -870,6 +882,12 @@ exports.PortalInviteStatus = exports.$Enums.PortalInviteStatus = {
   RESERVED: 'RESERVED'
 };
 
+exports.HostedAssetSource = exports.$Enums.HostedAssetSource = {
+  FILE: 'FILE',
+  URL: 'URL',
+  PASTE: 'PASTE'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   UserProfile: 'UserProfile',
@@ -907,7 +925,8 @@ exports.Prisma.ModelName = {
   OrgServiceOffering: 'OrgServiceOffering',
   InterOrgAgreement: 'InterOrgAgreement',
   PortalInvite: 'PortalInvite',
-  PatronAttachmentRequest: 'PatronAttachmentRequest'
+  PatronAttachmentRequest: 'PatronAttachmentRequest',
+  HostedAsset: 'HostedAsset'
 };
 
 /**

@@ -12,6 +12,7 @@ const links = [
   { href: "/admin/users", label: "Comptes" },
   { href: "/admin/journal", label: "Journal" },
   { href: "/admin/documents", label: "Documents" },
+  { href: "/admin/hosted", label: "Fichiers hébergés" },
 ];
 
 export function AdminNav() {

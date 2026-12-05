@@ -22,6 +22,12 @@ enum RequestStatus {
   REJECTED
 }
 
+enum HostedAssetSource {
+  FILE
+  URL
+  PASTE
+}
+
 enum PortalInviteKind {
   EMPLOYER_OWNER
   CLIENT_RECORD
@@ -285,6 +291,7 @@ model User {
   interOrgAgreementsUpdated      InterOrgAgreement[]        @relation("InterOrgAgreementUpdatedBy")
   interOrgCabinetDecisions       InterOrgAgreement[]        @relation("InterOrgAgreementCabinetBy")
   orgServiceOfferingsApproved    OrgServiceOffering[]       @relation("OrgServiceOfferingApprovedBy")
+  hostedAssetsUploaded           HostedAsset[]              @relation("HostedAssetUploader")
 
   @@index([discordId])
   @@index([loginUsername])
@@ -1008,4 +1015,20 @@ model PatronAttachmentRequest {
   @@index([employerOrgId])
   @@index([requesterUserId])
   @@index([portalInviteId])
+}
+
+model HostedAsset {
+  id           String            @id @default(cuid())
+  storageKey   String
+  mimeType     String
+  byteSize     Int
+  label        String?
+  originalName String?
+  source       HostedAssetSource
+  uploadedById String
+  uploadedBy   User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
+  createdAt    DateTime          @default(now())
+
+  @@index([uploadedById])
+  @@index([createdAt])
 }

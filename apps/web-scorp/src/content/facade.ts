@@ -575,3 +575,21 @@ export const facadeLedgerGate = {
   sealTelemetryRight: "CHALEUR {temp} K\nSYNC ANNEAUX {sync}%\nREGISTRE OUVERT",
   lockCoffre: "Verrouiller le coffre",
 } as const;
+
+export const facadeAdminHosted = {
+  pageTitle: "Fichiers hébergés",
+  pageLead:
+    "Images servies en lien public scorp.khalandras.eu (Discord, fiches, RP). Upload réservé au staff.",
+  pasteZone: "Collez une capture ici (Ctrl+V)",
+  pickFile: "Choisir un fichier",
+  importUrl: "Importer depuis une URL",
+  urlPlaceholder: "https://…",
+  labelOptional: "Libellé (optionnel)",
+  copyLink: "Copier le lien",
+  copied: "Copié",
+  delete: "Supprimer",
+  deleteConfirm: "Supprimer ce fichier hébergé ?",
+  saveLabel: "Enregistrer le libellé",
+  emptyList: "Aucun fichier pour le moment.",
+  uploading: "Envoi…",
+} as const;

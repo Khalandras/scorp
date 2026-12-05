@@ -198,6 +198,11 @@ export type PortalInvite = $Result.DefaultSelection<Prisma.$PortalInvitePayload>
  * 
  */
 export type PatronAttachmentRequest = $Result.DefaultSelection<Prisma.$PatronAttachmentRequestPayload>
+/**
+ * Model HostedAsset
+ * 
+ */
+export type HostedAsset = $Result.DefaultSelection<Prisma.$HostedAssetPayload>
 
 /**
  * Enums
@@ -221,6 +226,15 @@ export const RequestStatus: {
 };
 
 export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
+
+
+export const HostedAssetSource: {
+  FILE: 'FILE',
+  URL: 'URL',
+  PASTE: 'PASTE'
+};
+
+export type HostedAssetSource = (typeof HostedAssetSource)[keyof typeof HostedAssetSource]
 
 
 export const PortalInviteKind: {
@@ -533,6 +547,10 @@ export const SiteRole: typeof $Enums.SiteRole
 export type RequestStatus = $Enums.RequestStatus
 
 export const RequestStatus: typeof $Enums.RequestStatus
+
+export type HostedAssetSource = $Enums.HostedAssetSource
+
+export const HostedAssetSource: typeof $Enums.HostedAssetSource
 
 export type PortalInviteKind = $Enums.PortalInviteKind
 
@@ -1145,6 +1163,16 @@ export class PrismaClient<
     * ```
     */
   get patronAttachmentRequest(): Prisma.PatronAttachmentRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.hostedAsset`: Exposes CRUD operations for the **HostedAsset** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HostedAssets
+    * const hostedAssets = await prisma.hostedAsset.findMany()
+    * ```
+    */
+  get hostedAsset(): Prisma.HostedAssetDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1622,7 +1650,8 @@ export namespace Prisma {
     OrgServiceOffering: 'OrgServiceOffering',
     InterOrgAgreement: 'InterOrgAgreement',
     PortalInvite: 'PortalInvite',
-    PatronAttachmentRequest: 'PatronAttachmentRequest'
+    PatronAttachmentRequest: 'PatronAttachmentRequest',
+    HostedAsset: 'HostedAsset'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1641,7 +1670,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "hostedAsset"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4383,6 +4412,80 @@ export namespace Prisma {
           }
         }
       }
+      HostedAsset: {
+        payload: Prisma.$HostedAssetPayload<ExtArgs>
+        fields: Prisma.HostedAssetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HostedAssetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HostedAssetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          findFirst: {
+            args: Prisma.HostedAssetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HostedAssetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          findMany: {
+            args: Prisma.HostedAssetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>[]
+          }
+          create: {
+            args: Prisma.HostedAssetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          createMany: {
+            args: Prisma.HostedAssetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HostedAssetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>[]
+          }
+          delete: {
+            args: Prisma.HostedAssetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          update: {
+            args: Prisma.HostedAssetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          deleteMany: {
+            args: Prisma.HostedAssetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HostedAssetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HostedAssetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>[]
+          }
+          upsert: {
+            args: Prisma.HostedAssetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedAssetPayload>
+          }
+          aggregate: {
+            args: Prisma.HostedAssetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHostedAsset>
+          }
+          groupBy: {
+            args: Prisma.HostedAssetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HostedAssetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HostedAssetCountArgs<ExtArgs>
+            result: $Utils.Optional<HostedAssetCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4516,6 +4619,7 @@ export namespace Prisma {
     interOrgAgreement?: InterOrgAgreementOmit
     portalInvite?: PortalInviteOmit
     patronAttachmentRequest?: PatronAttachmentRequestOmit
+    hostedAsset?: HostedAssetOmit
   }
 
   /* Types for Logging */
@@ -4632,6 +4736,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated: number
     interOrgCabinetDecisions: number
     orgServiceOfferingsApproved: number
+    hostedAssetsUploaded: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4671,6 +4776,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: boolean | UserCountOutputTypeCountInterOrgAgreementsUpdatedArgs
     interOrgCabinetDecisions?: boolean | UserCountOutputTypeCountInterOrgCabinetDecisionsArgs
     orgServiceOfferingsApproved?: boolean | UserCountOutputTypeCountOrgServiceOfferingsApprovedArgs
+    hostedAssetsUploaded?: boolean | UserCountOutputTypeCountHostedAssetsUploadedArgs
   }
 
   // Custom InputTypes
@@ -4934,6 +5040,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountOrgServiceOfferingsApprovedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrgServiceOfferingWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountHostedAssetsUploadedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HostedAssetWhereInput
   }
 
 
@@ -5983,6 +6096,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: boolean | User$interOrgAgreementsUpdatedArgs<ExtArgs>
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
+    hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6079,6 +6193,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: boolean | User$interOrgAgreementsUpdatedArgs<ExtArgs>
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
+    hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6124,6 +6239,7 @@ export namespace Prisma {
       interOrgAgreementsUpdated: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       interOrgCabinetDecisions: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       orgServiceOfferingsApproved: Prisma.$OrgServiceOfferingPayload<ExtArgs>[]
+      hostedAssetsUploaded: Prisma.$HostedAssetPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6572,6 +6688,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated<T extends User$interOrgAgreementsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgAgreementsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interOrgCabinetDecisions<T extends User$interOrgCabinetDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgCabinetDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orgServiceOfferingsApproved<T extends User$orgServiceOfferingsApprovedArgs<ExtArgs> = {}>(args?: Subset<T, User$orgServiceOfferingsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    hostedAssetsUploaded<T extends User$hostedAssetsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$hostedAssetsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7884,6 +8001,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrgServiceOfferingScalarFieldEnum | OrgServiceOfferingScalarFieldEnum[]
+  }
+
+  /**
+   * User.hostedAssetsUploaded
+   */
+  export type User$hostedAssetsUploadedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    cursor?: HostedAssetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
   }
 
   /**
@@ -51097,6 +51238,1150 @@ export namespace Prisma {
 
 
   /**
+   * Model HostedAsset
+   */
+
+  export type AggregateHostedAsset = {
+    _count: HostedAssetCountAggregateOutputType | null
+    _avg: HostedAssetAvgAggregateOutputType | null
+    _sum: HostedAssetSumAggregateOutputType | null
+    _min: HostedAssetMinAggregateOutputType | null
+    _max: HostedAssetMaxAggregateOutputType | null
+  }
+
+  export type HostedAssetAvgAggregateOutputType = {
+    byteSize: number | null
+  }
+
+  export type HostedAssetSumAggregateOutputType = {
+    byteSize: number | null
+  }
+
+  export type HostedAssetMinAggregateOutputType = {
+    id: string | null
+    storageKey: string | null
+    mimeType: string | null
+    byteSize: number | null
+    label: string | null
+    originalName: string | null
+    source: $Enums.HostedAssetSource | null
+    uploadedById: string | null
+    createdAt: Date | null
+  }
+
+  export type HostedAssetMaxAggregateOutputType = {
+    id: string | null
+    storageKey: string | null
+    mimeType: string | null
+    byteSize: number | null
+    label: string | null
+    originalName: string | null
+    source: $Enums.HostedAssetSource | null
+    uploadedById: string | null
+    createdAt: Date | null
+  }
+
+  export type HostedAssetCountAggregateOutputType = {
+    id: number
+    storageKey: number
+    mimeType: number
+    byteSize: number
+    label: number
+    originalName: number
+    source: number
+    uploadedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type HostedAssetAvgAggregateInputType = {
+    byteSize?: true
+  }
+
+  export type HostedAssetSumAggregateInputType = {
+    byteSize?: true
+  }
+
+  export type HostedAssetMinAggregateInputType = {
+    id?: true
+    storageKey?: true
+    mimeType?: true
+    byteSize?: true
+    label?: true
+    originalName?: true
+    source?: true
+    uploadedById?: true
+    createdAt?: true
+  }
+
+  export type HostedAssetMaxAggregateInputType = {
+    id?: true
+    storageKey?: true
+    mimeType?: true
+    byteSize?: true
+    label?: true
+    originalName?: true
+    source?: true
+    uploadedById?: true
+    createdAt?: true
+  }
+
+  export type HostedAssetCountAggregateInputType = {
+    id?: true
+    storageKey?: true
+    mimeType?: true
+    byteSize?: true
+    label?: true
+    originalName?: true
+    source?: true
+    uploadedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type HostedAssetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HostedAsset to aggregate.
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedAssets to fetch.
+     */
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HostedAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HostedAssets
+    **/
+    _count?: true | HostedAssetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HostedAssetAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HostedAssetSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HostedAssetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HostedAssetMaxAggregateInputType
+  }
+
+  export type GetHostedAssetAggregateType<T extends HostedAssetAggregateArgs> = {
+        [P in keyof T & keyof AggregateHostedAsset]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHostedAsset[P]>
+      : GetScalarType<T[P], AggregateHostedAsset[P]>
+  }
+
+
+
+
+  export type HostedAssetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HostedAssetWhereInput
+    orderBy?: HostedAssetOrderByWithAggregationInput | HostedAssetOrderByWithAggregationInput[]
+    by: HostedAssetScalarFieldEnum[] | HostedAssetScalarFieldEnum
+    having?: HostedAssetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HostedAssetCountAggregateInputType | true
+    _avg?: HostedAssetAvgAggregateInputType
+    _sum?: HostedAssetSumAggregateInputType
+    _min?: HostedAssetMinAggregateInputType
+    _max?: HostedAssetMaxAggregateInputType
+  }
+
+  export type HostedAssetGroupByOutputType = {
+    id: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label: string | null
+    originalName: string | null
+    source: $Enums.HostedAssetSource
+    uploadedById: string
+    createdAt: Date
+    _count: HostedAssetCountAggregateOutputType | null
+    _avg: HostedAssetAvgAggregateOutputType | null
+    _sum: HostedAssetSumAggregateOutputType | null
+    _min: HostedAssetMinAggregateOutputType | null
+    _max: HostedAssetMaxAggregateOutputType | null
+  }
+
+  type GetHostedAssetGroupByPayload<T extends HostedAssetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HostedAssetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HostedAssetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HostedAssetGroupByOutputType[P]>
+            : GetScalarType<T[P], HostedAssetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HostedAssetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    label?: boolean
+    originalName?: boolean
+    source?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedAsset"]>
+
+  export type HostedAssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    label?: boolean
+    originalName?: boolean
+    source?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedAsset"]>
+
+  export type HostedAssetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    label?: boolean
+    originalName?: boolean
+    source?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedAsset"]>
+
+  export type HostedAssetSelectScalar = {
+    id?: boolean
+    storageKey?: boolean
+    mimeType?: boolean
+    byteSize?: boolean
+    label?: boolean
+    originalName?: boolean
+    source?: boolean
+    uploadedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type HostedAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "mimeType" | "byteSize" | "label" | "originalName" | "source" | "uploadedById" | "createdAt", ExtArgs["result"]["hostedAsset"]>
+  export type HostedAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type HostedAssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type HostedAssetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $HostedAssetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HostedAsset"
+    objects: {
+      uploadedBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      storageKey: string
+      mimeType: string
+      byteSize: number
+      label: string | null
+      originalName: string | null
+      source: $Enums.HostedAssetSource
+      uploadedById: string
+      createdAt: Date
+    }, ExtArgs["result"]["hostedAsset"]>
+    composites: {}
+  }
+
+  type HostedAssetGetPayload<S extends boolean | null | undefined | HostedAssetDefaultArgs> = $Result.GetResult<Prisma.$HostedAssetPayload, S>
+
+  type HostedAssetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HostedAssetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HostedAssetCountAggregateInputType | true
+    }
+
+  export interface HostedAssetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HostedAsset'], meta: { name: 'HostedAsset' } }
+    /**
+     * Find zero or one HostedAsset that matches the filter.
+     * @param {HostedAssetFindUniqueArgs} args - Arguments to find a HostedAsset
+     * @example
+     * // Get one HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HostedAssetFindUniqueArgs>(args: SelectSubset<T, HostedAssetFindUniqueArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HostedAsset that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HostedAssetFindUniqueOrThrowArgs} args - Arguments to find a HostedAsset
+     * @example
+     * // Get one HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HostedAssetFindUniqueOrThrowArgs>(args: SelectSubset<T, HostedAssetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HostedAsset that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetFindFirstArgs} args - Arguments to find a HostedAsset
+     * @example
+     * // Get one HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HostedAssetFindFirstArgs>(args?: SelectSubset<T, HostedAssetFindFirstArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HostedAsset that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetFindFirstOrThrowArgs} args - Arguments to find a HostedAsset
+     * @example
+     * // Get one HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HostedAssetFindFirstOrThrowArgs>(args?: SelectSubset<T, HostedAssetFindFirstOrThrowArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HostedAssets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HostedAssets
+     * const hostedAssets = await prisma.hostedAsset.findMany()
+     * 
+     * // Get first 10 HostedAssets
+     * const hostedAssets = await prisma.hostedAsset.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const hostedAssetWithIdOnly = await prisma.hostedAsset.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HostedAssetFindManyArgs>(args?: SelectSubset<T, HostedAssetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HostedAsset.
+     * @param {HostedAssetCreateArgs} args - Arguments to create a HostedAsset.
+     * @example
+     * // Create one HostedAsset
+     * const HostedAsset = await prisma.hostedAsset.create({
+     *   data: {
+     *     // ... data to create a HostedAsset
+     *   }
+     * })
+     * 
+     */
+    create<T extends HostedAssetCreateArgs>(args: SelectSubset<T, HostedAssetCreateArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HostedAssets.
+     * @param {HostedAssetCreateManyArgs} args - Arguments to create many HostedAssets.
+     * @example
+     * // Create many HostedAssets
+     * const hostedAsset = await prisma.hostedAsset.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HostedAssetCreateManyArgs>(args?: SelectSubset<T, HostedAssetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HostedAssets and returns the data saved in the database.
+     * @param {HostedAssetCreateManyAndReturnArgs} args - Arguments to create many HostedAssets.
+     * @example
+     * // Create many HostedAssets
+     * const hostedAsset = await prisma.hostedAsset.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HostedAssets and only return the `id`
+     * const hostedAssetWithIdOnly = await prisma.hostedAsset.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HostedAssetCreateManyAndReturnArgs>(args?: SelectSubset<T, HostedAssetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HostedAsset.
+     * @param {HostedAssetDeleteArgs} args - Arguments to delete one HostedAsset.
+     * @example
+     * // Delete one HostedAsset
+     * const HostedAsset = await prisma.hostedAsset.delete({
+     *   where: {
+     *     // ... filter to delete one HostedAsset
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HostedAssetDeleteArgs>(args: SelectSubset<T, HostedAssetDeleteArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HostedAsset.
+     * @param {HostedAssetUpdateArgs} args - Arguments to update one HostedAsset.
+     * @example
+     * // Update one HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HostedAssetUpdateArgs>(args: SelectSubset<T, HostedAssetUpdateArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HostedAssets.
+     * @param {HostedAssetDeleteManyArgs} args - Arguments to filter HostedAssets to delete.
+     * @example
+     * // Delete a few HostedAssets
+     * const { count } = await prisma.hostedAsset.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HostedAssetDeleteManyArgs>(args?: SelectSubset<T, HostedAssetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HostedAssets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HostedAssets
+     * const hostedAsset = await prisma.hostedAsset.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HostedAssetUpdateManyArgs>(args: SelectSubset<T, HostedAssetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HostedAssets and returns the data updated in the database.
+     * @param {HostedAssetUpdateManyAndReturnArgs} args - Arguments to update many HostedAssets.
+     * @example
+     * // Update many HostedAssets
+     * const hostedAsset = await prisma.hostedAsset.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HostedAssets and only return the `id`
+     * const hostedAssetWithIdOnly = await prisma.hostedAsset.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HostedAssetUpdateManyAndReturnArgs>(args: SelectSubset<T, HostedAssetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HostedAsset.
+     * @param {HostedAssetUpsertArgs} args - Arguments to update or create a HostedAsset.
+     * @example
+     * // Update or create a HostedAsset
+     * const hostedAsset = await prisma.hostedAsset.upsert({
+     *   create: {
+     *     // ... data to create a HostedAsset
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HostedAsset we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HostedAssetUpsertArgs>(args: SelectSubset<T, HostedAssetUpsertArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HostedAssets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetCountArgs} args - Arguments to filter HostedAssets to count.
+     * @example
+     * // Count the number of HostedAssets
+     * const count = await prisma.hostedAsset.count({
+     *   where: {
+     *     // ... the filter for the HostedAssets we want to count
+     *   }
+     * })
+    **/
+    count<T extends HostedAssetCountArgs>(
+      args?: Subset<T, HostedAssetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HostedAssetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HostedAsset.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HostedAssetAggregateArgs>(args: Subset<T, HostedAssetAggregateArgs>): Prisma.PrismaPromise<GetHostedAssetAggregateType<T>>
+
+    /**
+     * Group by HostedAsset.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedAssetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HostedAssetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HostedAssetGroupByArgs['orderBy'] }
+        : { orderBy?: HostedAssetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HostedAssetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHostedAssetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HostedAsset model
+   */
+  readonly fields: HostedAssetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HostedAsset.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HostedAssetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    uploadedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HostedAsset model
+   */
+  interface HostedAssetFieldRefs {
+    readonly id: FieldRef<"HostedAsset", 'String'>
+    readonly storageKey: FieldRef<"HostedAsset", 'String'>
+    readonly mimeType: FieldRef<"HostedAsset", 'String'>
+    readonly byteSize: FieldRef<"HostedAsset", 'Int'>
+    readonly label: FieldRef<"HostedAsset", 'String'>
+    readonly originalName: FieldRef<"HostedAsset", 'String'>
+    readonly source: FieldRef<"HostedAsset", 'HostedAssetSource'>
+    readonly uploadedById: FieldRef<"HostedAsset", 'String'>
+    readonly createdAt: FieldRef<"HostedAsset", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HostedAsset findUnique
+   */
+  export type HostedAssetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedAsset to fetch.
+     */
+    where: HostedAssetWhereUniqueInput
+  }
+
+  /**
+   * HostedAsset findUniqueOrThrow
+   */
+  export type HostedAssetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedAsset to fetch.
+     */
+    where: HostedAssetWhereUniqueInput
+  }
+
+  /**
+   * HostedAsset findFirst
+   */
+  export type HostedAssetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedAsset to fetch.
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedAssets to fetch.
+     */
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HostedAssets.
+     */
+    cursor?: HostedAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HostedAssets.
+     */
+    distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
+  }
+
+  /**
+   * HostedAsset findFirstOrThrow
+   */
+  export type HostedAssetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedAsset to fetch.
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedAssets to fetch.
+     */
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HostedAssets.
+     */
+    cursor?: HostedAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HostedAssets.
+     */
+    distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
+  }
+
+  /**
+   * HostedAsset findMany
+   */
+  export type HostedAssetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedAssets to fetch.
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedAssets to fetch.
+     */
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HostedAssets.
+     */
+    cursor?: HostedAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedAssets.
+     */
+    skip?: number
+    distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
+  }
+
+  /**
+   * HostedAsset create
+   */
+  export type HostedAssetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HostedAsset.
+     */
+    data: XOR<HostedAssetCreateInput, HostedAssetUncheckedCreateInput>
+  }
+
+  /**
+   * HostedAsset createMany
+   */
+  export type HostedAssetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HostedAssets.
+     */
+    data: HostedAssetCreateManyInput | HostedAssetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HostedAsset createManyAndReturn
+   */
+  export type HostedAssetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * The data used to create many HostedAssets.
+     */
+    data: HostedAssetCreateManyInput | HostedAssetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HostedAsset update
+   */
+  export type HostedAssetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HostedAsset.
+     */
+    data: XOR<HostedAssetUpdateInput, HostedAssetUncheckedUpdateInput>
+    /**
+     * Choose, which HostedAsset to update.
+     */
+    where: HostedAssetWhereUniqueInput
+  }
+
+  /**
+   * HostedAsset updateMany
+   */
+  export type HostedAssetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HostedAssets.
+     */
+    data: XOR<HostedAssetUpdateManyMutationInput, HostedAssetUncheckedUpdateManyInput>
+    /**
+     * Filter which HostedAssets to update
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * Limit how many HostedAssets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HostedAsset updateManyAndReturn
+   */
+  export type HostedAssetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * The data used to update HostedAssets.
+     */
+    data: XOR<HostedAssetUpdateManyMutationInput, HostedAssetUncheckedUpdateManyInput>
+    /**
+     * Filter which HostedAssets to update
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * Limit how many HostedAssets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HostedAsset upsert
+   */
+  export type HostedAssetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HostedAsset to update in case it exists.
+     */
+    where: HostedAssetWhereUniqueInput
+    /**
+     * In case the HostedAsset found by the `where` argument doesn't exist, create a new HostedAsset with this data.
+     */
+    create: XOR<HostedAssetCreateInput, HostedAssetUncheckedCreateInput>
+    /**
+     * In case the HostedAsset was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HostedAssetUpdateInput, HostedAssetUncheckedUpdateInput>
+  }
+
+  /**
+   * HostedAsset delete
+   */
+  export type HostedAssetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    /**
+     * Filter which HostedAsset to delete.
+     */
+    where: HostedAssetWhereUniqueInput
+  }
+
+  /**
+   * HostedAsset deleteMany
+   */
+  export type HostedAssetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HostedAssets to delete
+     */
+    where?: HostedAssetWhereInput
+    /**
+     * Limit how many HostedAssets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HostedAsset without action
+   */
+  export type HostedAssetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -51718,6 +53003,21 @@ export namespace Prisma {
   export type PatronAttachmentRequestScalarFieldEnum = (typeof PatronAttachmentRequestScalarFieldEnum)[keyof typeof PatronAttachmentRequestScalarFieldEnum]
 
 
+  export const HostedAssetScalarFieldEnum: {
+    id: 'id',
+    storageKey: 'storageKey',
+    mimeType: 'mimeType',
+    byteSize: 'byteSize',
+    label: 'label',
+    originalName: 'originalName',
+    source: 'source',
+    uploadedById: 'uploadedById',
+    createdAt: 'createdAt'
+  };
+
+  export type HostedAssetScalarFieldEnum = (typeof HostedAssetScalarFieldEnum)[keyof typeof HostedAssetScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -52308,6 +53608,20 @@ export namespace Prisma {
    */
   export type ListEnumPortalInviteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortalInviteStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'HostedAssetSource'
+   */
+  export type EnumHostedAssetSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostedAssetSource'>
+    
+
+
+  /**
+   * Reference to a field of type 'HostedAssetSource[]'
+   */
+  export type ListEnumHostedAssetSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostedAssetSource[]'>
+    
   /**
    * Deep Input Types
    */
@@ -52369,6 +53683,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementListRelationFilter
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
+    hostedAssetsUploaded?: HostedAssetListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -52424,6 +53739,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementOrderByRelationAggregateInput
     interOrgCabinetDecisions?: InterOrgAgreementOrderByRelationAggregateInput
     orgServiceOfferingsApproved?: OrgServiceOfferingOrderByRelationAggregateInput
+    hostedAssetsUploaded?: HostedAssetOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -52482,6 +53798,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementListRelationFilter
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
+    hostedAssetsUploaded?: HostedAssetListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -55752,6 +57069,83 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"PatronAttachmentRequest"> | Date | string | null
   }
 
+  export type HostedAssetWhereInput = {
+    AND?: HostedAssetWhereInput | HostedAssetWhereInput[]
+    OR?: HostedAssetWhereInput[]
+    NOT?: HostedAssetWhereInput | HostedAssetWhereInput[]
+    id?: StringFilter<"HostedAsset"> | string
+    storageKey?: StringFilter<"HostedAsset"> | string
+    mimeType?: StringFilter<"HostedAsset"> | string
+    byteSize?: IntFilter<"HostedAsset"> | number
+    label?: StringNullableFilter<"HostedAsset"> | string | null
+    originalName?: StringNullableFilter<"HostedAsset"> | string | null
+    source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    uploadedById?: StringFilter<"HostedAsset"> | string
+    createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
+    uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type HostedAssetOrderByWithRelationInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    label?: SortOrderInput | SortOrder
+    originalName?: SortOrderInput | SortOrder
+    source?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+    uploadedBy?: UserOrderByWithRelationInput
+  }
+
+  export type HostedAssetWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HostedAssetWhereInput | HostedAssetWhereInput[]
+    OR?: HostedAssetWhereInput[]
+    NOT?: HostedAssetWhereInput | HostedAssetWhereInput[]
+    storageKey?: StringFilter<"HostedAsset"> | string
+    mimeType?: StringFilter<"HostedAsset"> | string
+    byteSize?: IntFilter<"HostedAsset"> | number
+    label?: StringNullableFilter<"HostedAsset"> | string | null
+    originalName?: StringNullableFilter<"HostedAsset"> | string | null
+    source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    uploadedById?: StringFilter<"HostedAsset"> | string
+    createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
+    uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type HostedAssetOrderByWithAggregationInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    label?: SortOrderInput | SortOrder
+    originalName?: SortOrderInput | SortOrder
+    source?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: HostedAssetCountOrderByAggregateInput
+    _avg?: HostedAssetAvgOrderByAggregateInput
+    _max?: HostedAssetMaxOrderByAggregateInput
+    _min?: HostedAssetMinOrderByAggregateInput
+    _sum?: HostedAssetSumOrderByAggregateInput
+  }
+
+  export type HostedAssetScalarWhereWithAggregatesInput = {
+    AND?: HostedAssetScalarWhereWithAggregatesInput | HostedAssetScalarWhereWithAggregatesInput[]
+    OR?: HostedAssetScalarWhereWithAggregatesInput[]
+    NOT?: HostedAssetScalarWhereWithAggregatesInput | HostedAssetScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HostedAsset"> | string
+    storageKey?: StringWithAggregatesFilter<"HostedAsset"> | string
+    mimeType?: StringWithAggregatesFilter<"HostedAsset"> | string
+    byteSize?: IntWithAggregatesFilter<"HostedAsset"> | number
+    label?: StringNullableWithAggregatesFilter<"HostedAsset"> | string | null
+    originalName?: StringNullableWithAggregatesFilter<"HostedAsset"> | string | null
+    source?: EnumHostedAssetSourceWithAggregatesFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    uploadedById?: StringWithAggregatesFilter<"HostedAsset"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"HostedAsset"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     loginUsername?: string | null
@@ -55805,6 +57199,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -55860,6 +57255,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUpdateInput = {
@@ -55915,6 +57311,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -55970,6 +57367,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -59474,6 +60872,89 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type HostedAssetCreateInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+  }
+
+  export type HostedAssetUncheckedCreateInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    uploadedById: string
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetCreateManyInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    uploadedById: string
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -59687,6 +61168,12 @@ export namespace Prisma {
     none?: OrgServiceOfferingWhereInput
   }
 
+  export type HostedAssetListRelationFilter = {
+    every?: HostedAssetWhereInput
+    some?: HostedAssetWhereInput
+    none?: HostedAssetWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -59785,6 +61272,10 @@ export namespace Prisma {
   }
 
   export type OrgServiceOfferingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type HostedAssetOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -62341,6 +63832,67 @@ export namespace Prisma {
     resolvedAt?: SortOrder
   }
 
+  export type EnumHostedAssetSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumHostedAssetSourceFilter<$PrismaModel> | $Enums.HostedAssetSource
+  }
+
+  export type HostedAssetCountOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    label?: SortOrder
+    originalName?: SortOrder
+    source?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedAssetAvgOrderByAggregateInput = {
+    byteSize?: SortOrder
+  }
+
+  export type HostedAssetMaxOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    label?: SortOrder
+    originalName?: SortOrder
+    source?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedAssetMinOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    mimeType?: SortOrder
+    byteSize?: SortOrder
+    label?: SortOrder
+    originalName?: SortOrder
+    source?: SortOrder
+    uploadedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedAssetSumOrderByAggregateInput = {
+    byteSize?: SortOrder
+  }
+
+  export type EnumHostedAssetSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumHostedAssetSourceWithAggregatesFilter<$PrismaModel> | $Enums.HostedAssetSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHostedAssetSourceFilter<$PrismaModel>
+    _max?: NestedEnumHostedAssetSourceFilter<$PrismaModel>
+  }
+
   export type UserProfileCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -62599,6 +64151,13 @@ export namespace Prisma {
     connect?: OrgServiceOfferingWhereUniqueInput | OrgServiceOfferingWhereUniqueInput[]
   }
 
+  export type HostedAssetCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput> | HostedAssetCreateWithoutUploadedByInput[] | HostedAssetUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutUploadedByInput | HostedAssetCreateOrConnectWithoutUploadedByInput[]
+    createMany?: HostedAssetCreateManyUploadedByInputEnvelope
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -62855,6 +64414,13 @@ export namespace Prisma {
     connectOrCreate?: OrgServiceOfferingCreateOrConnectWithoutApprovedByInput | OrgServiceOfferingCreateOrConnectWithoutApprovedByInput[]
     createMany?: OrgServiceOfferingCreateManyApprovedByInputEnvelope
     connect?: OrgServiceOfferingWhereUniqueInput | OrgServiceOfferingWhereUniqueInput[]
+  }
+
+  export type HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput> | HostedAssetCreateWithoutUploadedByInput[] | HostedAssetUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutUploadedByInput | HostedAssetCreateOrConnectWithoutUploadedByInput[]
+    createMany?: HostedAssetCreateManyUploadedByInputEnvelope
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -63395,6 +64961,20 @@ export namespace Prisma {
     deleteMany?: OrgServiceOfferingScalarWhereInput | OrgServiceOfferingScalarWhereInput[]
   }
 
+  export type HostedAssetUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput> | HostedAssetCreateWithoutUploadedByInput[] | HostedAssetUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutUploadedByInput | HostedAssetCreateOrConnectWithoutUploadedByInput[]
+    upsert?: HostedAssetUpsertWithWhereUniqueWithoutUploadedByInput | HostedAssetUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: HostedAssetCreateManyUploadedByInputEnvelope
+    set?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    disconnect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    delete?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    update?: HostedAssetUpdateWithWhereUniqueWithoutUploadedByInput | HostedAssetUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: HostedAssetUpdateManyWithWhereWithoutUploadedByInput | HostedAssetUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -63907,6 +65487,20 @@ export namespace Prisma {
     update?: OrgServiceOfferingUpdateWithWhereUniqueWithoutApprovedByInput | OrgServiceOfferingUpdateWithWhereUniqueWithoutApprovedByInput[]
     updateMany?: OrgServiceOfferingUpdateManyWithWhereWithoutApprovedByInput | OrgServiceOfferingUpdateManyWithWhereWithoutApprovedByInput[]
     deleteMany?: OrgServiceOfferingScalarWhereInput | OrgServiceOfferingScalarWhereInput[]
+  }
+
+  export type HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput> | HostedAssetCreateWithoutUploadedByInput[] | HostedAssetUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutUploadedByInput | HostedAssetCreateOrConnectWithoutUploadedByInput[]
+    upsert?: HostedAssetUpsertWithWhereUniqueWithoutUploadedByInput | HostedAssetUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: HostedAssetCreateManyUploadedByInputEnvelope
+    set?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    disconnect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    delete?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    update?: HostedAssetUpdateWithWhereUniqueWithoutUploadedByInput | HostedAssetUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: HostedAssetUpdateManyWithWhereWithoutUploadedByInput | HostedAssetUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutProfileInput = {
@@ -67133,6 +68727,24 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPatronAttachmentResolvedInput, UserUpdateWithoutPatronAttachmentResolvedInput>, UserUncheckedUpdateWithoutPatronAttachmentResolvedInput>
   }
 
+  export type UserCreateNestedOneWithoutHostedAssetsUploadedInput = {
+    create?: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutHostedAssetsUploadedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumHostedAssetSourceFieldUpdateOperationsInput = {
+    set?: $Enums.HostedAssetSource
+  }
+
+  export type UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput = {
+    create?: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutHostedAssetsUploadedInput
+    upsert?: UserUpsertWithoutHostedAssetsUploadedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHostedAssetsUploadedInput, UserUpdateWithoutHostedAssetsUploadedInput>, UserUncheckedUpdateWithoutHostedAssetsUploadedInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -67955,6 +69567,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPortalInviteStatusFilter<$PrismaModel>
     _max?: NestedEnumPortalInviteStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumHostedAssetSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumHostedAssetSourceFilter<$PrismaModel> | $Enums.HostedAssetSource
+  }
+
+  export type NestedEnumHostedAssetSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumHostedAssetSourceWithAggregatesFilter<$PrismaModel> | $Enums.HostedAssetSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHostedAssetSourceFilter<$PrismaModel>
+    _max?: NestedEnumHostedAssetSourceFilter<$PrismaModel>
   }
 
   export type UserProfileCreateWithoutUserInput = {
@@ -69618,6 +71247,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type HostedAssetCreateWithoutUploadedByInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetUncheckedCreateWithoutUploadedByInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetCreateOrConnectWithoutUploadedByInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type HostedAssetCreateManyUploadedByInputEnvelope = {
+    data: HostedAssetCreateManyUploadedByInput | HostedAssetCreateManyUploadedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserProfileUpsertWithoutUserInput = {
     update: XOR<UserProfileUpdateWithoutUserInput, UserProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
@@ -70661,6 +72322,37 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"OrgServiceOffering"> | Date | string
   }
 
+  export type HostedAssetUpsertWithWhereUniqueWithoutUploadedByInput = {
+    where: HostedAssetWhereUniqueInput
+    update: XOR<HostedAssetUpdateWithoutUploadedByInput, HostedAssetUncheckedUpdateWithoutUploadedByInput>
+    create: XOR<HostedAssetCreateWithoutUploadedByInput, HostedAssetUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type HostedAssetUpdateWithWhereUniqueWithoutUploadedByInput = {
+    where: HostedAssetWhereUniqueInput
+    data: XOR<HostedAssetUpdateWithoutUploadedByInput, HostedAssetUncheckedUpdateWithoutUploadedByInput>
+  }
+
+  export type HostedAssetUpdateManyWithWhereWithoutUploadedByInput = {
+    where: HostedAssetScalarWhereInput
+    data: XOR<HostedAssetUpdateManyMutationInput, HostedAssetUncheckedUpdateManyWithoutUploadedByInput>
+  }
+
+  export type HostedAssetScalarWhereInput = {
+    AND?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
+    OR?: HostedAssetScalarWhereInput[]
+    NOT?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
+    id?: StringFilter<"HostedAsset"> | string
+    storageKey?: StringFilter<"HostedAsset"> | string
+    mimeType?: StringFilter<"HostedAsset"> | string
+    byteSize?: IntFilter<"HostedAsset"> | number
+    label?: StringNullableFilter<"HostedAsset"> | string | null
+    originalName?: StringNullableFilter<"HostedAsset"> | string | null
+    source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    uploadedById?: StringFilter<"HostedAsset"> | string
+    createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -70713,6 +72405,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -70767,6 +72460,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -70837,6 +72531,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -70891,6 +72586,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -70945,6 +72641,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -70999,6 +72696,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -71069,6 +72767,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -71123,6 +72822,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -71177,6 +72877,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -71231,6 +72932,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -71301,6 +73003,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -71355,6 +73058,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -71457,6 +73161,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -71511,6 +73216,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -71570,6 +73276,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -71624,6 +73331,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -71934,6 +73642,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -71988,6 +73697,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -72053,6 +73763,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -72107,6 +73818,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -72260,6 +73972,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -72314,6 +74027,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -72876,6 +74590,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -72930,6 +74645,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -73233,6 +74949,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -73287,6 +75004,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -73426,6 +75144,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -73480,6 +75199,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -73678,6 +75398,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -73732,6 +75453,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -73791,6 +75513,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -73845,6 +75568,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -73990,6 +75714,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -74044,6 +75769,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -74109,6 +75835,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -74163,6 +75890,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -74286,6 +76014,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -74340,6 +76069,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -74485,6 +76215,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -74539,6 +76270,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterCreateWithoutCommisPresencesInput = {
@@ -74757,6 +76489,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -74811,6 +76544,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -74870,6 +76604,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -74924,6 +76659,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -75136,6 +76872,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -75190,6 +76927,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -75255,6 +76993,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -75309,6 +77048,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -75640,6 +77380,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -75694,6 +77435,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -75896,6 +77638,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -75950,6 +77693,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -76153,6 +77897,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -76207,6 +77952,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -76391,6 +78137,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -76445,6 +78192,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -76752,6 +78500,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -76806,6 +78555,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -76951,6 +78701,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -77005,6 +78756,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -77712,6 +79464,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -77766,6 +79519,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -77980,6 +79734,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -78034,6 +79789,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserCreateWithoutAttachmentsInput = {
@@ -78088,6 +79844,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -78142,6 +79899,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -78212,6 +79970,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -78266,6 +80025,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -78320,6 +80080,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -78374,6 +80135,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -78433,6 +80195,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -78487,6 +80250,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -79238,6 +81002,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -79292,6 +81057,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -79357,6 +81123,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -79411,6 +81178,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -79818,6 +81586,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -79872,6 +81641,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -79931,6 +81701,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -79985,6 +81756,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -80235,6 +82007,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -80289,6 +82062,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -80354,6 +82128,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -80408,6 +82183,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -80517,6 +82293,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -80571,6 +82348,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -80686,6 +82464,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -80740,6 +82519,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -80861,6 +82641,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -80915,6 +82696,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -81058,6 +82840,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -81112,6 +82895,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -81233,6 +83017,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -81287,6 +83072,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -81346,6 +83132,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -81400,6 +83187,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -81678,6 +83466,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -81732,6 +83521,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -81797,6 +83587,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -81851,6 +83642,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -81992,6 +83784,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -82046,6 +83839,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -82276,6 +84070,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -82330,6 +84125,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -82428,6 +84224,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -82482,6 +84279,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -82736,6 +84534,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -82790,6 +84589,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -82901,6 +84701,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -82955,6 +84756,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -83098,6 +84900,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -83152,6 +84955,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -83353,6 +85157,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -83407,6 +85212,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -83550,6 +85356,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -83604,6 +85411,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -83859,6 +85667,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -83913,6 +85722,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -83972,6 +85782,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -84026,6 +85837,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -84085,6 +85897,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -84139,6 +85952,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -84476,6 +86290,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -84530,6 +86345,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -84595,6 +86411,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -84649,6 +86466,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -84714,6 +86532,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -84768,6 +86587,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
@@ -85090,6 +86910,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -85144,6 +86965,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -85203,6 +87025,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -85257,6 +87080,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -85316,6 +87140,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -85370,6 +87195,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -85748,6 +87574,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -85802,6 +87629,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -85867,6 +87695,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -85921,6 +87750,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -85986,6 +87816,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -86040,6 +87871,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -86220,6 +88052,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -86274,6 +88107,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -86333,6 +88167,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -86387,6 +88222,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -86579,6 +88415,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -86633,6 +88470,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -86698,6 +88536,7 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -86748,6 +88587,243 @@ export namespace Prisma {
     portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
     portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  }
+
+  export type UserCreateWithoutHostedAssetsUploadedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+  }
+
+  export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+  }
+
+  export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+  }
+
+  export type UserUpsertWithoutHostedAssetsUploadedInput = {
+    update: XOR<UserUpdateWithoutHostedAssetsUploadedInput, UserUncheckedUpdateWithoutHostedAssetsUploadedInput>
+    create: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutHostedAssetsUploadedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutHostedAssetsUploadedInput, UserUncheckedUpdateWithoutHostedAssetsUploadedInput>
+  }
+
+  export type UserUpdateWithoutHostedAssetsUploadedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
@@ -87331,6 +89407,17 @@ export namespace Prisma {
     rejectionNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type HostedAssetCreateManyUploadedByInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
   }
 
   export type AccessRequestUpdateWithoutUserInput = {
@@ -89184,6 +91271,39 @@ export namespace Prisma {
     rejectionNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUncheckedUpdateManyWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MatterArticlePinCreateManyLegalArticleInput = {

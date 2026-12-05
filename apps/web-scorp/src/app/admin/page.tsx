@@ -39,6 +39,10 @@ export default async function AdminHomePage() {
           <p className="font-display text-lg text-[var(--scorp-gold)]">Documents</p>
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">Mandats et conventions (Humane Labs)</p>
         </Link>
+        <Link href="/admin/hosted" className="portal-card scorp-card-lift block p-6 sm:col-span-2">
+          <p className="font-display text-lg text-[var(--scorp-gold)]">Fichiers hébergés</p>
+          <p className="mt-2 text-sm text-[var(--scorp-muted)]">Images publiques scorp.khalandras.eu pour Discord et RP</p>
+        </Link>
       </div>
       <section className="portal-card mt-8 p-6">
         <h2 className="font-display text-lg text-white">Activité récente</h2>

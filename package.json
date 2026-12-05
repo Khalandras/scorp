@@ -12,5 +12,8 @@
     "db:generate": "npm run generate --workspace=@khalandras/db-scorp",
     "postinstall": "npm run db:generate"
   },
-  "packageManager": "npm@10.8.2"
+  "packageManager": "npm@10.8.2",
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
 }
