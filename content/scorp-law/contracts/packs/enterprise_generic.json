@@ -1,0 +1,7 @@
+{
+  "id": "enterprise_generic",
+  "sectorId": "restaurant",
+  "missionsBlockId": "missions_generic",
+  "obligationsEmployerBlockId": "obligations_employer",
+  "obligationsEmployeeBlockId": "obligations_employee"
+}

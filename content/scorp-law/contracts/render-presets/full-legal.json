@@ -1,0 +1,10 @@
+{
+  "id": "full-legal",
+  "labelFr": "Document juridique complet",
+  "layout": "full",
+  "showSeal": false,
+  "showHudBand": false,
+  "watermarkIfDraft": true,
+  "blockIds": null,
+  "includeAllClauses": true
+}

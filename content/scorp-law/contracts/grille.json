@@ -1,0 +1,596 @@
+{
+  "version": "2026.03",
+  "effectiveDate": "2026-03-01",
+  "currency": "USD",
+  "paymentFrequency": "hebdomadaire",
+  "sectors": [
+    {
+      "id": "justice_mairie",
+      "labelFr": "Justice / Mairie (cabinet)",
+      "packId": "justice_mairie_cabinet",
+      "labelPackId": "cabinet",
+      "grades": [
+        {
+          "gradeId": "ceo",
+          "saGradeRef": "patron",
+          "labelFr": "CEO",
+          "defaultJobTitle": "Directeur du cabinet",
+          "weeklyAmount": 55000,
+          "trialWeeklyAmount": 55000
+        },
+        {
+          "gradeId": "named_partner",
+          "saGradeRef": "co_patron",
+          "labelFr": "Associé nommé",
+          "defaultJobTitle": "Associé nommé",
+          "weeklyAmount": 48000,
+          "trialWeeklyAmount": 48000
+        },
+        {
+          "gradeId": "confirmed",
+          "saGradeRef": "confirme",
+          "labelFr": "Collaborateur confirmé",
+          "defaultJobTitle": "Collaborateur confirmé",
+          "weeklyAmount": 27000,
+          "trialWeeklyAmount": 22000
+        },
+        {
+          "gradeId": "trainee",
+          "saGradeRef": "recrue",
+          "labelFr": "Collaborateur en formation",
+          "defaultJobTitle": "Collaborateur en formation",
+          "weeklyAmount": 18000,
+          "trialWeeklyAmount": 15000
+        },
+        {
+          "gradeId": "probation",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Collaborateur (essai)",
+          "weeklyAmount": 15000,
+          "trialWeeklyAmount": 15000
+        }
+      ],
+      "missionsBlockId": "missions_justice_mairie"
+    },
+    {
+      "id": "restaurant",
+      "labelFr": "Restauration / LTD",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 15000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 12000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 9000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 7000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 5000,
+          "trialWeeklyAmount": 5000
+        }
+      ],
+      "missionsBlockId": "missions_restaurant"
+    },
+    {
+      "id": "retail",
+      "labelFr": "Commerce / pawnshop",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 14000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 11000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 8000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 6000,
+          "trialWeeklyAmount": 5000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 5000,
+          "trialWeeklyAmount": 5000
+        }
+      ],
+      "missionsBlockId": "missions_retail"
+    },
+    {
+      "id": "garage",
+      "labelFr": "Garage / mécanique",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 30000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 24000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 19000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 14000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 10000,
+          "trialWeeklyAmount": 10000
+        }
+      ],
+      "missionsBlockId": "missions_garage"
+    },
+    {
+      "id": "nightlife",
+      "labelFr": "Nightlife / événementiel",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 28000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 22000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 17000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 12000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 8000,
+          "trialWeeklyAmount": 8000
+        }
+      ],
+      "missionsBlockId": "missions_nightlife"
+    },
+    {
+      "id": "services",
+      "labelFr": "Services / journal & armurerie",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 22000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 18000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 14000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 10000,
+          "trialWeeklyAmount": 8000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 8000,
+          "trialWeeklyAmount": 8000
+        }
+      ],
+      "missionsBlockId": "missions_services"
+    },
+    {
+      "id": "auto_concession",
+      "labelFr": "Concession automobile",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Directeur concession",
+          "weeklyAmount": 38000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 30000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 24000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 18000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 13000,
+          "trialWeeklyAmount": 13000
+        }
+      ],
+      "missionsBlockId": "missions_auto_concession"
+    },
+    {
+      "id": "real_estate",
+      "labelFr": "Agence immobilière",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 38000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 30000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 24000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 18000,
+          "trialWeeklyAmount": 13000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 13000,
+          "trialWeeklyAmount": 13000
+        }
+      ],
+      "missionsBlockId": "missions_real_estate"
+    },
+    {
+      "id": "holding",
+      "labelFr": "Holding / direction",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 50000,
+          "trialWeeklyAmount": 16000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 40000,
+          "trialWeeklyAmount": 16000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 30000,
+          "trialWeeklyAmount": 16000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 22000,
+          "trialWeeklyAmount": 16000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 16000,
+          "trialWeeklyAmount": 16000
+        }
+      ],
+      "missionsBlockId": "missions_holding"
+    },
+    {
+      "id": "farm_youtools",
+      "labelFr": "Ferme / Youtools",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 18000,
+          "trialWeeklyAmount": 7000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 15000,
+          "trialWeeklyAmount": 7000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 12000,
+          "trialWeeklyAmount": 7000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 9000,
+          "trialWeeklyAmount": 7000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 7000,
+          "trialWeeklyAmount": 7000
+        }
+      ],
+      "missionsBlockId": "missions_generic"
+    },
+    {
+      "id": "public_justice_mairie",
+      "labelFr": "Justice / Mairie (employeur public)",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 42000,
+          "trialWeeklyAmount": 15000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 34000,
+          "trialWeeklyAmount": 15000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 27000,
+          "trialWeeklyAmount": 15000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 20000,
+          "trialWeeklyAmount": 15000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 15000,
+          "trialWeeklyAmount": 15000
+        }
+      ],
+      "missionsBlockId": "missions_generic"
+    },
+    {
+      "id": "security",
+      "labelFr": "Sécurité privée",
+      "packId": "enterprise_generic",
+      "labelPackId": "enterprise",
+      "grades": [
+        {
+          "gradeId": "patron",
+          "saGradeRef": "patron",
+          "labelFr": "Patron",
+          "defaultJobTitle": "Gérant",
+          "weeklyAmount": 30000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "co_patron",
+          "saGradeRef": "co_patron",
+          "labelFr": "Co-gérant",
+          "defaultJobTitle": "Co-gérant",
+          "weeklyAmount": 24000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "confirme",
+          "saGradeRef": "confirme",
+          "labelFr": "Employé confirmé",
+          "defaultJobTitle": "Employé confirmé",
+          "weeklyAmount": 19000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "recrue",
+          "saGradeRef": "recrue",
+          "labelFr": "Nouvel employé",
+          "defaultJobTitle": "Employé",
+          "weeklyAmount": 14000,
+          "trialWeeklyAmount": 10000
+        },
+        {
+          "gradeId": "essai",
+          "saGradeRef": "essai",
+          "labelFr": "Période d'essai",
+          "defaultJobTitle": "Employé (essai)",
+          "weeklyAmount": 10000,
+          "trialWeeklyAmount": 10000
+        }
+      ],
+      "missionsBlockId": "missions_generic"
+    }
+  ]
+}

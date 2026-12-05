@@ -1,0 +1,13 @@
+{
+  "spreadsheetId": "1knyhr6WS7Lyna-XpTsTApX2z3C-7pwI-DBl97bHZj1s",
+  "importedAt": "2026-12-01",
+  "infractionCount": 84,
+  "aggravantCount": 159,
+  "tierMultipliers": {
+    "min1": 0.2,
+    "min2": 0.4,
+    "nominal": 0.6,
+    "aggravated": 0.8,
+    "maximal": 1
+  }
+}

@@ -1,0 +1,346 @@
+.scorp-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.scorp-logo--compact {
+  gap: 0.35rem;
+}
+
+.scorp-logo--compact .scorp-s-monogram {
+  width: 2.25rem;
+  height: 2.75rem;
+}
+
+.scorp-logo--compact .scorp-midpoint {
+  font-size: 1.125rem;
+}
+
+.scorp-logo--compact .scorp-corp-text {
+  font-size: 1.125rem;
+  letter-spacing: 0.35em;
+}
+
+.scorp-logo--compact .scorp-sub-text {
+  display: none;
+}
+
+.scorp-logo--hero {
+  gap: 0.75rem;
+}
+
+.scorp-logo--hero.scorp-logo--with-leading {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.scorp-logo--with-leading .scorp-hero-readout-beside-logo {
+  flex-shrink: 0;
+  align-self: center;
+  margin-right: 0.15rem;
+}
+
+.scorp-logo--hero .scorp-s-monogram {
+  width: 5.5rem;
+  height: 7rem;
+}
+
+.scorp-logo--hero .scorp-midpoint {
+  font-size: clamp(2rem, 5vw, 3.35rem);
+}
+
+.scorp-logo--hero .scorp-corp-text {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: 0.2em;
+}
+
+.scorp-s-monogram {
+  position: relative;
+  overflow: visible;
+  width: 4.375rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+}
+
+.scorp-s-path {
+  fill: none;
+  stroke: var(--scorp-gold, #d4af37);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scorp-s-inner {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scorp-midpoint {
+  flex-shrink: 0;
+  align-self: center;
+  margin-top: -0.15em;
+  line-height: 1;
+  font-family: var(--font-scorp-display), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  color: var(--scorp-gold, #d4af37);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--scorp-gold, #d4af37) 45%, transparent);
+  user-select: none;
+}
+
+.scorp-logo--animate .scorp-s-path {
+  stroke-dasharray: 540;
+  stroke-dashoffset: 540;
+  animation:
+    scorp-draw-s 1.7s cubic-bezier(0.2, 1, 0.35, 1) forwards,
+    scorp-chroma-flash 0.22s step-end 1.68s 1,
+    scorp-gold-flicker 4.5s step-end 2.1s infinite;
+}
+
+.scorp-logo--animate .scorp-s-inner {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: scorp-draw-s 1.7s cubic-bezier(0.2, 1, 0.35, 1) 0.15s forwards;
+}
+
+.scorp-logo--animate .scorp-s-monogram::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  height: 40%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--scorp-gold, #d4af37) 50%, transparent),
+    transparent
+  );
+  mix-blend-mode: screen;
+  animation: scorp-scan-sweep 0.7s ease-out 0.3s 2 forwards;
+}
+
+.scorp-logo--animate .scorp-midpoint {
+  opacity: 0;
+  transform: scale(0.15);
+  filter: blur(4px);
+  animation:
+    scorp-midpoint-born 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards,
+    scorp-midpoint-chroma 0.2s step-end 1.42s 1,
+    scorp-midpoint-pulse 4s ease-in-out 2.5s infinite;
+}
+
+.scorp-logo--animate .scorp-corp-text {
+  opacity: 0;
+  transform: translateX(-1.25rem);
+  animation:
+    scorp-slide-text 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.78s forwards,
+    scorp-corp-glitch 0.42s step-end 2.85s 1;
+}
+
+.scorp-logo--animate .scorp-sub-text {
+  opacity: 0;
+  animation: scorp-fade-in 1s ease 2.45s forwards;
+}
+
+.scorp-logo--compact.scorp-logo--animate .scorp-midpoint {
+  animation-duration: 0.4s, 0.15s, 0s;
+  animation-delay: 1.1s, 1.1s, 0s;
+}
+
+.scorp-logo--static .scorp-s-path,
+.scorp-logo--static .scorp-s-inner {
+  stroke-dashoffset: 0;
+}
+
+.scorp-logo--static .scorp-midpoint {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.scorp-logo--static .scorp-corp-text,
+.scorp-logo--static .scorp-sub-text {
+  opacity: 1;
+  transform: none;
+}
+
+.scorp-text-wrapper {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.scorp-corp-text {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-scorp-display), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  line-height: 1.1;
+}
+
+.scorp-sub-text {
+  color: var(--scorp-muted, #88888e);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+@keyframes scorp-draw-s {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scorp-slide-text {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scorp-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scorp-midpoint-born {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+    filter: blur(6px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18);
+    filter: blur(0);
+  }
+  75% {
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes scorp-midpoint-chroma {
+  0%,
+  100% {
+    text-shadow: 0 0 18px color-mix(in srgb, var(--scorp-gold, #d4af37) 45%, transparent);
+  }
+  40% {
+    text-shadow:
+      2px 0 rgba(0, 220, 255, 0.5),
+      -2px 0 rgba(255, 60, 120, 0.45),
+      0 0 20px color-mix(in srgb, var(--scorp-gold, #d4af37) 70%, transparent);
+  }
+}
+
+@keyframes scorp-midpoint-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 14px color-mix(in srgb, var(--scorp-gold, #d4af37) 35%, transparent);
+  }
+  50% {
+    opacity: 0.88;
+    text-shadow:
+      0 0 22px color-mix(in srgb, var(--scorp-gold, #d4af37) 65%, transparent),
+      0 0 8px color-mix(in srgb, var(--scorp-signal-cold, #7eb8ff) 30%, transparent);
+  }
+}
+
+@keyframes scorp-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340%);
+  }
+}
+
+@keyframes scorp-chroma-flash {
+  0%,
+  100% {
+    filter: none;
+  }
+  33% {
+    filter: drop-shadow(2px 0 0 rgba(0, 220, 255, 0.55)) drop-shadow(-2px 0 0 rgba(255, 60, 120, 0.45));
+  }
+  66% {
+    filter: drop-shadow(-1px 0 0 rgba(0, 220, 255, 0.35)) drop-shadow(1px 0 0 rgba(255, 60, 120, 0.35));
+  }
+}
+
+@keyframes scorp-gold-flicker {
+  0%,
+  92%,
+  100% {
+    stroke-opacity: 1;
+  }
+  93% {
+    stroke-opacity: 0.72;
+  }
+  94% {
+    stroke-opacity: 1;
+  }
+  96% {
+    stroke-opacity: 0.85;
+  }
+}
+
+@keyframes scorp-corp-glitch {
+  0%,
+  100% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+  20% {
+    transform: translateX(-2px);
+    text-shadow: 2px 0 rgba(0, 200, 255, 0.35);
+  }
+  40% {
+    transform: translateX(2px);
+    text-shadow: -2px 0 rgba(255, 80, 120, 0.3);
+  }
+  60% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scorp-logo--animate .scorp-s-monogram::after {
+    display: none;
+  }
+
+  .scorp-logo--animate .scorp-s-path,
+  .scorp-logo--animate .scorp-s-inner,
+  .scorp-logo--animate .scorp-midpoint,
+  .scorp-logo--animate .scorp-corp-text,
+  .scorp-logo--animate .scorp-sub-text {
+    animation: none;
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    filter: none;
+    text-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+}

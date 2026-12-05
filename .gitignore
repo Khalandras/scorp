@@ -1,0 +1,66 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+
+# Environment (never commit secrets)
+.env
+.env.*
+.deploy.env
+!.env.example
+!.env.staging.example
+.cloudflare-api-token
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Backups locaux
+apps/web/.backup/
+apps/web/storage-staging/
+apps/web/storage/personal-mail/
+.staging-auth.txt
+
+# Prisma generated (regenerated on install)
+apps/web/src/generated/
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+.vercel
+coverage/
+apps/web/test-results/
+.venv-whisper/
+**/__pycache__/
+.local/
+
+# Impeccable (éphemeral, voir impeccable README)
+# impeccable-ignore-start
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/*.png
+.impeccable/live/server.json
+.impeccable/live/sessions/
+.impeccable/live/previews/
+.impeccable/live/annotations/
+.impeccable/live/cache/
+.impeccable/live/manual-edit-apply-transaction.json
+.impeccable/live/manual-edit-events.jsonl
+.impeccable/live/manual-edit-evidence/
+.impeccable/live/pending-manual-edits.json
+.impeccable/live/deferred-svelte-component-accepts.json
+.impeccable/live/*.png
+# impeccable-ignore-end
+apps/web-scorp/storage/
+matter-ref-map-2026-12-03.csv

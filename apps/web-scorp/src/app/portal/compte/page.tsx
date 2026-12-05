@@ -1,0 +1,131 @@
+import Link from "next/link";
+import { ProfileAvatarEditor } from "@/components/portal/ProfileAvatarEditor";
+import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
+import { updateCabinetProfile } from "@/app/profile-actions";
+import { facadeAccount, facadeInvitation } from "@/content/facade";
+import { resolveAvatarUrl, resolveDisplayName } from "@/lib/scorp-user-presentation";
+import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
+import { PortalAccountSecurityPanel } from "@/components/portal/PortalAccountSecurityPanel";
+import { requireUser } from "@/lib/session";
+import { RequestStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
+
+export default async function PortalComptePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ inviteToken?: string }>;
+}) {
+  const { session, user } = await requireUser();
+  const sp = await searchParams;
+  const inviteToken = sp.inviteToken?.trim();
+  const displayName = resolveDisplayName(user, session);
+  const avatarUrl = resolveAvatarUrl(user, session);
+
+  const [lastRequest, patronPending] = await Promise.all([
+    scorpDb.accessRequest.findFirst({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    }),
+    scorpDb.patronAttachmentRequest.findFirst({
+      where: { requesterUserId: user.id, status: RequestStatus.PENDING },
+    }),
+  ]);
+
+  let accessNote: string = facadeAccount.visitorHint;
+  if (lastRequest?.status === RequestStatus.PENDING) {
+    accessNote = facadeAccount.requestPending;
+  } else if (lastRequest?.status === RequestStatus.APPROVED) {
+    accessNote = facadeAccount.requestApproved;
+  } else if (lastRequest?.status === RequestStatus.REJECTED) {
+    accessNote = lastRequest.resolutionNote
+      ? `${facadeAccount.requestRejected} ${lastRequest.resolutionNote}`
+      : facadeAccount.requestRejected;
+  }
+
+  return (
+    <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker}>
+      <div className="flex max-w-3xl flex-col gap-8">
+        {inviteToken ? (
+          <p className="rounded border border-amber-900/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-100">
+            {facadeInvitation.credentialsPendingEmployer}{" "}
+            <Link href={`/invitation/${encodeURIComponent(inviteToken)}`} className="scorp-link">
+              {facadeInvitation.returnToInvitation}
+            </Link>
+          </p>
+        ) : null}
+        <ProfileAvatarEditor displayName={displayName} previewUrl={avatarUrl} />
+
+        <section className="portal-card p-6">
+          <h2 className="font-display text-xl text-white">{facadeAccount.identityTitle}</h2>
+          <form action={updateCabinetProfile} className="mt-6 flex flex-col gap-5">
+            <label className="block text-sm">
+              <span className="text-[var(--scorp-text)]">{facadeAccount.displayNameLabel}</span>
+              <input
+                name="displayName"
+                required
+                defaultValue={user.profile?.displayName ?? ""}
+                className="scorp-field mt-2 w-full"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-[var(--scorp-text)]">{facadeAccount.titleLabel}</span>
+              <input
+                name="title"
+                defaultValue={user.profile?.title ?? ""}
+                className="scorp-field mt-2 w-full"
+                placeholder="Ex. Client · affaires"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-[var(--scorp-text)]">{facadeAccount.phoneLabel}</span>
+              <input
+                name="phoneRp"
+                defaultValue={user.profile?.phoneRp ?? ""}
+                className="scorp-field mt-2 w-full"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-[var(--scorp-text)]">{facadeAccount.bioLabel}</span>
+              <textarea
+                name="bio"
+                rows={4}
+                defaultValue={user.profile?.bio ?? ""}
+                className="scorp-field mt-2 w-full"
+              />
+            </label>
+            <button type="submit" className="scorp-btn-primary w-fit">
+              {facadeAccount.saveProfile}
+            </button>
+          </form>
+        </section>
+
+        <PortalAccountSecurityPanel
+          loginUsername={user.loginUsername}
+          hasPassword={Boolean(user.passwordHash)}
+          discordLinked={Boolean(user.discordId)}
+          discordUsername={user.discordUsername}
+          inviteReturnHref={
+            inviteToken ? `/invitation/${encodeURIComponent(inviteToken)}` : undefined
+          }
+        />
+
+        <InboxThreadPanel title="Mes échanges avec le cabinet" />
+
+        <section className="portal-card p-6">
+          <h2 className="font-display text-xl text-white">{facadeAccount.accessTitle}</h2>
+          <p className="mt-2 text-sm text-[var(--scorp-muted)]">
+            Rôle : <span className="text-[var(--scorp-text)]">{user.siteRole}</span>
+          </p>
+          <p className="mt-2 text-sm text-[var(--scorp-muted)]">{accessNote}</p>
+          {patronPending ? (
+            <p className="mt-2 text-sm text-amber-100">{facadeAccount.patronPending}</p>
+          ) : null}
+          {user.siteRole === SiteRole.VISITOR && (
+            <Link href="/onboarding" className="scorp-link mt-4 inline-block text-sm">
+              {facadeAccount.onboardingLink}
+            </Link>
+          )}
+        </section>
+      </div>
+    </PortalPageFrame>
+  );
+}

@@ -1,0 +1,30 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { LedgerPortalHudGate } from "@/components/portal/LedgerPortalHudGate";
+import { facadePortal } from "@/content/facade";
+
+function formatClock(d: Date): string {
+  return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+export function PortalHudBar({ ledgerHudGateEnabled = false }: { ledgerHudGateEnabled?: boolean }) {
+  const [clock, setClock] = useState<string | null>(null);
+
+  useEffect(() => {
+    const tick = () => setClock(formatClock(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="portal-hud-bar hidden items-center gap-4 border-t border-[var(--portal-border)] px-4 py-1.5 sm:flex">
+      <LedgerPortalHudGate enabled={ledgerHudGateEnabled}>
+        {facadePortal.hudChannelLabel}
+      </LedgerPortalHudGate>
+      <span className="text-[color-mix(in_srgb,var(--scorp-muted)_90%,transparent)]">SECTEUR · OUTILS</span>
+      {clock ? <span className="ml-auto tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span> : null}
+    </div>
+  );
+}

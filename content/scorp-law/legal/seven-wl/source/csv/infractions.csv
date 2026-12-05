@@ -1,0 +1,85 @@
+ID_INFRACTION,ARTICLE,CHEF_ACCUSATION,CATEGORIE,AMENDE_BASE,PEINE_BASE_MINUTES,SPECIAL_BASE
+CIRC_CONDUITE_DANGEREUSE,CIRCULATION,Conduite dangereuse,Contravention,400,10,
+CIRC_CONTRESENS,CIRCULATION,Conduite en contre-sens,Contravention,60,0,
+CIRC_SANS_CASQUE,CIRCULATION,Conduite sans port de casque,Contravention,150,0,
+CIRC_VITESSE_1_10,CIRCULATION,Excès de vitesse 1-10 km/h,Contravention,60,0,
+CIRC_VITESSE_11_20,CIRCULATION,Excès de vitesse 11-20 km/h,Contravention,125,0,
+CIRC_VITESSE_21_30,CIRCULATION,Excès de vitesse 21-30 km/h,Contravention,175,0,
+CIRC_VITESSE_31_50,CIRCULATION,Excès de vitesse 31-50 km/h,Contravention,225,0,
+CIRC_VITESSE_51_PLUS,CIRCULATION,Excès de vitesse 51+ km/h,Contravention,300,0,Retrait du permis pendant 48 heures
+CIRC_VEHICULE_NON_REGLEMENTAIRE,CIRCULATION,Véhicule non réglementaire,Contravention,200,0,Saisie du véhicule
+CIRC_PIETON_AUTOROUTE,CIRCULATION,Présence piétonne sur une autoroute,Contravention,35,0,
+CIRC_STATIONNEMENT_INTERDIT,CIRCULATION,Stationnement interdit,Contravention,100,0,Mise en fourrière si conducteur absent
+CIRC_STATIONNEMENT_GENANT,CIRCULATION,Stationnement gênant,Contravention,75,0,Sabot si conducteur absent ; libération après paiement de la fourrière
+CIRC_VEHICULE_DEGRADE,CIRCULATION,Véhicule dégradé,Contravention,75,0,Rappel à l'ordre si coopération ; immobilisation si opposition
+CIRC_NON_RESPECT_PRIORITAIRE,CIRCULATION,Non-respect d'un véhicule prioritaire,Contravention,250,0,
+CIRC_TELEPHONE_VOLANT,CIRCULATION,Téléphone au volant,Contravention,100,0,Amende à compléter
+ART206,Art. 206,Coups et blessures sans lésion manifeste,Contravention,200,0,
+ART303,Art. 303,Entrave aux mesures d’assistance et omission de porter secours,Contravention,500,0,
+ART304,Art. 304,Fausse alerte,Contravention,400,0,
+ART305,Art. 305,Refus d’identification,Contravention,150,0,
+ART306,Art. 306,Dissimulation du visage dans l’espace public,Contravention,150,0,
+ART406,Art. 406,Dégradation,Contravention,400,0,
+ART408,Art. 408,Effraction,Contravention,400,0,
+ART802_REVENTE,Art. 802,Revente illicite de stupéfiants,Contravention,25,0,Amende par pochon
+CIRC_IVRESSE,CIRCULATION,Conduite en état d'ivresse,Délit mineur,500,10,Retrait du permis de conduire
+CIRC_SANS_PERMIS,CIRCULATION,Conduite sans permis,Délit mineur,200,15,Interdiction de passer le permis pendant 48 heures
+ART212,Art. 212,Harcèlement,Délit mineur,750,5,
+ART301,Art. 301,Refus d’obtempérer,Délit mineur,750,5,
+ART302,Art. 302,Délit de fuite,Délit mineur,1000,5,
+ART307,Art. 307,Manifestation illicite,Délit mineur,1000,2,
+ART308,Art. 308,Trouble à l’ordre public,Délit mineur,250,1,
+ART310_2_1,Art. 310-2-1,Entrée illégale sur le territoire,Délit mineur,750,30,Peines maximales
+ART310_2_2,Art. 310-2-2,Séjour illégal sur le territoire,Délit mineur,1250,60,Peines maximales
+ART324,Art. 324,Diffamation,Délit mineur,750,2,
+ART325,Art. 325,Menace,Délit mineur,1000,3,
+ART401,Art. 401,Vol,Délit mineur,500,5,
+ART409,Art. 409,Violation de propriété privée,Délit mineur,750,30,Peines maximales
+ART701_3_1,Art. 701-3-1,Acquisition non réglementaire d’armes de catégorie C,Délit mineur,1250,1,
+ART705,Art. 705,Exhibition d’une arme,Délit mineur,350,0,
+ART803,Art. 803,Possession illicite de stupéfiants,Délit mineur,50,5,par pochon
+IRS_DETOURNEMENT,IRS,Détournement de fonds,Délit majeur,4000,30,Prix du détournement  + 12 500 $
+ART204,Art. 204,Mise en danger de la vie d’autrui,Délit majeur,750,5,
+ART205,Art. 205,Provocation au suicide,Délit majeur,750,5,
+ART211_3,Art. 211-3,Non-signalement d’une suspicion de trafic d’organes par un professionnel de santé,Délit majeur,20000,5,Interdiction d’exercer jusqu’à 10 ans
+ART309,Art. 309,Participation à une fusillade,Délit majeur,1500,10,
+ART310_2_3,Art. 310-2-3,Trafic d’êtres humains et aide à l’immigration illégale,Délit majeur,15000,10,Peines maximales
+ART311,Art. 311,Outrage à la justice,Délit majeur,2500,1,
+ART312,Art. 312,Parjure,Délit majeur,10000,5,
+ART315,Art. 315,Entrave à une opération de police,Délit majeur,1250,5,
+ART316,Art. 316,Recel,Délit majeur,1000,5,
+ART317,Art. 317,Usurpation d’identité,Délit majeur,500,5,
+ART318,Art. 318,Usurpation de fonction,Délit majeur,1250,5,
+ART319,Art. 319,Faux et usage de faux,Délit majeur,1500,5,
+ART321,Art. 321,Atteinte à la liberté individuelle (abus de pouvoir),Délit majeur,1250,5,
+ART322,Art. 322,Atteinte au secret professionnel,Délit majeur,1250,2,
+ART323,Art. 323,Exercice illégal du droit,Délit majeur,5000,2,
+ART402,Art. 402,Possession non autorisée d’équipement gouvernemental,Délit majeur,1750,5,
+ART403,Art. 403,Braquage,Délit majeur,150,5,
+ART404,Art. 404,Extorsion,Délit majeur,1250,10,
+ART405,Art. 405,Escroquerie,Délit majeur,750,10,
+ART407,Art. 407,Incendie criminel (ARSON),Délit majeur,3500,15,
+ART701_3_2,Art. 701-3-2,Acquisition non réglementaire d’armes de catégorie B,Délit majeur,2000,2,
+ART704,Art. 704,Vente illégale d’une arme à feu,Délit majeur,5000,,
+ART802_TRAFIC,Art. 802,Trafic de stupéfiants — instigateur,Délit majeur,3500,20,
+IRS_BLANCHIMENT,IRS,Blanchiment,Crime,1,12,5 $ × quantité saisie
+IRS_FRAUDE_FISCALE,IRS,Fraude fiscale,Crime,12500,20,Remboursement du préjudice
+ART201,Art. 201,Meurtre au premier degré (assassinat),Crime,25000,70,Prison fédérale
+ART202,Art. 202,Meurtre au second degré (homicide volontaire),Crime,15000,50,Prison fédérale
+ART203,Art. 203,Homicide involontaire,Crime,5000,20,
+ART207,Art. 207,Séquestration,Crime,3500,15,
+ART208,Art. 208,Kidnapping,Crime,3000,20,
+ART209,Art. 209,Torture,Crime,5000,15,
+ART210,Art. 210,Vol d’organe,Crime,12500,10,
+ART211,Art. 211,Trafic d’organe,Crime,25000,15,
+ART313,Art. 313,Évasion,Crime,4000,10,
+ART314,Art. 314,Obstruction à la justice,Crime,4000,10,
+ART320,Art. 320,Corruption,Crime,5000,10,
+ART501,Art. 501,Privatisation des libertés,Crime,25000,25,
+ART502,Art. 502,Séparatisme (concernant des civils),Crime,62500,100,
+ART503,Art. 503,Coup d’État,Crime,125000,100,
+ART601,Art. 601,Terrorisme,Crime,62500,100,
+ART602,Art. 602,Association de malfaiteurs,Crime,1250,10,
+ART701_3_3,Art. 701-3-3,Acquisition non réglementaire d’armes de catégorie A,Crime,4000,4,
+ART702,Art. 702,Trafic d’armes,Crime,10000,5,
+ART703_2,Art. 703-2,Non-respect des obligations des commerçants d’armes,Crime,10000,0,Suspension de licence ; amende maximale ; prison possible en cas de récidive

@@ -1,0 +1,12 @@
+{
+  "name": "@khalandras/site",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./hosts": "./src/hosts.ts",
+    "./auth-callback": "./src/auth-callback.ts",
+    "./request-host": "./src/request-host.ts",
+    "./protected-member-paths": "./src/protected-member-paths.ts"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@khalandras/auth",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./auth-cookie-config": "./src/auth-cookie-config.ts",
+    "./auth-providers": "./src/auth-providers.ts"
+  }
+}

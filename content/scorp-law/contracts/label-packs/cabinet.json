@@ -1,0 +1,10 @@
+{
+  "id": "cabinet",
+  "grades": {
+    "ceo": { "labelFr": "CEO", "contractRoleLine": "en qualité de CEO" },
+    "named_partner": { "labelFr": "Associé nommé", "contractRoleLine": "en qualité d'associé nommé" },
+    "confirmed": { "labelFr": "Collaborateur confirmé", "contractRoleLine": "en qualité de collaborateur confirmé" },
+    "trainee": { "labelFr": "Collaborateur en formation", "contractRoleLine": "en qualité de collaborateur en formation" },
+    "probation": { "labelFr": "Période d'essai", "contractRoleLine": "sous période d'essai" }
+  }
+}

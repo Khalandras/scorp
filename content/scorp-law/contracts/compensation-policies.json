@@ -1,0 +1,22 @@
+{
+  "defaultPolicyBySector": {
+    "justice_mairie": "FIXED",
+    "restaurant": "BASE_PLUS_PARTICIPATION",
+    "retail": "BASE_PLUS_PARTICIPATION",
+    "garage": "BASE_PLUS_PARTICIPATION",
+    "nightlife": "BASE_PLUS_PARTICIPATION",
+    "services": "BASE_PLUS_PARTICIPATION",
+    "holding": "PARTICIPATION_ONLY_CAPPED",
+    "auto_concession": "BASE_PLUS_PARTICIPATION",
+    "real_estate": "BASE_PLUS_PARTICIPATION",
+    "farm_youtools": "BASE_PLUS_PARTICIPATION",
+    "public_justice_mairie": "FIXED",
+    "security": "BASE_PLUS_PARTICIPATION"
+  },
+  "defaultBaseRatioOfMax": 0.35,
+  "defaultParticipationClauseBySector": {
+    "restaurant": "participation_restaurant",
+    "nightlife": "participation_restaurant"
+  },
+  "defaultParticipationClause": "participation_standard"
+}

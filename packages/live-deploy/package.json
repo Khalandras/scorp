@@ -1,0 +1,18 @@
+{
+  "name": "@khalandras/live-deploy",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/LiveDeployRoot.tsx",
+    "./server": "./src/version-route.ts"
+  },
+  "peerDependencies": {
+    "next": ">=15.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "@khalandras/site": "*"
+  }
+}

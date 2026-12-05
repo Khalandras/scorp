@@ -1,0 +1,10 @@
+{
+  "id": "enterprise",
+  "grades": {
+    "patron": { "labelFr": "Patron", "contractRoleLine": "en qualité de gérant" },
+    "co_patron": { "labelFr": "Co-gérant", "contractRoleLine": "en qualité de co-gérant" },
+    "confirme": { "labelFr": "Employé confirmé", "contractRoleLine": "en qualité d'employé confirmé" },
+    "recrue": { "labelFr": "Nouvel employé", "contractRoleLine": "en qualité d'employé" },
+    "essai": { "labelFr": "Période d'essai", "contractRoleLine": "sous période d'essai" }
+  }
+}

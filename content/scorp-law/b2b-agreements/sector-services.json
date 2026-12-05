@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "defaultsBySector": {
+    "automobile_garage": [
+      { "grilleLineId": "depannage_forfait", "label": "Dépannage forfait" },
+      { "grilleLineId": "maintenance_hebdo", "label": "Maintenance hebdomadaire" }
+    ],
+    "health_lsmd": [
+      { "grilleLineId": "consultation_urgence", "label": "Consultation urgence" },
+      { "grilleLineId": "prise_charge_hebdo", "label": "Prise en charge hebdomadaire" }
+    ],
+    "restaurant": [
+      {
+        "grilleLineId": "traiteur_evenementiel",
+        "label": "Prestation traiteur / restauration événementielle",
+        "defaultUnitPrice": 5000
+      },
+      {
+        "grilleLineId": "approvisionnement_hebdo",
+        "label": "Approvisionnement et service hebdomadaire",
+        "defaultUnitPrice": 3500
+      }
+    ]
+  }
+}

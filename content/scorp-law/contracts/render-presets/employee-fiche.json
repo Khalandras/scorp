@@ -1,0 +1,11 @@
+{
+  "id": "employee-fiche",
+  "labelFr": "Fiche salarié",
+  "layout": "sheet",
+  "showSeal": true,
+  "showHudBand": false,
+  "watermarkIfDraft": true,
+  "sheetBlockIds": ["sheet_header", "sheet_summary", "sheet_parties", "sheet_pay", "sheet_signatures"],
+  "includeAllClauses": false,
+  "includeClausesInSheet": false
+}

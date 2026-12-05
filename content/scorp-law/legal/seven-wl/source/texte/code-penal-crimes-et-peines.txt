@@ -1,0 +1,1001 @@
+r
+
+CODE PÉNAL DE LA RÉPUBLIQUE DE SAN ANDREAS
+
+Créé par Thomas | Discord : thomassss
+
+PARTIE I : CONSTRUCTION PÉNALE
+
+Section A : Les procédures
+
+Section B : Culpabilité et responsabilité pénale
+
+PARTIE II : ATTEINTES AUX PERSONNES
+
+Section A : Homicides et atteintes à la vie
+
+Section B : Atteintes à l’intégrité et à la liberté des personnes
+
+PARTIE III : ATTEINTES À L’ORDRE PUBLIC ET À LA JUSTICE
+
+Section A : Atteintes à l’autorité publique
+
+Section B : Infractions commises sur la voie publique
+
+Section C : Atteintes à la justice et aux opérations des autorités
+
+Section D : Atteintes à l’identité, à l’honneur et à l’exercice des fonctions
+
+PARTIE IV : ATTEINTES AUX BIENS
+
+Section A : Vols et appropriations frauduleuses
+
+Section B : Atteintes à la propriété
+
+PARTIE V : ATTEINTES À LA NATION ET AUX INSTITUTIONS
+
+Section A : Trahison et atteintes aux institutions
+
+PARTIE VI : GRAND BANDITISME
+
+Section A : Terrorisme
+
+Section B : Association de malfaiteurs
+
+PARTIE VII : ARMES
+
+Section A : Droit de port et détention d’armes
+
+Section B : Trafic d’armes
+
+Section C : Encadrement de la vente d’armes
+
+Section D : Exhibition d’une arme
+
+PARTIE VIII : STUPÉFIANTS
+
+Section A : Dispositions générales relatives aux stupéfiants
+
+Section B : Trafic de drogues illicites
+
+Section C : Possession de stupéfiants
+
+PARTIE I : Construction Pénale
+
+Section A : Les Procédures
+
+Article 100 - Constitution d'une Infraction
+
+100-1 Définition :
+
+Une infraction désigne un comportement ou une action condamnée par la loi et qui menace l’auteur de sanctions pénales. Les infractions se classent en quatre catégories basées sur la gravité de l’acte et les peines encourues : contraventions, délits mineurs, délits majeurs, et crimes.
+
+100-2 Classification :
+
+100-2-1 Contraventions : Infractions pénales punies uniquement par une amende ou des peines complémentaires.
+
+100-2-2 Délits : Infractions punissables par une peine d’emprisonnement, une amende, et des peines complémentaires, classées en deux degrés de gravité : mineur et majeur.
+
+100-2-3 Crimes : Infractions les plus graves, punies par une lourde peine de prison, des amendes, et des peines complémentaires.
+
+Article 101 - Constitution d'une Récidive
+
+101-1 Définition :
+
+La récidive est la réitération d'une infraction similaire ou équivalente à une infraction précédemment et définitivement condamnée.
+
+101-2 Peine :
+
+101-2-1 Three Strikes Law : En cas de récidive d’un crime sérieux ou violent, la peine prononcée peut être portée au double de la peine normalement encourue. En cas de nouvelle récidive, elle peut être portée au triple, dans les limites prévues par la loi et sous le contrôle du juge.
+
+Section B : Culpabilité
+
+Article 102 - Culpabilité
+
+102-1 Définition :
+
+Le coupable est celui qui a commis une infraction et qui en est jugé responsable devant la loi.
+
+102-2 Tentative :
+
+102-2-1 : La tentative de commettre une infraction est réprimée. Elle est constituée dès qu'un commencement d'exécution est manifeste, même si l’acte a été interrompu ou a échoué pour des raisons indépendantes de la volonté de l’auteur. Les tentatives ne sont pas sanctionnées des mêmes peines que l'infraction consommée et sont généralement minorées.
+
+102-3 Complicité :
+
+102-3-1 : Le complice d'un crime ou d'un délit est l’individu qui, par aide, assistance, ou conseil, en a facilité la préparation ou la commission. Est également complice la personne qui, par don, promesse, menace, ordre, abus d'autorité, ou pouvoir, aura provoqué l'infraction ou donné des instructions permettant de la commettre. Le complice est jugé de la même manière mais n’est pas sanctionné des mêmes peines.
+
+Article 103 - Responsabilité
+
+103-1 Définition :
+
+La responsabilité est l'obligation de répondre pénalement de ses actes.
+
+103-2 Causes de Non-Responsabilité :
+
+103-2-1 Légitime Défense : N'est pas pénalement responsable la personne qui, face à une atteinte injustifiée envers elle-même ou autrui, accomplit un acte commandé par la nécessité de la légitime défense, sauf en cas de disproportion entre les moyens employés et la gravité de l'atteinte.
+
+103-2-2 Stand Your Ground Law : N’est pas pénalement responsable la personne qui utilise une force raisonnable en légitime défense sans obligation de battre en retraite.
+
+103-2-3 Castle Doctrine : N’est pas pénalement responsable la personne qui, sur sa propriété, dans son véhicule ou sur son lieu de travail, fait usage d’une force pouvant être mortelle lorsqu’elle est confrontée à une menace grave, immédiate et injustifiée contre sa vie ou son intégrité physique, ou celle d’autrui, sous réserve de proportionnalité.
+
+103-2-4 Autorité Légitime : N'est pas pénalement responsable la personne qui accomplit un acte commandé par une autorité légitime, sauf si cet acte est manifestement illégal. En ce cas, l'autorité ayant donné l'ordre peut être poursuivie.
+
+103-3 Minorité :
+
+103-3-1 : Le mineur n'est que partiellement responsable de ses actes et n’encourt que la moitié de la peine maximale applicable à un adulte. La majorité est fixée à 18 ans.
+
+Article 104 - Jurisprudence
+
+104-1 Définition :
+
+La jurisprudence peut guider l’interprétation de la loi pénale lorsqu’un texte est imprécis ou ambigu.
+Elle ne peut jamais créer une infraction, aggraver une peine ou permettre une condamnation en l’absence d’un texte pénal applicable.
+En cas de doute sérieux sur l’existence de l’infraction ou sur l’étendue de la peine, l’interprétation la plus favorable à la personne poursuivie doit être retenue.
+
+104-2 Application :
+
+104-2-1 : La condamnation appuyée par la jurisprudence nationale n'est possible que par un juge fédéral.
+
+Partie II : Atteinte personnelle
+
+Section A : Homicide
+
+Article 201 - Meurtre au premier degré (Assassinat)
+
+201-1 Définition : Le meurtre au premier degré consiste à tuer volontairement un être humain avec préméditation ou en préparant l’acte de manière quelconque.
+
+201-2 Peine : Le meurtre au premier degré est puni de 70 ans de détention en prison fédérale et d'une amende de 25 000 $.
+
+201-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 1 250 $ d'amende si le meurtre est commis sur une personne particulièrement vulnérable.
+
+La peine est majorée de 10 ans de détention et de 3 000 $ d'amende si le meurtre est commis pendant l'accomplissement d'un cambriolage.
+
+La peine est majorée de 15 ans de détention et de 4 000 $ d'amende si le meurtre est commis pendant l'accomplissement d'un vol.
+
+La peine est majorée de 20 ans de détention et de 5 000 $ d'amende si le meurtre est commis pendant l'accomplissement d'un incendie criminel.
+
+La peine est majorée de 25 ans de détention et de 6 000 $ d'amende si le meurtre est commis pendant l'accomplissement d'un enlèvement.
+
+La peine est majorée de 25 ans de détention et de 7 500 $ d'amende si le meurtre est commis dans le cadre d'un abus de pouvoir.
+
+La peine est majorée de 30 ans de détention et de 10 000 $ d'amende si la victime est un magistrat, un agent des forces de l'ordre ou toute autre personne représentant la justice ou la loi dans l'exercice de ses fonctions.
+
+La peine est majorée de 30 ans de détention et de 12 500 $ d'amende si le meurtre est commis dans le cadre d'un acte de terrorisme. La peine de mort peut également être prononcée par la juridiction compétente.
+
+Article 202 - Meurtre au second degré (Homicide volontaire)
+
+202-1 Définition : Le meurtre au second degré est défini comme l’acte de tuer un être humain sans préméditation.
+
+202-2 Peine : Le meurtre au second degré est puni de 50 ans de détention en prison fédérale et d'une amende de 15 000 $.
+
+Article 203 - Homicide involontaire
+
+203-1 Définition : L’homicide involontaire est commis lorsqu'une personne cause la mort d’autrui par maladresse, imprudence, inattention, négligence ou manquement à une obligation de prudence ou de sécurité imposée par la loi ou le règlement.
+
+203-2 Peine : L'homicide involontaire est puni de 20 ans de détention et d'une amende de 5 000 $.
+
+Article 204 - Mise en danger de la vie d’autrui
+
+204-1 Définition : La mise en danger de la vie d’autrui consiste à exposer directement autrui à un risque immédiat de mort ou de blessure grave par la violation manifestement délibérée d'une obligation particulière de prudence ou de sécurité imposée par la loi ou le règlement.
+
+204-2 Peine : La mise en danger de la vie d'autrui est punie de 5 ans de détention et d'une amende de 750 $.
+
+Article 205 - Provocation au suicide
+
+205-1 Définition : La provocation au suicide se définit comme le fait de provoquer, d’aider, d’inciter ou d’assister une personne à se donner la mort.
+
+205-2 Peine : La provocation au suicide est punie de 5 ans de détention et d'une amende de 750 $.
+
+205-2-1 Circonstances aggravantes :
+
+La peine est majorée de 25 ans de détention et de 12 500 $ d'amende lorsque la provocation, l'aide, l'incitation ou l'assistance entraîne la mort de la victime.
+
+Section B : Blessures
+
+Article 206 - Coups et blessures
+
+206-1 Définition : Les coups et blessures volontaires sont les violences physiques infligées intentionnellement à une victime, notamment par des coups, l’usage d’un objet ou tout autre moyen susceptible de porter atteinte à son intégrité physique.
+
+206-2 Peine : Les coups et blessures sans lésion manifeste sont punis d'une amende de 200 $.
+
+206-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 500 $ d'amende si la victime subit un traumatisme ou une blessure persistante au-delà de 8 jours.
+
+La peine est majorée de 16 ans de détention et de 2 000 $ d'amende si la victime subit des mutilations ou des infirmités permanentes.
+
+La peine est majorée de 24 ans de détention et de 5 000 $ d'amende si la victime décède sans intention de donner la mort.
+
+Article 207 - Séquestration
+
+207-1 Définition : La séquestration est l’infraction consistant à priver illégalement une personne de sa liberté de déplacement, avec ou sans l’usage de menace, intimidation ou force.
+
+207-2 Peine : La séquestration est punie de 15 ans de détention et d'une amende de 3 500 $.
+
+207-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si le séquestreur est armé.
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si la séquestration est commise afin de faciliter un vol.
+
+La peine est majorée de 7 ans de détention et de 1 250 $ d'amende si la victime subit une blessure corporelle.
+
+La peine est majorée de 10 ans de détention et de 1 500 $ d'amende si la séquestration est commise afin de faciliter un crime.
+
+La peine est majorée de 10 ans de détention et de 1 500 $ d'amende si la séquestration est commise afin d'interférer avec une fonction gouvernementale ou politique.
+
+La peine est majorée de 10 ans de détention et de 1 500 $ d'amende si la séquestration est commise dans le but de terroriser la victime.
+
+La peine est majorée de 15 ans de détention et de 2 500 $ d'amende si la victime subit des blessures graves.
+
+Article 208 - Kidnapping
+
+208-1 Définition : Le kidnapping consiste à capturer, transporter, déplacer ou retenir une personne contre sa volonté, par la force, la menace, la contrainte, la fraude ou la tromperie, en vue de la priver de sa liberté ou de l'éloigner de son lieu de résidence, de travail ou de toute autre localisation où elle se trouvait légitimement.
+
+208-2 Peine : Le kidnapping est puni de 20 ans de détention et d'une amende de 3 000 $.
+
+208-2-1 Circonstances aggravantes :
+
+La peine est majorée de 10 ans de détention et de 2 500 $ d'amende si l'enlèvement est réalisé dans le but d'obtenir une rançon, une contrepartie financière ou un avantage quelconque.
+
+La peine est majorée de 15 ans de détention et de 4 000 $ d'amende si l'enlèvement est commis à l'encontre d'un fonctionnaire public, d'un élu ou d'un membre des forces de l'ordre dans l'exercice de ses fonctions.
+
+La peine est majorée de 20 ans de détention et de 5 000 $ d'amende si l'enlèvement est commis à l'encontre d'un mineur.
+
+La peine est majorée de 25 ans de détention et de 6 000 $ d'amende si l'enlèvement est accompagné de violences graves.
+
+La peine est majorée de 30 ans de détention et de 7 500 $ d'amende si l'enlèvement est accompagné d'actes de torture.
+
+La peine est majorée de 50 ans de détention et de 12 500 $ d'amende si l'enlèvement entraîne la mort de la victime. La réclusion à perpétuité peut également être prononcée.
+
+Article 209 - Torture
+
+209-1 Définition : La torture inclut tout acte infligeant intentionnellement une douleur ou des souffrances aiguës physiques ou mentales à une personne.
+
+209-2 Peine : L'acte de torture est puni de 15 ans de détention et d'une amende de 5 000 $.
+
+209-2-1 Circonstances aggravantes :
+
+La peine est majorée de 20 ans de détention et de 6 250 $ d'amende lorsque les actes de torture présentent une gravité extrême en raison de leur durée, de leur répétition ou des séquelles irréversibles causées à la victime.
+
+La peine est majorée de 35 ans de détention et de 12 500 $ d'amende lorsque les actes de torture entraînent la mort de la victime. La peine de mort peut également être prononcée par la juridiction compétente.
+
+Article 210- Vol d'organe
+
+210-1 Définition : Le vol d'organe est défini comme l'extraction non consentie d'un organe, d'un tissu ou d'une partie du corps d'une personne vivante ou décédée.
+
+210-2 Peine : Le vol d'organe est puni de 10 ans de détention et d'une amende de 12 500 $.
+
+210-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 6 000 $ d'amende si la victime est une personne âgée ou une personne en situation de handicap.
+
+La peine est majorée de 10 ans de détention et de 10 000 $ d'amende si la victime est mineure.
+
+La peine est majorée de 15 ans de détention et de 12 500 $ d'amende si l'extraction entraîne des blessures graves.
+
+La peine est majorée de 30 ans de détention et de 30 000 $ d'amende si l'extraction entraîne la mort de la victime.
+
+Article 211 - Trafic d'organe
+
+211-1 Définition : Le trafic d'organe est défini comme toute activité visant à acheter, vendre, échanger, transporter ou faciliter la transplantation d'organes humains obtenus illégalement.
+
+211-2 Peine : Le trafic d'organe est puni de 15 ans de détention et d'une amende de 25 000 $.
+
+211-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 12 500 $ d'amende si le trafic implique une personne âgée, une personne en situation de handicap ou toute autre personne particulièrement vulnérable.
+
+La peine est majorée de 10 ans de détention et de 30 000 $ d'amende si le trafic implique un ou plusieurs mineurs.
+
+211-3 Obligations des professionnels de santé : Les professionnels de santé doivent signaler aux autorités toute suspicion de trafic d'organes. Le non-respect de cette obligation est puni de 5 ans de détention, 20 000 $ d'amende, et d'une interdiction d'exercer pouvant aller jusqu'à 10 ans.
+
+Article 212 - Harcèlement
+
+212-1 Définition : Le harcèlement inclut tout comportement répété visant à troubler la tranquillité, à intimider, à menacer, ou à porter atteinte à la dignité d’une personne, qu’il soit verbal, non verbal, physique ou psychologique. Ce comportement peut se manifester par des communications insistantes, des surveillances, des gestes déplacés, des propos menaçants ou diffamatoires, ou tout autre comportement intrusif et oppressif.
+
+212-2 Peine : Le harcèlement est puni de 5 ans de détention et d'une amende de 750 $.
+
+212-2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si le harcèlement est commis par une personne en position d'autorité ou de confiance sur la victime.
+
+La peine est majorée de 4 ans de détention et de 1 250 $ d'amende si le harcèlement est commis à l'encontre d'un mineur, d'une personne âgée, d'une personne en situation de handicap ou de toute autre personne particulièrement vulnérable.
+
+La peine est majorée de 5 ans de détention et de 2 000 $ d'amende si le harcèlement entraîne des conséquences graves pour la santé physique ou mentale de la victime.
+
+Partie III : Atteintes à l’ordre
+
+Section A : Autorité
+
+Article 301 - Refus d’obtempérer
+
+301-1 Définition : Le refus d’obtempérer est constitué par le fait de ne pas respecter une injonction d’une personne dépositaire de l’autorité publique, à condition que l’ordre donné soit légal.
+
+301-2 Peine : Le refus d'obtempérer est puni de 5 ans de détention et d'une amende de 750 $.
+
+301-2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si le refus d'obtempérer cause une dégradation grave du domaine public.
+
+La peine est majorée de 5 ans de détention et de 1 500 $ d'amende si le refus d'obtempérer met directement en danger la vie d'une ou de plusieurs personnes.
+
+Article 302 - Délit de fuite
+
+302-1 Définition : Le délit de fuite est défini comme le fait, pour toute personne impliquée dans une infraction ou un accident de la route, de quitter les lieux pour échapper à ses responsabilités légales.
+
+302-2 Peine : Le délit de fuite est puni de 5 ans de détention et d'une amende de 1 000 $.
+
+302-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 1 250 $ d'amende si le délit de fuite entraîne des blessures graves.
+
+La peine est majorée de 15 ans de détention et de 4 000 $ d'amende si le délit de fuite entraîne la mort d'une personne.
+
+Article 303 - Entrave aux mesures d'assistance et omission de porter secours
+
+303-1 Définition : Constitue une entrave aux mesures d'assistance le fait d’entraver volontairement l'arrivée de secours ou de ne pas porter assistance à une personne en péril imminent.
+
+303-2 Peine : L'entrave aux mesures d'assistance et l'omission de porter secours sont punies d'une amende de 500$.
+
+303-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si l'entrave aux mesures d'assistance est commise sous la menace d'une arme.
+
+La peine est majorée de 15 ans de détention et de 2 500 $ d'amende si l'entrave aux mesures d'assistance ou l'omission de porter secours entraîne la mort de la victime.
+
+Article 304 - Fausse alerte
+
+304-1 Définition : La fausse alerte est définie comme le fait de frauduleusement signaler une situation d'urgence ou de danger inexistant, entraînant une mobilisation inutile des services d'urgence.
+
+304-2 Peine : La fausse alerte est punie d'une amende de 400$.
+
+304-2-1 Circonstances aggravantes :
+
+La peine est majorée de 400 $ d'amende si la fausse alerte met concrètement en danger la sécurité d'autrui.
+
+La peine est majorée de 2 ans de détention et de 750$ d'amende si la fausse alerte entraîne des blessures.
+
+Article 305 - Refus d’identification
+
+305-1 Définition : Le refus d’identification est constitué par le fait de refuser de s'identifier à un représentant des forces de l'ordre lors d'un contrôle légal, en particulier lorsque la personne est au volant d'un véhicule motorisé, circule la nuit dans un lieu public, ou est soupçonnée d'avoir commis un délit ou un crime.
+
+305-2 Peine : Le refus d'identification est puni d'une amende de 150 $.
+
+305-2-1 Circonstances aggravantes :
+
+La peine est majorée de 100 $ d'amende si le refus d'identification est accompagné d'un comportement menaçant.
+
+La peine est majorée de 1 an de détention et de 250 $ d'amende si le refus d'identification entrave ou compromet une enquête en cours.
+
+Section B : Voie publique
+
+Article 306 - Dissimulation du visage dans l’espace public
+
+306-1 Définition : Il est interdit de porter une tenue destinée à dissimuler son visage dans l'espace public, à l'exception des cas liés à la sécurité, aux soins médicaux ou aux obligations professionnelles.
+
+306-2 Peine : La dissimulation du visage dans l'espace public est punie d'une amende de 150$.
+
+306-2-1 Circonstances aggravantes :
+
+La peine est majorée de 1 an de détention et de 250 $ d'amende si la dissimulation du visage est utilisée afin de préparer, faciliter ou commettre une infraction.
+
+Article 307 - Manifestation illicite
+
+307-1 Définition : Constitue une manifestation illicite toute participation ou organisation de manifestation sur la voie publique sans déclaration préalable ou en violation des conditions fixées par la loi.
+
+307-2 Peine : L'organisation ou la participation à une manifestation illicite est punie de 2 ans de détention et d'une amende de 1 000 $.
+
+307-2-1 Circonstances aggravantes :
+
+La peine est majorée de 1 an de détention et de 400 $ d'amende si la manifestation illicite menace gravement l'ordre public.
+
+La peine est majorée de 2 ans de détention et de 750 $ d'amende si la manifestation illicite entraîne des dégradations.
+
+La peine est majorée de 3 ans de détention et de 1 250 $ d'amende si la manifestation illicite entraîne des violences contre des personnes.
+
+Article 308 - Trouble à l'ordre public
+
+308-1 Définition : Le trouble à l'ordre public est défini comme toute action portant atteinte à la tranquillité publique, que ce soit par des actes, des paroles déplacées ou des nuisances, incluant les regroupements lors de manifestations illégales ou d'émeutes.
+
+308-2 Peine : Le trouble à l'ordre public est puni d'1 an de détention et d'une amende de 250$.
+
+308-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 250 $ d'amende si le trouble à l'ordre public est commis de manière concertée et accompagné de coups.
+
+La peine est majorée de 3 ans de détention et de 500 $ d'amende si le trouble à l'ordre public est commis de manière concertée et accompagné de violences graves.
+
+La peine est majorée de 4 ans de détention et de 500 $ d'amende si le trouble à l'ordre public est commis de manière concertée et accompagné de destructions.
+
+Article 309 - Participation à une fusillade
+
+309-1 Définition : La participation à une fusillade consiste à prendre part activement ou intentionnellement à un échange de coups de feu mettant en danger la vie ou l'intégrité physique d'autrui.
+
+309-2 Peine : La participation à une fusillade est punie de 10 ans de détention et d'une amende de 1 500 $.
+
+309-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 2 000 $ d'amende si la fusillade a lieu dans un espace public particulièrement fréquenté.
+
+La peine est majorée de 10 ans de détention et de 2 500 $ d'amende si la fusillade a lieu dans une école, un établissement accueillant habituellement des mineurs ou un lieu de culte.
+
+Article 310 - Violation des lois de l’immigration
+
+310-1 Définition : La violation des lois de l'immigration inclut l’entrée, le séjour ou le travail sur le territoire sans autorisations légales, ou en violation des conditions imposées par les autorités compétentes.
+
+310-2 Peine :
+
+310-2-1 Entrée illégale : L'entrée illégale sur le territoire est passible d'une peine d'emprisonnement allant jusqu'à 6 mois et d'une amende pouvant atteindre 750$.
+
+310-2-2 Séjour illégal : Le séjour sans titre de séjour valide est passible d'une peine d'emprisonnement allant jusqu'à 1 an et d'une amende pouvant atteindre 1250 $.
+
+310-2-3 Trafic d'êtres humains et aide à l'immigration illégale : Toute personne qui facilite, organise ou participe au transport illégal de personnes à travers les frontières est passible d'une peine d'emprisonnement allant jusqu'à 10 ans et d'une amende pouvant atteindre 15 000 $.
+
+Section C : Justice
+
+Article 311 - Outrage à la justice
+
+311-1 Définition : Constitue un outrage à la justice les gestes, menaces, écrits ou images de toute nature, adressés à une personne dépositaire de l'autorité publique dans l'exercice ou à l'occasion de ses missions, de nature à porter atteinte à sa dignité ou au respect dû à sa fonction.
+
+311-2 Peine : L'outrage à la justice est puni d'1 an de détention et d'une amende de 2500 $.
+
+311-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 750 $ d'amende si l'outrage est commis publiquement ou diffusé par un moyen de communication accessible au public.
+
+La peine est majorée de 4 ans de détention et de 1500 $ d'amende si l'outrage est accompagné de violences.
+
+Article 312 - Parjure
+
+312-1 Définition : Le parjure est le fait de fournir un témoignage mensonger sous serment devant une juridiction.
+
+312-2 Peine : Le parjure est puni de 5 ans de détention et d'une amende de 10000 $.
+
+312-2-1 Exceptions : Le silence ou la déclaration de non-culpabilité par un témoin ou accusé en état d'arrestation ne peut être considéré comme parjure.
+
+Article 313 - Évasion
+
+313-1 Définition : L’évasion est définie comme le fait, pour un détenu, de se soustraire à la garde à laquelle il est soumis.
+
+313-2 Peine : L'évasion est punie de 10 ans de détention et d'une amende de 4000 $.
+
+313-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si l'évasion est réalisée par effraction.
+
+La peine est majorée de 7 ans de détention et de 2000 $ d'amende si l'évasion est facilitée par un acte de corruption.
+
+La peine est majorée de 10 ans de détention et de 2500 $ d'amende si l'évasion est réalisée par violence ou menace de violence.
+
+Article 314 - Obstruction à la justice
+
+314-1 Définition : L’obstruction à la justice consiste à receler, cacher, modifier ou détruire une preuve ou un individu dans le cadre d'une enquête ou d'un jugement.
+
+314-2 Peine : L'obstruction à la justice est punie de 10 ans de détention et d'une amende de 4000 $.
+
+314-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si l'obstruction est commise afin d'aider une personne recherchée à échapper aux autorités.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'obstruction compromet gravement une enquête, une procédure judiciaire ou la conservation de preuves.
+
+Article 315 - Entrave à une opération de police
+
+315-1 Définition : L'entrave à une opération de police consiste à gêner, empêcher, retarder ou compromettre volontairement l'action des forces de l'ordre dans l'exercice de leurs fonctions, notamment lors d'un contrôle, d'une arrestation, d'une enquête, d'une perquisition, d'une intervention d'urgence ou de la sécurisation d'une scène.
+
+315-2 Peine : L'entrave à une opération de police est punie de 5 ans de détention et d'une amende de 1250 $.
+
+315-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 400 $ d'amende si l'entrave est commise en réunion ou avec la participation de plusieurs personnes.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'entrave est accompagnée de menaces ou d'intimidations à l'encontre des forces de l'ordre.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'entrave est accompagnée de violences à l'encontre des forces de l'ordre.
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si l'entrave permet ou vise à permettre la fuite d'un suspect ou l'évasion d'une personne légalement détenue.
+
+La peine est majorée de 4 ans de détention et de 750 $ d'amende si l'entrave compromet gravement une enquête, une arrestation ou la préservation de preuves.
+
+Article 316 - Recel
+
+316-1 Définition : Le recel consiste à détenir, dissimuler, transporter, utiliser, vendre, transmettre ou bénéficier sciemment d'un bien, d'une somme d'argent ou de tout autre objet provenant d'un crime ou d'un délit.
+
+316-2 Peine : Le recel est puni de 5 ans de détention et d'une amende de 1000 $.
+
+316-2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si le recel est commis dans le cadre d'une activité habituelle ou organisée.
+
+La peine est majorée de 4 ans de détention et de 1000 $ d'amende si le recel est réalisé au profit d'une organisation criminelle.
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si le recel porte sur des armes, des explosifs ou des matériels dangereux.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si le recel porte sur des biens appartenant à l'État, aux forces de l'ordre ou aux services d'urgence.
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si le recel porte sur le produit direct d'un crime.
+
+Section D : Atteinte à l’honneur
+
+Article 317 - Usurpation d'identité
+
+317-1 Définition : L'usurpation d'identité consiste à utiliser l'identité d'un tiers ou à faire usage de données permettant d'identifier une personne en vue de troubler sa tranquillité ou de porter atteinte à son honneur ou à sa considération.
+
+317-2 Peine : L'usurpation d'identité est punie de 5 ans de détention et d'une amende de 500 $.
+
+317-2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'identité usurpée est utilisée afin de commettre un délit.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'identité usurpée est utilisée afin de commettre un crime.
+
+Article 318 - Usurpation de fonction
+
+318-1 Définition : L'usurpation de fonction consiste à se présenter, agir ou se faire passer volontairement pour une personne investie d'une fonction publique, d'une mission de service public ou d'une profession réglementée, sans en avoir la qualité, les pouvoirs ou l'autorisation légale.
+
+318-2 Peine : L'usurpation de fonction est punie de 5 ans de détention et d'une amende de 1250 $.
+
+318-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 400 $ d'amende si l'usurpation est commise au moyen d'un uniforme, d'un insigne, d'un badge, d'un véhicule ou d'un équipement officiel.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'usurpation est réalisée afin d'obtenir un avantage financier, matériel ou personnel.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'usurpation porte atteinte aux droits ou à la liberté d'une personne.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'auteur se fait passer pour un membre des forces de l'ordre, de la justice, des services de secours ou d'une autorité gouvernementale.
+
+Article 319 - Faux et usage de faux
+
+319 -1 Définition : Constitue un faux, toute altération frauduleuse de la vérité par quelque moyen que ce soit, dans un écrit ou tout autre support d'expression de la pensée, ayant pour effet d'établir la preuve d'un droit ou d'un fait ayant des conséquences juridiques.
+
+319 -2 Peine : Le faux et usage de faux est puni de 5 ans de détention et d'une amende de 1500 $.
+
+319 -2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si le faux est commis afin d'obtenir un avantage financier, matériel ou juridique significatif.
+
+La peine est majorée de 5 ans de détention et de 1250$ d'amende si le faux est commis dans l'exercice ou sous couvert d'une fonction publique.
+
+Article 320 - La corruption
+
+320 -1 Définition : La corruption consiste à proposer ou accepter, directement ou indirectement, des avantages quelconques en échange de l’accomplissement ou de l’abstention d’un acte dans le cadre d’une fonction publique ou d’un mandat électif.
+
+320 -2 Peine : La corruption est punie de 10 ans de détention et d'une amende de 5000 $.
+
+320 -2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si la corruption porte sur des informations couvertes par le secret d'une enquête ou d'une procédure judiciaire.
+
+La peine est majorée de 10 ans de détention et de 4000$ d'amende si la corruption implique un haut responsable public, judiciaire ou gouvernemental.
+
+Article 321- Atteintes à la liberté individuelle (abus de pouvoir)
+
+321-1 Définition : L’abus de pouvoir est le fait, par une personne représentant la loi ou la justice, d’ordonner ou d’accomplir arbitrairement un acte attentatoire à la liberté individuelle, dans l’exercice de ses fonctions.
+
+322-2 Peine : L'abus de pouvoir est puni de 5 ans de détention et d'une amende de 1250 $.
+
+321-2-1 Circonstances aggravantes :
+
+La peine est majorée de 10 ans de détention et de 2500 $ d'amende si l'abus de pouvoir cause un préjudice grave à la victime.
+
+Article 322 - Atteinte au secret professionnel
+
+322-1 Définition : L’atteinte au secret professionnel est la révélation, par une personne dépositaire d’une information à caractère secret en raison de sa profession ou de sa fonction, de cette information à des tiers non autorisés.
+
+322-2 Peine : L'atteinte au secret professionnel est punie de 2 ans de détention et d'une amende de 1250 $.
+
+322-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 2500 $ d'amende si la divulgation entraîne des conséquences graves pour les parties concernées.
+
+Article 323 - Exercice illégal du droit
+
+323-1 Définition : Constitue un exercice illégal du droit le fait, pour toute personne n’étant pas avocat inscrit au Barreau de San Andreas, d’assister ou représenter des parties devant les juridictions et organismes juridictionnels ou disciplinaires.
+
+323-2 Peine : L'exercice illégal du droit est puni de 2 ans de détention et d'une amende de 5000 $.
+
+323-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 7500 $ d'amende si l'exercice illégal du droit cause un préjudice significatif aux parties représentées.
+
+Article 324 - Diffamation
+
+324-1 Définition : La diffamation est définie comme toute allégation ou imputation d’un fait qui porte atteinte à l'honneur ou à la considération d'une personne, formulée ou diffusée publiquement ou par tout moyen de communication. Cette imputation doit être précise, identifiable, et de nature à porter atteinte à la réputation de la victime.
+
+324-2 Peine : La diffamation est punie de 2 ans de détention et d'une amende de 750 $.
+
+324-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 500 $ d'amende si la diffamation est diffusée par voie de presse, sur un réseau social ou par tout autre média de masse.
+
+La peine est majorée de 2 ans de détention et de 500 $ d'amende si la diffamation vise un fonctionnaire public, un élu ou une personne exerçant une fonction publique en raison de ses fonctions.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si la diffamation est motivée par l'origine, la race, l'ethnie, la religion, le sexe, le handicap ou l'orientation sexuelle de la victime.
+
+Article 325 - Menace
+
+325-1 Définition : La menace est définie comme le fait de communiquer à autrui une intention de causer un dommage illégal, soit à sa personne, soit à ses biens, de manière à susciter une crainte légitime de la réalisation de ce dommage. La menace peut être formulée verbalement, par écrit, par geste, ou par tout autre moyen de communication.
+
+325-2 Peine : La menace est punie de 3 ans de détention et d'une amende de 1000 $.
+
+325-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 750 $ d'amende si la menace est formulée à l'encontre d'un fonctionnaire public, d'un élu ou de toute personne exerçant une fonction publique dans l'exercice de ses fonctions.
+
+La peine est majorée de 3 ans de détention et de 1250 $ d'amende si la menace est accompagnée d'un ordre ou d'une condition visant à contraindre la victime à accomplir ou à ne pas accomplir un acte déterminé.
+
+La peine est majorée de 3 ans de détention et de 1250 $ d'amende si la menace vise un groupe de personnes en raison de leur origine, de leur race, de leur religion, de leur sexe, de leur handicap ou de leur orientation sexuelle.
+
+La peine est majorée de 5 ans de détention et de 2500 $ d'amende si la menace contient l'intention explicite de donner la mort ou fait craindre une atteinte imminente à la vie de la victime.
+
+Partie IV : Atteintes aux biens
+
+Section A : Vol
+
+Article 401 - Le vol
+
+401-1 Définition : Le vol est défini comme la soustraction frauduleuse de la chose d’autrui, avec l’intention de se l’approprier sans le consentement du propriétaire.
+
+401-2 Peine : Le vol est puni de 5 ans de détention et d'une amende de 500 $.
+
+401-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 400 $ d'amende si le vol est commis par plusieurs personnes agissant ensemble en qualité d'auteur ou de complice, sans constituer une bande organisée.
+
+La peine est majorée de 10 ans de détention et de 1000 $ d'amende si le vol est commis par une personne chargée de représenter la loi ou la justice, en abusant de ses fonctions.
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si le vol est accompagné de destructions, de dégradations ou de détériorations des biens volés ou d'autres biens.
+
+Article 402 - Possession non autorisée d'équipement gouvernemental
+
+402-1 Définition : La possession non autorisée d'équipement gouvernemental consiste à détenir, transporter, utiliser, dissimuler ou conserver sans autorisation légitime un équipement, un uniforme, un badge, une arme, un document officiel, un moyen de communication ou tout autre matériel réservé à l'usage exclusif des administrations publiques, des forces de l'ordre, des services de secours, des forces armées ou de toute autre autorité gouvernementale.
+
+402-2 Peine : La possession non autorisée d'équipement gouvernemental est punie de 5 ans de détention et d'une amende de 1750 $.
+
+402-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 400 $ d'amende si l'infraction est commise par plusieurs personnes agissant de concert.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'équipement détenu est un badge, une carte professionnelle, un uniforme ou tout autre élément permettant de se faire passer pour un agent public.
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'équipement est détenu afin de faciliter la commission d'un délit.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'équipement est détenu afin de faciliter la commission d'un crime.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'infraction porte sur une arme de service, des munitions ou un équipement tactique.
+
+La peine est majorée de 7 ans de détention et de 2000 $ d'amende si l'infraction porte sur du matériel classifié, confidentiel ou particulièrement sensible.
+
+Article 403 - Le braquage
+
+403-1 Définition : Le braquage est le fait de dérober un bien, de l'argent ou des informations confidentielles en utilisant la force, l'intimidation, ou la menace d'une arme, dans des lieux tels que les banques, convois de fonds ou commerces.
+
+403-2 Peine : Le braquage est puni de 5 ans de détention et d'une amende de 150$.
+
+403-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 100$ d'amende si le braquage vise un distributeur automatique de billets (ATM).
+
+La peine est majorée de 5 ans de détention et de 200 $ d'amende si le braquage vise une supérette ou un commerce de proximité.
+
+La peine est majorée de 10 ans de détention et de 2850 $ d'amende si le braquage vise une agence bancaire Fleeca.
+
+La peine est majorée de 15 ans de détention et de 4000 $ d'amende si le braquage vise un fourgon blindé de transport de fonds, notamment un fourgon Brinks.
+
+La peine est majorée de 20 ans de détention et de 4850 $ d'amende si le braquage vise une bijouterie.
+
+La peine est majorée de 20 ans de détention et de 29850 $ d'amende si le braquage vise la Pacific Bank.
+
+La peine est majorée de 10 ans de détention et de 2500 $ d'amende si le braquage entraîne des blessures graves.
+
+La peine est majorée de 30 ans de détention et de 7500 $ d'amende si le braquage entraîne la mort d'une personne.
+
+Article 404 - L’extorsion
+
+404 -1 Définition : L’extorsion consiste à obtenir des biens, des services, des avantages ou des immunités en exerçant une pression ou en utilisant la coercition sur une autre personne.
+
+404 -2 Peine : L'extorsion est punie de 10 ans de détention et d'une amende de 1250 $.
+
+404 -2-1 Circonstances aggravantes :
+
+La peine est majorée de 3 ans de détention et de 750 $ d'amende si l'extorsion vise un mineur, une personne âgée, une personne en situation de handicap ou toute autre personne particulièrement vulnérable.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si l'extorsion est accompagnée de violences physiques.
+
+Article 405 - L’escroquerie
+
+405-1 Définition : L'escroquerie est le fait, par des manœuvres frauduleuses, de tromper une personne et de la pousser à remettre des fonds, des valeurs ou des biens quelconques, ou à fournir un service, au détriment de celle-ci ou d'un tiers.
+
+405-2 Peine : L'escroquerie est punie de 10 ans de détention et d'une amende de 750 $.
+
+405-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si l'escroquerie porte sur des biens, des fonds ou des services d'une valeur particulièrement élevée.
+
+La peine est majorée de 10 ans de détention et de 1500 $ d'amende si l'escroquerie est préparée ou commise au profit d'une organisation criminelle.
+
+Section B : Propriété
+
+Article 406 - Dégradation
+
+406-1 Définition : La dégradation ou détérioration d'un bien appartenant à autrui est définie comme tout acte volontaire qui endommage ou détruit un bien, qu'il soit privé ou public.
+
+406-2 Peine : La dégradation est punie d'une amende de 400 $.
+
+406-2-1 Circonstances aggravantes :
+
+La peine est majorée de 400 $ d'amende si la dégradation est commise avec l'intention de nuire gravement au propriétaire ou à l'occupant du bien.
+
+La peine est majorée de 2 ans de détention et de 750$ d'amende si le bien est entièrement détruit ou rendu définitivement inutilisable.
+
+Article 407 - Incendie criminel (ARSON)
+
+407-1 Définition : L'incendie criminel consiste à provoquer volontairement un incendie, une explosion ou tout autre sinistre susceptible de détruire, dégrader ou endommager un bien immobilier, un véhicule, une infrastructure, un terrain ou tout autre bien appartenant à autrui ou à l'État
+
+407-2 Peine : L'incendie criminel est puni de 15 ans de détention et d'une amende de 3500 $
+
+407-2-1 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 1500 $ d'amende si l'incendie est commis afin de dissimuler un autre délit ou crime.
+
+La peine est majorée de 10 ans de détention et de 2500 $ d'amende si l'incendie est commis au profit d'une organisation criminelle.
+
+La peine est majorée de 10 ans de détention et de 4000 $ d'amende si l'incendie vise un bâtiment public, gouvernemental ou une infrastructure critique.
+
+La peine est majorée de 15 ans de détention et de 4000 $ d'amende si l'incendie est commis dans un bâtiment occupé ou susceptible d'être occupé.
+
+La peine est majorée de 15 ans de détention et de 5000 $ d'amende si l'incendie met directement en danger la vie d'une ou de plusieurs personnes.
+
+La peine est majorée de 25 ans de détention et de 6000 $ d'amende si l'incendie entraîne des blessures graves.
+
+La peine est majorée de 50 ans de détention et de 12500 $ d'amende si l'incendie entraîne la mort d'une personne. La réclusion à perpétuité peut également être prononcée.
+
+La peine est majorée de 50 ans de détention et de 25000 $ d'amende si l'incendie est commis au profit d'une organisation terroriste ou dans un but terroriste. La peine de mort peut également être prononcée.
+
+Article 408 - Effraction
+
+408-1 Définition : L’effraction est le forcement, la dégradation ou la destruction de dispositifs de fermeture ou de clôture, ou l’usage de fausses clés, de clés indûment obtenues, ou de tout instrument permettant l’accès illégal à une propriété.
+
+408-2 Peine : L'effraction est punie d'une amende de 400 $.
+
+408-2-1 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 400 $ d'amende si l'effraction cause des dégradations importantes.
+
+La peine est majorée de 5 ans de détention et de 400 $ d'amende si l'effraction est suivie d'un vol.
+
+La peine est majorée de 7 ans de détention et de 1250 $ d'amende si l'effraction entraîne des blessures au propriétaire, à l'occupant ou à une autre personne présente.
+
+La peine est majorée de 10 ans de détention et de 1500 $ d'amende si l'effraction est commise afin de réaliser un braquage.
+
+Article 409 - Violation de propriété privée
+
+409-1 Définition : La violation de propriété privée est constituée par le fait d'entrer ou de demeurer volontairement sur une propriété privée sans le consentement du propriétaire ou de l'occupant légal, ou après avoir été expressément interdit d'y accéder.
+
+409-2 Peine : La violation de propriété privée est punie d'une peine d'emprisonnement pouvant aller jusqu'à 6 mois et d'une amende pouvant atteindre 750 $.
+
+409-2-1 Circonstances aggravantes :
+
+La peine est majorée de 6 mois de détention et de 400 $ d'amende si la violation de propriété privée est commise avec l'intention de causer des dommages.
+
+La peine est majorée de 1 an de détention et de 750 $ d'amende si la violation de propriété privée est commise afin de préparer ou de commettre une autre infraction.
+
+Partie V : Atteintes à la Nation
+
+Section A : Trahison
+
+Article 501 - Privation des libertés
+
+501-1 Définition : La privation des libertés consiste à restreindre ou abolir les droits fondamentaux d'individus ou de groupes par des moyens illégaux, tels que la censure, l’arrestation arbitraire ou l'interdiction de manifestations pacifiques.
+
+501-2 Peine : La privatisation des libertés est punie de 25 ans de détention et d'une amende de 25000 $.
+
+501-2-1 Circonstances aggravantes :
+
+La peine est majorée de 15 ans de détention et de 12500 $ d'amende si l'acte est commis afin de réprimer une opposition politique.
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si l'acte est commis afin de maintenir ou d'établir un pouvoir illégitime.
+
+Article 502 - Séparatisme
+
+502-1 Définition : Le séparatisme est la volonté d'un groupe d'individus ou d'une entité territoriale de se détacher politiquement et administrativement d'une collectivité à laquelle ils appartiennent, par des moyens non constitutionnels.
+
+502-2 Peine : Le séparatisme est puni de 100 ans de détention et d'une amende de 62500 $ lorsqu'il concerne des civils.
+
+502-2-1 Circonstances aggravantes :
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si l'auteur est le dirigeant ou le responsable d'une ville, d'un comté ou d'un État.
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si la tentative de séparation est imposée par la force.
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si les faits menacent directement l'intégrité territoriale nationale.
+
+Lorsque ces trois circonstances sont réunies, la peine de mort peut être prononcée par la juridiction compétente.
+
+Article 503 - Coup d'État
+
+503-1 Définition : Un coup d'État est la prise de pouvoir dans une ville, un comté ou un État par une minorité en utilisant des moyens non constitutionnels, imposée par surprise et recourant à la force.
+
+503-2 Peine : Le coup d'État est puni de 100 ans de détention et d'une amende de 125000 $.
+
+503-2-1 Circonstances aggravantes :
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si le coup d'État provoque une déstabilisation grave et durable de l'ordre public ou des institutions.
+
+La peine est majorée de 50 ans de détention et de 62500 $ d'amende si le coup d'État provoque des pertes humaines importantes. La peine de mort peut également être prononcée.
+
+Partie VI : Grand Banditisme
+
+Section A : Terrorisme
+
+Article 601 - Définition et Sanctions du Terrorisme
+
+601-1 Définition : Est constitutif d’un acte de terrorisme tout acte criminel commis dans le but de troubler gravement l'ordre public par l'intimidation ou la terreur, y compris les atteintes volontaires à la vie, les atteintes à l'intégrité de la personne, l'enlèvement, la séquestration, le détournement de moyens de transport, et les destructions.
+
+601-2 Peine : L'acte de terrorisme est puni de 100 ans de détention et 62500 $ d'amende.
+
+601-3 Circonstances aggravantes :
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si l'acte terroriste vise une école, un établissement de santé, un bâtiment gouvernemental ou une infrastructure critique.
+
+La peine est majorée de 25 ans de détention et de 25000 $ d'amende si l'acte terroriste est commis au moyen d'explosifs, de substances incendiaires, chimiques ou de tout autre moyen susceptible de provoquer des victimes en nombre.
+
+La peine est majorée de 30 ans de détention et de 37500 $ d'amende si l'acte terroriste entraîne des blessures graves sur plusieurs victimes.
+
+La peine est majorée de 50 ans de détention et de 62500 $ d'amende si l'acte terroriste entraîne la mort d'une ou de plusieurs personnes. La peine de mort peut également être prononcée.
+
+Article 602 - Constitution et Sanctions de l'Association de Malfaiteurs
+
+602-1 Définition : Constitue une association de malfaiteurs tout groupement formé ou toute entente établie en vue de la préparation d'une ou de plusieurs infractions, caractérisée par un ou plusieurs faits matériels.
+
+602-2 Peine : L'association de malfaiteurs est punie de 10 ans de détention et 1250 $ d'amende.
+
+602-3 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 750 $ d'amende si le groupement dispose d'une organisation structurée, durable ou hiérarchisée.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si le groupement détient ou utilise des armes, des explosifs ou du matériel dangereux.
+
+La peine est majorée de 10 ans de détention et de 1500 $ d'amende si l'auteur dirige, organise ou finance le groupement.
+
+La peine est majorée de 10 ans de détention et de 2500 $ d'amende si l'association est constituée en vue de préparer un ou plusieurs crimes violents.
+
+Partie VII : Armes
+
+Section A : Droit de Port d'Arme
+
+Article 701 - Réglementation des Armes par Catégorie
+
+701-1 Définition : Est considérée comme arme tout objet conçu pour tuer, blesser ou menacer une personne.
+
+701-2 Catégories :
+
+Catégorie D : Armes en vente libre (gazeuse, couteau, matraque, etc.).
+
+Catégorie C : Armes soumises à déclaration (Flare Gun, Taser, gilet par balle etc.).
+
+Catégorie B : Armes soumises à autorisation du Gouvernement (Revolver, armes de poing, fusils de chasse, fusils à pompe).
+
+Catégorie A : Armes prohibées (armes de guerre, explosifs).
+
+701-3 Peines :
+
+701-3-1 : Acquisition non réglementaire d'armes de catégorie C : 1 ans de détention et 1250 $ d'amende.
+
+701-3-2 : Acquisition non réglementaire d'armes de catégorie B : 2 ans de détention et 2000 $ d'amende.
+
+701-3-3 : Acquisition non réglementaire d'armes de catégorie A : 4 ans de détention et 4000 $ d'amende.
+
+701-4 Restrictions : L'âge légal pour obtenir une arme à feu est de 18 ans. Les armes à feu détenues par des civils sont interdites dans les lieux gouvernementaux, véhicules (pour les armes d'épaule chargées) et écoles.
+
+Section B : Trafic d'Armes
+
+Article 702 - Trafic d'Armes
+
+702-1 Définition : Le trafic d'armes est défini comme toute activité visant à confectionner, vendre, échanger, transporter ou faciliter le transfert d'armes sans les autorisations légales requises ou en dehors des circuits réglementaires.
+
+702-2 Peine : Le trafic d'armes est puni de 5 ans de détention et 10000 $ d'amende.
+
+702-3 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 6000 $ d'amende si le trafic implique une ou plusieurs armes de catégorie B.
+
+La peine est majorée de 5 ans de détention et de 12000 $ d'amende si le trafic implique une ou plusieurs armes de catégorie A.
+
+Section C : Encadrement de la Vente d'Armes
+
+Article 703 - Obligations des Commerçants
+
+703-1 Obligations :
+
+Les vendeurs doivent être enregistrés auprès du Gouvernement et disposer d'une licence renouvelable tous les 3 mois.
+
+Toute transaction doit être consignée dans un registre officiel et déclarée aux autorités dans un délai de 48 heures.
+
+La vente d'armes de catégorie C et B nécessite une vérification stricte de l’identité de l’acheteur et de ses autorisations légales.
+
+703-2 Peine : Le non-respect des obligations peut entraîner la suspension de la licence, une amende allant jusqu'à 10000 $, ainsi que des peines de prison en cas de récidive.
+
+Article 704 - Vente illégale d’une arme à feu
+
+704-1 Définition : Constitue une vente illégale d’arme à feu le fait de vendre, céder ou échanger, à titre onéreux, une arme de catégorie A, B ou C sans respecter les autorisations, déclarations ou procédures légales requises.
+
+La présente infraction s’applique à une cession ponctuelle. Lorsque les faits sont répétés, organisés ou destinés à alimenter un réseau criminel, ils sont qualifiés de trafic d’armes conformément à l’article 702.
+
+704-2 Peine : La vente illégale d’une arme à feu est punie de 2 ans de détention et de 7 500 $ d’amende.
+
+702-3 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 10000 $ d’amende si le trafic implique une ou plusieurs armes de catégorie B.
+
+La peine est majorée de 5 ans de détention et de 20000 $ d’amende si le trafic implique une ou plusieurs armes de catégorie A.
+
+Section D : Exhibition d'une Arme
+
+Article 705 - Exhibition d'une Arme
+
+705-1 Définition : L'exhibition d'une arme consiste à porter de manière visible, afficher, tenir ou exhiber une arme dans un lieu public ou sur la voie publique.
+
+705-2 Peine : Le délit d'exhibition d'arme est puni de 350 $ d'amende.
+
+705-3 Circonstances aggravantes :
+
+La peine est majorée de 1 an de détention et de 500 $ d'amende si l'arme est exhibée dans un lieu particulièrement fréquenté.
+
+La peine est majorée de 2 ans de détention et de 750 $ d'amende si l'arme est exhibée dans un établissement accueillant habituellement des mineurs ou directement en présence de mineurs.
+
+Partie VIII : Stupéfiants
+
+Section A : Les Stupéfiants
+
+Article 801 - Définition et Exceptions
+
+801-1 Définition : Un stupéfiant, aussi appelé drogue illicite, est un psychotrope interdit ou soumis à une réglementation stricte.
+
+801-2 Exceptions : Les pharmaciens sont autorisés à vendre des produits stupéfiants uniquement lorsqu'ils sont distribués sous ordonnance médicale valide.
+
+Section B : Trafic de Drogues Illicites
+
+Article 802 - Vente et Production Illicite de Stupéfiants
+
+802-1 Définition : Le trafic de drogue inclut la vente, la production, l'importation ou l'exportation illicite de stupéfiants.
+
+802-2 Peine : Le trafic de stupéfiants est puni de 20 ans de détention et de 3500 $ d'amende pour l'instigateur. Le revendeur est puni d'une amende de 25 $ par pochon.
+
+802-3 Circonstances aggravantes :
+
+La peine est majorée de 5 ans de détention et de 2500 $ d'amende si le trafic implique ou exploite une personne particulièrement vulnérable.
+
+La peine est majorée de 10 ans de détention et de 4000 $ d'amende si le trafic implique ou exploite un mineur.
+
+La peine est majorée de 5 ans de détention et de 2500 $ d'amende si l'auteur participe à un réseau organisé de trafic. Les biens utilisés ou obtenus dans le cadre du trafic peuvent être confisqués.
+
+La peine est majorée de 10 ans de détention et de 5000 $ d'amende si l'auteur dirige, organise ou finance un réseau de trafic. Les biens utilisés ou obtenus dans le cadre du trafic peuvent être confisqués.
+
+Section C : Possession de Stupéfiants
+
+Article 803 - Possession Illicite de Stupéfiants
+
+803-1 Définition : La possession de stupéfiants inclut le transport, la détention, l'acquisition ou l'emploi de drogues illicites sans autorisation légale.
+
+803-2 Peine : La possession de stupéfiants est punie de 5 ans de détention et 50 $ d'amende par pochon.
+
+803-3 Circonstances aggravantes :
+
+La peine est majorée de 2 ans de détention et de 500 $ d'amende si la possession est constatée dans un lieu public particulièrement sensible.
+
+La peine est majorée de 5 ans de détention et de 1250 $ d'amende si la possession est constatée dans un établissement scolaire ou dans un établissement accueillant habituellement des mineurs.
+
+La peine est majorée de 5 ans de détention et de 1000 $ d'amende si les quantités détenues dépassent les seuils légaux de possession personnelle, sans préjudice d'une éventuelle requalification en trafic de stupéfiants.
+
+La peine est majorée de 10 ans de détention et de 1250 $ d'amende en cas de récidive.
+
+Créé par Thomas | Discord : thomassss
+
+Créé par Thomas | Discord : thomassss
+
+Créé par Thomas | Discord : thomassss

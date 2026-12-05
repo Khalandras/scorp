@@ -1,0 +1,10 @@
+{
+  "id": "certified-full",
+  "labelFr": "Contrat certifié complet",
+  "layout": "full",
+  "showSeal": true,
+  "showHudBand": true,
+  "watermarkIfDraft": true,
+  "blockIds": null,
+  "includeAllClauses": true
+}

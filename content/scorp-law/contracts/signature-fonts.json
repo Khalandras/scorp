@@ -1,0 +1,9 @@
+{
+  "fonts": [
+    { "id": "caveat", "family": "Caveat", "file": "caveat-latin.woff2" },
+    { "id": "dancing-script", "family": "Dancing Script", "file": "dancing-script-latin.woff2" },
+    { "id": "great-vibes", "family": "Great Vibes", "file": "great-vibes-latin.woff2" },
+    { "id": "sacramento", "family": "Sacramento", "file": "sacramento-latin.woff2" },
+    { "id": "marck-script", "family": "Marck Script", "file": "marck-script-latin.woff2" }
+  ]
+}

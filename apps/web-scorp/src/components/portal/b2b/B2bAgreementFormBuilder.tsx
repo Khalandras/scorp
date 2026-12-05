@@ -1,0 +1,897 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { SectorOfferingPreset } from "@/lib/b2b/sector-offerings-catalog";
+import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
+import { B2bCounterpartyPicker } from "@/components/portal/b2b/B2bCounterpartyPicker";
+import { B2bInvitePanel } from "@/components/portal/b2b/B2bInvitePanel";
+import { B2bActivationPanel } from "@/components/portal/b2b/B2bActivationPanel";
+import { B2bDeliverablesPanel } from "@/components/portal/b2b/B2bDeliverablesPanel";
+import { B2bConventionWizardNav } from "@/components/portal/b2b/B2bConventionWizardNav";
+import { B2bNextStepBanner, B2bCabinetRoleOneLiner } from "@/components/portal/b2b/B2bNextStepBanner";
+import { facadePortalB2b } from "@/content/facade";
+import {
+  STATUS_LABELS,
+  WIZARD_STEP_ORDER,
+  canOpenStep,
+  completedSteps,
+  deriveWizardStep,
+  getNextStepMessage,
+  type NextStepAction,
+  type WizardStepId,
+} from "@/lib/b2b/b2b-convention-wizard";
+import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
+import type { B2bOfferingLineType } from "@/lib/b2b/b2b-line-types";
+import type { OrgServiceOfferingApprovalStatus } from "@khalandras/db-scorp";
+
+type SectorOption = { id: string; labelFr: string };
+
+type AgreementPayload = {
+  id: string;
+  status: string;
+  title: string;
+  authorOrgId: string;
+  counterpartyOrgId: string;
+  payerOrgId: string;
+  sectorId: string;
+  params: Record<string, unknown>;
+  selectedOfferings: SelectedOfferingLine[];
+  customArticlesJson?: B2bCustomArticle[];
+  activationMode?: string;
+  cabinetVisaPolicy?: string;
+  cabinetVisaStatus?: string;
+  sheetPageCount?: number | null;
+  authorOrg?: { displayName: string; legalName: string };
+  counterpartyOrg?: { displayName: string; legalName: string };
+  payerOrg?: { displayName: string };
+};
+
+type CatalogOffering = {
+  id: string;
+  label: string;
+  description: string;
+  unitPrice: number;
+  unit: string;
+  approvalStatus: OrgServiceOfferingApprovalStatus;
+  active: boolean;
+};
+
+type B2bActivationMode = "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
+type B2bCabinetVisaPolicy = "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
+
+const SEND_ERRORS: Record<string, string> = {
+  empty_offerings: facadePortalB2b.sendBlockedEmpty,
+  unapproved_line: facadePortalB2b.sendBlockedAdHoc,
+  unapproved_org_offering: facadePortalB2b.sendBlockedUnapproved,
+  activation_mode_required: facadePortalB2b.activationModeRequired,
+};
+
+const ACTIVATION_MODE_OPTIONS: { mode: B2bActivationMode; label: string; desc: string }[] = [
+  {
+    mode: "ASYNC",
+    label: facadePortalB2b.activationAsync,
+    desc: facadePortalB2b.activationModeDescAsync,
+  },
+  {
+    mode: "CO_PRESENT_ATTEST",
+    label: facadePortalB2b.activationCoPresentAttest,
+    desc: facadePortalB2b.activationModeDescAttest,
+  },
+  {
+    mode: "CO_PRESENT_DUAL",
+    label: facadePortalB2b.activationCoPresentDual,
+    desc: facadePortalB2b.activationModeDescDual,
+  },
+];
+
+export function B2bAgreementFormBuilder({
+  agreementId,
+  authorOrgId,
+  authorOrgName,
+  authorDefaultSectorId,
+  sectors,
+  initial,
+}: {
+  agreementId?: string;
+  authorOrgId: string;
+  authorOrgName: string;
+  authorDefaultSectorId?: string | null;
+  sectors: SectorOption[];
+  initial?: AgreementPayload;
+}) {
+  const router = useRouter();
+  const defaultSector =
+    authorDefaultSectorId && sectors.some((s) => s.id === authorDefaultSectorId)
+      ? authorDefaultSectorId
+      : (sectors[0]?.id ?? "");
+
+  const [counterpartyId, setCounterpartyId] = useState(initial?.counterpartyOrgId ?? "");
+  const [payerOrgId, setPayerOrgId] = useState(initial?.payerOrgId ?? authorOrgId);
+  const [sectorId, setSectorId] = useState(initial?.sectorId ?? defaultSector);
+  const [remisePercent, setRemisePercent] = useState(Number(initial?.params?.remisePercent ?? 0));
+  const [dureeMois, setDureeMois] = useState(Number(initial?.params?.dureeMois ?? 12));
+  const [contractDate, setContractDate] = useState(String(initial?.params?.contractDate ?? ""));
+  const [selected, setSelected] = useState<SelectedOfferingLine[]>(initial?.selectedOfferings ?? []);
+  const [adHocDraft, setAdHocDraft] = useState({
+    label: "",
+    unitPrice: "",
+    lineType: "money" as B2bOfferingLineType,
+    quotaQuantity: "1",
+    periodLabel: "mois",
+    discountPercent: "",
+  });
+  const [activationMode, setActivationMode] = useState<B2bActivationMode | null>(
+    (initial?.activationMode as B2bActivationMode) ?? null,
+  );
+  const [cabinetVisaPolicy, setCabinetVisaPolicy] = useState<B2bCabinetVisaPolicy>(
+    (initial?.cabinetVisaPolicy as B2bCabinetVisaPolicy) ?? "REQUIRED_BEFORE_ACTIVE",
+  );
+  const [activeWizardStep, setActiveWizardStep] = useState<WizardStepId>("partner");
+  const [customArticles, setCustomArticles] = useState<B2bCustomArticle[]>(
+    (initial?.customArticlesJson as B2bCustomArticle[]) ?? [],
+  );
+  const [articleDraft, setArticleDraft] = useState({ title: "", body: "" });
+  const [coPresentNote, setCoPresentNote] = useState("");
+  const [coPresentAttested, setCoPresentAttested] = useState(false);
+  const [sectorPresets, setSectorPresets] = useState<SectorOfferingPreset[]>([]);
+  const [catalog, setCatalog] = useState<CatalogOffering[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [agreement, setAgreement] = useState<AgreementPayload | null>(initial ?? null);
+
+  const id = agreement?.id ?? agreementId;
+
+  const wizardSnap = useMemo(
+    () => ({
+      counterpartyId,
+      activationMode,
+      agreementId: id,
+      status: agreement?.status,
+    }),
+    [counterpartyId, activationMode, id, agreement?.status],
+  );
+
+  const wizardCompleted = useMemo(() => completedSteps(wizardSnap), [wizardSnap]);
+  const canOpenWizardStep = useCallback((step: WizardStepId) => canOpenStep(step, wizardSnap), [wizardSnap]);
+
+  useEffect(() => {
+    if (!initial) return;
+    setActiveWizardStep(
+      deriveWizardStep({
+        counterpartyId: initial.counterpartyOrgId,
+        activationMode: initial.activationMode ?? null,
+        agreementId: initial.id,
+        status: initial.status,
+      }),
+    );
+  }, [initial]);
+
+  const nextStepMessage = agreement
+    ? getNextStepMessage({
+        status: agreement.status,
+        activationMode: agreement.activationMode ?? activationMode,
+        cabinetVisaPolicy: agreement.cabinetVisaPolicy ?? cabinetVisaPolicy,
+        cabinetVisaStatus: agreement.cabinetVisaStatus,
+      })
+    : null;
+
+  const modeLocked = agreement ? agreement.status !== "DRAFT" : false;
+
+  function handleNextStepAction(action: NextStepAction) {
+    if (action === "open_signature") {
+      setActiveWizardStep("signature");
+      return;
+    }
+    if (action === "scroll_documents") {
+      setActiveWizardStep("documents");
+      return;
+    }
+    if (action === "scroll_finalize" || action === "scroll_invite") {
+      setActiveWizardStep("finalize");
+      window.requestAnimationFrame(() => {
+        document.getElementById("b2b-finalize")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  function goWizardNext() {
+    const idx = WIZARD_STEP_ORDER.indexOf(activeWizardStep);
+    const next = WIZARD_STEP_ORDER[idx + 1];
+    if (next && canOpenWizardStep(next)) setActiveWizardStep(next);
+  }
+
+  function goWizardBack() {
+    const idx = WIZARD_STEP_ORDER.indexOf(activeWizardStep);
+    const prev = WIZARD_STEP_ORDER[idx - 1];
+    if (prev) setActiveWizardStep(prev);
+  }
+
+  const payerOptions = useMemo(
+    () =>
+      [
+        { id: authorOrgId, label: `A · ${authorOrgName}` },
+        counterpartyId ? { id: counterpartyId, label: "B · contrepartie" } : null,
+      ].filter(Boolean) as { id: string; label: string }[],
+    [authorOrgId, authorOrgName, counterpartyId],
+  );
+
+  const loadCatalog = useCallback(async () => {
+    const res = await fetch(`/api/portal/b2b/org-service-offerings?organizationId=${encodeURIComponent(authorOrgId)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    setCatalog((data.offerings as CatalogOffering[]).filter((o) => o.active));
+  }, [authorOrgId]);
+
+  const loadSectorPresets = useCallback(async () => {
+    const res = await fetch(`/api/portal/b2b/sector-offerings?sectorId=${encodeURIComponent(sectorId)}`);
+    if (!res.ok) {
+      setSectorPresets([]);
+      return;
+    }
+    const data = await res.json();
+    setSectorPresets(data.offerings as SectorOfferingPreset[]);
+  }, [sectorId]);
+
+  const refreshAgreement = useCallback(async () => {
+    if (!id) return;
+    const res = await fetch(`/api/portal/b2b/agreements/${id}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const a = data.agreement as AgreementPayload & { customArticlesJson?: B2bCustomArticle[] };
+    setAgreement(a);
+    if (Array.isArray(a.customArticlesJson)) setCustomArticles(a.customArticlesJson);
+    if (a.activationMode) setActivationMode(a.activationMode as B2bActivationMode);
+    if (a.cabinetVisaPolicy) setCabinetVisaPolicy(a.cabinetVisaPolicy as B2bCabinetVisaPolicy);
+  }, [id]);
+
+  useEffect(() => {
+    void loadCatalog();
+  }, [loadCatalog]);
+
+  useEffect(() => {
+    void loadSectorPresets();
+  }, [loadSectorPresets]);
+
+  useEffect(() => {
+    if (id && !initial) void refreshAgreement();
+  }, [id, initial, refreshAgreement]);
+
+  async function saveDraft() {
+    if (!counterpartyId) {
+      setMessage("Choisissez une contrepartie.");
+      setActiveWizardStep("partner");
+      return;
+    }
+    if (!id && !activationMode) {
+      setMessage(facadePortalB2b.activationModeRequired);
+      setActiveWizardStep("signature");
+      return;
+    }
+    setBusy(true);
+    setMessage(null);
+    const body = {
+      authorOrgId,
+      counterpartyOrgId: counterpartyId,
+      payerOrgId,
+      sectorId,
+      params: {
+        contractDate: contractDate || new Date().toISOString().slice(0, 10),
+        remisePercent,
+        dureeMois,
+        modules: { remises: remisePercent > 0 },
+      },
+      selectedOfferings: selected,
+      customArticles: customArticles,
+      ...(activationMode ? { activationMode, cabinetVisaPolicy } : {}),
+    };
+    try {
+      const res = await fetch(id ? `/api/portal/b2b/agreements/${id}` : "/api/portal/b2b/agreements", {
+        method: id ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage(data.error ?? "Erreur");
+        return;
+      }
+      setAgreement(data.agreement);
+      if (!id) router.replace(`/portal/conventions/${data.agreement.id}`);
+      else await refreshAgreement();
+      setMessage("Brouillon enregistré.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function transition(path: string, body?: Record<string, unknown>) {
+    if (!id) return;
+    setBusy(true);
+    setMessage(null);
+    const res = await fetch(`/api/portal/b2b/agreements/${id}/${path}`, {
+      method: "POST",
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json();
+    setBusy(false);
+    if (!res.ok) {
+      const key = data.error as string;
+      setMessage(SEND_ERRORS[key] ?? data.error ?? "Action refusée");
+      return;
+    }
+    setAgreement(data.agreement);
+    setMessage("Statut mis à jour.");
+  }
+
+  function removeLine(lineId: string) {
+    setSelected((prev) => prev.filter((l) => l.id !== lineId));
+  }
+
+  function addSectorLine(preset: SectorOfferingPreset) {
+    const price = preset.defaultUnitPrice ?? 0;
+    setSelected((prev) => [
+      ...prev,
+      {
+        kind: "cabinet_sector",
+        id: `sector-${preset.grilleLineId}-${Date.now()}`,
+        grilleLineId: preset.grilleLineId,
+        label: preset.label,
+        unitPrice: price,
+        unit: "forfait",
+        quantity: 1,
+      },
+    ]);
+  }
+
+  function addCatalogLine(o: CatalogOffering) {
+    setSelected((prev) => [
+      ...prev,
+      {
+        kind: "org_catalog",
+        id: o.id,
+        offeringId: o.id,
+        label: o.label,
+        description: o.description,
+        unitPrice: o.unitPrice,
+        unit: o.unit,
+        quantity: 1,
+      },
+    ]);
+  }
+
+  function addAdHocLine() {
+    if (!adHocDraft.label.trim()) return;
+    const lt = adHocDraft.lineType;
+    const base = {
+      kind: "ad_hoc" as const,
+      id: `adhoc-${Date.now()}`,
+      label: adHocDraft.label.trim(),
+      lineType: lt,
+      direction: "a_to_b" as const,
+      unit: "forfait",
+      quantity: 1,
+    };
+    if (lt === "money") {
+      const price = Number(adHocDraft.unitPrice);
+      if (!Number.isFinite(price)) return;
+      setSelected((prev) => [...prev, { ...base, unitPrice: Math.round(price) }]);
+    } else if (lt === "in_kind_quota") {
+      setSelected((prev) => [
+        ...prev,
+        {
+          ...base,
+          unitPrice: 0,
+          quotaQuantity: Number(adHocDraft.quotaQuantity) || 1,
+          periodLabel: adHocDraft.periodLabel || "mois",
+          serviceLabel: adHocDraft.label.trim(),
+        },
+      ]);
+    } else if (lt === "discount") {
+      const pct = Number(adHocDraft.discountPercent || adHocDraft.unitPrice);
+      if (!Number.isFinite(pct)) return;
+      setSelected((prev) => [...prev, { ...base, unitPrice: pct, discountPercent: pct }]);
+    } else if (lt === "custom_article") {
+      setSelected((prev) => [
+        ...prev,
+        { ...base, unitPrice: 0, articleBody: adHocDraft.unitPrice || adHocDraft.periodLabel },
+      ]);
+    }
+    setAdHocDraft({
+      label: "",
+      unitPrice: "",
+      lineType: "money",
+      quotaQuantity: "1",
+      periodLabel: "mois",
+      discountPercent: "",
+    });
+  }
+
+  function addCustomArticle() {
+    if (!articleDraft.title.trim() || !articleDraft.body.trim()) return;
+    setCustomArticles((prev) => [
+      ...prev,
+      {
+        id: `art-${Date.now()}`,
+        title: articleDraft.title.trim(),
+        body: articleDraft.body.trim(),
+        sortOrder: prev.length,
+      },
+    ]);
+    setArticleDraft({ title: "", body: "" });
+  }
+
+  function visaPolicyForMode(mode: typeof activationMode): typeof cabinetVisaPolicy {
+    if (mode === "ASYNC") return "REQUIRED_BEFORE_ACTIVE";
+    return "NONE";
+  }
+
+  async function saveAdHocAsOffering(line: SelectedOfferingLine) {
+    setBusy(true);
+    await fetch("/api/portal/b2b/org-service-offerings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        organizationId: authorOrgId,
+        label: line.label,
+        unitPrice: line.unitPrice,
+      }),
+    });
+    setBusy(false);
+    await loadCatalog();
+    setMessage("Offre enregistrée dans le catalogue. Soumettez-la au cabinet depuis le dossier structure.");
+  }
+
+  const status = agreement?.status ?? "DRAFT";
+  const editable = status === "DRAFT";
+
+  const catalogManageHref = `/portal/tools/contracts/org/${encodeURIComponent(authorOrgId)}?tab=partenaires`;
+
+  const wizardNav = (
+    <B2bConventionWizardNav
+      activeStep={activeWizardStep}
+      completedSteps={wizardCompleted}
+      canOpen={canOpenWizardStep}
+      onSelectStep={setActiveWizardStep}
+    />
+  );
+
+  const wizardNavFooter = (opts?: { showContinue?: boolean; showBack?: boolean }) => (
+    <div className="flex flex-wrap gap-2 border-t border-[var(--scorp-border)] pt-4">
+      {opts?.showBack !== false && activeWizardStep !== "partner" ? (
+        <button type="button" className="scorp-btn-secondary text-sm" onClick={goWizardBack}>
+          {facadePortalB2b.wizardBack}
+        </button>
+      ) : null}
+      {opts?.showContinue !== false && activeWizardStep !== "documents" ? (
+        <button
+          type="button"
+          className="scorp-btn-primary text-sm"
+          onClick={() => {
+            if (activeWizardStep === "partner" && !counterpartyId) {
+              setMessage("Choisissez une contrepartie.");
+              return;
+            }
+            if (activeWizardStep === "signature" && !activationMode && !modeLocked) {
+              setMessage(facadePortalB2b.activationModeRequired);
+              return;
+            }
+            goWizardNext();
+          }}
+        >
+          {facadePortalB2b.wizardContinue}
+        </button>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      {agreement ? (
+        <p className="text-xs uppercase tracking-wider text-[var(--scorp-gold)]">
+          {STATUS_LABELS[status] ?? status} · {agreement.title}
+        </p>
+      ) : (
+        <p className="text-sm text-[var(--scorp-muted)]">{facadePortalB2b.afterSaveHint}</p>
+      )}
+      {!agreement ? <B2bCabinetRoleOneLiner /> : null}
+      {nextStepMessage && agreement ? (
+        <B2bNextStepBanner message={nextStepMessage} onAction={handleNextStepAction} />
+      ) : null}
+      {wizardNav}
+
+      <section
+        className={`portal-card space-y-4 p-4 ${activeWizardStep === "partner" ? "" : "hidden"}`}
+        aria-hidden={activeWizardStep !== "partner"}
+      >
+        <p className="text-sm text-white">{facadePortalB2b.partyALabel}</p>
+        <p className="text-sm text-[var(--scorp-muted)]">{authorOrgName}</p>
+        <B2bCounterpartyPicker value={counterpartyId} onChange={setCounterpartyId} />
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Structure payeuse
+          <span className="mt-1 block font-normal text-[var(--scorp-muted)]">{facadePortalB2b.payerHint}</span>
+          <select
+            className="scorp-field mt-1 w-full text-sm"
+            value={payerOrgId}
+            onChange={(e) => setPayerOrgId(e.target.value)}
+            disabled={!editable}
+          >
+            {payerOptions.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Domaine d&apos;activité du contrat
+          <span className="mt-1 block font-normal text-[var(--scorp-muted)]">{facadePortalB2b.sectorHint}</span>
+          <select
+            className="scorp-field mt-1 w-full text-sm"
+            value={sectorId}
+            onChange={(e) => setSectorId(e.target.value)}
+            disabled={!editable}
+          >
+            {sectors.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.labelFr}
+              </option>
+            ))}
+          </select>
+        </label>
+        {wizardNavFooter()}
+      </section>
+
+      <section
+        className={`portal-card space-y-3 p-4 ${activeWizardStep === "content" ? "" : "hidden"}`}
+        aria-hidden={activeWizardStep !== "content"}
+      >
+        <p className="text-sm text-white">Prestations retenues</p>
+        <ul className="space-y-2 text-sm text-[var(--scorp-muted)]">
+          {selected.map((line) => (
+            <li key={line.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--scorp-border)] px-2 py-1">
+              <span>
+                {line.label} · {line.unitPrice} USD
+                {line.kind === "ad_hoc" || line.kind === "custom" ? (
+                  <span className="ml-1 text-xs text-amber-200">(ponctuelle)</span>
+                ) : null}
+              </span>
+              {editable ? (
+                <span className="flex gap-2">
+                  {line.kind === "ad_hoc" ? (
+                    <button type="button" className="text-xs text-[var(--scorp-gold)] underline" onClick={() => void saveAdHocAsOffering(line)}>
+                      Enregistrer comme offre
+                    </button>
+                  ) : null}
+                  <button type="button" className="text-xs underline" onClick={() => removeLine(line.id)}>
+                    Retirer
+                  </button>
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+
+        {editable ? (
+          <>
+            <div className="border-t border-[var(--scorp-border)] pt-3">
+              <p className="text-xs text-white">{facadePortalB2b.sectorOfferingsTitle}</p>
+              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.sectorOfferingsLead}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {sectorPresets.length === 0 ? (
+                  <span className="text-xs text-[var(--scorp-muted)]">Aucun modèle pour ce domaine.</span>
+                ) : (
+                  sectorPresets.map((p) => (
+                    <button
+                      key={p.grilleLineId}
+                      type="button"
+                      className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs"
+                      onClick={() => addSectorLine(p)}
+                    >
+                      {p.label}
+                      {p.defaultUnitPrice != null ? ` · ${p.defaultUnitPrice} USD` : ""}
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="border-t border-[var(--scorp-border)] pt-3">
+              <p className="text-xs text-white">{facadePortalB2b.orgCatalogTitle}</p>
+              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.orgCatalogLead}</p>
+              <Link href={catalogManageHref} className="scorp-link text-xs">
+                {facadePortalB2b.orgCatalogManageLink}
+              </Link>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {catalog
+                  .filter((o) => o.approvalStatus === "APPROVED")
+                  .map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      className="rounded border border-emerald-900/40 px-2 py-1 text-xs text-emerald-100"
+                      onClick={() => addCatalogLine(o)}
+                    >
+                      {o.label} · {o.unitPrice} USD
+                    </button>
+                  ))}
+                {catalog.filter((o) => o.approvalStatus === "APPROVED").length === 0 ? (
+                  <span className="text-xs text-[var(--scorp-muted)]">Aucune offre approuvée.</span>
+                ) : null}
+              </div>
+              {catalog.some((o) => o.approvalStatus !== "APPROVED") ? (
+                <p className="mt-2 text-xs text-[var(--scorp-muted)]">
+                  Offres en attente :{" "}
+                  {catalog
+                    .filter((o) => o.approvalStatus !== "APPROVED")
+                    .map((o) => o.label)
+                    .join(", ")}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="border-t border-[var(--scorp-border)] pt-3">
+              {activationMode === "ASYNC" ? (
+                <p className="text-xs text-amber-100">{facadePortalB2b.adHocWarning}</p>
+              ) : activationMode === "CO_PRESENT_ATTEST" || activationMode === "CO_PRESENT_DUAL" ? (
+                <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.adHocAllowedCoPresent}</p>
+              ) : (
+                <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.activationModeRequired}</p>
+              )}
+              <div className="mt-2 flex flex-wrap gap-2">
+                <select
+                  className="scorp-field text-sm"
+                  value={adHocDraft.lineType}
+                  onChange={(e) =>
+                    setAdHocDraft((d) => ({ ...d, lineType: e.target.value as B2bOfferingLineType }))
+                  }
+                >
+                  <option value="money">{facadePortalB2b.lineTypeMoney}</option>
+                  <option value="in_kind_quota">{facadePortalB2b.lineTypeInKindQuota}</option>
+                  <option value="discount">{facadePortalB2b.lineTypeDiscount}</option>
+                  <option value="custom_article">{facadePortalB2b.lineTypeCustomArticle}</option>
+                </select>
+                <input
+                  className="scorp-field text-sm"
+                  placeholder="Libellé"
+                  value={adHocDraft.label}
+                  onChange={(e) => setAdHocDraft((d) => ({ ...d, label: e.target.value }))}
+                />
+                {adHocDraft.lineType === "money" ? (
+                  <input
+                    className="scorp-field w-28 text-sm"
+                    placeholder="USD"
+                    inputMode="numeric"
+                    value={adHocDraft.unitPrice}
+                    onChange={(e) => setAdHocDraft((d) => ({ ...d, unitPrice: e.target.value }))}
+                  />
+                ) : null}
+                {adHocDraft.lineType === "in_kind_quota" ? (
+                  <input
+                    className="scorp-field w-20 text-sm"
+                    placeholder="Qté"
+                    value={adHocDraft.quotaQuantity}
+                    onChange={(e) => setAdHocDraft((d) => ({ ...d, quotaQuantity: e.target.value }))}
+                  />
+                ) : null}
+                {adHocDraft.lineType === "discount" ? (
+                  <input
+                    className="scorp-field w-20 text-sm"
+                    placeholder="%"
+                    value={adHocDraft.discountPercent}
+                    onChange={(e) => setAdHocDraft((d) => ({ ...d, discountPercent: e.target.value }))}
+                  />
+                ) : null}
+                <button type="button" className="scorp-btn-secondary text-sm" onClick={addAdHocLine}>
+                  Ajouter
+                </button>
+              </div>
+            </div>
+          </>
+        ) : null}
+
+        <h2 className="border-t border-[var(--scorp-border)] pt-4 text-sm font-medium text-white">
+          {facadePortalB2b.customArticlesTitle}
+        </h2>
+        {customArticles.map((a) => (
+          <div key={a.id} className="rounded border border-white/10 p-2 text-xs">
+            <strong>{a.title}</strong>
+            <p className="mt-1 text-[var(--scorp-muted)]">{a.body}</p>
+          </div>
+        ))}
+        {editable ? (
+          <div className="space-y-2">
+            <input
+              className="scorp-field w-full text-sm"
+              placeholder="Titre article"
+              value={articleDraft.title}
+              onChange={(e) => setArticleDraft((d) => ({ ...d, title: e.target.value }))}
+            />
+            <textarea
+              className="scorp-field min-h-[72px] w-full text-sm"
+              placeholder="Texte (ex. paiement des factures employés le vendredi)"
+              value={articleDraft.body}
+              onChange={(e) => setArticleDraft((d) => ({ ...d, body: e.target.value }))}
+            />
+            <button type="button" className="scorp-btn-secondary text-sm" onClick={addCustomArticle}>
+              {facadePortalB2b.addCustomArticle}
+            </button>
+          </div>
+        ) : null}
+
+        <div className="grid gap-3 border-t border-[var(--scorp-border)] pt-4 sm:grid-cols-2">
+          <label className="text-xs text-[var(--scorp-muted)]">
+            Date d&apos;effet
+            <input
+              type="date"
+              className="scorp-field mt-1 w-full text-sm"
+              value={contractDate}
+              onChange={(e) => setContractDate(e.target.value)}
+              disabled={!editable}
+            />
+          </label>
+          <label className="text-xs text-[var(--scorp-muted)]">
+            Durée (mois)
+            <input
+              type="number"
+              className="scorp-field mt-1 w-full text-sm"
+              value={dureeMois}
+              onChange={(e) => setDureeMois(Number(e.target.value))}
+              disabled={!editable}
+            />
+          </label>
+          <label className="text-xs text-[var(--scorp-muted)]">
+            Remise (%)
+            <input
+              type="number"
+              className="scorp-field mt-1 w-full text-sm"
+              value={remisePercent}
+              onChange={(e) => setRemisePercent(Number(e.target.value))}
+              disabled={!editable}
+            />
+          </label>
+        </div>
+        {wizardNavFooter()}
+      </section>
+
+      <section
+        className={`portal-card space-y-3 p-4 ${activeWizardStep === "signature" ? "" : "hidden"}`}
+        aria-hidden={activeWizardStep !== "signature"}
+      >
+        <p className="text-sm font-medium text-white">{facadePortalB2b.activationModeTitle}</p>
+        <div className="space-y-3">
+          {ACTIVATION_MODE_OPTIONS.map(({ mode, label, desc }) => (
+            <label
+              key={mode}
+              className={`flex cursor-pointer gap-3 rounded border border-[var(--scorp-border)] p-3 text-sm ${modeLocked ? "opacity-80" : ""}`}
+            >
+              <input
+                type="radio"
+                name="activationMode"
+                className="mt-1"
+                checked={activationMode === mode}
+                disabled={modeLocked}
+                onChange={() => {
+                  setActivationMode(mode);
+                  setCabinetVisaPolicy(visaPolicyForMode(mode));
+                }}
+              />
+              <span>
+                <span className="text-white">{label}</span>
+                <span className="mt-1 block text-xs text-[var(--scorp-muted)]">{desc}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        {!modeLocked && activationMode === "ASYNC" ? (
+          <label className="block text-xs text-[var(--scorp-muted)]">
+            Visa cabinet
+            <select
+              className="scorp-field mt-1 w-full text-sm"
+              value={cabinetVisaPolicy}
+              onChange={(e) => setCabinetVisaPolicy(e.target.value as typeof cabinetVisaPolicy)}
+            >
+              <option value="REQUIRED_BEFORE_ACTIVE">{facadePortalB2b.cabinetVisaRequired}</option>
+              <option value="OPTIONAL_AFTER">{facadePortalB2b.cabinetVisaOptionalAfter}</option>
+            </select>
+          </label>
+        ) : null}
+        {wizardNavFooter()}
+      </section>
+
+      <section
+        id="b2b-finalize"
+        className={`space-y-4 ${activeWizardStep === "finalize" ? "" : "hidden"}`}
+        aria-hidden={activeWizardStep !== "finalize"}
+      >
+        {message ? <p className="text-sm text-[var(--scorp-muted)]">{message}</p> : null}
+        <div className="flex flex-wrap gap-2">
+          {editable ? (
+            <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
+              Enregistrer brouillon
+            </button>
+          ) : null}
+          {status === "PENDING_COUNTERPARTY" && agreement?.activationMode === "ASYNC" ? (
+            <>
+              <button
+                type="button"
+                className="scorp-btn-primary text-sm"
+                disabled={busy}
+                onClick={() => void transition("accept")}
+              >
+                Accepter (contrepartie)
+              </button>
+              <button
+                type="button"
+                className="scorp-btn-secondary text-sm"
+                disabled={busy}
+                onClick={() => void transition("reject")}
+              >
+                Refuser
+              </button>
+            </>
+          ) : null}
+        </div>
+
+        {agreement?.status === "PENDING_COUNTERPARTY" ? (
+          <div className="portal-card border border-[var(--scorp-gold)]/30 p-4 text-sm text-[var(--scorp-text)]">
+            {facadePortalB2b.pendingCounterpartyHighlight}
+          </div>
+        ) : null}
+
+        {id && agreement ? (
+          <B2bActivationPanel
+            agreementId={id}
+            status={agreement.status}
+            activationMode={agreement.activationMode ?? activationMode ?? "ASYNC"}
+            cabinetVisaPolicy={agreement.cabinetVisaPolicy ?? cabinetVisaPolicy}
+            cabinetVisaStatus={agreement.cabinetVisaStatus ?? "NOT_REQUESTED"}
+            busy={busy}
+            coPresentNote={coPresentNote}
+            coPresentAttested={coPresentAttested}
+            onCoPresentNote={setCoPresentNote}
+            onCoPresentAttested={setCoPresentAttested}
+            onActivate={(path, body) => void transition(path, body)}
+          />
+        ) : !id ? (
+          <p className="text-sm text-[var(--scorp-muted)]">
+            Enregistrez le brouillon pour débloquer l&apos;activation et les invitations.
+          </p>
+        ) : null}
+
+        {id && agreement && (agreement.activationMode === "ASYNC" || agreement.status === "PENDING_COUNTERPARTY") ? (
+          <>
+            {agreement.status === "PENDING_COUNTERPARTY" ? (
+              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.invitePendingHint}</p>
+            ) : null}
+            <B2bInvitePanel
+              agreementId={id}
+              counterpartyOrgId={agreement.counterpartyOrgId}
+              authorOrgId={agreement.authorOrgId}
+              status={agreement.status}
+            />
+          </>
+        ) : null}
+        {wizardNavFooter({ showContinue: false })}
+      </section>
+
+      <section
+        className={`${activeWizardStep === "documents" ? "" : "hidden"}`}
+        aria-hidden={activeWizardStep !== "documents"}
+      >
+        {id && agreement ? (
+          <B2bDeliverablesPanel
+            agreementId={id}
+            status={agreement.status}
+            sheetPageCount={agreement.sheetPageCount}
+          />
+        ) : (
+          <p className="portal-card p-4 text-sm text-[var(--scorp-muted)]">{facadePortalB2b.deliverablesNeedActive}</p>
+        )}
+        {wizardNavFooter({ showContinue: false })}
+      </section>
+    </div>
+  );
+}

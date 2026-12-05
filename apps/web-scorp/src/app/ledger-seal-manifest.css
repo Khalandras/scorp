@@ -1,0 +1,612 @@
+.ledger-seal__svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.ledger-seal-manifest {
+  --seal-cyan: color-mix(in srgb, var(--ledger-node-vehicle) 50%, var(--ledger-muted));
+  --seal-gold: var(--ledger-accent);
+  --seal-fire: #c45c26;
+  --seal-stage-size: min(92vw, 420px);
+  --seal-wrapper-size: min(76vw, 300px);
+  --seal-piece-scale: 1.18;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: var(--ledger-bg);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--ledger-accent) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ledger-accent) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  cursor: pointer;
+  transition: background-color 0.55s var(--ease-premium);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  font-family: var(--font-portal-mono), "Courier New", Courier, monospace;
+  color: #fff;
+  overflow: hidden;
+}
+
+.ledger-seal-manifest--from-gate.ledger-seal-manifest--bridge {
+  background-color: transparent;
+  background-image: none;
+}
+
+.ledger-seal-manifest--from-gate.ledger-seal-manifest--active {
+  background-color: color-mix(in srgb, var(--ledger-bg) 88%, #0a0606);
+}
+
+.ledger-seal-manifest--exit {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-premium);
+  pointer-events: none;
+}
+
+.ledger-seal-manifest--bridge .ledger-seal__shutter,
+.ledger-seal-manifest--bridge .ledger-seal__chevron-seam,
+.ledger-seal-manifest--bridge .ledger-seal__telemetry,
+.ledger-seal-manifest--bridge .ledger-seal__stage,
+.ledger-seal-manifest--bridge .ledger-seal__ember-canvas {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.ledger-seal__panel-bridge {
+  position: fixed;
+  z-index: 8;
+  left: var(--seal-bridge-x, 50%);
+  top: var(--seal-bridge-y, 50%);
+  width: min(92vw, 28rem);
+  transform: translate(-50%, -50%);
+  animation: ledger-seal-panel-bridge-in 0.45s var(--ease-premium) both;
+}
+
+.ledger-seal__panel-bridge-inner {
+  padding: 2rem;
+  animation: ledger-seal-panel-bridge-fade 0.5s var(--ease-premium) forwards;
+}
+
+@keyframes ledger-seal-panel-bridge-in {
+  from {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
+@keyframes ledger-seal-panel-bridge-fade {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.ledger-seal__handoff-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--ledger-accent) 14%, transparent),
+    transparent 62%
+  );
+  animation: ledger-seal-handoff-vignette 1.4s var(--ease-premium) forwards;
+}
+
+@keyframes ledger-seal-handoff-vignette {
+  from {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+.ledger-seal__shutter {
+  position: absolute;
+  inset: 0;
+  background: #0a0606;
+  z-index: 2;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.ledger-seal__shutter--top {
+  clip-path: polygon(0 0, 100% 0, 100% 46%, 68% 46%, 50% 54%, 32% 46%, 0 46%);
+}
+
+.ledger-seal__shutter--bottom {
+  clip-path: polygon(0 46%, 32% 46%, 50% 54%, 68% 46%, 100% 46%, 100% 100%, 0 100%);
+  background: #070508;
+}
+
+.ledger-seal__chevron-seam {
+  color: var(--seal-gold);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ledger-seal-manifest--open .ledger-seal__chevron-seam {
+  opacity: 0;
+}
+
+.ledger-seal-manifest--open .ledger-seal__shutter--top {
+  transform: translateY(-100%);
+}
+
+.ledger-seal-manifest--open .ledger-seal__shutter--bottom {
+  transform: translateY(100%);
+}
+
+.ledger-seal__telemetry {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: color-mix(in srgb, var(--ledger-muted) 85%, var(--seal-gold));
+  line-height: 1.8;
+  opacity: 0;
+  transition: opacity 0.3s;
+  white-space: pre-line;
+}
+
+.ledger-seal__telemetry--left {
+  left: max(16px, env(safe-area-inset-left));
+  text-align: left;
+}
+
+.ledger-seal__telemetry--right {
+  right: max(16px, env(safe-area-inset-right));
+  text-align: right;
+}
+
+.ledger-seal-manifest--active .ledger-seal__telemetry {
+  opacity: 1;
+}
+
+.ledger-seal-manifest--open .ledger-seal__telemetry {
+  opacity: 0;
+}
+
+.ledger-seal__ember-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.ledger-seal__stage {
+  position: relative;
+  width: var(--seal-stage-size);
+  height: var(--seal-stage-size);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.ledger-seal-manifest--active .ledger-seal__stage {
+  opacity: 1;
+  animation: ledger-seal-stage-recoil 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.85s;
+}
+
+.ledger-seal__stage--reduce {
+  opacity: 1;
+  animation: ledger-seal-reduce-in 300ms var(--ease-premium) forwards;
+}
+
+@keyframes ledger-seal-stage-recoil {
+  0% {
+    transform: translateZ(0) scale(1);
+  }
+  35% {
+    transform: translateZ(-55px) scale(0.94);
+  }
+  100% {
+    transform: translateZ(0) scale(1);
+  }
+}
+
+.ledger-seal__hud-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  color: var(--seal-gold);
+}
+
+.ledger-seal__hud-tick {
+  stroke: var(--seal-gold);
+}
+
+.ledger-seal-manifest--active .ledger-seal__hud-ring--outer {
+  animation: ledger-seal-spin-cw 3.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ledger-seal-manifest--active .ledger-seal__hud-ring--inner {
+  animation: ledger-seal-spin-ccw 3.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes ledger-seal-spin-cw {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-90deg);
+  }
+  25% {
+    opacity: 0.9;
+    transform: scale(1) rotate(0deg);
+  }
+  85% {
+    opacity: 0.9;
+    transform: scale(1) rotate(75deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) rotate(120deg);
+  }
+}
+
+@keyframes ledger-seal-spin-ccw {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) rotate(120deg);
+  }
+  25% {
+    opacity: 0.85;
+    transform: scale(1) rotate(0deg);
+  }
+  85% {
+    opacity: 0.85;
+    transform: scale(1) rotate(-90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2) rotate(-140deg);
+  }
+}
+
+.ledger-seal__wrapper {
+  position: relative;
+  width: var(--seal-wrapper-size);
+  height: var(--seal-wrapper-size);
+  border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+  transform-style: preserve-3d;
+}
+
+.ledger-seal__assembly {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.ledger-seal__assembly--burning {
+  filter: url(#ledger-parchment-burn);
+}
+
+.ledger-seal__piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--seal-piece-scale));
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.ledger-seal__piece--outer {
+  clip-path: circle(42% at 50% 50%);
+  -webkit-mask-image: radial-gradient(circle, transparent 47%, black 48%);
+  mask-image: radial-gradient(circle, transparent 47%, black 48%);
+}
+
+.ledger-seal__piece--mid {
+  -webkit-mask-image: radial-gradient(circle, transparent 30%, black 31%, black 47.5%, transparent 48.5%);
+  mask-image: radial-gradient(circle, transparent 30%, black 31%, black 47.5%, transparent 48.5%);
+}
+
+.ledger-seal__piece--core {
+  clip-path: circle(30.5% at 50% 50%);
+}
+
+.ledger-seal-manifest--active .ledger-seal__piece--outer {
+  animation: ledger-seal-assemble-outer 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ledger-seal-manifest--active .ledger-seal__piece--mid {
+  animation:
+    ledger-seal-assemble-mid 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+    ledger-seal-engrave-charge 0.65s ease-in-out 0.95s forwards;
+}
+
+.ledger-seal-manifest--active .ledger-seal__piece--core {
+  animation:
+    ledger-seal-assemble-core 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
+    ledger-seal-engrave-charge 0.65s ease-in-out 0.9s forwards;
+}
+
+@keyframes ledger-seal-assemble-outer {
+  0% {
+    opacity: 0;
+    transform: translateZ(260px) rotateX(35deg) rotateZ(-110deg) scale(calc(var(--seal-piece-scale) * 1.27));
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) rotateX(0deg) rotateZ(0deg) scale(var(--seal-piece-scale));
+    filter: blur(0);
+  }
+}
+
+@keyframes ledger-seal-assemble-mid {
+  0% {
+    opacity: 0;
+    transform: translateZ(-220px) rotateY(-40deg) rotateZ(120deg) scale(calc(var(--seal-piece-scale) * 0.59));
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) rotateY(0deg) rotateZ(0deg) scale(var(--seal-piece-scale));
+  }
+}
+
+@keyframes ledger-seal-assemble-core {
+  0% {
+    opacity: 0;
+    transform: translateZ(350px) rotateZ(-45deg) scale(calc(var(--seal-piece-scale) * 0.17));
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) rotateZ(0deg) scale(var(--seal-piece-scale));
+  }
+}
+
+.ledger-seal__scan-laser {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 5%, var(--seal-cyan) 50%, transparent 95%);
+  box-shadow:
+    0 0 18px 4px var(--seal-cyan),
+    0 0 35px 8px rgba(0, 243, 255, 0.5);
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ledger-seal-manifest--active .ledger-seal__scan-laser {
+  animation: ledger-seal-laser-sweep 0.65s ease-in-out 0.85s forwards;
+}
+
+@keyframes ledger-seal-laser-sweep {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes ledger-seal-engrave-charge {
+  0% {
+    filter: brightness(1) contrast(1);
+  }
+  55% {
+    filter: brightness(2.2) contrast(1.8) sepia(1) saturate(3) hue-rotate(-10deg)
+      drop-shadow(0 0 14px color-mix(in srgb, var(--ledger-accent) 80%, transparent));
+  }
+  100% {
+    filter: brightness(1.75) contrast(1.5) sepia(0.8) saturate(3);
+  }
+}
+
+.ledger-seal__engraving-pulse {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 120, 0.9) 0%, rgba(0, 243, 255, 0.45) 55%, transparent 75%);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ledger-seal-manifest--active .ledger-seal__engraving-pulse {
+  animation: ledger-seal-pulse-charge 0.65s ease-out 0.9s forwards;
+}
+
+@keyframes ledger-seal-pulse-charge {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+.ledger-seal__burn-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 180, 0.9) 0%, rgba(255, 85, 0, 0.55) 45%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.ledger-seal__burn-glow--ignited {
+  animation: ledger-seal-glow-spread 1.45s ease-in-out forwards;
+}
+
+@keyframes ledger-seal-glow-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(0.95);
+  }
+  85% {
+    opacity: 0.75;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.ledger-seal__hud-text {
+  position: absolute;
+  bottom: -48px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+  color: var(--seal-cyan);
+  text-shadow: 0 0 10px var(--seal-cyan);
+  opacity: 0;
+  margin: 0;
+}
+
+.ledger-seal__hud-text--scan {
+  color: var(--seal-gold);
+  text-shadow: 0 0 10px var(--seal-gold);
+}
+
+.ledger-seal__hud-text--breach {
+  color: var(--seal-fire);
+  text-shadow: 0 0 12px var(--seal-fire);
+}
+
+.ledger-seal-manifest--active .ledger-seal__hud-text {
+  animation: ledger-seal-hud-blink 2.85s linear forwards;
+}
+
+@keyframes ledger-seal-hud-blink {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  15%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ledger-seal__piece-reduce {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  animation: ledger-seal-reduce-in 300ms var(--ease-premium) forwards;
+}
+
+@keyframes ledger-seal-reduce-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ledger-seal__foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.ledger-seal__caption {
+  margin: 0;
+  text-align: center;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--seal-gold) 85%, var(--ledger-muted));
+  opacity: 0.85;
+}
+
+.ledger-seal__skip {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ledger-muted);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-seal-manifest--active .ledger-seal__stage,
+  .ledger-seal__hud-ring,
+  .ledger-seal__piece,
+  .ledger-seal__scan-laser,
+  .ledger-seal__engraving-pulse,
+  .ledger-seal__burn-glow--ignited,
+  .ledger-seal__hud-text,
+  .ledger-seal__shutter {
+    animation: none !important;
+  }
+
+  .ledger-seal__assembly--burning {
+    filter: none !important;
+  }
+
+  .ledger-seal-manifest--open .ledger-seal__shutter--top,
+  .ledger-seal-manifest--open .ledger-seal__shutter--bottom {
+    transform: none !important;
+  }
+}

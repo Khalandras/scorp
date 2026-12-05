@@ -1,0 +1,116 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { computeSentence } from "@/lib/legal/seven-sentence/compute";
+import { applyTier } from "@/lib/legal/seven-sentence/tiers";
+
+describe("computeSentence Seven WL", () => {
+  it("Kidnapping + aggravante fonctionnaire (référence calculateur)", () => {
+    const agId = "ART208::Fonctionnaire,_élu_ou_agent_public_visé";
+    const result = computeSentence([
+      {
+        clientLineId: "1",
+        infractionId: "ART208",
+        qty: 1,
+        aggravantIds: [agId],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "min1",
+      },
+    ]);
+    assert.equal(result.maxFine, 7000);
+    assert.equal(result.maxCustodyMinutes, 35);
+    const line = result.lines[0]!;
+    const min1 = applyTier(line.maxFine, line.maxCustodyMinutes, "min1");
+    assert.equal(min1.fine, 1400);
+    assert.equal(min1.minutes, 7);
+    assert.equal(line.tierEligible, false);
+    assert.equal(line.retainedFine, applyTier(line.maxFine, line.maxCustodyMinutes, "nominal").fine);
+  });
+
+  it("MIN 1/2 éligibles avec avocat", () => {
+    const result = computeSentence(
+      [
+        {
+          clientLineId: "1",
+          infractionId: "ART301",
+          qty: 1,
+          aggravantIds: [],
+          attempt: false,
+          complicity: false,
+          lawyerPresent: true,
+          selectedTier: "min1",
+        },
+      ],
+      { globalLawyer: true },
+    );
+    const line = result.lines[0]!;
+    assert.equal(line.tierEligible, true);
+    assert.equal(line.retainedFine, applyTier(line.maxFine, line.maxCustodyMinutes, "min1").fine);
+  });
+
+  it("retirer une ligne diminue les totaux", () => {
+    const full = computeSentence([
+      {
+        clientLineId: "1",
+        infractionId: "ART208",
+        qty: 1,
+        aggravantIds: ["ART208::Fonctionnaire,_élu_ou_agent_public_visé"],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "nominal",
+      },
+      {
+        clientLineId: "2",
+        infractionId: "ART305",
+        qty: 1,
+        aggravantIds: [],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "nominal",
+      },
+    ]);
+    const short = computeSentence([
+      {
+        clientLineId: "1",
+        infractionId: "ART208",
+        qty: 1,
+        aggravantIds: ["ART208::Fonctionnaire,_élu_ou_agent_public_visé"],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "nominal",
+      },
+    ]);
+    assert.ok(short.retainedFine < full.retainedFine);
+  });
+
+  it("deux chefs paliers différents = somme des retained", () => {
+    const r = computeSentence([
+      {
+        clientLineId: "a",
+        infractionId: "ART208",
+        qty: 1,
+        aggravantIds: [],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "maximal",
+      },
+      {
+        clientLineId: "b",
+        infractionId: "ART305",
+        qty: 1,
+        aggravantIds: [],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "min2",
+      },
+    ]);
+    const sum = r.lines.reduce((acc, l) => acc + l.retainedFine, 0);
+    assert.equal(r.retainedFine, sum);
+  });
+});

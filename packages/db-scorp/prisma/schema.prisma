@@ -1,0 +1,1011 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("SCORP_DATABASE_URL")
+}
+
+enum SiteRole {
+  VISITOR
+  CLIENT
+  ASSISTANT
+  MANAGER
+  CEO
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PortalInviteKind {
+  EMPLOYER_OWNER
+  CLIENT_RECORD
+  MATTER_CLIENT
+  ORG_B2B_SIGNER
+}
+
+enum OrgServiceOfferingApprovalStatus {
+  DRAFT
+  PENDING_CABINET
+  APPROVED
+  REJECTED
+}
+
+enum InterOrgAgreementStatus {
+  DRAFT
+  PENDING_COUNTERPARTY
+  PENDING_DUAL_SIGNATURE
+  COUNTERPARTY_ACCEPTED
+  REJECTED_BY_B
+  PENDING_CABINET
+  ACTIVE
+  REJECTED_BY_CABINET
+  CANCELLED
+}
+
+enum InterOrgActivationMode {
+  ASYNC
+  CO_PRESENT_ATTEST
+  CO_PRESENT_DUAL
+}
+
+enum InterOrgCabinetVisaPolicy {
+  NONE
+  OPTIONAL_AFTER
+  REQUIRED_BEFORE_ACTIVE
+}
+
+enum InterOrgCabinetVisaStatus {
+  NOT_REQUESTED
+  PENDING
+  GRANTED
+  DENIED
+}
+
+enum PortalInviteStatus {
+  ACTIVE
+  REVOKED
+  CONSUMED
+  EXPIRED
+  RESERVED
+}
+
+enum ProfileStatus {
+  DRAFT
+  ACTIVE
+  NEEDS_REVIEW
+}
+
+enum MatterType {
+  PENAL
+  AFFAIRES
+  CONSEIL
+}
+
+enum MatterOrigin {
+  COMMIS_OFFICE
+  RETAINER
+  REFERRAL
+  INTERNAL
+  OTHER
+}
+
+enum MatterStatus {
+  OPEN
+  SUSPENDED
+  CLOSED
+}
+
+enum CommisActBillingStatus {
+  PENDING
+  YES
+  NO
+}
+
+enum MatterEventType {
+  ARREST_MEA
+  CABINET_TAKEN
+  GAV
+  POLICE_AUDITION
+  PROC_INTERROGATION
+  PLEA_NEGOTIATION
+  COMPARUTION
+  PROCEDURE_ADVANCED
+  OTHER
+}
+
+enum PoliceReportEvidenceSide {
+  CHARGE
+  DEFENSE
+}
+
+enum AssignmentRole {
+  LEAD
+  ASSOCIATE
+  REVIEWER
+}
+
+enum LedgerPersonStatus {
+  UNKNOWN
+  ACTIVE
+  ARCHIVED
+}
+
+enum ClientEngagementStatus {
+  DRAFT
+  NEGOTIATING
+  FINAL
+  VOID
+}
+
+enum EmploymentContractStatus {
+  DRAFT
+  FINAL
+}
+
+enum ContractSheetRasterStatus {
+  READY
+  PARTIAL
+  FAILED
+}
+
+enum EmployerKind {
+  PRESET
+  ORGANIZATION
+}
+
+enum EmployerOrganizationStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum EmployerLegalForm {
+  LTD
+  SOLE_PROP
+  FRANCHISE
+  SUBSIDIARY
+}
+
+enum CompensationPolicy {
+  FIXED
+  BASE_PLUS_PARTICIPATION
+  PARTICIPATION_ONLY_CAPPED
+}
+
+enum ClientKind {
+  INDIVIDUAL
+  ORG_MEMBER
+  MIXED
+}
+
+enum InboxSubjectKind {
+  GENERAL
+  URGENCE
+  PIECE
+  DOSSIER
+  CONTRAT
+  FACTURATION
+}
+
+enum InboxThreadStatus {
+  OPEN
+  WAITING_CLIENT
+  WAITING_CABINET
+  CLOSED
+}
+
+enum InboxThreadSource {
+  PUBLIC_FORM
+  PORTAL
+}
+
+enum InboxMessageVisibility {
+  CLIENT
+  INTERNAL_NOTE
+}
+
+enum OrgRole {
+  CEO
+  CO_OWNER
+  MANAGER
+  LEGAL_REP
+  EMPLOYEE
+  CUSTOM
+}
+
+enum OrganizationMemberStatus {
+  ACTIVE
+  PENDING
+  REVOKED
+}
+
+enum MatterVisibility {
+  PERSONAL
+  ORG_RESTRICTED
+  ORG_BROAD
+  STAFF_ONLY
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  loginUsername       String?  @unique
+  passwordHash        String?
+  discordId           String?  @unique
+  discordUsername     String   @default("")
+  siteRole            SiteRole @default(VISITOR)
+  ledgerAccess        Boolean  @default(false)
+  ledgerWrite         Boolean  @default(true)
+  khandralasModerator Boolean  @default(false)
+  isBanned            Boolean  @default(false)
+  isCeo               Boolean  @default(false)
+  showOnVitrine       Boolean  @default(false)
+  ledgerUnlockedAt    DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  profile          UserProfile?
+  accessRequests   AccessRequest[]
+  moderationLogs   ModerationLog[] @relation("ModerationActor")
+  mattersAsClient       Matter[]            @relation("MatterClient")
+  clientRecordsLinked   ClientRecord[]      @relation("ClientRecordPortalUser")
+  clientRecordsCreated  ClientRecord[]      @relation("ClientRecordCreatedBy")
+  matterAssignments     MatterAssignment[]  @relation("MatterAssignmentUser")
+  matterAssignmentsMade MatterAssignment[]  @relation("MatterAssignmentAssignedBy")
+  matterEvents     MatterEvent[]
+  commisPresencesAsLawyer CommisPresence[] @relation("CommisPresenceLawyer")
+  commisPresencesCreated CommisPresence[] @relation("CommisPresenceCreatedBy")
+  matterFavorites        MatterUserFavorite[]
+  reports          PoliceReport[]
+  policeReportAttachmentsCreated PoliceReportAttachment[] @relation("PoliceReportAttachmentCreatedBy")
+  evaluations      SentenceEvaluation[]
+  attachments      Attachment[]    @relation("AttachmentUploader")
+  sightingAuthor   Sighting[]
+  employerOrganizationsOwned EmployerOrganization[] @relation("EmployerOrgOwner")
+  employerOrganizationsCreated EmployerOrganization[] @relation("EmployerOrgCreatedBy")
+  employmentContractsOwned   EmploymentContract[]   @relation("EmploymentContractOwner")
+  employmentContractsCreated EmploymentContract[]   @relation("EmploymentContractCreatedBy")
+  clientEngagementsCreated   ClientEngagement[]     @relation("ClientEngagementCreatedBy")
+  clientEngagementsUpdated   ClientEngagement[]     @relation("ClientEngagementUpdatedBy")
+  clientEngagementRevisions  ClientEngagementRevision[] @relation("ClientEngagementRevisionAuthor")
+  organizationMembers        OrganizationMember[]
+  inboxThreadsAsClient       InboxThread[]        @relation("InboxClientUser")
+  inboxThreadsAssigned       InboxThread[]        @relation("InboxAssignedTo")
+  inboxMessagesAuthored      InboxMessage[]       @relation("InboxMessageAuthor")
+  portalInvitesCreated       PortalInvite[]       @relation("PortalInviteCreatedBy")
+  portalInvitesConsumed      PortalInvite[]       @relation("PortalInviteConsumedBy")
+  portalInvitesReserved      PortalInvite[]       @relation("PortalInviteReservedFor")
+  patronAttachmentRequests   PatronAttachmentRequest[] @relation("PatronAttachmentRequester")
+  patronAttachmentResolved   PatronAttachmentRequest[] @relation("PatronAttachmentResolver")
+  interOrgAgreementsCreated  InterOrgAgreement[]       @relation("InterOrgAgreementCreatedBy")
+  interOrgAgreementsUpdated  InterOrgAgreement[]       @relation("InterOrgAgreementUpdatedBy")
+  interOrgCabinetDecisions   InterOrgAgreement[]       @relation("InterOrgAgreementCabinetBy")
+  orgServiceOfferingsApproved OrgServiceOffering[]     @relation("OrgServiceOfferingApprovedBy")
+
+  @@index([discordId])
+  @@index([loginUsername])
+  @@index([siteRole])
+}
+
+model UserProfile {
+  userId        String        @id
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName   String
+  avatarUrl     String?
+  title         String?
+  phoneRp       String?
+  bio           String?       @db.Text
+  profileStatus ProfileStatus @default(DRAFT)
+  clientKind    ClientKind    @default(INDIVIDUAL)
+  updatedAt     DateTime      @updatedAt
+}
+
+model AccessRequest {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roleRequested  SiteRole
+  motive         String        @db.Text
+  status         RequestStatus @default(PENDING)
+  resolvedById   String?
+  resolutionNote String?       @db.Text
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+
+  @@index([status])
+  @@index([userId])
+}
+
+model ModerationLog {
+  id           String   @id @default(cuid())
+  actorId      String
+  actor        User     @relation("ModerationActor", fields: [actorId], references: [id])
+  targetUserId String?
+  action       String
+  payload      Json?
+  createdAt    DateTime @default(now())
+}
+
+model LegalArticle {
+  id          String   @id @default(cuid())
+  workKey     String   @default("seven-code-penal-crimes-et-peines")
+  reference   String
+  slug        String   @unique
+  title       String
+  body        String   @db.Text
+  chapterPath String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  pins MatterArticlePin[]
+
+  @@index([reference])
+  @@index([workKey])
+}
+
+model ClientRecord {
+  id           String   @id @default(cuid())
+  displayName  String
+  aliases      String[] @default([])
+  phoneRp      String?
+  notes        String?  @db.Text
+  linkedUserId String?
+  linkedUser   User?    @relation("ClientRecordPortalUser", fields: [linkedUserId], references: [id], onDelete: SetNull)
+  createdById  String?
+  createdBy    User?    @relation("ClientRecordCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  matters Matter[]
+  employerOrganizations EmployerOrganization[]
+  inboxThreads InboxThread[]
+  portalInvites PortalInvite[]
+
+  @@index([displayName])
+  @@index([linkedUserId])
+}
+
+model Matter {
+  id             String         @id @default(cuid())
+  number         String         @unique
+  title          String
+  type           MatterType     @default(PENAL)
+  clientRecordId String?
+  clientRecord   ClientRecord?  @relation(fields: [clientRecordId], references: [id], onDelete: Restrict)
+  clientUserId   String?
+  client         User?          @relation("MatterClient", fields: [clientUserId], references: [id], onDelete: SetNull)
+  origin         MatterOrigin   @default(OTHER)
+  status         MatterStatus   @default(OPEN)
+  procedureHint  String?
+  nextDeadlineAt DateTime?
+  parties        Json           @default("{}")
+  notes          String?        @db.Text
+  organizationId String?
+  organization   EmployerOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  visibility     MatterVisibility      @default(PERSONAL)
+  titleLocked    Boolean        @default(false)
+  factsAt        DateTime?
+  openedAt       DateTime       @default(now())
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  events      MatterEvent[]
+  favorites   MatterUserFavorite[]
+  assignments MatterAssignment[]
+  pins        MatterArticlePin[]
+  reports     PoliceReport[]
+  reportAttachments PoliceReportAttachment[]
+  evaluations SentenceEvaluation[]
+  commisPresences CommisPresence[]
+  clientEngagements ClientEngagement[]
+  inboxThreads      InboxThread[]
+  portalInvites     PortalInvite[]
+
+  @@index([clientUserId])
+  @@index([clientRecordId])
+  @@index([organizationId])
+  @@index([origin])
+  @@index([status])
+  @@index([openedAt])
+}
+
+model MatterUserFavorite {
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matterId  String
+  matter    Matter @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, matterId])
+  @@index([userId])
+  @@index([matterId])
+}
+
+model MatterAssignment {
+  id           String           @id @default(cuid())
+  matterId     String
+  matter       Matter           @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User             @relation("MatterAssignmentUser", fields: [userId], references: [id], onDelete: Cascade)
+  role         AssignmentRole
+  assignedAt   DateTime         @default(now())
+  assignedById String?
+  assignedBy   User?            @relation("MatterAssignmentAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@unique([matterId, userId])
+  @@index([userId])
+  @@index([matterId])
+}
+
+model MatterEvent {
+  id          String           @id @default(cuid())
+  matterId    String
+  matter      Matter           @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  occurredAt  DateTime
+  eventType   MatterEventType  @default(OTHER)
+  label       String
+  description String?          @db.Text
+  createdById String?
+  createdBy   User?            @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([matterId])
+  @@index([matterId, eventType])
+}
+
+model CommisPresence {
+  id              String               @id @default(cuid())
+  matterId        String
+  matter          Matter               @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  primaryPresenceId String?
+  primaryPresence CommisPresence?      @relation("CommisCoCounsel", fields: [primaryPresenceId], references: [id], onDelete: Cascade)
+  coCounselPresences CommisPresence[]  @relation("CommisCoCounsel")
+  lawyerUserId    String
+  lawyerUser      User                 @relation("CommisPresenceLawyer", fields: [lawyerUserId], references: [id], onDelete: Restrict)
+  startedAt       DateTime
+  endedAt         DateTime?
+  location        String
+  unitOrAgency    String?
+  agentPresent    String?
+  agentDirectoryId String?
+  actComparution  Boolean              @default(true)
+  pleaStatus      CommisActBillingStatus @default(PENDING)
+  trialStatus     CommisActBillingStatus @default(PENDING)
+  notes           String?              @db.Text
+  createdByUserId String
+  createdBy       User                 @relation("CommisPresenceCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([matterId])
+  @@index([lawyerUserId])
+  @@index([startedAt])
+  @@index([primaryPresenceId])
+}
+
+model MatterArticlePin {
+  id              String       @id @default(cuid())
+  matterId        String
+  matter          Matter       @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  legalArticleId  String
+  legalArticle    LegalArticle @relation(fields: [legalArticleId], references: [id], onDelete: Cascade)
+  note            String?      @db.Text
+
+  @@unique([matterId, legalArticleId])
+}
+
+model PoliceReport {
+  id        String   @id @default(cuid())
+  matterId  String
+  matter    Matter   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  title     String
+  rawText   String   @db.Text
+  unit      String?
+  author    String?
+  place     String?
+  reportedAt DateTime?
+  createdById String?
+  createdBy User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  analysis    ReportAnalysis?
+  attachments PoliceReportAttachment[]
+
+  @@index([matterId])
+}
+
+model PoliceReportAttachment {
+  id           String                   @id @default(cuid())
+  reportId     String
+  report       PoliceReport             @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  matterId     String
+  matter       Matter                   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  side         PoliceReportEvidenceSide
+  storageKey   String
+  caption      String?
+  sortOrder    Int                      @default(0)
+  createdById  String?
+  createdBy    User?                    @relation("PoliceReportAttachmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt    DateTime                 @default(now())
+
+  @@index([reportId])
+  @@index([matterId])
+}
+
+model ReportAnalysis {
+  id            String       @id @default(cuid())
+  reportId      String       @unique
+  report        PoliceReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  version       String       @default("v1")
+  structured    Json
+  published     Boolean      @default(false)
+  staffNotes    String?      @db.Text
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Offense {
+  id               String          @id @default(cuid())
+  code             String          @unique
+  label            String
+  codePenalRef     String?
+  sentenceBookRef  String?
+  sortOrder        Int             @default(0)
+  rules            SentenceRule[]
+}
+
+model SentenceRule {
+  id                     String  @id @default(cuid())
+  offenseId              String
+  offense                Offense @relation(fields: [offenseId], references: [id], onDelete: Cascade)
+  penaltyType            String
+  minValue               Float?
+  maxValue               Float?
+  unit                   String?
+  recidivismMultiplierMin Float? @default(1.2)
+  recidivismMultiplierMax Float? @default(1.5)
+}
+
+model SentenceEvaluation {
+  id                String   @id @default(cuid())
+  matterId          String
+  matter            Matter   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  createdById       String?
+  createdBy         User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  inputs            Json
+  output            Json
+  publishedToClient Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([matterId])
+}
+
+model LedgerPerson {
+  id          String              @id @default(cuid())
+  displayName String
+  aliases     String[]            @default([])
+  notes       String?             @db.Text
+  status      LedgerPersonStatus  @default(ACTIVE)
+  isZachary   Boolean             @default(false)
+  matterId    String?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  vehicles           LedgerVehicle[]     @relation("VehicleOwner")
+  sightings          Sighting[]          @relation("SightingPerson")
+  relatedSightings   Sighting[]          @relation("SightingRelatedPerson")
+  groupLinks         PersonGroupLink[]
+
+  @@index([displayName])
+}
+
+model LedgerVehicle {
+  id              String   @id @default(cuid())
+  plateNormalized String   @unique
+  plateDisplay    String
+  model           String?
+  color           String?
+  ownerId         String?
+  owner           LedgerPerson? @relation("VehicleOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  notes           String?  @db.Text
+  matterId        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  sightings Sighting[]
+}
+
+model LedgerPlace {
+  id        String   @id @default(cuid())
+  label     String
+  notes     String?  @db.Text
+  createdAt DateTime @default(now())
+
+  sightings Sighting[]
+}
+
+model LedgerGroup {
+  id        String   @id @default(cuid())
+  name      String
+  kind      String?
+  notes     String?  @db.Text
+  createdAt DateTime @default(now())
+
+  members PersonGroupLink[]
+}
+
+model PersonGroupLink {
+  id       String        @id @default(cuid())
+  personId String
+  person   LedgerPerson  @relation(fields: [personId], references: [id], onDelete: Cascade)
+  groupId  String
+  group    LedgerGroup   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([personId, groupId])
+}
+
+model Sighting {
+  id          String         @id @default(cuid())
+  occurredAt  DateTime       @default(now())
+  freeText    String         @db.Text
+  personId          String?
+  person            LedgerPerson?  @relation("SightingPerson", fields: [personId], references: [id], onDelete: SetNull)
+  relatedPersonId   String?
+  relatedPerson     LedgerPerson?  @relation("SightingRelatedPerson", fields: [relatedPersonId], references: [id], onDelete: SetNull)
+  vehicleId   String?
+  vehicle     LedgerVehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  placeId     String?
+  place       LedgerPlace?   @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  createdById String?
+  createdBy   User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([occurredAt])
+}
+
+model Attachment {
+  id           String   @id @default(cuid())
+  storageKey   String
+  mimeType     String
+  parentType   String
+  parentId     String
+  uploadedById String?
+  uploadedBy   User?    @relation("AttachmentUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([parentType, parentId])
+}
+
+model EmployerOrganization {
+  id                String                     @id @default(cuid())
+  displayName       String
+  legalName         String
+  addressRp         String                     @db.Text
+  defaultSectorId    String
+  legalForm          EmployerLegalForm  @default(LTD)
+  compensationPolicy CompensationPolicy @default(BASE_PLUS_PARTICIPATION)
+  representativeName String
+  ownerUserId           String?
+  ownerUser             User?                    @relation("EmployerOrgOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
+  createdByUserId       String
+  createdBy             User                     @relation("EmployerOrgCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  patronAssignedAt      DateTime?
+  clientRecordId        String?
+  clientRecord          ClientRecord?            @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
+  status                EmployerOrganizationStatus @default(ACTIVE)
+  logoStorageKey        String?
+  representativeSignatureStorageKey String?
+  contractThemeJson     Json?
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+
+  contracts EmploymentContract[]
+  matters   Matter[]
+  members   OrganizationMember[]
+  clientEngagements ClientEngagement[]
+  inboxThreads      InboxThread[]
+  portalInvites     PortalInvite[]
+  patronAttachmentRequests PatronAttachmentRequest[]
+  serviceOfferings        OrgServiceOffering[]
+  agreementsAsAuthor      InterOrgAgreement[] @relation("InterOrgAgreementAuthor")
+  agreementsAsCounterparty InterOrgAgreement[] @relation("InterOrgAgreementCounterparty")
+  agreementsAsPayer       InterOrgAgreement[] @relation("InterOrgAgreementPayer")
+
+  @@index([ownerUserId])
+  @@index([createdByUserId])
+  @@index([clientRecordId])
+  @@index([status])
+}
+
+model ClientEngagement {
+  id                 String                   @id @default(cuid())
+  templateId         String
+  status             ClientEngagementStatus   @default(DRAFT)
+  title              String
+  paramsJson         Json
+  paramsHash         String
+  matterId           String?
+  matter             Matter?                  @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  organizationId     String?
+  organization       EmployerOrganization?    @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  clientLabel        String?
+  createdByUserId    String
+  createdBy          User                     @relation("ClientEngagementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedByUserId    String?
+  updatedBy          User?                    @relation("ClientEngagementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+  finalizedAt        DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+  revisions          ClientEngagementRevision[]
+
+  @@index([templateId, status])
+  @@index([matterId])
+  @@index([organizationId])
+  @@index([createdByUserId])
+}
+
+model ClientEngagementRevision {
+  id                 String            @id @default(cuid())
+  engagementId       String
+  engagement         ClientEngagement  @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  version            Int
+  paramsSnapshotJson Json
+  paramsHash         String
+  pdfStorageKey      String
+  pdfSha256          String
+  generatedAt        DateTime          @default(now())
+  generatedByUserId  String
+  generatedBy        User              @relation("ClientEngagementRevisionAuthor", fields: [generatedByUserId], references: [id], onDelete: Restrict)
+
+  @@unique([engagementId, version])
+  @@index([engagementId])
+}
+
+model OrganizationMember {
+  id             String                   @id @default(cuid())
+  organizationId String
+  organization   EmployerOrganization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orgRole        OrgRole                  @default(EMPLOYEE)
+  grants         Json                     @default("{}")
+  status         OrganizationMemberStatus @default(ACTIVE)
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@index([organizationId])
+}
+
+model EmploymentContract {
+  id                     String                   @id @default(cuid())
+  status                 EmploymentContractStatus @default(DRAFT)
+  employerKind           EmployerKind
+  employerPresetId       String?
+  employerOrganizationId String?
+  employerOrganization   EmployerOrganization?    @relation(fields: [employerOrganizationId], references: [id], onDelete: Restrict)
+  ownerUserId            String
+  ownerUser              User                     @relation("EmploymentContractOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  payloadJson            Json
+  sectorId               String
+  grade                  String
+  employeeDisplayName    String
+  weeklyAmount           Int?
+  trialEnabled           Boolean                  @default(false)
+  createdByUserId        String
+  createdBy              User                     @relation("EmploymentContractCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  finalizedAt            DateTime?
+  pdfStorageKey          String?
+  sheetUpdatedAt         DateTime?
+  sheetPageCount         Int?
+  sheetFullPageCount     Int?
+  sheetFichePageCount    Int?
+  sheetRasterStatus      ContractSheetRasterStatus?
+  pdfUpdatedAt           DateTime?
+  parentContractId       String?
+  parentContract         EmploymentContract?      @relation("EmploymentContractAmendment", fields: [parentContractId], references: [id], onDelete: SetNull)
+  amendments             EmploymentContract[]     @relation("EmploymentContractAmendment")
+  employeeInviteToken        String?                  @unique
+  employeeInviteExpiresAt    DateTime?
+  employeeInviteSubmittedAt  DateTime?
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+
+  @@index([status])
+  @@index([createdByUserId])
+  @@index([ownerUserId])
+  @@index([employeeDisplayName])
+  @@index([employerOrganizationId])
+}
+
+model InboxThread {
+  id                   String            @id @default(cuid())
+  subjectKind          InboxSubjectKind  @default(GENERAL)
+  title                String
+  status               InboxThreadStatus @default(OPEN)
+  source               InboxThreadSource
+  clientUserId         String?
+  clientUser           User?             @relation("InboxClientUser", fields: [clientUserId], references: [id], onDelete: SetNull)
+  clientRecordId       String?
+  clientRecord         ClientRecord?     @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
+  organizationId       String?
+  organization         EmployerOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  matterId             String?
+  matter               Matter?           @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  assignedToUserId     String?
+  assignedTo           User?             @relation("InboxAssignedTo", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  publicSenderName     String?
+  publicSenderContact  String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  closedAt             DateTime?
+  messages             InboxMessage[]
+
+  @@index([status])
+  @@index([assignedToUserId])
+  @@index([clientUserId])
+  @@index([matterId])
+  @@index([organizationId])
+  @@index([clientRecordId])
+  @@index([updatedAt])
+}
+
+model InboxMessage {
+  id             String                 @id @default(cuid())
+  threadId       String
+  thread         InboxThread            @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  body           String                 @db.Text
+  visibility     InboxMessageVisibility @default(CLIENT)
+  authorUserId   String?
+  author         User?                  @relation("InboxMessageAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+  createdAt      DateTime               @default(now())
+  attachments    InboxAttachment[]
+
+  @@index([threadId])
+  @@index([createdAt])
+}
+
+model InboxAttachment {
+  id          String       @id @default(cuid())
+  messageId   String
+  message     InboxMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  storageKey  String
+  fileName    String
+  mimeType    String
+  sizeBytes   Int
+
+  @@index([messageId])
+}
+
+model OrgServiceOffering {
+  id                     String                            @id @default(cuid())
+  employerOrganizationId String
+  employerOrganization   EmployerOrganization              @relation(fields: [employerOrganizationId], references: [id], onDelete: Cascade)
+  label                  String
+  description            String                            @default("") @db.Text
+  unitPrice              Int
+  unit                   String                            @default("forfait")
+  active                 Boolean                           @default(true)
+  sortOrder              Int                               @default(0)
+  approvalStatus         OrgServiceOfferingApprovalStatus  @default(DRAFT)
+  submittedAt            DateTime?
+  approvedAt             DateTime?
+  approvedByUserId       String?
+  approvedBy               User?                           @relation("OrgServiceOfferingApprovedBy", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  rejectionNote          String?                           @db.Text
+  createdAt              DateTime                          @default(now())
+  updatedAt              DateTime                          @updatedAt
+
+  @@index([employerOrganizationId])
+  @@index([employerOrganizationId, active])
+  @@index([approvalStatus])
+}
+
+model InterOrgAgreement {
+  id                      String                   @id @default(cuid())
+  reference               String                   @unique
+  templateId              String                   @default("convention_cadre")
+  status                  InterOrgAgreementStatus  @default(DRAFT)
+  title                   String
+  authorOrgId             String
+  authorOrg               EmployerOrganization     @relation("InterOrgAgreementAuthor", fields: [authorOrgId], references: [id], onDelete: Restrict)
+  counterpartyOrgId       String
+  counterpartyOrg         EmployerOrganization     @relation("InterOrgAgreementCounterparty", fields: [counterpartyOrgId], references: [id], onDelete: Restrict)
+  payerOrgId              String
+  payerOrg                EmployerOrganization     @relation("InterOrgAgreementPayer", fields: [payerOrgId], references: [id], onDelete: Restrict)
+  sectorId                String
+  paramsJson              Json
+  selectedOfferingsJson   Json                     @default("[]")
+  customArticlesJson      Json                     @default("[]")
+  activationMode          InterOrgActivationMode   @default(CO_PRESENT_ATTEST)
+  cabinetVisaPolicy       InterOrgCabinetVisaPolicy @default(NONE)
+  cabinetVisaStatus       InterOrgCabinetVisaStatus @default(NOT_REQUESTED)
+  activatedAt             DateTime?
+  partyAConfirmedAt       DateTime?
+  partyBConfirmedAt       DateTime?
+  coPresentNote           String?                  @db.Text
+  pdfStorageKey           String?
+  pdfUpdatedAt            DateTime?
+  sheetUpdatedAt          DateTime?
+  sheetPageCount          Int?
+  sheetRasterStatus       ContractSheetRasterStatus?
+  createdByUserId         String
+  createdBy               User                     @relation("InterOrgAgreementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedByUserId         String?
+  updatedBy               User?                    @relation("InterOrgAgreementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+  sentAt                  DateTime?
+  counterpartyAcceptedAt  DateTime?
+  counterpartyRejectedAt  DateTime?
+  submittedToCabinetAt    DateTime?
+  cabinetDecidedAt        DateTime?
+  cabinetDecisionNote     String?                  @db.Text
+  cabinetDecidedByUserId    String?
+  cabinetDecidedBy          User?                  @relation("InterOrgAgreementCabinetBy", fields: [cabinetDecidedByUserId], references: [id], onDelete: SetNull)
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  portalInvites           PortalInvite[]
+
+  @@index([status])
+  @@index([authorOrgId])
+  @@index([counterpartyOrgId])
+  @@index([createdByUserId])
+}
+
+model PortalInvite {
+  id                 String             @id @default(cuid())
+  kind               PortalInviteKind
+  tokenHash          String             @unique
+  status             PortalInviteStatus @default(ACTIVE)
+  employerOrgId      String?
+  employerOrg        EmployerOrganization? @relation(fields: [employerOrgId], references: [id], onDelete: Cascade)
+  interOrgAgreementId String?
+  interOrgAgreement  InterOrgAgreement? @relation(fields: [interOrgAgreementId], references: [id], onDelete: Cascade)
+  metadataJson       Json               @default("{}")
+  clientRecordId     String?
+  clientRecord       ClientRecord?      @relation(fields: [clientRecordId], references: [id], onDelete: Cascade)
+  matterId           String?
+  matter             Matter?            @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  expiresAt          DateTime
+  consumedAt         DateTime?
+  consumedByUserId   String?
+  consumedBy         User?              @relation("PortalInviteConsumedBy", fields: [consumedByUserId], references: [id], onDelete: SetNull)
+  reservedForUserId  String?
+  reservedFor        User?              @relation("PortalInviteReservedFor", fields: [reservedForUserId], references: [id], onDelete: SetNull)
+  createdByUserId    String
+  createdBy          User               @relation("PortalInviteCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt          DateTime           @default(now())
+  revokedAt          DateTime?
+  patronAttachmentRequests PatronAttachmentRequest[]
+
+  @@index([employerOrgId])
+  @@index([interOrgAgreementId])
+  @@index([clientRecordId])
+  @@index([matterId])
+  @@index([status])
+  @@index([createdByUserId])
+}
+
+model PatronAttachmentRequest {
+  id               String        @id @default(cuid())
+  portalInviteId   String
+  portalInvite     PortalInvite  @relation(fields: [portalInviteId], references: [id], onDelete: Cascade)
+  employerOrgId    String
+  employerOrg      EmployerOrganization @relation(fields: [employerOrgId], references: [id], onDelete: Cascade)
+  requesterUserId  String
+  requester        User          @relation("PatronAttachmentRequester", fields: [requesterUserId], references: [id], onDelete: Cascade)
+  status           RequestStatus @default(PENDING)
+  resolvedById     String?
+  resolvedBy       User?         @relation("PatronAttachmentResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  resolutionNote   String?       @db.Text
+  createdAt        DateTime      @default(now())
+  resolvedAt       DateTime?
+
+  @@index([status])
+  @@index([employerOrgId])
+  @@index([requesterUserId])
+  @@index([portalInviteId])
+}

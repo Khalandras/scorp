@@ -1,0 +1,5 @@
+CREATE TYPE "EmployerLegalForm" AS ENUM ('LTD', 'SOLE_PROP', 'FRANCHISE', 'SUBSIDIARY');
+CREATE TYPE "CompensationPolicy" AS ENUM ('FIXED', 'BASE_PLUS_PARTICIPATION', 'PARTICIPATION_ONLY_CAPPED');
+
+ALTER TABLE "EmployerOrganization" ADD COLUMN "legalForm" "EmployerLegalForm" NOT NULL DEFAULT 'LTD';
+ALTER TABLE "EmployerOrganization" ADD COLUMN "compensationPolicy" "CompensationPolicy" NOT NULL DEFAULT 'BASE_PLUS_PARTICIPATION';

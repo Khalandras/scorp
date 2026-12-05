@@ -1,0 +1,15 @@
+{
+  "id": "scorp",
+  "legalName": "S·CORP.",
+  "tradeName": "S·CORP.",
+  "addressLines": [
+    "Cabinet S·CORP.",
+    "Los Santos, San Andreas"
+  ],
+  "representativeTitle": "Représentant légal",
+  "defaultRepresentativeName": "Maître Zachary Sinclair",
+  "defaultSigningLawyerName": "Maître Zachary Sinclair",
+  "internalRulesVersion": "RI-SCORP-2026.01",
+  "defaultSectorId": "justice_mairie",
+  "labelPackId": "cabinet"
+}

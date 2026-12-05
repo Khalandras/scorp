@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 32" fill="none" role="img" aria-label="S CORP">
+  <defs>
+    <linearGradient id="goldMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9a227"/>
+      <stop offset="100%" stop-color="#9a7b1c"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="24" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="url(#goldMark)" letter-spacing="0.12em">S</text>
+  <circle cx="14" cy="20" r="2.2" fill="#c9a227"/>
+  <text x="20" y="24" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="url(#goldMark)" letter-spacing="0.18em">CORP</text>
+</svg>

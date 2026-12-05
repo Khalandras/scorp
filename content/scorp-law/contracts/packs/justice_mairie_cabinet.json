@@ -1,0 +1,7 @@
+{
+  "id": "justice_mairie_cabinet",
+  "sectorId": "justice_mairie",
+  "missionsBlockId": "missions_justice_mairie",
+  "obligationsEmployerBlockId": "obligations_employer",
+  "obligationsEmployeeBlockId": "obligations_employee"
+}

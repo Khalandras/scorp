@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "fieldDefs": {
+    "postContractMonths": {
+      "type": "number",
+      "label": "Durée après rupture (mois)",
+      "min": 1,
+      "max": 36
+    },
+    "lookbackMonths": {
+      "type": "number",
+      "label": "Fenêtre clients identifiés (mois)",
+      "min": 1,
+      "max": 36
+    },
+    "scopeNote": {
+      "type": "text",
+      "label": "Précision géographique ou périmètre",
+      "hint": "Optionnel"
+    },
+    "vehicleDescription": {
+      "type": "text",
+      "label": "Véhicule (modèle / type)"
+    },
+    "usageScope": {
+      "type": "text",
+      "label": "Usage autorisé"
+    },
+    "maintenanceResponsibility": {
+      "type": "text",
+      "label": "Entretien / assurance"
+    },
+    "returnDays": {
+      "type": "number",
+      "label": "Délai de restitution (jours)",
+      "min": 1,
+      "max": 90
+    },
+    "fuelCardIncluded": {
+      "type": "boolean",
+      "label": "Carte carburant fournie"
+    },
+    "bonusCapPercent": {
+      "type": "number",
+      "label": "Plafond des primes (% du bénéfice net)",
+      "min": 1,
+      "max": 100
+    },
+    "periodLabel": {
+      "type": "text",
+      "label": "Période de référence"
+    },
+    "paymentDelayDays": {
+      "type": "number",
+      "label": "Délai de versement (jours)",
+      "min": 0,
+      "max": 120
+    },
+    "personalSalesCommissionPercent": {
+      "type": "number",
+      "label": "Commission sur ventes personnelles (%)",
+      "hint": "Optionnel, plafond légal 90 % du CA rapporté",
+      "min": 0,
+      "max": 90
+    },
+    "personalSalesCommissionBasis": {
+      "type": "text",
+      "label": "Assiette de la commission ventes",
+      "hint": "Ex. chiffre d'affaires des ventes personnelles"
+    },
+    "monthlyBonusCapAmount": {
+      "type": "number",
+      "label": "Plafond mensuel primes ($)",
+      "hint": "Optionnel",
+      "min": 0,
+      "max": 99999999
+    },
+    "incidentReportHours": {
+      "type": "number",
+      "label": "Délai signalement incident (heures)",
+      "min": 1,
+      "max": 168
+    },
+    "exceptionsNote": {
+      "type": "textarea",
+      "label": "Exceptions portfolio / œuvres personnelles",
+      "hint": "Optionnel"
+    },
+    "remoteDaysPerWeek": {
+      "type": "number",
+      "label": "Jours télétravail max / semaine",
+      "min": 0,
+      "max": 5
+    },
+    "remoteOnCallNote": {
+      "type": "text",
+      "label": "Astreinte ou réunion présentiel"
+    },
+    "nightPremiumPercent": {
+      "type": "number",
+      "label": "Majoration nuit / week-end (%)",
+      "min": 0,
+      "max": 200
+    },
+    "nightWindowLabel": {
+      "type": "text",
+      "label": "Plages horaires concernées"
+    }
+  },
+  "clauses": {
+    "confidentiality_strict": {
+      "fields": ["incidentReportHours"],
+      "defaults": { "incidentReportHours": 24 },
+      "requiredFields": ["incidentReportHours"]
+    },
+    "intellectual_property": {
+      "fields": ["exceptionsNote"],
+      "defaults": { "exceptionsNote": "" },
+      "requiredFields": []
+    },
+    "non_solicitation_clients": {
+      "fields": ["postContractMonths", "lookbackMonths", "scopeNote"],
+      "defaults": {
+        "postContractMonths": 12,
+        "lookbackMonths": 12,
+        "scopeNote": ""
+      },
+      "requiredFields": ["postContractMonths", "lookbackMonths"]
+    },
+    "participation_standard": {
+      "fields": [
+        "bonusCapPercent",
+        "periodLabel",
+        "paymentDelayDays",
+        "personalSalesCommissionPercent",
+        "personalSalesCommissionBasis",
+        "monthlyBonusCapAmount"
+      ],
+      "defaults": {
+        "bonusCapPercent": 40,
+        "periodLabel": "l'exercice civil ou la période fixée par l'employeur",
+        "paymentDelayDays": 30
+      },
+      "requiredFields": ["bonusCapPercent", "periodLabel", "paymentDelayDays"]
+    },
+    "participation_restaurant": {
+      "fields": [
+        "bonusCapPercent",
+        "periodLabel",
+        "paymentDelayDays",
+        "personalSalesCommissionPercent",
+        "personalSalesCommissionBasis",
+        "monthlyBonusCapAmount"
+      ],
+      "defaults": {
+        "bonusCapPercent": 40,
+        "periodLabel": "la période comptable interne",
+        "paymentDelayDays": 7
+      },
+      "requiredFields": ["bonusCapPercent", "periodLabel", "paymentDelayDays"]
+    },
+    "vehicle": {
+      "fields": [
+        "vehicleDescription",
+        "usageScope",
+        "maintenanceResponsibility",
+        "returnDays",
+        "fuelCardIncluded"
+      ],
+      "defaults": {
+        "vehicleDescription": "véhicule de service de l'employeur",
+        "usageScope": "besoins strictement professionnels",
+        "maintenanceResponsibility": "entretien courant et assurance à la charge des parties selon usage",
+        "returnDays": 7,
+        "fuelCardIncluded": false
+      },
+      "requiredFields": ["vehicleDescription", "usageScope", "maintenanceResponsibility", "returnDays"]
+    },
+    "remote_work_hybrid": {
+      "fields": ["remoteDaysPerWeek", "remoteOnCallNote"],
+      "defaults": {
+        "remoteDaysPerWeek": 2,
+        "remoteOnCallNote": "réunions d'équipe sur site au moins une fois par semaine"
+      },
+      "requiredFields": ["remoteDaysPerWeek", "remoteOnCallNote"]
+    },
+    "night_weekend_premium": {
+      "fields": ["nightPremiumPercent", "nightWindowLabel"],
+      "defaults": {
+        "nightPremiumPercent": 25,
+        "nightWindowLabel": "22h-6h et dimanches"
+      },
+      "requiredFields": ["nightPremiumPercent", "nightWindowLabel"]
+    }
+  }
+}

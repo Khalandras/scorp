@@ -1,0 +1,38 @@
+{
+  "deliverablesEpoch": "2026-11-28T05:30:00Z",
+  "brand": {
+    "cabinetName": "S·CORP.",
+    "legalName": "S·CORP.",
+    "sealText": "S·CORP"
+  },
+  "colors": {
+    "paper": "#ffffff",
+    "ink": "#1a1a1a",
+    "inkMuted": "#4a4a4a",
+    "gold": "#9a7b1c",
+    "goldDim": "#7a6120",
+    "hudBand": "#1c1a18",
+    "hudBandText": "#e8e6e2",
+    "hudAccent": "#6a8f9a",
+    "hudGrid": "rgba(255, 255, 255, 0.06)",
+    "payPanelBg": "#f4f3f0",
+    "wax": "#6b5420"
+  },
+  "fonts": {
+    "display": "\"Orbitron\", system-ui, sans-serif",
+    "serif": "\"Cormorant Garamond\", Georgia, serif",
+    "sans": "\"DM Sans\", system-ui, sans-serif",
+    "mono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "scriptSignature": "\"Caveat\", \"Segoe Script\", cursive"
+  },
+  "seal": {
+    "text": "S·CORP",
+    "rotationDeg": -8,
+    "sizePx": 140,
+    "footerSizePx": 52,
+    "footerOpacity": 0.72,
+    "signatureBlockMaxHeightPx": 130,
+    "signatureHudMaxHeightPx": 44
+  },
+  "watermarkDraft": "PROTO · NON CERTIFIÉ"
+}

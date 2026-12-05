@@ -1,0 +1,29 @@
+import type { ReactNode } from "react";
+import { ZoneEntryFade } from "@/components/ui/ZoneEntryFade";
+
+export function PortalPageFrame({
+  title,
+  children,
+  kicker = "Portail",
+  breadcrumb,
+  proseSurface = false,
+}: {
+  title: string;
+  children: React.ReactNode;
+  kicker?: string;
+  breadcrumb?: ReactNode;
+  proseSurface?: boolean;
+}) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      {breadcrumb ? <nav className="mb-4 text-sm text-[var(--scorp-muted)]">{breadcrumb}</nav> : null}
+      <ZoneEntryFade>
+        <div className="portal-hud-bracket portal-page-title-scan">
+          <p className="portal-signal-label">{kicker}</p>
+          <h1 className="font-display mt-3 text-3xl text-white">{title}</h1>
+        </div>
+      </ZoneEntryFade>
+      <div className={proseSurface ? "portal-prose-surface mt-8" : "mt-8"}>{children}</div>
+    </div>
+  );
+}

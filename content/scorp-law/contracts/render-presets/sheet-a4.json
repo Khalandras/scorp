@@ -1,0 +1,10 @@
+{
+  "id": "sheet-a4",
+  "labelFr": "Plaquette certificat",
+  "layout": "sheet",
+  "showSeal": true,
+  "showHudBand": true,
+  "watermarkIfDraft": true,
+  "sheetBlockIds": ["sheet_header", "sheet_parties", "sheet_pay", "sheet_signatures"],
+  "includeClausesInSheet": false
+}

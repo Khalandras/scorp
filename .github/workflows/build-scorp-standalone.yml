@@ -1,0 +1,37 @@
+name: Build scorp standalone
+
+on:
+  workflow_call:
+    outputs:
+      artifact_name:
+        description: Nom artifact Actions
+        value: ${{ jobs.build.outputs.artifact_name }}
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: vars.ACTIONS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      artifact_name: scorp-standalone-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Build et tarball
+        run: |
+          bash scripts/deploy/package-scorp-standalone.sh "${{ github.sha }}" /tmp/scorp-standalone.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scorp-standalone-${{ github.sha }}
+          path: /tmp/scorp-standalone.tar.gz
+          retention-days: 14

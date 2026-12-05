@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "orgs": [
+    {
+      "displayName": "S·CORP.",
+      "legalName": "S·CORP.",
+      "addressRp": "Cabinet d'avocats et de conseil, Mission Row, Los Santos, San Andreas",
+      "defaultSectorId": "justice_mairie",
+      "legalForm": "LTD",
+      "representativeName": "Maître Zachary Sinclair",
+      "logoUrl": "https://media.discordapp.net/attachments/1120454426541424642/1574161856237408317/LogoSCorp.png?ex=6b0d35b9&is=6b0be439&hm=908b821f8f58a34b903b697c249cdde8b74451001fc1a3bc47bf35fd572f0bbd&format=webp&quality=lossless&width=1024&height=1024"
+    },
+    {
+      "displayName": "Lucky Plucker",
+      "legalName": "Lucky Plucker Los Santos LTD",
+      "addressRp": "Restauration rapide, Los Santos, San Andreas",
+      "defaultSectorId": "restaurant",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1571085574721241099/image.png?ex=6b0d3976&is=6b0be7f6&hm=1cca212a12e347f63e3e3515a885127eb515b6fe5d547138da3680170ffdc86d&format=webp&quality=lossless&width=384&height=368"
+    },
+    {
+      "displayName": "Al Dente's",
+      "legalName": "Al Dente's Ristorante LTD",
+      "addressRp": "Spécialités italiennes, Los Santos, San Andreas",
+      "defaultSectorId": "restaurant",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1570796147088560299/Logo_retro_italien_avec_femme_et_pates-removebg-preview.png?ex=6b0d7d69&is=6b0c2be9&hm=18fdd258d6acc053fdc3b3c0314ac4aee3a09c645815e203d9197aaebb4aa0e1&format=webp&quality=lossless"
+    },
+    {
+      "displayName": "Peak Tower",
+      "legalName": "Peak Towers Hospitality LTD",
+      "addressRp": "Hôtel de luxe, Vinewood, Los Santos, San Andreas",
+      "defaultSectorId": "services",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1565048425568018634/Embleme_dore_Peak_Towers_Bar.png?ex=6b0d03ad&is=6b0bb22d&hm=771194d5989e9c2dcaaf8e47303686df9a333d67658232a4e9a3dfd811bb718c&format=webp&quality=lossless&width=1024&height=1024"
+    },
+    {
+      "displayName": "Tropical Height",
+      "legalName": "Tropical Height Nightclub LTD",
+      "addressRp": "Discothèque, Los Santos, San Andreas",
+      "defaultSectorId": "nightlife",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1554837407646482513/1790681086753.jpg?backend=b2&ex=6b0d70ad&is=6b0c1f2d&hm=e051e10a07be43a7e479ef6d8cda0c5e161cd7b68b4b7c86c603ec48f3b33108&format=webp&width=683&height=1024"
+    },
+    {
+      "displayName": "Nova Fuel Hydrocarbures",
+      "legalName": "Nova Fuel Hydrocarbures LTD",
+      "addressRp": "Raffinage et distribution, San Andreas",
+      "defaultSectorId": "services",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1554251800440209418/ChatGPT_Image_29_sept._2026_00_01_31.png?ex=6b0d4989&is=6b0bf809&hm=03633e9b4459de4a434beb79928860d95a1e23625ab1ebfc64c2e72f4871ef3e&format=webp&quality=lossless&width=384&height=366"
+    },
+    {
+      "displayName": "Fukaru",
+      "legalName": "Fukaru Automotive LTD",
+      "addressRp": "Garage et réparation, Los Santos, San Andreas",
+      "defaultSectorId": "garage",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1545815808884609084/7C80935B-D09E-438E-901B-E1936DC34F0A.png?ex=6b0d9428&is=6b0c42a8&hm=4d0c5083973259f91c688396d0a15563e164330b33d71af03901b72edaf8261a&format=webp&quality=lossless&width=384&height=384"
+    },
+    {
+      "displayName": "Weazel News",
+      "legalName": "Weazel News Media LTD",
+      "addressRp": "Rédaction et studios, Los Santos, San Andreas",
+      "defaultSectorId": "services",
+      "representativeName": "Direction de la rédaction",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1531069257306083358/latest.png?ex=6b0d531c&is=6b0c019c&hm=0cc557c60b6a166e202719c814bd498708053fb5df0f14406bdff3630bb329f0&format=webp&quality=lossless&width=1024&height=1024"
+    },
+    {
+      "displayName": "La Haute - Syndicate",
+      "legalName": "La Haute Syndicate Nightlife LTD",
+      "addressRp": "Club de nuit prestige, Vinewood, Los Santos, San Andreas",
+      "defaultSectorId": "nightlife",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1545201175543025804/Capture_decran_2026-07-29_232648.png?ex=6b0d51fc&is=6b0c007c&hm=abdae72f1c72d985eeace616caaa5bf8dae9c427d6ac60c80abdaae9e7a743a3&format=webp&quality=lossless"
+    },
+    {
+      "displayName": "Dynasty 8",
+      "legalName": "Dynasty 8 Real Estate LTD",
+      "addressRp": "Agence immobilière, Los Santos, San Andreas",
+      "defaultSectorId": "real_estate",
+      "representativeName": "Direction générale",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1545090507485741066/image.png?ex=6b0d93ab&is=6b0c422b&hm=b1e9c16b5543409133e97a43c47676e468c30a623a2f2d0e6f8fcece15bbc932&format=webp&quality=lossless&width=1024&height=1024"
+    },
+    {
+      "displayName": "LSMD",
+      "legalName": "Los Santos Medical Department",
+      "addressRp": "Établissement hospitalier public, Los Santos, San Andreas",
+      "defaultSectorId": "services",
+      "representativeName": "Administration hospitalière",
+      "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1530722930697437194/logos_ems.png?ex=6b0d6212&is=6b0c1092&hm=74a0447f3d3ab287caa176b446179ed2af127a06d8e780ea4ab19f11a82c3994&format=webp&quality=lossless"
+    }
+  ]
+}

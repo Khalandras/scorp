@@ -1,0 +1,2713 @@
+CODE DE PROCÉDURE CRIMINELLE DE LA RÉPUBLIQUE DE SAN ANDREAS
+
+Créé par Thomas | Discord : thomassss
+
+PARTIE I : PRINCIPES GÉNÉRAUX DE PROCÉDURE
+
+Section A : Objet et application de la procédure criminelle
+
+Section B : Droits fondamentaux du suspect et de l’accusé
+
+Section C : Bases légales de l’intervention policière
+
+PARTIE II : CONTRÔLE, INTERPELLATION ET ARRESTATION
+
+Section A : Contrôle et vérification d’identité
+
+Section B : Interpellation et arrestation
+
+Section C : Notification des droits et garanties de l’arrestation
+
+PARTIE III : RÉTENTION JUDICIAIRE ET INTERROGATOIRE
+
+Section A : Placement en rétention judiciaire
+
+Section B : Droits durant la rétention judiciaire
+
+Section C : Interrogatoire et déclarations
+
+Section D : Fin de rétention judiciaire
+
+PARTIE IV : FOUILLES, PERQUISITIONS ET SAISIES
+
+Section A : Fouilles de sécurité et fouilles personnelles
+
+Section B : Fouilles de véhicules
+
+Section C : Perquisitions
+
+Section D : Saisies, scellés et conservation des preuves
+
+PARTIE V : MANDATS
+
+Section A : Dispositions générales relatives aux mandats
+
+Section B : Mandats relatifs aux personnes
+
+Section C : Mandats relatifs aux lieux, biens et preuves
+
+Section D : Exécution des mandats
+
+PARTIE VI : POURSUITES ET RÔLE DU BUREAU DU PROCUREUR
+
+Section A : Transmission et appréciation du dossier
+
+Section B : Qualification, poursuites et mise en accusation
+
+Section C : Audience immédiate et négociation de peine
+
+Section D : Mesures alternatives et décisions avant jugement
+
+PARTIE VII : AUDIENCE, PROCÈS ET VERDICT
+
+Section A : Ouverture et organisation de l’audience
+
+Section B : Déroulement des débats
+
+Section C : Incidents, objections et demandes procédurales
+
+Section D : Décision, verdict et peine
+
+PARTIE VIII : PREUVES, NULLITÉS ET VICES DE PROCÉDURE
+
+Section A : Recevabilité et valeur des preuves
+
+Section B : Preuves irrégulières ou illégales
+
+Section C : Nullités et vices de procédure
+
+Section D : Abus de procédure et sanctions procédurales
+
+PARTIE IX : APPEL, RECOURS ET EXÉCUTION DES DÉCISIONS
+
+Section A : Appel et voies de recours
+
+Section B : Contestation de détention et habeas corpus
+
+Section C : Révision, erreur judiciaire et réparation
+
+Section D : Exécution des décisions
+
+PARTIE I : PRINCIPES GÉNÉRAUX DE PROCÉDURE
+
+Section A : Objet et application de la procédure criminelle
+
+Article 100 — Objet de la procédure criminelle
+
+100-1 Définition :
+
+La procédure criminelle désigne l’ensemble des règles applicables à la recherche, la constatation, la poursuite et le jugement des infractions pénales commises sur le territoire de San Andreas.
+
+100-2 Application :
+
+La procédure criminelle s’applique à toute personne suspectée, poursuivie, accusée ou condamnée pour une infraction prévue par le Code Pénal — Crimes et Peines.
+
+100-3 Autorités concernées :
+
+La procédure criminelle encadre l’action des forces de l’ordre, du Bureau du Procureur, des avocats, des juges et de toute autorité participant à une enquête, une poursuite ou une audience pénale.
+
+100-4 Finalité :
+
+La procédure criminelle a pour finalité de permettre la manifestation de la vérité, la protection de l’ordre public, la poursuite des infractions et la garantie des droits fondamentaux des personnes mises en cause.
+
+100-5 Équilibre procédural :
+
+Toute procédure pénale doit rechercher un équilibre entre les nécessités de sécurité publique, les besoins de l’enquête, les droits de la défense et le respect des libertés individuelles.
+
+Article 101 — Principe de légalité procédurale
+
+101-1 Principe :
+
+Aucune mesure de contrainte, d’enquête, de rétention, de perquisition, de saisie ou de poursuite ne peut être mise en œuvre sans base légale suffisante.
+
+101-2 Base légale :
+
+Une base légale peut résulter du présent code, du Code Pénal — Crimes et Peines, d’un mandat valablement délivré, d’une décision judiciaire, d’un flagrant délit, d’une suspicion raisonnable ou d’une cause probable selon la mesure concernée.
+
+101-3 Interdiction des procédures arbitraires :
+
+Toute mesure prise sans motif légitime, sans lien avec une infraction ou dans un but étranger à l’enquête est considérée comme abusive.
+
+101-4 Contrôle judiciaire :
+
+Le juge peut contrôler la régularité d’un acte de procédure et en tirer toute conséquence utile, notamment l’exclusion d’une preuve, l’annulation d’un acte ou la libération d’une personne irrégulièrement détenue.
+
+Article 102 — Présomption d’innocence
+
+102-1 Définition :
+
+Toute personne suspectée ou accusée d’une infraction est présumée innocente jusqu’à ce que sa culpabilité soit légalement établie par une décision définitive d’une juridiction compétente.
+
+102-2 Charge de la preuve :
+
+La charge de prouver la culpabilité de l’accusé appartient à l’accusation. L’accusé n’a pas à prouver son innocence.
+
+102-3 Doute raisonnable :
+
+Lorsqu’un doute raisonnable subsiste sur la culpabilité de l’accusé, celui-ci doit bénéficier à la défense.
+
+102-4 Effets procéduraux :
+
+La présomption d’innocence n’interdit pas l’arrestation, la rétention, les mesures d’enquête ou les poursuites, dès lors que ces mesures reposent sur une base légale suffisante et sont strictement nécessaires.
+
+102-5 Communication publique :
+
+Les autorités judiciaires et policières doivent éviter toute déclaration présentant publiquement une personne comme coupable avant condamnation définitive.
+
+Section B : Droits fondamentaux du suspect et de l’accusé
+
+Article 103 — Droits fondamentaux de la personne mise en cause
+
+103-1 Principe :
+
+Toute personne suspectée, interpellée, retenue, arrêtée ou accusée bénéficie de droits fondamentaux garantis pendant l’ensemble de la procédure criminelle.
+
+103-2 Droits garantis :
+
+La personne mise en cause dispose notamment du droit de garder le silence, du droit d’être informée des faits qui lui sont reprochés, du droit d’être assistée par un avocat, du droit de consulter un médecin en cas de nécessité, du droit de prévenir une personne de confiance sauf nécessité impérieuse de l’enquête, du droit d’être traitée avec dignité et du droit de contester la légalité de sa détention ou d’un acte de procédure.
+
+103-3 Information des droits :
+
+Les droits doivent être notifiés à la personne dès son arrestation ou, au plus tard, dès son placement en rétention judiciaire.
+
+103-4 Défaut de notification :
+
+Le défaut de notification des droits peut entraîner l’exclusion des déclarations obtenues pendant la période irrégulière, sauf si le juge estime que l’irrégularité n’a pas porté atteinte aux droits de la défense.
+
+103-5 Renonciation :
+
+Une personne peut renoncer à l’exercice de certains droits, notamment à la présence immédiate d’un avocat, à condition que cette renonciation soit libre, éclairée et consignée dans la procédure.
+
+Article 104 — Droit au silence
+
+104-1 Définition :
+
+Toute personne suspectée, retenue ou accusée a le droit de garder le silence et de ne pas répondre aux questions des forces de l’ordre, du Bureau du Procureur ou de toute autorité chargée de l’enquête.
+
+104-2 Absence de conséquence automatique :
+
+Le silence d’une personne ne peut, à lui seul, être considéré comme une preuve de culpabilité.
+
+104-3 Interrogatoire :
+
+Aucune personne ne peut être contrainte de s’incriminer elle-même par menace, violence, pression illégitime, promesse abusive ou manœuvre déloyale.
+
+104-4 Mention obligatoire :
+
+Lorsqu’une personne est interrogée dans le cadre d’une rétention judiciaire, il doit être mentionné qu’elle a été informée de son droit de garder le silence.
+
+Article 105 — Droit à l’avocat
+
+105-1 Principe :
+
+Toute personne suspectée, retenue ou accusée a le droit d’être assistée par un avocat de son choix ou, à défaut, par un avocat commis d’office lorsque la procédure l’exige.
+
+105-2 Intervention de l’avocat :
+
+L’avocat peut assister son client lors des interrogatoires, formuler des observations, soulever des irrégularités, demander l’accès aux éléments utiles du dossier et présenter des demandes auprès du procureur ou du juge.
+
+105-3 Entretien confidentiel :
+
+La personne retenue ou accusée peut s’entretenir confidentiellement avec son avocat avant tout interrogatoire important, sauf urgence impérieuse liée à la sécurité des personnes ou à la préservation immédiate des preuves.
+
+105-4 Absence d’avocat :
+
+L’absence d’avocat n’empêche pas nécessairement la poursuite de la procédure si la personne a été informée de son droit, qu’elle y a renoncé ou qu’aucun avocat n’est disponible dans un délai raisonnable.
+
+105-5 Limite :
+
+L’exercice du droit à l’avocat ne peut être utilisé dans le seul but de retarder abusivement la procédure.
+
+Article 106 — Droit d’être informé des faits reprochés
+
+106-1 Principe :
+
+Toute personne arrêtée ou placée en rétention judiciaire doit être informée, dans un délai raisonnable, des faits qui lui sont reprochés.
+
+106-2 Contenu de l’information :
+
+L’information doit indiquer la nature générale des faits, les infractions envisagées lorsque celles-ci sont déjà identifiées, ainsi que les principaux motifs justifiant la mesure.
+
+106-3 Évolution des charges :
+
+Les chefs d’accusation peuvent être modifiés, ajoutés, retirés ou requalifiés au cours de l’enquête ou de la procédure, sous le contrôle du procureur ou du juge.
+
+106-4 Défaut d’information :
+
+Une absence totale d’information sur les motifs de l’arrestation ou de la rétention peut constituer un vice de procédure lorsqu’elle porte atteinte aux droits de la défense.
+
+Section C : Bases légales de l’intervention policière
+
+Article 107 — Suspicion raisonnable
+
+107-1 Définition :
+
+La suspicion raisonnable est un ensemble d’éléments objectifs permettant à un agent des forces de l’ordre de penser qu’une personne est impliquée dans une infraction, qu’elle vient de la commettre, qu’elle est en train de la commettre ou qu’elle s’apprête à la commettre.
+
+107-2 Éléments constitutifs :
+
+La suspicion raisonnable peut résulter notamment du comportement de la personne, de sa présence dans un lieu lié à une infraction, d’un signalement crédible, d’éléments matériels visibles, d’une incohérence manifeste lors d’un contrôle ou d’une information issue d’une enquête en cours.
+
+107-3 Mesures autorisées :
+
+La suspicion raisonnable permet notamment de procéder à un contrôle simple, à une rétention pour identification, à une vérification limitée ou à une fouille de sécurité lorsque les conditions du présent code sont réunies.
+
+107-4 Limites :
+
+La suspicion raisonnable ne permet pas, à elle seule, de procéder à une perquisition d’un domicile, à une saisie étendue ou à une mesure de surveillance intrusive, sauf exception prévue par le présent code.
+
+Article 108 — Cause probable
+
+108-1 Définition :
+
+La cause probable est un niveau de justification supérieur à la suspicion raisonnable. Elle existe lorsque les éléments disponibles permettent raisonnablement de croire qu’une infraction a été commise et qu’une personne, un lieu, un véhicule ou un bien est directement lié à cette infraction.
+
+108-2 Application :
+
+La cause probable peut justifier notamment une arrestation, une fouille approfondie, une fouille de véhicule, une demande de mandat, une saisie de preuve ou une perquisition dans les cas autorisés par le présent code.
+
+108-3 Appréciation :
+
+La cause probable s’apprécie au regard des circonstances connues au moment où la mesure est prise, et non au regard des éléments découverts postérieurement.
+
+108-4 Insuffisance :
+
+Une simple intuition, une rumeur non vérifiée, une apparence générale ou un comportement isolé ne suffit pas nécessairement à caractériser une cause probable.
+
+Article 109 — Proportionnalité et nécessité
+
+109-1 Principe :
+
+Toute mesure de procédure doit être nécessaire, proportionnée et adaptée à la gravité des faits, au comportement de la personne concernée et aux nécessités de l’enquête.
+
+109-2 Mesure la moins attentatoire :
+
+Lorsqu’un objectif peut être atteint par plusieurs moyens, les autorités doivent privilégier la mesure la moins attentatoire aux libertés individuelles, sauf nécessité contraire liée à la sécurité ou à la préservation des preuves.
+
+109-3 Usage de la contrainte :
+
+L’usage de la contrainte physique, du menottage, de la fouille, de la rétention ou de toute mesure restrictive de liberté doit être justifié par les circonstances.
+
+109-4 Abus de procédure :
+
+Une mesure manifestement excessive, vexatoire, discriminatoire ou sans lien avec l’enquête peut être qualifiée d’abus de procédure.
+
+109-5 Conséquences :
+
+L’abus de procédure peut entraîner l’annulation de l’acte, l’exclusion d’une preuve, la libération de la personne retenue ou toute autre mesure décidée par le juge.
+
+Article 110 — Bonne foi procédurale
+
+110-1 Principe :
+
+Les forces de l’ordre, le Bureau du Procureur, les avocats et les juges doivent agir de bonne foi dans l’application de la procédure criminelle.
+
+110-2 Application aux forces de l’ordre :
+
+Les forces de l’ordre doivent accomplir leurs actes dans le but de constater les infractions, protéger les personnes, préserver les preuves et exécuter les décisions légalement prises.
+
+110-3 Application au Bureau du Procureur :
+
+Le procureur conduit ou supervise les poursuites dans l’intérêt de la justice. Il ne recherche pas uniquement la condamnation, mais l’application loyale de la loi pénale.
+
+110-4 Application à la défense :
+
+La défense peut contester tout acte, toute preuve ou toute poursuite, mais ne peut user de manœuvres dilatoires manifestement abusives ou frauduleuses.
+
+110-5 Contrôle du juge :
+
+Le juge veille au respect de la loyauté procédurale et peut sanctionner les abus commis par toute partie à la procédure.
+
+Article 111 — Nullité et irrégularité procédurale
+
+111-1 Définition :
+
+Une irrégularité procédurale est une violation d’une règle prévue par le présent code ou par une décision judiciaire applicable à la procédure.
+
+111-2 Vice mineur :
+
+Un vice mineur est une irrégularité qui n’a pas porté atteinte aux droits fondamentaux de la personne concernée, à la fiabilité de la preuve ou à l’équité générale de la procédure.
+
+111-3 Vice majeur :
+
+Un vice majeur est une irrégularité portant atteinte aux droits de la défense, à la liberté individuelle, à la légalité d’une mesure coercitive ou à la fiabilité d’un élément essentiel du dossier.
+
+111-4 Conséquences :
+
+Le juge peut décider, selon la gravité du vice, de ne prononcer aucune annulation, d’écarter une preuve, d’annuler un acte, d’annuler partiellement la procédure, d’ordonner la libération d’une personne ou de rejeter tout ou partie des poursuites.
+
+111-5 Absence d’automaticité :
+
+Une irrégularité ne rend pas automatiquement toute la procédure nulle. Le juge apprécie l’effet réel de l’irrégularité sur les droits de la défense, la loyauté de l’enquête et la fiabilité des preuves.
+
+Article 112 — Interprétation de la procédure criminelle
+
+112-1 Principe :
+
+Les dispositions du présent code doivent être interprétées de manière à garantir à la fois l’efficacité de l’action pénale et le respect des droits fondamentaux.
+
+112-2 Silence du texte :
+
+En cas de silence du présent code, le juge peut statuer selon les principes généraux du droit, les usages judiciaires reconnus et la jurisprudence applicable.
+
+112-3 Interdiction de créer une infraction :
+
+L’interprétation procédurale ne peut jamais créer une nouvelle infraction ni aggraver une peine non prévue par le Code Pénal — Crimes et Peines.
+
+112-4 Cohérence juridique :
+
+Les règles de procédure doivent être appliquées de manière cohérente avec les textes en vigueur, les décisions de justice applicables et les principes fondamentaux de l’État de San Andreas.
+
+PARTIE II : CONTRÔLE, INTERPELLATION ET ARRESTATION
+
+Section A : Contrôle et vérification d’identité
+
+Article 113 — Contrôle simple
+
+113-1 Définition :
+
+Le contrôle simple désigne la vérification temporaire effectuée par les forces de l’ordre afin d’établir l’identité d’une personne, de prévenir une infraction, de constater une situation suspecte ou de garantir la sécurité publique.
+
+113-2 Conditions :
+
+Le contrôle simple peut être réalisé lorsqu’il existe une suspicion raisonnable, lorsqu’une infraction vient d’être commise, est en cours de commission ou semble se préparer, ou lorsqu’une situation présente un risque pour l’ordre public ou la sécurité des personnes.
+
+113-3 Durée :
+
+Le contrôle simple ne peut excéder une durée maximale de 15 minutes, sauf si les circonstances justifient une rétention pour identification ou une arrestation.
+
+113-4 Obligations de la personne contrôlée :
+
+La personne contrôlée doit décliner son identité et présenter, lorsque cela est possible, un document permettant de l’établir.
+
+113-5 Fin du contrôle :
+
+Lorsque l’identité est établie et qu’aucun élément ne justifie une mesure plus contraignante, la personne doit être immédiatement laissée libre.
+
+Article 114 — Rétention pour identification
+
+114-1 Définition :
+
+La rétention pour identification désigne la mesure permettant aux forces de l’ordre de retenir temporairement une personne lorsque son identité ne peut être établie immédiatement ou lorsqu’il existe un doute sérieux sur l’identité déclarée.
+
+114-2 Conditions :
+
+La rétention pour identification peut être décidée lorsque la personne refuse de s’identifier, fournit une identité manifestement fausse, ne dispose d’aucun document permettant de confirmer son identité ou lorsqu’une vérification complémentaire est nécessaire dans le cadre d’une suspicion raisonnable.
+
+114-3 Durée :
+
+La rétention pour identification ne peut excéder une durée maximale de 1 heure.
+
+114-4 Mesures autorisées :
+
+Pendant la rétention pour identification, les forces de l’ordre peuvent procéder aux vérifications nécessaires, consulter les fichiers autorisés, contacter les services compétents et effectuer une fouille de sécurité lorsque celle-ci est justifiée.
+
+114-5 Issue de la rétention :
+
+À l’issue de la rétention pour identification, la personne doit être laissée libre, placée en rétention judiciaire ou arrêtée si les éléments recueillis établissent une cause probable.
+
+Article 115 — Contrôle routier
+
+115-1 Définition :
+
+Le contrôle routier désigne la vérification effectuée par les forces de l’ordre à l’encontre du conducteur d’un véhicule ou de ses occupants dans le cadre de la sécurité routière, de la prévention des infractions ou de la recherche d’éléments liés à une enquête.
+
+115-2 Conditions :
+
+Un contrôle routier peut être réalisé en cas d’infraction routière constatée, de comportement dangereux, de suspicion raisonnable, de signalement du véhicule, de contrôle administratif ou de nécessité liée à la sécurité publique.
+
+115-3 Vérifications autorisées :
+
+Les forces de l’ordre peuvent vérifier l’identité du conducteur, les documents du véhicule, la validité du permis, l’immatriculation, l’assurance, l’état apparent du véhicule et l’existence d’un signalement.
+
+115-4 Fouille du véhicule :
+
+La fouille du véhicule ne peut être réalisée que dans les conditions prévues par le présent code, notamment en cas de consentement, de cause probable, de flagrant délit, de danger immédiat ou de mandat.
+
+115-5 Immobilisation :
+
+Le véhicule peut être temporairement immobilisé lorsque son conducteur ne peut justifier de son identité, de son droit de conduire, de la régularité du véhicule ou lorsque le véhicule est lié à une infraction.
+
+Section B : Interpellation et arrestation
+
+Article 116 — Interpellation
+
+116-1 Définition :
+
+L’interpellation désigne l’acte par lequel les forces de l’ordre contraignent une personne à demeurer à leur disposition afin de prévenir un danger, constater une infraction, sécuriser une scène ou procéder à une arrestation.
+
+116-2 Conditions :
+
+L’interpellation peut être réalisée lorsqu’il existe une suspicion raisonnable, une cause probable, un flagrant délit, un mandat ou une nécessité immédiate de sécurité.
+
+116-3 Usage de la contrainte :
+
+La contrainte utilisée lors de l’interpellation doit être strictement nécessaire et proportionnée au comportement de la personne, à la gravité des faits, au risque de fuite, au danger pour autrui ou au risque de destruction de preuves.
+
+116-4 Menottage :
+
+Le menottage peut être utilisé lorsque la personne représente un danger pour elle-même ou autrui, lorsqu’il existe un risque de fuite, lorsque les faits reprochés sont d’une gravité particulière ou lorsque les circonstances l’exigent pour la sécurité des agents.
+
+116-5 Effets :
+
+L’interpellation peut conduire à un simple contrôle, à une rétention pour identification, à une rétention judiciaire ou à une arrestation selon les éléments recueillis.
+
+Article 117 — Arrestation
+
+117-1 Définition :
+
+L’arrestation désigne la mesure par laquelle une personne est privée de liberté en raison d’une cause probable permettant de penser qu’elle a commis, tenté de commettre ou participé à une infraction pénale.
+
+117-2 Conditions générales :
+
+L’arrestation doit reposer sur une cause probable, un flagrant délit ou un mandat valablement délivré.
+
+117-3 Information de la personne :
+
+La personne arrêtée doit être informée, dans un délai raisonnable, du fait qu’elle est arrêtée et des motifs généraux de son arrestation.
+
+117-4 Transport :
+
+La personne arrêtée peut être transportée dans un lieu sécurisé afin d’être identifiée, fouillée, entendue, présentée au Bureau du Procureur ou présentée à un juge.
+
+117-5 Rapport d’arrestation :
+
+Toute arrestation doit donner lieu à un rapport mentionnant l’identité de la personne arrêtée, les motifs de l’arrestation, les faits reprochés, les éléments justifiant la cause probable et les mesures prises.
+
+Article 118 — Arrestation sans mandat
+
+118-1 Principe :
+
+Une arrestation sans mandat peut être réalisée lorsque les circonstances permettent d’établir une cause probable ou lorsque l’infraction est commise en flagrant délit.
+
+118-2 Flagrant délit :
+
+Il y a flagrant délit lorsque l’infraction est en train de se commettre, vient de se commettre ou lorsque la personne est poursuivie immédiatement après les faits avec des indices apparents de participation.
+
+118-3 Risque immédiat :
+
+L’arrestation sans mandat peut également être justifiée lorsqu’il existe un risque immédiat de fuite, de violence, de destruction de preuves, de pression sur un témoin ou de poursuite de l’infraction.
+
+118-4 Obligation de justification :
+
+L’agent ayant procédé à une arrestation sans mandat doit pouvoir justifier les éléments objectifs ayant fondé la mesure.
+
+118-5 Contrôle ultérieur :
+
+L’arrestation sans mandat peut être contrôlée par le Bureau du Procureur ou par le juge, notamment en cas de contestation de la personne arrêtée ou de son avocat.
+
+Article 119 — Arrestation avec mandat
+
+119-1 Principe :
+
+Une arrestation peut être réalisée sur le fondement d’un mandat d’arrêt délivré par une autorité compétente.
+
+119-2 Autorité compétente :
+
+Le mandat d’arrêt peut être délivré par un juge ou par le Bureau du Procureur dans les conditions prévues par le présent code.
+
+119-3 Mandat délivré par le Bureau du Procureur :
+
+Le Bureau du Procureur peut délivrer un mandat d’arrêt lorsque les éléments du dossier établissent une cause probable suffisante. Ce mandat peut être contesté devant le juge et annulé si ses bases légales sont insuffisantes.
+
+119-4 Exécution :
+
+Lors de l’exécution du mandat, les forces de l’ordre doivent informer la personne concernée de l’existence du mandat, sauf impossibilité immédiate liée à la sécurité ou aux circonstances de l’arrestation.
+
+119-5 Annulation :
+
+Le juge peut annuler un mandat d’arrêt lorsqu’il constate une absence de cause probable, une erreur manifeste, une atteinte disproportionnée aux droits fondamentaux ou une irrégularité substantielle.
+
+Section C : Notification des droits et garanties de l’arrestation
+
+Article 120 — Notification des droits
+
+120-1 Principe :
+
+Toute personne arrêtée doit être informée de ses droits dès que les circonstances le permettent et, au plus tard, lors de son placement en rétention judiciaire.
+
+120-2 Droits notifiés :
+
+La notification doit comprendre le droit de garder le silence, le droit d’être informé des faits reprochés, le droit à l’assistance d’un avocat, le droit de consulter un médecin en cas de nécessité et le droit de contester la légalité de la mesure.
+
+120-3 Forme :
+
+La notification des droits peut être orale ou écrite. Elle doit être consignée dans le rapport d’arrestation ou dans le procès-verbal de rétention.
+
+120-4 Défaut de notification :
+
+Le défaut de notification des droits n’entraîne pas automatiquement l’annulation de toute la procédure. Le juge apprécie si cette irrégularité a porté atteinte aux droits de la défense ou à la fiabilité des déclarations recueillies.
+
+120-5 Régularisation :
+
+Lorsque les droits n’ont pas été immédiatement notifiés, ils doivent l’être dès que l’irrégularité est constatée. Les actes réalisés avant cette régularisation peuvent être contestés devant le juge.
+
+Article 121 — Fouille de sécurité lors de l’interpellation ou de l’arrestation
+
+121-1 Définition :
+
+La fouille de sécurité désigne la vérification limitée destinée à rechercher des armes, objets dangereux, moyens d’évasion ou éléments susceptibles de menacer la sécurité des personnes.
+
+121-2 Conditions :
+
+La fouille de sécurité peut être réalisée lors d’une interpellation, d’une arrestation, d’un placement en rétention ou lorsqu’il existe une suspicion raisonnable que la personne détient un objet dangereux.
+
+121-3 Limites :
+
+La fouille de sécurité doit être limitée à ce qui est nécessaire pour assurer la sécurité des agents, de la personne concernée et des tiers.
+
+121-4 Découverte d’éléments illicites :
+
+La découverte d’un objet illicite, d’une arme, d’un stupéfiant ou d’un élément lié à une infraction peut justifier une saisie, une arrestation ou l’ouverture d’une enquête complémentaire.
+
+Article 122 — Transport et conduite dans un lieu sécurisé
+
+122-1 Principe :
+
+Une personne interpellée ou arrêtée peut être conduite dans un lieu sécurisé lorsque cela est nécessaire à son identification, à sa fouille, à son audition, à sa rétention judiciaire ou à sa présentation devant une autorité compétente.
+
+122-2 Conditions du transport :
+
+Le transport doit être réalisé dans des conditions garantissant la sécurité de la personne, des agents et des tiers.
+
+122-3 Usage de la contrainte :
+
+La contrainte durant le transport doit rester proportionnée au risque de fuite, de violence, de dissimulation de preuve ou de trouble à l’ordre public.
+
+122-4 Traçabilité :
+
+Le lieu de départ, le lieu d’arrivée, l’heure du transport et l’identité des agents responsables doivent pouvoir être établis en cas de contestation.
+
+Article 123 — Rapport d’interpellation ou d’arrestation
+
+123-1 Principe :
+
+Toute interpellation conduisant à une rétention, à une arrestation ou à une poursuite doit faire l’objet d’un rapport.
+
+123-2 Contenu :
+
+Le rapport doit mentionner l’identité de la personne concernée, les faits reprochés, les circonstances de l’interpellation, les éléments justifiant la mesure, les droits notifiés, les objets saisis le cas échéant et l’identité des agents intervenants.
+
+123-3 Utilité :
+
+Le rapport sert de base à l’appréciation du Bureau du Procureur, au contrôle du juge et à l’exercice des droits de la défense.
+
+123-4 Insuffisance du rapport :
+
+Un rapport incomplet, imprécis ou contradictoire peut affaiblir la valeur de la procédure et justifier des demandes d’éclaircissement, d’exclusion de preuve ou de nullité selon la gravité de l’irrégularité.
+
+Article 124 — Libération à l’issue du contrôle ou de l’interpellation
+
+124-1 Principe :
+
+Toute personne doit être libérée lorsqu’aucun élément ne justifie la poursuite d’une mesure de contrainte.
+
+124-2 Absence de cause probable :
+
+Lorsqu’une suspicion raisonnable n’évolue pas en cause probable et qu’aucun motif légal ne justifie une rétention judiciaire, la personne doit être laissée libre.
+
+124-3 Classement immédiat :
+
+Les forces de l’ordre peuvent mettre fin à la mesure lorsqu’il apparaît que les faits ne sont pas constitués, que la personne n’est pas impliquée ou que les éléments recueillis sont manifestement insuffisants.
+
+124-4 Maintien des poursuites ultérieures :
+
+La libération d’une personne à l’issue d’un contrôle ou d’une interpellation n’interdit pas l’ouverture ultérieure d’une enquête ou de poursuites si de nouveaux éléments apparaissent.
+
+PARTIE III : RÉTENTION JUDICIAIRE ET INTERROGATOIRE
+
+Section A : Placement en rétention judiciaire
+
+Article 125 — Rétention judiciaire
+
+125-1 Définition :
+
+La rétention judiciaire désigne la mesure par laquelle une personne arrêtée est maintenue à la disposition des forces de l’ordre, du Bureau du Procureur ou du juge afin de permettre la poursuite des vérifications, l’audition de la personne, la conservation des preuves ou la présentation devant une autorité compétente.
+
+125-2 Conditions :
+
+La rétention judiciaire ne peut être décidée que lorsqu’il existe une cause probable permettant de penser que la personne a commis, tenté de commettre ou participé à une infraction pénale.
+
+125-3 Finalité :
+
+La rétention judiciaire a pour finalité de permettre l’établissement des faits, l’identification des personnes impliquées, la protection des victimes et témoins, la préservation des preuves et la préparation éventuelle des poursuites.
+
+125-4 Durée :
+
+La rétention judiciaire ne peut excéder une durée maximale de 24 heures à compter du moment où la personne est placée sous contrainte dans le cadre de son arrestation.
+
+125-5 Information :
+
+La personne placée en rétention judiciaire doit être informée de la mesure, des faits qui lui sont reprochés et des droits dont elle dispose.
+
+Article 126 — Prolongation de la rétention judiciaire
+
+126-1 Principe :
+
+La rétention judiciaire peut être prolongée une seule fois pour une durée maximale de 24 heures supplémentaires lorsque les nécessités de l’enquête le justifient.
+
+126-2 Autorité compétente :
+
+La prolongation peut être décidée par le Bureau du Procureur ou par le juge.
+
+126-3 Conditions :
+
+La prolongation doit être justifiée par la gravité des faits, la complexité de l’enquête, le risque de fuite, le risque de pression sur les victimes ou témoins, le risque de destruction de preuves ou la nécessité de réaliser des actes complémentaires.
+
+126-4 Motivation :
+
+Toute prolongation doit être motivée et consignée dans la procédure. Elle doit indiquer les raisons précises justifiant le maintien de la personne en rétention.
+
+126-5 Contrôle du juge :
+
+Lorsque la prolongation est décidée par le Bureau du Procureur, elle peut être contestée devant le juge, qui peut confirmer la mesure, la modifier ou ordonner la libération de la personne.
+
+Article 127 — Présentation obligatoire au-delà des délais
+
+127-1 Principe :
+
+Au-delà de la durée maximale de rétention judiciaire, prolongation comprise, la personne doit être libérée ou présentée à un juge ou au Bureau du Procureur afin qu’une décision soit prise sur la suite de la procédure.
+
+127-2 Décisions possibles :
+
+À l’issue de la rétention judiciaire, l’autorité compétente peut décider la libération sans poursuite immédiate, la citation ultérieure, la mise en accusation, l’ouverture d’une audience immédiate, la demande de mandat ou toute autre mesure prévue par le présent code.
+
+127-3 Détention irrégulière :
+
+Toute rétention maintenue au-delà des délais légaux sans présentation à une autorité compétente peut être déclarée irrégulière.
+
+127-4 Conséquences :
+
+Le juge peut ordonner la libération immédiate de la personne, exclure certains actes réalisés hors délai ou prendre toute mesure utile pour rétablir la régularité de la procédure.
+
+Article 128 — Régime spécial applicable au terrorisme
+
+128-1 Principe :
+
+Les infractions liées au terrorisme peuvent justifier un régime de rétention exceptionnel en raison de leur gravité, de la menace pour la sécurité publique et de la nécessité de prévenir la commission de nouvelles infractions.
+
+128-2 Prolongation exceptionnelle :
+
+En matière de terrorisme, la rétention judiciaire peut être prolongée au-delà des délais ordinaires par décision spécialement motivée du juge ou du Bureau du Procureur.
+
+128-3 Conditions renforcées :
+
+La prolongation exceptionnelle ne peut être décidée que lorsqu’elle est strictement nécessaire à la prévention d’un danger grave, à l’identification de complices, à la localisation de victimes, à la protection de preuves essentielles ou à la neutralisation d’une menace imminente.
+
+128-4 Contrôle judiciaire :
+
+Toute prolongation exceptionnelle décidée par le Bureau du Procureur peut être soumise au contrôle du juge, qui peut la confirmer, la limiter ou l’annuler.
+
+128-5 Maintien des droits :
+
+Le régime spécial applicable au terrorisme ne supprime pas les droits fondamentaux de la personne retenue, notamment le droit au silence, le droit à l’avocat et le droit de contester la légalité de la mesure.
+
+Section B : Droits durant la rétention judiciaire
+
+Article 129 — Droits de la personne retenue
+
+129-1 Principe :
+
+Toute personne placée en rétention judiciaire conserve les droits fondamentaux prévus par le présent code.
+
+129-2 Droits garantis :
+
+La personne retenue dispose du droit de garder le silence, du droit d’être informée des faits reprochés, du droit à l’assistance d’un avocat, du droit de consulter un médecin en cas de nécessité, du droit d’être traitée dignement et du droit de contester la légalité de sa rétention.
+
+129-3 Exercice des droits :
+
+Les droits de la personne retenue doivent pouvoir être exercés dans des conditions compatibles avec la sécurité des personnes, la préservation des preuves et les nécessités de l’enquête.
+
+129-4 Restriction temporaire :
+
+L’exercice de certains droits peut être temporairement différé lorsqu’une nécessité impérieuse de l’enquête le justifie, notamment en cas de risque immédiat de destruction de preuves, de fuite d’un complice ou de menace pour une victime ou un témoin.
+
+129-5 Motivation :
+
+Toute restriction temporaire d’un droit doit être justifiée, proportionnée et consignée dans la procédure.
+
+Article 130 — Assistance de l’avocat durant la rétention
+
+130-1 Principe :
+
+La personne retenue peut demander l’assistance d’un avocat durant sa rétention judiciaire.
+
+130-2 Entretien confidentiel :
+
+L’avocat peut s’entretenir confidentiellement avec la personne retenue avant un interrogatoire important ou avant toute décision engageant directement la défense.
+
+130-3 Présence à l’interrogatoire :
+
+L’avocat peut assister aux interrogatoires de son client, sauf renonciation libre et éclairée de celui-ci ou impossibilité matérielle dans un délai raisonnable.
+
+130-4 Observations :
+
+L’avocat peut formuler des observations, demander la consignation d’une irrégularité, contester une mesure et présenter une demande auprès du Bureau du Procureur ou du juge.
+
+130-5 Limite :
+
+L’assistance de l’avocat ne peut être utilisée dans le seul but de faire obstacle abusivement à l’enquête ou de retarder indûment la procédure.
+
+Article 131 — Consultation médicale
+
+131-1 Principe :
+
+Toute personne retenue peut demander à consulter un médecin lorsqu’elle présente une blessure, un trouble apparent, une douleur, un état de vulnérabilité ou toute situation nécessitant un avis médical.
+
+131-2 Initiative des autorités :
+
+Les forces de l’ordre, le Bureau du Procureur ou le juge peuvent également demander une consultation médicale lorsqu’ils estiment que l’état de la personne retenue le nécessite.
+
+131-3 Effet sur la procédure :
+
+La consultation médicale peut justifier une suspension temporaire de l’interrogatoire ou de certains actes lorsque l’état de santé de la personne retenue est incompatible avec leur réalisation.
+
+131-4 Urgence :
+
+En cas d’urgence médicale, la protection de la vie et de l’intégrité physique de la personne prime sur les nécessités de l’enquête.
+
+Section C : Interrogatoire et déclarations
+
+Article 132 — Interrogatoire
+
+132-1 Définition :
+
+L’interrogatoire désigne l’acte par lequel une personne suspectée, retenue ou accusée est questionnée par les forces de l’ordre, le Bureau du Procureur ou toute autorité compétente sur les faits qui lui sont reprochés.
+
+132-2 Conditions :
+
+L’interrogatoire ne peut être réalisé que si la personne a été informée de son droit de garder le silence et, lorsqu’elle le demande, de son droit à l’assistance d’un avocat.
+
+132-3 Liberté de répondre :
+
+La personne interrogée peut répondre aux questions, refuser de répondre à certaines questions ou garder le silence.
+
+132-4 Interdictions :
+
+Sont interdits les violences, menaces, pressions illégitimes, promesses abusives, humiliations, privations injustifiées ou manœuvres destinées à obtenir une déclaration contre la volonté libre de la personne.
+
+132-5 Consignation :
+
+Les déclarations recueillies doivent être consignées avec précision dans un procès-verbal, un rapport ou tout support autorisé par la procédure.
+
+Article 133 — Validité des déclarations
+
+133-1 Principe :
+
+Une déclaration n’est recevable que si elle a été recueillie loyalement, sans contrainte illégitime et après information des droits essentiels de la personne.
+
+133-2 Déclaration spontanée :
+
+Une déclaration spontanée peut être prise en compte lorsqu’elle est faite librement, sans questionnement abusif et sans manœuvre destinée à contourner les droits de la personne.
+
+133-3 Déclaration obtenue irrégulièrement :
+
+Une déclaration obtenue par violence, menace, pression illégitime ou violation grave des droits de la défense peut être écartée par le juge.
+
+133-4 Appréciation :
+
+Le juge apprécie la valeur d’une déclaration au regard des circonstances dans lesquelles elle a été recueillie, de sa cohérence, de sa précision et des autres éléments du dossier.
+
+Article 134 — Procès-verbal d’interrogatoire
+
+134-1 Principe :
+
+Tout interrogatoire réalisé dans le cadre d’une rétention judiciaire doit faire l’objet d’un procès-verbal ou d’un rapport écrit.
+
+134-2 Contenu :
+
+Le procès-verbal doit mentionner l’identité de la personne interrogée, l’identité des agents ou autorités présents, l’heure de début et de fin de l’interrogatoire, les droits notifiés, la présence ou l’absence d’un avocat et le contenu essentiel des déclarations.
+
+134-3 Observations :
+
+La personne interrogée ou son avocat peut demander que certaines observations soient consignées dans le procès-verbal.
+
+134-4 Refus de signer :
+
+Le refus de signer ou de valider le procès-verbal doit être mentionné, sans que ce refus entraîne automatiquement l’irrégularité de l’acte.
+
+Section D : Fin de rétention judiciaire
+
+Article 135 — Fin de la rétention judiciaire
+
+135-1 Principe :
+
+La rétention judiciaire prend fin lorsque les nécessités ayant justifié la mesure disparaissent, lorsque les délais légaux sont atteints ou lorsqu’une autorité compétente décide de la suite de la procédure.
+
+135-2 Libération sans poursuite immédiate :
+
+La personne peut être libérée sans poursuite immédiate lorsque les éléments recueillis sont insuffisants, lorsque les faits ne sont pas constitués ou lorsque la poursuite n’apparaît pas justifiée à ce stade.
+
+135-3 Libération avec citation ultérieure :
+
+La personne peut être libérée avec une citation ultérieure lorsque les poursuites restent envisagées mais que sa présence immédiate n’est plus nécessaire.
+
+135-4 Présentation au Bureau du Procureur :
+
+La personne peut être présentée au Bureau du Procureur afin qu’il décide des poursuites, d’une mise en accusation, d’une négociation de peine ou d’une audience immédiate.
+
+135-5 Présentation au juge :
+
+La personne peut être présentée au juge lorsque la gravité des faits, la contestation d’une mesure, la demande d’un mandat, la prolongation de rétention ou toute autre nécessité judiciaire l’exige.
+
+Article 136 — Registre de rétention
+
+136-1 Principe :
+
+Toute rétention judiciaire doit être inscrite dans un registre ou dans un dossier permettant d’en vérifier la régularité.
+
+136-2 Mentions obligatoires :
+
+Le registre doit mentionner l’identité de la personne retenue, l’heure de début de la mesure, les motifs de la rétention, les droits notifiés, les actes réalisés, les prolongations éventuelles et l’heure de fin de la mesure.
+
+136-3 Contrôle :
+
+Le registre peut être consulté par le Bureau du Procureur, le juge ou l’avocat de la personne retenue lorsque cela est nécessaire à l’exercice des droits de la défense ou au contrôle de la procédure.
+
+136-4 Irrégularité :
+
+L’absence totale de traçabilité d’une rétention peut constituer un vice de procédure lorsque cette absence empêche le contrôle effectif de la mesure.
+
+PARTIE IV : FOUILLES, PERQUISITIONS ET SAISIES
+
+Section A : Fouilles de sécurité et fouilles personnelles
+
+Article 137 — Fouille de sécurité
+
+137-1 Définition :
+
+La fouille de sécurité désigne la vérification limitée effectuée sur une personne afin de rechercher des armes, objets dangereux, moyens d’évasion ou éléments susceptibles de menacer la sécurité des agents, de la personne concernée ou des tiers.
+
+137-2 Conditions :
+
+La fouille de sécurité peut être réalisée lors d’un contrôle, d’une interpellation, d’une arrestation, d’une rétention pour identification, d’une rétention judiciaire ou lorsqu’il existe une suspicion raisonnable que la personne détient un objet dangereux.
+
+137-3 Limites :
+
+La fouille de sécurité doit être limitée à ce qui est strictement nécessaire pour assurer la sécurité. Elle ne peut être utilisée comme moyen général de recherche de preuves sans base légale suffisante.
+
+137-4 Découverte fortuite :
+
+Lorsqu’un objet illicite ou un élément manifestement lié à une infraction est découvert au cours d’une fouille de sécurité régulière, il peut être saisi et justifier l’ouverture d’une enquête complémentaire.
+
+Article 138 — Fouille d’une personne
+
+138-1 Définition :
+
+La fouille d’une personne désigne la vérification réalisée sur ses vêtements, effets personnels, sacs ou objets transportés afin de rechercher des preuves, objets illicites, armes, stupéfiants, biens volés ou éléments liés à une infraction.
+
+138-2 Conditions :
+
+La fouille d’une personne peut être réalisée en cas d’arrestation, de cause probable, de flagrant délit, de consentement libre et éclairé, de mandat ou lorsque la fouille est nécessaire à la sécurité immédiate des personnes.
+
+138-3 Fouille incidente à l’arrestation :
+
+Lorsqu’une personne est régulièrement arrêtée, les forces de l’ordre peuvent procéder à une fouille de sa personne et des objets qu’elle transporte afin de garantir la sécurité, prévenir la destruction de preuves et découvrir les éléments directement liés à l’infraction.
+
+138-4 Respect de la dignité :
+
+Toute fouille doit être réalisée avec mesure, dans le respect de la dignité de la personne et sans humiliation inutile.
+
+138-5 Refus de se soumettre à une fouille :
+
+Le refus de se soumettre à une fouille légalement justifiée peut entraîner l’usage proportionné de la contrainte, une retenue de la personne ou la saisine du Bureau du Procureur ou du juge.
+
+Article 139 — Fouille approfondie
+
+139-1 Définition :
+
+La fouille approfondie désigne une fouille plus complète qu’une simple fouille de sécurité, réalisée lorsqu’il existe une cause probable ou une nécessité particulière liée à la gravité de l’infraction recherchée.
+
+139-2 Conditions renforcées :
+
+La fouille approfondie ne peut être réalisée que lorsqu’elle est justifiée par une cause probable, un mandat, une arrestation régulière ou une nécessité impérieuse de sécurité.
+
+139-3 Proportionnalité :
+
+La fouille approfondie doit être adaptée à l’objet recherché, à la gravité des faits et aux circonstances de l’enquête.
+
+139-4 Traçabilité :
+
+La fouille approfondie doit être mentionnée dans la procédure, avec indication de son motif, de son résultat et des objets éventuellement saisis.
+
+Section B : Fouilles de véhicules
+
+Article 140 — Fouille d’un véhicule
+
+140-1 Définition :
+
+La fouille d’un véhicule désigne la vérification de l’habitacle, du coffre, des compartiments, contenants ou objets présents dans un véhicule afin de rechercher des preuves, objets illicites, armes, stupéfiants, biens volés ou éléments liés à une infraction.
+
+140-2 Conditions :
+
+La fouille d’un véhicule peut être réalisée en cas de consentement du conducteur ou du propriétaire, de cause probable, de flagrant délit, de danger immédiat, de mandat ou lorsque le véhicule est directement lié à une infraction.
+
+140-3 Cause probable :
+
+La cause probable peut résulter notamment d’éléments visibles depuis l’extérieur du véhicule, de l’odeur ou de la présence apparente de produits illicites, d’un signalement crédible, d’un comportement suspect, d’une fuite, d’une infraction constatée ou d’informations issues d’une enquête.
+
+140-4 Limites :
+
+La fouille doit être limitée aux zones du véhicule dans lesquelles les éléments recherchés peuvent raisonnablement se trouver.
+
+140-5 Découverte d’éléments illicites :
+
+La découverte d’un élément illicite peut justifier la saisie de l’objet, l’extension de la fouille dans les limites légales, l’arrestation de la personne concernée ou l’ouverture d’une enquête complémentaire.
+
+Article 141 — Immobilisation d’un véhicule
+
+141-1 Définition :
+
+L’immobilisation d’un véhicule désigne la mesure temporaire par laquelle les forces de l’ordre empêchent l’utilisation ou le déplacement d’un véhicule.
+
+141-2 Conditions :
+
+Un véhicule peut être immobilisé lorsqu’il est utilisé pour commettre une infraction, lorsqu’il est volé ou signalé, lorsqu’il constitue un danger pour la sécurité publique, lorsque son conducteur ne peut justifier de son droit de conduire ou lorsque le véhicule doit être conservé comme élément de preuve.
+
+141-3 Durée :
+
+L’immobilisation doit être limitée au temps nécessaire à la vérification, à la sécurisation, à la saisie éventuelle ou à la décision de l’autorité compétente.
+
+141-4 Restitution :
+
+Le véhicule doit être restitué lorsqu’aucun motif légal ne justifie son maintien sous immobilisation ou sous scellé.
+
+Section C : Perquisitions
+
+Article 142 — Perquisition
+
+142-1 Définition :
+
+La perquisition désigne l’acte par lequel les forces de l’ordre recherchent, dans un domicile, un local privé, un local professionnel, un terrain, un véhicule ou tout lieu déterminé, des preuves, objets, documents, armes, biens, personnes ou éléments liés à une infraction.
+
+142-2 Principe du mandat :
+
+Toute perquisition dans un domicile, un local privé ou un local professionnel doit être autorisée par un mandat, sauf exception prévue par le présent code.
+
+142-3 Conditions du mandat :
+
+Le mandat de perquisition doit reposer sur une cause probable et préciser, autant que possible, le lieu concerné, les faits visés, les éléments recherchés et l’autorité chargée de son exécution.
+
+142-4 Autorités compétentes :
+
+Le mandat de perquisition peut être délivré par le juge ou par le Bureau du Procureur. Lorsqu’il est délivré par le Bureau du Procureur, il peut être contesté devant le juge et annulé si les bases légales sont insuffisantes.
+
+142-5 Exécution :
+
+La perquisition doit être exécutée dans les limites du mandat et dans le respect de la sécurité des personnes, de la protection des preuves et des droits des occupants.
+
+Article 143 — Exceptions au mandat de perquisition
+
+143-1 Consentement :
+
+Une perquisition peut être réalisée sans mandat lorsque la personne ayant autorité sur le lieu donne un consentement libre, clair et éclairé.
+
+143-2 Flagrant délit :
+
+Une perquisition peut être réalisée sans mandat lorsqu’une infraction est en cours ou vient de se commettre et que l’intervention immédiate est nécessaire pour rechercher l’auteur, préserver les preuves ou protéger les personnes.
+
+143-3 Danger immédiat :
+
+Une perquisition peut être réalisée sans mandat lorsqu’il existe un danger immédiat pour la vie, l’intégrité physique des personnes, la sécurité publique ou la conservation d’éléments essentiels.
+
+143-4 Poursuite immédiate :
+
+Une perquisition peut être réalisée sans mandat lorsqu’une personne poursuivie immédiatement après la commission d’une infraction se réfugie dans un lieu privé.
+
+143-5 Contrôle ultérieur :
+
+Toute perquisition réalisée sans mandat peut être contrôlée par le Bureau du Procureur ou par le juge. L’autorité ayant procédé à la mesure doit pouvoir justifier les circonstances ayant rendu le mandat impossible ou inadapté.
+
+Article 144 — Perquisition d’un local professionnel
+
+144-1 Principe :
+
+La perquisition d’un local professionnel est soumise aux règles générales de la perquisition, sous réserve des garanties particulières applicables aux professions protégées par le secret professionnel.
+
+144-2 Secret professionnel :
+
+Lorsqu’une perquisition concerne un avocat, un médecin, un journaliste ou toute profession légalement soumise au secret professionnel, les éléments saisis doivent être strictement limités à ceux nécessaires à l’enquête.
+
+144-3 Contrôle :
+
+En cas de contestation relative au secret professionnel, le juge peut ordonner la restitution, la mise sous scellé séparé ou l’exclusion des éléments irrégulièrement saisis.
+
+144-4 Entreprise :
+
+Lorsqu’une entreprise est visée par une perquisition, la mesure peut porter sur ses locaux, registres, documents, véhicules, coffres, équipements et biens directement liés aux faits recherchés.
+
+Article 145 — Présence lors de la perquisition
+
+145-1 Principe :
+
+La perquisition est réalisée en présence de l’occupant des lieux, du propriétaire, du représentant légal ou, à défaut, d’un témoin lorsque cela est possible.
+
+145-2 Absence de l’occupant :
+
+L’absence de l’occupant n’empêche pas l’exécution de la perquisition lorsque le mandat l’autorise, lorsque l’urgence le justifie ou lorsque les circonstances rendent sa présence impossible.
+
+145-3 Sécurisation des lieux :
+
+Les forces de l’ordre peuvent sécuriser les lieux, éloigner temporairement les personnes présentes, restreindre les déplacements et prendre toute mesure nécessaire à la protection des personnes et des preuves.
+
+145-4 Inventaire :
+
+Les objets saisis lors de la perquisition doivent être inventoriés et rattachés à la procédure.
+
+Section D : Saisies, scellés et conservation des preuves
+
+Article 146 — Saisie
+
+146-1 Définition :
+
+La saisie désigne l’acte par lequel les forces de l’ordre placent sous contrôle judiciaire, policier ou administratif un objet, un document, un bien, une somme d’argent, une arme, un véhicule, une substance ou tout élément utile à la procédure.
+
+146-2 Objets saisissables :
+
+Peuvent être saisis les objets ayant servi à commettre une infraction, ceux qui en sont le produit, ceux qui en constituent la preuve, ceux dont la détention est illicite et ceux nécessaires à la manifestation de la vérité.
+
+146-3 Conditions :
+
+La saisie peut être réalisée dans le cadre d’une arrestation, d’une fouille régulière, d’une perquisition, d’un mandat, d’un flagrant délit ou lorsqu’un objet illicite est découvert légalement.
+
+146-4 Limites :
+
+La saisie doit être proportionnée aux nécessités de la procédure. Les biens sans lien avec l’infraction doivent être restitués dès que leur conservation n’est plus justifiée.
+
+Article 147 — Mise sous scellés
+
+147-1 Définition :
+
+La mise sous scellés désigne la conservation officielle d’un objet, document ou bien saisi afin d’en garantir l’intégrité, la traçabilité et la disponibilité pour l’enquête ou l’audience.
+
+147-2 Obligation :
+
+Tout élément saisi présentant un intérêt probatoire doit être identifié, inventorié et conservé de manière à éviter sa perte, son altération, sa substitution ou sa contamination.
+
+147-3 Contenu de l’inventaire :
+
+L’inventaire des scellés doit mentionner la nature de l’objet, le lieu de découverte, la date de saisie, l’identité de l’agent ayant procédé à la saisie et le dossier auquel l’objet est rattaché.
+
+147-4 Consultation :
+
+Les scellés peuvent être consultés par les autorités compétentes, le Bureau du Procureur, le juge ou la défense lorsque cela est nécessaire et compatible avec la préservation de l’enquête.
+
+Article 148 — Chaîne de conservation des preuves
+
+148-1 Définition :
+
+La chaîne de conservation désigne l’ensemble des mesures permettant d’assurer la traçabilité d’une preuve depuis sa découverte jusqu’à son utilisation dans la procédure.
+
+148-2 Traçabilité :
+
+Toute manipulation, transmission, analyse, consultation ou restitution d’une preuve doit pouvoir être retracée.
+
+148-3 Altération :
+
+L’altération, la disparition, la substitution ou l’absence de traçabilité d’une preuve peut affecter sa valeur probatoire.
+
+148-4 Conséquences :
+
+Le juge peut, selon la gravité de l’irrégularité, maintenir la preuve, réduire sa valeur, l’écarter ou ordonner tout acte complémentaire nécessaire.
+
+Article 149 — Restitution des biens saisis
+
+149-1 Principe :
+
+Tout bien saisi doit être restitué lorsque sa conservation n’est plus nécessaire à l’enquête, à la poursuite, à l’audience, à l’exécution d’une peine ou à la protection de l’ordre public.
+
+149-2 Demande de restitution :
+
+La restitution peut être demandée par le propriétaire, le détenteur légitime, le Bureau du Procureur ou toute personne ayant un droit apparent sur le bien.
+
+149-3 Refus de restitution :
+
+La restitution peut être refusée lorsque le bien constitue une preuve, le produit d’une infraction, un objet illicite, un danger pour la sécurité publique ou lorsqu’il fait l’objet d’une confiscation.
+
+149-4 Décision :
+
+En cas de contestation, le juge décide de la restitution, du maintien sous scellés, de la confiscation ou de toute autre mesure utile.
+
+PARTIE V : MANDATS
+
+Section A : Dispositions générales relatives aux mandats
+
+Article 150 — Mandat
+
+150-1 Définition :
+
+Le mandat désigne l’ordre écrit délivré par une autorité compétente afin d’autoriser, d’ordonner ou d’encadrer une mesure de procédure criminelle.
+
+150-2 Objet :
+
+Le mandat peut avoir pour objet l’arrestation d’une personne, sa comparution, la perquisition d’un lieu, la saisie d’un bien, la surveillance d’une personne ou d’un lieu, la libération d’une personne irrégulièrement détenue ou toute autre mesure prévue par le présent code.
+
+150-3 Autorités compétentes :
+
+Les mandats peuvent être délivrés par le juge ou par le Bureau du Procureur dans les conditions prévues par le présent code.
+
+150-4 Contrôle du juge :
+
+Tout mandat délivré par le Bureau du Procureur peut être contesté devant le juge. Le juge peut confirmer, modifier ou annuler le mandat lorsqu’il constate une absence de base légale suffisante, une erreur manifeste ou une atteinte disproportionnée aux droits fondamentaux.
+
+150-5 Exécution :
+
+Les forces de l’ordre sont chargées de l’exécution des mandats dans les limites fixées par ceux-ci et dans le respect des règles de procédure applicables.
+
+Article 151 — Conditions générales de délivrance d’un mandat
+
+151-1 Base légale :
+
+Tout mandat doit reposer sur une base légale suffisante, notamment une cause probable, une décision judiciaire, une demande motivée du Bureau du Procureur ou une nécessité procédurale prévue par le présent code.
+
+151-2 Motivation :
+
+Le mandat doit être motivé. Il doit indiquer les éléments justifiant la mesure, l’objectif poursuivi et, lorsque cela est possible, les faits ou infractions concernés.
+
+151-3 Proportionnalité :
+
+Le mandat doit être proportionné à la gravité des faits, aux nécessités de l’enquête et à l’atteinte portée aux droits de la personne concernée.
+
+151-4 Précision :
+
+Le mandat doit désigner aussi précisément que possible la personne, le lieu, le bien, le véhicule, le document ou la mesure concernée.
+
+151-5 Durée :
+
+Un mandat doit être exécuté dans un délai raisonnable. Lorsqu’une durée de validité est indiquée, il ne peut plus être exécuté après son expiration, sauf renouvellement par l’autorité compétente.
+
+Article 152 — Contestation et annulation d’un mandat
+
+152-1 Principe :
+
+Toute personne directement concernée par un mandat peut en contester la légalité devant le juge.
+
+152-2 Motifs de contestation :
+
+La contestation peut notamment être fondée sur l’absence de cause probable, l’insuffisance de motivation, l’erreur d’identité, l’imprécision excessive, l’atteinte disproportionnée aux droits fondamentaux ou l’exécution irrégulière du mandat.
+
+152-3 Effets de la contestation :
+
+La contestation d’un mandat ne suspend pas automatiquement son exécution, sauf décision contraire du juge ou de l’autorité compétente.
+
+152-4 Annulation :
+
+Lorsque le juge annule un mandat, il peut ordonner la fin de la mesure, la restitution des biens saisis, l’exclusion de certaines preuves ou toute autre mesure utile au rétablissement de la régularité de la procédure.
+
+152-5 Bonne foi :
+
+Lorsque le mandat a été exécuté de bonne foi sur la base d’éléments paraissant réguliers, le juge apprécie les conséquences de l’annulation au regard de la gravité de l’irrégularité et de son effet sur les droits de la défense.
+
+Section B : Mandats relatifs aux personnes
+
+Article 153 — Mandat d’arrêt
+
+153-1 Définition :
+
+Le mandat d’arrêt désigne l’ordre donné aux forces de l’ordre de rechercher, interpeller et conduire une personne devant l’autorité compétente lorsqu’il existe une cause probable permettant de penser qu’elle a commis, tenté de commettre ou participé à une infraction pénale.
+
+153-2 Conditions :
+
+Le mandat d’arrêt peut être délivré lorsque la personne est suspectée d’une infraction suffisamment grave, lorsqu’elle ne s’est pas présentée à une convocation, lorsqu’il existe un risque de fuite, un risque de récidive, un risque de pression sur les témoins ou un risque de destruction de preuves.
+
+153-3 Autorité compétente :
+
+Le mandat d’arrêt peut être délivré par le juge ou par le Bureau du Procureur.
+
+153-4 Mandat délivré par le Bureau du Procureur :
+
+Lorsque le mandat d’arrêt est délivré par le Bureau du Procureur, celui-ci doit être fondé sur des éléments suffisamment précis. Il peut être annulé par le juge si la cause probable est insuffisante ou si la mesure apparaît disproportionnée.
+
+153-5 Exécution :
+
+Lors de l’exécution du mandat d’arrêt, les forces de l’ordre peuvent employer les moyens nécessaires et proportionnés pour interpeller la personne concernée, prévenir sa fuite et assurer la sécurité des personnes.
+
+Article 154 — Mandat de comparution
+
+154-1 Définition :
+
+Le mandat de comparution désigne l’ordre donné à une personne de se présenter devant le Bureau du Procureur, le juge ou la juridiction compétente à une date, une heure ou dans un délai déterminé.
+
+154-2 Conditions :
+
+Le mandat de comparution peut être délivré lorsqu’une personne doit être entendue, mise en accusation, jugée, confrontée à une partie, témoigner ou répondre d’une obligation procédurale.
+
+154-3 Autorité compétente :
+
+Le mandat de comparution peut être délivré par le juge ou par le Bureau du Procureur.
+
+154-4 Défaut de comparution :
+
+Le défaut de comparution sans motif légitime peut justifier la délivrance d’un mandat d’arrêt, la poursuite de la procédure en l’absence de la personne ou toute autre mesure prévue par le présent code.
+
+154-5 Notification :
+
+La personne concernée doit être informée de l’objet de la comparution, de l’autorité devant laquelle elle doit se présenter et des conséquences possibles d’un défaut de comparution.
+
+Article 155 — Mandat d’amener
+
+155-1 Définition :
+
+Le mandat d’amener désigne l’ordre donné aux forces de l’ordre de conduire une personne devant le juge ou le Bureau du Procureur lorsqu’elle doit être entendue, présentée, confrontée ou soumise à une décision procédurale.
+
+155-2 Conditions :
+
+Le mandat d’amener peut être délivré lorsque la présence de la personne est nécessaire à la procédure et qu’une simple convocation apparaît insuffisante ou a été ignorée.
+
+155-3 Personnes concernées :
+
+Le mandat d’amener peut concerner un suspect, un accusé, un témoin, un expert ou toute personne dont la présence est nécessaire à la manifestation de la vérité.
+
+155-4 Limites :
+
+Le mandat d’amener ne constitue pas nécessairement une arrestation. La mesure doit être limitée au temps nécessaire à la présentation de la personne devant l’autorité compétente.
+
+155-5 Refus ou résistance :
+
+En cas de refus d’obtempérer ou de résistance, les forces de l’ordre peuvent employer une contrainte nécessaire et proportionnée.
+
+Article 156 — Mandat de libération
+
+156-1 Définition :
+
+Le mandat de libération désigne l’ordre donné de mettre immédiatement fin à une rétention, une détention ou une mesure privative de liberté irrégulière ou devenue injustifiée.
+
+156-2 Conditions :
+
+Le mandat de libération peut être délivré lorsque la personne est détenue sans base légale suffisante, au-delà des délais autorisés, en violation d’une décision de justice ou en raison d’une erreur manifeste.
+
+156-3 Autorité compétente :
+
+Le mandat de libération est délivré par le juge. Le Bureau du Procureur peut également ordonner la libération d’une personne lorsqu’il constate que les conditions légales de la rétention ou de la poursuite ne sont plus réunies.
+
+156-4 Exécution :
+
+Le mandat de libération doit être exécuté sans délai par les autorités détenant la personne concernée.
+
+156-5 Refus d’exécution :
+
+Le refus injustifié d’exécuter un mandat de libération peut engager la responsabilité de l’autorité ou de l’agent concerné.
+
+Article 157 — Mandat de protection
+
+157-1 Définition :
+
+Le mandat de protection désigne la mesure destinée à protéger une victime, un témoin, un agent public, un informateur ou toute personne exposée à un risque sérieux en raison d’une procédure criminelle.
+
+157-2 Conditions :
+
+Le mandat de protection peut être délivré lorsqu’il existe un risque de menace, de pression, de représailles, d’intimidation ou d’atteinte à l’intégrité physique ou morale de la personne concernée.
+
+157-3 Mesures possibles :
+
+Le mandat de protection peut prévoir une interdiction de contact, une restriction d’approche, une surveillance, une protection policière, une mesure d’éloignement ou toute mesure nécessaire à la sécurité de la personne protégée.
+
+157-4 Autorité compétente :
+
+Le mandat de protection peut être délivré par le juge ou par le Bureau du Procureur en cas d’urgence. Lorsqu’il est délivré par le Bureau du Procureur, il peut être contrôlé, modifié ou annulé par le juge.
+
+157-5 Violation :
+
+La violation d’un mandat de protection peut justifier une arrestation, une aggravation des poursuites ou toute mesure prévue par le présent code.
+
+Section C : Mandats relatifs aux lieux, biens et preuves
+
+Article 158 — Mandat de perquisition
+
+158-1 Définition :
+
+Le mandat de perquisition désigne l’autorisation donnée aux forces de l’ordre de rechercher dans un lieu déterminé des personnes, objets, documents, biens ou éléments utiles à la manifestation de la vérité.
+
+158-2 Conditions :
+
+Le mandat de perquisition doit reposer sur une cause probable permettant de penser que les éléments recherchés se trouvent dans le lieu visé.
+
+158-3 Contenu :
+
+Le mandat doit indiquer le lieu concerné, les faits ou infractions visés, les éléments recherchés, l’autorité chargée de l’exécution et, lorsque cela est possible, les limites de la perquisition.
+
+158-4 Autorité compétente :
+
+Le mandat de perquisition peut être délivré par le juge ou par le Bureau du Procureur. Lorsqu’il est délivré par le Bureau du Procureur, il peut être annulé par le juge si les bases légales sont insuffisantes.
+
+158-5 Exécution :
+
+La perquisition doit être exécutée dans les limites du mandat. Les éléments découverts fortuitement peuvent être saisis s’ils sont manifestement liés à une infraction ou s’ils constituent un danger pour la sécurité publique.
+
+Article 159 — Mandat de saisie
+
+159-1 Définition :
+
+Le mandat de saisie désigne l’autorisation donnée aux forces de l’ordre de placer sous scellés ou sous contrôle un bien, document, véhicule, somme d’argent, arme, substance ou tout élément utile à la procédure.
+
+159-2 Conditions :
+
+Le mandat de saisie peut être délivré lorsque le bien concerné constitue une preuve, le produit d’une infraction, l’instrument d’une infraction, un objet illicite ou un élément nécessaire à l’exécution d’une décision judiciaire.
+
+159-3 Contenu :
+
+Le mandat doit désigner les biens ou catégories de biens concernés, les motifs de la saisie, les faits visés et les conditions de conservation.
+
+159-4 Exécution :
+
+Les biens saisis doivent être inventoriés, conservés et rattachés à la procédure.
+
+159-5 Recours :
+
+Toute personne revendiquant un droit sur un bien saisi peut saisir le juge afin d’obtenir sa restitution, la limitation de la saisie ou le contrôle de sa légalité.
+
+Article 160 — Mandat de surveillance
+
+160-1 Définition :
+
+Le mandat de surveillance désigne l’autorisation donnée aux forces de l’ordre de surveiller une personne, un lieu, un véhicule, une communication, une activité ou un bien dans le cadre d’une enquête criminelle.
+
+160-2 Conditions renforcées :
+
+Le mandat de surveillance ne peut être délivré que lorsque les nécessités de l’enquête le justifient et que les informations recherchées ne peuvent raisonnablement être obtenues par une mesure moins attentatoire.
+
+160-3 Infractions concernées :
+
+Le mandat de surveillance est réservé aux délits majeurs, aux crimes, aux infractions commises en bande organisée, aux faits de corruption, de trafic, de terrorisme ou à toute infraction présentant une gravité particulière.
+
+160-4 Durée :
+
+Le mandat de surveillance doit être limité dans le temps. Il peut être renouvelé si les conditions ayant justifié sa délivrance demeurent réunies.
+
+160-5 Contrôle :
+
+Le juge peut contrôler à tout moment la nécessité, la proportionnalité et la régularité d’un mandat de surveillance, y compris lorsqu’il a été délivré par le Bureau du Procureur.
+
+Article 161 — Mandat de conservation
+
+161-1 Définition :
+
+Le mandat de conservation désigne l’ordre de conserver temporairement une personne, un bien, un document, une donnée, un véhicule ou un élément de preuve dans l’attente d’une décision de l’autorité compétente.
+
+161-2 Application aux personnes :
+
+Le mandat de conservation peut être utilisé lorsqu’une personne ne peut être clairement identifiée, lorsque sa situation juridique doit être vérifiée ou lorsqu’une présentation devant une autorité compétente est nécessaire.
+
+161-3 Application aux biens :
+
+Le mandat de conservation peut être utilisé pour préserver un bien, un document ou une preuve lorsqu’il existe un risque de disparition, d’altération, de destruction ou de déplacement.
+
+161-4 Durée :
+
+Le mandat de conservation doit être limité au temps strictement nécessaire à la vérification, à la présentation ou à la décision de l’autorité compétente.
+
+161-5 Contrôle :
+
+Le mandat de conservation peut être contesté devant le juge, qui peut en ordonner la levée, la limitation ou la transformation en une autre mesure prévue par le présent code.
+
+Section D : Exécution des mandats
+
+Article 162 — Exécution régulière d’un mandat
+
+162-1 Principe :
+
+Tout mandat doit être exécuté conformément à son objet, dans les limites qu’il fixe et dans le respect des droits fondamentaux.
+
+162-2 Identification :
+
+Les agents chargés de l’exécution doivent pouvoir justifier de leur qualité et de l’existence du mandat, sauf impossibilité immédiate liée à la sécurité, à l’urgence ou aux circonstances de l’intervention.
+
+162-3 Usage de la force :
+
+L’usage de la force lors de l’exécution d’un mandat doit être nécessaire, proportionné et adapté aux circonstances.
+
+162-4 Dépassement du mandat :
+
+Tout acte manifestement étranger à l’objet du mandat peut être contesté devant le juge et entraîner l’exclusion des preuves obtenues irrégulièrement.
+
+Article 163 — Rapport d’exécution du mandat
+
+163-1 Principe :
+
+L’exécution d’un mandat doit faire l’objet d’un rapport ou d’une mention dans la procédure.
+
+163-2 Contenu :
+
+Le rapport doit mentionner la nature du mandat, l’autorité l’ayant délivré, l’identité des agents exécutants, la date et les conditions d’exécution, les personnes concernées, les lieux visités, les biens saisis et les incidents éventuels.
+
+163-3 Transmission :
+
+Le rapport d’exécution doit être transmis au Bureau du Procureur ou au juge lorsque cela est nécessaire au contrôle de la procédure.
+
+163-4 Irrégularité :
+
+L’absence ou l’insuffisance du rapport d’exécution peut affaiblir la valeur de la mesure et justifier un contrôle renforcé par le juge.
+
+Article 164 — Expiration, retrait et renouvellement d’un mandat
+
+164-1 Expiration :
+
+Un mandat cesse de produire effet lorsqu’il a été exécuté, lorsqu’il est annulé, lorsqu’il est retiré par l’autorité compétente ou lorsque sa durée de validité expire.
+
+164-2 Retrait :
+
+L’autorité ayant délivré le mandat peut le retirer lorsque les conditions ayant justifié sa délivrance ne sont plus réunies.
+
+164-3 Renouvellement :
+
+Un mandat peut être renouvelé si les conditions légales demeurent réunies et si la mesure reste nécessaire à la procédure.
+
+164-4 Effets de l’expiration :
+
+Un mandat expiré ne peut plus servir de fondement à une mesure coercitive. Toute nouvelle mesure doit reposer sur un nouveau mandat ou sur une autre base légale prévue par le présent code.
+
+PARTIE VI : POURSUITES ET RÔLE DU BUREAU DU PROCUREUR
+
+Section A : Transmission et appréciation du dossier
+
+Article 165 — Transmission du dossier au Bureau du Procureur
+
+165-1 Principe :
+
+Lorsqu’une infraction pénale est constatée ou lorsqu’une personne est arrêtée pour des faits susceptibles de poursuites, les forces de l’ordre transmettent le dossier au Bureau du Procureur afin qu’il apprécie la suite à donner à la procédure.
+
+165-2 Contenu du dossier :
+
+Le dossier transmis doit contenir les éléments nécessaires à l’appréciation des faits, notamment le rapport d’intervention, les motifs de l’arrestation, les chefs d’infraction envisagés, les déclarations recueillies, les preuves disponibles, les objets saisis, les témoignages et les éventuels mandats exécutés.
+
+165-3 Insuffisance du dossier :
+
+Lorsque le dossier est incomplet, imprécis ou insuffisant, le Bureau du Procureur peut demander des actes complémentaires, une clarification des faits, une nouvelle audition, une expertise ou toute mesure utile à la manifestation de la vérité.
+
+165-4 Absence de transmission :
+
+L’absence de transmission d’un dossier complet ne fait pas obstacle à une enquête ultérieure, mais peut empêcher une mise en accusation immédiate lorsque les éléments disponibles ne permettent pas d’établir une cause probable suffisante.
+
+Article 166 — Appréciation des poursuites
+
+166-1 Principe :
+
+Le Bureau du Procureur apprécie l’opportunité des poursuites au regard des éléments du dossier, de la gravité des faits, de la personnalité de la personne mise en cause, des intérêts des victimes, de l’ordre public et de la bonne administration de la justice.
+
+166-2 Décisions possibles :
+
+Le Bureau du Procureur peut décider de classer sans suite, de demander des actes complémentaires, de requalifier les faits, d’abandonner certains chefs, de poursuivre, de proposer une négociation de peine, de saisir le juge ou de demander l’ouverture d’une audience.
+
+166-3 Indépendance :
+
+Le Bureau du Procureur exerce son appréciation dans l’intérêt de la justice. Il ne recherche pas uniquement la condamnation, mais l’application loyale de la loi pénale.
+
+166-4 Motivation :
+
+Toute décision importante du Bureau du Procureur doit pouvoir être justifiée par les éléments du dossier et par les nécessités de la procédure.
+
+Article 167 — Classement sans suite
+
+167-1 Définition :
+
+Le classement sans suite désigne la décision du Bureau du Procureur de ne pas engager de poursuites immédiates à l’encontre d’une personne mise en cause.
+
+167-2 Motifs :
+
+Le classement sans suite peut être décidé lorsque les faits ne sont pas constitués, lorsque l’auteur n’est pas identifié, lorsque les preuves sont insuffisantes, lorsque l’infraction est mineure, lorsque la procédure est irrégulière ou lorsque les poursuites ne sont pas opportunes.
+
+167-3 Effets :
+
+Le classement sans suite met fin aux poursuites immédiates pour les faits concernés, sans constituer une déclaration d’innocence ni une décision judiciaire définitive.
+
+167-4 Réouverture :
+
+Une affaire classée sans suite peut être rouverte si de nouveaux éléments apparaissent, si une preuve nouvelle est découverte ou si les circonstances justifient une nouvelle appréciation.
+
+Article 168 — Actes complémentaires
+
+168-1 Définition :
+
+Les actes complémentaires désignent les mesures demandées ou ordonnées afin de compléter une enquête avant toute décision de poursuite ou de jugement.
+
+168-2 Mesures possibles :
+
+Les actes complémentaires peuvent notamment consister en une nouvelle audition, une confrontation, une expertise, une recherche de témoin, une vérification d’identité, une analyse de preuve, une demande de mandat, une perquisition, une saisie ou toute autre mesure prévue par le présent code.
+
+168-3 Autorité :
+
+Les actes complémentaires peuvent être demandés par le Bureau du Procureur, ordonnés par le juge ou réalisés par les forces de l’ordre dans le cadre légal de l’enquête.
+
+168-4 Limites :
+
+Les actes complémentaires doivent rester nécessaires, proportionnés et liés aux faits faisant l’objet de la procédure.
+
+Section B : Qualification, poursuites et mise en accusation
+
+Article 169 — Qualification des faits
+
+169-1 Principe :
+
+La qualification des faits consiste à rattacher les éléments constatés à une ou plusieurs infractions prévues par le Code Pénal — Crimes et Peines.
+
+169-2 Autorité compétente :
+
+La qualification peut être proposée par les forces de l’ordre, retenue par le Bureau du Procureur et contrôlée par le juge.
+
+169-3 Requalification :
+
+Le Bureau du Procureur peut requalifier les faits lorsque les éléments du dossier ne correspondent pas à l’infraction initialement envisagée ou lorsqu’une qualification plus adaptée apparaît nécessaire.
+
+169-4 Limite :
+
+Aucune personne ne peut être poursuivie pour une infraction qui n’est pas prévue par la loi pénale en vigueur au moment des faits.
+
+Article 170 — Chefs d’accusation
+
+170-1 Définition :
+
+Les chefs d’accusation désignent les infractions formellement retenues contre une personne dans le cadre d’une procédure pénale.
+
+170-2 Contenu :
+
+Chaque chef d’accusation doit indiquer l’infraction visée, les faits reprochés, la période ou le lieu concernés lorsque cela est possible, ainsi que les éléments principaux justifiant la poursuite.
+
+170-3 Pluralité de chefs :
+
+Une même personne peut être poursuivie pour plusieurs chefs d’accusation lorsque les faits distincts ou les qualifications cumulables le justifient.
+
+170-4 Abandon ou modification :
+
+Le Bureau du Procureur peut abandonner, ajouter ou modifier un chef d’accusation avant ou pendant l’audience, sous réserve du respect des droits de la défense et du contrôle du juge.
+
+Article 171 — Mise en accusation
+
+171-1 Définition :
+
+La mise en accusation désigne la décision par laquelle le Bureau du Procureur engage formellement des poursuites contre une personne pour une ou plusieurs infractions pénales.
+
+171-2 Conditions :
+
+La mise en accusation doit reposer sur une cause probable suffisante et sur des éléments permettant raisonnablement de soutenir l’accusation devant une juridiction compétente.
+
+171-3 Notification :
+
+La personne mise en accusation doit être informée des chefs d’accusation retenus contre elle, des principaux faits reprochés et des droits dont elle dispose.
+
+171-4 Saisine du juge :
+
+Lorsque l’affaire nécessite une audience, une mesure de contrainte, une validation d’accord, une peine importante ou une contestation sérieuse, le Bureau du Procureur saisit le juge compétent.
+
+Article 172 — Citation directe
+
+172-1 Définition :
+
+La citation directe désigne la convocation d’une personne devant une juridiction compétente afin qu’elle réponde des faits qui lui sont reprochés sans nouvelle mesure de rétention préalable.
+
+172-2 Conditions :
+
+La citation directe peut être utilisée lorsque l’identité de la personne est connue, lorsque les faits sont suffisamment établis, lorsque la présence immédiate de la personne n’est pas nécessaire et lorsque la gravité des faits ne justifie pas une arrestation ou une rétention judiciaire.
+
+172-3 Contenu :
+
+La citation directe doit mentionner l’identité de la personne convoquée, les faits reprochés, les chefs d’accusation envisagés, l’autorité devant laquelle elle doit comparaître et les conséquences d’un défaut de comparution.
+
+172-4 Défaut de comparution :
+
+Le défaut de comparution sans motif légitime peut justifier la délivrance d’un mandat d’amener ou d’un mandat d’arrêt.
+
+Article 173 — Abandon partiel des charges
+
+173-1 Définition :
+
+L’abandon partiel des charges désigne la décision du Bureau du Procureur de retirer un ou plusieurs chefs d’accusation tout en maintenant la poursuite pour d’autres infractions.
+
+173-2 Motifs :
+
+L’abandon partiel peut être justifié par l’insuffisance de preuve, une requalification, une négociation de peine, la réparation du dommage, l’intérêt des victimes ou la bonne administration de la justice.
+
+173-3 Effets :
+
+Les chefs abandonnés ne sont plus soumis au jugement, sauf réouverture ou nouvelle poursuite fondée sur des éléments nouveaux lorsque la loi le permet.
+
+173-4 Contrôle :
+
+Le juge peut prendre acte de l’abandon partiel des charges et veiller à ce qu’il ne porte pas atteinte aux droits de la défense ou aux intérêts légitimes des parties.
+
+Section C : Audience immédiate et négociation de peine
+
+Article 174 — Audience immédiate
+
+174-1 Définition :
+
+L’audience immédiate désigne la procédure permettant de présenter rapidement une personne devant le juge afin qu’il soit statué sur sa culpabilité, sa peine, une mesure de sûreté, une contestation ou toute autre décision nécessaire.
+
+174-2 Conditions :
+
+L’audience immédiate peut être demandée lorsque les faits sont suffisamment établis, que la personne est identifiée, que les droits de la défense ont été respectés et que l’affaire est en état d’être examinée sans délai excessif.
+
+174-3 Initiative :
+
+L’audience immédiate peut être demandée par le Bureau du Procureur, par la personne mise en cause, par son avocat ou ordonnée par le juge.
+
+174-4 Accord des parties :
+
+Lorsque l’audience immédiate porte sur le jugement de l’affaire, le juge peut vérifier que la personne mise en cause comprend les faits reprochés, les droits auxquels elle renonce éventuellement et les conséquences de la procédure.
+
+174-5 Refus :
+
+Le juge peut refuser l’audience immédiate si l’affaire nécessite des actes complémentaires, si la défense n’a pas disposé d’un temps suffisant, si les faits sont complexes ou si la procédure n’est pas en état d’être jugée.
+
+Article 175 — Négociation de peine
+
+175-1 Définition :
+
+La négociation de peine, également appelée plea bargain, désigne l’accord conclu entre le Bureau du Procureur et la personne poursuivie, assistée le cas échéant de son avocat, afin de mettre fin à la procédure par une reconnaissance des faits, une réduction de peine, une requalification ou un abandon partiel des charges.
+
+175-2 Conditions :
+
+La négociation de peine ne peut être valable que si la personne poursuivie reconnaît librement les faits concernés, comprend les conséquences de l’accord et accepte les peines ou mesures proposées.
+
+175-3 Contenu :
+
+L’accord peut prévoir une peine réduite, une amende, une réparation, une confiscation, une peine complémentaire, une requalification, l’abandon de certains chefs ou toute mesure compatible avec le Code Pénal — Crimes et Peines.
+
+175-4 Interdiction de contrainte :
+
+Aucune négociation de peine ne peut être obtenue par menace illégitime, violence, pression abusive, tromperie ou privation injustifiée des droits de la défense.
+
+175-5 Validation :
+
+La négociation de peine doit être validée par le juge lorsqu’elle entraîne une condamnation, une peine privative de liberté, une peine complémentaire importante ou lorsqu’une partie en conteste la régularité.
+
+Article 176 — Effets de la négociation de peine
+
+176-1 Effet principal :
+
+Lorsque la négociation de peine est validée, elle produit les effets d’une décision pénale pour les faits et chefs d’accusation qu’elle vise.
+
+176-2 Renonciation limitée :
+
+La personne ayant accepté une négociation de peine peut renoncer à contester certains faits ou certains chefs, mais conserve le droit de contester une irrégularité grave, une contrainte, une erreur manifeste ou une violation de l’accord.
+
+176-3 Refus du juge :
+
+Le juge peut refuser de valider l’accord s’il estime que la reconnaissance des faits n’est pas libre, que la peine est manifestement disproportionnée, que les droits de la défense n’ont pas été respectés ou que l’accord porte atteinte à l’ordre public.
+
+176-4 Échec de la négociation :
+
+En cas d’échec de la négociation de peine, les déclarations faites uniquement dans le cadre de la négociation ne peuvent être utilisées contre la personne poursuivie, sauf accord contraire ou fraude manifeste.
+
+Article 177 — Reconnaissance de culpabilité
+
+177-1 Définition :
+
+La reconnaissance de culpabilité désigne l’acte par lequel une personne admet avoir commis les faits qui lui sont reprochés.
+
+177-2 Conditions :
+
+La reconnaissance de culpabilité doit être libre, éclairée et suffisamment précise. La personne doit comprendre les faits, la qualification retenue et les conséquences pénales possibles.
+
+177-3 Effets :
+
+La reconnaissance de culpabilité peut fonder une négociation de peine, réduire le débat sur les faits ou permettre au juge de statuer plus rapidement sur la peine.
+
+177-4 Contrôle :
+
+Le juge peut refuser de tenir compte d’une reconnaissance de culpabilité lorsqu’elle apparaît forcée, confuse, contradictoire ou insuffisamment corroborée par les éléments du dossier.
+
+Section D : Mesures alternatives et décisions avant jugement
+
+Article 178 — Mesures alternatives aux poursuites
+
+178-1 Définition :
+
+Les mesures alternatives aux poursuites désignent les décisions permettant de traiter une infraction sans jugement immédiat lorsque la gravité des faits, le comportement de la personne et l’intérêt des victimes le permettent.
+
+178-2 Mesures possibles :
+
+Les mesures alternatives peuvent notamment consister en un avertissement formel, une réparation du dommage, une restitution, une médiation, une amende négociée, une obligation de se présenter ultérieurement ou toute mesure proportionnée aux faits.
+
+178-3 Conditions :
+
+Une mesure alternative ne peut être décidée que si les faits sont suffisamment établis, si la personne concernée accepte la mesure lorsqu’elle implique une obligation personnelle et si les intérêts de la victime sont pris en compte.
+
+178-4 Effets :
+
+L’exécution complète d’une mesure alternative peut justifier le classement sans suite, l’abandon partiel des charges ou une réduction des poursuites.
+
+Article 179 — Contrôle avant jugement
+
+179-1 Définition :
+
+Le contrôle avant jugement désigne l’ensemble des obligations imposées à une personne poursuivie dans l’attente de l’audience ou de la décision finale.
+
+179-2 Mesures possibles :
+
+Le contrôle avant jugement peut comprendre une obligation de comparution, une interdiction de contact, une interdiction de paraître dans certains lieux, une remise temporaire d’arme, une interdiction de quitter le territoire, une obligation de signaler un changement d’adresse ou toute mesure nécessaire à la procédure.
+
+179-3 Conditions :
+
+Le contrôle avant jugement doit être justifié par la nécessité de garantir la comparution de la personne, de protéger les victimes ou témoins, de prévenir la récidive ou de préserver l’ordre public.
+
+179-4 Autorité compétente :
+
+Le contrôle avant jugement peut être ordonné par le juge. En cas d’urgence, le Bureau du Procureur peut proposer ou imposer temporairement certaines mesures, sous réserve du contrôle du juge.
+
+Article 180 — Détention avant jugement
+
+180-1 Principe :
+
+La détention avant jugement constitue une mesure exceptionnelle. Elle ne peut être ordonnée que lorsque les autres mesures apparaissent insuffisantes.
+
+180-2 Conditions :
+
+La détention avant jugement peut être décidée lorsqu’il existe un risque sérieux de fuite, de violence, de pression sur les victimes ou témoins, de destruction de preuves, de récidive grave ou de trouble majeur à l’ordre public.
+
+180-3 Autorité compétente :
+
+La détention avant jugement est ordonnée par le juge. Le Bureau du Procureur peut en faire la demande lorsqu’il estime que les conditions sont réunies.
+
+180-4 Durée :
+
+La détention avant jugement doit être limitée au temps strictement nécessaire à la tenue de l’audience ou à la décision de l’autorité compétente.
+
+180-5 Recours :
+
+La personne détenue avant jugement peut contester la mesure devant le juge et demander sa libération ou son remplacement par un contrôle avant jugement.
+
+PARTIE VII : AUDIENCE, PROCÈS ET VERDICT
+
+Section A : Ouverture et organisation de l’audience
+
+Article 181 — Audience pénale
+
+181-1 Définition :
+
+L’audience pénale désigne la séance au cours de laquelle une juridiction compétente examine les faits reprochés à une personne, entend les parties, apprécie les preuves et rend une décision sur la culpabilité, la peine ou toute mesure nécessaire à la procédure.
+
+181-2 Objet :
+
+L’audience pénale a pour objet de garantir un débat contradictoire, loyal et équitable entre l’accusation et la défense.
+
+181-3 Autorité du juge :
+
+Le juge dirige les débats, assure le respect des droits des parties, statue sur les incidents de procédure, apprécie la recevabilité des preuves et prononce la décision.
+
+181-4 Publicité :
+
+L’audience est publique sauf décision contraire du juge, lorsque la sécurité, l’ordre public, la protection d’une victime, d’un témoin ou le secret d’une enquête l’exige.
+
+Article 182 — Convocation à l’audience
+
+182-1 Principe :
+
+Toute personne appelée à comparaître devant une juridiction pénale doit être régulièrement informée de la date, de l’objet et du lieu de l’audience.
+
+182-2 Personnes concernées :
+
+Peuvent être convoqués l’accusé, la victime, les témoins, les experts, les avocats, les agents enquêteurs ou toute personne dont la présence est utile à la manifestation de la vérité.
+
+182-3 Contenu :
+
+La convocation doit indiquer l’autorité devant laquelle la personne est appelée, les faits ou l’objet de l’audience, les conséquences possibles d’un défaut de comparution et, lorsque cela est nécessaire, les droits dont elle dispose.
+
+182-4 Défaut de comparution :
+
+Le défaut de comparution sans motif légitime peut justifier un mandat de comparution, un mandat d’amener, un mandat d’arrêt, le report de l’audience ou la poursuite des débats en l’absence de la personne concernée lorsque la loi le permet.
+
+Article 183 — Présence des parties
+
+183-1 Principe :
+
+L’audience pénale se tient en présence du Bureau du Procureur, de l’accusé, de son avocat lorsqu’il en dispose, et du juge.
+
+183-2 Absence de l’accusé :
+
+L’absence de l’accusé peut justifier le report de l’audience lorsqu’elle empêche l’exercice effectif des droits de la défense.
+
+183-3 Audience en l’absence de l’accusé :
+
+Le juge peut décider de poursuivre l’audience en l’absence de l’accusé lorsque celui-ci a été régulièrement convoqué, qu’il refuse de comparaître sans motif légitime ou qu’il s’est volontairement soustrait à la procédure.
+
+183-4 Présence de la victime :
+
+La victime peut être entendue, représentée ou informée de la tenue de l’audience lorsque ses intérêts sont directement concernés.
+
+Article 184 — Ouverture de l’audience
+
+184-1 Vérifications préalables :
+
+À l’ouverture de l’audience, le juge vérifie l’identité des parties, la régularité de la convocation, la présence ou l’absence des personnes concernées et l’existence d’éventuelles demandes préalables.
+
+184-2 Lecture des chefs d’accusation :
+
+Les chefs d’accusation sont rappelés à l’accusé afin qu’il connaisse les faits et infractions qui lui sont reprochés.
+
+184-3 Rappel des droits :
+
+Le juge peut rappeler à l’accusé son droit de garder le silence, son droit d’être assisté par un avocat, son droit de présenter une défense, son droit de contester les preuves et son droit de faire appel dans les conditions prévues par le présent code.
+
+184-4 Position de l’accusé :
+
+L’accusé peut reconnaître les faits, les contester, garder le silence ou solliciter une négociation de peine lorsque les conditions sont réunies.
+
+Section B : Déroulement des débats
+
+Article 185 — Débat contradictoire
+
+185-1 Principe :
+
+Toute audience pénale repose sur un débat contradictoire. Chaque partie doit pouvoir prendre connaissance des arguments, preuves et demandes de l’autre partie, et y répondre utilement.
+
+185-2 Accusation :
+
+Le Bureau du Procureur présente les faits, les chefs d’accusation, les preuves, les témoignages et les demandes qu’il estime nécessaires.
+
+185-3 Défense :
+
+La défense peut contester les faits, discuter les qualifications, présenter ses propres preuves, interroger les témoins, soulever des irrégularités et formuler toute demande utile.
+
+185-4 Égalité procédurale :
+
+Le juge veille à ce que chaque partie dispose d’une possibilité raisonnable de présenter sa position et de répondre aux éléments produits contre elle.
+
+Article 186 — Présentation des preuves
+
+186-1 Principe :
+
+Les preuves sont présentées à l’audience par les parties, sous le contrôle du juge.
+
+186-2 Nature des preuves :
+
+Peuvent être présentés notamment des témoignages, rapports d’intervention, procès-verbaux, enregistrements, photographies, objets saisis, expertises, documents, relevés, aveux ou tout élément utile à la manifestation de la vérité.
+
+186-3 Recevabilité :
+
+Le juge statue sur la recevabilité des preuves lorsqu’elle est contestée ou lorsqu’une irrégularité apparaît.
+
+186-4 Discussion :
+
+Chaque preuve produite doit pouvoir être discutée par les parties, sauf restriction justifiée par la protection d’une personne, le secret d’une enquête ou la sécurité publique.
+
+Article 187 — Témoins
+
+187-1 Définition :
+
+Le témoin est une personne appelée à rapporter des faits dont elle a eu personnellement connaissance ou des éléments utiles à la procédure.
+
+187-2 Obligation de vérité :
+
+Le témoin doit déclarer la vérité. Le faux témoignage, la dissimulation volontaire d’un élément essentiel ou la déclaration mensongère peuvent donner lieu à des poursuites.
+
+187-3 Audition :
+
+Le témoin peut être interrogé par la partie qui l’a fait citer, par l’autre partie et par le juge.
+
+187-4 Refus de témoigner :
+
+Le témoin peut refuser de répondre à une question lorsque la réponse l’exposerait directement à des poursuites pénales, violerait un secret légalement protégé ou mettrait gravement en danger sa sécurité ou celle d’autrui.
+
+187-5 Protection du témoin :
+
+Le juge peut prendre toute mesure utile pour protéger un témoin contre les menaces, pressions, représailles ou intimidations.
+
+Article 188 — Experts
+
+188-1 Définition :
+
+L’expert est une personne appelée à éclairer la juridiction sur une question technique, médicale, financière, scientifique, balistique, informatique ou tout autre domaine nécessitant une compétence particulière.
+
+188-2 Mission :
+
+L’expert donne un avis objectif dans la limite de ses compétences. Il ne se prononce pas sur la culpabilité, sauf lorsque son analyse porte sur un élément technique directement lié aux faits.
+
+188-3 Contestation :
+
+Les conclusions d’un expert peuvent être discutées par les parties, contredites par un autre expert ou écartées par le juge si elles apparaissent insuffisantes, contradictoires ou dépourvues de fiabilité.
+
+188-4 Devoir d’impartialité :
+
+L’expert doit signaler tout conflit d’intérêt ou toute situation susceptible d’affecter son impartialité.
+
+Article 189 — Victimes et parties lésées
+
+189-1 Définition :
+
+La victime ou partie lésée est la personne physique ou morale ayant subi un dommage direct résultant de l’infraction poursuivie.
+
+189-2 Droits :
+
+La victime peut être entendue, produire des éléments, demander réparation, contester certains éléments du dossier et présenter des observations lorsque ses intérêts sont concernés.
+
+189-3 Réparation :
+
+Le juge peut statuer sur la réparation du dommage lorsque celle-ci est suffisamment établie et liée aux faits poursuivis.
+
+189-4 Protection :
+
+Le juge peut ordonner des mesures de protection lorsque la victime est exposée à un risque de pression, menace, représailles ou intimidation.
+
+Section C : Incidents, objections et demandes procédurales
+
+Article 190 — Objections
+
+190-1 Définition :
+
+L’objection désigne la contestation formulée par une partie contre une question, une preuve, un témoignage, une déclaration, une demande ou un acte de procédure.
+
+190-2 Motifs :
+
+Une objection peut être fondée notamment sur l’irrecevabilité d’une preuve, l’absence de pertinence, la violation d’un droit, une question abusive, une atteinte au secret protégé, une irrégularité procédurale ou une atteinte au débat contradictoire.
+
+190-3 Décision du juge :
+
+Le juge statue immédiatement ou après avoir entendu les parties. Il peut accueillir l’objection, la rejeter, limiter la question, écarter la preuve ou ordonner toute mesure utile.
+
+190-4 Abus :
+
+Les objections manifestement dilatoires, répétitives ou abusives peuvent être écartées par le juge et donner lieu à un rappel à l’ordre.
+
+Article 191 — Demandes préalables et incidents de procédure
+
+191-1 Définition :
+
+Les demandes préalables et incidents de procédure désignent les contestations ou demandes soulevées avant ou pendant l’audience concernant la régularité de la procédure, la compétence de la juridiction, la recevabilité des preuves ou les droits des parties.
+
+191-2 Demandes possibles :
+
+Les parties peuvent notamment demander l’exclusion d’une preuve, l’annulation d’un acte, le report de l’audience, la jonction ou la séparation de procédures, la convocation d’un témoin, la production d’un document ou la modification des chefs d’accusation.
+
+191-3 Moment :
+
+Les demandes doivent être présentées dès que leur motif est connu, sauf impossibilité ou élément nouveau.
+
+191-4 Décision :
+
+Le juge statue par décision motivée ou par mention au dossier. Il peut accepter, rejeter ou réserver sa décision jusqu’au verdict.
+
+Article 192 — Report d’audience
+
+192-1 Principe :
+
+Le report d’audience peut être ordonné lorsque la bonne administration de la justice, les droits de la défense, l’absence d’une partie essentielle ou la nécessité d’un acte complémentaire l’exige.
+
+192-2 Demande :
+
+Le report peut être demandé par le Bureau du Procureur, par la défense, par la victime ou décidé d’office par le juge.
+
+192-3 Appréciation :
+
+Le juge apprécie la nécessité du report au regard de la gravité des faits, de l’ancienneté de la procédure, de la disponibilité des parties et du risque d’atteinte aux droits de la défense.
+
+192-4 Effets :
+
+Le report suspend l’examen de l’affaire jusqu’à une nouvelle date ou jusqu’à la réalisation de l’acte nécessaire.
+
+Article 193 — Police de l’audience
+
+193-1 Principe :
+
+Le juge assure l’ordre, la dignité et la sérénité de l’audience.
+
+193-2 Pouvoirs :
+
+Le juge peut rappeler à l’ordre, limiter une intervention, interrompre une prise de parole, faire évacuer une personne troublant l’audience, sanctionner un outrage ou ordonner toute mesure nécessaire au bon déroulement des débats.
+
+193-3 Respect des parties :
+
+Les parties doivent s’exprimer avec respect envers la juridiction, les témoins, les victimes, les forces de l’ordre, les avocats et les personnes présentes.
+
+193-4 Trouble grave :
+
+En cas de trouble grave, le juge peut suspendre l’audience, la reporter ou ordonner des mesures de sécurité.
+
+Section D : Décision, verdict et peine
+
+Article 194 — Clôture des débats
+
+194-1 Principe :
+
+Lorsque les parties ont présenté leurs arguments, preuves, témoins et demandes, le juge prononce la clôture des débats.
+
+194-2 Dernières observations :
+
+Avant la clôture, le Bureau du Procureur, la défense, la victime ou partie lésée, et l’accusé peuvent présenter leurs dernières observations.
+
+194-3 Effet :
+
+Après la clôture des débats, aucune nouvelle preuve ou demande ne peut être présentée, sauf autorisation du juge fondée sur une nécessité particulière ou un élément nouveau.
+
+Article 195 — Verdict
+
+195-1 Définition :
+
+Le verdict désigne la décision par laquelle le juge statue sur la culpabilité ou l’absence de culpabilité de l’accusé.
+
+195-2 Déclaration de culpabilité :
+
+La culpabilité ne peut être retenue que si les éléments constitutifs de l’infraction sont établis et si le doute raisonnable est écarté.
+
+195-3 Acquittement :
+
+L’accusé est acquitté lorsque les faits ne sont pas établis, lorsque la qualification pénale n’est pas constituée, lorsque la preuve est insuffisante ou lorsqu’un doute raisonnable subsiste.
+
+195-4 Requalification :
+
+Le juge peut retenir une qualification différente de celle proposée par le Bureau du Procureur, sous réserve que les faits aient été débattus et que les droits de la défense aient été respectés.
+
+195-5 Motivation :
+
+Le verdict doit être motivé par les éléments de fait, les preuves retenues, les règles de droit applicables et les raisons ayant conduit à la décision.
+
+Article 196 — Prononcé de la peine
+
+196-1 Principe :
+
+Lorsque l’accusé est déclaré coupable, le juge prononce la peine conformément au Code Pénal — Crimes et Peines et aux règles prévues par le présent code.
+
+196-2 Individualisation :
+
+La peine doit être individualisée au regard de la gravité des faits, du rôle de l’accusé, de ses antécédents, de son comportement, des conséquences pour la victime et des circonstances de l’affaire.
+
+196-3 Circonstances atténuantes :
+
+Le juge peut tenir compte de la reconnaissance des faits, de la coopération, de la réparation du dommage, de l’absence d’antécédent, de la contrainte subie ou de toute circonstance justifiant une réduction de peine dans les limites prévues par la loi.
+
+196-4 Circonstances aggravantes :
+
+Le juge tient compte des circonstances aggravantes prévues par le Code Pénal — Crimes et Peines, notamment la récidive, la préméditation, la vulnérabilité de la victime, l’usage d’une arme, la commission en bande organisée ou l’atteinte à l’autorité publique.
+
+196-5 Peines complémentaires :
+
+Le juge peut prononcer des peines complémentaires prévues par la loi, notamment la confiscation, l’interdiction de contact, l’interdiction d’exercer une activité, l’interdiction de paraître dans certains lieux, la restitution, la réparation ou toute mesure de sûreté adaptée.
+
+Article 197 — Décision de relaxe ou d’acquittement
+
+197-1 Principe :
+
+Lorsque l’accusé n’est pas déclaré coupable, le juge prononce sa relaxe ou son acquittement.
+
+197-2 Effets :
+
+La relaxe ou l’acquittement met fin aux poursuites pour les faits jugés, sauf voie de recours prévue par le présent code.
+
+197-3 Libération :
+
+Si l’accusé était détenu uniquement pour les faits jugés, sa libération doit être ordonnée immédiatement, sauf autre titre légal de détention.
+
+197-4 Restitution :
+
+Le juge peut ordonner la restitution des biens saisis lorsque leur conservation n’est plus justifiée.
+
+Article 198 — Décision écrite ou consignée
+
+198-1 Principe :
+
+Toute décision pénale doit être écrite ou consignée dans un dossier permettant d’en établir le contenu.
+
+198-2 Mentions :
+
+La décision doit mentionner l’identité de l’accusé, les chefs examinés, les faits retenus ou écartés, les preuves principales, la décision sur la culpabilité, la peine prononcée le cas échéant et les voies de recours.
+
+198-3 Notification :
+
+La décision doit être notifiée aux parties ou portée à leur connaissance dans un délai raisonnable.
+
+198-4 Exécution :
+
+La décision devient exécutoire dans les conditions prévues par le présent code, sous réserve des voies de recours applicables.
+
+PARTIE VIII : PREUVES, NULLITÉS ET VICES DE PROCÉDURE
+
+Section A : Recevabilité et valeur des preuves
+
+Article 199 — Preuve
+
+199-1 Définition :
+
+La preuve désigne tout élément permettant d’établir l’existence d’un fait, la participation d’une personne à une infraction, l’absence de culpabilité, la régularité d’un acte ou toute circonstance utile à la procédure.
+
+199-2 Nature des preuves :
+
+Peuvent constituer des preuves notamment les témoignages, déclarations, rapports, procès-verbaux, enregistrements, photographies, vidéos, objets saisis, documents, relevés, expertises, aveux, constatations matérielles et tout élément utile à la manifestation de la vérité.
+
+199-3 Principe de liberté :
+
+Les infractions peuvent être établies par tout moyen de preuve légalement obtenu et suffisamment fiable.
+
+199-4 Appréciation :
+
+Le juge apprécie librement la valeur des preuves au regard de leur origine, de leur cohérence, de leur fiabilité, de leur régularité et de leur confrontation avec les autres éléments du dossier.
+
+Article 200 — Recevabilité des preuves
+
+200-1 Principe :
+
+Une preuve est recevable lorsqu’elle est pertinente, utile à la procédure, obtenue légalement et présentée dans des conditions permettant à la défense d’en discuter la valeur.
+
+200-2 Pertinence :
+
+Une preuve est pertinente lorsqu’elle tend à établir ou contester un fait utile à la résolution de l’affaire.
+
+200-3 Fiabilité :
+
+Une preuve est fiable lorsqu’elle présente des garanties suffisantes d’authenticité, de conservation, de cohérence ou de crédibilité.
+
+200-4 Débat contradictoire :
+
+Toute preuve produite contre une personne doit pouvoir être discutée par celle-ci ou par son avocat, sauf restriction légalement justifiée par la protection d’une personne, le secret d’une enquête ou la sécurité publique.
+
+200-5 Décision du juge :
+
+Le juge statue sur la recevabilité d’une preuve lorsqu’elle est contestée ou lorsqu’une irrégularité apparaît.
+
+Article 201 — Preuve matérielle
+
+201-1 Définition :
+
+La preuve matérielle désigne tout objet, document, arme, substance, véhicule, somme d’argent, trace, support ou élément physique lié directement ou indirectement à une infraction.
+
+201-2 Conservation :
+
+Toute preuve matérielle doit être conservée de manière à éviter sa perte, son altération, sa substitution ou sa contamination.
+
+201-3 Traçabilité :
+
+La preuve matérielle doit pouvoir être rattachée à son lieu de découverte, à la personne l’ayant découverte, à la procédure concernée et aux éventuelles manipulations dont elle a fait l’objet.
+
+201-4 Contestation :
+
+La valeur d’une preuve matérielle peut être contestée lorsqu’il existe une incertitude sérieuse sur son origine, son intégrité, sa conservation ou son lien avec les faits poursuivis.
+
+Article 202 — Témoignage
+
+202-1 Définition :
+
+Le témoignage désigne la déclaration d’une personne rapportant des faits dont elle a eu personnellement connaissance ou des éléments utiles à la manifestation de la vérité.
+
+202-2 Valeur :
+
+La valeur d’un témoignage s’apprécie au regard de sa précision, de sa cohérence, de sa spontanéité, de son absence de contradiction, des conditions dans lesquelles il a été recueilli et de son éventuelle confirmation par d’autres éléments.
+
+202-3 Témoignage indirect :
+
+Le témoignage rapportant des faits entendus d’une autre personne peut être admis, mais sa valeur probatoire est appréciée avec prudence.
+
+202-4 Témoignage intéressé :
+
+Le témoignage d’une victime, d’un proche, d’un complice, d’un agent intervenant ou de toute personne ayant un intérêt dans l’affaire peut être reçu, mais doit être apprécié en tenant compte de cette situation.
+
+Article 203 — Aveu et reconnaissance des faits
+
+203-1 Définition :
+
+L’aveu désigne la déclaration par laquelle une personne reconnaît avoir commis tout ou partie des faits qui lui sont reprochés.
+
+203-2 Conditions :
+
+L’aveu doit être libre, éclairé, précis et recueilli sans contrainte illégitime.
+
+203-3 Valeur :
+
+L’aveu ne suffit pas nécessairement à lui seul à établir la culpabilité. Il doit être apprécié avec les autres éléments du dossier.
+
+203-4 Rétractation :
+
+La rétractation d’un aveu n’entraîne pas automatiquement son exclusion. Le juge apprécie sa valeur au regard des circonstances dans lesquelles il a été recueilli et des éléments qui le confirment ou le contredisent.
+
+Section B : Preuves irrégulières ou illégales
+
+Article 204 — Preuve irrégulière
+
+204-1 Définition :
+
+Une preuve irrégulière est une preuve obtenue, conservée, transmise ou produite en méconnaissance d’une règle de procédure.
+
+204-2 Appréciation :
+
+L’irrégularité d’une preuve n’entraîne pas automatiquement son exclusion. Le juge apprécie la gravité de l’irrégularité, son effet sur les droits de la défense, son influence sur la fiabilité de la preuve et les circonstances dans lesquelles elle a été obtenue.
+
+204-3 Vice mineur :
+
+Une irrégularité purement formelle ou sans conséquence réelle sur les droits de la défense peut ne pas entraîner l’exclusion de la preuve.
+
+204-4 Vice majeur :
+
+Une irrégularité portant gravement atteinte aux droits fondamentaux, à la loyauté de l’enquête ou à la fiabilité de la preuve peut justifier son exclusion.
+
+Article 205 — Preuve illégale
+
+205-1 Définition :
+
+Une preuve illégale est une preuve obtenue par un acte manifestement contraire à la loi, aux droits fondamentaux ou à une décision judiciaire applicable.
+
+205-2 Exemples :
+
+Peuvent notamment constituer des preuves illégales les éléments obtenus par violence, menace, contrainte illégitime, perquisition irrégulière, surveillance non autorisée, détention illégale, violation grave du droit à l’avocat ou atteinte manifeste au droit au silence.
+
+205-3 Exclusion :
+
+Une preuve illégale peut être écartée par le juge lorsqu’elle porte atteinte à l’équité de la procédure ou lorsqu’elle constitue le résultat direct d’une violation grave.
+
+205-4 Effet limité :
+
+L’exclusion d’une preuve illégale n’entraîne pas nécessairement l’annulation de toute la procédure lorsque les autres éléments du dossier demeurent réguliers et suffisants.
+
+Article 206 — Preuve obtenue de bonne foi
+
+206-1 Principe :
+
+Une preuve obtenue sur le fondement d’un acte paraissant régulier peut être maintenue lorsque les autorités ont agi de bonne foi et que l’irrégularité constatée n’a pas porté une atteinte grave aux droits fondamentaux.
+
+206-2 Application :
+
+La bonne foi peut être retenue notamment lorsqu’un mandat semblait valable au moment de son exécution, lorsqu’une erreur matérielle n’a pas modifié l’objet de la mesure ou lorsqu’un agent a agi sur la base d’informations raisonnablement crédibles.
+
+206-3 Limites :
+
+La bonne foi ne peut couvrir une violation manifeste, volontaire ou grossière des droits fondamentaux, ni une mesure prise sans base légale sérieuse.
+
+206-4 Décision :
+
+Le juge apprécie la bonne foi au regard des circonstances de l’acte, des informations disponibles au moment de la mesure et du comportement des autorités concernées.
+
+Article 207 — Fruits d’une preuve irrégulière
+
+207-1 Définition :
+
+Les fruits d’une preuve irrégulière désignent les éléments découverts grâce à une preuve ou un acte contesté.
+
+207-2 Principe :
+
+Lorsque l’élément initial est écarté en raison d’une violation grave, les éléments qui en découlent directement peuvent également être écartés.
+
+207-3 Exceptions :
+
+Les éléments découverts ultérieurement peuvent être maintenus s’ils auraient été découverts légalement par une autre voie, s’ils proviennent d’une source indépendante ou si le lien avec l’irrégularité initiale est devenu trop indirect.
+
+207-4 Appréciation :
+
+Le juge apprécie l’existence d’un lien suffisant entre l’irrégularité initiale et les éléments contestés.
+
+Section C : Nullités et vices de procédure
+
+Article 208 — Vice de procédure
+
+208-1 Définition :
+
+Le vice de procédure désigne toute violation d’une règle procédurale applicable à une enquête, une arrestation, une rétention, un mandat, une perquisition, une saisie, une audience ou tout autre acte de procédure.
+
+208-2 Vice mineur :
+
+Le vice mineur est une irrégularité qui n’a pas porté atteinte aux droits de la défense, à la liberté individuelle, à la fiabilité de la preuve ou à l’équité générale de la procédure.
+
+208-3 Vice majeur :
+
+Le vice majeur est une irrégularité portant atteinte de manière substantielle aux droits fondamentaux, à la légalité d’une mesure coercitive, à la fiabilité d’une preuve ou à l’équilibre du débat judiciaire.
+
+208-4 Charge de l’allégation :
+
+La partie qui invoque un vice de procédure doit indiquer l’acte contesté, la règle violée et les conséquences invoquées.
+
+Article 209 — Nullité d’un acte
+
+209-1 Définition :
+
+La nullité d’un acte désigne l’annulation d’un acte de procédure irrégulier par décision du juge.
+
+209-2 Conditions :
+
+La nullité peut être prononcée lorsqu’une irrégularité a porté atteinte aux droits de la défense, à la liberté individuelle, à la loyauté de l’enquête ou à la fiabilité d’un élément essentiel.
+
+209-3 Nullité partielle :
+
+Le juge peut limiter la nullité à l’acte irrégulier ou aux seuls éléments qui en découlent directement.
+
+209-4 Nullité totale :
+
+La nullité totale de la procédure ne peut être prononcée que lorsque l’irrégularité affecte l’ensemble de la procédure et empêche tout jugement équitable.
+
+209-5 Régularisation :
+
+Un acte irrégulier peut être régularisé lorsque la violation est réparable, que les droits des parties peuvent encore être garantis et que la régularisation ne porte pas atteinte à l’équité de la procédure.
+
+Article 210 — Effets d’une nullité
+
+210-1 Principe :
+
+Lorsqu’un acte est annulé, il ne peut plus servir de fondement direct à une condamnation, à une mesure de contrainte ou à une décision défavorable à la personne concernée.
+
+210-2 Exclusion :
+
+Les preuves issues directement d’un acte annulé peuvent être écartées lorsque leur utilisation porterait atteinte à l’équité de la procédure.
+
+210-3 Maintien du reste de la procédure :
+
+L’annulation d’un acte n’affecte pas les autres actes réguliers de la procédure lorsqu’ils peuvent être séparés de l’acte annulé.
+
+210-4 Nouvelle mesure :
+
+L’autorité compétente peut renouveler un acte annulé lorsque les conditions légales sont réunies et que la nullité n’interdit pas sa réitération.
+
+Article 211 — Moment de la contestation
+
+211-1 Principe :
+
+Les nullités, irrégularités et demandes d’exclusion doivent être soulevées dès que leur motif est connu par la partie qui les invoque.
+
+211-2 Contestation tardive :
+
+Une contestation tardive peut être rejetée si elle apparaît dilatoire ou si elle aurait pu être présentée plus tôt sans difficulté.
+
+211-3 Exception :
+
+Une irrégularité portant gravement atteinte aux droits fondamentaux peut être examinée à tout moment par le juge.
+
+211-4 Pouvoir d’office :
+
+Le juge peut relever d’office une irrégularité manifeste lorsqu’elle affecte la légalité de la procédure ou l’équité du jugement.
+
+Section D : Abus de procédure et sanctions procédurales
+
+Article 212 — Abus de procédure
+
+212-1 Définition :
+
+L’abus de procédure désigne l’usage d’un droit, d’un pouvoir ou d’un acte procédural dans un but étranger à la justice, à la manifestation de la vérité ou à la protection de l’ordre public.
+
+212-2 Abus par les autorités :
+
+Peuvent constituer des abus de procédure les arrestations arbitraires, les fouilles injustifiées, les perquisitions disproportionnées, les pressions illégitimes, les poursuites manifestement infondées ou l’usage d’un mandat à des fins étrangères à son objet.
+
+212-3 Abus par les parties :
+
+Peuvent constituer des abus de procédure les demandes manifestement dilatoires, les accusations mensongères, les contestations répétitives sans fondement, la dissimulation volontaire d’éléments essentiels ou les manœuvres destinées à empêcher le bon déroulement de la procédure.
+
+212-4 Appréciation :
+
+Le juge apprécie l’abus de procédure au regard de la gravité du comportement, de son caractère volontaire, de ses conséquences sur la procédure et de l’atteinte portée aux droits des parties.
+
+Article 213 — Sanctions procédurales
+
+213-1 Principe :
+
+Le juge peut prononcer toute mesure utile pour sanctionner ou corriger une irrégularité, une nullité ou un abus de procédure.
+
+213-2 Mesures possibles :
+
+Le juge peut notamment ordonner l’exclusion d’une preuve, l’annulation d’un acte, la restitution d’un bien, la libération d’une personne, le rejet d’une demande, le report d’une audience, la limitation d’un mandat, le classement de certains chefs ou toute mesure nécessaire à l’équité de la procédure.
+
+213-3 Proportionnalité :
+
+La sanction procédurale doit être proportionnée à la gravité de l’irrégularité et à son effet réel sur la procédure.
+
+213-4 Motivation :
+
+Toute sanction procédurale importante doit être motivée par le juge.
+
+Article 214 — Responsabilité en cas d’irrégularité grave
+
+214-1 Principe :
+
+Lorsqu’une irrégularité grave résulte d’un comportement volontaire, abusif ou manifestement contraire à la loi, la responsabilité de son auteur peut être engagée.
+
+214-2 Autorités concernées :
+
+La responsabilité peut concerner un agent des forces de l’ordre, un membre du Bureau du Procureur, une partie, un témoin, un expert ou toute personne participant à la procédure.
+
+214-3 Effets :
+
+La responsabilité peut donner lieu à une sanction disciplinaire, à des poursuites pénales, à une réparation civile ou à toute mesure prévue par les textes applicables.
+
+214-4 Indépendance de la procédure :
+
+L’engagement de la responsabilité d’une personne n’empêche pas nécessairement la poursuite de la procédure principale lorsque celle-ci demeure régulière par ailleurs.
+
+PARTIE IX : APPEL, RECOURS ET EXÉCUTION DES DÉCISIONS
+
+Section A : Appel et voies de recours
+
+Article 215 — Appel
+
+215-1 Définition :
+
+L’appel désigne la voie de recours permettant à une partie de demander le réexamen d’une décision pénale par une juridiction compétente.
+
+215-2 Personnes pouvant faire appel :
+
+L’appel peut être formé par l’accusé, son avocat, le Bureau du Procureur, la victime ou toute partie directement concernée par la décision, dans les limites de son intérêt à agir.
+
+215-3 Décisions susceptibles d’appel :
+
+Peuvent faire l’objet d’un appel les décisions de condamnation, de relaxe, d’acquittement, les peines prononcées, les décisions relatives aux nullités, les décisions relatives aux biens saisis et toute décision portant atteinte aux droits d’une partie.
+
+215-4 Délai :
+
+L’appel doit être formé dans un délai raisonnable à compter de la notification ou de la connaissance de la décision contestée.
+
+215-5 Effet de l’appel :
+
+L’appel n’empêche pas automatiquement l’exécution de la décision, sauf décision contraire du juge ou lorsque l’exécution immédiate porterait une atteinte irréversible aux droits de la partie appelante.
+
+Article 216 — Motifs d’appel
+
+216-1 Principe :
+
+L’appel doit être fondé sur un ou plusieurs motifs permettant de contester la décision rendue.
+
+216-2 Motifs possibles :
+
+L’appel peut notamment être fondé sur une erreur de droit, une erreur manifeste d’appréciation des faits, une peine disproportionnée, une irrégularité procédurale, l’exclusion ou l’admission contestée d’une preuve, un vice de motivation ou l’apparition d’un élément nouveau.
+
+216-3 Limite :
+
+L’appel ne peut être utilisé dans le seul but de retarder l’exécution d’une décision ou de remettre en cause une décision sans motif sérieux.
+
+216-4 Appréciation :
+
+La juridiction saisie apprécie la recevabilité et le bien-fondé de l’appel au regard des moyens soulevés, du dossier, des droits des parties et de l’intérêt de la justice.
+
+Article 217 — Effets de la décision d’appel
+
+217-1 Confirmation :
+
+La juridiction d’appel peut confirmer la décision contestée lorsqu’elle estime que celle-ci est régulière, motivée et conforme à la loi.
+
+217-2 Modification :
+
+La juridiction d’appel peut modifier la décision contestée, notamment en requalifiant les faits, en ajustant la peine, en ordonnant la restitution d’un bien, en écartant une preuve ou en corrigeant une irrégularité.
+
+217-3 Annulation :
+
+La juridiction d’appel peut annuler tout ou partie de la décision contestée lorsqu’elle constate une erreur substantielle, une violation des droits fondamentaux, une irrégularité grave ou une insuffisance empêchant le maintien de la décision.
+
+217-4 Renvoi :
+
+Lorsque l’affaire nécessite un nouvel examen complet, la juridiction d’appel peut renvoyer l’affaire devant une juridiction compétente ou ordonner la reprise de certains actes de procédure.
+
+217-5 Décision définitive :
+
+La décision rendue en appel s’impose aux parties, sauf recours exceptionnel prévu par le présent code.
+
+Section B : Contestation de détention et habeas corpus
+
+Article 218 — Contestation de détention
+
+218-1 Définition :
+
+La contestation de détention désigne la demande par laquelle une personne privée de liberté conteste la légalité, la durée ou les conditions de sa rétention, de sa détention avant jugement ou de l’exécution d’une peine.
+
+218-2 Personnes pouvant agir :
+
+La contestation peut être formée par la personne détenue, son avocat, le Bureau du Procureur ou toute personne légalement habilitée à saisir l’autorité compétente.
+
+218-3 Motifs :
+
+La contestation peut être fondée sur l’absence de base légale, le dépassement des délais, l’absence de notification des droits, l’irrégularité d’un mandat, l’absence de cause probable, l’exécution d’une décision annulée ou toute atteinte grave aux droits fondamentaux.
+
+218-4 Examen :
+
+Le juge examine la contestation dans un délai raisonnable et peut demander tout élément utile aux forces de l’ordre, au Bureau du Procureur ou à l’autorité chargée de la détention.
+
+Article 219 — Habeas corpus
+
+219-1 Définition :
+
+L’habeas corpus désigne la procédure permettant à toute personne privée de liberté de demander au juge de contrôler immédiatement la légalité de sa détention.
+
+219-2 Principe :
+
+Toute personne détenue sans base légale suffisante, sans présentation à l’autorité compétente dans les délais prévus ou en violation manifeste de ses droits peut saisir le juge d’une demande d’habeas corpus.
+
+219-3 Pouvoirs du juge :
+
+Le juge peut ordonner la production immédiate du dossier, l’audition de la personne détenue, la justification de la mesure, la limitation de la détention ou la libération immédiate.
+
+219-4 Libération :
+
+Lorsque la détention est manifestement illégale ou dépourvue de base suffisante, le juge ordonne la libération de la personne, sauf existence d’un autre titre légal de détention.
+
+219-5 Effet sur la procédure :
+
+La libération ordonnée dans le cadre d’un habeas corpus n’empêche pas nécessairement la poursuite de l’enquête ou des poursuites, si celles-ci reposent sur des éléments réguliers et suffisants.
+
+Article 220 — Réexamen d’une mesure restrictive
+
+220-1 Définition :
+
+Le réexamen d’une mesure restrictive désigne la demande visant à modifier, limiter ou lever une mesure imposée avant ou après jugement.
+
+220-2 Mesures concernées :
+
+Peuvent être réexaminées notamment la détention avant jugement, le contrôle avant jugement, l’interdiction de contact, l’interdiction de paraître, la saisie, le mandat de surveillance, le mandat de protection ou toute mesure portant atteinte aux droits d’une personne.
+
+220-3 Motifs :
+
+Le réexamen peut être demandé lorsque les circonstances ont changé, lorsque la mesure n’est plus nécessaire, lorsqu’elle est disproportionnée ou lorsqu’un élément nouveau justifie sa modification.
+
+220-4 Décision :
+
+Le juge peut confirmer la mesure, la modifier, la limiter, la suspendre ou l’annuler.
+
+Section C : Révision, erreur judiciaire et réparation
+
+Article 221 — Révision d’une décision pénale
+
+221-1 Définition :
+
+La révision désigne la procédure exceptionnelle permettant de réexaminer une décision pénale devenue définitive en raison d’un élément nouveau ou d’une erreur grave.
+
+221-2 Conditions :
+
+La révision peut être demandée lorsqu’un fait nouveau, une preuve nouvelle, une erreur d’identité, une preuve falsifiée, un faux témoignage, une irrégularité grave ou une erreur manifeste est susceptible de remettre en cause la décision rendue.
+
+221-3 Personnes pouvant demander la révision :
+
+La révision peut être demandée par la personne condamnée, son avocat, le Bureau du Procureur ou toute partie ayant un intérêt légitime reconnu par le juge.
+
+221-4 Effets :
+
+Le juge peut rejeter la demande, ordonner un nouvel examen, suspendre l’exécution de la peine, annuler la condamnation ou prendre toute mesure nécessaire à la manifestation de la vérité.
+
+Article 222 — Révision de peine
+
+222-1 Définition :
+
+La révision de peine désigne la demande tendant à modifier une peine prononcée lorsque des éléments postérieurs ou une erreur manifeste justifient son adaptation.
+
+222-2 Motifs :
+
+La révision de peine peut être fondée sur une erreur de calcul, une peine manifestement disproportionnée, une mauvaise application des circonstances aggravantes ou atténuantes, une coopération postérieure, une réparation du dommage ou toute circonstance nouvelle justifiant une adaptation.
+
+222-3 Limites :
+
+La révision de peine ne peut pas avoir pour effet d’aggraver la situation d’une personne condamnée lorsqu’elle est demandée uniquement par cette personne ou par son avocat.
+
+222-4 Décision :
+
+Le juge peut maintenir la peine, la réduire, l’aménager, substituer une mesure complémentaire ou ordonner toute mesure compatible avec le Code Pénal — Crimes et Peines.
+
+Article 223 — Erreur judiciaire
+
+223-1 Définition :
+
+L’erreur judiciaire désigne la condamnation ou la mesure défavorable prononcée contre une personne alors que des éléments sérieux établissent son innocence, l’absence d’infraction, l’irrégularité grave de la procédure ou l’impossibilité de maintenir la décision.
+
+223-2 Constatation :
+
+L’erreur judiciaire peut être constatée par une décision de révision, une décision d’appel, une annulation de condamnation ou toute décision judiciaire établissant l’injustice de la mesure prononcée.
+
+223-3 Effets :
+
+La constatation d’une erreur judiciaire peut entraîner l’annulation de la condamnation, la libération de la personne, la restitution des biens saisis, l’effacement des effets de la condamnation et, le cas échéant, une réparation.
+
+223-4 Réparation :
+
+La réparation peut être demandée lorsque la personne a subi une détention injustifiée, une confiscation irrégulière, une atteinte grave à sa réputation ou tout préjudice directement lié à l’erreur judiciaire.
+
+Section D : Exécution des décisions
+
+Article 224 — Force exécutoire des décisions
+
+224-1 Principe :
+
+Les décisions pénales rendues par une juridiction compétente sont obligatoires et doivent être exécutées par les parties et les autorités concernées.
+
+224-2 Moment de l’exécution :
+
+La décision est exécutoire dès son prononcé ou sa notification, sauf délai accordé, recours suspensif, décision contraire du juge ou disposition particulière prévue par le présent code.
+
+224-3 Autorités chargées de l’exécution :
+
+Les forces de l’ordre, le Bureau du Procureur, l’administration pénitentiaire et toute autorité compétente sont chargés de l’exécution des décisions pénales dans les limites de leurs attributions.
+
+224-4 Refus d’exécution :
+
+Le refus injustifié d’exécuter une décision pénale régulière peut engager la responsabilité de la personne ou de l’autorité concernée.
+
+Article 225 — Exécution des peines
+
+225-1 Principe :
+
+Les peines prononcées sont exécutées conformément à la décision de justice, au Code Pénal — Crimes et Peines et aux règles applicables à l’exécution des sanctions.
+
+225-2 Peine privative de liberté :
+
+Lorsqu’une peine privative de liberté est prononcée, la personne condamnée est conduite ou maintenue dans l’établissement compétent pour la durée fixée par la décision.
+
+225-3 Amende :
+
+Lorsqu’une amende est prononcée, elle doit être acquittée dans les conditions fixées par la décision ou par l’autorité compétente.
+
+225-4 Confiscation :
+
+Lorsqu’une confiscation est prononcée, les biens concernés sont transférés, détruits, conservés ou affectés selon la décision de justice et les règles applicables.
+
+225-5 Peines complémentaires :
+
+Les peines complémentaires doivent être exécutées selon les modalités fixées par le juge. Toute violation peut justifier de nouvelles poursuites ou une mesure d’exécution forcée.
+
+Article 226 — Mandat d’exécution
+
+226-1 Définition :
+
+Le mandat d’exécution désigne l’ordre donné aux autorités compétentes de mettre en œuvre une décision pénale devenue exécutoire.
+
+226-2 Objet :
+
+Le mandat d’exécution peut porter sur l’incarcération, la libération, la confiscation, la restitution, l’interdiction de contact, l’interdiction de paraître, le paiement d’une amende ou toute mesure ordonnée par la juridiction.
+
+226-3 Autorité compétente :
+
+Le mandat d’exécution peut être délivré par le juge ou par l’autorité compétente chargée de l’application de la décision.
+
+226-4 Exécution :
+
+Les autorités chargées de l’exécution doivent agir dans les limites du mandat et rendre compte de son exécution lorsque cela est nécessaire.
+
+Article 227 — Restitution et réparation
+
+227-1 Restitution :
+
+Lorsqu’un bien saisi, confisqué à tort ou conservé sans justification doit être rendu, le juge peut ordonner sa restitution à son propriétaire ou détenteur légitime.
+
+227-2 Réparation du dommage :
+
+La personne condamnée peut être tenue de réparer le dommage causé à la victime lorsque celui-ci est établi et directement lié à l’infraction.
+
+227-3 Modalités :
+
+La réparation peut prendre la forme d’une somme d’argent, d’une restitution, d’une remise en état, d’une excuse formelle ou de toute mesure adaptée au préjudice subi.
+
+227-4 Contestation :
+
+En cas de contestation sur la propriété d’un bien, le montant du dommage ou les modalités de réparation, le juge statue au regard des éléments produits par les parties.
+
+Article 228 — Archivage des décisions et des procédures
+
+228-1 Principe :
+
+Les décisions pénales, rapports essentiels, mandats, procès-verbaux, preuves principales et actes importants doivent être conservés afin de garantir la traçabilité de la procédure.
+
+228-2 Utilité :
+
+L’archivage permet le contrôle des décisions, l’exercice des voies de recours, l’exécution des peines, la réouverture éventuelle d’un dossier et la vérification de la régularité des actes.
+
+228-3 Accès :
+
+L’accès aux archives peut être accordé au juge, au Bureau du Procureur, aux forces de l’ordre, à la défense ou à toute personne ayant un intérêt légitime, dans les limites nécessaires à la protection des personnes, du secret de l’enquête et de l’ordre public.
+
+228-4 Conservation :
+
+Les archives doivent être conservées pendant une durée suffisante au regard de la gravité des faits, des voies de recours possibles et des nécessités de l’administration de la justice.
+
+Article 229 — Clôture définitive de la procédure
+
+229-1 Définition :
+
+La clôture définitive de la procédure désigne le moment où aucune mesure de poursuite, d’appel, de révision ou d’exécution ne demeure nécessaire pour les faits concernés.
+
+229-2 Effets :
+
+La clôture définitive met fin à l’action pénale pour les faits jugés ou abandonnés, sous réserve des cas de révision, d’élément nouveau ou de réouverture prévus par le présent code.
+
+229-3 Autorité :
+
+La clôture peut résulter d’une décision définitive, d’un classement sans suite non réouvert, d’une extinction de l’action pénale, d’une exécution complète de la peine ou d’une décision de l’autorité compétente.
+
+229-4 Réouverture exceptionnelle :
+
+Une procédure définitivement clôturée ne peut être rouverte que dans les cas strictement prévus par le présent code, notamment en présence d’un élément nouveau, d’une fraude, d’une erreur judiciaire ou d’une irrégularité grave découverte ultérieurement.
+
+Créé par Thomas | Discord : thomassss

@@ -1,0 +1,229 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { MatterEvaluationsSection } from "@/components/portal/matters/MatterEvaluationsSection";
+import { MatterIdentityBannerSticky } from "@/components/portal/matters/MatterIdentityBanner";
+import { MatterMetaForm } from "@/components/portal/matters/MatterMetaForm";
+import { MatterLedgerLinkSection } from "@/components/portal/matters/MatterLedgerLinkSection";
+import { MatterOverviewSection } from "@/components/portal/matters/MatterOverviewSection";
+import { MatterPinsSection } from "@/components/portal/matters/MatterPinsSection";
+import { MatterLegalPanel } from "@/components/portal/matters/MatterLegalPanel";
+import { MatterPoliceReportSection } from "@/components/portal/matters/MatterPoliceReportSection";
+import { MatterSentenceFormSection } from "@/components/portal/matters/MatterSentenceFormSection";
+import { loadSentenceCorpus } from "@/lib/legal/seven-sentence/load-corpus";
+import { MatterTeamPanel } from "@/components/portal/matters/MatterTeamPanel";
+import { MatterDeleteSection } from "@/components/portal/matters/MatterDeleteSection";
+import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
+import { MatterWorkspace } from "@/components/portal/matters/MatterWorkspace";
+import { CommisPresencesSection } from "@/components/portal/matters/CommisPresencesSection";
+import { MatterEngagementsSection } from "@/components/portal/matters/MatterEngagementsSection";
+import {
+  assertMatterAccess,
+  canManageAssignments,
+  canViewAllMatters,
+  isStaffMatterUser,
+} from "@/lib/matter-access";
+import { listMatterStaffOptions } from "@/lib/matter-staff";
+import { hasLedgerGateCookie } from "@/lib/ledger-gate";
+import { requireUser, hasMinRole } from "@/lib/session";
+import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPanel";
+import { AssignmentRole, MatterOrigin, SiteRole, scorpDb } from "@khalandras/db-scorp";
+
+export default async function MatterDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ presence?: string; tab?: string }>;
+}) {
+  const { user } = await requireUser();
+  const { id } = await params;
+  const sp = await searchParams;
+  const highlightPresence = sp.presence === "1";
+  await assertMatterAccess(user, id);
+
+  const matter = await scorpDb.matter.findUnique({
+    where: { id },
+    include: {
+      clientRecord: true,
+      organization: { select: { id: true, displayName: true } },
+      assignments: {
+        include: {
+          user: { include: { profile: true } },
+        },
+      },
+      reports: { include: { analysis: true, attachments: { orderBy: { sortOrder: "asc" } } } },
+      evaluations: true,
+      events: { orderBy: { occurredAt: "asc" } },
+      pins: { include: { legalArticle: true } },
+    },
+  });
+  if (!matter) notFound();
+
+  const staff = isStaffMatterUser(user);
+  const lead = matter.assignments.find((a) => a.role === AssignmentRole.LEAD);
+  const leadName = lead
+    ? lead.user.profile?.displayName ?? lead.user.discordUsername
+    : null;
+  const staffOptions = staff ? await listMatterStaffOptions() : [];
+  const sentenceCorpusVersion = staff ? loadSentenceCorpus().version : "";
+
+  const lastReport = matter.reports[matter.reports.length - 1] ?? null;
+  const analysisStructured = lastReport?.analysis?.structured as
+    | {
+        suggestedReferences?: string[];
+        charges?: { label: string; ref?: string }[];
+      }
+    | undefined;
+  const canPublish = hasMinRole(user.siteRole, SiteRole.MANAGER);
+
+  const isCommis = matter.origin === MatterOrigin.COMMIS_OFFICE;
+  const canSeeBordereau = canViewAllMatters(user);
+  const ledgerGateOpen = staff && user.ledgerAccess ? await hasLedgerGateCookie() : false;
+
+  const banner = (
+    <MatterIdentityBannerSticky
+      matterId={matter.id}
+      number={matter.number}
+      title={matter.title}
+      titleLocked={matter.titleLocked}
+      canEditNumber={hasMinRole(user.siteRole, SiteRole.MANAGER)}
+      origin={matter.origin}
+      status={matter.status}
+      procedureHint={matter.procedureHint}
+      nextDeadlineAt={matter.nextDeadlineAt}
+      clientRecordId={matter.clientRecordId}
+      clientDisplayName={matter.clientRecord?.displayName ?? null}
+      organizationId={matter.organizationId}
+      organizationDisplayName={matter.organization?.displayName ?? null}
+      leadName={leadName}
+      staff={staff}
+      ledgerAccess={user.ledgerAccess}
+      ledgerGateOpen={ledgerGateOpen}
+    />
+  );
+
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-10 text-sm text-[var(--scorp-muted)]">Chargement…</div>}>
+      <MatterWorkspace
+        staff={staff}
+        showCommisPresencesTab={staff && isCommis}
+        banner={banner}
+        presences={
+          isCommis ? (
+            <CommisPresencesSection
+              matterId={matter.id}
+              highlightNew={highlightPresence}
+              showBordereauLink={canSeeBordereau}
+              staffOptions={staffOptions}
+            />
+          ) : null
+        }
+        overview={
+          staff ? (
+            <div className="space-y-6">
+              <PortalInviteStaffPanel kind="MATTER_CLIENT" matterId={matter.id} />
+              <MatterOverviewSection
+                matterId={matter.id}
+                nextDeadlineAt={matter.nextDeadlineAt}
+                events={matter.events}
+                pins={matter.pins}
+                lastReportTitle={lastReport?.title ?? null}
+                canDeleteTimeline={hasMinRole(user.siteRole, SiteRole.MANAGER)}
+              />
+              <MatterEngagementsSection matterId={matter.id} user={user} />
+              <MatterMetaForm
+                matterId={matter.id}
+                title={matter.title}
+                number={matter.number}
+                canEditNumber={hasMinRole(user.siteRole, SiteRole.MANAGER)}
+                status={matter.status}
+                procedureHint={matter.procedureHint}
+                nextDeadlineAt={matter.nextDeadlineAt}
+                openedAt={matter.openedAt}
+                titleLocked={matter.titleLocked}
+                factsAt={matter.factsAt}
+              />
+              {canPublish ? (
+                <MatterDeleteSection
+                  matterId={matter.id}
+                  title={matter.title}
+                  summary={`${matter.events.length} événement(s) et ${matter.reports.length} PV seront supprimés avec le dossier.`}
+                />
+              ) : null}
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <MatterPinsSection matterId={matter.id} pins={matter.pins} />
+              <MatterEvaluationsSection
+                evaluations={matter.evaluations}
+                staff={false}
+                canPublish={false}
+              />
+            </div>
+          )
+        }
+        legal={
+          staff ? (
+            <MatterLegalPanel
+              matterId={matter.id}
+              pins={matter.pins.map((p) => ({
+                id: p.id,
+                note: p.note,
+                legalArticle: {
+                  id: p.legalArticle.id,
+                  slug: p.legalArticle.slug,
+                  reference: p.legalArticle.reference,
+                  title: p.legalArticle.title,
+                },
+              }))}
+              suggestedRefs={analysisStructured?.suggestedReferences ?? []}
+              charges={analysisStructured?.charges ?? []}
+            />
+          ) : (
+            <MatterPinsSection matterId={matter.id} pins={matter.pins} />
+          )
+        }
+        reports={
+          staff ? (
+            <MatterPoliceReportSection matterId={matter.id} reports={matter.reports} />
+          ) : (
+            <p className="text-sm text-[var(--scorp-muted)]">Accès réservé au cabinet.</p>
+          )
+        }
+        sentence={
+          staff ? (
+            <div className="space-y-6">
+              <MatterSentenceFormSection matterId={matter.id} corpusVersion={sentenceCorpusVersion} />
+              <MatterEvaluationsSection
+                evaluations={matter.evaluations}
+                staff
+                canPublish={canPublish}
+              />
+              {staff && user.ledgerAccess ? (
+                <MatterLedgerLinkSection matterId={matter.id} ledgerGateOpen={ledgerGateOpen} />
+              ) : null}
+            </div>
+          ) : (
+            <MatterEvaluationsSection evaluations={matter.evaluations} staff={false} canPublish={false} />
+          )
+        }
+        team={
+          staff ? (
+            <MatterTeamPanel
+              matterId={matter.id}
+              assignments={matter.assignments}
+              staffOptions={staffOptions}
+              canManage={canManageAssignments(user)}
+            />
+          ) : null
+        }
+        exchanges={
+          <InboxThreadPanel
+            matterId={matter.id}
+            newThreadTitle={`Dossier ${matter.number} · message`}
+          />
+        }
+      />
+    </Suspense>
+  );
+}

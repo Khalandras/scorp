@@ -1,0 +1,577 @@
+/** Textes vitrine et seuil (cabinet facade). */
+
+import { brand } from "./brand";
+
+export const facadeLabels = {
+  internalSpace: "Espace interne",
+  internalSpaceLower: "espace interne",
+  accessCta: "Accéder à l'espace interne",
+  internalSpaceSecure: "espace interne sécurisé",
+} as const;
+
+export const facadeHero = {
+  kicker: "S·CORP. · 01",
+  name: brand.publicHeroTitle,
+  subtitle: brand.publicHeroSubtitle,
+  lead: "Défense pénale, enquête et conseil devant les juridictions de San Andreas. Trois pôles, une exigence commune.",
+  subRosa: "Sub rosa : les affaires sensibles ne circulent pas hors des voies prévues.",
+  quote:
+    "La défense ne commence pas à la barre. Elle commence quand le client confie les faits, et quand chaque pièce a été relue.",
+  quoteAuthor: "Maître Zachary Sinclair",
+  readout: [
+    "BARREAU · LOS SANTOS",
+    "JURIDICTION · SAN ANDREAS",
+    "STATUT · GROUPE OUVERT",
+  ],
+} as const;
+
+export const facadeStatusBar =
+  "CONFIDENTIALITÉ · ACCÈS SUR AUDITION · LOS SANTOS";
+
+export const facadeIntro = {
+  syncTicker: "SYNCHRONISATION · · ·",
+  handshakeLine: `> ${brand.shortName} · TERMINAL VITRINE · ACCÈS LECTURE SEULE`,
+  onlineTicker: facadeStatusBar,
+} as const;
+
+export const facadeTickerLines = [
+  facadeStatusBar,
+  "AUDITION · SUR RENDEZ-VOUS UNIQUEMENT · LOS SANTOS",
+  "DOCUMENTATION · ANALYSE PRÉALABLE · S·CORP. PRIVÉ",
+] as const;
+
+export const facadeHudSystem = {
+  siteRef: brand.hudRef,
+  sectorPublic: "SECTEUR · PUBLIC",
+  sectorGate: "SECTEUR · ACCÈS",
+} as const;
+
+export const facadeHudBreadcrumb = {
+  expertises: "Expertises",
+  cabinet: "Le cabinet",
+  honoraires: "Honoraires",
+  contact: "Contact",
+  mentions: "Mentions légales",
+  login: "Connexion",
+  onboarding: "Demande d'accès",
+} as const;
+
+export type FacadeHudBreadcrumbKey = keyof typeof facadeHudBreadcrumb;
+
+export const facadeCharterBand = {
+  kicker: "Charte",
+  title: "Trois engagements",
+  linkLabel: "Le cabinet",
+} as const;
+
+export const facadeCharter = [
+  {
+    n: "01",
+    title: "Confidentialité",
+    text: "Aucune communication sans accord écrit du client. Le silence n'est pas une option, c'est une obligation.",
+  },
+  {
+    n: "02",
+    title: "Rigueur",
+    text: "Procédure et fondements documentés à chaque étape. Aucune décision sans pièce relue.",
+  },
+  {
+    n: "03",
+    title: "Exigence",
+    text: "Défense active, sans promesse irréaliste sur l'issue. Les engagements du cabinet sont tenus.",
+  },
+] as const;
+
+export const facadeStats = [
+  { value: "15+", label: "Années d'intervention à Los Santos" },
+  { value: "24h", label: "Délai cible de premier retour (espace interne)" },
+  { value: "3", label: "Pôles : Legal, Inquiry, Strategy" },
+] as const;
+
+export const facadeTeamLead = {
+  displayName: "Zachary Sinclair",
+  roleLine: "CEO · Named partner",
+  title: "Avocat au barreau · défense pénale",
+  bio: "Stratégie procédurale, négociation avec le Bureau du Procureur et plaidoirie devant les juridictions de San Andreas.",
+  hudRef: "DIRECTION · LEGAL",
+} as const;
+
+export const facadeTeamPartner = {
+  displayName: "Lazarus Sinclair",
+  roleLine: "Associé · Named partner",
+  title: "Avocat au barreau · défense et instruction",
+  bio: "Co-direction des dossiers sensibles, instruction pénale, consolidation de preuves et plaidoirie. Le pôle Inquiry du groupe appuie ses stratégies.",
+  hudRef: "ASSOCIÉ · CORP",
+} as const;
+
+/** Mini bio vitrine si le profil portail n'en a pas encore (clé = nom affiché en minuscules). */
+export const facadeVitrineTeamBios: Record<string, string> = {
+  "lazarus sinclair":
+    "Associé fondateur, named partner. Défense pénale, instruction et coordination du pôle Inquiry du groupe.",
+  "zachary sinclair":
+    "CEO, named partner. Direction du pôle Legal et représentation devant le Procureur et les juridictions.",
+};
+
+export const facadeCabinet = {
+  intro: [
+    `${brand.shortName} (${brand.legalName}) regroupe à Los Santos défense pénale, enquête privée et conseil stratégique pour une clientèle choisie.`,
+    "Maître Zachary Sinclair assure la direction du groupe. Maître Lazarus Sinclair, associé et named partner, mène les dossiers avec la même exigence. La charte de confidentialité s'applique à l'ensemble de la structure.",
+    "Chaque dossier fait l'objet d'une analyse documentée avant toute stratégie de plaidoirie, de terrain ou de transaction.",
+  ],
+  milestones: [
+    { year: "Origine", text: "Lignée Sinclair, implantation progressive à Los Santos." },
+    { year: "Structure", text: "Constitution de S·CORP. : Legal, Inquiry, Strategy." },
+    { year: "Aujourd'hui", text: "Portail interne, registres documentés, forfaits publics indicatifs." },
+  ],
+  confidentiality:
+    "Les échanges sensibles passent par l'espace interne sécurisé. Le cabinet ne traite pas les sollicitations informelles non authentifiées.",
+} as const;
+
+export const facadeContact = {
+  headerNote:
+    "Composez la centrale S·CORP. ou utilisez le formulaire ci-dessous. Les dossiers en cours passent par l'espace interne authentifié.",
+  centralTitle: "Centrale S·CORP.",
+  centralNote:
+    "Pour joindre le cabinet à Los Santos, passez par la centrale S·CORP. (radiocommande ou ligne dédiée). Aucun numéro direct cabinet n'est publié sur ce site.",
+  centralAlt:
+    "Vous pouvez aussi nous écrire via le formulaire : le message est reçu par l'équipe du cabinet.",
+  cabinetNote: "Urgence pénale : centrale ou espace interne une fois identifié.",
+  confidentialNote:
+    "Les pièces sensibles et les échanges liés à un dossier ne transitent pas par la vitrine. Clients identifiés : espace interne et onglet Échanges.",
+  recommendation: "Premiers contacts : sur recommandation ou après entretien structuré.",
+  formTitle: "Formulaire de contact",
+  formSubjectLabel: "Objet",
+  formNameLabel: "Nom complet",
+  formContactLabel: "Comment vous joindre (téléphone, courriel, autre)",
+  formMessageLabel: "Message",
+  formConsentLabel: "J'accepte que ce message soit traité par le cabinet aux fins de recontact.",
+  formSubmit: "Envoyer",
+  formSuccess: "Message enregistré. Le cabinet vous recontactera selon l'urgence et la disponibilité.",
+  formError: "Envoi impossible. Réessayez dans quelques minutes.",
+  subjectKinds: {
+    GENERAL: "Question générale",
+    URGENCE: "Urgence",
+    DOSSIER: "Dossier / affaire",
+    CONTRAT: "Contrat / embauche",
+    FACTURATION: "Honoraires / facturation",
+    PIECE: "Transmission d'information",
+  } as const,
+} as const;
+
+export const facadeMentions = {
+  pageDescription:
+    "Cadre réglementaire du cabinet à Los Santos. En fin de page, lien vers les mentions légales de l'éditeur du site.",
+  intro:
+    `Document établi pour le cabinet ${brand.legalName}, Los Santos, Comté de San Andreas. Il ne se substitue pas au droit applicable dans votre juridiction réelle.`,
+  sections: [
+    {
+      id: "cabinet",
+      title: "Identification du cabinet",
+      body: brand.regulatoryMentions.denomination,
+    },
+    {
+      id: "barreau",
+      title: "Barreau et exercice",
+      body: brand.regulatoryMentions.barreau,
+    },
+    {
+      id: "deontologie",
+      title: "Déontologie et confidentialité",
+      body: "Secret professionnel, conflits d'intérêts et publicité conforme aux règles de l'ordre. Aucune promesse de résultat sur la vitrine publique.",
+    },
+    {
+      id: "clientele",
+      title: "Clientèle et correspondances",
+      body: "Premiers contacts sur recommandation ou après entretien structuré. Les dossiers et pièces sensibles ne transitent pas par les canaux publics du site.",
+    },
+    {
+      id: "honoraires",
+      title: "Honoraires",
+      body: "Convention d'honoraires écrite avant toute mission. Grille indicative sur la vitrine : socle et paliers selon la gravité, suppléments pour comparution, plea et procès. Montants confirmés au premier contact.",
+    },
+    {
+      id: "registres",
+      title: "Registres internes",
+      body: "Les registres internes du cabinet ne sont consultables que par les collaborateurs habilités, selon les procédures en vigueur.",
+    },
+  ],
+  realLegal: {
+    id: "editeur",
+    title: "Éditeur du site internet",
+    body: `Le domaine ${brand.siteHost} est exploité dans le cadre du projet Khalandras. Hébergement, contact, données personnelles, droits des utilisateurs et propriété intellectuelle au sens du droit français sont décrits sur le site principal.`,
+    href: "https://khalandras.eu/legal",
+    linkLabel: "Mentions légales · Khalandras",
+    note: "Lien sortant vers l'éditeur technique du site.",
+  },
+  easterEgg:
+    "Les registres internes du cabinet ne sont consultables que par les collaborateurs habilités, selon les procédures en vigueur.",
+} as const;
+
+export const facadeGate = {
+  secureChannelLabel: "Canal d'accès sécurisé",
+  loginTitle: "Connexion sécurisée",
+  loginDescription:
+    "Réservé aux clients et collaborateurs du cabinet. Authentification via le canal interne du cabinet.",
+  loginAsideTitle: "Accès réservé",
+  loginAsideBody:
+    "Dossiers, rapports et outils ne sont pas exposés sur la vitrine publique. Chaque connexion est tracée côté cabinet.",
+  loginClients: "Consultation des affaires qui vous sont confiées.",
+  loginStaff: "Associés : dossiers, outils pénal et administration des accès.",
+  loginCredentialsCta: "Se connecter",
+  loginUsernameLabel: "Identifiant cabinet",
+  loginPasswordLabel: "Mot de passe",
+  loginDiscordDivider: "ou, si votre compte est relié à Discord",
+  loginDiscordCta: "Connexion via Discord",
+  loginCta: "Se connecter avec Discord",
+  loginFirstVisit:
+    "Première visite ? Utilisez le lien d'invitation transmis par le cabinet. Sans invitation, seule une demande d'accès reste possible après identification.",
+  discordHint:
+    "Discord est facultatif : vous pouvez l'associer plus tard depuis Mon compte pour vous connecter sans saisir votre mot de passe.",
+  trustOrigin: `Site officiel hébergé sur ${brand.siteHost}. Les identifiants ne quittent pas cette page.`,
+  trustParent: "Projet Khalandras",
+  trustParentUrl: "https://khalandras.eu",
+  loginOAuthRetry:
+    `La connexion a été interrompue (souvent à cause d'un avertissement navigateur ou de cookies obsolètes). Supprimez les cookies de ${brand.siteHost}, puis réessayez dans le même onglet.`,
+  onboardingDescription:
+    "Complétez ce formulaire pour que la direction du cabinet valide votre profil.",
+  onboardingInternal: "Sans invitation nominative, complétez ce formulaire pour une demande d'accès classique.",
+} as const;
+
+export const facadeInvitation = {
+  titleGeneric: "Invitation à l'espace sécurisé",
+  leadGeneric: "Accès réservé aux personnes invitées par le cabinet.",
+  titleEmployer: "Invitation · représentant de la structure",
+  titleMatter: "Invitation · dossier confié",
+  titleClient: "Invitation · espace client",
+  body: "Créez un identifiant cabinet ou connectez-vous pour activer l'accès prévu par votre conseil.",
+  createAccount: "Créer mon compte",
+  orLogin: "Déjà un compte ?",
+  loginExisting: "Me connecter puis activer l'invitation",
+  discordOptional: "Connexion Discord (optionnel)",
+  useInviteConnected: "Activer cette invitation",
+  registerTitle: "Création de compte",
+  registerLead: "Choisissez un identifiant et un mot de passe pour l'espace sécurisé S·CORP.",
+  fieldUsername: "Identifiant cabinet (unique)",
+  fieldPassword: "Mot de passe (12 caractères minimum)",
+  fieldPasswordConfirm: "Confirmer le mot de passe",
+  fieldDisplayName: "Nom affiché dans l'espace client",
+  registerSubmit: "Créer le compte",
+  errorInvalid: "Cette invitation n'est plus valide.",
+  errorExpired: "Cette invitation a expiré. Demandez un nouveau lien au cabinet.",
+  errorConsumed: "Cette invitation a déjà été utilisée.",
+  staffPanelTitle: "Lien d'invitation",
+  staffPanelCopy: "Copier le lien",
+  staffPanelGenerate: "Générer un lien",
+  staffPanelRevoke: "Révoquer",
+  titleB2bSigner: "Invitation · contrat entre structures",
+  titleEmployerDirigeant: (orgName: string) => `Dirigeant · ${orgName}`,
+  leadEmployer:
+    "Créez votre compte pour prendre la direction de cette fiche employeur sur le portail.",
+  leadB2bSigner:
+    "Créez votre compte pour représenter votre structure et poursuivre le contrat entre entreprises.",
+  stepsEmployer: ["Lien personnel", "Compte cabinet", "Dossier structure"],
+  stepsB2bSigner: ["Lien personnel", "Compte cabinet", "Contrat B2B"],
+  createAccountEmployer: "Créer mon compte",
+  useInviteEmployer: (orgName: string) => `Devenir dirigeant de ${orgName}`,
+  useInviteB2bSigner: (orgName: string) => `Représenter ${orgName}`,
+  discordOtherMethod: "Autre façon de se connecter",
+  errorOrgAlreadyOwned:
+    "Cette structure a déjà un dirigeant. Connectez-vous avec le compte qui gère cette entreprise.",
+  errorCredentialsRequired:
+    "Définissez d'abord un identifiant cabinet et un mot de passe (section Sécurité du compte), puis réactivez l'invitation.",
+  defineCabinetCredentials: "Définir identifiant cabinet",
+  credentialsPendingEmployer:
+    "Votre compte est connecté mais sans identifiant cabinet. Complétez la section Sécurité ci-dessous, puis revenez activer l'invitation.",
+  returnToInvitation: "Revenir à l'invitation",
+  fieldUsernameHint:
+    "Sert à vous connecter au portail (distinct du nom affiché ou du pseudo Discord).",
+  registerTitleEmployer: "Compte dirigeant",
+  registerLeadEmployer: (orgName: string) =>
+    `Identifiant cabinet pour diriger ${orgName}. Après validation, vous arrivez sur le dossier de la structure.`,
+  registerTitleB2bSigner: "Compte pour signer le contrat",
+  registerLeadB2bSigner: (orgName: string) =>
+    `Identifiant cabinet pour représenter ${orgName} sur le contrat entre structures.`,
+  staffEmployerPanelTitle: "Inviter le dirigeant",
+  staffEmployerPanelLead:
+    "Transmettez le message ci-dessous (Discord, rendez-vous). Lien valable 14 jours, usage unique.",
+  staffEmployerNoOwnerBadge: "Dirigeant non rattaché",
+  staffPanelCopyMessage: "Copier le message",
+  staffEmployerMessageTemplate: (orgName: string, url: string) =>
+    `Voici ton accès dirigeant pour ${orgName} sur le portail S·CORP. : ${url}\nUne fois le compte créé, tu arrives sur le dossier de la structure. Lien valable 14 jours, usage unique.`,
+} as const;
+
+export const facadePortal = {
+  visitorBanner:
+    "Votre accès est en cours d'examen par la direction du cabinet.",
+  patronWelcome: (orgName: string) =>
+    `Compte activé. Vous êtes dirigeant de ${orgName}. Mandats, personnel et contrats B2B sont accessibles depuis ce dossier.`,
+  patronWelcomeDismiss: "Fermer",
+  welcomeSuffix: "Portail confidentiel.",
+  accountCardTitle: "Mon compte",
+  accountCardText: "Identité cabinet, portrait professionnel et coordonnées.",
+  hudChannelLabel: "CANAL · SUB ROSA · PORTAIL",
+} as const;
+
+export const facadePortalContracts = {
+  kicker: "Structures employeur",
+  listTitle: "Mandats clients",
+  listLead:
+    "Par structure : CDI (personnel), mandats cabinet avec " +
+    brand.legalName +
+    " (onglet Mandats cabinet), contrats entre structures avec un autre employeur (onglet dédié), et affaires.",
+  cardTitle: "Mandats clients",
+  cardText: "Personnel, mandats cabinet et dossiers par structure.",
+  interOrgContractLink: "Contrats entre structures",
+  interOrgContractHint:
+    "Accords commerciaux entre deux employeurs (pas un mandat avec le cabinet).",
+  dossierCabinetMandate: "Nouveau mandat cabinet",
+  dossierInterOrgContract: "Contrat avec une autre structure",
+  enterpriseDossierLink: "Dossier contrats cabinet (CDI et mandats cabinet)",
+} as const;
+
+export const facadePortalEngagements = {
+  pageTitle: "Atelier mandats cabinet",
+  pageKicker: "Brouillons",
+  pageLead:
+    "Actes où le cabinet est prestataire (client + " +
+    brand.legalName +
+    "). Les mandats signés sont dans chaque dossier, onglet Mandats cabinet. Chaque PDF crée une révision archivée.",
+  clientOrgSectionTitle: "Entreprise cliente",
+  clientOrgLead: "Chaque mandat cabinet est rattaché à une fiche employeur.",
+  newDocumentTitle: "Nouveau mandat cabinet",
+  newDocumentLead: "Le modèle engage la structure choisie avec le cabinet, pas une autre entreprise.",
+  templateCardSubtitle: (pole: string) => `${brand.legalName} · ${pole}`,
+  orgLockedBanner:
+    "Vous rédigez un mandat avec le cabinet, pas un contrat avec une autre structure.",
+  orgLockedB2bLink: "Contrat entre structures",
+  linkToB2bHub: "Voir tous les contrats entre structures",
+} as const;
+
+export const facadePortalB2b = {
+  listTitle: "Contrats entre structures",
+  listKicker: "Portail",
+  listLead:
+    "Accord commercial entre deux employeurs. Le cabinet peut visaer ou valider des offres ; il n'est pas partie au contrat.",
+  newButton: "Nouveau contrat entre structures",
+  detailKicker: "Contrat entre structures",
+  backToList: "Liste des contrats",
+  emptyList: "Aucun contrat entre structures pour le moment.",
+  newPageTitle: "Nouveau contrat entre structures",
+  linkToAtelier:
+    "Besoin d'un mandat avec le cabinet ? Ouvrir l'atelier mandats cabinet",
+  tabDossierLabel: "Contrats entre structures",
+  tabDossierLead:
+    "Partenariats commerciaux où cette structure est partie A ou B (distinct des mandats cabinet).",
+  adminVisaTitle: "Visa contrats entre structures",
+  adminNavLabel: "Contrats structures",
+  signerWelcome:
+    "Compte activé. Vous représentez votre structure sur ce contrat. Consultez les détails puis validez l'acceptation si tout est en ordre.",
+  signerWelcomeDismiss: "Fermer",
+  newPageLead:
+    "Vous rédigez pour votre structure (partie A). Choisissez l'autre employeur, le contenu, puis comment le contrat sera signé.",
+  newSteps: ["Partenaire", "Contenu", "Mode de signature", "Finalisation", "Documents"] as const,
+  wizardCabinetRoleOneLiner:
+    "Le cabinet Scorpion peut visaer le projet ou approuver vos offres catalogue. Il n'est pas co-contractant.",
+  wizardContinue: "Continuer",
+  wizardBack: "Revenir",
+  wizardStepLocked: "Complétez l'étape précédente pour débloquer celle-ci.",
+  nextStepTitle: "Prochaine étape",
+  activationModeRequired: "Choisissez un mode de signature avant d'enregistrer le brouillon.",
+  activationModeTitle: "Comment valider le contrat",
+  activationCoPresentAttest: "Signature sur place (attestation)",
+  activationCoPresentDual: "Signature à deux (validation en ligne)",
+  activationAsync: "Envoi à distance (recommandé pour la contrepartie distante)",
+  activationModeDescAttest:
+    "Vous activez seul en attestant que le représentant de B était présent ou mandaté sur place.",
+  activationModeDescDual:
+    "Vous lancez la signature, puis le dirigeant B confirme dans son portail.",
+  activationModeDescAsync:
+    "Envoi du projet à B, acceptation, puis visa du cabinet avant activation si requis.",
+  cabinetVisaNone: "Sans visa cabinet",
+  cabinetVisaOptionalAfter: "Visa cabinet possible plus tard",
+  cabinetVisaRequired: "Visa cabinet obligatoire avant activation",
+  activationPanelTitle: "Finaliser et activer",
+  activationPanelLead:
+    "Selon le mode choisi : activation sur place, validation de B, ou envoi pour acceptation.",
+  coPresentAttestLabel: "Je confirme que le représentant de la partie B était présent ou mandaté sur place.",
+  activateCoPresentButton: "Activer le contrat (signatures communes)",
+  dualStartButton: "Demander la validation de la partie B",
+  dualConfirmButton: "Je valide pour la partie B",
+  requestCabinetVisaButton: "Demander un visa du cabinet",
+  deliverablesTitle: "Contrat (aperçu et images)",
+  deliverablesLead: "Aperçu HTML puis export JPEG après activation du contrat.",
+  regenerateJpegButton: "Générer / mettre à jour les JPEG",
+  deliverablesNeedActive: "Activez le contrat avant de générer les images.",
+  deliverablesFailed: "Images non générées (moteur d'export indisponible ou contrat incomplet).",
+  deliverablesDone: "Images à jour.",
+  copyShareLinkButton: "Copier le lien public",
+  openSharePage: "Page de partage",
+  shareLinkCopied: "Lien copié dans le presse-papiers.",
+  nextStepActionFinalize: "Aller à la finalisation",
+  nextStepActionInvite: "Voir l'invitation",
+  nextStepActionDocuments: "Voir les livrables",
+  nextStepActionSignature: "Choisir le mode de signature",
+  pendingCounterpartyHighlight:
+    "En attente de la partie B. Relancez avec le lien dirigeant ou le panneau invitation ci-dessous.",
+  lineTypeMoney: "Montant (USD)",
+  lineTypeInKindQuota: "Quota en nature",
+  lineTypeDiscount: "Remise (%)",
+  lineTypeCustomArticle: "Article personnalisé",
+  customArticlesTitle: "Articles particuliers",
+  addCustomArticle: "Ajouter un article",
+  partyALabel: "Votre structure (partie A)",
+  partyBLabel: "Autre employeur (partie B)",
+  partyBSearchPlaceholder: "Rechercher l'autre employeur…",
+  payerHint: "Qui paie le forfait convenu entre A et B (pas le cabinet).",
+  sectorHint:
+    "Secteur d'activité du contrat (grille honoraires cabinet). Sert au PDF et aux prestations types.",
+  sectorOfferingsTitle: "Prestations types du domaine",
+  sectorOfferingsLead: "Modèles validés par le cabinet pour ce domaine.",
+  orgCatalogTitle: "Catalogue de votre structure",
+  orgCatalogLead: "Uniquement les offres approuvées par le cabinet peuvent figurer sur un envoi.",
+  orgCatalogManageLink: "Gérer le catalogue",
+  adHocWarning:
+    "Ligne ponctuelle : bloquée à l'envoi. Enregistrez-la comme offre du catalogue puis soumettez-la au cabinet.",
+  adHocAllowedCoPresent:
+    "En signature sur place, vous pouvez ajouter des lignes ponctuelles sans passage catalogue.",
+  afterSaveHint:
+    "Enregistrez le brouillon, puis suivez les actions de finalisation ci-dessous.",
+  sendBlockedAdHoc: "Envoi impossible : une ou plusieurs lignes ponctuelles ne sont pas validées juridiquement.",
+  sendBlockedUnapproved:
+    "Envoi impossible : une offre du catalogue n'est pas approuvée par le cabinet.",
+  sendBlockedEmpty: "Ajoutez au moins une prestation avant d'envoyer.",
+  offeringStatusDraft: "Brouillon",
+  offeringStatusPending: "En attente cabinet",
+  offeringStatusApproved: "Approuvée",
+  offeringStatusRejected: "Refusée",
+  offeringSubmitCabinet: "Soumettre au cabinet",
+  catalogPageTitle: "Offres commerciales",
+  catalogPageLead:
+    "Libellés réutilisables pour vos contrats entre structures. Seules les offres approuvées peuvent figurer sur un envoi.",
+  adminOfferingsTab: "Offres à valider",
+  listHowItWorksTitle: "Comment ça marche",
+  listHowItWorksLead: "Trois façons courantes de conclure un contrat entre employeurs.",
+  listScenarioOnSiteTitle: "Sur place",
+  listScenarioOnSiteBody:
+    "Les deux dirigeants sont réunis : choisissez signature sur place ou à deux, puis activez.",
+  listScenarioRemoteTitle: "À distance",
+  listScenarioRemoteBody:
+    "Envoi du projet à la partie B, acceptation dans le portail, visa cabinet si obligatoire.",
+  listScenarioVisaTitle: "Visa cabinet",
+  listScenarioVisaBody:
+    "Le cabinet contrôle la cohérence juridique avant ou après activation, sans être partie au contrat.",
+  invitePendingHint:
+    "La partie B doit accepter dans le portail. Partagez le lien dirigeant si besoin.",
+} as const;
+
+export const facadePortalCommisBordereau = {
+  cardTitle: "Bordereau commis",
+  cardText: "Récap hebdomadaire des présences commis d'office et montants barème DOJ.",
+} as const;
+
+export const facadePortalBoot = {
+  bootLines: [
+    `> ${brand.legalName.toUpperCase()} · TERMINAL INTERNE`,
+    "> AUTH · SESSION CABINET",
+    "> SECTEUR · PORTAIL · CHIFFREMENT ACTIF",
+    "> CHARGEMENT · OUTILS DOSSIERS",
+  ],
+  reducedMotionLine: "Portail confidentiel · canal ouvert.",
+  completeAnnouncement: "Portail disponible.",
+} as const;
+
+export const facadeAccount = {
+  pageTitle: "Mon compte",
+  kicker: "Espace personnel",
+  portraitTitle: "Portrait",
+  portraitHint:
+    "Image affichée dans l’espace interne. URL, fichier ou collage (Ctrl+V dans la zone).",
+  pasteZone: "Collez une image ici",
+  urlLabel: "URL de l’image (HTTPS)",
+  urlSave: "Enregistrer l’URL",
+  pickFile: "Choisir un fichier",
+  useDiscord: "Utiliser l’avatar Discord",
+  identityTitle: "Identité cabinet",
+  displayNameLabel: "Nom affiché",
+  titleLabel: "Titre professionnel",
+  phoneLabel: "Téléphone professionnel",
+  bioLabel: "Présentation courte",
+  saveProfile: "Enregistrer",
+  discordTitle: "Discord",
+  discordHint: "Connexion optionnelle en complément de votre identifiant cabinet.",
+  discordLink: "Associer Discord",
+  discordUnlink: "Dissocier Discord",
+  discordLinked: "Compte associé :",
+  discordNotLinked: "Aucun compte Discord associé.",
+  discordUnlinkBlocked: "Définissez d'abord un mot de passe cabinet avant de dissocier Discord.",
+  securityTitle: "Identifiants et connexion",
+  loginUsernameLabel: "Identifiant cabinet",
+  setUsernameHint: "Choisissez un identifiant et un mot de passe pour vous connecter sans Discord.",
+  setUsernameSubmit: "Enregistrer l'identifiant",
+  changePasswordTitle: "Changer le mot de passe",
+  currentPasswordLabel: "Mot de passe actuel",
+  newPasswordLabel: "Nouveau mot de passe",
+  confirmPasswordLabel: "Confirmer",
+  changePasswordSubmit: "Mettre à jour",
+  patronPending:
+    "Une ancienne demande de rattachement dirigeant est encore en attente de traitement par le cabinet.",
+  accessTitle: "Accès",
+  visitorHint: "Votre rôle visiteur limite certains outils.",
+  onboardingLink: "Compléter ou suivre ma demande d’accès",
+  requestPending: "Demande en cours d’examen.",
+  requestApproved: "Dernière demande approuvée.",
+  requestRejected: "Dernière demande refusée. Contactez le cabinet.",
+} as const;
+
+export const facadeCode = {
+  searchHint:
+    "Référence d’article, mot-clé ou question courte. La synthèse repose sur le corpus pénal indexé dans le portail.",
+  searchPlaceholder: "Art. 3.1, mot-clé ou question…",
+  searchSubmit: "Rechercher",
+  scopeAllLabel: "Toute la collection",
+  askTitle: "Recherche juridique",
+  askKicker: "Code",
+  askIntro:
+    "Synthèse indicative à partir des extraits du barème ci-dessous. Ce n’est pas un avis juridique.",
+  askSources: "Articles sources",
+  askExpandHint: "Déplier",
+  askOpenArticle: "Ouvrir la fiche",
+  askNeighborsPrev: "←",
+  askNeighborsNext: "→",
+  askReturnResults: "Retour aux résultats",
+  askBack: "Retour bibliothèque",
+  askDisclaimer:
+    "Vérifier chaque article à la source avant toute décision sur le fond du dossier. Le cabinet ne garantit pas l’exhaustivité.",
+} as const;
+
+export const facadeLedger = {
+  gateTitle: "Coffre du registre",
+  gateLead: "Phrase de déverrouillage réservée aux collaborateurs habilités.",
+  zacharyHint: "Tenir le registre à jour. Les entrées ne s'effacent pas.",
+} as const;
+
+export const facadeLedgerGate = {
+  restrictedBanner: "ACCÈS RESTREINT · REGISTRE SCELLÉ",
+  surveillanceLine: "Présence enregistrée · canal sous surveillance",
+  watermark: "RESTREINT",
+  banner: "Transmission chiffrée",
+  statusLocked: "Canal verrouillé",
+  title: "Accès registre",
+  lead: "Saisir la phrase transmise hors bande. Toute tentative est journalisée.",
+  keyLabel: "Phrase",
+  submit: "Valider",
+  cancel: "Annuler",
+  incidentTitle: "INCIDENT SÉCURITÉ · REFUS",
+  incidentBody: "Tentative non autorisée journalisée.",
+  sealCaption: "Sceau reconnu",
+  sealSkipHint: "Passer l'animation",
+  reducedMotionLine: "Ouverture du registre",
+  sealVerifying: "Vérification…",
+  sealBridgeLine: "Sceau en cours de lecture",
+  sealHudAssemble: "SCELLAGE // EN COURS",
+  sealHudScan: "SCEAU LU // CONFORME",
+  sealHudBreach: "LEVÉE DU SCEAU // REGISTRE",
+  sealTelemetryLeft: "PHRASE VALIDÉE\nJOURNAL ACTIF\nCANAL SCELLÉ",
+  sealTelemetryRight: "CHALEUR {temp} K\nSYNC ANNEAUX {sync}%\nREGISTRE OUVERT",
+  lockCoffre: "Verrouiller le coffre",
+} as const;

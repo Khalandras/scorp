@@ -1,0 +1,3 @@
+Contact: mailto:contact@kalandras.eu
+Canonical: https://scorp.khalandras.eu/.well-known/security.txt
+Policy: https://scorp.khalandras.eu/mentions

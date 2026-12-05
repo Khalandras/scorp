@@ -1,0 +1,243 @@
+CIRCULATION,Conduite dangereuse,Contravention,$400.00,-,00:10
+CIRCULATION,Conduite en contre-sens,Contravention,$60.00,-,00:00
+CIRCULATION,Conduite sans port de casque,Contravention,$150.00,-,00:00
+CIRCULATION,Excès de vitesse 1-10 km/h,Contravention,$60.00,-,00:00
+CIRCULATION,Excès de vitesse 11-20 km/h,Contravention,$125.00,-,00:00
+CIRCULATION,Excès de vitesse 21-30 km/h,Contravention,$175.00,-,00:00
+CIRCULATION,Excès de vitesse 31-50 km/h,Contravention,$225.00,-,00:00
+CIRCULATION,Excès de vitesse 51+ km/h,Contravention,$300.00,Retrait permis 48h,00:00
+CIRCULATION,Véhicule non réglementaire,Contravention,$200.00,Saisie du véhicule,00:00
+CIRCULATION,Présence piétonne sur une autoroute,Contravention,$35.00,-,00:00
+CIRCULATION,Stationnement interdit,Contravention,$100.00,Mise en fourrière si conducteur absent,00:00
+CIRCULATION,Stationnement gênant,Contravention,$75.00,Sabot si non présence; libération après paiement de la fourrière,00:00
+CIRCULATION,Véhicule dégradé,Contravention,$75.00,Immobilisation possible,00:00
+CIRCULATION,Non respect véhicule prioritaire,Contravention,$250.00,-,00:00
+CIRCULATION,Téléphone au volant,Contravention,$100.00,,
+Art. 206,Coups et blessures sans lésion manifeste,Contravention,$200.00,-,00:00
+206 Cir.Agg,Traumatisme ou blessure de plus de 8 jours,Circonstance aggravante,$500.00,-,05:00
+206 Cir.Agg,Mutilation ou infirmité permanente,Circonstance aggravante,"$2,000.00",-,16:00
+206 Cir.Agg,Décès sans intention de tuer,Circonstance aggravante,"$5,000.00",-,24:00
+Art. 303,Entrave aux mesures d’assistance et omission de porter secours,Contravention,$500.00,-,00:00
+303 Cir.Agg,Menace avec une arme,Circonstance aggravante,$750.00,-,05:00
+303 Cir.Agg,Décès de la victime,Circonstance aggravante,"$2,500.00",-,15:00
+Art. 304,Fausse alerte,Contravention,$400.00,-,00:00
+304 Cir.Agg,Mise en danger d’autrui,Circonstance aggravante,$400.00,-,00:00
+304 Cir.Agg,Blessures causées,Circonstance aggravante,$750.00,-,02:00
+Art. 305,Refus d’identification,Contravention,$150.00,-,00:00
+305 Cir.Agg,Comportement menaçant,Circonstance aggravante,$100.00,-,00:00
+305 Cir.Agg,Entrave à une enquête,Circonstance aggravante,$250.00,-,01:00
+Art. 306,Dissimulation du visage dans l’espace public,Contravention,$150.00,-,00:00
+306 Cir.Agg,Visage dissimulé pour commettre une infraction,Circonstance aggravante,$250.00,-,01:00
+Art. 406,Dégradation,Contravention,$400.00,-,00:00
+406 Cir.Agg,Intention de nuire gravement,Circonstance aggravante,$400.00,-,00:00
+406 Cir.Agg,Bien détruit ou inutilisable,Circonstance aggravante,$750.00,-,02:00
+Art. 408,Effraction,Contravention,$400.00,-,00:00
+408 Cir.Agg,Dégradations importantes,Circonstance aggravante,$400.00,-,02:00
+408 Cir.Agg,Effraction suivie d’un vol,Circonstance aggravante,$400.00,-,05:00
+408 Cir.Agg,Blessures causées,Circonstance aggravante,"$1,250.00",-,07:00
+408 Cir.Agg,Effraction pour braquage,Circonstance aggravante,"$1,500.00",-,10:00
+Art. 802,Revente illicite de stupéfiants,Contravention,$25.00,Amende par pochon,00:00
+CIRCULATION,Conduite en état d'ivresse,Délit mineur,$500.00,Retrait du permis de conduire,00:10
+CIRCULATION,Conduite sans permis,Délit mineur,$200.00,Interdiction de passer le permis 48h,00:15
+Art. 212,Harcèlement,Délit mineur,$750.00,-,05:00
+212 Cir.Agg,Abus d’autorité ou de confiance,Circonstance aggravante,$750.00,-,03:00
+212 Cir.Agg,Victime vulnérable,Circonstance aggravante,"$1,250.00",-,04:00
+212 Cir.Agg,Graves conséquences physiques ou mentales,Circonstance aggravante,"$2,000.00",-,05:00
+Art. 301,Refus d’obtempérer,Délit mineur,$750.00,-,05:00
+301 Cir.Agg,Dégradation grave du domaine public,Circonstance aggravante,$750.00,-,03:00
+301 Cir.Agg,Mise en danger de vies,Circonstance aggravante,"$1,500.00",-,05:00
+Art. 302,Délit de fuite,Délit mineur,"$1,000.00",-,05:00
+302 Cir.Agg,Blessures graves,Circonstance aggravante,"$1,250.00",-,05:00
+302 Cir.Agg,Décès d’une personne,Circonstance aggravante,"$4,000.00",-,15:00
+Art. 307,Manifestation illicite,Délit mineur,"$1,000.00",-,02:00
+307 Cir.Agg,Menace grave à l’ordre public,Circonstance aggravante,$400.00,-,01:00
+307 Cir.Agg,Dégradations,Circonstance aggravante,$750.00,-,02:00
+307 Cir.Agg,Violences sur des personnes,Circonstance aggravante,"$1,250.00",-,03:00
+Art. 308,Trouble à l’ordre public,Délit mineur,$250.00,-,01:00
+308 Cir.Agg,En réunion avec coups,Circonstance aggravante,$250.00,-,02:00
+308 Cir.Agg,En réunion avec violences graves,Circonstance aggravante,$500.00,-,03:00
+308 Cir.Agg,En réunion avec destructions,Circonstance aggravante,$500.00,-,04:00
+Art. 310-2-1,Entrée illégale sur le territoire,Délit mineur,$750.00,,00:30
+Art. 310-2-2,Séjour illégal sur le territoire,Délit mineur,"$1,250.00",,01:00
+Art. 324,Diffamation,Délit mineur,$750.00,-,02:00
+324 Cir.Agg,Diffusion par média,Circonstance aggravante,$500.00,-,02:00
+324 Cir.Agg,Fonctionnaire ou élu visé,Circonstance aggravante,$500.00,-,2:00
+324 Cir.Agg,Motif discriminatoire,Circonstance aggravante,$750.00,-,3:00
+Art. 325,Menace,Délit mineur,"$1,000.00",-,3:00
+325 Cir.Agg,Fonctionnaire ou élu visé,Circonstance aggravante,$750.00,-,2:00
+325 Cir.Agg,Menace sous condition,Circonstance aggravante,"$1,250.00",-,03:00
+325 Cir.Agg,Groupe visé pour motif discriminatoire,Circonstance aggravante,"$1,250.00",-,03:00
+325 Cir.Agg,Menace de mort,Circonstance aggravante,"$2,500.00",-,05:00
+Art. 401,Vol,Délit mineur,$500.00,-,05:00
+401 Cir.Agg,Vol en réunion,Circonstance aggravante,$400.00,-,5:00
+401 Cir.Agg,Abus d’une fonction publique,Circonstance aggravante,"$1,000.00",-,10:00
+401 Cir.Agg,Dégradations associées,Circonstance aggravante,$750.00,-,05:00
+Art. 409,Violation de propriété privée,Délit mineur,$750.00,,0:30
+409 Cir.Agg,Intention de causer des dommages,Circonstance aggravante,$400.00,-,0:30
+409 Cir.Agg,Préparation d’une autre infraction,Circonstance aggravante,$750.00,-,1:00
+Art. 701-3-1,Acquisition non réglementaire d’armes de catégorie C,Délit mineur,"$1,250.00",-,01:00
+Art. 705,Exhibition d’une arme,Délit mineur,$350.00,-,00:00
+705 Cir.Agg,Lieu très fréquenté,Circonstance aggravante,$500.00,-,1:00
+705 Cir.Agg,Présence de mineurs,Circonstance aggravante,$750.00,-,02:00
+Art. 803,Possession illicite de stupéfiants,Délit mineur,$50.00,-,05:00
+803 Cir.Agg,Lieu public sensible,Circonstance aggravante,$500.00,-,02:00
+803 Cir.Agg,Établissement accueillant des mineurs,Circonstance aggravante,"$1,250.00",-,05:00
+803 Cir.Agg,Quantité supérieure au seuil légal,Circonstance aggravante,"$1,000.00",-,05:00
+803 Cir.Agg,Récidive,Circonstance aggravante,"$1,250.00",-,10:00
+IRS,Détournement de fonds,Délit majeur,"$4,000.00",Prix du détournement + 4K,00:30
+Art. 204,Mise en danger de la vie d’autrui,Délit majeur,$750.00,-,05:00
+Art. 205,Provocation au suicide,Délit majeur,$750.00,-,05:00
+205 Cir.Agg,Décès de la victime,Circonstance aggravante,"$12,500.00",-,25:00
+Art. 211-3,Non-signalement d’une suspicion de trafic d’organes par un professionnel de santé,Délit majeur,"$20,000.00",Interdiction d’exercer jusqu’à 10 ans,05:00
+Art. 309,Participation à une fusillade,Délit majeur,"$1,500.00",-,10:00
+309 Cir.Agg,Lieu public très fréquenté,Circonstance aggravante,"$2,000.00",-,05:00
+309 Cir.Agg,"École, lieu pour mineurs ou lieu de culte",Circonstance aggravante,"$2,500.00",-,10:00
+Art. 310-2-3,Trafic d’êtres humains et aide à l’immigration illégale,Délit majeur,"$15,000.00",,10:00
+Art. 311,Outrage à la justice,Délit majeur,"$2,500.00",-,01:00
+311 Cir.Agg,Outrage public ou diffusé,Circonstance aggravante,$750.00,-,02:00
+311 Cir.Agg,Violences associées,Circonstance aggravante,"$1,500.00",-,04:00
+Art. 312,Parjure,Délit majeur,"$10,000.00",-,05:00
+Art. 315,Entrave à une opération de police,Délit majeur,"$1,250.00",-,05:00
+315 Cir.Agg,Entrave en réunion,Circonstance aggravante,$400.00,-,02:00
+315 Cir.Agg,Menaces contre les forces de l’ordre,Circonstance aggravante,$750.00,-,03:00
+315 Cir.Agg,Violences contre les forces de l’ordre,Circonstance aggravante,"$1,250.00",-,05:00
+315 Cir.Agg,Fuite ou évasion facilitée,Circonstance aggravante,"$1,500.00",-,05:00
+315 Cir.Agg,Enquête ou arrestation gravement compromise,Circonstance aggravante,$750.00,-,04:00
+Art. 316,Recel,Délit majeur,"$1,000.00",-,05:00
+316 Cir.Agg,Activité habituelle ou organisée,Circonstance aggravante,$750.00,-,03:00
+316 Cir.Agg,Au profit d’une organisation criminelle,Circonstance aggravante,"$1,000.00",-,04:00
+316 Cir.Agg,"Armes, explosifs ou matériel dangereux",Circonstance aggravante,"$1,500.00",-,05:00
+316 Cir.Agg,Biens publics ou de secours,Circonstance aggravante,$750.00,-,03:00
+316 Cir.Agg,Produit direct d’un crime,Circonstance aggravante,"$1,500.00",-,05:00
+Art. 317,Usurpation d’identité,Délit majeur,$500.00,-,05:00
+317 Cir.Agg,Identité utilisée pour un délit,Circonstance aggravante,$750.00,-,03:00
+317 Cir.Agg,Identité utilisée pour un crime,Circonstance aggravante,"$1,250.00",-,05:00
+Art. 318,Usurpation de fonction,Délit majeur,"$1,250.00",-,05:00
+318 Cir.Agg,Usage d’un équipement officiel,Circonstance aggravante,$400.00,-,02:00
+318 Cir.Agg,Obtention d’un avantage,Circonstance aggravante,$750.00,-,03:00
+318 Cir.Agg,Atteinte aux droits ou libertés,Circonstance aggravante,"$1,250.00",-,05:00
+318 Cir.Agg,Usurpation d’une autorité publique,Circonstance aggravante,"$1,250.00",-,05:00
+Art. 319,Faux et usage de faux,Délit majeur,"$1,500.00",-,05:00
+319 Cir.Agg,Obtention d’un avantage important,Circonstance aggravante,$750.00,-,03:00
+319 Cir.Agg,Sous couvert d’une fonction publique,Circonstance aggravante,"$1,250.00",-,05:00
+Art. 321,Atteinte à la liberté individuelle (abus de pouvoir),Délit majeur,"$1,250.00",-,05:00
+321 Cir.Agg,Préjudice grave à la victime,Circonstance aggravante,"$2,500.00",-,10:00
+Art. 322,Atteinte au secret professionnel,Délit majeur,"$1,250.00",-,02:00
+322 Cir.Agg,Conséquences graves de la divulgation,Circonstance aggravante,"$2,500.00",-,05:00
+Art. 323,Exercice illégal du droit,Délit majeur,"$5,000.00",-,02:00
+323 Cir.Agg,Préjudice important aux parties,Circonstance aggravante,"$7,500.00",-,05:00
+Art. 402,Possession non autorisée d’équipement gouvernemental,Délit majeur,"$1,750.00",-,05:00
+402 Cir.Agg,Infraction commise en réunion,Circonstance aggravante,$400.00,-,02:00
+402 Cir.Agg,Équipement permettant une usurpation,Circonstance aggravante,$750.00,-,03:00
+402 Cir.Agg,Équipement destiné à faciliter un délit,Circonstance aggravante,$750.00,-,03:00
+402 Cir.Agg,Équipement destiné à faciliter un crime,Circonstance aggravante,"$1,250.00",-,05:00
+402 Cir.Agg,"Arme, munitions ou matériel tactique",Circonstance aggravante,"$1,250.00",-,05:00
+402 Cir.Agg,Matériel classifié ou sensible,Circonstance aggravante,"$2,000.00",-,07:00
+Art. 403,Braquage,Délit majeur,$150.00,-,05:00
+403 Cir.Agg,Braquage d’un distributeur,Circonstance aggravante,$100.00,-,02:00
+403 Cir.Agg,Braquage d’une supérette,Circonstance aggravante,$200.00,-,05:00
+403 Cir.Agg,Braquage d’une banque Fleeca,Circonstance aggravante,"$2,850.00",-,10:00
+403 Cir.Agg,Braquage d’un fourgon blindé,Circonstance aggravante,"$4,000.00",-,15:00
+403 Cir.Agg,Braquage d’une bijouterie,Circonstance aggravante,"$4,850.00",-,20:00
+403 Cir.Agg,Braquage de la Pacific Bank,Circonstance aggravante,"$29,850.00",-,20:00
+403 Cir.Agg,Blessures graves,Circonstance aggravante,"$2,500.00",-,10:00
+403 Cir.Agg,Décès d’une personne,Circonstance aggravante,"$7,500.00",-,30:00
+Art. 404,Extorsion,Délit majeur,"$1,250.00",-,10:00
+404 Cir.Agg,Victime vulnérable,Circonstance aggravante,$750.00,-,03:00
+404 Cir.Agg,Violences physiques,Circonstance aggravante,"$1,250.00",-,05:00
+Art. 405,Escroquerie,Délit majeur,$750.00,-,10:00
+405 Cir.Agg,Préjudice de grande valeur,Circonstance aggravante,$750.00,-,05:00
+405 Cir.Agg,Au profit d’une organisation criminelle,Circonstance aggravante,"$1,500.00",-,10:00
+Art. 407,Incendie criminel (ARSON),Délit majeur,"$3,500.00",-,15:00
+407 Cir.Agg,Dissimulation d’une autre infraction,Circonstance aggravante,"$1,500.00",-,05:00
+407 Cir.Agg,Au profit d’une organisation criminelle,Circonstance aggravante,"$2,500.00",-,10:00
+407 Cir.Agg,Bâtiment public ou infrastructure critique,Circonstance aggravante,"$4,000.00",-,10:00
+407 Cir.Agg,Bâtiment occupé,Circonstance aggravante,"$4,000.00",-,15:00
+407 Cir.Agg,Mise en danger de vies,Circonstance aggravante,"$5,000.00",-,15:00
+407 Cir.Agg,Blessures graves,Circonstance aggravante,"$6,000.00",-,25:00
+407 Cir.Agg,Décès d’une personne,Circonstance aggravante,"$12,500.00",Réclusion à perpétuité possible,50:00
+407 Cir.Agg,But terroriste,Circonstance aggravante,"$25,000.00",Peine de mort possible,50:00
+Art. 701-3-2,Acquisition non réglementaire d’armes de catégorie B,Délit majeur,"$2,000.00",-,02:00
+Art. 704,Vente illégale d’une arme à feu,Délit majeur,"$5,000.00",,
+704 Cir.Agg,Armes de catégorie B,Circonstance aggravante,"$3,000.00",-,
+704 Cir.Agg,Armes de catégorie A,Circonstance aggravante,"$6,000.00",-,
+Art. 802,Trafic de stupéfiants — instigateur,Délit majeur,"$3,500.00",-,20:00
+802 Cir.Agg,Personne vulnérable exploitée,Circonstance aggravante,"$2,500.00",-,05:00
+802 Cir.Agg,Mineur exploité,Circonstance aggravante,"$4,000.00",-,10:00
+802 Cir.Agg,Participation à un réseau organisé,Circonstance aggravante,"$2,500.00",Confiscation possible des biens utilisés ou obtenus,05:00
+802 Cir.Agg,Direction ou financement du réseau,Circonstance aggravante,"$5,000.00",Confiscation possible des biens utilisés ou obtenus,10:00
+IRS,Blanchiment,Crime,$1.00,x quantité saisie,12:00
+IRS,Fraude fiscale,Crime,"$12,500.00",Remboursement du préjudice,00:20
+Art. 201,Meurtre au premier degré (assassinat),Crime,"$25,000.00",Prison fédérale,70:00
+201 Cir.Agg,Victime vulnérable,Circonstance aggravante,"$1,250.00",-,05:00
+201 Cir.Agg,Meurtre pendant un cambriolage,Circonstance aggravante,"$3,000.00",-,10:00
+201 Cir.Agg,Meurtre pendant un vol,Circonstance aggravante,"$4,000.00",-,15:00
+201 Cir.Agg,Meurtre pendant un incendie criminel,Circonstance aggravante,"$5,000.00",-,20:00
+201 Cir.Agg,Meurtre pendant un enlèvement,Circonstance aggravante,"$6,000.00",-,25:00
+201 Cir.Agg,Abus de pouvoir,Circonstance aggravante,"$7,500.00",-,25:00
+201 Cir.Agg,Magistrat ou agent public visé,Circonstance aggravante,"$10,000.00",-,30:00
+201 Cir.Agg,Acte terroriste,Circonstance aggravante,"$12,500.00",Peine de mort possible,30:00
+Art. 202,Meurtre au second degré (homicide volontaire),Crime,"$15,000.00",Prison fédérale,50:00
+Art. 203,Homicide involontaire,Crime,"$5,000.00",,20:00
+Art. 207,Séquestration,Crime,"$3,500.00",-,15:00
+207 Cir.Agg,Séquestreur armé,Circonstance aggravante,$750.00,-,05:00
+207 Cir.Agg,Séquestration pour faciliter un vol,Circonstance aggravante,$750.00,-,05:00
+207 Cir.Agg,Blessure corporelle,Circonstance aggravante,"$1,250.00",-,07:00
+207 Cir.Agg,Séquestration pour faciliter un crime,Circonstance aggravante,"$1,500.00",-,10:00
+207 Cir.Agg,Entrave à une fonction publique,Circonstance aggravante,"$1,500.00",-,10:00
+207 Cir.Agg,But de terroriser la victime,Circonstance aggravante,"$1,500.00",-,10:00
+207 Cir.Agg,Blessures graves,Circonstance aggravante,"$2,500.00",-,15:00
+Art. 208,Kidnapping,Crime,"$3,000.00",-,20:00
+208 Cir.Agg,Demande de rançon ou avantage,Circonstance aggravante,"$2,500.00",-,10:00
+208 Cir.Agg,"Fonctionnaire, élu ou agent public visé",Circonstance aggravante,"$4,000.00",-,15:00
+208 Cir.Agg,Victime mineure,Circonstance aggravante,"$5,000.00",-,20:00
+208 Cir.Agg,Violences graves,Circonstance aggravante,"$6,000.00",-,25:00
+208 Cir.Agg,Actes de torture,Circonstance aggravante,"$7,500.00",-,30:00
+208 Cir.Agg,Décès de la victime,Circonstance aggravante,"$12,500.00",Réclusion à perpétuité possible,50:00
+Art. 209,Torture,Crime,"$5,000.00",-,15:00
+Art. 209,Torture d’une gravité extrême,Circonstance aggravante,"$6,250.00",-,20:00
+209 Cir.Agg,Décès de la victime,Circonstance aggravante,"$12,500.00",Peine de mort possible,35:00
+Art. 210,Vol d’organe,Crime,"$12,500.00",-,10:00
+Art. 210,Victime âgée ou handicapée,Circonstance aggravante,"$6,000.00",-,05:00
+210 Cir.Agg,Victime mineure,Circonstance aggravante,"$10,000.00",-,10:00
+210 Cir.Agg,Blessures graves,Circonstance aggravante,"$12,500.00",-,15:00
+210 Cir.Agg,Décès de la victime,Circonstance aggravante,"$30,000.00",-,30:00
+Art. 211,Trafic d’organe,Crime,"$25,000.00",-,15:00
+Art. 211,Personne vulnérable impliquée,Circonstance aggravante,"$12,500.00",-,05:00
+211 Cir.Agg,Mineur impliqué,Circonstance aggravante,"$30,000.00",-,10:00
+Art. 313,Évasion,Crime,"$4,000.00",-,10:00
+Art. 313,Évasion par effraction,Circonstance aggravante,"$1,500.00",-,05:00
+313 Cir.Agg,Évasion facilitée par corruption,Circonstance aggravante,"$2,000.00",-,07:00
+313 Cir.Agg,Violence ou menace,Circonstance aggravante,"$2,500.00",-,10:00
+Art. 314,Obstruction à la justice,Crime,"$4,000.00",-,10:00
+Art. 314,Aide apportée à un fugitif,Circonstance aggravante,$750.00,-,05:00
+314 Cir.Agg,Enquête ou preuves gravement compromises,Circonstance aggravante,"$1,250.00",-,05:00
+Art. 320,Corruption,Crime,"$5,000.00",-,10:00
+Art. 320,Secret d’une enquête ou procédure,Circonstance aggravante,"$1,500.00",-,05:00
+320 Cir.Agg,Haut responsable impliqué,Circonstance aggravante,"$4,000.00",-,10:00
+Art. 501,Privation des libertés,Crime,"$25,000.00",-,25:00
+Art. 501,Répression d’une opposition politique,Circonstance aggravante,"$12,500.00",-,15:00
+501 Cir.Agg,Maintien d’un pouvoir illégitime,Circonstance aggravante,"$25,000.00",-,25:00
+Art. 502,Séparatisme,Crime,"$62,500.00",-,100:00
+Art. 502,Dirigeant public impliqué,Circonstance aggravante,"$25,000.00",-,25:00
+502 Cir.Agg,Séparation imposée par la force,Circonstance aggravante,"$25,000.00",-,25:00
+502 Cir.Agg,Atteinte à l’intégrité territoriale,Circonstance aggravante,"$25,000.00",-,25:00
+502 Cir.Agg,Cumul des trois circonstances,Circonstance aggravante,$0.00,Peine de mort possible,00:00
+Art. 503,Coup d’État,Crime,"$125,000.00",-,100:00
+Art. 503,Déstabilisation grave des institutions,Circonstance aggravante,"$25,000.00",-,25:00
+503 Cir.Agg,Pertes humaines importantes,Circonstance aggravante,"$62,500.00",Peine de mort possible,50:00
+Art. 601,Terrorisme,Crime,"$62,500.00",-,100:00
+Art. 601,"École, hôpital ou infrastructure critique",Circonstance aggravante,"$25,000.00",-,25:00
+601 Cir.Agg,Explosifs ou moyens de destruction massive,Circonstance aggravante,"$25,000.00",-,25:00
+601 Cir.Agg,Plusieurs victimes gravement blessées,Circonstance aggravante,"$37,500.00",-,30:00
+601 Cir.Agg,Un ou plusieurs décès,Circonstance aggravante,"$62,500.00",Peine de mort possible,50:00
+Art. 602,Association de malfaiteurs,Crime,"$1,250.00",-,10:00
+Art. 602,Organisation structurée ou hiérarchisée,Circonstance aggravante,$750.00,-,05:00
+602 Cir.Agg,"Armes, explosifs ou matériel dangereux",Circonstance aggravante,"$1,250.00",-,05:00
+602 Cir.Agg,Direction ou financement du groupe,Circonstance aggravante,"$1,500.00",-,10:00
+602 Cir.Agg,Préparation de crimes violents,Circonstance aggravante,"$2,500.00",-,10:00
+Art. 701-3-3,Acquisition non réglementaire d’armes de catégorie A,Crime,"$4,000.00",-,04:00
+Art. 702,Trafic d’armes,Crime,"$10,000.00",-,05:00
+702 Cir.Agg,Armes de catégorie B,Circonstance aggravante,"$6,000.00",-,02:00
+702 Cir.Agg,Armes de catégorie A,Circonstance aggravante,"$12,000.00",-,05:00
+Art. 703-2,Non-respect des obligations des commerçants d’armes,Crime,"$10,000.00",Suspension de licence ; amende maximale ; prison possible en cas de récidive,00:00

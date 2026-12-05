@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "fieldDefs": {
+    "contractDate": { "type": "date", "label": "Date d'effet" },
+    "partyALegalName": { "type": "text", "label": "Raison sociale partie A" },
+    "partyARepresentativeName": { "type": "text", "label": "Signataire partie A" },
+    "partyARepresentativeTitle": { "type": "text", "label": "Qualité signataire A" },
+    "partyBLegalName": { "type": "text", "label": "Raison sociale partie B" },
+    "partyBRepresentativeName": { "type": "text", "label": "Signataire partie B" },
+    "partyBRepresentativeTitle": { "type": "text", "label": "Qualité signataire B" },
+    "sectorLabel": { "type": "text", "label": "Secteur d'activité" },
+    "billingFrequencyLabel": { "type": "text", "label": "Périodicité de facturation" },
+    "dureeMois": { "type": "number", "label": "Durée initiale (mois)" },
+    "remisePercent": { "type": "percent", "label": "Remise (%)" },
+    "remisePlafondUsd": { "type": "usd", "label": "Plafond remise (USD)" },
+    "packageTotal": { "type": "usd", "label": "Total convenu" },
+    "lineItemsBlock": { "type": "textarea", "label": "Grille des prestations" }
+  },
+  "moduleDefs": {
+    "remises": { "label": "Clause remises", "hint": "Remise en pourcentage avec plafond" }
+  },
+  "templates": [
+    {
+      "id": "convention_cadre",
+      "title": "Convention cadre inter-entreprises",
+      "documentTitle": "Convention cadre B2B",
+      "markdownFile": "convention-cadre.md",
+      "moduleKeys": ["remises"],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "partyALegalName",
+            "partyARepresentativeName",
+            "partyARepresentativeTitle",
+            "partyBLegalName",
+            "partyBRepresentativeName",
+            "partyBRepresentativeTitle"
+          ]
+        },
+        {
+          "label": "Conditions",
+          "fields": [
+            "contractDate",
+            "sectorLabel",
+            "billingFrequencyLabel",
+            "dureeMois",
+            "remisePercent",
+            "remisePlafondUsd"
+          ]
+        }
+      ],
+      "defaultParams": {
+        "contractDate": "",
+        "partyALegalName": "",
+        "partyARepresentativeName": "",
+        "partyARepresentativeTitle": "Représentant habilité",
+        "partyBLegalName": "",
+        "partyBRepresentativeName": "",
+        "partyBRepresentativeTitle": "Représentant habilité",
+        "sectorLabel": "",
+        "billingFrequencyLabel": "hebdomadaire",
+        "dureeMois": 12,
+        "remisePercent": 0,
+        "remisePlafondUsd": 0,
+        "packageTotal": 0,
+        "lineItemsBlock": "",
+        "modules": { "remises": false }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+import { EngagementFormBuilder } from "@/components/portal/engagements/EngagementFormBuilder";
+import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
+import { catalogForApi, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
+import { canDeleteEngagement, canEditEngagement } from "@/lib/engagements/engagement-access";
+import { requireUser, hasMinRole } from "@/lib/session";
+import { scorpDb, SiteRole } from "@khalandras/db-scorp";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+export default async function EngagementEditorPage({ params }: { params: Promise<{ id: string }> }) {
+  const { user } = await requireUser();
+  if (!hasMinRole(user.siteRole, SiteRole.ASSISTANT) && !user.khandralasModerator && !user.isCeo) {
+    notFound();
+  }
+
+  const { id } = await params;
+  const row = await scorpDb.clientEngagement.findUnique({
+    where: { id },
+    include: {
+      organization: {
+        select: { id: true, displayName: true, legalName: true, representativeName: true },
+      },
+    },
+  });
+  if (!row || !canEditEngagement(user, row)) notFound();
+
+  const catalog = catalogForApi();
+  const template = catalog.templates.find((t) => t.id === row.templateId);
+  if (!template) notFound();
+
+  const paramsResolved = resolveEngagementParams(
+    row.templateId,
+    row.paramsJson as Record<string, unknown>,
+  );
+
+  const showStaffOrgLink =
+    hasMinRole(user.siteRole, SiteRole.ASSISTANT) || user.khandralasModerator || user.isCeo;
+  const canDelete = await canDeleteEngagement(user, row);
+
+  const dossierMandatsHref = row.organizationId
+    ? `/portal/tools/contracts/org/${encodeURIComponent(row.organizationId)}?tab=mandats`
+    : null;
+
+  return (
+    <PortalPageFrame title={row.title} kicker="Mandat cabinet">
+      <Link
+        href={dossierMandatsHref ?? "/portal/tools/contracts?tab=unassigned"}
+        className="text-xs text-[var(--scorp-muted)] underline"
+      >
+        {dossierMandatsHref ? "Retour au dossier · Mandats cabinet" : "Mandats clients"}
+      </Link>
+      <div className="mt-4">
+        <EngagementFormBuilder
+          engagementId={row.id}
+          templateId={row.templateId}
+          initialParams={paramsResolved as Record<string, unknown>}
+          templateMeta={template}
+          fieldDefs={catalog.fieldDefs}
+          moduleKeys={template.moduleKeys}
+          moduleDefs={catalog.moduleDefs}
+          organization={row.organization}
+          isOrphan={!row.organizationId}
+          showStaffOrgLink={showStaffOrgLink}
+          canDelete={canDelete}
+          deleteConfirmLabel={row.title}
+          deleteRedirectHref={
+            dossierMandatsHref ?? "/portal/tools/contracts?tab=unassigned"
+          }
+        />
+      </div>
+    </PortalPageFrame>
+  );
+}

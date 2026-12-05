@@ -1,0 +1,28 @@
+{
+  "codeTitle": "Code juridique de l'IRS",
+  "shortTitle": "Code IRS",
+  "version": "2026.01",
+  "effectiveDate": "2026-01-15",
+  "articles": {
+    "workingConditions": { "chapter": 4, "articleId": "4.2", "labelFr": "Conditions de travail" },
+    "employerDuties": { "chapter": 9, "articleId": "9.1", "labelFr": "Obligations de l'employeur" },
+    "employeeDuties": { "chapter": 9, "articleId": "9.2", "labelFr": "Obligations du salarié" },
+    "accessoryEmployment": { "chapter": 4, "articleId": "12.1", "labelFr": "Interdiction des contrats d'exclusivité" },
+    "confidentiality": { "chapter": 18, "articleId": "36.1", "labelFr": "Secret professionnel" },
+    "confidentialityExtended": { "chapter": 18, "articleId": "36.2", "labelFr": "Confidentialité renforcée" },
+    "trial": { "chapter": 4, "articleId": "8.1", "labelFr": "Période d'essai" },
+    "termination": { "chapter": 12, "articleId": "24.1", "labelFr": "Rupture du contrat" },
+    "noticePeriod": { "chapter": 12, "articleId": "24.2", "labelFr": "Préavis" },
+    "disciplinary": { "chapter": 18, "articleId": "37.1", "labelFr": "Sanctions disciplinaires" },
+    "seriousMisconduct": { "chapter": 18, "articleId": "37.2", "labelFr": "Faute grave" },
+    "salaryCapRevenue": { "chapter": 11, "articleId": "24.3", "labelFr": "Plafond salaire / chiffre d'affaires" },
+    "bonusCapNetProfit": { "chapter": 11, "articleId": "24.5", "labelFr": "Plafond des primes" },
+    "bonusCapNetProfitAlt": { "chapter": 18, "articleId": "37.3", "labelFr": "Plafond des primes (bénéfice net)" },
+    "settlementInventory": { "chapter": 12, "articleId": "25.3", "labelFr": "Inventaire employeur" },
+    "settlementBalance": { "chapter": 12, "articleId": "25.4", "labelFr": "Solde de tout compte salarié" },
+    "finalSettlement": { "chapter": 12, "articleId": "25.4", "labelFr": "Solde de tout compte" },
+    "sanctionsMajor": { "chapter": 25, "articleId": "50.1", "labelFr": "Sanctions pénales" },
+    "nonSolicitation": { "chapter": 9, "articleId": "12.2", "labelFr": "Non-sollicitation" },
+    "intellectualProperty": { "chapter": 9, "articleId": "12.3", "labelFr": "Propriété des résultats" }
+  }
+}

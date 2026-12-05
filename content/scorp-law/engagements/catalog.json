@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "requiresOrganization": true,
+  "services": [
+    {
+      "id": "mandat_strategique",
+      "label": "Mandat stratégique entreprise",
+      "pole": "conseil",
+      "amountHintUsd": [80000, 200000]
+    },
+    {
+      "id": "cellule_crise",
+      "label": "Cellule crise",
+      "pole": "conseil",
+      "amountHintUsd": [15000, 50000]
+    },
+    {
+      "id": "mission_penale",
+      "label": "Mission défense pénale",
+      "pole": "penal",
+      "amountHintUsd": [3500, 31500]
+    },
+    {
+      "id": "retainer_conseil",
+      "label": "Retainer conseil",
+      "pole": "conseil",
+      "amountHintUsd": [3000, 15000]
+    },
+    {
+      "id": "nda",
+      "label": "NDA bilatéral",
+      "pole": "conseil",
+      "amountHintUsd": [1500, 5000]
+    },
+    {
+      "id": "enquete",
+      "label": "Mission enquête privée",
+      "pole": "inquiry",
+      "amountHintUsd": [5000, 40000]
+    },
+    {
+      "id": "panel_corporate",
+      "label": "Panel défense salariés",
+      "pole": "penal",
+      "amountHintUsd": [10000, 60000]
+    }
+  ],
+  "fieldDefs": {
+    "contractDate": { "type": "date", "label": "Date du contrat" },
+    "clientLegalName": {
+      "type": "text",
+      "label": "Raison sociale client",
+      "hint": "Prérempli depuis la fiche employeur. Ajustez après négociation si besoin."
+    },
+    "clientRepresentativeName": {
+      "type": "text",
+      "label": "Signataire client",
+      "hint": "Représentant de la fiche employeur par défaut."
+    },
+    "clientRepresentativeTitle": { "type": "text", "label": "Qualité signataire client" },
+    "cabinetLegalName": { "type": "text", "label": "Raison sociale cabinet" },
+    "cabinetRepresentativeName": { "type": "text", "label": "Signataire cabinet" },
+    "cabinetRepresentativeTitle": { "type": "text", "label": "Qualité signataire cabinet" },
+    "amountMandatStrategique": { "type": "usd", "label": "Forfait mandat stratégique" },
+    "amountMediaTraining": { "type": "usd", "label": "Module média" },
+    "amountCelluleCrise": { "type": "usd", "label": "Cellule crise" },
+    "amountDepassementHoraire": { "type": "usd", "label": "Dépassement horaire" },
+    "heuresInclusesCellule": { "type": "number", "label": "Heures incluses cellule" },
+    "echeancierAcomptePct": { "type": "percent", "label": "Acompte à la signature (%)" },
+    "echeancierSoldeLabel": { "type": "text", "label": "Libellé solde" },
+    "dureeMois": { "type": "number", "label": "Durée initiale (mois)" },
+    "confidentialiteSurvieAnnees": { "type": "number", "label": "Survie confidentialité (ans)" },
+    "missionObject": {
+      "type": "textarea",
+      "label": "Objet de la mission",
+      "hint": "Texte affiché en tête du contrat. Laissez vide pour l’intro standard."
+    },
+    "retainerMensuelUsd": { "type": "usd", "label": "Retainer mensuel (USD)" },
+    "heuresInclusesMois": { "type": "number", "label": "Heures incluses / mois" },
+    "modules": {
+      "type": "modules",
+      "label": "Clauses dans le contrat",
+      "hint": "Cochez ce qui doit apparaître au texte juridique. Les montants passent par les postes honoraires ou les champs dédiés."
+    },
+    "lineItems": {
+      "type": "line_items",
+      "label": "Postes honoraires",
+      "hint": "Chaque ligne devient une puce dans l’article Honoraires du PDF. Le total est la somme des lignes, sauf si vous forcez le total."
+    },
+    "packageTotalOverride": {
+      "type": "usd_optional",
+      "label": "Total affiché",
+      "hint": "Utile après négociation si le montant final ne correspond pas à la somme des postes."
+    },
+    "remiseUsd": {
+      "type": "usd",
+      "label": "Remise commerciale (USD)",
+      "hint": "Montant déduit du total des postes (affiché au PDF si renseigné)."
+    },
+    "palierId": {
+      "type": "number",
+      "label": "Palier indicatif (1 à 4)",
+      "hint": "Rappel interne aligné sur la grille pénal du portail. Les montants restent dans les postes ci-dessous."
+    }
+  },
+  "moduleDefs": {
+    "mediaTraining": {
+      "label": "Media training",
+      "hint": "Protocoles de prise de parole et entraînement médias."
+    },
+    "crisisCell": {
+      "label": "Cellule de crise",
+      "hint": "Mention d’une cellule réactive. Chiffrez la cellule dans un poste honoraire si besoin."
+    },
+    "dojLiaison": {
+      "label": "Validation DOJ / médias",
+      "hint": "Toute communication sensible avec le DOJ ou la presse soumise au Cabinet."
+    },
+    "comparution": {
+      "label": "Comparution prévue",
+      "hint": "Le contrat mentionne un déplacement ou une comparution."
+    },
+    "plea": {
+      "label": "Plea prévu",
+      "hint": "Transaction ou plaidoyer en dehors d’un procès complet."
+    },
+    "proces": {
+      "label": "Procès prévu",
+      "hint": "Instruction contradictoire complète. Ne pas cumuler avec le plea sur la même phase."
+    }
+  },
+  "templates": [
+    {
+      "id": "humane_labs",
+      "title": "Mandat Humane Labs",
+      "documentTitle": "Convention de mandat de représentation juridique et de gestion de crise",
+      "category": "mandate",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["mandat_strategique", "cellule_crise"],
+      "markdownFile": "humane-labs-representation.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "cabinetRepresentativeName",
+            "cabinetRepresentativeTitle"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": [
+            "amountMandatStrategique",
+            "amountMediaTraining",
+            "amountCelluleCrise",
+            "packageTotalOverride"
+          ]
+        },
+        {
+          "label": "Conditions",
+          "fields": [
+            "echeancierAcomptePct",
+            "echeancierSoldeLabel",
+            "dureeMois",
+            "amountDepassementHoraire",
+            "heuresInclusesCellule",
+            "confidentialiteSurvieAnnees"
+          ]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "Humane Labs",
+        "clientRepresentativeName": "Dr Carambar",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "cabinetRepresentativeName": "Zachary Sinclair",
+        "cabinetRepresentativeTitle": "Maître · Associé",
+        "amountMandatStrategique": 120000,
+        "amountMediaTraining": 25000,
+        "amountCelluleCrise": 35000,
+        "amountDepassementHoraire": 1500,
+        "heuresInclusesCellule": 40,
+        "echeancierAcomptePct": 50,
+        "echeancierSoldeLabel": "à J+45 suivant la signature",
+        "dureeMois": 12,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [],
+        "modules": {}
+      }
+    },
+    {
+      "id": "enterprise_mandate",
+      "title": "Mandat entreprise",
+      "formHint": "Montants = postes honoraires. Les cases à cocher ajoutent des paragraphes (média, crise, DOJ) sans calculer les prix à votre place.",
+      "documentTitle": "Convention de mandat de représentation",
+      "category": "mandate",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["mandat_strategique"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": ["mediaTraining", "crisisCell", "dojLiaison"],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "cabinetRepresentativeName",
+            "cabinetRepresentativeTitle",
+            "missionObject"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "packageTotalOverride", "modules"]
+        },
+        {
+          "label": "Conditions",
+          "fields": [
+            "echeancierAcomptePct",
+            "echeancierSoldeLabel",
+            "dureeMois",
+            "amountDepassementHoraire",
+            "confidentialiteSurvieAnnees"
+          ]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "cabinetRepresentativeName": "Zachary Sinclair",
+        "cabinetRepresentativeTitle": "Maître · Associé",
+        "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
+        "echeancierAcomptePct": 50,
+        "echeancierSoldeLabel": "à J+30 suivant la signature",
+        "dureeMois": 12,
+        "amountDepassementHoraire": 1500,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "forfait", "label": "Forfait mandat", "amountUsd": 80000 }
+        ],
+        "modules": { "mediaTraining": false, "crisisCell": false, "dojLiaison": true }
+      }
+    },
+    {
+      "id": "penal_fee_agreement",
+      "title": "Convention honoraires pénal",
+      "formHint": "Renseignez socle GAV, palier et actes dans les postes. Cochez comparution / plea / procès pour les mentionner au contrat.",
+      "documentTitle": "Convention d'honoraires · mission pénale",
+      "category": "penal_fees",
+      "pole": "penal",
+      "audience": "assistant",
+      "serviceIds": ["mission_penale"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": ["comparution", "plea", "proces"],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "missionObject"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["palierId", "lineItems", "modules"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["echeancierAcomptePct", "echeancierSoldeLabel", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Client",
+        "missionObject": "Défense pénale selon chefs retenus et convention annexée.",
+        "palierId": 2,
+        "echeancierAcomptePct": 100,
+        "echeancierSoldeLabel": "à la signature",
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "socle_gav", "label": "Socle garde à vue", "amountUsd": 1500 },
+          { "id": "palier", "label": "Palier mission", "amountUsd": 6000 }
+        ],
+        "modules": { "comparution": true, "plea": false, "proces": false }
+      }
+    },
+    {
+      "id": "retainer_conseil",
+      "title": "Retainer conseil",
+      "documentTitle": "Convention de retainer",
+      "category": "retainer",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["retainer_conseil"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "missionObject"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["retainerMensuelUsd", "heuresInclusesMois", "amountDepassementHoraire"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["dureeMois", "echeancierSoldeLabel", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "missionObject": "Conseil juridique récurrent et accès prioritaire au cabinet.",
+        "retainerMensuelUsd": 5000,
+        "heuresInclusesMois": 8,
+        "amountDepassementHoraire": 1500,
+        "dureeMois": 6,
+        "echeancierSoldeLabel": "facturation mensuelle d'avance",
+        "confidentialiteSurvieAnnees": 5,
+        "lineItems": [],
+        "modules": {}
+      }
+    },
+    {
+      "id": "nda_bilateral",
+      "title": "NDA bilatéral",
+      "documentTitle": "Accord de confidentialité réciproque",
+      "category": "nda",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["nda"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "missionObject"
+          ]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["confidentialiteSurvieAnnees", "dureeMois"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "missionObject": "Échange d'informations confidentielles préalable à une relation contractuelle.",
+        "dureeMois": 24,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [],
+        "modules": {}
+      }
+    },
+    {
+      "id": "crisis_cell",
+      "title": "Cellule crise",
+      "documentTitle": "Convention cellule de crise",
+      "category": "mandate",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["cellule_crise"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": ["contractDate", "clientLegalName", "clientRepresentativeName", "clientRepresentativeTitle"]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["amountCelluleCrise", "heuresInclusesCellule", "amountDepassementHoraire"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["dureeMois", "echeancierAcomptePct", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "amountCelluleCrise": 35000,
+        "heuresInclusesCellule": 40,
+        "amountDepassementHoraire": 1500,
+        "dureeMois": 3,
+        "echeancierAcomptePct": 100,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [],
+        "modules": {}
+      }
+    },
+    {
+      "id": "corporate_panel",
+      "title": "Panel défense salariés",
+      "documentTitle": "Convention panel défense employés",
+      "category": "panel",
+      "pole": "penal",
+      "audience": "manager",
+      "serviceIds": ["panel_corporate"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": ["contractDate", "clientLegalName", "clientRepresentativeName", "clientRepresentativeTitle"]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "packageTotalOverride"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["dureeMois", "echeancierAcomptePct", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "DRH ou représentant habilité",
+        "dureeMois": 12,
+        "echeancierAcomptePct": 50,
+        "echeancierSoldeLabel": "semestriel",
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "panel", "label": "Forfait panel annuel", "amountUsd": 25000 }
+        ],
+        "modules": {}
+      }
+    },
+    {
+      "id": "investigation_letter",
+      "title": "Lettre mission enquête",
+      "documentTitle": "Lettre de mission · enquête privée",
+      "category": "investigation",
+      "pole": "inquiry",
+      "audience": "manager",
+      "serviceIds": ["enquete"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "missionObject"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "amountDepassementHoraire"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["dureeMois", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Mandant",
+        "missionObject": "Enquête privée et consolidation de preuves sous direction avocat.",
+        "dureeMois": 3,
+        "amountDepassementHoraire": 1200,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "forfait", "label": "Forfait mission", "amountUsd": 15000 }
+        ],
+        "modules": {}
+      }
+    },
+    {
+      "id": "employer_cdi_assistance",
+      "title": "Mandat assistance CDI",
+      "formHint": "Le forfait par CDI est modifiable à tout moment via les postes honoraires. Utilisez la remise ou le total affiché après négociation.",
+      "documentTitle": "Convention d'assistance droit social et certification CDI",
+      "category": "mandate",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["retainer_conseil"],
+      "markdownFile": "employer-cdi-assistance.md",
+      "moduleKeys": [],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "cabinetRepresentativeName",
+            "cabinetRepresentativeTitle"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "remiseUsd", "packageTotalOverride"]
+        },
+        {
+          "label": "Conditions",
+          "fields": [
+            "echeancierAcomptePct",
+            "echeancierSoldeLabel",
+            "dureeMois",
+            "confidentialiteSurvieAnnees"
+          ]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "cabinetRepresentativeName": "Zachary Sinclair",
+        "cabinetRepresentativeTitle": "Maître · Associé",
+        "echeancierAcomptePct": 50,
+        "echeancierSoldeLabel": "à la certification de chaque CDI",
+        "dureeMois": 12,
+        "confidentialiteSurvieAnnees": 10,
+        "remiseUsd": 0,
+        "lineItems": [
+          {
+            "id": "cdi_unit",
+            "label": "Forfait certification CDI (unitaire)",
+            "amountUsd": 3000
+          }
+        ],
+        "modules": {}
+      }
+    }
+  ]
+}
