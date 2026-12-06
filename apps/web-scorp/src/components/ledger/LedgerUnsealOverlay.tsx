@@ -5,6 +5,7 @@ import {
   LEDGER_UNSEAL_HANDOFF_MS,
   LEDGER_UNSEAL_REVEAL_KEY,
 } from "@/lib/ledger-seal-manifest";
+import { LedgerUnsealSeal } from "@/components/ledger/LedgerUnsealSeal";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const MAX_MS = LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs + 200;
@@ -43,5 +44,10 @@ export function LedgerUnsealOverlay({ enabled }: { enabled: boolean }) {
 
   if (!visible) return null;
 
-  return <div className="ledger-unseal-overlay" aria-hidden />;
+  return (
+    <>
+      <div className="ledger-unseal-overlay" aria-hidden />
+      <LedgerUnsealSeal />
+    </>
+  );
 }

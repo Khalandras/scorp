@@ -48,8 +48,8 @@ export function sealPhaseAfterBridge(phaseMs: number): number {
 
 /** Handoff manifest → page /ledger (shell scan, overlay, constellation). */
 export const LEDGER_UNSEAL_HANDOFF_MS = {
-  shellUnsealMs: 2400,
-  overlayFadeMs: 2000,
+  shellUnsealMs: 2500,
+  overlayFadeMs: 2200,
   constellationRevealMs: 1100,
 } as const;
 

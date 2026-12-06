@@ -108,15 +108,54 @@ body {
 }
 
 .scorp-card-vitrine {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--scorp-border);
   background: var(--scorp-bg-elevated);
   border-radius: var(--scorp-radius);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.scorp-card-vitrine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--scorp-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-premium);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scorp-card-vitrine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--scorp-gold) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--scorp-gold) 12%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+  transition: opacity 450ms var(--ease-premium);
+  z-index: 0;
+}
+
 .scorp-card-vitrine:hover {
   border-color: color-mix(in srgb, var(--scorp-gold) 28%, transparent);
   box-shadow: var(--scorp-glow), var(--scorp-shadow);
+}
+
+.scorp-card-vitrine:hover::before {
+  transform: scaleX(1);
+}
+
+.scorp-card-vitrine:hover::after {
+  opacity: 0.06;
 }
 
 .scorp-vitrine-bg {
@@ -182,6 +221,41 @@ body {
   background: color-mix(in srgb, var(--scorp-gold) 6%, transparent);
 }
 
+.scorp-vitrine-bg .scorp-btn-primary,
+.scorp-vitrine-bg .scorp-btn-ghost,
+.portal-shell--cyber .scorp-btn-primary,
+.portal-shell--cyber .scorp-btn-ghost {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.scorp-vitrine-bg .scorp-btn-primary::after,
+.scorp-vitrine-bg .scorp-btn-ghost::after,
+.portal-shell--cyber .scorp-btn-primary::after,
+.portal-shell--cyber .scorp-btn-ghost::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 450ms var(--ease-premium);
+  pointer-events: none;
+}
+
+.scorp-vitrine-bg .scorp-btn-primary:hover::after,
+.scorp-vitrine-bg .scorp-btn-ghost:hover::after,
+.portal-shell--cyber .scorp-btn-primary:hover::after,
+.portal-shell--cyber .scorp-btn-ghost:hover::after {
+  transform: translateX(120%);
+}
+
 .portal-shell {
   min-height: 100vh;
   background-color: var(--portal-bg);
@@ -235,6 +309,7 @@ body {
 .portal-shell--cyber {
   --portal-cyber-bg: #030405;
   --portal-cyber-surface: #0c0e12;
+  --portal-cyber-ice: #5ec9d9;
   --portal-signal: var(--scorp-gold);
   --portal-signal-dim: var(--scorp-gold-dim);
   --portal-cyber-accent: var(--scorp-gold);
@@ -331,7 +406,7 @@ body {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--portal-cyber-accent) 85%, var(--scorp-text));
+  color: color-mix(in srgb, var(--portal-cyber-ice) 85%, var(--scorp-text));
 }
 
 .portal-hud-registre-flash {
@@ -366,7 +441,11 @@ body {
 }
 
 .portal-card--holo {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
   position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   background-color: color-mix(in srgb, var(--portal-cyber-surface) 92%, var(--portal-cyber-accent) 4%);
   border: 1px solid var(--portal-cyber-border);
   box-shadow:
@@ -378,11 +457,35 @@ body {
     transform var(--motion-fast) var(--ease-premium);
 }
 
+.portal-card--holo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mouse-x) var(--mouse-y),
+    color-mix(in srgb, var(--portal-cyber-ice) 12%, transparent),
+    transparent 70%
+  );
+  transition: opacity var(--motion-fast) ease;
+  z-index: 0;
+}
+
+.portal-card--holo > * {
+  position: relative;
+  z-index: 1;
+}
+
 .portal-card--holo:hover {
   border-color: color-mix(in srgb, var(--portal-cyber-accent) 55%, var(--scorp-gold) 15%);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--portal-cyber-accent) 18%, transparent),
     0 0 28px -6px color-mix(in srgb, var(--portal-cyber-accent) 45%, transparent);
+}
+
+.portal-card--holo:hover::before {
+  opacity: 1;
 }
 
 .portal-card--holo:active {
@@ -446,7 +549,7 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    color-mix(in srgb, var(--portal-cyber-accent) 14%, transparent) 48%,
+    color-mix(in srgb, var(--portal-cyber-ice) 14%, transparent) 48%,
     transparent 52%
   );
   animation: portal-page-scan-once 0.9s var(--ease-premium) 1;
@@ -565,7 +668,7 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    color-mix(in srgb, var(--portal-cyber-accent) 22%, transparent) 48%,
+    color-mix(in srgb, var(--portal-cyber-ice) 22%, transparent) 48%,
     transparent 52%
   );
   animation: portal-boot-sweep 0.65s var(--ease-premium) 0.75s 1 forwards;
@@ -699,7 +802,7 @@ body {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ledger-accent) 12%, transparent), transparent 62%);
-  animation: ledger-unseal-vignette 2.1s var(--ease-premium) 1;
+  animation: ledger-unseal-vignette 2.5s var(--ease-premium) 1;
 }
 
 @keyframes ledger-unseal-vignette {
@@ -739,7 +842,7 @@ body {
     color-mix(in srgb, var(--ledger-accent) 22%, #0a0808),
     #030304 72%
   );
-  animation: ledger-unseal-overlay-fade 2s var(--ease-premium) forwards;
+  animation: ledger-unseal-overlay-fade 2.2s var(--ease-premium) forwards;
 }
 
 @keyframes ledger-unseal-overlay-fade {
@@ -1880,6 +1983,146 @@ a.scorp-link:hover {
   max-width: min(94vw, 34rem);
 }
 
+.scorp-intro-handshake-cursor {
+  color: var(--scorp-gold);
+  animation: scorp-intro-cursor-blink 0.85s steps(2, end) infinite;
+}
+
+@keyframes scorp-intro-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cyber-hud-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.cyber-hud-cursor__dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--scorp-gold);
+  margin: -2px 0 0 -2px;
+  will-change: transform;
+}
+
+.cyber-hud-cursor__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--portal-cyber-ice, #5ec9d9) 45%, transparent);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+  will-change: transform;
+}
+
+.cyber-hud-cursor__ring[data-hot="1"] {
+  border-color: var(--scorp-gold);
+  background: color-mix(in srgb, var(--scorp-gold) 35%, transparent);
+}
+
+.ledger-unseal-seal {
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050304;
+}
+
+.ledger-unseal-seal__stage {
+  position: relative;
+  width: min(72vmin, 22rem);
+  height: min(72vmin, 22rem);
+}
+
+.ledger-unseal-seal__embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.ledger-unseal-seal__mark {
+  position: absolute;
+  inset: 0;
+  color: #ffae00;
+}
+
+.ledger-unseal-seal--phase-assemble .ledger-unseal-seal__mark {
+  color: #ffae00;
+}
+
+.ledger-unseal-seal--phase-assemble .ledger-unseal-seal__rings {
+  transform-origin: 50% 50%;
+  animation: ledger-unseal-seal-assemble 0.6s var(--ease-premium) both;
+}
+
+@keyframes ledger-unseal-seal-assemble {
+  from {
+    opacity: 0.35;
+    transform: rotate(-42deg) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.ledger-unseal-seal--phase-ember .ledger-unseal-seal__mark {
+  animation: ledger-unseal-seal-ember-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes ledger-unseal-seal-ember-pulse {
+  from {
+    filter: drop-shadow(0 0 6px rgba(255, 174, 0, 0.35));
+  }
+  to {
+    filter: drop-shadow(0 0 18px rgba(196, 92, 38, 0.55));
+  }
+}
+
+.ledger-unseal-seal--phase-ember .ledger-unseal-seal__mark {
+  color: #c45c26;
+}
+
+.ledger-unseal-seal--phase-burn .ledger-unseal-seal__mark {
+  animation: ledger-unseal-seal-dissolve 0.8s var(--ease-premium) forwards;
+}
+
+@keyframes ledger-unseal-seal-dissolve {
+  from {
+    opacity: 1;
+    clip-path: circle(100% at 50% 50%);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    filter: blur(6px);
+  }
+}
+
 .scorp-vitrine-shell--intro-sync header,
 .scorp-vitrine-shell--intro-handshake header,
 .scorp-vitrine-shell--intro-sync #scorp-hero,
@@ -2851,6 +3094,31 @@ a.scorp-link:hover {
 
   .portal-boot-line {
     opacity: 1 !important;
+  }
+
+  .scorp-card-vitrine::before,
+  .scorp-card-vitrine::after,
+  .scorp-vitrine-bg .scorp-btn-primary::after,
+  .scorp-vitrine-bg .scorp-btn-ghost::after,
+  .portal-shell--cyber .scorp-btn-primary::after,
+  .portal-shell--cyber .scorp-btn-ghost::after,
+  .scorp-intro-handshake-cursor,
+  .cyber-hud-cursor,
+  .ledger-unseal-seal--phase-burn .ledger-unseal-seal__mark,
+  .ledger-unseal-seal--phase-assemble .ledger-unseal-seal__rings,
+  .ledger-unseal-seal--phase-ember .ledger-unseal-seal__mark {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+
+  .scorp-card-vitrine:hover::before {
+    transform: scaleX(1);
+  }
+
+  .portal-card--holo::before {
+    opacity: 0;
   }
 }
 

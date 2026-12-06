@@ -12,6 +12,7 @@ type ScorpCharterNodesProps = {
   activeIndex: number;
   tokenRefs: RefObject<(HTMLSpanElement | null)[]>;
   onSelect: (index: number) => void;
+  onPillarHover?: (index: number | null) => void;
   onKeyDown: (event: React.KeyboardEvent) => void;
 };
 
@@ -20,6 +21,7 @@ export function ScorpCharterNodes({
   activeIndex,
   tokenRefs,
   onSelect,
+  onPillarHover,
   onKeyDown,
 }: ScorpCharterNodesProps) {
   return (
@@ -42,6 +44,10 @@ export function ScorpCharterNodes({
               aria-label={`${pillar.n} ${pillar.title}`}
               className={`scorp-charter-node scorp-focus-ring${isActive ? " scorp-charter-node--active" : ""}`}
               onClick={() => onSelect(index)}
+              onMouseEnter={() => onPillarHover?.(index)}
+              onMouseLeave={() => onPillarHover?.(null)}
+              onFocus={() => onPillarHover?.(index)}
+              onBlur={() => onPillarHover?.(null)}
             >
               <span className="scorp-charter-node__halo" aria-hidden />
               <span

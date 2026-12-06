@@ -26,6 +26,7 @@ type ScorpCharterSkyProps = {
   showHint: boolean;
   onHubClick: () => void;
   onSelect: (index: number) => void;
+  onPillarHover?: (index: number | null) => void;
   onKeyDown: (event: React.KeyboardEvent) => void;
 };
 
@@ -43,6 +44,7 @@ export function ScorpCharterSky({
   showHint,
   onHubClick,
   onSelect,
+  onPillarHover,
   onKeyDown,
 }: ScorpCharterSkyProps) {
   const hub = geometry?.hub ?? SCORP_CHARTER_DEFAULT_HUB;
@@ -79,6 +81,7 @@ export function ScorpCharterSky({
         activeIndex={activeIndex}
         tokenRefs={tokenRefs}
         onSelect={onSelect}
+        onPillarHover={onPillarHover}
         onKeyDown={onKeyDown}
       />
 

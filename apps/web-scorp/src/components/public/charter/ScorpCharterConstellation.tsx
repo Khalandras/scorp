@@ -5,6 +5,7 @@ import { CharterList } from "@/components/public/CharterList";
 import { charterPillars } from "@/lib/charter-constellation";
 import { useCharterGeometry } from "@/lib/use-charter-geometry";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { CharterHubActiveContext } from "@/components/public/three/charter-hub-active";
 import { ScorpCharterMobileTabs } from "./ScorpCharterMobileTabs";
 import { ScorpCharterSky } from "./ScorpCharterSky";
 import { ScorpCharterStage } from "./ScorpCharterStage";
@@ -23,6 +24,7 @@ export function ScorpCharterConstellation({ variant }: ScorpCharterConstellation
   const [hasOpened, setHasOpened] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [linkAnimKey, setLinkAnimKey] = useState(0);
+  const [hubPillarIndex, setHubPillarIndex] = useState<number | null>(null);
 
   const { geometry, measure } = useCharterGeometry(skyRef, hubRef, tokenRefs, activeIndex);
 
@@ -78,37 +80,40 @@ export function ScorpCharterConstellation({ variant }: ScorpCharterConstellation
   const stageVisible = hasOpened;
 
   return (
-    <div className="scorp-charter-constellation" role="region" aria-label="Charte du cabinet">
-      <div className="hidden md:block">
-        <ScorpCharterSky
-          variant={variant}
-          enable3dHub={variant === "cabinet"}
-          skyRef={skyRef}
-          hubRef={hubRef}
-          tokenRefs={tokenRefs}
-          pillars={charterPillars}
-          activeIndex={activeIndex}
-          linkAnimKey={linkAnimKey}
-          geometry={geometry}
-          animateLinks
-          showHint={!hasInteracted}
-          onHubClick={onHubClick}
-          onSelect={selectIndex}
-          onKeyDown={onKeyDown}
-        />
-      </div>
+    <CharterHubActiveContext.Provider value={hubPillarIndex}>
+      <div className="scorp-charter-constellation" role="region" aria-label="Charte du cabinet">
+        <div className="hidden md:block">
+          <ScorpCharterSky
+            variant={variant}
+            enable3dHub
+            skyRef={skyRef}
+            hubRef={hubRef}
+            tokenRefs={tokenRefs}
+            pillars={charterPillars}
+            activeIndex={activeIndex}
+            linkAnimKey={linkAnimKey}
+            geometry={geometry}
+            animateLinks
+            showHint={!hasInteracted}
+            onHubClick={onHubClick}
+            onSelect={selectIndex}
+            onPillarHover={setHubPillarIndex}
+            onKeyDown={onKeyDown}
+          />
+        </div>
 
-      <div className="md:hidden">
-        <ScorpCharterMobileTabs
-          pillars={charterPillars}
-          activeIndex={activeIndex}
-          onSelect={(i) => selectIndex(i)}
-        />
-      </div>
+        <div className="md:hidden">
+          <ScorpCharterMobileTabs
+            pillars={charterPillars}
+            activeIndex={activeIndex}
+            onSelect={(i) => selectIndex(i)}
+          />
+        </div>
 
-      {stageVisible ? (
-        <ScorpCharterStage pillar={activePillar} variant={variant} visible />
-      ) : null}
-    </div>
+        {stageVisible ? (
+          <ScorpCharterStage pillar={activePillar} variant={variant} visible />
+        ) : null}
+      </div>
+    </CharterHubActiveContext.Provider>
   );
 }

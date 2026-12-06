@@ -4,7 +4,9 @@ import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef } from "react";
 import type { Group } from "three";
+import { useCharterHubActiveIndex } from "@/components/public/three/charter-hub-active";
 import { getScorp3dSealMode, SCORP_3D_SEAL_URL } from "@/lib/scorp-3d-config";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { SealMeshes } from "@/components/public/three/scorp-seal-meshes";
 import type { ScorpThreeColors } from "@/components/public/three/scorp-three-colors";
 
@@ -18,12 +20,22 @@ const SEAL_ROT_SPEED = 0.018;
 
 function SealGltfInner({ colors, animate, scale = 1 }: SealMeshContentProps) {
   const groupRef = useRef<Group>(null);
+  const hubIndex = useCharterHubActiveIndex();
+  const reduce = useReducedMotion();
   const { scene } = useGLTF(SCORP_3D_SEAL_URL);
   const clone = useMemo(() => scene.clone(true), [scene]);
 
   useFrame((_, delta) => {
-    if (!animate || !groupRef.current) return;
-    groupRef.current.rotation.z += delta * SEAL_ROT_SPEED;
+    const group = groupRef.current;
+    if (!group) return;
+    if (!reduce && hubIndex !== null) {
+      const target = hubIndex * (Math.PI / 3);
+      group.rotation.z += (target - group.rotation.z) * 0.08;
+      return;
+    }
+    if (animate && !reduce) {
+      group.rotation.z += delta * SEAL_ROT_SPEED;
+    }
   });
 
   useEffect(() => {

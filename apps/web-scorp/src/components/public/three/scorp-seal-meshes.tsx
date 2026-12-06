@@ -4,7 +4,9 @@ import { Edges } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import type { Group } from "three";
+import { useCharterHubActiveIndex } from "@/components/public/three/charter-hub-active";
 import type { ScorpThreeColors } from "@/components/public/three/scorp-three-colors";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const SEAL_ROT_SPEED = 0.018;
 
@@ -16,19 +18,32 @@ type SealMeshesProps = {
 
 export function SealMeshes({ colors, animate = true, scale = 1 }: SealMeshesProps) {
   const groupRef = useRef<Group>(null);
+  const hubIndex = useCharterHubActiveIndex();
+  const reduce = useReducedMotion();
+  const hubBoost = hubIndex !== null;
 
   useFrame((_, delta) => {
-    if (!animate || !groupRef.current) return;
-    groupRef.current.rotation.z += delta * SEAL_ROT_SPEED;
+    const group = groupRef.current;
+    if (!group) return;
+    if (!reduce && hubIndex !== null) {
+      const target = hubIndex * (Math.PI / 3);
+      group.rotation.z += (target - group.rotation.z) * 0.08;
+      return;
+    }
+    if (animate && !reduce) {
+      group.rotation.z += delta * SEAL_ROT_SPEED;
+    }
   });
 
   const material = useMemo(
     () => ({
       color: colors.gold,
-      metalness: 0.28,
-      roughness: 0.72,
+      metalness: hubBoost ? 0.48 : 0.28,
+      roughness: hubBoost ? 0.55 : 0.72,
+      emissive: hubBoost ? colors.gold : "#000000",
+      emissiveIntensity: hubBoost ? 0.32 : 0,
     }),
-    [colors.gold],
+    [colors.gold, hubBoost],
   );
 
   return (
