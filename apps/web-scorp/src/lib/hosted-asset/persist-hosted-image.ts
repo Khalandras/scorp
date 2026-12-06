@@ -17,6 +17,7 @@ export type PersistHostedImageInput = {
   uploadedById: string;
   label?: string | null;
   originalName?: string | null;
+  folderId?: string | null;
 };
 
 async function writeHostedStorage(id: string, mimeType: string, data: Buffer): Promise<string> {
@@ -39,6 +40,7 @@ export async function createHostedAsset(input: PersistHostedImageInput) {
       label: input.label?.trim() || null,
       originalName: input.originalName?.trim().slice(0, 200) || null,
       source: input.source,
+      folderId: input.folderId ?? null,
       uploadedById: input.uploadedById,
     },
   });

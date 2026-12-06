@@ -618,6 +618,14 @@ exports.Prisma.PatronAttachmentRequestScalarFieldEnum = {
   resolvedAt: 'resolvedAt'
 };
 
+exports.Prisma.HostedFolderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  parentId: 'parentId',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.HostedAssetScalarFieldEnum = {
   id: 'id',
   storageKey: 'storageKey',
@@ -626,6 +634,7 @@ exports.Prisma.HostedAssetScalarFieldEnum = {
   label: 'label',
   originalName: 'originalName',
   source: 'source',
+  folderId: 'folderId',
   uploadedById: 'uploadedById',
   createdAt: 'createdAt'
 };
@@ -926,6 +935,7 @@ exports.Prisma.ModelName = {
   InterOrgAgreement: 'InterOrgAgreement',
   PortalInvite: 'PortalInvite',
   PatronAttachmentRequest: 'PatronAttachmentRequest',
+  HostedFolder: 'HostedFolder',
   HostedAsset: 'HostedAsset'
 };
 

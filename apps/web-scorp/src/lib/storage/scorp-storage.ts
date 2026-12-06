@@ -138,11 +138,11 @@ function pathUnderRoot(resolved: string, root: string): boolean {
   return resolved.startsWith(path.resolve(root));
 }
 
-export async function readScorpMedia(
-  relativePath: string,
-): Promise<{ data: Buffer; mimeType: string } | null> {
+/** Chemins relatifs autorisés pour readScorpMedia (whitelist sécurité). */
+export function isAllowedScorpMediaRelativePath(relativePath: string): boolean {
   const normalized = path.posix.normalize(relativePath.replace(/\\/g, "/"));
-  const allowedPrefix =
+  if (normalized.startsWith("..")) return false;
+  return (
     normalized.startsWith("avatars/") ||
     /^orgs\/[a-z0-9]+\/logo\.(png|jpg|jpeg|webp)$/i.test(normalized) ||
     /^orgs\/[a-z0-9]+\/signature\.(png|jpg|jpeg|webp)$/i.test(normalized) ||
@@ -163,8 +163,16 @@ export async function readScorpMedia(
     (normalized.startsWith("b2b/") &&
       (/^b2b\/[a-z0-9]+\/certified\.pdf$/i.test(normalized) ||
         /^b2b\/[a-z0-9]+\/full\/page-\d{3}\.jpg$/i.test(normalized) ||
-        /^b2b\/[a-z0-9]+\/full\/sheet-stacked\.jpg$/i.test(normalized)));
-  if (normalized.startsWith("..") || !allowedPrefix) {
+        /^b2b\/[a-z0-9]+\/full\/sheet-stacked\.jpg$/i.test(normalized))) ||
+    /^hosted\/[a-z0-9]+\.(png|jpg|jpeg|webp|gif)$/i.test(normalized)
+  );
+}
+
+export async function readScorpMedia(
+  relativePath: string,
+): Promise<{ data: Buffer; mimeType: string } | null> {
+  const normalized = path.posix.normalize(relativePath.replace(/\\/g, "/"));
+  if (!isAllowedScorpMediaRelativePath(normalized)) {
     return null;
   }
   const ext = path.extname(normalized).slice(1).toLowerCase();

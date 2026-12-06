@@ -199,6 +199,11 @@ export type PortalInvite = $Result.DefaultSelection<Prisma.$PortalInvitePayload>
  */
 export type PatronAttachmentRequest = $Result.DefaultSelection<Prisma.$PatronAttachmentRequestPayload>
 /**
+ * Model HostedFolder
+ * 
+ */
+export type HostedFolder = $Result.DefaultSelection<Prisma.$HostedFolderPayload>
+/**
  * Model HostedAsset
  * 
  */
@@ -1165,6 +1170,16 @@ export class PrismaClient<
   get patronAttachmentRequest(): Prisma.PatronAttachmentRequestDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.hostedFolder`: Exposes CRUD operations for the **HostedFolder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HostedFolders
+    * const hostedFolders = await prisma.hostedFolder.findMany()
+    * ```
+    */
+  get hostedFolder(): Prisma.HostedFolderDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.hostedAsset`: Exposes CRUD operations for the **HostedAsset** model.
     * Example usage:
     * ```ts
@@ -1651,6 +1666,7 @@ export namespace Prisma {
     InterOrgAgreement: 'InterOrgAgreement',
     PortalInvite: 'PortalInvite',
     PatronAttachmentRequest: 'PatronAttachmentRequest',
+    HostedFolder: 'HostedFolder',
     HostedAsset: 'HostedAsset'
   };
 
@@ -1670,7 +1686,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "hostedAsset"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "hostedFolder" | "hostedAsset"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4412,6 +4428,80 @@ export namespace Prisma {
           }
         }
       }
+      HostedFolder: {
+        payload: Prisma.$HostedFolderPayload<ExtArgs>
+        fields: Prisma.HostedFolderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HostedFolderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HostedFolderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          findFirst: {
+            args: Prisma.HostedFolderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HostedFolderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          findMany: {
+            args: Prisma.HostedFolderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>[]
+          }
+          create: {
+            args: Prisma.HostedFolderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          createMany: {
+            args: Prisma.HostedFolderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HostedFolderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>[]
+          }
+          delete: {
+            args: Prisma.HostedFolderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          update: {
+            args: Prisma.HostedFolderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          deleteMany: {
+            args: Prisma.HostedFolderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HostedFolderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HostedFolderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>[]
+          }
+          upsert: {
+            args: Prisma.HostedFolderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HostedFolderPayload>
+          }
+          aggregate: {
+            args: Prisma.HostedFolderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHostedFolder>
+          }
+          groupBy: {
+            args: Prisma.HostedFolderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HostedFolderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HostedFolderCountArgs<ExtArgs>
+            result: $Utils.Optional<HostedFolderCountAggregateOutputType> | number
+          }
+        }
+      }
       HostedAsset: {
         payload: Prisma.$HostedAssetPayload<ExtArgs>
         fields: Prisma.HostedAssetFieldRefs
@@ -4619,6 +4709,7 @@ export namespace Prisma {
     interOrgAgreement?: InterOrgAgreementOmit
     portalInvite?: PortalInviteOmit
     patronAttachmentRequest?: PatronAttachmentRequestOmit
+    hostedFolder?: HostedFolderOmit
     hostedAsset?: HostedAssetOmit
   }
 
@@ -5808,6 +5899,46 @@ export namespace Prisma {
    */
   export type PortalInviteCountOutputTypeCountPatronAttachmentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PatronAttachmentRequestWhereInput
+  }
+
+
+  /**
+   * Count Type HostedFolderCountOutputType
+   */
+
+  export type HostedFolderCountOutputType = {
+    children: number
+    assets: number
+  }
+
+  export type HostedFolderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | HostedFolderCountOutputTypeCountChildrenArgs
+    assets?: boolean | HostedFolderCountOutputTypeCountAssetsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * HostedFolderCountOutputType without action
+   */
+  export type HostedFolderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolderCountOutputType
+     */
+    select?: HostedFolderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * HostedFolderCountOutputType without action
+   */
+  export type HostedFolderCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HostedFolderWhereInput
+  }
+
+  /**
+   * HostedFolderCountOutputType without action
+   */
+  export type HostedFolderCountOutputTypeCountAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HostedAssetWhereInput
   }
 
 
@@ -51238,6 +51369,1175 @@ export namespace Prisma {
 
 
   /**
+   * Model HostedFolder
+   */
+
+  export type AggregateHostedFolder = {
+    _count: HostedFolderCountAggregateOutputType | null
+    _avg: HostedFolderAvgAggregateOutputType | null
+    _sum: HostedFolderSumAggregateOutputType | null
+    _min: HostedFolderMinAggregateOutputType | null
+    _max: HostedFolderMaxAggregateOutputType | null
+  }
+
+  export type HostedFolderAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type HostedFolderSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type HostedFolderMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    parentId: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type HostedFolderMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    parentId: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type HostedFolderCountAggregateOutputType = {
+    id: number
+    name: number
+    parentId: number
+    sortOrder: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type HostedFolderAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type HostedFolderSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type HostedFolderMinAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type HostedFolderMaxAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type HostedFolderCountAggregateInputType = {
+    id?: true
+    name?: true
+    parentId?: true
+    sortOrder?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type HostedFolderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HostedFolder to aggregate.
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedFolders to fetch.
+     */
+    orderBy?: HostedFolderOrderByWithRelationInput | HostedFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HostedFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HostedFolders
+    **/
+    _count?: true | HostedFolderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HostedFolderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HostedFolderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HostedFolderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HostedFolderMaxAggregateInputType
+  }
+
+  export type GetHostedFolderAggregateType<T extends HostedFolderAggregateArgs> = {
+        [P in keyof T & keyof AggregateHostedFolder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHostedFolder[P]>
+      : GetScalarType<T[P], AggregateHostedFolder[P]>
+  }
+
+
+
+
+  export type HostedFolderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HostedFolderWhereInput
+    orderBy?: HostedFolderOrderByWithAggregationInput | HostedFolderOrderByWithAggregationInput[]
+    by: HostedFolderScalarFieldEnum[] | HostedFolderScalarFieldEnum
+    having?: HostedFolderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HostedFolderCountAggregateInputType | true
+    _avg?: HostedFolderAvgAggregateInputType
+    _sum?: HostedFolderSumAggregateInputType
+    _min?: HostedFolderMinAggregateInputType
+    _max?: HostedFolderMaxAggregateInputType
+  }
+
+  export type HostedFolderGroupByOutputType = {
+    id: string
+    name: string
+    parentId: string | null
+    sortOrder: number
+    createdAt: Date
+    _count: HostedFolderCountAggregateOutputType | null
+    _avg: HostedFolderAvgAggregateOutputType | null
+    _sum: HostedFolderSumAggregateOutputType | null
+    _min: HostedFolderMinAggregateOutputType | null
+    _max: HostedFolderMaxAggregateOutputType | null
+  }
+
+  type GetHostedFolderGroupByPayload<T extends HostedFolderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HostedFolderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HostedFolderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HostedFolderGroupByOutputType[P]>
+            : GetScalarType<T[P], HostedFolderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HostedFolderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+    children?: boolean | HostedFolder$childrenArgs<ExtArgs>
+    assets?: boolean | HostedFolder$assetsArgs<ExtArgs>
+    _count?: boolean | HostedFolderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedFolder"]>
+
+  export type HostedFolderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedFolder"]>
+
+  export type HostedFolderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["hostedFolder"]>
+
+  export type HostedFolderSelectScalar = {
+    id?: boolean
+    name?: boolean
+    parentId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }
+
+  export type HostedFolderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "parentId" | "sortOrder" | "createdAt", ExtArgs["result"]["hostedFolder"]>
+  export type HostedFolderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+    children?: boolean | HostedFolder$childrenArgs<ExtArgs>
+    assets?: boolean | HostedFolder$assetsArgs<ExtArgs>
+    _count?: boolean | HostedFolderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type HostedFolderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+  }
+  export type HostedFolderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | HostedFolder$parentArgs<ExtArgs>
+  }
+
+  export type $HostedFolderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HostedFolder"
+    objects: {
+      parent: Prisma.$HostedFolderPayload<ExtArgs> | null
+      children: Prisma.$HostedFolderPayload<ExtArgs>[]
+      assets: Prisma.$HostedAssetPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      parentId: string | null
+      sortOrder: number
+      createdAt: Date
+    }, ExtArgs["result"]["hostedFolder"]>
+    composites: {}
+  }
+
+  type HostedFolderGetPayload<S extends boolean | null | undefined | HostedFolderDefaultArgs> = $Result.GetResult<Prisma.$HostedFolderPayload, S>
+
+  type HostedFolderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HostedFolderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HostedFolderCountAggregateInputType | true
+    }
+
+  export interface HostedFolderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HostedFolder'], meta: { name: 'HostedFolder' } }
+    /**
+     * Find zero or one HostedFolder that matches the filter.
+     * @param {HostedFolderFindUniqueArgs} args - Arguments to find a HostedFolder
+     * @example
+     * // Get one HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HostedFolderFindUniqueArgs>(args: SelectSubset<T, HostedFolderFindUniqueArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HostedFolder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HostedFolderFindUniqueOrThrowArgs} args - Arguments to find a HostedFolder
+     * @example
+     * // Get one HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HostedFolderFindUniqueOrThrowArgs>(args: SelectSubset<T, HostedFolderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HostedFolder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderFindFirstArgs} args - Arguments to find a HostedFolder
+     * @example
+     * // Get one HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HostedFolderFindFirstArgs>(args?: SelectSubset<T, HostedFolderFindFirstArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HostedFolder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderFindFirstOrThrowArgs} args - Arguments to find a HostedFolder
+     * @example
+     * // Get one HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HostedFolderFindFirstOrThrowArgs>(args?: SelectSubset<T, HostedFolderFindFirstOrThrowArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HostedFolders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HostedFolders
+     * const hostedFolders = await prisma.hostedFolder.findMany()
+     * 
+     * // Get first 10 HostedFolders
+     * const hostedFolders = await prisma.hostedFolder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const hostedFolderWithIdOnly = await prisma.hostedFolder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HostedFolderFindManyArgs>(args?: SelectSubset<T, HostedFolderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HostedFolder.
+     * @param {HostedFolderCreateArgs} args - Arguments to create a HostedFolder.
+     * @example
+     * // Create one HostedFolder
+     * const HostedFolder = await prisma.hostedFolder.create({
+     *   data: {
+     *     // ... data to create a HostedFolder
+     *   }
+     * })
+     * 
+     */
+    create<T extends HostedFolderCreateArgs>(args: SelectSubset<T, HostedFolderCreateArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HostedFolders.
+     * @param {HostedFolderCreateManyArgs} args - Arguments to create many HostedFolders.
+     * @example
+     * // Create many HostedFolders
+     * const hostedFolder = await prisma.hostedFolder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HostedFolderCreateManyArgs>(args?: SelectSubset<T, HostedFolderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HostedFolders and returns the data saved in the database.
+     * @param {HostedFolderCreateManyAndReturnArgs} args - Arguments to create many HostedFolders.
+     * @example
+     * // Create many HostedFolders
+     * const hostedFolder = await prisma.hostedFolder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HostedFolders and only return the `id`
+     * const hostedFolderWithIdOnly = await prisma.hostedFolder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HostedFolderCreateManyAndReturnArgs>(args?: SelectSubset<T, HostedFolderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HostedFolder.
+     * @param {HostedFolderDeleteArgs} args - Arguments to delete one HostedFolder.
+     * @example
+     * // Delete one HostedFolder
+     * const HostedFolder = await prisma.hostedFolder.delete({
+     *   where: {
+     *     // ... filter to delete one HostedFolder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HostedFolderDeleteArgs>(args: SelectSubset<T, HostedFolderDeleteArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HostedFolder.
+     * @param {HostedFolderUpdateArgs} args - Arguments to update one HostedFolder.
+     * @example
+     * // Update one HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HostedFolderUpdateArgs>(args: SelectSubset<T, HostedFolderUpdateArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HostedFolders.
+     * @param {HostedFolderDeleteManyArgs} args - Arguments to filter HostedFolders to delete.
+     * @example
+     * // Delete a few HostedFolders
+     * const { count } = await prisma.hostedFolder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HostedFolderDeleteManyArgs>(args?: SelectSubset<T, HostedFolderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HostedFolders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HostedFolders
+     * const hostedFolder = await prisma.hostedFolder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HostedFolderUpdateManyArgs>(args: SelectSubset<T, HostedFolderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HostedFolders and returns the data updated in the database.
+     * @param {HostedFolderUpdateManyAndReturnArgs} args - Arguments to update many HostedFolders.
+     * @example
+     * // Update many HostedFolders
+     * const hostedFolder = await prisma.hostedFolder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HostedFolders and only return the `id`
+     * const hostedFolderWithIdOnly = await prisma.hostedFolder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HostedFolderUpdateManyAndReturnArgs>(args: SelectSubset<T, HostedFolderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HostedFolder.
+     * @param {HostedFolderUpsertArgs} args - Arguments to update or create a HostedFolder.
+     * @example
+     * // Update or create a HostedFolder
+     * const hostedFolder = await prisma.hostedFolder.upsert({
+     *   create: {
+     *     // ... data to create a HostedFolder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HostedFolder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HostedFolderUpsertArgs>(args: SelectSubset<T, HostedFolderUpsertArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HostedFolders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderCountArgs} args - Arguments to filter HostedFolders to count.
+     * @example
+     * // Count the number of HostedFolders
+     * const count = await prisma.hostedFolder.count({
+     *   where: {
+     *     // ... the filter for the HostedFolders we want to count
+     *   }
+     * })
+    **/
+    count<T extends HostedFolderCountArgs>(
+      args?: Subset<T, HostedFolderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HostedFolderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HostedFolder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HostedFolderAggregateArgs>(args: Subset<T, HostedFolderAggregateArgs>): Prisma.PrismaPromise<GetHostedFolderAggregateType<T>>
+
+    /**
+     * Group by HostedFolder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HostedFolderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HostedFolderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HostedFolderGroupByArgs['orderBy'] }
+        : { orderBy?: HostedFolderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HostedFolderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHostedFolderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HostedFolder model
+   */
+  readonly fields: HostedFolderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HostedFolder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HostedFolderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    parent<T extends HostedFolder$parentArgs<ExtArgs> = {}>(args?: Subset<T, HostedFolder$parentArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends HostedFolder$childrenArgs<ExtArgs> = {}>(args?: Subset<T, HostedFolder$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    assets<T extends HostedFolder$assetsArgs<ExtArgs> = {}>(args?: Subset<T, HostedFolder$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HostedFolder model
+   */
+  interface HostedFolderFieldRefs {
+    readonly id: FieldRef<"HostedFolder", 'String'>
+    readonly name: FieldRef<"HostedFolder", 'String'>
+    readonly parentId: FieldRef<"HostedFolder", 'String'>
+    readonly sortOrder: FieldRef<"HostedFolder", 'Int'>
+    readonly createdAt: FieldRef<"HostedFolder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HostedFolder findUnique
+   */
+  export type HostedFolderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedFolder to fetch.
+     */
+    where: HostedFolderWhereUniqueInput
+  }
+
+  /**
+   * HostedFolder findUniqueOrThrow
+   */
+  export type HostedFolderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedFolder to fetch.
+     */
+    where: HostedFolderWhereUniqueInput
+  }
+
+  /**
+   * HostedFolder findFirst
+   */
+  export type HostedFolderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedFolder to fetch.
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedFolders to fetch.
+     */
+    orderBy?: HostedFolderOrderByWithRelationInput | HostedFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HostedFolders.
+     */
+    cursor?: HostedFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HostedFolders.
+     */
+    distinct?: HostedFolderScalarFieldEnum | HostedFolderScalarFieldEnum[]
+  }
+
+  /**
+   * HostedFolder findFirstOrThrow
+   */
+  export type HostedFolderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedFolder to fetch.
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedFolders to fetch.
+     */
+    orderBy?: HostedFolderOrderByWithRelationInput | HostedFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HostedFolders.
+     */
+    cursor?: HostedFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedFolders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HostedFolders.
+     */
+    distinct?: HostedFolderScalarFieldEnum | HostedFolderScalarFieldEnum[]
+  }
+
+  /**
+   * HostedFolder findMany
+   */
+  export type HostedFolderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter, which HostedFolders to fetch.
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HostedFolders to fetch.
+     */
+    orderBy?: HostedFolderOrderByWithRelationInput | HostedFolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HostedFolders.
+     */
+    cursor?: HostedFolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HostedFolders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HostedFolders.
+     */
+    skip?: number
+    distinct?: HostedFolderScalarFieldEnum | HostedFolderScalarFieldEnum[]
+  }
+
+  /**
+   * HostedFolder create
+   */
+  export type HostedFolderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HostedFolder.
+     */
+    data: XOR<HostedFolderCreateInput, HostedFolderUncheckedCreateInput>
+  }
+
+  /**
+   * HostedFolder createMany
+   */
+  export type HostedFolderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HostedFolders.
+     */
+    data: HostedFolderCreateManyInput | HostedFolderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HostedFolder createManyAndReturn
+   */
+  export type HostedFolderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * The data used to create many HostedFolders.
+     */
+    data: HostedFolderCreateManyInput | HostedFolderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HostedFolder update
+   */
+  export type HostedFolderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HostedFolder.
+     */
+    data: XOR<HostedFolderUpdateInput, HostedFolderUncheckedUpdateInput>
+    /**
+     * Choose, which HostedFolder to update.
+     */
+    where: HostedFolderWhereUniqueInput
+  }
+
+  /**
+   * HostedFolder updateMany
+   */
+  export type HostedFolderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HostedFolders.
+     */
+    data: XOR<HostedFolderUpdateManyMutationInput, HostedFolderUncheckedUpdateManyInput>
+    /**
+     * Filter which HostedFolders to update
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * Limit how many HostedFolders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HostedFolder updateManyAndReturn
+   */
+  export type HostedFolderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * The data used to update HostedFolders.
+     */
+    data: XOR<HostedFolderUpdateManyMutationInput, HostedFolderUncheckedUpdateManyInput>
+    /**
+     * Filter which HostedFolders to update
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * Limit how many HostedFolders to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HostedFolder upsert
+   */
+  export type HostedFolderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HostedFolder to update in case it exists.
+     */
+    where: HostedFolderWhereUniqueInput
+    /**
+     * In case the HostedFolder found by the `where` argument doesn't exist, create a new HostedFolder with this data.
+     */
+    create: XOR<HostedFolderCreateInput, HostedFolderUncheckedCreateInput>
+    /**
+     * In case the HostedFolder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HostedFolderUpdateInput, HostedFolderUncheckedUpdateInput>
+  }
+
+  /**
+   * HostedFolder delete
+   */
+  export type HostedFolderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    /**
+     * Filter which HostedFolder to delete.
+     */
+    where: HostedFolderWhereUniqueInput
+  }
+
+  /**
+   * HostedFolder deleteMany
+   */
+  export type HostedFolderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HostedFolders to delete
+     */
+    where?: HostedFolderWhereInput
+    /**
+     * Limit how many HostedFolders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HostedFolder.parent
+   */
+  export type HostedFolder$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    where?: HostedFolderWhereInput
+  }
+
+  /**
+   * HostedFolder.children
+   */
+  export type HostedFolder$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    where?: HostedFolderWhereInput
+    orderBy?: HostedFolderOrderByWithRelationInput | HostedFolderOrderByWithRelationInput[]
+    cursor?: HostedFolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HostedFolderScalarFieldEnum | HostedFolderScalarFieldEnum[]
+  }
+
+  /**
+   * HostedFolder.assets
+   */
+  export type HostedFolder$assetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
+    orderBy?: HostedAssetOrderByWithRelationInput | HostedAssetOrderByWithRelationInput[]
+    cursor?: HostedAssetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
+  }
+
+  /**
+   * HostedFolder without action
+   */
+  export type HostedFolderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model HostedAsset
    */
 
@@ -51265,6 +52565,7 @@ export namespace Prisma {
     label: string | null
     originalName: string | null
     source: $Enums.HostedAssetSource | null
+    folderId: string | null
     uploadedById: string | null
     createdAt: Date | null
   }
@@ -51277,6 +52578,7 @@ export namespace Prisma {
     label: string | null
     originalName: string | null
     source: $Enums.HostedAssetSource | null
+    folderId: string | null
     uploadedById: string | null
     createdAt: Date | null
   }
@@ -51289,6 +52591,7 @@ export namespace Prisma {
     label: number
     originalName: number
     source: number
+    folderId: number
     uploadedById: number
     createdAt: number
     _all: number
@@ -51311,6 +52614,7 @@ export namespace Prisma {
     label?: true
     originalName?: true
     source?: true
+    folderId?: true
     uploadedById?: true
     createdAt?: true
   }
@@ -51323,6 +52627,7 @@ export namespace Prisma {
     label?: true
     originalName?: true
     source?: true
+    folderId?: true
     uploadedById?: true
     createdAt?: true
   }
@@ -51335,6 +52640,7 @@ export namespace Prisma {
     label?: true
     originalName?: true
     source?: true
+    folderId?: true
     uploadedById?: true
     createdAt?: true
     _all?: true
@@ -51434,6 +52740,7 @@ export namespace Prisma {
     label: string | null
     originalName: string | null
     source: $Enums.HostedAssetSource
+    folderId: string | null
     uploadedById: string
     createdAt: Date
     _count: HostedAssetCountAggregateOutputType | null
@@ -51465,8 +52772,10 @@ export namespace Prisma {
     label?: boolean
     originalName?: boolean
     source?: boolean
+    folderId?: boolean
     uploadedById?: boolean
     createdAt?: boolean
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["hostedAsset"]>
 
@@ -51478,8 +52787,10 @@ export namespace Prisma {
     label?: boolean
     originalName?: boolean
     source?: boolean
+    folderId?: boolean
     uploadedById?: boolean
     createdAt?: boolean
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["hostedAsset"]>
 
@@ -51491,8 +52802,10 @@ export namespace Prisma {
     label?: boolean
     originalName?: boolean
     source?: boolean
+    folderId?: boolean
     uploadedById?: boolean
     createdAt?: boolean
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["hostedAsset"]>
 
@@ -51504,24 +52817,29 @@ export namespace Prisma {
     label?: boolean
     originalName?: boolean
     source?: boolean
+    folderId?: boolean
     uploadedById?: boolean
     createdAt?: boolean
   }
 
-  export type HostedAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "mimeType" | "byteSize" | "label" | "originalName" | "source" | "uploadedById" | "createdAt", ExtArgs["result"]["hostedAsset"]>
+  export type HostedAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "mimeType" | "byteSize" | "label" | "originalName" | "source" | "folderId" | "uploadedById" | "createdAt", ExtArgs["result"]["hostedAsset"]>
   export type HostedAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type HostedAssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type HostedAssetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $HostedAssetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "HostedAsset"
     objects: {
+      folder: Prisma.$HostedFolderPayload<ExtArgs> | null
       uploadedBy: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -51532,6 +52850,7 @@ export namespace Prisma {
       label: string | null
       originalName: string | null
       source: $Enums.HostedAssetSource
+      folderId: string | null
       uploadedById: string
       createdAt: Date
     }, ExtArgs["result"]["hostedAsset"]>
@@ -51928,6 +53247,7 @@ export namespace Prisma {
    */
   export interface Prisma__HostedAssetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    folder<T extends HostedAsset$folderArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$folderArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     uploadedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -51965,6 +53285,7 @@ export namespace Prisma {
     readonly label: FieldRef<"HostedAsset", 'String'>
     readonly originalName: FieldRef<"HostedAsset", 'String'>
     readonly source: FieldRef<"HostedAsset", 'HostedAssetSource'>
+    readonly folderId: FieldRef<"HostedAsset", 'String'>
     readonly uploadedById: FieldRef<"HostedAsset", 'String'>
     readonly createdAt: FieldRef<"HostedAsset", 'DateTime'>
   }
@@ -52360,6 +53681,25 @@ export namespace Prisma {
      * Limit how many HostedAssets to delete.
      */
     limit?: number
+  }
+
+  /**
+   * HostedAsset.folder
+   */
+  export type HostedAsset$folderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedFolder
+     */
+    select?: HostedFolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedFolder
+     */
+    omit?: HostedFolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedFolderInclude<ExtArgs> | null
+    where?: HostedFolderWhereInput
   }
 
   /**
@@ -53003,6 +54343,17 @@ export namespace Prisma {
   export type PatronAttachmentRequestScalarFieldEnum = (typeof PatronAttachmentRequestScalarFieldEnum)[keyof typeof PatronAttachmentRequestScalarFieldEnum]
 
 
+  export const HostedFolderScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    parentId: 'parentId',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt'
+  };
+
+  export type HostedFolderScalarFieldEnum = (typeof HostedFolderScalarFieldEnum)[keyof typeof HostedFolderScalarFieldEnum]
+
+
   export const HostedAssetScalarFieldEnum: {
     id: 'id',
     storageKey: 'storageKey',
@@ -53011,6 +54362,7 @@ export namespace Prisma {
     label: 'label',
     originalName: 'originalName',
     source: 'source',
+    folderId: 'folderId',
     uploadedById: 'uploadedById',
     createdAt: 'createdAt'
   };
@@ -57069,6 +58421,69 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"PatronAttachmentRequest"> | Date | string | null
   }
 
+  export type HostedFolderWhereInput = {
+    AND?: HostedFolderWhereInput | HostedFolderWhereInput[]
+    OR?: HostedFolderWhereInput[]
+    NOT?: HostedFolderWhereInput | HostedFolderWhereInput[]
+    id?: StringFilter<"HostedFolder"> | string
+    name?: StringFilter<"HostedFolder"> | string
+    parentId?: StringNullableFilter<"HostedFolder"> | string | null
+    sortOrder?: IntFilter<"HostedFolder"> | number
+    createdAt?: DateTimeFilter<"HostedFolder"> | Date | string
+    parent?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
+    children?: HostedFolderListRelationFilter
+    assets?: HostedAssetListRelationFilter
+  }
+
+  export type HostedFolderOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    parent?: HostedFolderOrderByWithRelationInput
+    children?: HostedFolderOrderByRelationAggregateInput
+    assets?: HostedAssetOrderByRelationAggregateInput
+  }
+
+  export type HostedFolderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HostedFolderWhereInput | HostedFolderWhereInput[]
+    OR?: HostedFolderWhereInput[]
+    NOT?: HostedFolderWhereInput | HostedFolderWhereInput[]
+    name?: StringFilter<"HostedFolder"> | string
+    parentId?: StringNullableFilter<"HostedFolder"> | string | null
+    sortOrder?: IntFilter<"HostedFolder"> | number
+    createdAt?: DateTimeFilter<"HostedFolder"> | Date | string
+    parent?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
+    children?: HostedFolderListRelationFilter
+    assets?: HostedAssetListRelationFilter
+  }, "id">
+
+  export type HostedFolderOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    _count?: HostedFolderCountOrderByAggregateInput
+    _avg?: HostedFolderAvgOrderByAggregateInput
+    _max?: HostedFolderMaxOrderByAggregateInput
+    _min?: HostedFolderMinOrderByAggregateInput
+    _sum?: HostedFolderSumOrderByAggregateInput
+  }
+
+  export type HostedFolderScalarWhereWithAggregatesInput = {
+    AND?: HostedFolderScalarWhereWithAggregatesInput | HostedFolderScalarWhereWithAggregatesInput[]
+    OR?: HostedFolderScalarWhereWithAggregatesInput[]
+    NOT?: HostedFolderScalarWhereWithAggregatesInput | HostedFolderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HostedFolder"> | string
+    name?: StringWithAggregatesFilter<"HostedFolder"> | string
+    parentId?: StringNullableWithAggregatesFilter<"HostedFolder"> | string | null
+    sortOrder?: IntWithAggregatesFilter<"HostedFolder"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"HostedFolder"> | Date | string
+  }
+
   export type HostedAssetWhereInput = {
     AND?: HostedAssetWhereInput | HostedAssetWhereInput[]
     OR?: HostedAssetWhereInput[]
@@ -57080,8 +58495,10 @@ export namespace Prisma {
     label?: StringNullableFilter<"HostedAsset"> | string | null
     originalName?: StringNullableFilter<"HostedAsset"> | string | null
     source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    folderId?: StringNullableFilter<"HostedAsset"> | string | null
     uploadedById?: StringFilter<"HostedAsset"> | string
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
+    folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
@@ -57093,8 +58510,10 @@ export namespace Prisma {
     label?: SortOrderInput | SortOrder
     originalName?: SortOrderInput | SortOrder
     source?: SortOrder
+    folderId?: SortOrderInput | SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
+    folder?: HostedFolderOrderByWithRelationInput
     uploadedBy?: UserOrderByWithRelationInput
   }
 
@@ -57109,8 +58528,10 @@ export namespace Prisma {
     label?: StringNullableFilter<"HostedAsset"> | string | null
     originalName?: StringNullableFilter<"HostedAsset"> | string | null
     source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    folderId?: StringNullableFilter<"HostedAsset"> | string | null
     uploadedById?: StringFilter<"HostedAsset"> | string
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
+    folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id">
 
@@ -57122,6 +58543,7 @@ export namespace Prisma {
     label?: SortOrderInput | SortOrder
     originalName?: SortOrderInput | SortOrder
     source?: SortOrder
+    folderId?: SortOrderInput | SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
     _count?: HostedAssetCountOrderByAggregateInput
@@ -57142,6 +58564,7 @@ export namespace Prisma {
     label?: StringNullableWithAggregatesFilter<"HostedAsset"> | string | null
     originalName?: StringNullableWithAggregatesFilter<"HostedAsset"> | string | null
     source?: EnumHostedAssetSourceWithAggregatesFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    folderId?: StringNullableWithAggregatesFilter<"HostedAsset"> | string | null
     uploadedById?: StringWithAggregatesFilter<"HostedAsset"> | string
     createdAt?: DateTimeWithAggregatesFilter<"HostedAsset"> | Date | string
   }
@@ -60872,6 +62295,69 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type HostedFolderCreateInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    parent?: HostedFolderCreateNestedOneWithoutChildrenInput
+    children?: HostedFolderCreateNestedManyWithoutParentInput
+    assets?: HostedAssetCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderUncheckedCreateInput = {
+    id?: string
+    name: string
+    parentId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    children?: HostedFolderUncheckedCreateNestedManyWithoutParentInput
+    assets?: HostedAssetUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: HostedFolderUpdateOneWithoutChildrenNestedInput
+    children?: HostedFolderUpdateManyWithoutParentNestedInput
+    assets?: HostedAssetUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: HostedFolderUncheckedUpdateManyWithoutParentNestedInput
+    assets?: HostedAssetUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderCreateManyInput = {
+    id?: string
+    name: string
+    parentId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type HostedFolderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedFolderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type HostedAssetCreateInput = {
     id?: string
     storageKey: string
@@ -60881,6 +62367,7 @@ export namespace Prisma {
     originalName?: string | null
     source: $Enums.HostedAssetSource
     createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
   }
 
@@ -60892,6 +62379,7 @@ export namespace Prisma {
     label?: string | null
     originalName?: string | null
     source: $Enums.HostedAssetSource
+    folderId?: string | null
     uploadedById: string
     createdAt?: Date | string
   }
@@ -60905,6 +62393,7 @@ export namespace Prisma {
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
   }
 
@@ -60916,6 +62405,7 @@ export namespace Prisma {
     label?: NullableStringFieldUpdateOperationsInput | string | null
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60928,6 +62418,7 @@ export namespace Prisma {
     label?: string | null
     originalName?: string | null
     source: $Enums.HostedAssetSource
+    folderId?: string | null
     uploadedById: string
     createdAt?: Date | string
   }
@@ -60951,6 +62442,7 @@ export namespace Prisma {
     label?: NullableStringFieldUpdateOperationsInput | string | null
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -63832,6 +65324,53 @@ export namespace Prisma {
     resolvedAt?: SortOrder
   }
 
+  export type HostedFolderNullableScalarRelationFilter = {
+    is?: HostedFolderWhereInput | null
+    isNot?: HostedFolderWhereInput | null
+  }
+
+  export type HostedFolderListRelationFilter = {
+    every?: HostedFolderWhereInput
+    some?: HostedFolderWhereInput
+    none?: HostedFolderWhereInput
+  }
+
+  export type HostedFolderOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type HostedFolderCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedFolderAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type HostedFolderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedFolderMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    parentId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HostedFolderSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
   export type EnumHostedAssetSourceFilter<$PrismaModel = never> = {
     equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
     in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
@@ -63847,6 +65386,7 @@ export namespace Prisma {
     label?: SortOrder
     originalName?: SortOrder
     source?: SortOrder
+    folderId?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
   }
@@ -63863,6 +65403,7 @@ export namespace Prisma {
     label?: SortOrder
     originalName?: SortOrder
     source?: SortOrder
+    folderId?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
   }
@@ -63875,6 +65416,7 @@ export namespace Prisma {
     label?: SortOrder
     originalName?: SortOrder
     source?: SortOrder
+    folderId?: SortOrder
     uploadedById?: SortOrder
     createdAt?: SortOrder
   }
@@ -68727,6 +70269,112 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPatronAttachmentResolvedInput, UserUpdateWithoutPatronAttachmentResolvedInput>, UserUncheckedUpdateWithoutPatronAttachmentResolvedInput>
   }
 
+  export type HostedFolderCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<HostedFolderCreateWithoutChildrenInput, HostedFolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutChildrenInput
+    connect?: HostedFolderWhereUniqueInput
+  }
+
+  export type HostedFolderCreateNestedManyWithoutParentInput = {
+    create?: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput> | HostedFolderCreateWithoutParentInput[] | HostedFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutParentInput | HostedFolderCreateOrConnectWithoutParentInput[]
+    createMany?: HostedFolderCreateManyParentInputEnvelope
+    connect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+  }
+
+  export type HostedAssetCreateNestedManyWithoutFolderInput = {
+    create?: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput> | HostedAssetCreateWithoutFolderInput[] | HostedAssetUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutFolderInput | HostedAssetCreateOrConnectWithoutFolderInput[]
+    createMany?: HostedAssetCreateManyFolderInputEnvelope
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+  }
+
+  export type HostedFolderUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput> | HostedFolderCreateWithoutParentInput[] | HostedFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutParentInput | HostedFolderCreateOrConnectWithoutParentInput[]
+    createMany?: HostedFolderCreateManyParentInputEnvelope
+    connect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+  }
+
+  export type HostedAssetUncheckedCreateNestedManyWithoutFolderInput = {
+    create?: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput> | HostedAssetCreateWithoutFolderInput[] | HostedAssetUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutFolderInput | HostedAssetCreateOrConnectWithoutFolderInput[]
+    createMany?: HostedAssetCreateManyFolderInputEnvelope
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+  }
+
+  export type HostedFolderUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<HostedFolderCreateWithoutChildrenInput, HostedFolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutChildrenInput
+    upsert?: HostedFolderUpsertWithoutChildrenInput
+    disconnect?: HostedFolderWhereInput | boolean
+    delete?: HostedFolderWhereInput | boolean
+    connect?: HostedFolderWhereUniqueInput
+    update?: XOR<XOR<HostedFolderUpdateToOneWithWhereWithoutChildrenInput, HostedFolderUpdateWithoutChildrenInput>, HostedFolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type HostedFolderUpdateManyWithoutParentNestedInput = {
+    create?: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput> | HostedFolderCreateWithoutParentInput[] | HostedFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutParentInput | HostedFolderCreateOrConnectWithoutParentInput[]
+    upsert?: HostedFolderUpsertWithWhereUniqueWithoutParentInput | HostedFolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: HostedFolderCreateManyParentInputEnvelope
+    set?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    disconnect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    delete?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    connect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    update?: HostedFolderUpdateWithWhereUniqueWithoutParentInput | HostedFolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: HostedFolderUpdateManyWithWhereWithoutParentInput | HostedFolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: HostedFolderScalarWhereInput | HostedFolderScalarWhereInput[]
+  }
+
+  export type HostedAssetUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput> | HostedAssetCreateWithoutFolderInput[] | HostedAssetUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutFolderInput | HostedAssetCreateOrConnectWithoutFolderInput[]
+    upsert?: HostedAssetUpsertWithWhereUniqueWithoutFolderInput | HostedAssetUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: HostedAssetCreateManyFolderInputEnvelope
+    set?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    disconnect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    delete?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    update?: HostedAssetUpdateWithWhereUniqueWithoutFolderInput | HostedAssetUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: HostedAssetUpdateManyWithWhereWithoutFolderInput | HostedAssetUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
+  }
+
+  export type HostedFolderUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput> | HostedFolderCreateWithoutParentInput[] | HostedFolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutParentInput | HostedFolderCreateOrConnectWithoutParentInput[]
+    upsert?: HostedFolderUpsertWithWhereUniqueWithoutParentInput | HostedFolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: HostedFolderCreateManyParentInputEnvelope
+    set?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    disconnect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    delete?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    connect?: HostedFolderWhereUniqueInput | HostedFolderWhereUniqueInput[]
+    update?: HostedFolderUpdateWithWhereUniqueWithoutParentInput | HostedFolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: HostedFolderUpdateManyWithWhereWithoutParentInput | HostedFolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: HostedFolderScalarWhereInput | HostedFolderScalarWhereInput[]
+  }
+
+  export type HostedAssetUncheckedUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput> | HostedAssetCreateWithoutFolderInput[] | HostedAssetUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutFolderInput | HostedAssetCreateOrConnectWithoutFolderInput[]
+    upsert?: HostedAssetUpsertWithWhereUniqueWithoutFolderInput | HostedAssetUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: HostedAssetCreateManyFolderInputEnvelope
+    set?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    disconnect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    delete?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+    update?: HostedAssetUpdateWithWhereUniqueWithoutFolderInput | HostedAssetUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: HostedAssetUpdateManyWithWhereWithoutFolderInput | HostedAssetUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
+  }
+
+  export type HostedFolderCreateNestedOneWithoutAssetsInput = {
+    create?: XOR<HostedFolderCreateWithoutAssetsInput, HostedFolderUncheckedCreateWithoutAssetsInput>
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutAssetsInput
+    connect?: HostedFolderWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutHostedAssetsUploadedInput = {
     create?: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
     connectOrCreate?: UserCreateOrConnectWithoutHostedAssetsUploadedInput
@@ -68735,6 +70383,16 @@ export namespace Prisma {
 
   export type EnumHostedAssetSourceFieldUpdateOperationsInput = {
     set?: $Enums.HostedAssetSource
+  }
+
+  export type HostedFolderUpdateOneWithoutAssetsNestedInput = {
+    create?: XOR<HostedFolderCreateWithoutAssetsInput, HostedFolderUncheckedCreateWithoutAssetsInput>
+    connectOrCreate?: HostedFolderCreateOrConnectWithoutAssetsInput
+    upsert?: HostedFolderUpsertWithoutAssetsInput
+    disconnect?: HostedFolderWhereInput | boolean
+    delete?: HostedFolderWhereInput | boolean
+    connect?: HostedFolderWhereUniqueInput
+    update?: XOR<XOR<HostedFolderUpdateToOneWithWhereWithoutAssetsInput, HostedFolderUpdateWithoutAssetsInput>, HostedFolderUncheckedUpdateWithoutAssetsInput>
   }
 
   export type UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput = {
@@ -71256,6 +72914,7 @@ export namespace Prisma {
     originalName?: string | null
     source: $Enums.HostedAssetSource
     createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
   }
 
   export type HostedAssetUncheckedCreateWithoutUploadedByInput = {
@@ -71266,6 +72925,7 @@ export namespace Prisma {
     label?: string | null
     originalName?: string | null
     source: $Enums.HostedAssetSource
+    folderId?: string | null
     createdAt?: Date | string
   }
 
@@ -72349,6 +74009,7 @@ export namespace Prisma {
     label?: StringNullableFilter<"HostedAsset"> | string | null
     originalName?: StringNullableFilter<"HostedAsset"> | string | null
     source?: EnumHostedAssetSourceFilter<"HostedAsset"> | $Enums.HostedAssetSource
+    folderId?: StringNullableFilter<"HostedAsset"> | string | null
     uploadedById?: StringFilter<"HostedAsset"> | string
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
   }
@@ -88594,6 +90255,186 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   }
 
+  export type HostedFolderCreateWithoutChildrenInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    parent?: HostedFolderCreateNestedOneWithoutChildrenInput
+    assets?: HostedAssetCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    name: string
+    parentId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    assets?: HostedAssetUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderCreateOrConnectWithoutChildrenInput = {
+    where: HostedFolderWhereUniqueInput
+    create: XOR<HostedFolderCreateWithoutChildrenInput, HostedFolderUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type HostedFolderCreateWithoutParentInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    children?: HostedFolderCreateNestedManyWithoutParentInput
+    assets?: HostedAssetCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderUncheckedCreateWithoutParentInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    children?: HostedFolderUncheckedCreateNestedManyWithoutParentInput
+    assets?: HostedAssetUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type HostedFolderCreateOrConnectWithoutParentInput = {
+    where: HostedFolderWhereUniqueInput
+    create: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type HostedFolderCreateManyParentInputEnvelope = {
+    data: HostedFolderCreateManyParentInput | HostedFolderCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HostedAssetCreateWithoutFolderInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+  }
+
+  export type HostedAssetUncheckedCreateWithoutFolderInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    uploadedById: string
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetCreateOrConnectWithoutFolderInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput>
+  }
+
+  export type HostedAssetCreateManyFolderInputEnvelope = {
+    data: HostedAssetCreateManyFolderInput | HostedAssetCreateManyFolderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HostedFolderUpsertWithoutChildrenInput = {
+    update: XOR<HostedFolderUpdateWithoutChildrenInput, HostedFolderUncheckedUpdateWithoutChildrenInput>
+    create: XOR<HostedFolderCreateWithoutChildrenInput, HostedFolderUncheckedCreateWithoutChildrenInput>
+    where?: HostedFolderWhereInput
+  }
+
+  export type HostedFolderUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: HostedFolderWhereInput
+    data: XOR<HostedFolderUpdateWithoutChildrenInput, HostedFolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type HostedFolderUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: HostedFolderUpdateOneWithoutChildrenNestedInput
+    assets?: HostedAssetUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assets?: HostedAssetUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderUpsertWithWhereUniqueWithoutParentInput = {
+    where: HostedFolderWhereUniqueInput
+    update: XOR<HostedFolderUpdateWithoutParentInput, HostedFolderUncheckedUpdateWithoutParentInput>
+    create: XOR<HostedFolderCreateWithoutParentInput, HostedFolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type HostedFolderUpdateWithWhereUniqueWithoutParentInput = {
+    where: HostedFolderWhereUniqueInput
+    data: XOR<HostedFolderUpdateWithoutParentInput, HostedFolderUncheckedUpdateWithoutParentInput>
+  }
+
+  export type HostedFolderUpdateManyWithWhereWithoutParentInput = {
+    where: HostedFolderScalarWhereInput
+    data: XOR<HostedFolderUpdateManyMutationInput, HostedFolderUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type HostedFolderScalarWhereInput = {
+    AND?: HostedFolderScalarWhereInput | HostedFolderScalarWhereInput[]
+    OR?: HostedFolderScalarWhereInput[]
+    NOT?: HostedFolderScalarWhereInput | HostedFolderScalarWhereInput[]
+    id?: StringFilter<"HostedFolder"> | string
+    name?: StringFilter<"HostedFolder"> | string
+    parentId?: StringNullableFilter<"HostedFolder"> | string | null
+    sortOrder?: IntFilter<"HostedFolder"> | number
+    createdAt?: DateTimeFilter<"HostedFolder"> | Date | string
+  }
+
+  export type HostedAssetUpsertWithWhereUniqueWithoutFolderInput = {
+    where: HostedAssetWhereUniqueInput
+    update: XOR<HostedAssetUpdateWithoutFolderInput, HostedAssetUncheckedUpdateWithoutFolderInput>
+    create: XOR<HostedAssetCreateWithoutFolderInput, HostedAssetUncheckedCreateWithoutFolderInput>
+  }
+
+  export type HostedAssetUpdateWithWhereUniqueWithoutFolderInput = {
+    where: HostedAssetWhereUniqueInput
+    data: XOR<HostedAssetUpdateWithoutFolderInput, HostedAssetUncheckedUpdateWithoutFolderInput>
+  }
+
+  export type HostedAssetUpdateManyWithWhereWithoutFolderInput = {
+    where: HostedAssetScalarWhereInput
+    data: XOR<HostedAssetUpdateManyMutationInput, HostedAssetUncheckedUpdateManyWithoutFolderInput>
+  }
+
+  export type HostedFolderCreateWithoutAssetsInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+    parent?: HostedFolderCreateNestedOneWithoutChildrenInput
+    children?: HostedFolderCreateNestedManyWithoutParentInput
+  }
+
+  export type HostedFolderUncheckedCreateWithoutAssetsInput = {
+    id?: string
+    name: string
+    parentId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    children?: HostedFolderUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type HostedFolderCreateOrConnectWithoutAssetsInput = {
+    where: HostedFolderWhereUniqueInput
+    create: XOR<HostedFolderCreateWithoutAssetsInput, HostedFolderUncheckedCreateWithoutAssetsInput>
+  }
+
   export type UserCreateWithoutHostedAssetsUploadedInput = {
     id?: string
     loginUsername?: string | null
@@ -88707,6 +90548,35 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+  }
+
+  export type HostedFolderUpsertWithoutAssetsInput = {
+    update: XOR<HostedFolderUpdateWithoutAssetsInput, HostedFolderUncheckedUpdateWithoutAssetsInput>
+    create: XOR<HostedFolderCreateWithoutAssetsInput, HostedFolderUncheckedCreateWithoutAssetsInput>
+    where?: HostedFolderWhereInput
+  }
+
+  export type HostedFolderUpdateToOneWithWhereWithoutAssetsInput = {
+    where?: HostedFolderWhereInput
+    data: XOR<HostedFolderUpdateWithoutAssetsInput, HostedFolderUncheckedUpdateWithoutAssetsInput>
+  }
+
+  export type HostedFolderUpdateWithoutAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: HostedFolderUpdateOneWithoutChildrenNestedInput
+    children?: HostedFolderUpdateManyWithoutParentNestedInput
+  }
+
+  export type HostedFolderUncheckedUpdateWithoutAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: HostedFolderUncheckedUpdateManyWithoutParentNestedInput
   }
 
   export type UserUpsertWithoutHostedAssetsUploadedInput = {
@@ -89417,6 +91287,7 @@ export namespace Prisma {
     label?: string | null
     originalName?: string | null
     source: $Enums.HostedAssetSource
+    folderId?: string | null
     createdAt?: Date | string
   }
 
@@ -91282,6 +93153,7 @@ export namespace Prisma {
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutUploadedByInput = {
@@ -91292,6 +93164,7 @@ export namespace Prisma {
     label?: NullableStringFieldUpdateOperationsInput | string | null
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -91303,6 +93176,7 @@ export namespace Prisma {
     label?: NullableStringFieldUpdateOperationsInput | string | null
     originalName?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -94010,6 +95884,86 @@ export namespace Prisma {
     resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type HostedFolderCreateManyParentInput = {
+    id?: string
+    name: string
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetCreateManyFolderInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    uploadedById: string
+    createdAt?: Date | string
+  }
+
+  export type HostedFolderUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: HostedFolderUpdateManyWithoutParentNestedInput
+    assets?: HostedAssetUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: HostedFolderUncheckedUpdateManyWithoutParentNestedInput
+    assets?: HostedAssetUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type HostedFolderUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUpdateWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HostedAssetUncheckedUpdateManyWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

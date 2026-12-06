@@ -1017,6 +1017,19 @@ model PatronAttachmentRequest {
   @@index([portalInviteId])
 }
 
+model HostedFolder {
+  id        String         @id @default(cuid())
+  name      String
+  parentId  String?
+  parent    HostedFolder?  @relation("HostedFolderTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  HostedFolder[] @relation("HostedFolderTree")
+  assets    HostedAsset[]
+  sortOrder Int            @default(0)
+  createdAt DateTime       @default(now())
+
+  @@index([parentId])
+}
+
 model HostedAsset {
   id             String            @id @default(cuid())
   storageKey     String
@@ -1025,10 +1038,13 @@ model HostedAsset {
   label          String?
   originalName   String?
   source         HostedAssetSource
+  folderId       String?
+  folder         HostedFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
   uploadedById   String
   uploadedBy     User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
   createdAt      DateTime          @default(now())
 
   @@index([uploadedById])
   @@index([createdAt])
+  @@index([folderId])
 }
