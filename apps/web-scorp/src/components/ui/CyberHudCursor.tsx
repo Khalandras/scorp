@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-const LERP = 0.22;
+const LERP = 0.42;
+const SNAP_PX = 0.1;
 const INTERACTIVE = 'a, button, [role="button"], input[type="submit"], input[type="button"]';
 
 function placeAt(el: HTMLElement, x: number, y: number) {
@@ -41,13 +42,21 @@ export function CyberHudCursor() {
     const tick = () => {
       pos.current.x += (target.current.x - pos.current.x) * LERP;
       pos.current.y += (target.current.y - pos.current.y) * LERP;
+      const dx = target.current.x - pos.current.x;
+      const dy = target.current.y - pos.current.y;
+      if (Math.hypot(dx, dy) < SNAP_PX) {
+        pos.current.x = target.current.x;
+        pos.current.y = target.current.y;
+      }
+      const x = pos.current.x;
+      const y = pos.current.y;
       const ring = ringRef.current;
       const dot = dotRef.current;
       if (dot) {
-        placeAt(dot, target.current.x, target.current.y);
+        placeAt(dot, x, y);
       }
       if (ring) {
-        placeAt(ring, pos.current.x, pos.current.y);
+        placeAt(ring, x, y);
         ring.dataset.hot = hovering.current ? "1" : "0";
       }
       raf.current = requestAnimationFrame(tick);

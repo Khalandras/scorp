@@ -6,8 +6,14 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const SEAL_SRC = "/brand/ledger-seal-gold-a.png";
 const DURATION_MS = LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs;
-/** Cadrage légende latine dans le cercle 1:1 (ajuster 1.04–1.36 si besoin). */
-export const MEDALLION_IMG_SCALE = 1.36;
+/** Mesure pixel PNG 1587×2245 (centre masse or). */
+export const SEAL_OBJECT_POSITION_X = 51.8;
+export const SEAL_OBJECT_POSITION_Y = 49.8;
+export const SEAL_OBJECT_POSITION = `${SEAL_OBJECT_POSITION_X}% ${SEAL_OBJECT_POSITION_Y}%`;
+/** Cadrage légende dans le cercle HUD (affiner 1.08–1.14). */
+export const MEDALLION_IMG_SCALE = 1.12;
+const MEDALLION_FILTER = "contrast(1.14) brightness(0.94) saturate(1.04)";
+const SHINE_MAX_OPACITY = 0.26;
 
 const ACT1_END = 550;
 const ACT2_END = 1350;
@@ -147,7 +153,7 @@ export function LedgerUnsealSeal({
         if (med) {
           med.style.opacity = String(t1);
           med.style.transform = `scale(${1.08 - 0.08 * t1})`;
-          med.style.filter = "contrast(1.1) brightness(1.06) saturate(1.12)";
+          med.style.filter = MEDALLION_FILTER;
           med.style.maskImage = EDGE_MASK;
           med.style.webkitMaskImage = EDGE_MASK;
         }
@@ -159,7 +165,7 @@ export function LedgerUnsealSeal({
         }
         if (shine) {
           const sweep = -120 + 240 * t1;
-          shine.style.opacity = "1";
+          shine.style.opacity = String(t1 * SHINE_MAX_OPACITY);
           shine.style.transform = `translateX(${sweep}%)`;
         }
         if (shock) {
@@ -171,20 +177,20 @@ export function LedgerUnsealSeal({
         }
       } else if (elapsed < ACT2_END) {
         const p2 = easeOut(clamp01((elapsed - ACT1_END) / (ACT2_END - ACT1_END)));
-        const glowA = 0.45 + 0.35 * p2;
-        const glowB = 0.35 + 0.45 * p2;
+        const glowA = 0.15 + 0.2 * p2;
+        const glowB = 0.12 + 0.16 * p2;
         if (med) {
           med.style.opacity = "1";
           med.style.transform = "scale(1)";
           med.style.filter = [
-            "contrast(1.1) brightness(1.06) saturate(1.12)",
-            `drop-shadow(0 0 ${14 + 18 * p2}px rgba(255, 174, 0, ${glowA}))`,
-            `drop-shadow(0 0 ${28 + 32 * p2}px rgba(196, 92, 38, ${glowB}))`,
+            MEDALLION_FILTER,
+            `drop-shadow(0 0 ${8 + 6 * p2}px rgba(255, 174, 0, ${glowA}))`,
+            `drop-shadow(0 0 ${14 + 8 * p2}px rgba(196, 92, 38, ${glowB}))`,
           ].join(" ");
         }
         if (hudOut) hudOut.style.transform = "rotate(0deg)";
         if (hudIn) hudIn.style.transform = "rotate(0deg)";
-        if (shine) shine.style.opacity = String(0.35 * (1 - p2));
+        if (shine) shine.style.opacity = String(SHINE_MAX_OPACITY * 0.4 * (1 - p2));
         if (shock) {
           shock.style.opacity = String(0.85 * (1 - p2));
           shock.style.transform = `scale(${1 + 1.1 * p2})`;
@@ -209,10 +215,10 @@ export function LedgerUnsealSeal({
         if (med) {
           med.style.opacity = String(1 - p3 * 0.15);
           med.style.transform = "scale(1)";
-          med.style.filter = [
-            "contrast(1.1) brightness(1.06) saturate(1.12)",
-            `drop-shadow(0 0 ${32 - 12 * p3}px rgba(255, 174, 0, ${0.8 * (1 - p3)}))`,
-          ].join(" ");
+          med.style.filter =
+            p3 < 0.35
+              ? `${MEDALLION_FILTER} drop-shadow(0 0 ${10 - 4 * p3}px rgba(255, 174, 0, ${0.28 * (1 - p3)}))`
+              : MEDALLION_FILTER;
           const mask = burnMaskImage(burnRadius);
           med.style.maskImage = mask;
           med.style.webkitMaskImage = mask;
@@ -220,10 +226,9 @@ export function LedgerUnsealSeal({
         if (shine) shine.style.opacity = "0";
         if (shock) shock.style.opacity = "0";
         if (burnRing) {
-          burnRing.style.opacity = String(0.85 * (1 - p3 * 0.9));
-          const sizePct = 100 + burnRadius * 1.8;
-          burnRing.style.width = `${sizePct}%`;
-          burnRing.style.height = `${sizePct}%`;
+          burnRing.style.opacity = String(0.55 * (1 - p3 * 0.85));
+          burnRing.style.width = "100%";
+          burnRing.style.height = "100%";
         }
 
         const medRect = med?.getBoundingClientRect();
@@ -312,7 +317,12 @@ export function LedgerUnsealSeal({
           <div
             ref={medallionRef}
             className="ledger-unseal-medallion"
-            style={{ "--seal-img-scale": MEDALLION_IMG_SCALE } as CSSProperties}
+            style={
+              {
+                "--seal-img-scale": MEDALLION_IMG_SCALE,
+                "--seal-object-position": SEAL_OBJECT_POSITION,
+              } as CSSProperties
+            }
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={SEAL_SRC} alt="" draggable={false} width={1587} height={2245} />
