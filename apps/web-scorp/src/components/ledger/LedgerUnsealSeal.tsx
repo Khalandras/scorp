@@ -1,27 +1,60 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  SCORP_SEAL_AXIS_H,
-  SCORP_SEAL_AXIS_V,
-  SCORP_SEAL_DIAMOND_PATH,
-  SCORP_SEAL_RING,
-  SCORP_SEAL_VIEWBOX,
-} from "@/lib/scorp-seal-mark";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { LEDGER_UNSEAL_HANDOFF_MS } from "@/lib/ledger-seal-manifest";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-type SealPhase = "assemble" | "ember" | "burn";
-
-type Ember = { x: number; y: number; vy: number; life: number; size: number };
-
+const SEAL_SRC = "/brand/ledger-seal-gold-a.png";
 const DURATION_MS = LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs;
-const FILTER_ID = "ledger-unseal-seal-heat";
+/** Cadrage légende latine dans le cercle 1:1 (ajuster 1.04–1.36 si besoin). */
+export const MEDALLION_IMG_SCALE = 1.36;
 
-function phaseFromElapsed(elapsed: number): SealPhase {
-  if (elapsed < 600) return "assemble";
-  if (elapsed < 1400) return "ember";
-  return "burn";
+const ACT1_END = 550;
+const ACT2_END = 1350;
+
+type Ember = { x: number; y: number; vy: number; life: number; size: number; warm: boolean };
+
+function clamp01(v: number): number {
+  return Math.min(1, Math.max(0, v));
+}
+
+function easeOut(t: number): number {
+  return 1 - (1 - t) ** 3;
+}
+
+function easeInOut(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+const EDGE_MASK = "radial-gradient(circle at 50% 50%, #000 65%, transparent 71%)";
+
+function burnMaskImage(burnRadius: number): string {
+  const r = burnRadius;
+  return `radial-gradient(circle at 50% 50%, transparent ${Math.max(0, r - 4)}%, #000 ${r + 2}%, #000 65%, transparent 71%)`;
+}
+
+function spawnEmberOnRim(
+  embers: Ember[],
+  cx: number,
+  cy: number,
+  radius: number,
+  intensity: number,
+) {
+  const count = Math.floor(1 + intensity * 2);
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    embers.push({
+      x: cx + Math.cos(angle) * radius * (0.92 + Math.random() * 0.08),
+      y: cy + Math.sin(angle) * radius * (0.92 + Math.random() * 0.08),
+      vy: (0.35 + Math.random() * 0.65) * (1 + intensity * 0.85),
+      life: 0.5 + Math.random() * 0.5,
+      size: 1 + Math.random() * 2,
+      warm: Math.random() > 0.45,
+    });
+  }
+  if (embers.length > 64) {
+    embers.splice(0, embers.length - 64);
+  }
 }
 
 export function LedgerUnsealSeal({
@@ -32,11 +65,16 @@ export function LedgerUnsealSeal({
   portal?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<SealPhase>("assemble");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const embersRef = useRef<Ember[]>([]);
   const rafRef = useRef(0);
   const startRef = useRef<number | null>(null);
+  const medallionRef = useRef<HTMLDivElement>(null);
+  const shineRef = useRef<HTMLDivElement>(null);
+  const hudOuterRef = useRef<SVGCircleElement>(null);
+  const hudInnerRef = useRef<SVGCircleElement>(null);
+  const shockwaveRef = useRef<HTMLDivElement>(null);
+  const burnRingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (unsealStartedAt !== null) {
@@ -48,19 +86,7 @@ export function LedgerUnsealSeal({
 
   useEffect(() => {
     if (reduce) return;
-    const start = startRef.current ?? performance.now();
-    const sync = () => {
-      const elapsed = performance.now() - start;
-      if (elapsed >= DURATION_MS) return;
-      setPhase(phaseFromElapsed(elapsed));
-      rafRef.current = requestAnimationFrame(sync);
-    };
-    rafRef.current = requestAnimationFrame(sync);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [reduce, unsealStartedAt]);
 
-  useEffect(() => {
-    if (reduce) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -76,37 +102,151 @@ export function LedgerUnsealSeal({
     resize();
     window.addEventListener("resize", resize);
 
-    const spawn = () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      for (let i = 0; i < 3; i += 1) {
-        embersRef.current.push({
-          x: w * 0.5 + (Math.random() - 0.5) * w * 0.35,
-          y: h * 0.55 + Math.random() * h * 0.15,
-          vy: 0.35 + Math.random() * 0.65,
-          life: 0.5 + Math.random() * 0.5,
-          size: 1 + Math.random() * 2,
-        });
+    const start = startRef.current ?? performance.now();
+
+    const applyFinal = () => {
+      const med = medallionRef.current;
+      const burnRing = burnRingRef.current;
+      const shock = shockwaveRef.current;
+      const shine = shineRef.current;
+      if (med) {
+        med.style.opacity = "0";
+        med.style.transform = "scale(1)";
+        med.style.filter = "none";
+        med.style.maskImage = burnMaskImage(75);
+        med.style.webkitMaskImage = burnMaskImage(75);
       }
-      if (embersRef.current.length > 48) {
-        embersRef.current.splice(0, embersRef.current.length - 48);
+      if (burnRing) {
+        burnRing.style.opacity = "0";
+      }
+      if (shock) {
+        shock.style.opacity = "0";
+      }
+      if (shine) {
+        shine.style.opacity = "0";
       }
     };
 
-    const animStart = startRef.current ?? performance.now();
     const tick = (now: number) => {
-      const elapsed = now - animStart;
-      if (elapsed > DURATION_MS) return;
+      const elapsed = now - start;
+
+      if (elapsed >= DURATION_MS) {
+        applyFinal();
+        return;
+      }
+
+      const med = medallionRef.current;
+      const shine = shineRef.current;
+      const hudOut = hudOuterRef.current;
+      const hudIn = hudInnerRef.current;
+      const shock = shockwaveRef.current;
+      const burnRing = burnRingRef.current;
+
+      if (elapsed < ACT1_END) {
+        const t1 = easeOut(clamp01(elapsed / ACT1_END));
+        if (med) {
+          med.style.opacity = String(t1);
+          med.style.transform = `scale(${1.08 - 0.08 * t1})`;
+          med.style.filter = "contrast(1.1) brightness(1.06) saturate(1.12)";
+          med.style.maskImage = EDGE_MASK;
+          med.style.webkitMaskImage = EDGE_MASK;
+        }
+        if (hudOut) {
+          hudOut.style.transform = `rotate(${18 * (1 - t1)}deg)`;
+        }
+        if (hudIn) {
+          hudIn.style.transform = `rotate(${-24 * (1 - t1)}deg)`;
+        }
+        if (shine) {
+          const sweep = -120 + 240 * t1;
+          shine.style.opacity = "1";
+          shine.style.transform = `translateX(${sweep}%)`;
+        }
+        if (shock) {
+          shock.style.opacity = "0";
+          shock.style.transform = "scale(1)";
+        }
+        if (burnRing) {
+          burnRing.style.opacity = "0";
+        }
+      } else if (elapsed < ACT2_END) {
+        const p2 = easeOut(clamp01((elapsed - ACT1_END) / (ACT2_END - ACT1_END)));
+        const glowA = 0.45 + 0.35 * p2;
+        const glowB = 0.35 + 0.45 * p2;
+        if (med) {
+          med.style.opacity = "1";
+          med.style.transform = "scale(1)";
+          med.style.filter = [
+            "contrast(1.1) brightness(1.06) saturate(1.12)",
+            `drop-shadow(0 0 ${14 + 18 * p2}px rgba(255, 174, 0, ${glowA}))`,
+            `drop-shadow(0 0 ${28 + 32 * p2}px rgba(196, 92, 38, ${glowB}))`,
+          ].join(" ");
+        }
+        if (hudOut) hudOut.style.transform = "rotate(0deg)";
+        if (hudIn) hudIn.style.transform = "rotate(0deg)";
+        if (shine) shine.style.opacity = String(0.35 * (1 - p2));
+        if (shock) {
+          shock.style.opacity = String(0.85 * (1 - p2));
+          shock.style.transform = `scale(${1 + 1.1 * p2})`;
+        }
+        if (burnRing) burnRing.style.opacity = "0";
+        if (med) {
+          med.style.maskImage = EDGE_MASK;
+          med.style.webkitMaskImage = EDGE_MASK;
+        }
+
+        const medRect = med?.getBoundingClientRect();
+        const canvasRect = canvas.getBoundingClientRect();
+        if (medRect && Math.random() < 0.22 + p2 * 0.38) {
+          const cx = medRect.left + medRect.width / 2 - canvasRect.left;
+          const cy = medRect.top + medRect.height / 2 - canvasRect.top;
+          const radius = medRect.width / 2;
+          spawnEmberOnRim(embersRef.current, cx, cy, radius, p2);
+        }
+      } else {
+        const p3 = easeInOut(clamp01((elapsed - ACT2_END) / (DURATION_MS - ACT2_END)));
+        const burnRadius = 75 * p3;
+        if (med) {
+          med.style.opacity = String(1 - p3 * 0.15);
+          med.style.transform = "scale(1)";
+          med.style.filter = [
+            "contrast(1.1) brightness(1.06) saturate(1.12)",
+            `drop-shadow(0 0 ${32 - 12 * p3}px rgba(255, 174, 0, ${0.8 * (1 - p3)}))`,
+          ].join(" ");
+          const mask = burnMaskImage(burnRadius);
+          med.style.maskImage = mask;
+          med.style.webkitMaskImage = mask;
+        }
+        if (shine) shine.style.opacity = "0";
+        if (shock) shock.style.opacity = "0";
+        if (burnRing) {
+          burnRing.style.opacity = String(0.85 * (1 - p3 * 0.9));
+          const sizePct = 100 + burnRadius * 1.8;
+          burnRing.style.width = `${sizePct}%`;
+          burnRing.style.height = `${sizePct}%`;
+        }
+
+        const medRect = med?.getBoundingClientRect();
+        const canvasRect = canvas.getBoundingClientRect();
+        if (medRect && Math.random() < 0.28) {
+          const cx = medRect.left + medRect.width / 2 - canvasRect.left;
+          const cy = medRect.top + medRect.height / 2 - canvasRect.top;
+          spawnEmberOnRim(embersRef.current, cx, cy, medRect.width / 2, 0.6 + p3);
+        }
+      }
+
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      if (elapsed > 500 && Math.random() < 0.35) spawn();
-
       embersRef.current = embersRef.current.filter((p) => {
         p.y -= p.vy;
         p.life -= 0.012;
         const alpha = Math.max(0, p.life);
-        ctx.fillStyle = `rgba(196, 92, 38, ${alpha * 0.65})`;
+        if (p.warm) {
+          ctx.fillStyle = `rgba(255, 174, 0, ${alpha * 0.7})`;
+        } else {
+          ctx.fillStyle = `rgba(196, 92, 38, ${alpha * 0.65})`;
+        }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -120,65 +260,65 @@ export function LedgerUnsealSeal({
     return () => {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(rafRef.current);
+      embersRef.current = [];
     };
   }, [reduce, unsealStartedAt]);
 
   if (reduce) return null;
 
-  const rootClass = [
-    "ledger-unseal-seal",
-    `ledger-unseal-seal--phase-${phase}`,
-    portal ? "ledger-unseal-seal--portal" : "",
-  ]
+  const rootClass = ["ledger-unseal-seal", portal ? "ledger-unseal-seal--portal" : ""]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div className={rootClass} aria-hidden>
+      <canvas ref={canvasRef} className="ledger-unseal-seal__embers" />
       <div className="ledger-unseal-seal__stage">
-        <canvas ref={canvasRef} className="ledger-unseal-seal__embers" />
         <svg
-          className="ledger-unseal-seal__mark"
-          viewBox={SCORP_SEAL_VIEWBOX}
+          className="ledger-unseal-hud-rings"
+          viewBox="0 0 200 200"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden
         >
-          <defs>
-            <filter id={FILTER_ID} x="-20%" y="-20%" width="140%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4">
-                <animate attributeName="baseFrequency" dur="2.2s" values="0.01;0.03;0.015" />
-              </feTurbulence>
-              <feDisplacementMap in="SourceGraphic" scale="3" />
-            </filter>
-          </defs>
-          <g filter={`url(#${FILTER_ID})`} className="ledger-unseal-seal__rings">
+          <g className="ledger-unseal-hud-rings__outer">
             <circle
-              cx={SCORP_SEAL_RING.cx}
-              cy={SCORP_SEAL_RING.cy}
-              r={SCORP_SEAL_RING.r}
-              stroke="currentColor"
-              strokeWidth={SCORP_SEAL_RING.strokeWidth}
-            />
-            <path d={SCORP_SEAL_DIAMOND_PATH} stroke="currentColor" strokeWidth="0.55" />
-            <line
-              x1={SCORP_SEAL_AXIS_V.x1}
-              y1={SCORP_SEAL_AXIS_V.y1}
-              x2={SCORP_SEAL_AXIS_V.x2}
-              y2={SCORP_SEAL_AXIS_V.y2}
-              stroke="currentColor"
-              strokeWidth={SCORP_SEAL_AXIS_V.strokeWidth}
+              ref={hudOuterRef}
+              cx="100"
+              cy="100"
+              r="96"
+              stroke="var(--ledger-accent)"
+              strokeWidth="1"
+              strokeDasharray="4 10"
               opacity="0.55"
             />
-            <line
-              x1={SCORP_SEAL_AXIS_H.x1}
-              y1={SCORP_SEAL_AXIS_H.y1}
-              x2={SCORP_SEAL_AXIS_H.x2}
-              y2={SCORP_SEAL_AXIS_H.y2}
-              stroke="currentColor"
-              strokeWidth={SCORP_SEAL_AXIS_H.strokeWidth}
+          </g>
+          <g className="ledger-unseal-hud-rings__inner">
+            <circle
+              ref={hudInnerRef}
+              cx="100"
+              cy="100"
+              r="88"
+              stroke="var(--ledger-accent)"
+              strokeWidth="1"
+              strokeDasharray="30 20 5 20"
+              opacity="0.45"
             />
           </g>
         </svg>
+        <div className="ledger-unseal-medallion-stack">
+          <div ref={shockwaveRef} className="ledger-unseal-shockwave" aria-hidden />
+          <div ref={burnRingRef} className="ledger-unseal-burn-ring" aria-hidden />
+          <div
+            ref={medallionRef}
+            className="ledger-unseal-medallion"
+            style={{ "--seal-img-scale": MEDALLION_IMG_SCALE } as CSSProperties}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={SEAL_SRC} alt="" draggable={false} width={1587} height={2245} />
+            <div ref={shineRef} className="ledger-unseal-shine" aria-hidden />
+          </div>
+        </div>
       </div>
     </div>
   );
