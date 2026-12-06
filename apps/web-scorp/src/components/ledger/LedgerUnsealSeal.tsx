@@ -18,22 +18,46 @@ type Ember = { x: number; y: number; vy: number; life: number; size: number };
 const DURATION_MS = LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs;
 const FILTER_ID = "ledger-unseal-seal-heat";
 
-export function LedgerUnsealSeal() {
+function phaseFromElapsed(elapsed: number): SealPhase {
+  if (elapsed < 600) return "assemble";
+  if (elapsed < 1400) return "ember";
+  return "burn";
+}
+
+export function LedgerUnsealSeal({
+  unsealStartedAt,
+  portal = false,
+}: {
+  unsealStartedAt: number | null;
+  portal?: boolean;
+}) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<SealPhase>("assemble");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const embersRef = useRef<Ember[]>([]);
   const rafRef = useRef(0);
+  const startRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (unsealStartedAt !== null) {
+      startRef.current = unsealStartedAt;
+    } else if (startRef.current === null) {
+      startRef.current = performance.now();
+    }
+  }, [unsealStartedAt]);
 
   useEffect(() => {
     if (reduce) return;
-    const tEmber = window.setTimeout(() => setPhase("ember"), 600);
-    const tBurn = window.setTimeout(() => setPhase("burn"), 1400);
-    return () => {
-      window.clearTimeout(tEmber);
-      window.clearTimeout(tBurn);
+    const start = startRef.current ?? performance.now();
+    const sync = () => {
+      const elapsed = performance.now() - start;
+      if (elapsed >= DURATION_MS) return;
+      setPhase(phaseFromElapsed(elapsed));
+      rafRef.current = requestAnimationFrame(sync);
     };
-  }, [reduce]);
+    rafRef.current = requestAnimationFrame(sync);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [reduce, unsealStartedAt]);
 
   useEffect(() => {
     if (reduce) return;
@@ -69,9 +93,9 @@ export function LedgerUnsealSeal() {
       }
     };
 
-    const start = performance.now();
+    const animStart = startRef.current ?? performance.now();
     const tick = (now: number) => {
-      const elapsed = now - start;
+      const elapsed = now - animStart;
       if (elapsed > DURATION_MS) return;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -97,12 +121,20 @@ export function LedgerUnsealSeal() {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(rafRef.current);
     };
-  }, [reduce]);
+  }, [reduce, unsealStartedAt]);
 
   if (reduce) return null;
 
+  const rootClass = [
+    "ledger-unseal-seal",
+    `ledger-unseal-seal--phase-${phase}`,
+    portal ? "ledger-unseal-seal--portal" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={`ledger-unseal-seal ledger-unseal-seal--phase-${phase}`} aria-hidden>
+    <div className={rootClass} aria-hidden>
       <div className="ledger-unseal-seal__stage">
         <canvas ref={canvasRef} className="ledger-unseal-seal__embers" />
         <svg

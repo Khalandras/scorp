@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { unlockLedgerGate, type LedgerUnlockFormState } from "@/app/actions";
@@ -9,6 +10,7 @@ import {
   LEDGER_GATE_ATTEMPTS_KEY,
   useLedgerGateEffects,
 } from "@/components/ledger/LedgerGateEffectsContext";
+import { useLedgerTransitionOptional } from "@/components/ledger/LedgerTransitionContext";
 import { facadeLedgerGate } from "@/content/facade";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -34,13 +36,13 @@ function UnlockSubmit({ gateConfigured, verifying }: { gateConfigured: boolean; 
 export function LedgerUnlockGateForm({
   gateConfigured,
   errMessage,
-  onUnlockSuccess,
 }: {
   gateConfigured: boolean;
   errMessage: string | null;
-  onUnlockSuccess?: () => void;
 }) {
   const reduce = useReducedMotion();
+  const router = useRouter();
+  const transition = useLedgerTransitionOptional();
   const { breachLevel, breachActive, triggerBreach } = useLedgerGateEffects();
   const [state, formAction] = useActionState<LedgerUnlockFormState, FormData>(unlockLedgerGate, null);
   const lastBreachState = useRef<LedgerUnlockFormState | null>(null);
@@ -49,13 +51,21 @@ export function LedgerUnlockGateForm({
   useEffect(() => {
     if (!state?.ok || okHandledRef.current) return;
     okHandledRef.current = true;
-    onUnlockSuccess?.();
-  }, [state?.ok, onUnlockSuccess]);
+    if (reduce) {
+      router.replace("/ledger");
+      return;
+    }
+    transition?.onAuthSuccess();
+  }, [state?.ok, reduce, router, transition]);
 
   useEffect(() => {
     if (state?.error !== "key") return;
     if (state === lastBreachState.current) return;
     lastBreachState.current = state;
+    okHandledRef.current = false;
+    if (!reduce) {
+      transition?.abortUnseal();
+    }
 
     let level = 1;
     try {
@@ -66,7 +76,13 @@ export function LedgerUnlockGateForm({
       /* ignore */
     }
     triggerBreach(level);
-  }, [state, triggerBreach]);
+  }, [state, triggerBreach, transition, reduce]);
+
+  useEffect(() => {
+    if (transition?.phase === "idle" && !state?.ok) {
+      okHandledRef.current = false;
+    }
+  }, [transition?.phase, state?.ok]);
 
   const clientErr = state?.error ? ERR_TEXT[state.error] : null;
   const err = clientErr ?? errMessage;
@@ -77,12 +93,20 @@ export function LedgerUnlockGateForm({
     breachActive && breachLevel >= 1 && !reduce
       ? `ledger-gate-incident--breach ledger-gate-incident--breach-${Math.min(breachLevel, 3)}`
       : "";
-  const verifying = state?.ok === true;
+  const dissolving = !reduce && transition?.dissolving ? "ledger-gate-incident--dissolving" : "";
+  const verifying = state?.ok === true && !reduce;
+
+  const onSubmit = () => {
+    if (reduce) return;
+    transition?.startUnseal();
+  };
 
   return (
     <>
       <LedgerGateBreachLayers />
-      <div className={`ledger-gate-incident p-6 ${errPulse} ${breachPanel}`}>
+      <div
+        className={`ledger-gate-incident p-6 ${errPulse} ${breachPanel} ${dissolving}`}
+      >
         <div className="ledger-gate-banner flex flex-wrap items-baseline justify-between gap-2">
           <span>{facadeLedgerGate.banner}</span>
           <span className="ledger-gate-status ledger-gate-status--locked" role="status">
@@ -105,7 +129,11 @@ export function LedgerUnlockGateForm({
             {err}
           </p>
         ) : null}
-        <form action={formAction} className="mt-6 flex flex-col gap-3">
+        <form
+          action={formAction}
+          className="mt-6 flex flex-col gap-3"
+          onSubmit={onSubmit}
+        >
           <label className="text-xs font-mono uppercase tracking-wider text-[var(--ledger-muted)]">
             {facadeLedgerGate.keyLabel}
             <input

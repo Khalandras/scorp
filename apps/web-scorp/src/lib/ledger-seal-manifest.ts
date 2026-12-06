@@ -55,10 +55,31 @@ export const LEDGER_UNSEAL_HANDOFF_MS = {
 
 export const LEDGER_UNSEAL_REVEAL_KEY = "ledger-unseal-reveal";
 
+/** Transition inline unlock → ledger sans second overlay plein écran. */
+export const LEDGER_INLINE_UNSEAL_KEY = "ledger-inline-unseal";
+
+export function isLedgerInlineUnsealActive(): boolean {
+  try {
+    return sessionStorage.getItem(LEDGER_INLINE_UNSEAL_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function clearLedgerInlineUnseal(): void {
+  try {
+    sessionStorage.removeItem(LEDGER_INLINE_UNSEAL_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function markLedgerUnsealed(): void {
   try {
     sessionStorage.setItem(LEDGER_UNSEALED_SESSION_KEY, "1");
-    sessionStorage.setItem(LEDGER_UNSEAL_REVEAL_KEY, "1");
+    if (!isLedgerInlineUnsealActive()) {
+      sessionStorage.setItem(LEDGER_UNSEAL_REVEAL_KEY, "1");
+    }
   } catch {
     /* ignore */
   }

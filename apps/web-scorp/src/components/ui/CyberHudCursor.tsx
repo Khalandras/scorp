@@ -6,6 +6,10 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 const LERP = 0.22;
 const INTERACTIVE = 'a, button, [role="button"], input[type="submit"], input[type="button"]';
 
+function placeAt(el: HTMLElement, x: number, y: number) {
+  el.style.transform = `translate3d(${x}px, ${y}px, 0) translate3d(-50%, -50%, 0)`;
+}
+
 export function CyberHudCursor() {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
@@ -39,13 +43,12 @@ export function CyberHudCursor() {
       pos.current.y += (target.current.y - pos.current.y) * LERP;
       const ring = ringRef.current;
       const dot = dotRef.current;
-      if (ring) {
-        const scale = hovering.current ? 0.65 : 1;
-        ring.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%) scale(${scale})`;
-        ring.dataset.hot = hovering.current ? "1" : "0";
-      }
       if (dot) {
-        dot.style.transform = `translate(${pos.current.x}px, ${pos.current.y}px) translate(-50%, -50%)`;
+        placeAt(dot, target.current.x, target.current.y);
+      }
+      if (ring) {
+        placeAt(ring, pos.current.x, pos.current.y);
+        ring.dataset.hot = hovering.current ? "1" : "0";
       }
       raf.current = requestAnimationFrame(tick);
     };
@@ -62,7 +65,9 @@ export function CyberHudCursor() {
 
   return (
     <div className="cyber-hud-cursor" aria-hidden>
-      <div ref={ringRef} className="cyber-hud-cursor__ring" />
+      <div ref={ringRef} className="cyber-hud-cursor__ring">
+        <span className="cyber-hud-cursor__ring-inner" />
+      </div>
       <div ref={dotRef} className="cyber-hud-cursor__dot" />
     </div>
   );

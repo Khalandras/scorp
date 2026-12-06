@@ -817,6 +817,19 @@ body {
   }
 }
 
+.ledger-constellation-host {
+  opacity: 0;
+  transition: opacity 0.85s var(--ease-premium);
+}
+
+.ledger-constellation-host--revealed {
+  opacity: 1;
+}
+
+.ledger-constellation-host--live {
+  opacity: 1;
+}
+
 .ledger-constellation-shell--reveal {
   animation: ledger-constellation-reveal 1.1s var(--ease-premium) both;
 }
@@ -843,6 +856,31 @@ body {
     #030304 72%
   );
   animation: ledger-unseal-overlay-fade 2.2s var(--ease-premium) forwards;
+}
+
+.ledger-unseal-overlay--inline {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(5, 3, 4, 0.88),
+    rgba(5, 3, 4, 0.45) 68%,
+    rgba(5, 3, 4, 0.35) 100%
+  );
+  animation: ledger-unseal-overlay-inline 2.2s var(--ease-premium) forwards;
+}
+
+@keyframes ledger-unseal-overlay-inline {
+  from {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes ledger-unseal-overlay-fade {
@@ -935,6 +973,22 @@ body {
   }
 }
 
+.ledger-gate-shell--melt {
+  transition:
+    background-color 1.1s var(--ease-premium),
+    background-image 1.1s var(--ease-premium);
+  background-color: color-mix(in srgb, var(--ledger-accent) 10%, #050304);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ledger-accent) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ledger-accent) 8%, transparent) 1px, transparent 1px),
+    radial-gradient(
+      ellipse 70% 50% at 50% 40%,
+      color-mix(in srgb, var(--ledger-accent) 14%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #0a0808 0%, #050304 55%, #020202 100%);
+}
+
 .ledger-gate-incident {
   border: 1px solid color-mix(in srgb, #c45c26 42%, #8b2e2e);
   background: color-mix(in srgb, #0c0808 92%, #1a1010);
@@ -946,6 +1000,17 @@ body {
 
 .ledger-gate-incident--err {
   animation: ledger-gate-err-pulse 0.6s ease-out 1;
+}
+
+.ledger-gate-incident--dissolving {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 380ms var(--ease-premium),
+    transform 380ms var(--ease-premium),
+    filter 380ms var(--ease-premium);
 }
 
 @keyframes ledger-gate-err-pulse {
@@ -2014,7 +2079,6 @@ a.scorp-link:hover {
   height: 4px;
   border-radius: 50%;
   background: var(--scorp-gold);
-  margin: -2px 0 0 -2px;
   will-change: transform;
 }
 
@@ -2024,18 +2088,30 @@ a.scorp-link:hover {
   top: 0;
   width: 24px;
   height: 24px;
-  margin: -12px 0 0 -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cyber-hud-cursor__ring-inner {
+  display: block;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--portal-cyber-ice, #5ec9d9) 45%, transparent);
   transition:
     border-color 0.15s ease,
-    background 0.15s ease;
-  will-change: transform;
+    background 0.15s ease,
+    transform 0.15s var(--ease-premium);
+  transform: scale(1);
 }
 
-.cyber-hud-cursor__ring[data-hot="1"] {
+.cyber-hud-cursor__ring[data-hot="1"] .cyber-hud-cursor__ring-inner {
   border-color: var(--scorp-gold);
   background: color-mix(in srgb, var(--scorp-gold) 35%, transparent);
+  transform: scale(0.65);
 }
 
 .ledger-unseal-seal {
@@ -2047,6 +2123,10 @@ a.scorp-link:hover {
   align-items: center;
   justify-content: center;
   background: #050304;
+}
+
+.ledger-unseal-seal--portal {
+  background: transparent;
 }
 
 .ledger-unseal-seal__stage {

@@ -6,13 +6,15 @@ export function OrderShell({
   children,
   viewportLock = false,
   gateMode = false,
+  meltShell = false,
 }: {
   children: React.ReactNode;
   viewportLock?: boolean;
   gateMode?: boolean;
+  meltShell?: boolean;
 }) {
   return (
-    <OrderShellScan viewportLock={viewportLock} gateMode={gateMode}>
+    <OrderShellScan viewportLock={viewportLock} gateMode={gateMode} meltShell={meltShell}>
       {!gateMode ? (
       <header className="border-b border-[var(--ledger-border)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
