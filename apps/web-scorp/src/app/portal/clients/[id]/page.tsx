@@ -21,6 +21,7 @@ import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPan
 
 export default async function ClientRecordPage({ params }: { params: Promise<{ id: string }> }) {
   const { user } = await requireMinRole(SiteRole.ASSISTANT);
+  const staffLedger = user.ledgerAccess && canViewAllMatters(user);
   const { id } = await params;
   await assertClientRecordAccess(user, id);
 
@@ -93,12 +94,22 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
 
   return (
     <PortalPageFrame title={record.displayName} kicker="Fiche personne">
-      <Link
-        href={`/portal/matters?q=${encodeURIComponent(record.displayName)}`}
-        className="text-xs scorp-link"
-      >
-        Retour aux affaires (filtre « {record.displayName} »)
-      </Link>
+      <div className="flex flex-wrap items-center gap-3">
+        <Link
+          href={`/portal/matters?q=${encodeURIComponent(record.displayName)}`}
+          className="text-xs scorp-link"
+        >
+          Retour aux affaires (filtre « {record.displayName} »)
+        </Link>
+        {staffLedger ? (
+          <Link
+            href={`/ledger?q=${encodeURIComponent(record.displayName)}`}
+            className="rounded border border-[var(--portal-cyber-accent-dim)]/40 px-2 py-0.5 font-portal-mono text-[10px] uppercase tracking-wide text-[var(--portal-cyber-accent)]"
+          >
+            Cortex · {record.displayName}
+          </Link>
+        ) : null}
+      </div>
       <form action={updateClientRecord.bind(null, id)} className="portal-card mt-4 space-y-3 p-4 text-sm">
         <label className="block">
           <span className="text-xs text-[var(--scorp-muted)]">Nom affiché</span>

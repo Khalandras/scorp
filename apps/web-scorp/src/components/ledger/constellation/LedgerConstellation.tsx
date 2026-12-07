@@ -52,29 +52,44 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     }
   }, [reduce]);
 
-  const load = useCallback(async (queryOverride?: string) => {
+  const load = useCallback(async (queryOverride?: string, opts?: { silent?: boolean }) => {
     const qs = queryOverride ?? queryString;
-    setLoading(true);
-    setError(null);
+    if (!opts?.silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const res = await fetch(`/api/ledger/graph?${qs}`, { credentials: "include" });
       if (!res.ok) {
-        setError(res.status === 404 ? "Accès refusé ou coffre fermé." : "Chargement impossible.");
-        setData(null);
+        if (!opts?.silent) {
+          setError(res.status === 404 ? "Accès refusé ou coffre fermé." : "Chargement impossible.");
+          setData(null);
+        }
         return;
       }
       const json = (await res.json()) as LedgerGraphPayload;
       setData(json);
     } catch {
-      setError("Réseau indisponible.");
-      setData(null);
+      if (!opts?.silent) {
+        setError("Réseau indisponible.");
+        setData(null);
+      }
     } finally {
-      setLoading(false);
+      if (!opts?.silent) setLoading(false);
     }
   }, [queryString]);
 
   useEffect(() => {
     void load();
+  }, [load]);
+
+  useEffect(() => {
+    const tick = window.setInterval(() => {
+      if (document.hidden) return;
+      void load(undefined, { silent: true });
+      void fetch("/api/ledger/presence", { method: "POST", credentials: "include" });
+    }, 3500);
+    return () => window.clearInterval(tick);
   }, [load]);
 
   const closePanel = useCallback(() => {
@@ -186,6 +201,8 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         onAddNode={onAddNode}
         onAddLink={onAddLink}
         onAddSighting={onAddSighting}
+        nodes={data?.nodes ?? []}
+        activeOperators={data?.activeOperators ?? 0}
       />
 
       <p className="ledger-constellation-mobile-hint shrink-0 px-2 py-0.5 text-center text-[10px] text-[var(--ledger-muted)]">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { uploadLedgerAttachment } from "@/app/actions";
 import { LedgerPageBody } from "@/components/ledger/LedgerPageBody";
+import { LedgerRedactedNotes } from "@/components/ledger/LedgerRedactedNotes";
 import { LedgerPasteUpload } from "@/components/LedgerPasteUpload";
 import { requireLedger, requireMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -35,7 +36,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
       </Link>
       <h1 className="mt-4 text-2xl text-white">{person.displayName}</h1>
       {person.isZachary && <p className="text-sm text-amber-600">Statut : non établi</p>}
-      {person.notes && <p className="mt-4 text-sm text-[var(--scorp-muted)]">{person.notes}</p>}
+      {person.notes ? <LedgerRedactedNotes text={person.notes} code="PERSON" /> : null}
       {person.vehicles.length > 0 && (
         <section className="mt-6">
           <h2 className="text-sm text-[var(--scorp-muted)]">Véhicules liés</h2>

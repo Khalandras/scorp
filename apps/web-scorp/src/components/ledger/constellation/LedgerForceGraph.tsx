@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { ForceGraphMethods } from "react-force-graph-2d";
+import { LedgerNodeHologram } from "@/components/ledger/constellation/LedgerNodeHologram";
 import { useLedgerGraphPalette } from "@/components/ledger/constellation/useLedgerGraphPalette";
 import { useReducedMotion } from "@/components/ledger/constellation/useReducedMotion";
 import type { LedgerGraphLink, LedgerGraphNode } from "@/lib/ledger/ledger-graph";
@@ -16,6 +17,8 @@ type SimNode = LedgerGraphNode & {
   y?: number;
   vx?: number;
   vy?: number;
+  fx?: number;
+  fy?: number;
   z?: number;
 };
 
@@ -256,15 +259,51 @@ export function LedgerForceGraph({
   const lastPannedId = useRef<string | null>(null);
   const centroidRef = useRef({ x: 0, y: 0 });
   const nodeByIdRef = useRef<Map<string, SimNode>>(new Map());
+  const layoutFrozenRef = useRef(false);
+  const nodePositionCacheRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const [hoverScreen, setHoverScreen] = useState<{
+    node: LedgerGraphNode;
+    x: number;
+    y: number;
+  } | null>(null);
 
   const graphData = useMemo(() => {
-    const nodes: SimNode[] = data.nodes.map((n) => ({ ...n }));
     const links = data.links.map((l) => ({
       ...l,
       source: l.source,
       target: l.target,
     }));
-    seedOrphanPositions(nodes, links);
+    const nodes: SimNode[] = data.nodes.map((n) => {
+      const cached = nodePositionCacheRef.current.get(n.id);
+      if (cached) {
+        return {
+          ...n,
+          x: cached.x,
+          y: cached.y,
+          fx: layoutFrozenRef.current ? cached.x : undefined,
+          fy: layoutFrozenRef.current ? cached.y : undefined,
+        };
+      }
+      return { ...n };
+    });
+    if (!layoutFrozenRef.current) {
+      seedOrphanPositions(nodes, links);
+    } else {
+      const touched = new Set<string>();
+      for (const l of links) {
+        touched.add(linkEndpointId(l.source as string | { id?: string }));
+        touched.add(linkEndpointId(l.target as string | { id?: string }));
+      }
+      nodes.forEach((n, i) => {
+        if (typeof n.x === "number" && typeof n.y === "number") return;
+        if (touched.has(n.id)) return;
+        const angle = i * GOLDEN_ANGLE;
+        n.x = Math.cos(angle) * ORPHAN_SEED_RADIUS;
+        n.y = Math.sin(angle) * ORPHAN_SEED_RADIUS;
+        n.fx = n.x;
+        n.fy = n.y;
+      });
+    }
     return { nodes, links };
   }, [data]);
 
@@ -290,7 +329,7 @@ export function LedgerForceGraph({
 
   useEffect(() => {
     const g = fgRef.current;
-    if (!g) return;
+    if (!g || layoutFrozenRef.current) return;
 
     const link = g.d3Force("link") as unknown as {
       distance?: (value: number) => void;
@@ -341,10 +380,21 @@ export function LedgerForceGraph({
     if (!g) return;
     const node = graphData.nodes.find((n) => n.id === selectedNodeId);
     if (node && typeof node.x === "number" && typeof node.y === "number") {
-      g.centerAt(node.x, node.y, reduced ? 0 : 450);
+      g.centerAt(node.x, node.y, reduced ? 0 : 400);
       lastPannedId.current = selectedNodeId;
     }
   }, [selectedNodeId, graphData.nodes, reduced]);
+
+  useEffect(() => {
+    const g = fgRef.current;
+    const node = hoverNodeId ? graphData.nodes.find((n) => n.id === hoverNodeId) : null;
+    if (!g || !node || typeof node.x !== "number" || typeof node.y !== "number") {
+      setHoverScreen(null);
+      return;
+    }
+    const coords = g.graph2ScreenCoords(node.x, node.y);
+    if (coords) setHoverScreen({ node, x: coords.x, y: coords.y });
+  }, [hoverNodeId, graphData.nodes]);
 
   useEffect(() => {
     if (reduced) return;
@@ -584,16 +634,23 @@ export function LedgerForceGraph({
 
   return (
     <div
-      className="ledger-constellation-canvas h-full min-h-0 w-full"
+      className="ledger-constellation-canvas relative h-full min-h-0 w-full"
       onMouseMove={handlePointerMove}
       onMouseLeave={() => setPointerNorm({ x: 0, y: 0 })}
     >
+      {hoverScreen && !reduced ? (
+        <LedgerNodeHologram
+          node={hoverScreen.node}
+          degree={degreeMap.get(hoverScreen.node.id) ?? 0}
+          screenX={hoverScreen.x}
+          screenY={hoverScreen.y}
+        />
+      ) : null}
       <ForceGraph2D
         ref={fgRef}
         graphData={graphData}
         backgroundColor="rgba(5,5,6,0)"
         nodeId="id"
-        nodeLabel="label"
         nodeColor={nodeColor}
         nodeVal={() => 1}
         nodeRelSize={1}
@@ -610,16 +667,35 @@ export function LedgerForceGraph({
           const n = node as LedgerGraphNode | null;
           if (n?.id) setFocusHintConsumed(true);
           setHoverNodeId(n?.id ?? null);
+          if (!n) setHoverScreen(null);
         }}
         onEngineTick={onEngineTick}
-        warmupTicks={reduced ? 0 : 80}
-        cooldownTicks={reduced ? 0 : 120}
-        d3AlphaDecay={reduced ? 1 : 0.028}
-        d3VelocityDecay={0.45}
+        warmupTicks={layoutFrozenRef.current || reduced ? 0 : 80}
+        cooldownTicks={layoutFrozenRef.current || reduced ? 0 : 120}
+        d3AlphaDecay={layoutFrozenRef.current || reduced ? 1 : 0.028}
+        d3VelocityDecay={layoutFrozenRef.current ? 1 : 0.45}
         enableZoomInteraction
         enablePanInteraction
         onEngineStop={() => {
           updateCentroid(graphData.nodes);
+          for (const n of graphData.nodes) {
+            if (typeof n.x === "number" && typeof n.y === "number") {
+              nodePositionCacheRef.current.set(n.id, { x: n.x, y: n.y });
+              if (layoutFrozenRef.current) {
+                n.fx = n.x;
+                n.fy = n.y;
+              }
+            }
+          }
+          if (!layoutFrozenRef.current) {
+            layoutFrozenRef.current = true;
+            const g = fgRef.current as (ForceGraphMethods & {
+              d3AlphaTarget?: (n: number) => void;
+              d3VelocityDecay?: (n: number) => void;
+            }) | undefined;
+            g?.d3AlphaTarget?.(0);
+            g?.d3VelocityDecay?.(1);
+          }
           if (didFitRef.current) return;
           didFitRef.current = true;
           applyCamera();

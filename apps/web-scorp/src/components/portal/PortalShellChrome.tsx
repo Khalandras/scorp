@@ -4,28 +4,52 @@ import type { PortalNavItem } from "@/lib/portal-nav";
 import { PortalBootSequence } from "@/components/portal/PortalBootSequence";
 import { PortalNavDrawer } from "@/components/portal/PortalNavDrawer";
 import { PortalSideNav } from "@/components/portal/PortalSideNav";
+import { PortalRouteProgressBar } from "@/components/portal/PortalRouteProgressBar";
+import {
+  PortalCommandPalette,
+  usePortalCommandPaletteHotkey,
+} from "@/components/portal/PortalCommandPalette";
 
 export function PortalShellChrome({
   children,
   navItems,
+  ledgerAccess,
+  paletteOpen,
+  onPaletteOpen,
+  onPaletteClose,
 }: {
   children: React.ReactNode;
   navItems: PortalNavItem[];
+  ledgerAccess?: boolean;
+  paletteOpen: boolean;
+  onPaletteOpen: () => void;
+  onPaletteClose: () => void;
 }) {
+  usePortalCommandPaletteHotkey(onPaletteOpen);
+
   return (
     <>
+      <PortalRouteProgressBar />
       <PortalBootSequence />
+      <PortalCommandPalette open={paletteOpen} onClose={onPaletteClose} ledgerAccess={ledgerAccess} />
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-0 px-4 md:gap-8">
-      <aside className="portal-chrome-scanlines relative hidden w-52 shrink-0 border-r border-[var(--portal-border)] py-8 md:block">
-        <PortalSideNav items={navItems} />
-      </aside>
-      <div className="min-w-0 flex-1 py-6 md:py-8">
-        <div className="mb-4 md:hidden">
-          <PortalNavDrawer items={navItems} />
+        <aside className="portal-chrome-scanlines relative hidden w-52 shrink-0 border-r border-[var(--portal-border)] py-8 md:block">
+          <PortalSideNav items={navItems} />
+        </aside>
+        <div className="min-w-0 flex-1 py-6 md:py-8">
+          <div className="mb-4 flex items-center gap-2 md:hidden">
+            <PortalNavDrawer items={navItems} />
+            <button
+              type="button"
+              className="font-portal-mono text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+              onClick={onPaletteOpen}
+            >
+              Ctrl+K
+            </button>
+          </div>
+          {children}
         </div>
-        {children}
       </div>
-    </div>
     </>
   );
 }

@@ -1,13 +1,18 @@
+import { haystackIncludes } from "@/lib/portal/search-normalize";
+
 export type OrgFilterRow = {
   id: string;
   displayName: string;
   legalName: string;
+  representativeName?: string | null;
 };
 
 export function filterEmployerOrgs<T extends OrgFilterRow>(orgs: T[], needle: string): T[] {
-  const q = needle.trim().toLowerCase();
-  if (!q) return orgs;
-  return orgs.filter(
-    (o) => o.displayName.toLowerCase().includes(q) || o.legalName.toLowerCase().includes(q),
+  if (!needle.trim()) return orgs;
+  return orgs.filter((o) =>
+    haystackIncludes(
+      [o.displayName, o.legalName, o.representativeName ?? ""].join(" "),
+      needle,
+    ),
   );
 }

@@ -8,7 +8,13 @@ function formatClock(d: Date): string {
   return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
-export function PortalHudBar({ ledgerHudGateEnabled = false }: { ledgerHudGateEnabled?: boolean }) {
+export function PortalHudBar({
+  ledgerHudGateEnabled = false,
+  onOpenCommandPalette,
+}: {
+  ledgerHudGateEnabled?: boolean;
+  onOpenCommandPalette?: () => void;
+}) {
   const [clock, setClock] = useState<string | null>(null);
 
   useEffect(() => {
@@ -24,7 +30,18 @@ export function PortalHudBar({ ledgerHudGateEnabled = false }: { ledgerHudGateEn
         {facadePortal.hudChannelLabel}
       </LedgerPortalHudGate>
       <span className="text-[color-mix(in_srgb,var(--scorp-muted)_90%,transparent)]">SECTEUR · OUTILS</span>
-      {clock ? <span className="ml-auto tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span> : null}
+      {onOpenCommandPalette ? (
+        <button
+          type="button"
+          onClick={onOpenCommandPalette}
+          className="font-portal-mono text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+        >
+          Recherche · Ctrl+K
+        </button>
+      ) : null}
+      {clock ? (
+        <span className="ml-auto tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span>
+      ) : null}
     </div>
   );
 }

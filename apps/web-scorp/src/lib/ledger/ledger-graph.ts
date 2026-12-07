@@ -27,6 +27,7 @@ export type LedgerGraphPayload = {
   links: LedgerGraphLink[];
   truncated: boolean;
   focusId: string | null;
+  activeOperators?: number;
 };
 
 export type BuildLedgerGraphInput = {
@@ -35,6 +36,7 @@ export type BuildLedgerGraphInput = {
   depth?: number;
   q?: string;
   matterId?: string;
+  organizationId?: string;
 };
 
 const MAX_NODES = 500;

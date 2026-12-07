@@ -365,6 +365,41 @@ async function buildFullLedgerGraph(input: BuildLedgerGraphInput): Promise<Ledge
   };
 }
 
+async function buildOrganizationLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
+  const orgId = input.organizationId?.trim();
+  if (!orgId) {
+    return { nodes: [], links: [], truncated: false, focusId: null };
+  }
+
+  const matters = await scorpDb.matter.findMany({
+    where: { organizationId: orgId, status: "OPEN" },
+    take: 40,
+    orderBy: { updatedAt: "desc" },
+    select: { id: true },
+  });
+
+  const acc: GraphAcc = { nodes: new Map(), links: new Map() };
+  for (const m of matters) {
+    if (acc.nodes.size >= MAX_NODES) break;
+    await expandMatter(acc, m.id);
+    await hydrateMissingEndpoints(acc);
+  }
+
+  await hydrateMissingEndpoints(acc);
+  const truncated = acc.nodes.size >= MAX_NODES || matters.length >= 40;
+  const focusId = await resolveCameraFocusId(
+    { ...input, organizationId: undefined },
+    acc,
+  );
+
+  return {
+    nodes: [...acc.nodes.values()],
+    links: [...acc.links.values()],
+    truncated,
+    focusId,
+  };
+}
+
 async function buildBfsLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
   const depth = Math.min(3, Math.max(1, input.depth ?? 2));
   const focus = await resolveFocus(input);
@@ -408,6 +443,7 @@ async function buildBfsLedgerGraph(input: BuildLedgerGraphInput): Promise<Ledger
 }
 
 export async function buildLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
+  if (input.organizationId?.trim()) return buildOrganizationLedgerGraph(input);
   const useBfs = Boolean(input.matterId?.trim() || input.q?.trim());
   if (useBfs) return buildBfsLedgerGraph(input);
   return buildFullLedgerGraph(input);

@@ -1,6 +1,7 @@
 import { auth, type ScorpSession } from "@/auth";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 import { redirect } from "next/navigation";
+import { hasMinRole } from "@/lib/site-role";
 
 export async function getSession() {
   return auth();
@@ -23,17 +24,7 @@ export async function requireUser() {
   return { session: scorpSession, user };
 }
 
-const roleRank: Record<SiteRole, number> = {
-  VISITOR: 0,
-  CLIENT: 1,
-  ASSISTANT: 2,
-  MANAGER: 3,
-  CEO: 4,
-};
-
-export function hasMinRole(role: SiteRole, minimum: SiteRole): boolean {
-  return roleRank[role] >= roleRank[minimum];
-}
+export { hasMinRole } from "@/lib/site-role";
 
 export async function requireMinRole(minimum: SiteRole) {
   const { session, user } = await requireUser();

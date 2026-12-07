@@ -13,7 +13,10 @@ export function MatterLedgerLinkSection({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg text-[var(--scorp-gold)]">Registre</h2>
         {ledgerGateOpen ? (
-          <Link href="/ledger" className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]">
+          <Link
+            href={`/ledger?matterId=${encodeURIComponent(matterId)}`}
+            className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+          >
             Ouvrir le registre
           </Link>
         ) : (

@@ -29,6 +29,20 @@ export default async function ContractDetailPage({ params }: Props) {
   const contract = await scorpDb.employmentContract.findUnique({ where: { id } });
   if (!contract || !(await canReadContract(user, contract))) notFound();
 
+  const employerOrg =
+    contract.employerKind === "ORGANIZATION" && contract.employerOrganizationId
+      ? await scorpDb.employerOrganization.findUnique({
+          where: { id: contract.employerOrganizationId },
+          select: {
+            id: true,
+            displayName: true,
+            legalName: true,
+            legalForm: true,
+            representativeName: true,
+          },
+        })
+      : null;
+
   const sector = lookupSector(contract.sectorId);
   const grades =
     sector?.grades.map((g) => ({
@@ -114,6 +128,7 @@ export default async function ContractDetailPage({ params }: Props) {
         employeeInviteUrl={employeeInviteUrl}
         employeeInviteExpiresAt={contract.employeeInviteExpiresAt?.toISOString() ?? null}
         employeeInviteSubmittedAt={contract.employeeInviteSubmittedAt?.toISOString() ?? null}
+        employerOrg={employerOrg}
       />
     </PortalPageFrame>
   );

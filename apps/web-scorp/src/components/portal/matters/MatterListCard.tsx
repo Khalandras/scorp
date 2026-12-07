@@ -12,9 +12,9 @@ type RowMatter = {
   type: MatterType;
   origin: MatterOrigin;
   status: MatterStatus;
-  openedAt: Date;
-  factsAt?: Date | null;
-  nextDeadlineAt: Date | null;
+  openedAt: string;
+  factsAt?: string | null;
+  nextDeadlineAt: string | null;
   organizationId?: string | null;
   clientRecord: { id: string; displayName: string } | null;
   assignments: {
@@ -57,55 +57,51 @@ export function MatterListCard({
   const leadName =
     lead?.user.profile?.displayName ?? lead?.user.discordUsername ?? "Non assigné";
   const commis = matter.origin === MatterOrigin.COMMIS_OFFICE;
-  const referenceDate = commis ? (matter.factsAt ?? matter.openedAt) : matter.openedAt;
+  const referenceDate = commis
+    ? new Date(matter.factsAt ?? matter.openedAt)
+    : new Date(matter.openedAt);
   const dateLabel = commis ? "Date réf." : "Ouverture";
   const urgent =
     matter.nextDeadlineAt &&
-    matter.nextDeadlineAt.getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000 &&
-    matter.nextDeadlineAt.getTime() > Date.now();
+    new Date(matter.nextDeadlineAt).getTime() - Date.now() < 7 * 24 * 60 * 60 * 1000 &&
+    new Date(matter.nextDeadlineAt).getTime() > Date.now();
 
-  const cardClass = `portal-card portal-card--holo scorp-card-lift p-4 h-full flex flex-col ${
+  const cardClass = `portal-card portal-card--holo scorp-card-lift group relative p-3 h-full flex flex-col transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_35%,transparent)] ${
     commis ? "border-l-2 border-l-[var(--scorp-gold)]" : ""
   }`;
 
   return (
     <article className={cardClass}>
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs text-[var(--scorp-muted)]" title="Référence dossier">
-          Réf. {matter.number}
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-[var(--scorp-muted)]" title="Date de référence dossier / bordereau">
-            {dateLabel} {referenceDate.toLocaleDateString("fr-FR")}
-          </span>
-          <MatterFavoriteToggle matterId={matter.id} initialFavorite={Boolean(matter.isFavorite)} />
-        </div>
-      </div>
       <Link
         href={`/portal/matters/${matter.id}`}
-        className="scorp-focus-ring font-medium text-white mt-1 hover:text-[var(--scorp-gold)]"
-      >
+        prefetch
+        className="absolute inset-0 z-[1] rounded-[inherit]"
+        aria-label={`Ouvrir l'affaire ${matter.title}`}
+      />
+      <div className="relative z-[2] flex items-start justify-between gap-2 text-xs text-[var(--scorp-muted)]">
+        <span title="Référence et date">
+          Réf. {matter.number} · {dateLabel} {referenceDate.toLocaleDateString("fr-FR")}
+        </span>
+        <MatterFavoriteToggle matterId={matter.id} initialFavorite={Boolean(matter.isFavorite)} />
+      </div>
+      <h2 className="relative z-[2] mt-1 line-clamp-2 font-medium text-white group-hover:text-[var(--scorp-gold)]">
         {matter.title}
-      </Link>
-      <p className="mt-1 text-sm text-[var(--scorp-muted)]">
+      </h2>
+      <p className="relative z-[2] mt-0.5 text-sm">
         {matter.clientRecord?.id && staffMode ? (
           <Link
             href={`/portal/clients/${matter.clientRecord.id}`}
-            className="scorp-link text-white/90 hover:text-[var(--scorp-gold)]"
+            className="scorp-focus-ring font-medium text-[var(--scorp-gold)] hover:underline"
           >
             {matter.clientRecord.displayName}
           </Link>
         ) : (
-          (matter.clientRecord?.displayName ?? "Personne assistée non renseignée")
+          <span className="text-[var(--scorp-muted)]">
+            {matter.clientRecord?.displayName ?? "Personne assistée non renseignée"}
+          </span>
         )}
       </p>
-      {matter.nextDeadlineAt ? (
-        <p className={`mt-2 text-xs ${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
-          Échéance {matter.nextDeadlineAt.toLocaleDateString("fr-FR")}
-          {urgent ? " · bientôt" : ""}
-        </p>
-      ) : null}
-      <div className="mt-2 flex flex-wrap gap-2 text-xs">
+      <div className="relative z-[2] mt-2 flex flex-wrap items-center gap-1.5 text-xs">
         {matter.organizationId ? (
           <Badge>
             Entreprise
@@ -116,9 +112,13 @@ export function MatterListCard({
         )}
         <Badge>{matterOriginLabel[matter.origin]}</Badge>
         <Badge muted>{matterStatusLabel[matter.status]}</Badge>
-        {commis ? <Badge>Commis</Badge> : null}
+        {matter.nextDeadlineAt ? (
+          <span className={`${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
+            Éch. {new Date(matter.nextDeadlineAt).toLocaleDateString("fr-FR")}
+          </span>
+        ) : null}
       </div>
-      <p className="mt-2 text-xs text-[var(--scorp-muted)]">En charge : {leadName}</p>
+      <p className="relative z-[2] mt-1.5 text-xs text-[var(--scorp-muted)]">En charge : {leadName}</p>
     </article>
   );
 }

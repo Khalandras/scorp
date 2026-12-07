@@ -1,5 +1,8 @@
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
-import { MatterListCard } from "@/components/portal/matters/MatterListCard";
+import {
+  MattersListWorkspace,
+  type SerializedMatterRow,
+} from "@/components/portal/matters/MattersListWorkspace";
 import { MattersToolbar } from "@/components/portal/matters/MattersToolbar";
 import {
   buildMatterListWhere,
@@ -48,7 +51,13 @@ export default async function MattersPage({
       organization: { select: { displayName: true } },
       assignments: {
         include: {
-          user: { select: { discordUsername: true, profile: { select: { displayName: true } } } },
+          user: {
+            select: {
+              id: true,
+              discordUsername: true,
+              profile: { select: { displayName: true } },
+            },
+          },
         },
       },
       ...(staff
@@ -121,22 +130,38 @@ export default async function MattersPage({
           {staff ? "Aucun dossier pour ces critères." : "Aucun dossier ne vous est associé."}
         </p>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {matters.map((m) => {
+        <MattersListWorkspace
+          matters={matters.map((m): SerializedMatterRow => {
             const favs = "favorites" in m && Array.isArray(m.favorites) ? m.favorites : [];
-            return (
-            <MatterListCard
-              key={m.id}
-              matter={{
-                ...m,
-                isFavorite: favs.length > 0,
-              }}
-              organizationDisplayName={m.organization?.displayName ?? null}
-              staffMode={staff}
-            />
-            );
+            return {
+              id: m.id,
+              number: m.number,
+              title: m.title,
+              type: m.type,
+              origin: m.origin,
+              status: m.status,
+              openedAt: m.openedAt.toISOString(),
+              updatedAt: m.updatedAt.toISOString(),
+              factsAt: m.factsAt?.toISOString() ?? null,
+              nextDeadlineAt: m.nextDeadlineAt?.toISOString() ?? null,
+              organizationId: m.organizationId,
+              organizationDisplayName: m.organization?.displayName ?? null,
+              clientRecord: m.clientRecord,
+              assignments: m.assignments.map((a) => ({
+                role: a.role,
+                userId: a.user.id,
+                user: {
+                  profile: a.user.profile,
+                  discordUsername: a.user.discordUsername,
+                },
+              })),
+              isFavorite: favs.length > 0,
+            };
           })}
-        </div>
+          staffMode={staff}
+          userId={user.id}
+          showMineFilter={staff}
+        />
       )}
     </PortalPageFrame>
   );

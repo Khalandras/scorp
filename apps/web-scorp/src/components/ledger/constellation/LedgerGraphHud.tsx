@@ -1,15 +1,26 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
 import {
   ledgerLinkKindLabels,
   ledgerNodeKindLabels,
 } from "@/lib/ledger/ledger-graph-labels";
-import type { LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import type { LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import { parseNodeId } from "@/lib/ledger/ledger-graph";
+import { haystackIncludes } from "@/lib/portal/search-normalize";
 
 const legendNodes: LedgerNodeKind[] = ["person", "vehicle", "group", "place", "matter"];
 const legendLinks: LedgerLinkKind[] = ["owns", "member_of", "matter_link", "co_sighting"];
+
+type CortexScope = "all" | "matter" | "organization";
+
+function deriveScope(params: URLSearchParams): CortexScope {
+  if (params.get("organizationId")) return "organization";
+  if (params.get("matterId")) return "matter";
+  return "all";
+}
 
 export function LedgerGraphHud({
   canWrite,
@@ -17,18 +28,32 @@ export function LedgerGraphHud({
   onAddNode,
   onAddLink,
   onAddSighting,
+  nodes,
+  activeOperators,
 }: {
   canWrite: boolean;
   truncated: boolean;
   onAddNode: () => void;
   onAddLink: () => void;
   onAddSighting: () => void;
+  nodes: LedgerGraphNode[];
+  activeOperators: number;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [q, setQ] = useState(searchParams.get("q") ?? "");
+  const [q, setQ] = useState("");
+  const scope = deriveScope(searchParams);
+  const [matterIdField, setMatterIdField] = useState(searchParams.get("matterId") ?? "");
+  const [organizationIdField, setOrganizationIdField] = useState(
+    searchParams.get("organizationId") ?? "",
+  );
   const [addOpen, setAddOpen] = useState(false);
   const addRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMatterIdField(searchParams.get("matterId") ?? "");
+    setOrganizationIdField(searchParams.get("organizationId") ?? "");
+  }, [searchParams]);
 
   useEffect(() => {
     if (!addOpen) return;
@@ -39,34 +64,107 @@ export function LedgerGraphHud({
     return () => document.removeEventListener("mousedown", close);
   }, [addOpen]);
 
-  const onSearch = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
+  const visibleNodes = useMemo(() => {
+    if (!q.trim()) return nodes;
+    return nodes.filter((n) => haystackIncludes(n.label, q));
+  }, [nodes, q]);
+
+  const focusBestMatch = useCallback(() => {
+    const pool = visibleNodes.length > 0 ? visibleNodes : nodes;
+    const trimmed = q.trim();
+  let pick = pool[0];
+    if (trimmed) {
+      const exact = pool.find((n) => haystackIncludes(n.label, trimmed) && normalizeExact(n.label, trimmed));
+      pick = exact ?? pool[0];
+    }
+    if (!pick) return;
+    const parsed = parseNodeId(pick.id);
+    if (!parsed) return;
+    const next = new URLSearchParams(searchParams.toString());
+    next.set("focus", parsed.id);
+    next.set("type", parsed.kind);
+    next.delete("q");
+    router.push(`/ledger?${next.toString()}`);
+  }, [nodes, q, router, searchParams, visibleNodes]);
+
+  const applyScope = useCallback(
+    (nextScope: CortexScope) => {
       const next = new URLSearchParams(searchParams.toString());
-      const trimmed = q.trim();
-      if (trimmed) next.set("q", trimmed);
-      else next.delete("q");
       next.delete("focus");
       next.delete("type");
+      next.delete("q");
+      next.delete("matterId");
+      next.delete("organizationId");
+      if (nextScope === "matter" && matterIdField.trim()) {
+        next.set("matterId", matterIdField.trim());
+      }
+      if (nextScope === "organization" && organizationIdField.trim()) {
+        next.set("organizationId", organizationIdField.trim());
+      }
       router.push(`/ledger?${next.toString()}`);
     },
-    [q, router, searchParams],
+    [matterIdField, organizationIdField, router, searchParams],
   );
 
   return (
     <header className="ledger-constellation-hud z-10 flex shrink-0 flex-wrap items-center gap-2 border-b border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-bg)_88%,transparent)] px-3 py-2 backdrop-blur-sm">
       <h1 className="font-display text-sm text-[var(--ledger-accent)]">Constellation</h1>
-      <form onSubmit={onSearch} className="flex min-w-[10rem] flex-1 gap-2">
-        <input
+
+      <span className="rounded border border-[var(--ledger-accent)]/35 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--ledger-accent)]">
+        Live sync · {activeOperators} opérateur{activeOperators > 1 ? "s" : ""}
+      </span>
+
+      <div className="flex min-w-[12rem] flex-1 flex-col gap-1">
+        <LiveSearchInput
           value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Plaque ou nom"
-          className="flex-1 font-mono text-xs"
+          onChange={setQ}
+          matchCount={visibleNodes.length}
+          totalCount={nodes.length}
+          placeholder="Filtrer nœuds ou focus"
+          label="Carte"
+          className="min-w-0"
         />
-        <button type="submit" className="ledger-btn text-xs">
-          Focus
+        <button
+          type="button"
+          className="ledger-btn self-start text-[10px]"
+          onClick={() => focusBestMatch()}
+        >
+          Focus meilleur match
         </button>
-      </form>
+      </div>
+
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="text-[10px] text-[var(--ledger-muted)]">
+          Scope
+          <select
+            className="ledger-btn ml-1 text-xs"
+            value={scope}
+            onChange={(e) => applyScope(e.target.value as CortexScope)}
+          >
+            <option value="all">Tout le cortex</option>
+            <option value="matter">Affaire actuelle</option>
+            <option value="organization">Organisations</option>
+          </select>
+        </label>
+        {scope === "matter" ? (
+          <input
+            className="w-28 font-mono text-xs"
+            placeholder="matterId"
+            value={matterIdField}
+            onChange={(e) => setMatterIdField(e.target.value)}
+            onBlur={() => applyScope("matter")}
+          />
+        ) : null}
+        {scope === "organization" ? (
+          <input
+            className="w-28 font-mono text-xs"
+            placeholder="orgId"
+            value={organizationIdField}
+            onChange={(e) => setOrganizationIdField(e.target.value)}
+            onBlur={() => applyScope("organization")}
+          />
+        ) : null}
+      </div>
 
       {canWrite ? (
         <div ref={addRef} className="relative">
@@ -123,6 +221,10 @@ export function LedgerGraphHud({
       </div>
     </header>
   );
+}
+
+function normalizeExact(label: string, needle: string): boolean {
+  return label.toLowerCase().includes(needle.toLowerCase());
 }
 
 function AddMenu({

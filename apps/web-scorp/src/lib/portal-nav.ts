@@ -50,6 +50,7 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
   }
 
   if (staff) {
+    items.push({ href: "/portal/clients", label: "Clients", tool: "matters" });
     items.push({ href: "/portal/inbox", label: "Boîte de réception", tool: "matters" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
   }

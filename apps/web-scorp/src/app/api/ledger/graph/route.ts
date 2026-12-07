@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildLedgerGraph } from "@/lib/ledger/build-graph";
 import type { LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import { countActiveLedgerOperators } from "@/lib/ledger/graph-presence";
 import { assertLedgerGraphApiAccess } from "@/lib/ledger/require-ledger-api";
 
 const kinds = new Set<LedgerNodeKind>(["person", "vehicle", "group", "place", "matter"]);
@@ -18,6 +19,7 @@ export async function GET(request: Request) {
   const depth = Number(url.searchParams.get("depth")) || undefined;
   const q = url.searchParams.get("q") ?? undefined;
   const matterId = url.searchParams.get("matterId") ?? undefined;
+  const organizationId = url.searchParams.get("organizationId") ?? undefined;
 
   const graph = await buildLedgerGraph({
     focusId: focus,
@@ -25,9 +27,11 @@ export async function GET(request: Request) {
     depth,
     q,
     matterId,
+    organizationId,
   });
 
-  return NextResponse.json(graph, {
-    headers: { "Cache-Control": "private, no-store" },
-  });
+  return NextResponse.json(
+    { ...graph, activeOperators: countActiveLedgerOperators() },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
+import { haystackIncludes } from "@/lib/portal/search-normalize";
 import { facadePortalB2b } from "@/content/facade";
 import { STATUS_LABELS, getListNextStepHint } from "@/lib/b2b/b2b-convention-wizard";
 
@@ -18,6 +20,7 @@ type Row = {
 export function B2bAgreementsList({ organizationId }: { organizationId?: string }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [q, setQ] = useState("");
 
   useEffect(() => {
     const q = organizationId ? `?organizationId=${encodeURIComponent(organizationId)}` : "";
@@ -27,6 +30,16 @@ export function B2bAgreementsList({ organizationId }: { organizationId?: string 
       .finally(() => setLoading(false));
   }, [organizationId]);
 
+  const filtered = useMemo(() => {
+    if (!q.trim()) return rows;
+    return rows.filter((r) =>
+      haystackIncludes(
+        [r.title, r.reference, r.authorOrg.displayName, r.counterpartyOrg.displayName].join(" "),
+        q,
+      ),
+    );
+  }, [rows, q]);
+
   if (loading) return <p className="text-sm text-[var(--scorp-muted)]">Chargement…</p>;
 
   if (rows.length === 0) {
@@ -34,8 +47,16 @@ export function B2bAgreementsList({ organizationId }: { organizationId?: string 
   }
 
   return (
+    <div className="space-y-4">
+      <LiveSearchInput
+        value={q}
+        onChange={setQ}
+        matchCount={filtered.length}
+        totalCount={rows.length}
+        placeholder="Réf., structure, titre…"
+      />
     <ul className="space-y-3">
-      {rows.map((r) => (
+      {filtered.map((r) => (
         <li key={r.id}>
           <Link href={`/portal/conventions/${r.id}`} className="portal-card block p-4 text-sm scorp-card-lift">
             <p className="text-white">{r.title}</p>
@@ -52,5 +73,6 @@ export function B2bAgreementsList({ organizationId }: { organizationId?: string 
         </li>
       ))}
     </ul>
+    </div>
   );
 }

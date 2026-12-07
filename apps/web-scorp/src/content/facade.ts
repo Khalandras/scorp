@@ -360,7 +360,7 @@ export const facadePortalB2b = {
   listTitle: "Contrats entre structures",
   listKicker: "Portail",
   listLead:
-    "Accord commercial entre deux employeurs. Le cabinet peut visaer ou valider des offres ; il n'est pas partie au contrat.",
+    "Accord commercial entre deux employeurs. Le cabinet peut viser ou valider des offres ; il n'est pas partie au contrat.",
   newButton: "Nouveau contrat entre structures",
   detailKicker: "Contrat entre structures",
   backToList: "Liste des contrats",
@@ -380,7 +380,7 @@ export const facadePortalB2b = {
     "Vous rédigez pour votre structure (partie A). Choisissez l'autre employeur, le contenu, puis comment le contrat sera signé.",
   newSteps: ["Partenaire", "Contenu", "Mode de signature", "Finalisation", "Documents"] as const,
   wizardCabinetRoleOneLiner:
-    "Le cabinet Scorpion peut visaer le projet ou approuver vos offres catalogue. Il n'est pas co-contractant.",
+    "Le cabinet Scorpion peut viser le projet ou approuver vos offres catalogue. Il n'est pas co-contractant.",
   wizardContinue: "Continuer",
   wizardBack: "Revenir",
   wizardStepLocked: "Complétez l'étape précédente pour débloquer celle-ci.",

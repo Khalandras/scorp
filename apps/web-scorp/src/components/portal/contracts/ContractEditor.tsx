@@ -15,6 +15,7 @@ import { ContractClauseOptions } from "@/components/portal/contracts/ContractCla
 import { ParticipationClauseParams } from "@/components/portal/contracts/ParticipationClauseParams";
 import { ContractEmployeeInvite } from "@/components/portal/contracts/ContractEmployeeInvite";
 import { ContractDeletePanel } from "@/components/portal/contracts/ContractDeletePanel";
+import { ContractEmployerBanner } from "@/components/portal/contracts/ContractEmployerBanner";
 
 type GradeOption = {
   gradeId: string;
@@ -64,6 +65,13 @@ type Props = {
   employeeInviteUrl: string | null;
   employeeInviteExpiresAt: string | null;
   employeeInviteSubmittedAt: string | null;
+  employerOrg?: {
+    id: string;
+    displayName: string;
+    legalName: string;
+    legalForm: string;
+    representativeName: string;
+  } | null;
 };
 
 function validationErrorLabel(err: { field: string; message: string }): string {
@@ -155,6 +163,7 @@ export function ContractEditor({
   employeeInviteUrl,
   employeeInviteExpiresAt,
   employeeInviteSubmittedAt,
+  employerOrg,
 }: Props) {
   const router = useRouter();
   const [status, setStatus] = useState<"DRAFT" | "FINAL">(initialStatus);
@@ -534,7 +543,8 @@ export function ContractEditor({
 
   if (status === "FINAL") {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-6">
+        <div className="space-y-6">
         <div className="portal-card p-6 space-y-4">
           {regenBusy && (
             <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
@@ -628,16 +638,25 @@ export function ContractEditor({
             </button>
           </div>
         </div>
-        {documentPreviewPanel()}
+        </div>
+        <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+          {documentPreviewPanel()}
+        </div>
       </div>
     );
   }
 
-  return (
+  const formColumn = (
     <div className="space-y-6">
-      <p className="text-xs text-[var(--scorp-muted)]">
-        Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
-      </p>
+      {employerKind === "ORGANIZATION" && employerOrg ? (
+        <ContractEmployerBanner
+          organizationId={employerOrg.id}
+          displayName={employerOrg.displayName}
+          legalName={employerOrg.legalName}
+          legalForm={employerOrg.legalForm}
+          representativeName={employerOrg.representativeName}
+        />
+      ) : null}
 
       <section className="portal-card p-6 space-y-4">
         <h2 className="text-sm font-medium text-white">Salarié</h2>
@@ -677,9 +696,9 @@ export function ContractEditor({
         />
       </section>
 
-      <section className="portal-card p-6 space-y-4">
-        <h2 className="text-sm font-medium text-white">Poste</h2>
-        <label className="block text-xs text-[var(--scorp-muted)]">
+      <section className="portal-card grid gap-4 p-6 sm:grid-cols-2">
+        <h2 className="text-sm font-medium text-white sm:col-span-2">Poste</h2>
+        <label className="block text-xs text-[var(--scorp-muted)] sm:col-span-2">
           Grade
           <select
             className="portal-field"
@@ -694,9 +713,7 @@ export function ContractEditor({
           </select>
         </label>
         <p className="text-xs text-[var(--scorp-muted)]">
-          Secteur : <span className="text-white">{sectorLabelFr}</span> · montants en{" "}
-          <strong className="font-normal text-white">$ par semaine</strong> (plafond grille, pas le salaire réel
-          obligatoire).
+          Secteur <span className="text-white">{sectorLabelFr}</span> · plafonds grille en $ / semaine.
         </p>
         <details className="text-xs text-[var(--scorp-muted)]">
           <summary className="cursor-pointer text-[var(--scorp-gold)]">Voir la grille de ce secteur</summary>
@@ -746,6 +763,14 @@ export function ContractEditor({
           Max barème : <strong>{weeklyMax.toLocaleString("fr-FR")} $</strong> / semaine
           {selectedGrade ? ` (${selectedGrade.labelFr})` : ""}
         </p>
+        <details className="portal-card border border-white/10 p-3 text-xs text-[var(--scorp-muted)]">
+          <summary className="cursor-pointer text-[var(--scorp-gold)]">Rappels barème C.T.S.A.</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-4">
+            <li>Plafonds hebdomadaires par grade, pas un salaire imposé.</li>
+            <li>Intéressement : respect des clauses participation et du plafond du grade.</li>
+            <li>Override hors barème : réservé manager, motif obligatoire.</li>
+          </ul>
+        </details>
         {!cabinetPreset && (
           <label className="block text-xs text-[var(--scorp-muted)]">
             Modèle
@@ -932,8 +957,6 @@ export function ContractEditor({
       )}
       {message && <p className="text-sm text-[var(--scorp-muted)]">{message}</p>}
 
-      {documentPreviewPanel()}
-
       <p className="text-xs text-[var(--scorp-muted)]">
         Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
       </p>
@@ -962,6 +985,20 @@ export function ContractEditor({
         >
           Finaliser
         </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      <p className="text-xs text-[var(--scorp-muted)] lg:col-span-2">
+        Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
+      </p>
+      <div className="lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-6">
+        <div className="space-y-6">{formColumn}</div>
+        <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+          {documentPreviewPanel()}
+        </div>
       </div>
     </div>
   );

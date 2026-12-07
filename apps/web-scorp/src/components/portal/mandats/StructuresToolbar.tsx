@@ -2,7 +2,8 @@
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
-import { PortalSearchField, type PortalSearchSuggestRow } from "@/components/portal/PortalSearchField";
+import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
+import { type PortalSearchSuggestRow } from "@/components/portal/PortalSearchField";
 import { usePortalSuggest } from "@/hooks/use-portal-suggest";
 import { filterEmployerOrgs, type OrgFilterRow } from "@/lib/portal/filter-orgs-locally";
 import { mergeSearchParams } from "@/lib/portal/merge-search-params";
@@ -104,36 +105,32 @@ export function StructuresToolbar({
       {createOrgAction ? (
         <div className="flex flex-wrap items-center justify-between gap-3">{createOrgAction}</div>
       ) : null}
-      <form
-        className="flex flex-wrap items-end gap-3 text-sm"
-        onSubmit={(e) => {
-          e.preventDefault();
-          syncUrlQ(filterText, true);
-        }}
-      >
-        <PortalSearchField
+      <div className="flex flex-wrap items-end gap-3 text-sm">
+        <LiveSearchInput
           label="Rechercher une structure"
-          placeholder="Nom commercial ou raison sociale…"
+          placeholder="Organisation, dirigeant, raison sociale…"
           value={filterText}
-          onChange={(next) => {
-            onFilterTextChange(next);
-            syncUrlQ(next);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              syncUrlQ(filterText, true);
-            }
-          }}
-          onBlur={() => syncUrlQ(filterText, true)}
-          pendingHint={pendingHint}
-          suggestions={suggestRows}
-          onPickSuggestion={pickOrg}
+          onChange={onFilterTextChange}
+          matchCount={filteredCount}
+          totalCount={orgs.length}
         />
-        <p className="self-end pb-1 text-xs text-[var(--scorp-muted)]">
-          {filteredCount} structure{filteredCount === 1 ? "" : "s"}
-        </p>
-      </form>
+        {pendingHint}
+        {suggestRows.length > 0 ? (
+          <ul className="w-full space-y-1 text-xs">
+            {suggestRows.slice(0, 6).map((row) => (
+              <li key={row.id}>
+                <button
+                  type="button"
+                  className="scorp-link"
+                  onClick={() => pickOrg(row)}
+                >
+                  {row.primary}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

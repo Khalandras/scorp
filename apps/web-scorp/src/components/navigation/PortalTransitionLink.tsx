@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTransition, type ComponentProps, type ReactNode } from "react";
+import { useTransition, type ComponentProps, type ReactNode, useEffect } from "react";
+import { emitPortalNavEnd, emitPortalNavStart } from "@/components/portal/PortalRouteProgressBar";
 
 type Props = Omit<ComponentProps<typeof Link>, "onClick"> & {
   children: ReactNode;
@@ -11,6 +12,11 @@ type Props = Omit<ComponentProps<typeof Link>, "onClick"> & {
 export function PortalTransitionLink({ href, className, children, prefetch, ...rest }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (pending) emitPortalNavStart();
+    else emitPortalNavEnd();
+  }, [pending]);
   const hrefStr =
     typeof href === "string"
       ? href

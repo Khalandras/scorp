@@ -10,6 +10,8 @@ import { B2bInvitePanel } from "@/components/portal/b2b/B2bInvitePanel";
 import { B2bActivationPanel } from "@/components/portal/b2b/B2bActivationPanel";
 import { B2bDeliverablesPanel } from "@/components/portal/b2b/B2bDeliverablesPanel";
 import { B2bConventionWizardNav } from "@/components/portal/b2b/B2bConventionWizardNav";
+import { B2bConventionPreviewPanel } from "@/components/portal/b2b/B2bConventionPreviewPanel";
+import { B2B_QUICK_CLAUSE_TEMPLATES, mergeQuickClause } from "@/lib/b2b/b2b-standard-clauses";
 import { B2bNextStepBanner, B2bCabinetRoleOneLiner } from "@/components/portal/b2b/B2bNextStepBanner";
 import { facadePortalB2b } from "@/content/facade";
 import {
@@ -695,6 +697,21 @@ export function B2bAgreementFormBuilder({
         <h2 className="border-t border-[var(--scorp-border)] pt-4 text-sm font-medium text-white">
           {facadePortalB2b.customArticlesTitle}
         </h2>
+        {editable ? (
+          <div className="flex flex-wrap gap-2">
+            {B2B_QUICK_CLAUSE_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                className="rounded border border-[var(--scorp-gold)]/35 px-2 py-1 text-[10px] uppercase tracking-wide text-[var(--scorp-gold)]"
+                disabled={customArticles.some((a) => a.id === tpl.id)}
+                onClick={() => setCustomArticles((prev) => mergeQuickClause(prev, tpl.id))}
+              >
+                + {tpl.title}
+              </button>
+            ))}
+          </div>
+        ) : null}
         {customArticles.map((a) => (
           <div key={a.id} className="rounded border border-white/10 p-2 text-xs">
             <strong>{a.title}</strong>
@@ -711,7 +728,7 @@ export function B2bAgreementFormBuilder({
             />
             <textarea
               className="scorp-field min-h-[72px] w-full text-sm"
-              placeholder="Texte (ex. paiement des factures employés le vendredi)"
+              placeholder="Ex. : Les factures liées aux prestations seront réglées sous quinze (15) jours ouvrés à réception, par virement sur le compte désigné par la partie créancière. En cas de retard, des intérêts au taux légal de l'État de San Andreas pourront être exigibles."
               value={articleDraft.body}
               onChange={(e) => setArticleDraft((d) => ({ ...d, body: e.target.value }))}
             />
@@ -753,6 +770,7 @@ export function B2bAgreementFormBuilder({
             />
           </label>
         </div>
+        <B2bConventionPreviewPanel agreementId={id} />
         {wizardNavFooter()}
       </section>
 
@@ -874,6 +892,7 @@ export function B2bAgreementFormBuilder({
             />
           </>
         ) : null}
+        <B2bConventionPreviewPanel agreementId={id} />
         {wizardNavFooter({ showContinue: false })}
       </section>
 

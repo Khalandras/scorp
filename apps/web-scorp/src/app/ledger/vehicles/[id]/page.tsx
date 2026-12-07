@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addSighting, uploadLedgerAttachment } from "@/app/actions";
 import { LedgerPageBody } from "@/components/ledger/LedgerPageBody";
+import { LedgerRedactedNotes } from "@/components/ledger/LedgerRedactedNotes";
 import { LedgerPasteUpload } from "@/components/LedgerPasteUpload";
 import { requireLedger, requireMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -31,6 +32,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
         Grand Livre
       </Link>
       <h1 className="mt-4 font-mono text-3xl text-white">{vehicle.plateDisplay}</h1>
+      {vehicle.notes ? <LedgerRedactedNotes text={vehicle.notes} code="VEHICLE" /> : null}
       {vehicle.owner && (
         <p className="mt-2 text-sm">
           Propriétaire :{" "}
