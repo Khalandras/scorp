@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { ForceGraphMethods } from "react-force-graph-2d";
 import { useLedgerGraphPalette } from "@/components/ledger/constellation/useLedgerGraphPalette";
 import { useReducedMotion } from "@/components/ledger/constellation/useReducedMotion";
@@ -11,7 +11,18 @@ const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false 
 
 type GraphData = { nodes: LedgerGraphNode[]; links: LedgerGraphLink[] };
 
-type SimNode = LedgerGraphNode & { x?: number; y?: number; vx?: number; vy?: number };
+type SimNode = LedgerGraphNode & {
+  x?: number;
+  y?: number;
+  vx?: number;
+  vy?: number;
+  z?: number;
+};
+
+const GOLDEN_ANGLE = 2.39996;
+const ORPHAN_SEED_RADIUS = 115;
+const LINK_CURVE_MAIN = 0.16;
+const LINK_CURVE_DENDRITE = -0.08;
 
 function linkEndpointId(raw: string | { id?: string }): string {
   return typeof raw === "string" ? raw : (raw.id ?? "");
@@ -24,12 +35,10 @@ function seedOrphanPositions(nodes: SimNode[], links: LedgerGraphLink[]) {
     touched.add(linkEndpointId(l.target as string | { id?: string }));
   }
   const orphans = nodes.filter((n) => !touched.has(n.id));
-  const cols = Math.max(1, Math.ceil(Math.sqrt(orphans.length)));
   orphans.forEach((n, i) => {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
-    n.x = (col - (cols - 1) / 2) * 90;
-    n.y = (row - (cols - 1) / 2) * 90 - 40;
+    const angle = i * GOLDEN_ANGLE;
+    n.x = Math.cos(angle) * ORPHAN_SEED_RADIUS;
+    n.y = Math.sin(angle) * ORPHAN_SEED_RADIUS;
   });
 }
 
@@ -55,12 +64,46 @@ function buildNeighborSet(activeId: string | null, links: LedgerGraphLink[]): Se
   return neighbors;
 }
 
+function buildRank2Set(activeId: string | null, links: LedgerGraphLink[]): Set<string> {
+  const rank1 = buildNeighborSet(activeId, links);
+  const rank2 = new Set<string>();
+  if (!activeId || rank1.size === 0) return rank2;
+  for (const id of rank1) {
+    for (const n of buildNeighborSet(id, links)) {
+      if (n !== activeId && !rank1.has(n)) rank2.add(n);
+    }
+  }
+  return rank2;
+}
+
 function nodePhase(id: string): number {
   let h = 0;
   for (let i = 0; i < id.length; i += 1) {
     h = (h * 31 + id.charCodeAt(i)) | 0;
   }
   return (h % 628) / 100;
+}
+
+function assignNodeDepth(nodes: SimNode[], degreeMap: Map<string, number>, activeNodeId: string | null) {
+  for (const n of nodes) {
+    const t = nodePhase(n.id) / 6.28;
+    let z = -0.8 + t * 1.7;
+    const degree = degreeMap.get(n.id) ?? 0;
+    if (degree >= 3 || n.id === activeNodeId) {
+      z = Math.max(z, 0.45);
+    }
+    n.z = z;
+  }
+}
+
+function depthScaleFromZ(z: number): number {
+  const t = (z + 0.8) / 1.7;
+  return Math.min(1.22, Math.max(0.78, 0.78 + t * 0.44));
+}
+
+function clarityFromZ(z: number): number {
+  const t = (z + 0.8) / 1.7;
+  return 0.55 + 0.45 * Math.min(1, Math.max(0, t));
 }
 
 function somaRadius(degree: number): number {
@@ -76,6 +119,14 @@ function hexAlpha(hex: string, alpha: number): string {
     return `${hex}${a}`;
   }
   return hex;
+}
+
+function linkImpulsePhase(linkId: string): number {
+  let h = 0;
+  for (let i = 0; i < linkId.length; i += 1) {
+    h = (h * 33 + linkId.charCodeAt(i)) | 0;
+  }
+  return (h % 1000) / 1000;
 }
 
 type D3SimNode = SimNode & { x: number; y: number; vx?: number; vy?: number };
@@ -125,26 +176,86 @@ function drawLockReticle(ctx: CanvasRenderingContext2D, x: number, y: number, r:
   }
 }
 
+type LinkPoint = { x: number; y: number };
+
+function resolveLinkNode(
+  raw: string | SimNode,
+  nodeById: Map<string, SimNode>,
+): SimNode | undefined {
+  if (typeof raw === "object" && raw !== null && "x" in raw) {
+    return raw as SimNode;
+  }
+  return nodeById.get(linkEndpointId(raw));
+}
+
+function quadraticControl(
+  source: LinkPoint,
+  target: LinkPoint,
+  curvature: number,
+): { cpX: number; cpY: number } {
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const midX = (source.x + target.x) / 2;
+  const midY = (source.y + target.y) / 2;
+  const perpX = -dy / dist;
+  const perpY = dx / dist;
+  return {
+    cpX: midX + perpX * dist * curvature,
+    cpY: midY + perpY * dist * curvature,
+  };
+}
+
+function pointOnQuadratic(source: LinkPoint, cp: LinkPoint, target: LinkPoint, t: number): LinkPoint {
+  const u = 1 - t;
+  return {
+    x: u * u * source.x + 2 * u * t * cp.x + t * t * target.x,
+    y: u * u * source.y + 2 * u * t * cp.y + t * t * target.y,
+  };
+}
+
+function strokeQuadratic(
+  ctx: CanvasRenderingContext2D,
+  source: LinkPoint,
+  cp: LinkPoint,
+  target: LinkPoint,
+) {
+  ctx.beginPath();
+  ctx.moveTo(source.x, source.y);
+  ctx.quadraticCurveTo(cp.x, cp.y, target.x, target.y);
+  ctx.stroke();
+}
+
 export function LedgerForceGraph({
   data,
   focusId,
+  selectedNodeId,
   onNodeClick,
+  onBackgroundClick,
   highlightNodeIds,
   linkPickActive,
 }: {
   data: GraphData;
   focusId: string | null;
+  selectedNodeId: string | null;
   onNodeClick: (node: LedgerGraphNode) => void;
+  onBackgroundClick?: () => void;
   highlightNodeIds: string[];
   linkPickActive: boolean;
 }) {
   const reduced = useReducedMotion();
   const [hoverNodeId, setHoverNodeId] = useState<string | null>(null);
+  const [focusHintConsumed, setFocusHintConsumed] = useState(false);
+  const [pointerNorm, setPointerNorm] = useState({ x: 0, y: 0 });
   const palette = useLedgerGraphPalette();
-  const activeNodeId = focusId ?? hoverNodeId;
+  const initialFocusId = focusHintConsumed ? null : focusId;
+  const activeNodeId = selectedNodeId ?? hoverNodeId ?? initialFocusId;
   const fgRef = useRef<ForceGraphMethods | undefined>(undefined);
   const lastFitKey = useRef("");
   const didFitRef = useRef(false);
+  const lastPannedId = useRef<string | null>(null);
+  const centroidRef = useRef({ x: 0, y: 0 });
+  const nodeByIdRef = useRef<Map<string, SimNode>>(new Map());
 
   const graphData = useMemo(() => {
     const nodes: SimNode[] = data.nodes.map((n) => ({ ...n }));
@@ -159,10 +270,23 @@ export function LedgerForceGraph({
 
   const degreeMap = useMemo(() => buildDegreeMap(graphData.links), [graphData.links]);
 
-  const neighborSet = useMemo(
+  useEffect(() => {
+    assignNodeDepth(graphData.nodes, degreeMap, activeNodeId);
+    nodeByIdRef.current = new Map(graphData.nodes.map((n) => [n.id, n]));
+    graphData.nodes.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
+  }, [graphData.nodes, degreeMap, activeNodeId]);
+
+  const rank1Set = useMemo(
     () => buildNeighborSet(activeNodeId, graphData.links),
     [activeNodeId, graphData.links],
   );
+
+  const rank2Set = useMemo(
+    () => buildRank2Set(activeNodeId, graphData.links),
+    [activeNodeId, graphData.links],
+  );
+
+  const neighborSet = rank1Set;
 
   useEffect(() => {
     const g = fgRef.current;
@@ -171,15 +295,15 @@ export function LedgerForceGraph({
     const link = g.d3Force("link") as unknown as {
       distance?: (value: number) => void;
     };
-    link?.distance?.(42);
+    link?.distance?.(38);
 
     const charge = g.d3Force("charge") as unknown as { strength?: (v: number) => void };
-    charge?.strength?.(-85);
+    charge?.strength?.(-75);
 
     const center = g.d3Force("center") as unknown as { strength?: (v: number) => void };
-    center?.strength?.(0.12);
+    center?.strength?.(0.22);
 
-    g.d3Force("orphanRing", forceOrphanRing(degreeMap, 220, 0.035) as never);
+    g.d3Force("orphanRing", forceOrphanRing(degreeMap, 125, 0.055) as never);
   }, [graphData, degreeMap]);
 
   const highlightSet = useMemo(() => new Set(highlightNodeIds), [highlightNodeIds]);
@@ -207,59 +331,118 @@ export function LedgerForceGraph({
     if (key === lastFitKey.current) return;
     lastFitKey.current = key;
     didFitRef.current = false;
+    setFocusHintConsumed(false);
+    lastPannedId.current = null;
   }, [focusId, graphData.nodes.length]);
+
+  useEffect(() => {
+    if (!selectedNodeId || selectedNodeId === lastPannedId.current) return;
+    const g = fgRef.current;
+    if (!g) return;
+    const node = graphData.nodes.find((n) => n.id === selectedNodeId);
+    if (node && typeof node.x === "number" && typeof node.y === "number") {
+      g.centerAt(node.x, node.y, reduced ? 0 : 450);
+      lastPannedId.current = selectedNodeId;
+    }
+  }, [selectedNodeId, graphData.nodes, reduced]);
+
+  useEffect(() => {
+    if (reduced) return;
+    let raf = 0;
+    const tick = () => {
+      const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
+      g?.refresh?.();
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
+
+  const updateCentroid = useCallback((nodes: SimNode[]) => {
+    let sx = 0;
+    let sy = 0;
+    let c = 0;
+    for (const n of nodes) {
+      if (typeof n.x === "number" && typeof n.y === "number") {
+        sx += n.x;
+        sy += n.y;
+        c += 1;
+      }
+    }
+    if (c > 0) centroidRef.current = { x: sx / c, y: sy / c };
+  }, []);
 
   const nodeColor = useCallback(
     (node: object) => palette.nodes[(node as LedgerGraphNode).kind] ?? "#b8860b",
     [palette.nodes],
   );
 
-  const linkColorWithAlpha = useCallback(
-    (link: object) => {
-      const l = link as LedgerGraphLink;
-      const hex = palette.links[l.kind] ?? "#b8860b";
-      if (hex.startsWith("#") && hex.length === 7) {
-        return `${hex}b3`;
-      }
-      return "rgba(184, 134, 11, 0.45)";
-    },
-    [palette.links],
-  );
-
-  const particleColor = useCallback(
-    (link: object) => palette.links[(link as LedgerGraphLink).kind] ?? "#b8860b",
-    [palette.links],
-  );
-
-  const isLinkActive = useCallback(
-    (link: LedgerGraphLink) => {
-      if (!activeNodeId) return false;
+  const linkRank = useCallback(
+    (link: LedgerGraphLink): "rest" | "rank1" | "rank2" => {
+      if (!activeNodeId) return "rest";
       const sid = linkEndpointId(link.source as string | { id?: string });
       const tid = linkEndpointId(link.target as string | { id?: string });
-      return sid === activeNodeId || tid === activeNodeId;
+      if (sid === activeNodeId || tid === activeNodeId) return "rank1";
+      const s1 = rank1Set.has(sid);
+      const t1 = rank1Set.has(tid);
+      const s2 = rank2Set.has(sid);
+      const t2 = rank2Set.has(tid);
+      if ((s1 && t2) || (s2 && t1) || (s2 && t2)) return "rank2";
+      return "rest";
     },
-    [activeNodeId],
+    [activeNodeId, rank1Set, rank2Set],
   );
 
-  const linkDirectionalParticlesCount = useCallback(
-    (link: object) => {
-      if (reduced) return 0;
-      return isLinkActive(link as LedgerGraphLink) ? 4 : 1;
-    },
-    [isLinkActive, reduced],
-  );
+  const paintNeuralLink = useCallback(
+    (link: object, ctx: CanvasRenderingContext2D, globalScale: number) => {
+      const l = link as LedgerGraphLink;
+      const source = resolveLinkNode(l.source as string | SimNode, nodeByIdRef.current);
+      const target = resolveLinkNode(l.target as string | SimNode, nodeByIdRef.current);
+      if (!source || !target || typeof source.x !== "number" || typeof target.x !== "number") return;
 
-  const linkDirectionalParticleSpeedFor = useCallback(
-    (link: object) => {
-      if (reduced) return 0;
-      return isLinkActive(link as LedgerGraphLink) ? 0.012 : 0.003;
-    },
-    [isLinkActive, reduced],
-  );
+      const srcPt = { x: source.x, y: source.y };
+      const tgtPt = { x: target.x, y: target.y };
+      const srcColor = palette.nodes[source.kind] ?? "#b8860b";
+      const tgtColor = palette.nodes[target.kind] ?? "#b8860b";
+      const rank = linkRank(l);
+      const baseOpacity = rank === "rank1" ? 0.85 : rank === "rank2" ? 0.45 : 0.16;
+      const mainCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_MAIN);
+      const dendCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_DENDRITE);
 
-  const linkDirectionalParticleWidthFor = useCallback(
-    (link: object) => (isLinkActive(link as LedgerGraphLink) ? 3.6 : 1.6),
-    [isLinkActive],
+      const grad = ctx.createLinearGradient(srcPt.x, srcPt.y, tgtPt.x, tgtPt.y);
+      grad.addColorStop(0, hexAlpha(srcColor, baseOpacity));
+      grad.addColorStop(1, hexAlpha(tgtColor, baseOpacity));
+
+      const lineW = (0.55 + l.weight * 0.85) / globalScale;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineW;
+      strokeQuadratic(ctx, srcPt, mainCp, tgtPt);
+
+      ctx.strokeStyle = hexAlpha(srcColor, baseOpacity * 0.55);
+      ctx.lineWidth = 0.5 / globalScale;
+      strokeQuadratic(ctx, srcPt, dendCp, tgtPt);
+
+      if (!reduced && rank !== "rest") {
+        const now = performance.now();
+        const phase0 = linkImpulsePhase(l.id);
+        const period = rank === "rank1" ? 1200 : 2000;
+        const speed = rank === "rank1" ? 1 : 0.65;
+        const t = ((now / period) * speed + phase0) % 1;
+        const head = pointOnQuadratic(srcPt, mainCp, tgtPt, t);
+        const tailT = Math.max(0, t - 0.08);
+        const tail = pointOnQuadratic(srcPt, mainCp, tgtPt, tailT);
+        const impulseGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        impulseGrad.addColorStop(0, hexAlpha("#fff8e8", 0));
+        impulseGrad.addColorStop(1, hexAlpha("#ffe4a8", rank === "rank1" ? 0.95 : 0.55));
+        ctx.strokeStyle = impulseGrad;
+        ctx.lineWidth = (rank === "rank1" ? 2.2 : 1.4) / globalScale;
+        ctx.beginPath();
+        ctx.moveTo(tail.x, tail.y);
+        ctx.lineTo(head.x, head.y);
+        ctx.stroke();
+      }
+    },
+    [linkRank, palette.nodes, reduced],
   );
 
   const paintNeuralNode = useCallback(
@@ -267,41 +450,51 @@ export function LedgerForceGraph({
       const n = node as SimNode;
       if (typeof n.x !== "number" || typeof n.y !== "number") return;
 
+      const z = n.z ?? 0;
+      const parallax = 8 * z;
+      const px = n.x + pointerNorm.x * parallax;
+      const py = n.y + pointerNorm.y * parallax;
+      const scale = depthScaleFromZ(z);
+      const clarity = clarityFromZ(z);
+
       const degree = degreeMap.get(n.id) ?? 0;
       const kindColor = palette.nodes[n.kind] ?? "#b8860b";
-      const emphasized =
-        activeNodeId === n.id ||
-        highlightSet.has(n.id) ||
-        (focusId !== null && n.id === focusId);
+      const emphasized = activeNodeId === n.id || highlightSet.has(n.id);
       const phase = nodePhase(n.id);
       const breath = reduced
         ? 1
         : 0.82 + 0.18 * Math.sin(performance.now() * 0.0025 + phase);
       const auraBase = emphasized ? 18 : 12;
-      const auraRadius = auraBase * breath * (emphasized ? 1.15 : 1);
-      const auraInner = hexAlpha(kindColor, emphasized ? 0.42 : 0.18);
+      const auraRadius = auraBase * breath * scale * (emphasized ? 1.15 : 1);
+      const auraInner = hexAlpha(kindColor, (emphasized ? 0.42 : 0.18) * clarity);
       const auraOuter = hexAlpha(kindColor, 0);
 
-      const aura = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, auraRadius);
+      const aura = ctx.createRadialGradient(px, py, 0, px, py, auraRadius);
       aura.addColorStop(0, auraInner);
-      aura.addColorStop(0.55, hexAlpha(kindColor, emphasized ? 0.12 : 0.05));
+      aura.addColorStop(0.55, hexAlpha(kindColor, (emphasized ? 0.12 : 0.05) * clarity));
       aura.addColorStop(1, auraOuter);
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, auraRadius, 0, Math.PI * 2);
+      ctx.arc(px, py, auraRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      const r = somaRadius(degree);
-      ctx.fillStyle = kindColor;
+      const r = somaRadius(degree) * scale;
+      const specX = px - 0.3 * r;
+      const specY = py - 0.3 * r;
+      const somaGrad = ctx.createRadialGradient(specX, specY, 0, px, py, r);
+      somaGrad.addColorStop(0, hexAlpha("#fff8ef", 0.9 * clarity));
+      somaGrad.addColorStop(0.35, kindColor);
+      somaGrad.addColorStop(1, hexAlpha(kindColor, 0.35));
+      ctx.fillStyle = somaGrad;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.arc(px, py, r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = emphasized ? "#ffffff" : hexAlpha("#f0ebe3", 0.65);
+      ctx.strokeStyle = emphasized ? hexAlpha("#ffffff", clarity) : hexAlpha("#f0ebe3", 0.65 * clarity);
       ctx.lineWidth = 1 / globalScale;
       ctx.stroke();
 
-      if (emphasized || activeNodeId === n.id) {
-        drawLockReticle(ctx, n.x, n.y, r, kindColor);
+      if (emphasized) {
+        drawLockReticle(ctx, px, py, r, kindColor);
       }
 
       const showLabel =
@@ -314,19 +507,44 @@ export function LedgerForceGraph({
       if (showLabel && n.label) {
         const fontSize = Math.max(8, 10 / globalScale);
         ctx.font = `${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
-        ctx.fillStyle = "rgba(240, 235, 227, 0.85)";
+        const cx = centroidRef.current.x;
+        const cy = centroidRef.current.y;
+        let ux = px - cx;
+        let uy = py - cy;
+        const len = Math.hypot(ux, uy) || 1;
+        ux /= len;
+        uy /= len;
+        const labelX = px + ux * (r + 10);
+        const labelY = py + uy * (r + 10);
+        const metrics = ctx.measureText(n.label);
+        const pad = 4 / globalScale;
+        const boxW = metrics.width + pad * 2;
+        const boxH = fontSize + pad * 2;
+        const boxX = labelX - boxW / 2;
+        const boxY = labelY - pad;
+
+        ctx.fillStyle = "rgba(5, 5, 8, 0.78)";
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 3 / globalScale);
+        ctx.fill();
+        ctx.strokeStyle = emphasized ? hexAlpha(kindColor, 0.85) : hexAlpha(kindColor, 0.35);
+        ctx.lineWidth = 1 / globalScale;
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(240, 235, 227, 0.9)";
         ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(n.label, n.x, n.y + r + 4 / globalScale);
+        ctx.textBaseline = "middle";
+        ctx.fillText(n.label, labelX, labelY + fontSize / 2);
       }
     },
     [
       activeNodeId,
       degreeMap,
-      focusId,
       highlightSet,
       neighborSet,
       palette.nodes,
+      pointerNorm.x,
+      pointerNorm.y,
       reduced,
     ],
   );
@@ -340,8 +558,27 @@ export function LedgerForceGraph({
     ctx.fill();
   }, []);
 
+  const onEngineTick = useCallback(() => {
+    updateCentroid(graphData.nodes);
+    graphData.nodes.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
+  }, [graphData.nodes, updateCentroid]);
+
+  const handlePointerMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setPointerNorm({
+      x: Math.max(-1, Math.min(1, nx)),
+      y: Math.max(-1, Math.min(1, ny)),
+    });
+  }, []);
+
   return (
-    <div className="ledger-constellation-canvas h-full min-h-0 w-full">
+    <div
+      className="ledger-constellation-canvas h-full min-h-0 w-full"
+      onMouseMove={handlePointerMove}
+      onMouseLeave={() => setPointerNorm({ x: 0, y: 0 })}
+    >
       <ForceGraph2D
         ref={fgRef}
         graphData={graphData}
@@ -351,21 +588,21 @@ export function LedgerForceGraph({
         nodeColor={nodeColor}
         nodeVal={() => 1}
         nodeRelSize={1}
-        linkColor={linkColorWithAlpha}
-        linkWidth={(link: object) => 0.55 + (link as LedgerGraphLink).weight * 0.85}
-        linkCurvature={0.16}
-        linkDirectionalParticles={linkDirectionalParticlesCount}
-        linkDirectionalParticleSpeed={linkDirectionalParticleSpeedFor}
-        linkDirectionalParticleWidth={linkDirectionalParticleWidthFor}
-        linkDirectionalParticleColor={particleColor}
+        linkColor={() => "rgba(0,0,0,0)"}
+        linkWidth={0}
+        linkDirectionalParticles={() => 0}
+        linkCanvasObject={paintNeuralLink}
+        linkCanvasObjectMode={() => "replace"}
         nodeCanvasObject={paintNeuralNode}
         nodeCanvasObjectMode={() => "replace"}
         nodePointerAreaPaint={paintPointerArea}
         autoPauseRedraw={reduced}
         onNodeHover={(node: object | null) => {
           const n = node as LedgerGraphNode | null;
+          if (n?.id) setFocusHintConsumed(true);
           setHoverNodeId(n?.id ?? null);
         }}
+        onEngineTick={onEngineTick}
         warmupTicks={reduced ? 0 : 80}
         cooldownTicks={reduced ? 0 : 120}
         d3AlphaDecay={reduced ? 1 : 0.028}
@@ -373,11 +610,16 @@ export function LedgerForceGraph({
         enableZoomInteraction
         enablePanInteraction
         onEngineStop={() => {
+          updateCentroid(graphData.nodes);
           if (didFitRef.current) return;
           didFitRef.current = true;
           applyCamera();
         }}
-        onNodeClick={(node: object) => onNodeClick(node as LedgerGraphNode)}
+        onNodeClick={(node: object) => {
+          setFocusHintConsumed(true);
+          onNodeClick(node as LedgerGraphNode);
+        }}
+        onBackgroundClick={() => onBackgroundClick?.()}
         enableNodeDrag={!reduced && !linkPickActive}
       />
     </div>

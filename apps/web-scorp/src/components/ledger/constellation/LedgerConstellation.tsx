@@ -85,6 +85,12 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     setSightingSeedNode(null);
   }, []);
 
+  const onGraphBackgroundClick = useCallback(() => {
+    if (panelMode === "inspect") {
+      closePanel();
+    }
+  }, [panelMode, closePanel]);
+
   const onGraphNodeClick = useCallback(
     (node: LedgerGraphNode) => {
       if (panelMode === "createLink") {
@@ -209,7 +215,9 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             <LedgerForceGraph
               data={{ nodes: data.nodes, links: data.links }}
               focusId={data.focusId}
+              selectedNodeId={inspectNode?.id ?? null}
               onNodeClick={onGraphNodeClick}
+              onBackgroundClick={onGraphBackgroundClick}
               highlightNodeIds={highlightIds}
               linkPickActive={panelMode === "createLink"}
             />
