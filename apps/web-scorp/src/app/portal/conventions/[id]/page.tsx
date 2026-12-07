@@ -6,7 +6,7 @@ import { B2bAgreementFormBuilder } from "@/components/portal/b2b/B2bAgreementFor
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
 import { canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
 import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
-import { listSectors } from "@/lib/contracts/grille";
+import { safeListSectorsForB2b } from "@/lib/b2b/safe-list-sectors-for-b2b";
 import Link from "next/link";
 import { facadePortalB2b } from "@/content/facade";
 import { scorpDb } from "@khalandras/db-scorp";
@@ -48,7 +48,7 @@ export default async function ConventionDetailPage({ params }: { params: Promise
   if (!canViewInterOrgAgreement(user, row, row.authorOrg, row.counterpartyOrg)) notFound();
 
   const paramsResolved = resolveB2bParams(row.templateId, row.paramsJson as Record<string, unknown>);
-  const sectors = listSectors().map((s) => ({ id: s.id, labelFr: s.labelFr }));
+  const sectors = safeListSectorsForB2b();
 
   const initial = {
     id: row.id,

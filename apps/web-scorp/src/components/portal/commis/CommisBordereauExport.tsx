@@ -103,6 +103,9 @@ export function CommisBordereauExport({
         </button>
         {jpegUrl ? (
           <>
+            <p className="w-full text-[10px] text-[var(--scorp-muted)]">
+              Le lien JPEG fonctionne hors portail (Discord, navigateur invité).
+            </p>
             <button type="button" className="text-xs scorp-link" onClick={() => void copyLink()}>
               Copier lien JPEG
             </button>

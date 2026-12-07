@@ -26,7 +26,8 @@ export default async function ContractsHomePage({
 }) {
   const { user } = await requireContractsPortalUser();
   const staff = isContractsStaff(user);
-  const showEngagementsAtelier = staff && canGenerateEngagements(user);
+  const canGenerateMandats = canGenerateEngagements(user);
+  const showEngagementsAtelier = staff && canGenerateMandats;
   if (!(await hasEmployerPortalAccess(user))) {
     redirect("/portal/matters");
   }
@@ -169,6 +170,7 @@ export default async function ContractsHomePage({
             orgs={orgCards}
             initialQ={initialQ}
             staff={staff}
+            canGenerateMandats={canGenerateMandats}
             showUnassigned={showEngagementsAtelier}
             unassigned={unassigned.map((e) => ({
               ...e,

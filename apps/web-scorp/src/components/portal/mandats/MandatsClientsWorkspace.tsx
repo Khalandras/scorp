@@ -70,10 +70,12 @@ export function MandatsClientsWorkspace({
   structuresToolbarExtras,
   footerLinks,
   createOrgFormPanel,
+  canGenerateMandats = false,
 }: {
   orgs: OrgCardData[];
   initialQ: string;
   staff: boolean;
+  canGenerateMandats?: boolean;
   showUnassigned: boolean;
   unassigned: UnassignedRow[];
   templates: TemplateRow[];
@@ -149,7 +151,7 @@ export function MandatsClientsWorkspace({
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredOrgs.map((o) => (
-                <EmployerOrgCard key={o.id} staff={staff} {...o} />
+                <EmployerOrgCard key={o.id} staff={staff} canGenerateMandats={canGenerateMandats} {...o} />
               ))}
             </div>
           )}

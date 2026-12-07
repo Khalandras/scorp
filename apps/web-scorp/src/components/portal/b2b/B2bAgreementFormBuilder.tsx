@@ -260,7 +260,14 @@ export function B2bAgreementFormBuilder({
     if (id && !initial) void refreshAgreement();
   }, [id, initial, refreshAgreement]);
 
+  const sectorReady = sectors.length > 0 && Boolean(sectorId);
+
   async function saveDraft() {
+    if (!sectorReady) {
+      setMessage("Choisissez un secteur d'activité.");
+      setActiveWizardStep("partner");
+      return;
+    }
     if (!counterpartyId) {
       setMessage("Choisissez une contrepartie.");
       setActiveWizardStep("partner");
@@ -534,8 +541,11 @@ export function B2bAgreementFormBuilder({
             className="scorp-field mt-1 w-full text-sm"
             value={sectorId}
             onChange={(e) => setSectorId(e.target.value)}
-            disabled={!editable}
+            disabled={!editable || sectors.length === 0}
           >
+            {sectors.length === 0 ? (
+              <option value="">Secteurs indisponibles</option>
+            ) : null}
             {sectors.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.labelFr}

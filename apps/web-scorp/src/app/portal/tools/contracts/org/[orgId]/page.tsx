@@ -11,7 +11,7 @@ import { OrgPatronInviteCard } from "@/components/portal/OrgPatronInviteCard";
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
 import { isContractsStaff } from "@/lib/contracts/access";
 import { canViewOrgContractDossier } from "@/lib/contracts/org-contract-dossier-access";
-import { canEditEngagement } from "@/lib/engagements/engagement-access";
+import { canEditEngagement, canGenerateEngagements } from "@/lib/engagements/engagement-access";
 import { MatterListRow } from "@/components/portal/matters/MatterListRow";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
@@ -39,6 +39,7 @@ export default async function OrgContractDossierPage({
   if (!(await canViewOrgContractDossier(user, org, ctx))) notFound();
 
   const staff = isContractsStaff(user);
+  const canGenerateMandats = canGenerateEngagements(user);
   const portalUsers = staff
     ? (
         await scorpDb.user.findMany({
@@ -113,12 +114,14 @@ export default async function OrgContractDossierPage({
   const actions = (
     <>
       <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
-      <Link
-        href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}`}
-        className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
-      >
-        {facadePortalContracts.dossierCabinetMandate}
-      </Link>
+      {canGenerateMandats ? (
+        <Link
+          href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}`}
+          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
+        >
+          + Mandat S·CORP
+        </Link>
+      ) : null}
       <Link
         href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(orgId)}`}
         className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-[var(--scorp-gold)] hover:border-[var(--scorp-gold)]"

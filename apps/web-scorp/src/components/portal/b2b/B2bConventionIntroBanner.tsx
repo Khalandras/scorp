@@ -1,3 +1,5 @@
+"use client";
+
 import { facadePortalB2b } from "@/content/facade";
 import { B2bConventionWizardNav } from "@/components/portal/b2b/B2bConventionWizardNav";
 import { B2bCabinetRoleOneLiner } from "@/components/portal/b2b/B2bNextStepBanner";

@@ -23,6 +23,9 @@ function CountTile({ label, value }: { label: string; value: number }) {
   );
 }
 
+const footerActionClass =
+  "scorp-focus-ring relative rounded border border-[var(--portal-border)] px-2 py-1 text-[10px] text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)]";
+
 export function EmployerOrgCard({
   id,
   displayName,
@@ -34,6 +37,7 @@ export function EmployerOrgCard({
   sectorLabel,
   counts,
   staff,
+  canGenerateMandats,
 }: {
   id: string;
   displayName: string;
@@ -46,11 +50,13 @@ export function EmployerOrgCard({
   /** conventions = mandats cabinet (ClientEngagement), pas les contrats B2B */
   counts: { cdi: number; conventions: number; affaires: number };
   staff: boolean;
+  canGenerateMandats?: boolean;
 }) {
   const logoUrl = logoStorageKey
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
   const dossierHref = `/portal/tools/contracts/org/${encodeURIComponent(id)}`;
+  const mandatHref = `/portal/tools/engagements?orgId=${encodeURIComponent(id)}`;
 
   return (
     <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-3 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
@@ -66,56 +72,63 @@ export function EmployerOrgCard({
       >
         ↗
       </span>
-      <div className="relative z-[2] flex min-w-0 items-start gap-3">
-        <div
-          className="employer-logo-plate flex size-12 shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 p-1"
-          aria-hidden
-        >
-          {logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoUrl} alt="" className="size-full object-contain" />
-          ) : (
-            <span className="text-xs font-medium text-white/80">{initialsFromName(displayName)}</span>
-          )}
+      <div className="pointer-events-none relative z-[2] flex flex-col gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <div
+            className="employer-logo-plate flex size-12 shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 p-1"
+            aria-hidden
+          >
+            {logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoUrl} alt="" className="size-full object-contain" />
+            ) : (
+              <span className="text-xs font-medium text-white/80">{initialsFromName(displayName)}</span>
+            )}
+          </div>
+          <div className="min-w-0 flex-1 pr-6">
+            <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
+            <p className="mt-0.5 truncate text-xs text-[var(--scorp-muted)]">{legalName}</p>
+            {sectorLabel || legalFormLabel ? (
+              <p className="mt-1 text-[10px] text-[var(--scorp-muted)]">
+                {sectorLabel}
+                {sectorLabel && legalFormLabel ? " · " : null}
+                {legalFormLabel}
+              </p>
+            ) : null}
+          </div>
         </div>
-        <div className="min-w-0 flex-1 pr-6">
-          <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
-          <p className="mt-0.5 truncate text-xs text-[var(--scorp-muted)]">{legalName}</p>
-          {sectorLabel || legalFormLabel ? (
-            <p className="mt-1 text-[10px] text-[var(--scorp-muted)]">
-              {sectorLabel}
-              {sectorLabel && legalFormLabel ? " · " : null}
-              {legalFormLabel}
-            </p>
+        <div className="min-h-[1.25rem] text-[10px] text-[var(--scorp-muted)]">
+          {representativeName ? (
+            <span>
+              Dir. : {representativeName}
+              {staff && !hasPatronAccount ? (
+                <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+                  Compte non rattaché
+                </span>
+              ) : null}
+            </span>
+          ) : staff && !hasPatronAccount ? (
+            <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+              Dirigeant à assigner
+            </span>
           ) : null}
         </div>
+        <div className="flex gap-2">
+          <CountTile label="CDI" value={counts.cdi} />
+          <CountTile label="Mandats" value={counts.conventions} />
+          <CountTile label="Affaires" value={counts.affaires} />
+        </div>
       </div>
-      <div className="relative z-[2] min-h-[1.25rem] text-[10px] text-[var(--scorp-muted)]">
-        {representativeName ? (
-          <span>
-            Dir. : {representativeName}
-            {staff && !hasPatronAccount ? (
-              <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
-                Compte non rattaché
-              </span>
-            ) : null}
-          </span>
-        ) : staff && !hasPatronAccount ? (
-          <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
-            Dirigeant à assigner
-          </span>
-        ) : null}
-      </div>
-      <div className="relative z-[2] flex gap-2">
-        <CountTile label="CDI" value={counts.cdi} />
-        <CountTile label="Mandats" value={counts.conventions} />
-        <CountTile label="Affaires" value={counts.affaires} />
-      </div>
-      <div className="relative z-[2] mt-auto flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+      <div className="pointer-events-auto relative z-[2] mt-auto flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
         <ContractsNewButton organizationId={id} label="+ CDI" compact />
+        {canGenerateMandats ? (
+          <Link href={mandatHref} className={footerActionClass} onClick={(e) => e.stopPropagation()}>
+            + Mandat S·CORP
+          </Link>
+        ) : null}
         <Link
           href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(id)}`}
-          className="scorp-focus-ring relative rounded border border-[var(--portal-border)] px-2 py-1 text-[10px] text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)]"
+          className={footerActionClass}
           onClick={(e) => e.stopPropagation()}
         >
           + Convention B2B
