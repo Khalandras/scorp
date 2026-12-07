@@ -398,7 +398,16 @@ export function LedgerForceGraph({
       const l = link as LedgerGraphLink;
       const source = resolveLinkNode(l.source as string | SimNode, nodeByIdRef.current);
       const target = resolveLinkNode(l.target as string | SimNode, nodeByIdRef.current);
-      if (!source || !target || typeof source.x !== "number" || typeof target.x !== "number") return;
+      if (
+        !source ||
+        !target ||
+        typeof source.x !== "number" ||
+        typeof source.y !== "number" ||
+        typeof target.x !== "number" ||
+        typeof target.y !== "number"
+      ) {
+        return;
+      }
 
       const srcPt = { x: source.x, y: source.y };
       const tgtPt = { x: target.x, y: target.y };
