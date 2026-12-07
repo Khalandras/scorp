@@ -1,5 +1,8 @@
 /** Grille indicative cabinet, convention avant mission. */
 
+export const honorairesRedactedClause =
+  "Grille interne réservée aux mandats critique / protecteur de source : palier négocié hors publication et verrouillé sous NDA cabinet.";
+
 export const honorairesDisclaimers = [
   "Montants indicatifs à Los Santos. Convention d'honoraires écrite avant toute mission ; confirmation au premier contact selon les chefs retenus.",
   "Socle + palier couvrent la mission jusqu'à comparution ou accord avec le Bureau du Procureur, sauf options annoncées. Les actes judiciaires ci-dessous s'ajoutent lorsque l'acte a lieu.",

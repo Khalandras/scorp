@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RedactedText } from "@/components/public/RedactedText";
 import { DomainGrid } from "@/components/public/DomainGrid";
+import { facadeExpertisesRedactedClause } from "@/content/facade";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { SectionShell } from "@/components/public/SectionShell";
@@ -64,7 +66,15 @@ export default function ExpertisesPage() {
                 <p className="font-display text-2xl text-[var(--scorp-gold)]">{String(i + 1).padStart(2, "0")}</p>
                 <div>
                   <h2 className="font-display text-2xl text-white">{d.title}</h2>
-                  <p className="mt-4 leading-relaxed text-[var(--scorp-muted)]">{d.body}</p>
+                  <p className="mt-4 leading-relaxed text-[var(--scorp-muted)]">
+                    {d.body}
+                    {d.id === "penal" ? (
+                      <>
+                        {" "}
+                        <RedactedText code="INQUIRY-URGENCE">{facadeExpertisesRedactedClause}</RedactedText>
+                      </>
+                    ) : null}
+                  </p>
                 </div>
               </article>
             </ScrollReveal>

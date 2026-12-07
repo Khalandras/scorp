@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RedactedText } from "@/components/public/RedactedText";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { SectionShell } from "@/components/public/SectionShell";
@@ -10,6 +11,7 @@ import {
   honorairesBaremeCommis,
   honorairesConseil,
   honorairesDisclaimers,
+  honorairesRedactedClause,
   honorairesExemple,
   honorairesOptions,
   honorairesPaliers,
@@ -159,6 +161,9 @@ export default function HonorairesPage() {
             <li key={line}>{line}</li>
           ))}
         </ul>
+        <p className="mt-6 text-xs text-[var(--scorp-muted)]">
+          <RedactedText code="TARIF-NOMINEL">{honorairesRedactedClause}</RedactedText>
+        </p>
         {honorairesDisclaimers.map((d) => (
           <p key={d} className="mt-6 text-xs text-[var(--scorp-muted)]">
             {d}

@@ -26,7 +26,7 @@ export function DomainGrid() {
   const [penal, ...rest] = domains;
   return (
     <div className="scorp-domain-bento grid gap-4 md:grid-cols-2 md:grid-rows-2 md:gap-5">
-      <article className="scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-card-lift scorp-focus-ring group relative overflow-hidden p-8 md:col-span-1 md:row-span-2 md:p-10">
+      <article className="scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-hud-reticle-hover scorp-card-lift scorp-focus-ring group relative overflow-hidden p-8 md:col-span-1 md:row-span-2 md:p-10">
         <p className="scorp-hud-pole-label">
           POLE_{penal.id} · Priorité du groupe
         </p>
@@ -40,7 +40,7 @@ export function DomainGrid() {
       {rest.map((d) => (
         <article
           key={d.title}
-          className="scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-card-lift scorp-focus-ring flex flex-col justify-center p-6 md:p-8"
+          className="scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-hud-reticle-hover scorp-card-lift scorp-focus-ring flex flex-col justify-center p-6 md:p-8"
         >
           <p className="scorp-hud-pole-label">POLE_{d.id}</p>
           <h3 className="font-display mt-2 text-xl text-white">{d.title}</h3>

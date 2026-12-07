@@ -1,5 +1,6 @@
 import { HudMetaLine } from "@/components/public/HudMetaLine";
 import { PublicBreadcrumb } from "@/components/public/PublicBreadcrumb";
+import { TextScrambleText } from "@/components/public/TextScrambleText";
 import { type FacadeHudBreadcrumbKey, facadeHudSystem } from "@/content/facade";
 
 type PublicPageHeaderProps = {
@@ -40,7 +41,7 @@ export function PublicPageHeader({
         {hud ? (
           <div className="scorp-hud-title-wrap mt-4">
             <h1 className="font-display scorp-hud-bracket text-[clamp(2rem,5vw,3.25rem)] font-medium leading-tight text-white">
-              {title}
+              <TextScrambleText text={title} />
             </h1>
           </div>
         ) : (

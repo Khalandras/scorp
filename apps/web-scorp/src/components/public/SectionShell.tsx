@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { HudScrollReveal } from "@/components/public/HudScrollReveal";
+import { TextScrambleText } from "@/components/public/TextScrambleText";
 
 export function SectionShell({
   id,
@@ -58,7 +59,7 @@ export function SectionShell({
             {hud ? (
               <div className="scorp-hud-title-wrap mt-3 pr-[min(38vw,6rem)] sm:pr-[min(32vw,7rem)]">
                 <h2 className="font-display scorp-hud-bracket text-[clamp(1.75rem,4vw,2.5rem)] font-medium text-white">
-                  {title}
+                  <TextScrambleText text={title} />
                 </h2>
               </div>
             ) : (

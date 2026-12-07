@@ -1,4 +1,5 @@
-import { facadeCharter } from "@/content/facade";
+import { RedactedText } from "@/components/public/RedactedText";
+import { facadeCharter, facadeCharterRedactedClause } from "@/content/facade";
 
 export function CharterList() {
   return (
@@ -8,7 +9,16 @@ export function CharterList() {
           <span className="font-display text-2xl text-[var(--scorp-gold)]">{item.n}</span>
           <div>
             <p className="font-medium text-white">{item.title}</p>
-            <p className="mt-1 text-sm text-[var(--scorp-muted)]">{item.text}</p>
+            <p className="mt-1 text-sm text-[var(--scorp-muted)]">
+              {item.n === "01" ? (
+                <>
+                  {item.text}{" "}
+                  <RedactedText code="SUB-ROSA">{facadeCharterRedactedClause}</RedactedText>
+                </>
+              ) : (
+                item.text
+              )}
+            </p>
           </div>
         </li>
       ))}

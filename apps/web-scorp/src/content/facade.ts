@@ -38,6 +38,9 @@ export const facadeTickerLines = [
   facadeStatusBar,
   "AUDITION · SUR RENDEZ-VOUS UNIQUEMENT · LOS SANTOS",
   "DOCUMENTATION · ANALYSE PRÉALABLE · S·CORP. PRIVÉ",
+  "DÉPARTEMENT LEGAL · CELLULE DE DÉFENSE IMMÉDIATE ACTIVE 24/7",
+  "PÔLE INQUIRY · VEILLE STRATÉGIQUE SAN ANDREAS",
+  "PROTOCOLE DE CONFIDENTIALITÉ NIVEAU OMEGA · ACCÈS SUR AUDITION",
 ] as const;
 
 export const facadeHudSystem = {
@@ -63,6 +66,12 @@ export const facadeCharterBand = {
   title: "Trois engagements",
   linkLabel: "Le cabinet",
 } as const;
+
+export const facadeCharterRedactedClause =
+  "Canal d'urgence et filière renseignement : activation sous protocole sub rosa uniquement, sans trace dans les circuits grand public.";
+
+export const facadeExpertisesRedactedClause =
+  "Intervention immédiate hors plages de permanence : cellule Inquiry mobilisable sur filière chiffrée dédiée aux dossiers sensibles.";
 
 export const facadeCharter = [
   {

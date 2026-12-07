@@ -47,7 +47,7 @@ function TeamCard({
 }) {
   return (
     <li
-      className={`scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-hud-chamfer overflow-hidden ${
+      className={`scorp-marble-surface scorp-hud-panel scorp-hud-interactive scorp-hud-chroma-hover scorp-hud-reticle-hover scorp-hud-chamfer overflow-hidden ${
         featured ? "border-[color-mix(in_srgb,var(--scorp-gold)_28%,transparent)]" : ""
       }`}
     >
