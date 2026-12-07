@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 
 export type MatterWorkspaceTab =
@@ -31,8 +31,10 @@ function tabHref(tab: MatterWorkspaceTab, searchParams: URLSearchParams): string
 }
 
 export function MatterWorkspace({
+  matterId,
   staff,
   showCommisPresencesTab,
+  waitingReplyCount = 0,
   banner,
   overview,
   presences,
@@ -42,8 +44,10 @@ export function MatterWorkspace({
   team,
   exchanges,
 }: {
+  matterId: string;
   staff: boolean;
   showCommisPresencesTab?: boolean;
+  waitingReplyCount?: number;
   banner: ReactNode;
   overview: ReactNode;
   presences?: ReactNode;
@@ -53,6 +57,7 @@ export function MatterWorkspace({
   team: ReactNode | null;
   exchanges: ReactNode;
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const raw = searchParams.get("tab");
 
@@ -91,17 +96,26 @@ export function MatterWorkspace({
       >
         {allowed.map((id) => {
           const active = tab === id;
+          const href = `/portal/matters/${matterId}${tabHref(id, searchParams)}`;
+          const showExchangeBadge = id === "exchanges" && waitingReplyCount > 0;
           return (
             <Link
               key={id}
-              href={tabHref(id, searchParams)}
+              href={href}
+              onMouseEnter={() => router.prefetch(href)}
+              onFocus={() => router.prefetch(href)}
               className={
                 active
-                  ? "rounded border border-[var(--scorp-gold)] bg-[color-mix(in_srgb,var(--scorp-gold)_10%,transparent)] px-3 py-1.5 text-[var(--scorp-gold)]"
-                  : "rounded border border-transparent px-3 py-1.5 text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+                  ? "inline-flex items-center gap-1.5 rounded border border-[var(--scorp-gold)] bg-[color-mix(in_srgb,var(--scorp-gold)_10%,transparent)] px-3 py-1.5 text-[var(--scorp-gold)]"
+                  : "inline-flex items-center gap-1.5 rounded border border-transparent px-3 py-1.5 text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
               }
             >
               {TAB_LABELS[id]}
+              {showExchangeBadge ? (
+                <span className="portal-nav-badge min-w-[1.1rem] px-1 text-[9px] leading-4">
+                  {waitingReplyCount}
+                </span>
+              ) : null}
             </Link>
           );
         })}

@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { exportCortexBriefingPng } from "@/lib/ledger/export-cortex-briefing-png";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LedgerForceGraph } from "@/components/ledger/constellation/LedgerForceGraph";
 import { LedgerGraphHud } from "@/components/ledger/constellation/LedgerGraphHud";
@@ -26,7 +27,9 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   const [linkNodeA, setLinkNodeA] = useState<LedgerGraphNode | null>(null);
   const [linkNodeB, setLinkNodeB] = useState<LedgerGraphNode | null>(null);
   const [sightingSeedNode, setSightingSeedNode] = useState<LedgerGraphNode | null>(null);
+  const [impactSimulationNodeId, setImpactSimulationNodeId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const shiftHeldRef = useRef(false);
   const reduce = useReducedMotion();
   const [reveal, setReveal] = useState(false);
 
@@ -84,6 +87,21 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   }, [load]);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Shift") shiftHeldRef.current = true;
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === "Shift") shiftHeldRef.current = false;
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+    };
+  }, []);
+
+  useEffect(() => {
     const tick = window.setInterval(() => {
       if (document.hidden) return;
       void load(undefined, { silent: true });
@@ -108,6 +126,22 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
 
   const onGraphNodeClick = useCallback(
     (node: LedgerGraphNode) => {
+      if (canWrite && shiftHeldRef.current) {
+        setInspectNode(null);
+        setSightingSeedNode(null);
+        if (!linkNodeA) {
+          setPanelMode("createLink");
+          setLinkNodeA(node);
+          return;
+        }
+        if (linkNodeA.id === node.id) return;
+        if (!linkNodeB) {
+          setLinkNodeB(node);
+          setPanelMode("createLink");
+          return;
+        }
+        return;
+      }
       if (panelMode === "createLink") {
         if (!linkNodeA) {
           setLinkNodeA(node);
@@ -120,7 +154,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
       setInspectNode(node);
       setPanelMode("inspect");
     },
-    [panelMode, linkNodeA],
+    [canWrite, panelMode, linkNodeA, linkNodeB],
   );
 
   const onAddNode = useCallback(() => {
@@ -203,6 +237,10 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         onAddSighting={onAddSighting}
         nodes={data?.nodes ?? []}
         activeOperators={data?.activeOperators ?? 0}
+        impactSimulationNodeId={impactSimulationNodeId}
+        onStopSimulation={() => setImpactSimulationNodeId(null)}
+        onExportPng={() => exportCortexBriefingPng()}
+        linkPickActive={panelMode === "createLink"}
       />
 
       <p className="ledger-constellation-mobile-hint shrink-0 px-2 py-0.5 text-center text-[10px] text-[var(--ledger-muted)]">
@@ -237,6 +275,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
               onBackgroundClick={onGraphBackgroundClick}
               highlightNodeIds={highlightIds}
               linkPickActive={panelMode === "createLink"}
+              impactSimulationNodeId={impactSimulationNodeId}
             />
           ) : null}
         </div>
@@ -253,6 +292,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             onClose={closePanel}
             onSaved={onSaved}
             onOpenSighting={onOpenSighting}
+            onSimulate={(nodeId) => setImpactSimulationNodeId(nodeId)}
             canWrite={canWrite}
           />
         ) : null}

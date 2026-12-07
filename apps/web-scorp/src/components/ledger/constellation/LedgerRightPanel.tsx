@@ -34,6 +34,7 @@ type Props = {
   onClose: () => void;
   onSaved: (focusNodeId?: string) => void;
   onOpenSighting: (node: LedgerGraphNode | null) => void;
+  onSimulate: (nodeId: string) => void;
   canWrite: boolean;
 };
 
@@ -50,6 +51,7 @@ export function LedgerRightPanel({
   onClose,
   onSaved,
   onOpenSighting,
+  onSimulate,
   canWrite,
 }: Props) {
   if (mode === "closed") return null;
@@ -77,6 +79,7 @@ export function LedgerRightPanel({
             canWrite={canWrite}
             onOpenSighting={() => onOpenSighting(inspectNode)}
             onSaved={onSaved}
+            onSimulate={() => onSimulate(inspectNode.id)}
           />
         ) : null}
         {mode === "createNode" && canWrite ? (
@@ -107,11 +110,13 @@ function InspectView({
   canWrite,
   onOpenSighting,
   onSaved,
+  onSimulate,
 }: {
   node: LedgerGraphNode;
   canWrite: boolean;
   onOpenSighting: () => void;
   onSaved: (focusNodeId?: string) => void;
+  onSimulate: () => void;
 }) {
   const parsed = parseNodeId(node.id);
   const canLinkMatter =
@@ -146,6 +151,9 @@ function InspectView({
             Noter une observation
           </button>
         ) : null}
+        <button type="button" onClick={onSimulate} className="ledger-btn text-xs">
+          Simuler propagation
+        </button>
       </div>
       {canLinkMatter && parsed && (parsed.kind === "person" || parsed.kind === "vehicle") ? (
         <MatterLinkForm entityKind={parsed.kind} entityId={parsed.id} onSaved={onSaved} />

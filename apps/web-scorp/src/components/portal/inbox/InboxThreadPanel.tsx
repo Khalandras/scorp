@@ -10,6 +10,14 @@ type ThreadRow = {
   updatedAt: string;
 };
 
+const POLL_MS = 5000;
+
+function mergeThreadsById(prev: ThreadRow[], next: ThreadRow[]): ThreadRow[] {
+  const map = new Map(prev.map((t) => [t.id, t]));
+  for (const t of next) map.set(t.id, t);
+  return [...map.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
 type Props = {
   matterId?: string;
   organizationId?: string;
@@ -38,19 +46,36 @@ export function InboxThreadPanel({
   if (organizationId) qs.set("organizationId", organizationId);
   if (clientRecordId) qs.set("clientRecordId", clientRecordId);
 
+  const query = qs.toString();
+
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/portal/inbox/threads?${qs.toString()}`);
+    const res = await fetch(`/api/portal/inbox/threads?${query}`);
     if (res.ok) {
       const data = (await res.json()) as { threads: ThreadRow[] };
       setThreads(data.threads);
     }
     setLoading(false);
-  }, [matterId, organizationId, clientRecordId]);
+  }, [query]);
+
+  const loadSilent = useCallback(async () => {
+    const res = await fetch(`/api/portal/inbox/threads?${query}`);
+    if (!res.ok) return;
+    const data = (await res.json()) as { threads: ThreadRow[] };
+    setThreads((prev) => mergeThreadsById(prev, data.threads));
+  }, [query]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      void loadSilent();
+    }, POLL_MS);
+    return () => window.clearInterval(id);
+  }, [loadSilent]);
 
   async function createThread() {
     if (!body.trim()) return;

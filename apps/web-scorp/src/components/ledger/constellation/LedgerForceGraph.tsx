@@ -237,6 +237,7 @@ export function LedgerForceGraph({
   onBackgroundClick,
   highlightNodeIds,
   linkPickActive,
+  impactSimulationNodeId = null,
 }: {
   data: GraphData;
   focusId: string | null;
@@ -245,6 +246,7 @@ export function LedgerForceGraph({
   onBackgroundClick?: () => void;
   highlightNodeIds: string[];
   linkPickActive: boolean;
+  impactSimulationNodeId?: string | null;
 }) {
   const reduced = useReducedMotion();
   const [hoverNodeId, setHoverNodeId] = useState<string | null>(null);
@@ -253,6 +255,7 @@ export function LedgerForceGraph({
   const palette = useLedgerGraphPalette();
   const initialFocusId = focusHintConsumed ? null : focusId;
   const activeNodeId = selectedNodeId ?? hoverNodeId ?? initialFocusId;
+  const rankCenterId = impactSimulationNodeId ?? activeNodeId;
   const fgRef = useRef<ForceGraphMethods | undefined>(undefined);
   const lastFitKey = useRef("");
   const didFitRef = useRef(false);
@@ -316,13 +319,13 @@ export function LedgerForceGraph({
   }, [graphData.nodes, degreeMap, activeNodeId]);
 
   const rank1Set = useMemo(
-    () => buildNeighborSet(activeNodeId, graphData.links),
-    [activeNodeId, graphData.links],
+    () => buildNeighborSet(rankCenterId, graphData.links),
+    [rankCenterId, graphData.links],
   );
 
   const rank2Set = useMemo(
-    () => buildRank2Set(activeNodeId, graphData.links),
-    [activeNodeId, graphData.links],
+    () => buildRank2Set(rankCenterId, graphData.links),
+    [rankCenterId, graphData.links],
   );
 
   const neighborSet = rank1Set;
@@ -429,10 +432,10 @@ export function LedgerForceGraph({
 
   const linkRank = useCallback(
     (link: LedgerGraphLink): "rest" | "rank1" | "rank2" => {
-      if (!activeNodeId) return "rest";
+      if (!rankCenterId) return "rest";
       const sid = linkEndpointId(link.source as string | { id?: string });
       const tid = linkEndpointId(link.target as string | { id?: string });
-      if (sid === activeNodeId || tid === activeNodeId) return "rank1";
+      if (sid === rankCenterId || tid === rankCenterId) return "rank1";
       const s1 = rank1Set.has(sid);
       const t1 = rank1Set.has(tid);
       const s2 = rank2Set.has(sid);
@@ -440,7 +443,7 @@ export function LedgerForceGraph({
       if ((s1 && t2) || (s2 && t1) || (s2 && t2)) return "rank2";
       return "rest";
     },
-    [activeNodeId, rank1Set, rank2Set],
+    [rankCenterId, rank1Set, rank2Set],
   );
 
   const paintNeuralLink = useCallback(
@@ -464,13 +467,26 @@ export function LedgerForceGraph({
       const srcColor = palette.nodes[source.kind] ?? "#b8860b";
       const tgtColor = palette.nodes[target.kind] ?? "#b8860b";
       const rank = linkRank(l);
-      const baseOpacity = rank === "rank1" ? 0.85 : rank === "rank2" ? 0.45 : 0.16;
+      let baseOpacity = rank === "rank1" ? 0.85 : rank === "rank2" ? 0.45 : 0.16;
+      if (impactSimulationNodeId && rank === "rest") baseOpacity *= 0.22;
       const mainCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_MAIN);
       const dendCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_DENDRITE);
 
+      const simSrc =
+        impactSimulationNodeId && rank !== "rest"
+          ? rank === "rank1"
+            ? "#ef4444"
+            : "#f59e0b"
+          : srcColor;
+      const simTgt =
+        impactSimulationNodeId && rank !== "rest"
+          ? rank === "rank1"
+            ? "#ef4444"
+            : "#f59e0b"
+          : tgtColor;
       const grad = ctx.createLinearGradient(srcPt.x, srcPt.y, tgtPt.x, tgtPt.y);
-      grad.addColorStop(0, hexAlpha(srcColor, baseOpacity));
-      grad.addColorStop(1, hexAlpha(tgtColor, baseOpacity));
+      grad.addColorStop(0, hexAlpha(simSrc, baseOpacity));
+      grad.addColorStop(1, hexAlpha(simTgt, baseOpacity));
 
       const lineW = (0.55 + l.weight * 0.85) / globalScale;
       ctx.strokeStyle = grad;
@@ -501,7 +517,7 @@ export function LedgerForceGraph({
         ctx.stroke();
       }
     },
-    [linkRank, palette.nodes, reduced],
+    [impactSimulationNodeId, linkRank, palette.nodes, reduced],
   );
 
   const paintNeuralNode = useCallback(
@@ -514,10 +530,18 @@ export function LedgerForceGraph({
       const px = n.x + pointerNorm.x * parallax;
       const py = n.y + pointerNorm.y * parallax;
       const scale = depthScaleFromZ(z);
-      const clarity = clarityFromZ(z);
+      let clarity = clarityFromZ(z);
 
       const degree = degreeMap.get(n.id) ?? 0;
-      const kindColor = palette.nodes[n.kind] ?? "#b8860b";
+      let kindColor = palette.nodes[n.kind] ?? "#b8860b";
+      const simCenter = impactSimulationNodeId === n.id;
+      const simRank1 = impactSimulationNodeId ? rank1Set.has(n.id) && !simCenter : false;
+      const simRank2 = impactSimulationNodeId ? rank2Set.has(n.id) : false;
+      if (impactSimulationNodeId) {
+        if (simCenter || simRank1) kindColor = "#ef4444";
+        else if (simRank2) kindColor = "#f59e0b";
+        else clarity *= 0.22;
+      }
       const emphasized = activeNodeId === n.id || highlightSet.has(n.id);
       const phase = nodePhase(n.id);
       const breath = reduced
@@ -604,6 +628,9 @@ export function LedgerForceGraph({
       palette.nodes,
       pointerNorm.x,
       pointerNorm.y,
+      impactSimulationNodeId,
+      rank1Set,
+      rank2Set,
       reduced,
     ],
   );

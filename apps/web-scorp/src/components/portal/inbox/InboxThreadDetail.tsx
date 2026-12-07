@@ -21,6 +21,14 @@ type Thread = {
   messages: Message[];
 };
 
+const POLL_MS = 5000;
+
+function mergeMessagesById(prev: Message[], next: Message[]): Message[] {
+  const map = new Map(prev.map((m) => [m.id, m]));
+  for (const m of next) map.set(m.id, m);
+  return [...map.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
 export function InboxThreadDetail({ threadId }: { threadId: string }) {
   const [thread, setThread] = useState<Thread | null>(null);
   const [canManage, setCanManage] = useState(false);
@@ -37,9 +45,40 @@ export function InboxThreadDetail({ threadId }: { threadId: string }) {
     setCanManage(data.canManage);
   }, [threadId]);
 
+  const loadSilent = useCallback(async () => {
+    const res = await fetch(`/api/portal/inbox/threads/${threadId}`);
+    if (!res.ok) return;
+    const data = (await res.json()) as { thread: Thread; canManage: boolean };
+    setCanManage(data.canManage);
+    setThread((prev) => {
+      if (!prev) return data.thread;
+      const lastPrev = prev.messages.at(-1)?.id;
+      const lastNext = data.thread.messages.at(-1)?.id;
+      if (
+        prev.messages.length === data.thread.messages.length &&
+        lastPrev === lastNext &&
+        prev.status === data.thread.status
+      ) {
+        return prev;
+      }
+      return {
+        ...data.thread,
+        messages: mergeMessagesById(prev.messages, data.thread.messages),
+      };
+    });
+  }, [threadId]);
+
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      void loadSilent();
+    }, POLL_MS);
+    return () => window.clearInterval(id);
+  }, [loadSilent]);
 
   async function send() {
     setError(null);

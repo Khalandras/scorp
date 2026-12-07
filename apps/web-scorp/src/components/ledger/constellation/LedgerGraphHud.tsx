@@ -30,6 +30,10 @@ export function LedgerGraphHud({
   onAddSighting,
   nodes,
   activeOperators,
+  impactSimulationNodeId = null,
+  onStopSimulation,
+  onExportPng,
+  linkPickActive = false,
 }: {
   canWrite: boolean;
   truncated: boolean;
@@ -38,6 +42,10 @@ export function LedgerGraphHud({
   onAddSighting: () => void;
   nodes: LedgerGraphNode[];
   activeOperators: number;
+  impactSimulationNodeId?: string | null;
+  onStopSimulation?: () => void;
+  onExportPng?: () => void;
+  linkPickActive?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -107,7 +115,27 @@ export function LedgerGraphHud({
   );
 
   return (
-    <header className="ledger-constellation-hud z-10 flex shrink-0 flex-wrap items-center gap-2 border-b border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-bg)_88%,transparent)] px-3 py-2 backdrop-blur-sm">
+    <header className="ledger-constellation-hud z-10 flex shrink-0 flex-col gap-1 border-b border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-bg)_88%,transparent)] px-3 py-2 backdrop-blur-sm">
+      {impactSimulationNodeId ? (
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded border border-red-500/40 bg-red-950/30 px-2 py-1">
+          <span className="font-portal-mono text-[10px] uppercase tracking-wider text-red-300">
+            Simulation de propagation active
+          </span>
+          <button
+            type="button"
+            className="ledger-btn text-[10px]"
+            onClick={() => onStopSimulation?.()}
+          >
+            Arrêter simulation
+          </button>
+        </div>
+      ) : null}
+      {canWrite && linkPickActive ? (
+        <p className="font-portal-mono text-[10px] uppercase tracking-wider text-[var(--ledger-accent)]">
+          Sélectionnez le neurone cible (Shift+clic)
+        </p>
+      ) : null}
+      <div className="flex w-full flex-wrap items-center gap-2">
       <h1 className="font-display text-sm text-[var(--ledger-accent)]">Constellation</h1>
 
       <span className="rounded border border-[var(--ledger-accent)]/35 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--ledger-accent)]">
@@ -166,6 +194,10 @@ export function LedgerGraphHud({
         ) : null}
       </div>
 
+      <button type="button" className="ledger-btn text-[10px]" onClick={() => onExportPng?.()}>
+        Export PNG
+      </button>
+
       {canWrite ? (
         <div ref={addRef} className="relative">
           <button
@@ -218,6 +250,7 @@ export function LedgerGraphHud({
             {ledgerLinkKindLabels[k]}
           </span>
         ))}
+      </div>
       </div>
     </header>
   );

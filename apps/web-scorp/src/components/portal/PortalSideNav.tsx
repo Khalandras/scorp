@@ -36,7 +36,10 @@ export function PortalSideNav({ items }: { items: PortalNavItem[] }) {
                 <PortalToolIcon kind={item.tool} className="h-4 w-4" />
               </span>
             ) : null}
-            {item.label}
+            <span className="min-w-0 flex-1">{item.label}</span>
+            {item.badge != null && item.badge > 0 ? (
+              <span className="portal-nav-badge ml-auto shrink-0 tabular-nums">{item.badge}</span>
+            ) : null}
           </PortalTransitionLink>
         );
       })}

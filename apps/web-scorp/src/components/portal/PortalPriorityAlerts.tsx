@@ -1,0 +1,77 @@
+import Link from "next/link";
+import type { PortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
+
+function hasAnyAlert(m: PortalCockpitMetrics): boolean {
+  return (
+    m.waitingInboxCount > 0 ||
+    m.urgentDeadlinesCount > 0 ||
+    m.pendingB2bCount > 0 ||
+    m.unassignedMattersCount > 0
+  );
+}
+
+type AlertTile = {
+  href: string;
+  label: string;
+  detail: string;
+};
+
+export function PortalPriorityAlerts({ metrics }: { metrics: PortalCockpitMetrics }) {
+  if (!hasAnyAlert(metrics)) return null;
+
+  const tiles: AlertTile[] = [];
+
+  if (metrics.waitingInboxCount > 0) {
+    tiles.push({
+      href: "/portal/inbox",
+      label: "Boîte de réception",
+      detail: `${metrics.waitingInboxCount} en attente de réponse`,
+    });
+  }
+  if (metrics.urgentDeadlinesCount > 0) {
+    tiles.push({
+      href: "/portal/matters?status=OPEN",
+      label: "Échéances",
+      detail: `${metrics.urgentDeadlinesCount} dans les 7 jours`,
+    });
+  }
+  if (metrics.pendingB2bCount > 0) {
+    tiles.push({
+      href: "/portal/conventions",
+      label: "Conventions B2B",
+      detail: `${metrics.pendingB2bCount} à traiter`,
+    });
+  }
+  if (metrics.unassignedMattersCount > 0) {
+    tiles.push({
+      href: "/portal/matters?assigned=all",
+      label: "Dossiers sans lead",
+      detail: `${metrics.unassignedMattersCount} sans responsable`,
+    });
+  }
+
+  return (
+    <div
+      className="mt-6 rounded border border-[var(--portal-border)] bg-[color-mix(in_srgb,var(--portal-cyber-surface)_90%,transparent)] p-4"
+      role="region"
+      aria-label="Priorités"
+    >
+      <p className="portal-signal-label text-[var(--portal-cyber-accent-dim)]">À traiter</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((tile) => (
+          <li key={tile.href}>
+            <Link
+              href={tile.href}
+              className="scorp-focus-ring portal-card flex flex-col gap-1 border border-[var(--portal-border)] p-3 text-sm transition hover:border-[var(--scorp-gold)]"
+            >
+              <span className="font-display text-white">{tile.label}</span>
+              <span className="font-portal-mono text-[11px] text-[var(--scorp-gold)]">
+                {tile.detail}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

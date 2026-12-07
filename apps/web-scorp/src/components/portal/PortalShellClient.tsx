@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { ScorpHeaderAccount } from "@/components/public/ScorpHeaderAccount";
 import { PortalHudBar } from "@/components/portal/PortalHudBar";
+import { PortalNavMetricsProvider } from "@/components/portal/PortalNavMetricsProvider";
 import { PortalShellChrome } from "@/components/portal/PortalShellChrome";
 import { brand } from "@/content/brand";
 import type { PortalNavItem } from "@/lib/portal-nav";
@@ -52,15 +53,19 @@ export function PortalShellClient({
         <PortalHudBar ledgerHudGateEnabled={ledgerHudGateEnabled} onOpenCommandPalette={openPalette} />
       </header>
       <main className="flex flex-1 flex-col">
-        <PortalShellChrome
-          navItems={navItems}
-          ledgerAccess={ledgerAccess}
-          paletteOpen={paletteOpen}
-          onPaletteOpen={openPalette}
-          onPaletteClose={closePalette}
-        >
-          {children}
-        </PortalShellChrome>
+        <PortalNavMetricsProvider baseItems={navItems}>
+          {(badgedNav) => (
+            <PortalShellChrome
+              navItems={badgedNav}
+              ledgerAccess={ledgerAccess}
+              paletteOpen={paletteOpen}
+              onPaletteOpen={openPalette}
+              onPaletteClose={closePalette}
+            >
+              {children}
+            </PortalShellChrome>
+          )}
+        </PortalNavMetricsProvider>
       </main>
     </div>
   );

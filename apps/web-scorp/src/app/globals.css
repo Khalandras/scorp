@@ -429,6 +429,31 @@ body {
   animation: portal-nav-pulse 0.18s var(--ease-premium);
 }
 
+.portal-nav-badge {
+  min-width: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-family: var(--font-portal-mono, ui-monospace, monospace);
+  font-size: 10px;
+  line-height: 1.35rem;
+  text-align: center;
+  color: var(--portal-cyber-bg, #050506);
+  background: var(--portal-cyber-accent, var(--scorp-gold));
+  animation: portal-nav-badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes portal-nav-badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--portal-cyber-accent) 50%, transparent);
+  }
+  50% {
+    opacity: 0.88;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--portal-cyber-accent) 45%, transparent);
+  }
+}
+
 @keyframes portal-nav-pulse {
   0% {
     filter: brightness(1.35);

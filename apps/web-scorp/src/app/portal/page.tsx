@@ -12,12 +12,15 @@ import {
 import { sentencePortalTeaser } from "@/content/facade-sentence";
 import { canViewAllMatters } from "@/lib/matter-access";
 import { resolveDisplayName } from "@/lib/scorp-user-presentation";
+import { PortalPriorityAlerts } from "@/components/portal/PortalPriorityAlerts";
 import { matterPortalCardSpan } from "@/lib/matter-portal-card-span";
+import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
 
 export default async function PortalHome() {
   const { session, user } = await requireUser();
+  const cockpitMetrics = await loadPortalCockpitMetrics(user);
   const name = resolveDisplayName(user, session);
   const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
   const matterSpan = hasMinRole(user.siteRole, SiteRole.CLIENT)
@@ -32,6 +35,7 @@ export default async function PortalHome() {
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>
         <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadePortal.welcomeSuffix}</p>
       </ZoneEntryFade>
+      <PortalPriorityAlerts metrics={cockpitMetrics} />
       {user.siteRole === SiteRole.VISITOR && (
         <VisitorStamp href="/onboarding" linkLabel="Compléter votre demande">
           {facadePortal.visitorBanner}

@@ -21,7 +21,16 @@ export type MatterIdentityBannerProps = {
   staff: boolean;
   ledgerAccess?: boolean;
   ledgerGateOpen?: boolean;
+  waitingReplyCount?: number;
 };
+
+function deadlineUrgencyClass(nextDeadlineAt: Date | null | undefined): string {
+  if (!nextDeadlineAt) return "text-[var(--scorp-muted)]";
+  const ms = new Date(nextDeadlineAt).getTime() - Date.now();
+  if (ms < 0) return "text-red-400";
+  if (ms < 7 * 24 * 60 * 60 * 1000) return "text-amber-400";
+  return "text-[var(--scorp-muted)]";
+}
 
 export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
   const {
@@ -33,6 +42,7 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
     status,
     canEditNumber = false,
     procedureHint,
+    nextDeadlineAt,
     clientRecordId,
     clientDisplayName,
     organizationId,
@@ -41,6 +51,7 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
     staff,
     ledgerAccess = false,
     ledgerGateOpen = false,
+    waitingReplyCount = 0,
   } = props;
 
   return (
@@ -92,8 +103,23 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
         </p>
       ) : null}
 
+      {nextDeadlineAt ? (
+        <p className={`mt-2 text-xs ${deadlineUrgencyClass(nextDeadlineAt)}`}>
+          Prochaine échéance : {new Date(nextDeadlineAt).toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+        </p>
+      ) : null}
+      {waitingReplyCount > 0 ? (
+        <p className="mt-1 font-portal-mono text-[10px] text-[var(--scorp-gold)]">
+          {waitingReplyCount} échange{waitingReplyCount > 1 ? "s" : ""} en attente de réponse
+        </p>
+      ) : null}
+
       {staff ? (
-        <div className="mt-3 flex flex-wrap gap-3 text-xs">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
           <Link
             href={`/portal/code?pinMatter=${matterId}&work=seven-code-penal-crimes-et-peines`}
             className="text-[var(--scorp-gold)] hover:underline"
@@ -104,12 +130,20 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
             Liste des dossiers
           </Link>
           {ledgerAccess && ledgerGateOpen ? (
-            <Link
-              href={`/ledger?matterId=${matterId}`}
-              className="text-[var(--scorp-gold)] hover:underline"
-            >
-              Registre
-            </Link>
+            <>
+              <Link
+                href={`/ledger?matterId=${matterId}`}
+                className="text-[var(--scorp-gold)] hover:underline"
+              >
+                Registre
+              </Link>
+              <Link
+                href={`/ledger?matterId=${matterId}`}
+                className="font-portal-mono rounded border border-[var(--scorp-gold)] px-2 py-1 text-[10px] uppercase tracking-wider text-[var(--scorp-gold)] hover:bg-[color-mix(in_srgb,var(--scorp-gold)_12%,transparent)]"
+              >
+                Cortex neural
+              </Link>
+            </>
           ) : null}
         </div>
       ) : null}

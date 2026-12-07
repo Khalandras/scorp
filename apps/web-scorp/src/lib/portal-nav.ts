@@ -17,6 +17,7 @@ export type PortalNavItem = {
   label: string;
   tool?: PortalToolKind;
   exact?: boolean;
+  badge?: number;
 };
 
 export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions): PortalNavItem[] {
@@ -45,6 +46,11 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
     items.push({
       href: "/portal/tools/contracts",
       label: "Mandats clients",
+      tool: "contracts",
+    });
+    items.push({
+      href: "/portal/conventions",
+      label: "Conventions B2B",
       tool: "contracts",
     });
   }

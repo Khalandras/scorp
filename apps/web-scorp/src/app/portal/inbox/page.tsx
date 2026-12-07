@@ -31,7 +31,7 @@ export default async function PortalInboxPage() {
         </p>
       ) : null}
       <InboxThreadsList
-        threads={threads.map((t) => ({
+        initialThreads={threads.map((t) => ({
           ...t,
           updatedAt: t.updatedAt.toISOString(),
         }))}

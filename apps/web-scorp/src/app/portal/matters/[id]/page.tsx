@@ -26,6 +26,7 @@ import { listMatterStaffOptions } from "@/lib/matter-staff";
 import { hasLedgerGateCookie } from "@/lib/ledger-gate";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPanel";
+import { inboxListWhere } from "@/lib/inbox/inbox-access";
 import { AssignmentRole, MatterOrigin, SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 export default async function MatterDetailPage({
@@ -80,6 +81,14 @@ export default async function MatterDetailPage({
   const canSeeBordereau = canViewAllMatters(user);
   const ledgerGateOpen = staff && user.ledgerAccess ? await hasLedgerGateCookie() : false;
 
+  const inboxBase = await inboxListWhere(user);
+  const waitingInboxStatus = staff ? "WAITING_CABINET" : "WAITING_CLIENT";
+  const waitingReplyCount = await scorpDb.inboxThread.count({
+    where: {
+      AND: [inboxBase, { matterId: id }, { status: waitingInboxStatus }],
+    },
+  });
+
   const banner = (
     <MatterIdentityBannerSticky
       matterId={matter.id}
@@ -99,14 +108,17 @@ export default async function MatterDetailPage({
       staff={staff}
       ledgerAccess={user.ledgerAccess}
       ledgerGateOpen={ledgerGateOpen}
+      waitingReplyCount={waitingReplyCount}
     />
   );
 
   return (
     <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-10 text-sm text-[var(--scorp-muted)]">Chargement…</div>}>
       <MatterWorkspace
+        matterId={matter.id}
         staff={staff}
         showCommisPresencesTab={staff && isCommis}
+        waitingReplyCount={waitingReplyCount}
         banner={banner}
         presences={
           isCommis ? (
@@ -121,6 +133,9 @@ export default async function MatterDetailPage({
         overview={
           staff ? (
             <div className="space-y-6">
+              {user.ledgerAccess ? (
+                <MatterLedgerLinkSection matterId={matter.id} ledgerGateOpen={ledgerGateOpen} />
+              ) : null}
               <PortalInviteStaffPanel kind="MATTER_CLIENT" matterId={matter.id} />
               <MatterOverviewSection
                 matterId={matter.id}
