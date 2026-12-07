@@ -3,7 +3,12 @@ import { loadClientOrgContext, type ClientOrgContext } from "@/lib/org/client-or
 import { hasOrgGrant, type OrgGrantKey } from "@/lib/org/grants";
 import type { MatterAccessUser } from "@/lib/matter-access";
 import { canGenerateEngagements } from "@/lib/engagements/engagement-access";
-import { scorpDb, SiteRole, type User } from "@khalandras/db-scorp";
+import {
+  type EmployerLegalForm,
+  scorpDb,
+  SiteRole,
+  type User,
+} from "@khalandras/db-scorp";
 
 const EMPLOYER_PORTAL_GRANTS: OrgGrantKey[] = [
   "contracts:read_org",
@@ -58,6 +63,8 @@ export type AccessibleEmployerOrg = {
   representativeName: string | null;
   logoStorageKey: string | null;
   defaultSectorId: string | null;
+  ownerUserId: string | null;
+  legalForm: EmployerLegalForm;
 };
 
 export async function listAccessibleEmployerOrganizations(
@@ -74,6 +81,8 @@ export async function listAccessibleEmployerOrganizations(
         representativeName: true,
         logoStorageKey: true,
         defaultSectorId: true,
+        ownerUserId: true,
+        legalForm: true,
       },
     });
   }
@@ -101,6 +110,8 @@ export async function listAccessibleEmployerOrganizations(
       representativeName: true,
       logoStorageKey: true,
       defaultSectorId: true,
+      ownerUserId: true,
+      legalForm: true,
     },
   });
 }

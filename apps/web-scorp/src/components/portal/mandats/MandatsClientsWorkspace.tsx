@@ -5,16 +5,19 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import { EmployerOrgCard } from "@/components/portal/contracts/EmployerOrgCard";
 import { NewMandatPanel } from "@/components/portal/mandats/NewMandatPanel";
-import { StructuresToolbar } from "@/components/portal/mandats/StructuresToolbar";
+import { StructuresToolbar, type StructuresQuickFilter } from "@/components/portal/mandats/StructuresToolbar";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { filterEmployerOrgs } from "@/lib/portal/filter-orgs-locally";
 
 export type HubTab = "structures" | "unassigned" | "individuals";
 
-type OrgCardData = {
+export type OrgCardData = {
   id: string;
   displayName: string;
   legalName: string;
+  representativeName: string | null;
+  hasPatronAccount: boolean;
+  legalFormLabel: string | null;
   logoStorageKey: string | null;
   sectorLabel: string | null;
   counts: { cdi: number; conventions: number; affaires: number };
@@ -43,6 +46,20 @@ function tabHref(tab: HubTab, searchParams: URLSearchParams, pathname: string) {
   return `${pathname}?${q.toString()}`;
 }
 
+function orgActivityTotal(counts: OrgCardData["counts"]): number {
+  return counts.cdi + counts.conventions + counts.affaires;
+}
+
+function applyQuickFilter(orgs: OrgCardData[], quickFilter: StructuresQuickFilter): OrgCardData[] {
+  if (quickFilter === "active") {
+    return orgs.filter((o) => orgActivityTotal(o.counts) > 0);
+  }
+  if (quickFilter === "no_patron") {
+    return orgs.filter((o) => !o.hasPatronAccount);
+  }
+  return orgs;
+}
+
 export function MandatsClientsWorkspace({
   orgs,
   initialQ,
@@ -67,6 +84,7 @@ export function MandatsClientsWorkspace({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [filterText, setFilterText] = useState(initialQ);
+  const [quickFilter, setQuickFilter] = useState<StructuresQuickFilter>("all");
   const debouncedFilter = useDebouncedValue(filterText, 150);
 
   const rawTab = searchParams.get("tab");
@@ -75,10 +93,10 @@ export function MandatsClientsWorkspace({
     : ["structures", "individuals"];
   const tab: HubTab = allowed.includes(rawTab as HubTab) ? (rawTab as HubTab) : "structures";
 
-  const filteredOrgs = useMemo(
-    () => filterEmployerOrgs(orgs, debouncedFilter),
-    [orgs, debouncedFilter],
-  );
+  const filteredOrgs = useMemo(() => {
+    const byText = filterEmployerOrgs(orgs, debouncedFilter);
+    return applyQuickFilter(byText, quickFilter);
+  }, [orgs, debouncedFilter, quickFilter]);
 
   return (
     <div className="space-y-6">
@@ -86,19 +104,27 @@ export function MandatsClientsWorkspace({
         className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"
         aria-label="Hub mandats clients"
       >
-        {allowed.map((id) => (
-          <Link
-            key={id}
-            href={tabHref(id, searchParams, pathname)}
-            className={
-              tab === id
-                ? "rounded border border-[var(--scorp-gold)] px-3 py-1 text-[var(--scorp-gold)]"
-                : "rounded border border-transparent px-3 py-1 text-[var(--scorp-muted)] hover:text-white"
-            }
-          >
-            {TAB_LABELS[id]}
-          </Link>
-        ))}
+        {allowed.map((id) => {
+          const label =
+            id === "structures"
+              ? `${TAB_LABELS[id]} (${orgs.length})`
+              : id === "unassigned"
+                ? `${TAB_LABELS[id]} (${unassigned.length})`
+                : TAB_LABELS[id];
+          return (
+            <Link
+              key={id}
+              href={tabHref(id, searchParams, pathname)}
+              className={
+                tab === id
+                  ? "rounded border border-[var(--scorp-gold)] px-3 py-1 text-[var(--scorp-gold)]"
+                  : "rounded border border-transparent px-3 py-1 text-[var(--scorp-muted)] hover:text-white"
+              }
+            >
+              {label}
+            </Link>
+          );
+        })}
       </nav>
 
       {tab === "structures" ? (
@@ -109,6 +135,8 @@ export function MandatsClientsWorkspace({
             filterText={filterText}
             onFilterTextChange={setFilterText}
             filteredCount={filteredOrgs.length}
+            quickFilter={quickFilter}
+            onQuickFilterChange={setQuickFilter}
             createOrgAction={structuresToolbarExtras}
           />
           {createOrgFormPanel}
@@ -116,12 +144,12 @@ export function MandatsClientsWorkspace({
             <p className="portal-card p-6 text-sm text-[var(--scorp-muted)]">
               {orgs.length === 0
                 ? "Aucune structure. Créez une fiche employeur ci-dessus."
-                : "Aucune structure ne correspond à la recherche."}
+                : "Aucune structure ne correspond à la recherche ou au filtre."}
             </p>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredOrgs.map((o) => (
-                <EmployerOrgCard key={o.id} {...o} />
+                <EmployerOrgCard key={o.id} staff={staff} {...o} />
               ))}
             </div>
           )}

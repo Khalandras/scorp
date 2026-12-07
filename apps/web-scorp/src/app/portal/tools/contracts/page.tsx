@@ -12,7 +12,7 @@ import {
 import { redirect } from "next/navigation";
 import { EmployerOrgForm } from "@/components/portal/contracts/EmployerOrgForm";
 import { canGenerateEngagements } from "@/lib/engagements/engagement-access";
-import { sectorLabelFr } from "@/lib/contracts/display-labels";
+import { legalFormLabelFr, sectorLabelFr } from "@/lib/contracts/display-labels";
 import { listSectors } from "@/lib/contracts/grille";
 import { loadCompensationPoliciesFile } from "@/lib/contracts/content-loader";
 import { catalogForApi } from "@/lib/contracts/engagements/engagement-registry";
@@ -85,6 +85,9 @@ export default async function ContractsHomePage({
     id: o.id,
     displayName: o.displayName,
     legalName: o.legalName,
+    representativeName: o.representativeName,
+    hasPatronAccount: o.ownerUserId != null,
+    legalFormLabel: legalFormLabelFr(o.legalForm),
     logoStorageKey: o.logoStorageKey ?? null,
     sectorLabel: o.defaultSectorId ? sectorLabelFr(o.defaultSectorId) : null,
     counts: countsByOrg.get(o.id) ?? { cdi: 0, conventions: 0, affaires: 0 },
@@ -116,15 +119,15 @@ export default async function ContractsHomePage({
     : [];
 
   const showCreateForm = canCreateOrg && (showCreate || orgs.length === 0);
-  const structuresToolbarExtras = canCreateOrg ? (
-    showCreateForm ? (
-      <span className="text-xs text-[var(--scorp-muted)]">Formulaire ci-dessous</span>
-    ) : (
-      <Link href="/portal/tools/contracts?create=1&tab=structures" className="scorp-link text-xs">
-        Nouvelle fiche employeur
+  const structuresToolbarExtras =
+    canCreateOrg && !showCreateForm ? (
+      <Link
+        href="/portal/tools/contracts?create=1&tab=structures"
+        className="scorp-focus-ring shrink-0 rounded border border-[var(--portal-border)] px-2.5 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
+      >
+        + Nouvelle structure
       </Link>
-    )
-  ) : null;
+    ) : null;
 
   const createOrgFormPanel = showCreateForm ? (
       <div className="portal-card p-6" id="nouvelle-fiche">

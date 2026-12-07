@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ContractsNewButton } from "@/components/portal/contracts/ContractsNewButton";
 
 function initialsFromName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -9,31 +10,65 @@ function initialsFromName(name: string): string {
   return `${parts[0]![0] ?? ""}${parts[1]![0] ?? ""}`.toUpperCase();
 }
 
+function CountTile({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex-1 rounded border border-white/10 bg-black/15 px-2 py-1.5 text-center">
+      <p className="text-[9px] uppercase tracking-wide text-[var(--scorp-muted)]">{label}</p>
+      <p
+        className={`font-portal-mono mt-0.5 text-sm tabular-nums ${value > 0 ? "text-[var(--scorp-gold)]" : "text-white/70"}`}
+      >
+        {value}
+      </p>
+    </div>
+  );
+}
+
 export function EmployerOrgCard({
   id,
   displayName,
   legalName,
+  representativeName,
+  hasPatronAccount,
+  legalFormLabel,
   logoStorageKey,
   sectorLabel,
   counts,
+  staff,
 }: {
   id: string;
   displayName: string;
   legalName: string;
+  representativeName: string | null;
+  hasPatronAccount: boolean;
+  legalFormLabel: string | null;
   logoStorageKey: string | null;
   sectorLabel?: string | null;
   /** conventions = mandats cabinet (ClientEngagement), pas les contrats B2B */
   counts: { cdi: number; conventions: number; affaires: number };
+  staff: boolean;
 }) {
   const logoUrl = logoStorageKey
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
+  const dossierHref = `/portal/tools/contracts/org/${encodeURIComponent(id)}`;
 
   return (
-    <article className="portal-card p-4 flex flex-col gap-3 h-full">
-      <div className="flex items-start gap-3 min-w-0">
+    <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-3 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
+      <Link
+        href={dossierHref}
+        prefetch
+        className="absolute inset-0 z-[1] rounded-[inherit]"
+        aria-label={`Ouvrir le dossier ${displayName}`}
+      />
+      <span
+        className="pointer-events-none absolute right-3 top-3 z-[2] text-sm text-[var(--scorp-muted)] transition-colors group-hover:text-[var(--scorp-gold)]"
+        aria-hidden
+      >
+        ↗
+      </span>
+      <div className="relative z-[2] flex min-w-0 items-start gap-3">
         <div
-          className="employer-logo-plate shrink-0 size-12 rounded border border-white/10 flex items-center justify-center overflow-hidden p-1"
+          className="employer-logo-plate flex size-12 shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 p-1"
           aria-hidden
         >
           {logoUrl ? (
@@ -43,22 +78,56 @@ export function EmployerOrgCard({
             <span className="text-xs font-medium text-white/80">{initialsFromName(displayName)}</span>
           )}
         </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-medium text-white truncate">{displayName}</h3>
-          <p className="text-xs text-[var(--scorp-muted)] mt-0.5 truncate">{legalName}</p>
-          {sectorLabel ? <p className="text-[10px] text-[var(--scorp-muted)] mt-1">{sectorLabel}</p> : null}
+        <div className="min-w-0 flex-1 pr-6">
+          <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
+          <p className="mt-0.5 truncate text-xs text-[var(--scorp-muted)]">{legalName}</p>
+          {sectorLabel || legalFormLabel ? (
+            <p className="mt-1 text-[10px] text-[var(--scorp-muted)]">
+              {sectorLabel}
+              {sectorLabel && legalFormLabel ? " · " : null}
+              {legalFormLabel}
+            </p>
+          ) : null}
         </div>
       </div>
-      <p className="text-xs text-[var(--scorp-muted)]">
-        {counts.cdi} CDI · {counts.conventions} mandat{counts.conventions === 1 ? "" : "s"} · {counts.affaires} affaire
-        {counts.affaires === 1 ? "" : "s"} ouverte{counts.affaires === 1 ? "" : "s"}
-      </p>
-      <Link
-        href={`/portal/tools/contracts/org/${encodeURIComponent(id)}`}
-        className="scorp-btn-primary scorp-focus-ring mt-auto w-full text-center px-3 py-2 text-xs"
-      >
-        Ouvrir le dossier
-      </Link>
+      <div className="relative z-[2] min-h-[1.25rem] text-[10px] text-[var(--scorp-muted)]">
+        {representativeName ? (
+          <span>
+            Dir. : {representativeName}
+            {staff && !hasPatronAccount ? (
+              <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+                Compte non rattaché
+              </span>
+            ) : null}
+          </span>
+        ) : staff && !hasPatronAccount ? (
+          <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+            Dirigeant à assigner
+          </span>
+        ) : null}
+      </div>
+      <div className="relative z-[2] flex gap-2">
+        <CountTile label="CDI" value={counts.cdi} />
+        <CountTile label="Mandats" value={counts.conventions} />
+        <CountTile label="Affaires" value={counts.affaires} />
+      </div>
+      <div className="relative z-[2] mt-auto flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+        <ContractsNewButton organizationId={id} label="+ CDI" compact />
+        <Link
+          href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(id)}`}
+          className="scorp-focus-ring relative rounded border border-[var(--portal-border)] px-2 py-1 text-[10px] text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          + Convention B2B
+        </Link>
+        <Link
+          href={dossierHref}
+          className="relative ml-auto text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          Dossier ↗
+        </Link>
+      </div>
     </article>
   );
 }

@@ -5,13 +5,32 @@ import { useCallback, useMemo, useRef, useState, useTransition, type ReactNode }
 import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
 import { type PortalSearchSuggestRow } from "@/components/portal/PortalSearchField";
 import { usePortalSuggest } from "@/hooks/use-portal-suggest";
-import { filterEmployerOrgs, type OrgFilterRow } from "@/lib/portal/filter-orgs-locally";
+import {
+  filterEmployerOrgs,
+  type OrgFilterRow,
+} from "@/lib/portal/filter-orgs-locally";
 import { mergeSearchParams } from "@/lib/portal/merge-search-params";
 
 const LOCAL_ONLY_SUGGEST_ORG_COUNT = 30;
 const LOCAL_SUGGEST_CAP = 200;
 
-type OrgRow = OrgFilterRow;
+export type StructuresQuickFilter = "all" | "active" | "no_patron";
+
+type OrgRow = OrgFilterRow & {
+  counts?: { cdi: number; conventions: number; affaires: number };
+  hasPatronAccount?: boolean;
+};
+
+function sumCounts(orgs: OrgRow[]) {
+  let cdi = 0;
+  let mandatsAffaires = 0;
+  for (const o of orgs) {
+    if (!o.counts) continue;
+    cdi += o.counts.cdi;
+    mandatsAffaires += o.counts.conventions + o.counts.affaires;
+  }
+  return { structures: orgs.length, cdi, mandatsAffaires };
+}
 
 export function StructuresToolbar({
   orgs,
@@ -19,6 +38,8 @@ export function StructuresToolbar({
   filterText,
   onFilterTextChange,
   filteredCount,
+  quickFilter,
+  onQuickFilterChange,
   createOrgAction,
 }: {
   orgs: OrgRow[];
@@ -26,6 +47,8 @@ export function StructuresToolbar({
   filterText: string;
   onFilterTextChange: (next: string) => void;
   filteredCount: number;
+  quickFilter: StructuresQuickFilter;
+  onQuickFilterChange: (next: StructuresQuickFilter) => void;
   createOrgAction?: ReactNode;
 }) {
   const router = useRouter();
@@ -34,6 +57,8 @@ export function StructuresToolbar({
   const [urlSyncPending, setUrlSyncPending] = useState(false);
   const [, startTransition] = useTransition();
   const urlDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const kpi = useMemo(() => sumCounts(orgs), [orgs]);
 
   const useLocalSuggest = staff && orgs.length > LOCAL_ONLY_SUGGEST_ORG_COUNT && orgs.length <= LOCAL_SUGGEST_CAP;
   const useRemoteSuggest = staff && orgs.length > LOCAL_SUGGEST_CAP;
@@ -100,37 +125,92 @@ export function StructuresToolbar({
       </span>
     ) : null;
 
+  const chipClass = (active: boolean) =>
+    active
+      ? "rounded border border-[var(--scorp-gold)] px-2 py-0.5 text-[var(--scorp-gold)]"
+      : "rounded border border-transparent px-2 py-0.5 text-[var(--scorp-muted)] hover:text-white";
+
   return (
-    <div className="portal-card portal-card--holo space-y-3 p-4">
-      {createOrgAction ? (
-        <div className="flex flex-wrap items-center justify-between gap-3">{createOrgAction}</div>
-      ) : null}
-      <div className="flex flex-wrap items-end gap-3 text-sm">
-        <LiveSearchInput
-          label="Rechercher une structure"
-          placeholder="Organisation, dirigeant, raison sociale…"
-          value={filterText}
-          onChange={onFilterTextChange}
-          matchCount={filteredCount}
-          totalCount={orgs.length}
-        />
+    <div className="portal-card portal-card--holo space-y-3 p-4 lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:gap-4 lg:space-y-0">
+      <div className="space-y-3 min-w-0">
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="min-w-[12rem] flex-1">
+            <LiveSearchInput
+              label="Rechercher une structure"
+              placeholder="Organisation, dirigeant, raison sociale…"
+              value={filterText}
+              onChange={(v) => {
+                onFilterTextChange(v);
+                syncUrlQ(v);
+              }}
+              matchCount={filteredCount}
+              totalCount={orgs.length}
+            />
+          </div>
+          {createOrgAction}
+        </div>
         {pendingHint}
         {suggestRows.length > 0 ? (
-          <ul className="w-full space-y-1 text-xs">
+          <ul className="space-y-1 text-xs">
             {suggestRows.slice(0, 6).map((row) => (
               <li key={row.id}>
-                <button
-                  type="button"
-                  className="scorp-link"
-                  onClick={() => pickOrg(row)}
-                >
+                <button type="button" className="scorp-link" onClick={() => pickOrg(row)}>
                   {row.primary}
                 </button>
               </li>
             ))}
           </ul>
         ) : null}
+        <div className="font-portal-mono flex flex-wrap gap-2 text-[10px] uppercase tracking-wider">
+          <button type="button" className={chipClass(quickFilter === "all")} onClick={() => onQuickFilterChange("all")}>
+            Toutes
+          </button>
+          <button
+            type="button"
+            className={chipClass(quickFilter === "active")}
+            onClick={() => onQuickFilterChange("active")}
+          >
+            Avec activité (&gt; 0)
+          </button>
+          {staff ? (
+            <button
+              type="button"
+              className={chipClass(quickFilter === "no_patron")}
+              onClick={() => onQuickFilterChange("no_patron")}
+            >
+              Sans patron rattaché
+            </button>
+          ) : null}
+        </div>
       </div>
+      <StructuresKpiPanel kpi={kpi} />
+    </div>
+  );
+}
+
+function StructuresKpiPanel({
+  kpi,
+}: {
+  kpi: { structures: number; cdi: number; mandatsAffaires: number };
+}) {
+  const items = [
+    { label: "Structures", value: kpi.structures },
+    { label: "CDI actifs", value: kpi.cdi },
+    { label: "Mandats & affaires", value: kpi.mandatsAffaires },
+  ];
+  return (
+    <div className="grid grid-cols-3 gap-2 self-center border-t border-[var(--portal-border)] pt-3 lg:border-t-0 lg:pt-0">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className="rounded border border-white/10 bg-black/20 px-2 py-2 text-center"
+        >
+          <p className="font-portal-mono text-[9px] uppercase tracking-wider text-[var(--scorp-muted)]">
+            {item.label}
+          </p>
+          <p className="font-portal-mono mt-1 text-lg tabular-nums text-[var(--scorp-gold)]">{item.value}</p>
+        </div>
+      ))}
     </div>
   );
 }
