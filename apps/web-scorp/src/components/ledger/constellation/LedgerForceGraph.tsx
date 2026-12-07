@@ -192,7 +192,7 @@ function quadraticControl(
   source: LinkPoint,
   target: LinkPoint,
   curvature: number,
-): { cpX: number; cpY: number } {
+): LinkPoint {
   const dx = target.x - source.x;
   const dy = target.y - source.y;
   const dist = Math.hypot(dx, dy) || 1;
@@ -201,8 +201,8 @@ function quadraticControl(
   const perpX = -dy / dist;
   const perpY = dx / dist;
   return {
-    cpX: midX + perpX * dist * curvature,
-    cpY: midY + perpY * dist * curvature,
+    x: midX + perpX * dist * curvature,
+    y: midY + perpY * dist * curvature,
   };
 }
 
