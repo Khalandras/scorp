@@ -336,6 +336,19 @@ export const facadePortalContracts = {
   dossierCabinetMandate: "Nouveau mandat cabinet",
   dossierInterOrgContract: "Contrat avec une autre structure",
   enterpriseDossierLink: "Dossier contrats cabinet (CDI et mandats cabinet)",
+  payModelIntro:
+    "Le plafond indiqué pour le grade est un maximum barème S·CORP, pas un salaire imposé chaque semaine.",
+  payModelFixed:
+    "Forfait : montant fixe hebdomadaire au contrat, sans complément variable prévu dans le texte.",
+  payModelBaseParticipation:
+    "Base + intéressement : une base garantie chaque semaine, plus une part variable selon la clause participation, le total ne dépasse pas le plafond du grade.",
+  payModelParticipationOnly:
+    "Intéressement seul : pas de base garantie, rémunération variable plafonnée selon la clause participation.",
+  payModelBarèmeReminders: [
+    "Plafonds hebdomadaires par grade, pas un salaire imposé.",
+    "Intéressement : respect des clauses participation et du plafond du grade.",
+    "Override hors barème : réservé manager, motif obligatoire.",
+  ],
 } as const;
 
 export const facadePortalEngagements = {

@@ -1,10 +1,10 @@
+import { gradeRequiresManagerFinalization } from "@/lib/contracts/cabinet-executive-grade";
 import { lookupSectorGrade } from "@/lib/contracts/grille";
 import type { ContractPayload, ValidateOptions } from "@/lib/contracts/types";
 import { validateClauseParams } from "@/lib/contracts/clause-registry";
 import { normalizeContractPay, resolveCompensationModel } from "@/lib/contracts/enrich-payload";
 
 const MANAGER_PLUS = new Set(["MANAGER", "CEO"]);
-const EXECUTIVE_GRADES = new Set(["ceo", "named_partner", "patron", "co_patron"]);
 
 export type ValidationError = { field: string; message: string };
 
@@ -98,7 +98,10 @@ export function validateContractPayload(
       }
     }
 
-    if (EXECUTIVE_GRADES.has(options.grade) && !MANAGER_PLUS.has(options.actorRole)) {
+    if (
+      gradeRequiresManagerFinalization(options.sectorId, options.grade) &&
+      !MANAGER_PLUS.has(options.actorRole)
+    ) {
       push("contract.grade", "Finalisation réservée à la direction (grades exécutifs)");
     }
 

@@ -11,6 +11,8 @@ import {
   type RegenDeliverablesApiBody,
 } from "@/lib/contracts/regen-deliverables-ui";
 import type { CompensationModel } from "@/lib/contracts/compensation-policies";
+import { gradeRequiresManagerFinalization } from "@/lib/contracts/cabinet-executive-grade";
+import { facadePortalContracts } from "@/content/facade";
 import { ContractClauseOptions } from "@/components/portal/contracts/ContractClauseOptions";
 import { ParticipationClauseParams } from "@/components/portal/contracts/ParticipationClauseParams";
 import { ContractEmployeeInvite } from "@/components/portal/contracts/ContractEmployeeInvite";
@@ -212,7 +214,7 @@ export function ContractEditor({
     [publicFullUrl, deliverablesCacheVersion],
   );
 
-  const executiveGrade = grade === "ceo" || grade === "named_partner" || grade === "patron" || grade === "co_patron";
+  const executiveGrade = gradeRequiresManagerFinalization(sectorId, grade);
   const cabinetPreset = employerKind === "PRESET";
 
   const selectedGrade = useMemo(() => grades.find((g) => g.gradeId === grade), [grades, grade]);
@@ -763,14 +765,6 @@ export function ContractEditor({
           Max barème : <strong>{weeklyMax.toLocaleString("fr-FR")} $</strong> / semaine
           {selectedGrade ? ` (${selectedGrade.labelFr})` : ""}
         </p>
-        <details className="portal-card border border-white/10 p-3 text-xs text-[var(--scorp-muted)]">
-          <summary className="cursor-pointer text-[var(--scorp-gold)]">Rappels barème C.T.S.A.</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-4">
-            <li>Plafonds hebdomadaires par grade, pas un salaire imposé.</li>
-            <li>Intéressement : respect des clauses participation et du plafond du grade.</li>
-            <li>Override hors barème : réservé manager, motif obligatoire.</li>
-          </ul>
-        </details>
         {!cabinetPreset && (
           <label className="block text-xs text-[var(--scorp-muted)]">
             Modèle
@@ -787,6 +781,33 @@ export function ContractEditor({
             </select>
           </label>
         )}
+        <details className="portal-card border border-white/10 p-3 text-xs text-[var(--scorp-muted)]">
+          <summary className="cursor-pointer text-[var(--scorp-gold)]">Comprendre la rémunération</summary>
+          <p className="mt-2">{facadePortalContracts.payModelIntro}</p>
+          {!cabinetPreset ? (
+            <ul className="mt-3 list-disc space-y-2 pl-4">
+              {PAY_MODELS.map((m) => {
+                const hint =
+                  m.value === "FIXED"
+                    ? facadePortalContracts.payModelFixed
+                    : m.value === "BASE_PLUS_PARTICIPATION"
+                      ? facadePortalContracts.payModelBaseParticipation
+                      : facadePortalContracts.payModelParticipationOnly;
+                return (
+                  <li key={m.value}>
+                    <span className="text-white">{m.label}</span>
+                    <span className="text-[var(--scorp-muted)]"> · {hint}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          <ul className="mt-3 list-disc space-y-1 pl-4">
+            {facadePortalContracts.payModelBarèmeReminders.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </details>
         {compensationModel === "BASE_PLUS_PARTICIPATION" && (
           <label className="block text-xs text-[var(--scorp-muted)]">
             Base forfaitaire ($ / semaine)
