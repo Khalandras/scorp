@@ -81,7 +81,7 @@ export function LedgerTransitionProvider({ children }: { children: ReactNode }) 
     setUnsealStartedAt(started);
     setPhase("unsealing");
     setDissolving(true);
-    revealTimer.current = window.setTimeout(() => setPhase("revealing"), 1400);
+    revealTimer.current = window.setTimeout(() => setPhase("revealing"), 1300);
     completeTimer.current = window.setTimeout(
       () => completeUnseal(),
       LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs,

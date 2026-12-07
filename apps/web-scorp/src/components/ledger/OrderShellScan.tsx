@@ -14,11 +14,13 @@ export function OrderShellScan({
   viewportLock = false,
   gateMode = false,
   meltShell = false,
+  transitionActive = false,
 }: {
   children: React.ReactNode;
   viewportLock?: boolean;
   gateMode?: boolean;
   meltShell?: boolean;
+  transitionActive?: boolean;
 }) {
   const reduce = useReducedMotion();
   const gateFx = useLedgerGateEffectsOptional();
@@ -55,6 +57,7 @@ export function OrderShellScan({
     const breachLevel = !reduce && gateFx?.breachActive ? gateFx.breachLevel : 0;
     const shellClass = [
       "ledger-gate-shell",
+      transitionActive ? "ledger-shell--unseal-active" : "",
       scanMode === "gate-entry" ? "ledger-gate-shell--entry-scan" : "",
       meltShell ? "ledger-gate-shell--melt" : "",
       breachLevel > 0

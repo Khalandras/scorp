@@ -22,13 +22,18 @@ function LedgerLayoutInner({
   const phase = transition?.phase ?? "idle";
   const onUnlock = pathname.startsWith("/ledger/unlock");
   const transitionActive = phase !== "idle";
-  const showGateShell = onUnlock || transitionActive;
+  const showGateShell = onUnlock || phase === "unsealing";
   const viewportLock = pathname === "/ledger" && !transitionActive;
 
   return (
     <LedgerGateEffectsProvider>
       <LedgerUnsealOverlay />
-      <OrderShell viewportLock={viewportLock} gateMode={showGateShell} meltShell={phase !== "idle"}>
+      <OrderShell
+        viewportLock={viewportLock}
+        gateMode={showGateShell}
+        meltShell={phase !== "idle"}
+        transitionActive={transitionActive}
+      >
         <div className="relative flex min-h-0 flex-1 flex-col">
           <LedgerConstellationHost canWrite={canWrite} />
           <div

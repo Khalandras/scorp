@@ -1,17 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { LEDGER_UNSEAL_HANDOFF_MS } from "@/lib/ledger-seal-manifest";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-const SEAL_SRC = "/brand/ledger-seal-gold-a.png";
+const SEAL_SRC = "/brand/ledger-seal-medallion.png";
 const DURATION_MS = LEDGER_UNSEAL_HANDOFF_MS.overlayFadeMs;
-/** Mesure pixel PNG 1587×2245 (centre masse or). */
-export const SEAL_OBJECT_POSITION_X = 51.8;
-export const SEAL_OBJECT_POSITION_Y = 49.8;
-export const SEAL_OBJECT_POSITION = `${SEAL_OBJECT_POSITION_X}% ${SEAL_OBJECT_POSITION_Y}%`;
-/** Cadrage légende dans le cercle HUD (affiner 1.08–1.14). */
-export const MEDALLION_IMG_SCALE = 1.12;
 const MEDALLION_FILTER = "contrast(1.14) brightness(0.94) saturate(1.04)";
 const SHINE_MAX_OPACITY = 0.26;
 
@@ -314,18 +308,9 @@ export function LedgerUnsealSeal({
         <div className="ledger-unseal-medallion-stack">
           <div ref={shockwaveRef} className="ledger-unseal-shockwave" aria-hidden />
           <div ref={burnRingRef} className="ledger-unseal-burn-ring" aria-hidden />
-          <div
-            ref={medallionRef}
-            className="ledger-unseal-medallion"
-            style={
-              {
-                "--seal-img-scale": MEDALLION_IMG_SCALE,
-                "--seal-object-position": SEAL_OBJECT_POSITION,
-              } as CSSProperties
-            }
-          >
+          <div ref={medallionRef} className="ledger-unseal-medallion">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SEAL_SRC} alt="" draggable={false} width={1587} height={2245} />
+            <img src={SEAL_SRC} alt="" draggable={false} width={1400} height={1400} />
             <div ref={shineRef} className="ledger-unseal-shine" aria-hidden />
           </div>
         </div>

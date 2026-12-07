@@ -18,7 +18,8 @@ export function LedgerConstellationHost({ canWrite }: { canWrite: boolean }) {
   return (
     <div
       className={[
-        "ledger-constellation-host absolute inset-0 z-[1] flex min-h-0 flex-col",
+        "ledger-constellation-host absolute inset-0 flex min-h-0 flex-col",
+        phase === "revealing" ? "z-[3]" : "z-[1]",
         interactive ? "ledger-constellation-host--live" : "pointer-events-none",
         phase === "revealing" ? "ledger-constellation-host--revealed" : "",
       ]
