@@ -53,9 +53,10 @@ CEO_DISCORD_IDS=${CEO_DISCORD_IDS}
 PARTNER_DISCORD_IDS=${PARTNER_DISCORD_IDS}
 LEDGER_GATE_SECRET=${LEDGER_GATE_SECRET}
 PUBLIC_SITE_URL=https://scorp.khalandras.eu
-AUTH_URL=https://scorp.khalandras.eu
+# Redirect Discord OAuth enregistré sur seocorp (API Discord ne PATCH plus les URIs).
+AUTH_URL=https://seocorp.khalandras.eu
 AUTH_COOKIE_DOMAIN=.khalandras.eu
-AUTH_TRUST_HOST=false
+AUTH_TRUST_HOST=true
 EOF
 
 chmod 600 "$OUT"
