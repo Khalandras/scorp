@@ -11,7 +11,7 @@ export default async function HumaneMandateRedirectPage({
   const { user } = await requireUser();
   if (!canGenerateAdminMandates(user)) notFound();
   const sp = await searchParams;
-  const q = new URLSearchParams({ template: "humane_labs" });
+  const q = new URLSearchParams({ template: "enterprise_mandate" });
   const orgId = sp.orgId?.trim();
   if (orgId) q.set("orgId", orgId);
   redirect(`/portal/tools/engagements?${q.toString()}`);

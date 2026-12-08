@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       error: "deprecated",
-      hint: "Créer via Mandats clients → dossier ou À classer (humane_labs), puis générer le PDF (révisions archivées).",
+      hint: "Créer via Mandats clients → Contrat-cadre S·CORP, puis générer la révision JPEG archivée.",
     },
     { status: 410 },
   );

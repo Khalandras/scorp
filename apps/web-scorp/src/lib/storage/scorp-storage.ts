@@ -153,6 +153,8 @@ export function isAllowedScorpMediaRelativePath(relativePath: string): boolean {
         /^contracts\/[a-z0-9]+\/(full|fiche)\/sheet-stacked\.jpg$/i.test(normalized) ||
         /^contracts\/[a-z0-9]+\/page-\d{3}\.jpg$/i.test(normalized))) ||
     /^engagements\/[a-z0-9]+\/v\d+\.pdf$/i.test(normalized) ||
+    /^engagements\/[a-z0-9]+\/v\d+\/page-\d{3}\.jpg$/i.test(normalized) ||
+    /^engagements\/[a-z0-9]+\/v\d+\/sheet-stacked\.jpg$/i.test(normalized) ||
     /^sentence-sheets\/[a-zA-Z0-9-]+\/sheet\.jpg$/i.test(normalized) ||
     /^sentence-evaluations\/[a-zA-Z0-9-]+\/sheet\.jpg$/i.test(normalized) ||
     /^commis\/bordereau\/[a-zA-Z0-9-]+\/sheet\.jpg$/i.test(normalized) ||

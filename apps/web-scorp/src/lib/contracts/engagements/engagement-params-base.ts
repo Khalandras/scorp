@@ -10,6 +10,64 @@ export const engagementLineItemSchema = z.object({
 
 export type EngagementLineItem = z.infer<typeof engagementLineItemSchema>;
 
+export const inKindBenefitCategorySchema = z.enum([
+  "hospitality_catering",
+  "fleet_maintenance",
+  "media_influence",
+  "real_estate_access",
+  "security_logistics",
+  "tech_comms",
+  "medical_discretion",
+  "vip_nightlife_intel",
+  "corporate_supplies",
+  "custom_barter",
+]);
+
+export type InKindBenefitCategory = z.infer<typeof inKindBenefitCategorySchema>;
+
+export const inKindBenefitSchema = z.object({
+  id: z.string().min(1).max(80),
+  category: inKindBenefitCategorySchema,
+  title: z.string().min(1).max(300),
+  quotaLabel: z.string().max(500),
+  estimatedValueUsd: z.number().int().min(0).max(50_000_000),
+  deductFromTotal: z.boolean(),
+  fallbackPenaltyUsd: z.number().int().min(0).max(50_000_000),
+  beneficiariesScope: z.string().max(500),
+});
+
+export type InKindBenefit = z.infer<typeof inKindBenefitSchema>;
+
+export const billingCadenceSchema = z.enum([
+  "ONE_TIME",
+  "WEEKLY",
+  "MONTHLY",
+  "MILESTONE",
+  "CUSTOM",
+]);
+
+export type BillingCadence = z.infer<typeof billingCadenceSchema>;
+
+export const paymentScheduleInstallmentSchema = z.object({
+  id: z.string().min(1).max(80),
+  label: z.string().min(1).max(300),
+  kind: z.enum(["percent", "fixed"]),
+  value: z.number().min(0).max(50_000_000),
+  dueRule: z.enum([
+    "on_sign",
+    "days_after_sign",
+    "weekly",
+    "monthly",
+    "custom",
+  ]),
+  dueOffset: z.number().int().min(0).max(3650).optional(),
+  dueWeekday: z.number().int().min(1).max(7).optional(),
+  dueMonthDay: z.number().int().min(1).max(28).optional(),
+  dueLabel: z.string().max(500).optional(),
+});
+
+export type PaymentScheduleInstallment = z.infer<typeof paymentScheduleInstallmentSchema>;
+
 const isoDateRe = /^\d{4}-\d{2}-\d{2}$/;
 
 export const engagementParamsInputSchema = z
@@ -33,9 +91,13 @@ export const engagementParamsInputSchema = z
     packageTotalOverride: z.number().int().min(0).max(50_000_000).optional().nullable(),
     remiseUsd: z.number().int().min(0).max(50_000_000).optional(),
     missionObject: z.string().max(4000).optional(),
+    matterRef: z.string().max(200).optional(),
     palierId: z.number().int().min(1).max(4).optional(),
     retainerMensuelUsd: z.number().int().min(0).max(10_000_000).optional(),
     heuresInclusesMois: z.number().int().min(0).max(1000).optional(),
+    billingCadence: billingCadenceSchema.optional(),
+    paymentSchedule: z.array(paymentScheduleInstallmentSchema).max(24).optional(),
+    inKindBenefits: z.array(inKindBenefitSchema).max(20).optional(),
     lineItems: z.array(engagementLineItemSchema).max(40).optional(),
     modules: z.record(z.string(), z.boolean()).optional(),
     templateExtras: z.record(z.string(), z.unknown()).optional(),
@@ -54,6 +116,8 @@ export type EngagementParams = Record<string, unknown> & {
   cabinetRepresentativeTitle: string;
   lineItems: EngagementLineItem[];
   modules: Record<string, boolean>;
+  paymentSchedule: PaymentScheduleInstallment[];
+  inKindBenefits: InKindBenefit[];
 };
 
 export function todayIsoParis(): string {
@@ -78,7 +142,14 @@ export function mergeEngagementParams(
     cabinetLegalName: String(raw.cabinetLegalName ?? brand.legalName),
     cabinetRepresentativeName: String(raw.cabinetRepresentativeName ?? "Zachary Sinclair"),
     cabinetRepresentativeTitle: String(raw.cabinetRepresentativeTitle ?? "Maître · Associé"),
+    matterRef: String(raw.matterRef ?? ""),
     lineItems: Array.isArray(raw.lineItems) ? (raw.lineItems as EngagementLineItem[]) : [],
+    paymentSchedule: Array.isArray(raw.paymentSchedule)
+      ? (raw.paymentSchedule as PaymentScheduleInstallment[])
+      : [],
+    inKindBenefits: Array.isArray(raw.inKindBenefits)
+      ? (raw.inKindBenefits as InKindBenefit[])
+      : [],
     modules:
       raw.modules && typeof raw.modules === "object" && !Array.isArray(raw.modules)
         ? (raw.modules as Record<string, boolean>)
@@ -88,6 +159,17 @@ export function mergeEngagementParams(
 
 function lineItemsSubtotal(params: EngagementParams): number {
   return params.lineItems.reduce((sum, row) => sum + row.amountUsd, 0);
+}
+
+export function inKindDeductedTotal(params: EngagementParams): number {
+  return params.inKindBenefits
+    .filter((row) => row.deductFromTotal)
+    .reduce((sum, row) => sum + row.estimatedValueUsd, 0);
+}
+
+/** Total brut avant déduction des contreparties en nature. */
+export function grossPackageTotalFromParams(params: EngagementParams): number {
+  return packageTotalFromParams(params);
 }
 
 export function packageTotalFromParams(params: EngagementParams): number {
@@ -110,9 +192,103 @@ export function packageTotalFromParams(params: EngagementParams): number {
   return Math.max(0, lineItemsSubtotal(params) - remise);
 }
 
+export function netFinancialTotalFromParams(params: EngagementParams): number {
+  return Math.max(0, grossPackageTotalFromParams(params) - inKindDeductedTotal(params));
+}
+
 export function buildLineItemsBlock(params: EngagementParams): string {
   if (!params.lineItems.length) return "";
   return params.lineItems
     .map((row) => `- ${row.label} : **${formatUsd(row.amountUsd)}**`)
     .join("\n\n");
+}
+
+const BILLING_CADENCE_LABELS: Record<BillingCadence, string> = {
+  ONE_TIME: "Paiement unique",
+  WEEKLY: "Facturation hebdomadaire",
+  MONTHLY: "Facturation mensuelle",
+  MILESTONE: "Paiement par jalons",
+  CUSTOM: "Selon échéancier convenu",
+};
+
+export function billingCadenceLabelFr(
+  cadence: BillingCadence | string | undefined,
+): string {
+  if (cadence && cadence in BILLING_CADENCE_LABELS) {
+    return BILLING_CADENCE_LABELS[cadence as BillingCadence];
+  }
+  return BILLING_CADENCE_LABELS.ONE_TIME;
+}
+
+function dueRuleLabel(row: PaymentScheduleInstallment): string {
+  switch (row.dueRule) {
+    case "on_sign":
+      return "À la signature";
+    case "days_after_sign":
+      return row.dueOffset != null
+        ? `J+${row.dueOffset} après signature`
+        : "Après signature";
+    case "weekly": {
+      const days = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+      const d = row.dueWeekday != null ? days[row.dueWeekday] : "semaine";
+      return `Chaque ${d}`;
+    }
+    case "monthly":
+      return row.dueMonthDay != null
+        ? `Le ${row.dueMonthDay} de chaque mois`
+        : "Chaque mois";
+    case "custom":
+      return row.dueLabel?.trim() || "Date convenue";
+    default:
+      return "";
+  }
+}
+
+export function buildPaymentScheduleBlock(
+  params: EngagementParams,
+  grossTotal: number,
+): string {
+  if (!params.paymentSchedule.length) return "";
+  const lines = params.paymentSchedule.map((row) => {
+    const amountLabel =
+      row.kind === "percent"
+        ? `${row.value} % (${formatUsd(Math.round((grossTotal * row.value) / 100))})`
+        : formatUsd(Math.round(row.value));
+    return `| ${row.label} | ${amountLabel} | ${dueRuleLabel(row)} |`;
+  });
+  return `| Tranche | Montant | Échéance |\n| --- | --- | --- |\n${lines.join("\n")}`;
+}
+
+const IN_KIND_CATEGORY_LABELS: Record<InKindBenefitCategory, string> = {
+  hospitality_catering: "Restauration et salon privé",
+  fleet_maintenance: "Entretien flotte et véhicules",
+  media_influence: "Encarts presse et droit de regard",
+  real_estate_access: "Locaux sécurisés et priorité foncière",
+  security_logistics: "Escorte et fret sécurisé",
+  tech_comms: "Terminaux chiffrés et cyber",
+  medical_discretion: "Soins prioritaires",
+  vip_nightlife_intel: "Accès VIP et renseignement",
+  corporate_supplies: "Approvisionnement et carburant",
+  custom_barter: "Sur mesure",
+};
+
+export function inKindCategoryLabelFr(category: InKindBenefitCategory): string {
+  return IN_KIND_CATEGORY_LABELS[category] ?? category;
+}
+
+export function buildInKindBenefitsBlock(params: EngagementParams): string {
+  if (!params.inKindBenefits.length) return "";
+  return params.inKindBenefits
+    .map((row) => {
+      const cat = inKindCategoryLabelFr(row.category);
+      const deduct = row.deductFromTotal ? " (déduit du solde financier)" : "";
+      return `- **${row.title}** (${cat}) : ${row.quotaLabel}. Valorisation **${formatUsd(row.estimatedValueUsd)}**${deduct}. Bénéficiaires : ${row.beneficiariesScope}. Pénalité de substitution : **${formatUsd(row.fallbackPenaltyUsd)}**.`;
+    })
+    .join("\n\n");
+}
+
+export function paymentSchedulePercentSum(params: EngagementParams): number {
+  return params.paymentSchedule
+    .filter((r) => r.kind === "percent")
+    .reduce((s, r) => s + r.value, 0);
 }

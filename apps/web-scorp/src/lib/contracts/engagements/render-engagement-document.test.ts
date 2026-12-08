@@ -24,4 +24,35 @@ describe("renderEngagementDocument", () => {
     assert.match(html, /Acme Corp/);
     assert.match(html, /media training/i);
   });
+
+  it("enquête avec matterRef et module dossier", () => {
+    const params = resolveEngagementParams("investigation_mandate", {
+      clientLegalName: "Dynasty 8",
+      matterRef: "AFF-2026-42",
+      modules: { evidenceBinder: true, privateInvestigation: true },
+    });
+    const html = renderEngagementDocument("investigation_mandate", params);
+    assert.match(html, /AFF-2026-42/);
+    assert.match(html, /dossier probatoire/i);
+  });
+
+  it("affiche un tableau d'échéances structuré", () => {
+    const params = resolveEngagementParams("enterprise_mandate", {
+      clientLegalName: "Test SA",
+      paymentSchedule: [
+        { id: "1", label: "Acompte", kind: "percent", value: 50, dueRule: "on_sign" },
+        {
+          id: "2",
+          label: "Solde",
+          kind: "percent",
+          value: 50,
+          dueRule: "days_after_sign",
+          dueOffset: 30,
+        },
+      ],
+    });
+    const html = renderEngagementDocument("enterprise_mandate", params);
+    assert.match(html, /Échéancier structuré/i);
+    assert.match(html, /Acompte/);
+  });
 });

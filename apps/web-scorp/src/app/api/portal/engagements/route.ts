@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { getTemplate, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
+import {
+  getTemplate,
+  resolveEngagementParams,
+  resolvePack,
+} from "@/lib/contracts/engagements/engagement-registry";
 import { canEditEngagement, canAccessEngagementTemplate } from "@/lib/engagements/engagement-access";
 import { getEngagementApiUser } from "@/lib/engagements/engagement-api-auth";
 import { createEngagementDraft } from "@/lib/engagements/engagement-db";
@@ -75,14 +79,30 @@ export async function POST(request: Request) {
   if ("error" in authResult) return authResult.error;
   const { user } = authResult;
 
-  let body: { templateId?: string; matterId?: string; organizationId?: string; params?: Record<string, unknown> };
+  let body: {
+    templateId?: string;
+    packId?: string;
+    matterId?: string;
+    organizationId?: string;
+    params?: Record<string, unknown>;
+  };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
 
-  const templateId = body.templateId?.trim();
+  let templateId = body.templateId?.trim();
+  let packParams: Record<string, unknown> | undefined;
+  if (body.packId?.trim()) {
+    try {
+      const resolved = resolvePack(body.packId.trim());
+      templateId = resolved.templateId;
+      packParams = resolved.params;
+    } catch {
+      return NextResponse.json({ error: "unknown_pack" }, { status: 400 });
+    }
+  }
   if (!templateId) return NextResponse.json({ error: "template_required" }, { status: 400 });
 
   const organizationId = body.organizationId?.trim() || undefined;
@@ -98,7 +118,10 @@ export async function POST(request: Request) {
   }
 
   const template = getTemplate(templateId);
-  let mergedParams = (body.params ?? template.defaultParams) as Record<string, unknown>;
+  let mergedParams = {
+    ...(packParams ?? template.defaultParams),
+    ...(body.params ?? {}),
+  } as Record<string, unknown>;
 
   if (!organizationId) {
     if (!canGenerateEngagements(user)) {

@@ -101,6 +101,26 @@
       "type": "number",
       "label": "Palier indicatif (1 à 4)",
       "hint": "Rappel interne aligné sur la grille pénal du portail. Les montants restent dans les postes ci-dessous."
+    },
+    "matterRef": {
+      "type": "text",
+      "label": "Référence affaire / dossier",
+      "hint": "Identifiant ou intitulé du dossier portail lié au montage probatoire."
+    },
+    "billingCadence": {
+      "type": "billing_cadence",
+      "label": "Périodicité de facturation",
+      "hint": "Cadence globale lorsque l'échéancier structuré n'est pas utilisé."
+    },
+    "paymentSchedule": {
+      "type": "payment_schedule",
+      "label": "Échéancier de paiement",
+      "hint": "Tranches structurées. Si renseigné, remplace l'affichage acompte + libellé solde dans le contrat."
+    },
+    "inKindBenefits": {
+      "type": "in_kind_benefits",
+      "label": "Contreparties en nature",
+      "hint": "Avantages accordés au Cabinet ou aux bénéficiaires accrédités, avec valorisation et pénalité de substitution."
     }
   },
   "moduleDefs": {
@@ -127,11 +147,295 @@
     "proces": {
       "label": "Procès prévu",
       "hint": "Instruction contradictoire complète. Ne pas cumuler avec le plea sur la même phase."
+    },
+    "clientNoSoloDoj": {
+      "label": "Exclusivité DOJ / Parquet / LSPD",
+      "hint": "Aucun contact unilatéral avec les autorités sans le Cabinet."
+    },
+    "designatedSpokespersons": {
+      "label": "Interlocuteurs habilités",
+      "hint": "Liste restreinte et secret renforcé sur les échanges sensibles."
+    },
+    "sectorIntelligence": {
+      "label": "Veille sectorielle",
+      "hint": "Alerte préventive en cas de contrôle ou incident dans le secteur du partenaire."
+    },
+    "privateInvestigation": {
+      "label": "Enquête privée",
+      "hint": "Mission d'enquête sous direction d'avocat, cadre légal San Andreas."
+    },
+    "surveillanceOps": {
+      "label": "Filatures et observations",
+      "hint": "Surveillance licite dans le périmètre convenu."
+    },
+    "humanSources": {
+      "label": "Sources humaines",
+      "hint": "Recueil et anonymisation des témoignages."
+    },
+    "chainOfCustody": {
+      "label": "Chaîne de conservation",
+      "hint": "Traçabilité et authentification des éléments recueillis."
+    },
+    "evidenceBinder": {
+      "label": "Dossier probatoire",
+      "hint": "Constitution d'un dossier indexé et remise formalisée."
+    },
+    "interimReporting": {
+      "label": "Rapports d'étape",
+      "hint": "Comptes rendus périodiques au mandant."
+    },
+    "subcontractInvestigators": {
+      "label": "Agents externes",
+      "hint": "Sous-traitants habilités sous secret S·CORP."
+    },
+    "regulatoryLiaison": {
+      "label": "Interface Parquet / DOJ",
+      "hint": "Coordination stratégique avec les autorités, distincte de la validation médias."
     }
   },
+  "packs": [
+    {
+      "id": "pack_corporate_shield",
+      "title": "Bouclier Corporate",
+      "description": "Représentation, exclusivité autorités et interlocuteurs habilités.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["holding", "services", "retail", "auto_concession"],
+      "modules": {
+        "clientNoSoloDoj": true,
+        "designatedSpokespersons": true,
+        "dojLiaison": true,
+        "sectorIntelligence": true
+      }
+    },
+    {
+      "id": "pack_crisis_247",
+      "title": "Cellule de Crise 24/7",
+      "description": "Intervention d'urgence, media training et liaison Parquet.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["security", "nightlife", "justice_mairie"],
+      "defaultParams": {
+        "lineItems": [
+          { "id": "crisis", "label": "Cellule crise 24/7", "amountUsd": 45000 },
+          { "id": "media", "label": "Media training d'urgence", "amountUsd": 15000 }
+        ]
+      },
+      "modules": {
+        "crisisCell": true,
+        "mediaTraining": true,
+        "regulatoryLiaison": true
+      }
+    },
+    {
+      "id": "pack_investigation_dossier",
+      "title": "Enquête et Montage Dossier",
+      "description": "Mandat d'enquête privée et dossier probatoire indexé.",
+      "templateId": "investigation_mandate",
+      "suggestedSectorIds": ["security", "holding", "real_estate"],
+      "modules": {
+        "privateInvestigation": true,
+        "surveillanceOps": true,
+        "humanSources": true,
+        "chainOfCustody": true,
+        "evidenceBinder": true,
+        "interimReporting": true,
+        "subcontractInvestigators": true
+      }
+    },
+    {
+      "id": "pack_strategic_barter",
+      "title": "Alliance et Rétribution Nature",
+      "description": "Partenariat privilégié avec compensation croisée.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["restaurant", "garage", "real_estate", "farm_youtools"],
+      "defaultParams": {
+        "inKindBenefits": [
+          {
+            "id": "barter_1",
+            "category": "custom_barter",
+            "title": "Prestation partenaire sur mesure",
+            "quotaLabel": "Selon calendrier convenu",
+            "estimatedValueUsd": 5000,
+            "deductFromTotal": true,
+            "fallbackPenaltyUsd": 7500,
+            "beneficiariesScope": "Équipe mandat S·CORP désignée au contrat"
+          }
+        ]
+      },
+      "modules": {
+        "sectorIntelligence": true,
+        "designatedSpokespersons": true
+      }
+    }
+  ],
   "templates": [
     {
+      "id": "enterprise_mandate",
+      "sortOrder": 10,
+      "title": "Contrat-Cadre de Représentation, Conseil et Partenariat S·CORP.",
+      "formHint": "Postes honoraires, modules, contreparties en nature et échéancier structuré. Le JPEG officiel archive chaque révision.",
+      "documentTitle": "Contrat-cadre de représentation, conseil et partenariat",
+      "category": "mandate",
+      "pole": "conseil",
+      "audience": "manager",
+      "serviceIds": ["mandat_strategique"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [
+        "mediaTraining",
+        "crisisCell",
+        "dojLiaison",
+        "clientNoSoloDoj",
+        "designatedSpokespersons",
+        "sectorIntelligence",
+        "regulatoryLiaison"
+      ],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "cabinetRepresentativeName",
+            "cabinetRepresentativeTitle",
+            "missionObject",
+            "matterRef"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "packageTotalOverride", "modules"]
+        },
+        {
+          "label": "Rétribution croisée",
+          "fields": ["inKindBenefits"]
+        },
+        {
+          "label": "Échéancier",
+          "fields": ["billingCadence", "paymentSchedule", "echeancierAcomptePct", "echeancierSoldeLabel"]
+        },
+        {
+          "label": "Conditions",
+          "fields": [
+            "dureeMois",
+            "amountDepassementHoraire",
+            "confidentialiteSurvieAnnees"
+          ]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Représentant habilité",
+        "cabinetRepresentativeName": "Zachary Sinclair",
+        "cabinetRepresentativeTitle": "Maître · Associé",
+        "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
+        "matterRef": "",
+        "echeancierAcomptePct": 50,
+        "echeancierSoldeLabel": "à J+30 suivant la signature",
+        "billingCadence": "ONE_TIME",
+        "paymentSchedule": [],
+        "inKindBenefits": [],
+        "dureeMois": 12,
+        "amountDepassementHoraire": 1500,
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "forfait", "label": "Forfait mandat", "amountUsd": 80000 }
+        ],
+        "modules": {
+          "mediaTraining": false,
+          "crisisCell": false,
+          "dojLiaison": true,
+          "clientNoSoloDoj": false,
+          "designatedSpokespersons": false,
+          "sectorIntelligence": false,
+          "regulatoryLiaison": false
+        }
+      }
+    },
+    {
+      "id": "investigation_mandate",
+      "sortOrder": 20,
+      "title": "Mandat d'Enquête Privée et Montage de Dossier Probatoire",
+      "formHint": "Cochez les modules d'enquête et renseignez la référence dossier si le montage probatoire est activé.",
+      "documentTitle": "Mandat d'enquête privée et montage de dossier probatoire",
+      "category": "investigation",
+      "pole": "inquiry",
+      "audience": "manager",
+      "serviceIds": ["enquete"],
+      "markdownFile": "generic-engagement.md",
+      "moduleKeys": [
+        "privateInvestigation",
+        "surveillanceOps",
+        "humanSources",
+        "chainOfCustody",
+        "evidenceBinder",
+        "interimReporting",
+        "subcontractInvestigators",
+        "regulatoryLiaison"
+      ],
+      "fieldGroups": [
+        {
+          "label": "Parties",
+          "fields": [
+            "contractDate",
+            "clientLegalName",
+            "clientRepresentativeName",
+            "clientRepresentativeTitle",
+            "cabinetRepresentativeName",
+            "cabinetRepresentativeTitle",
+            "missionObject",
+            "matterRef"
+          ]
+        },
+        {
+          "label": "Honoraires",
+          "fields": ["lineItems", "packageTotalOverride", "amountDepassementHoraire", "modules"]
+        },
+        {
+          "label": "Échéancier",
+          "fields": ["billingCadence", "paymentSchedule", "echeancierAcomptePct", "echeancierSoldeLabel"]
+        },
+        {
+          "label": "Conditions",
+          "fields": ["dureeMois", "confidentialiteSurvieAnnees"]
+        }
+      ],
+      "defaultParams": {
+        "clientLegalName": "",
+        "clientRepresentativeName": "",
+        "clientRepresentativeTitle": "Mandant",
+        "cabinetRepresentativeName": "Zachary Sinclair",
+        "cabinetRepresentativeTitle": "Maître · Associé",
+        "missionObject": "Enquête privée, consolidation de preuves et constitution d'un dossier probatoire sous direction avocat.",
+        "matterRef": "",
+        "dureeMois": 3,
+        "amountDepassementHoraire": 1200,
+        "billingCadence": "MILESTONE",
+        "paymentSchedule": [],
+        "confidentialiteSurvieAnnees": 10,
+        "lineItems": [
+          { "id": "forfait", "label": "Forfait mission enquête", "amountUsd": 15000 },
+          { "id": "jour", "label": "Journée enquêteur", "amountUsd": 2500 },
+          { "id": "depl", "label": "Déplacements et logistique", "amountUsd": 3000 },
+          { "id": "binder", "label": "Livrable dossier indexé", "amountUsd": 5000 }
+        ],
+        "modules": {
+          "privateInvestigation": true,
+          "surveillanceOps": false,
+          "humanSources": true,
+          "chainOfCustody": true,
+          "evidenceBinder": true,
+          "interimReporting": true,
+          "subcontractInvestigators": false,
+          "regulatoryLiaison": false
+        }
+      }
+    },
+    {
       "id": "humane_labs",
+      "sortOrder": 999,
+      "hiddenFromCreation": true,
       "title": "Mandat Humane Labs",
       "documentTitle": "Convention de mandat de représentation juridique et de gestion de crise",
       "category": "mandate",
@@ -193,64 +497,8 @@
       }
     },
     {
-      "id": "enterprise_mandate",
-      "title": "Mandat entreprise",
-      "formHint": "Montants = postes honoraires. Les cases à cocher ajoutent des paragraphes (média, crise, DOJ) sans calculer les prix à votre place.",
-      "documentTitle": "Convention de mandat de représentation",
-      "category": "mandate",
-      "pole": "conseil",
-      "audience": "manager",
-      "serviceIds": ["mandat_strategique"],
-      "markdownFile": "generic-engagement.md",
-      "moduleKeys": ["mediaTraining", "crisisCell", "dojLiaison"],
-      "fieldGroups": [
-        {
-          "label": "Parties",
-          "fields": [
-            "contractDate",
-            "clientLegalName",
-            "clientRepresentativeName",
-            "clientRepresentativeTitle",
-            "cabinetRepresentativeName",
-            "cabinetRepresentativeTitle",
-            "missionObject"
-          ]
-        },
-        {
-          "label": "Honoraires",
-          "fields": ["lineItems", "packageTotalOverride", "modules"]
-        },
-        {
-          "label": "Conditions",
-          "fields": [
-            "echeancierAcomptePct",
-            "echeancierSoldeLabel",
-            "dureeMois",
-            "amountDepassementHoraire",
-            "confidentialiteSurvieAnnees"
-          ]
-        }
-      ],
-      "defaultParams": {
-        "clientLegalName": "",
-        "clientRepresentativeName": "",
-        "clientRepresentativeTitle": "Représentant habilité",
-        "cabinetRepresentativeName": "Zachary Sinclair",
-        "cabinetRepresentativeTitle": "Maître · Associé",
-        "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
-        "echeancierAcomptePct": 50,
-        "echeancierSoldeLabel": "à J+30 suivant la signature",
-        "dureeMois": 12,
-        "amountDepassementHoraire": 1500,
-        "confidentialiteSurvieAnnees": 10,
-        "lineItems": [
-          { "id": "forfait", "label": "Forfait mandat", "amountUsd": 80000 }
-        ],
-        "modules": { "mediaTraining": false, "crisisCell": false, "dojLiaison": true }
-      }
-    },
-    {
       "id": "penal_fee_agreement",
+      "sortOrder": 50,
       "title": "Convention honoraires pénal",
       "formHint": "Renseignez socle GAV, palier et actes dans les postes. Cochez comparution / plea / procès pour les mentionner au contrat.",
       "documentTitle": "Convention d'honoraires · mission pénale",

@@ -9,6 +9,13 @@ type OrgRow = {
   id: string;
   displayName: string;
   legalName: string;
+  defaultSectorId: string | null;
+};
+
+type PackRow = {
+  id: string;
+  title: string;
+  description?: string;
 };
 
 type TemplateRow = {
@@ -30,12 +37,16 @@ type EngagementRow = {
 
 export function EngagementsHub({
   orgs,
+  packs,
+  suggestPackId,
   templates,
   engagements,
   initialOrgId,
   initialTemplate,
 }: {
   orgs: OrgRow[];
+  packs: PackRow[];
+  suggestPackId?: string | null;
   templates: TemplateRow[];
   engagements: EngagementRow[];
   initialOrgId?: string;
@@ -66,18 +77,23 @@ export function EngagementsHub({
     return engagements.filter((e) => e.organizationId === selectedOrgId);
   }, [engagements, selectedOrgId]);
 
-  async function createDraft(templateId: string) {
+  async function createDraft(templateId: string, packId?: string) {
     if (!selectedOrgId) {
       setError("Choisissez une entreprise avant de créer un document.");
       return;
     }
-    setCreating(templateId);
+    const creatingKey = packId ?? templateId;
+    setCreating(creatingKey);
     setError(null);
     try {
       const res = await fetch("/api/portal/engagements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId, organizationId: selectedOrgId }),
+        body: JSON.stringify(
+          packId
+            ? { packId, organizationId: selectedOrgId }
+            : { templateId, organizationId: selectedOrgId },
+        ),
       });
       if (!res.ok) {
         setError("Création impossible. Vérifiez l'entreprise sélectionnée.");
@@ -187,6 +203,41 @@ export function EngagementsHub({
             {creating === initialTemplate ? "Création…" : "Créer le brouillon"}
           </button>
         </p>
+      ) : null}
+
+      {packs.length > 0 ? (
+        <section className={!selectedOrgId ? "opacity-50 pointer-events-none" : undefined}>
+          <h2 className="mb-1 text-sm font-medium text-white">Démarrage rapide par pack</h2>
+          <p className="mb-3 text-xs text-[var(--scorp-muted)]">
+            Brouillon prérempli en un clic.{" "}
+            {suggestPackId ? (
+              <span className="text-[var(--scorp-gold)]">Pack suggéré selon le secteur de l&apos;entreprise.</span>
+            ) : null}
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {packs.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                disabled={creating !== null || !selectedOrgId}
+                className={`portal-card rounded-lg border p-4 text-left transition hover:border-[var(--scorp-gold)] disabled:cursor-not-allowed ${
+                  p.id === suggestPackId
+                    ? "border-[var(--scorp-gold)] bg-[var(--scorp-gold)]/5"
+                    : "border-[var(--scorp-border)]"
+                }`}
+                onClick={() => void createDraft("", p.id)}
+              >
+                <div className="text-sm font-medium text-white">{p.title}</div>
+                {p.description ? (
+                  <p className="mt-1 text-xs text-[var(--scorp-muted)]">{p.description}</p>
+                ) : null}
+                {creating === p.id ? (
+                  <span className="mt-2 block text-xs text-[var(--scorp-gold)]">Création…</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       <section className={!selectedOrgId ? "opacity-50" : undefined}>

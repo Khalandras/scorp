@@ -2,10 +2,17 @@ import {
   getTemplate,
   resolveEngagementParams,
 } from "@/lib/contracts/engagements/engagement-registry";
+import {
+  engagementRevisionPageRelativePath,
+  engagementRevisionStackedRelativePath,
+  portalEngagementRevisionJpegUrl,
+} from "@/lib/contracts/engagements/engagement-render-storage";
 import { hashEngagementParams, hashPdfBuffer } from "@/lib/contracts/engagements/engagement-params-hash";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
 import { renderEngagementDocument } from "@/lib/contracts/engagements/render-engagement-document";
-import { htmlToPdfBuffer } from "@/lib/contracts/render-pdf";
+import { cropJpegPagesForStack } from "@/lib/contracts/crop-jpeg-page-margins";
+import { withContractRasterBrowser } from "@/lib/contracts/render-raster";
+import { stackJpegPagesVertical } from "@/lib/contracts/stack-jpeg-pages";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import {
   ClientEngagementStatus,
@@ -82,14 +89,27 @@ export async function updateEngagementDraft(
   });
 }
 
+export function renderEngagementHtmlForParams(
+  templateId: string,
+  paramsInput: Record<string, unknown>,
+): string {
+  const params = resolveEngagementParams(templateId, paramsInput) as EngagementParams;
+  return renderEngagementDocument(templateId, params);
+}
+
 export async function generateEngagementRevision(input: {
   engagement: ClientEngagement;
   userId: string;
   force?: boolean;
-  format?: "pdf" | "html";
+  format?: "jpeg" | "html" | "pdf";
 }): Promise<
   | { kind: "html"; html: string }
-  | { kind: "pdf"; buffer: Buffer; revision: { version: number; pdfSha256: string } }
+  | {
+      kind: "jpeg";
+      revision: { version: number; pdfSha256: string };
+      jpegUrl: string;
+      stackedBuffer: Buffer;
+    }
   | { kind: "unchanged"; lastVersion: number }
 > {
   const params = resolveEngagementParams(
@@ -111,11 +131,36 @@ export async function generateEngagementRevision(input: {
     return { kind: "unchanged", lastVersion: last.version };
   }
 
-  const pdf = await htmlToPdfBuffer(html);
-  const pdfSha256 = hashPdfBuffer(pdf);
   const version = (last?.version ?? 0) + 1;
-  const relativeKey = `engagements/${input.engagement.id}/v${version}.pdf`;
-  const pdfStorageKey = await saveScorpBinaryAtKey(relativeKey, "application/pdf", pdf);
+  let stacked: Buffer = Buffer.alloc(0);
+  let pdfStorageKey = "";
+
+  await withContractRasterBrowser(async (htmlToJpegPages) => {
+    const raster = await htmlToJpegPages(html);
+    if (!raster || raster.pageCount === 0) {
+      throw new Error("raster_failed");
+    }
+    for (let i = 0; i < raster.pageCount; i += 1) {
+      await saveScorpBinaryAtKey(
+        engagementRevisionPageRelativePath(input.engagement.id, version, i + 1),
+        "image/jpeg",
+        raster.pages[i]!,
+      );
+    }
+    const cropped = await cropJpegPagesForStack(raster.pages);
+    stacked = await stackJpegPagesVertical(cropped);
+    pdfStorageKey = await saveScorpBinaryAtKey(
+      engagementRevisionStackedRelativePath(input.engagement.id, version),
+      "image/jpeg",
+      stacked,
+    );
+  });
+
+  if (!stacked.length || !pdfStorageKey) {
+    throw new Error("raster_failed");
+  }
+
+  const pdfSha256 = hashPdfBuffer(stacked);
 
   const revision = await scorpDb.clientEngagementRevision.create({
     data: {
@@ -130,8 +175,9 @@ export async function generateEngagementRevision(input: {
   });
 
   return {
-    kind: "pdf",
-    buffer: pdf,
+    kind: "jpeg",
     revision: { version: revision.version, pdfSha256: revision.pdfSha256 },
+    jpegUrl: portalEngagementRevisionJpegUrl(input.engagement.id, revision.version),
+    stackedBuffer: stacked,
   };
 }

@@ -1,9 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatUsd } from "@/content/honoraires";
-import { packageTotalFromParams } from "@/lib/contracts/engagements/engagement-params-base";
+import { inKindPresetsForSector } from "@/lib/contracts/engagements/engagement-inkind-sector-presets";
+import type {
+  BillingCadence,
+  InKindBenefit,
+  InKindBenefitCategory,
+  PaymentScheduleInstallment,
+} from "@/lib/contracts/engagements/engagement-params-base";
+import {
+  grossPackageTotalFromParams,
+  inKindCategoryLabelFr,
+  netFinancialTotalFromParams,
+  packageTotalFromParams,
+  paymentSchedulePercentSum,
+} from "@/lib/contracts/engagements/engagement-params-base";
 import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementAttachOrg";
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
 
@@ -18,7 +31,13 @@ type CatalogTemplate = {
 };
 type LineItem = { id: string; label: string; amountUsd: number };
 
-type OrgLink = { id: string; displayName: string; legalName: string; representativeName: string };
+type OrgLink = {
+  id: string;
+  displayName: string;
+  legalName: string;
+  representativeName: string;
+  defaultSectorId?: string | null;
+};
 
 type Props = {
   engagementId: string;
@@ -57,8 +76,11 @@ export function EngagementFormBuilder({
   deleteRedirectHref,
 }: Props) {
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
-  const [busy, setBusy] = useState<"save" | "pdf" | "html" | null>(null);
+  const [busy, setBusy] = useState<"save" | "jpeg" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [previewHtml, setPreviewHtml] = useState<string>("");
+  const [lastJpegUrl, setLastJpegUrl] = useState<string | null>(null);
+  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [revisions, setRevisions] = useState<
     { version: number; generatedAt: string; paramsHash: string }[]
   >([]);
@@ -74,9 +96,44 @@ export function EngagementFormBuilder({
     void loadRevisions();
   }, [loadRevisions]);
 
-  const computedTotal = useMemo(() => {
-    return packageTotalFromParams({ ...params, templateId } as unknown as Parameters<typeof packageTotalFromParams>[0]);
-  }, [params, templateId]);
+  const paramsForTotals = useMemo(
+    () => ({ ...params, templateId }) as unknown as Parameters<typeof packageTotalFromParams>[0],
+    [params, templateId],
+  );
+
+  const computedGross = useMemo(() => grossPackageTotalFromParams(paramsForTotals), [paramsForTotals]);
+  const computedNet = useMemo(() => netFinancialTotalFromParams(paramsForTotals), [paramsForTotals]);
+  const computedTotal = computedGross;
+
+  const paymentPercentWarn = useMemo(() => {
+    const sum = paymentSchedulePercentSum(paramsForTotals);
+    const schedule = (params.paymentSchedule as PaymentScheduleInstallment[]) ?? [];
+    if (!schedule.some((r) => r.kind === "percent")) return null;
+    if (Math.abs(sum - 100) > 0.01) {
+      return `Les tranches en % totalisent ${sum} % (attendu : 100 %).`;
+    }
+    return null;
+  }, [paramsForTotals, params.paymentSchedule]);
+
+  const refreshPreview = useCallback(async () => {
+    const res = await fetch(`/api/portal/engagements/${engagementId}/preview`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ params }),
+    });
+    if (!res.ok) return;
+    setPreviewHtml(await res.text());
+  }, [engagementId, params]);
+
+  useEffect(() => {
+    if (previewTimer.current) clearTimeout(previewTimer.current);
+    previewTimer.current = setTimeout(() => {
+      void refreshPreview();
+    }, 400);
+    return () => {
+      if (previewTimer.current) clearTimeout(previewTimer.current);
+    };
+  }, [refreshPreview]);
 
   const useTotalOverride = params.packageTotalOverride != null;
 
@@ -98,12 +155,12 @@ export function EngagementFormBuilder({
     }
   }
 
-  async function generate(format: "pdf" | "html") {
+  async function generateJpeg(download: boolean) {
     if (isOrphan) {
-      setError("Rattachez une entreprise avant de générer un PDF.");
+      setError("Rattachez une entreprise avant de générer le JPEG.");
       return;
     }
-    setBusy(format === "pdf" ? "pdf" : "html");
+    setBusy("jpeg");
     setError(null);
     try {
       const patch = await fetch(`/api/portal/engagements/${engagementId}`, {
@@ -116,28 +173,25 @@ export function EngagementFormBuilder({
         return;
       }
       const res = await fetch(
-        `/api/portal/engagements/${engagementId}/pdf?format=${format}&force=1`,
+        `/api/portal/engagements/${engagementId}/pdf?format=jpeg&force=1`,
         { method: "POST" },
       );
       if (!res.ok) {
         setError("Génération impossible.");
         return;
       }
-      if (format === "html") {
-        const html = await res.text();
-        const w = window.open("", "_blank");
-        if (w) {
-          w.document.write(html);
-          w.document.close();
-        }
-      } else {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
+      const data = (await res.json()) as { jpegUrl?: string; version?: number; unchanged?: boolean };
+      const url =
+        data.jpegUrl ??
+        (data.version
+          ? `/api/portal/engagements/${engagementId}/revisions/${data.version}/jpeg`
+          : null);
+      if (url) setLastJpegUrl(url);
+      if (download && url) {
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${templateId}-${String(params.contractDate ?? "draft")}.pdf`;
+        a.download = `${templateId}-${String(params.contractDate ?? "draft")}.jpg`;
         a.click();
-        URL.revokeObjectURL(url);
       }
       await loadRevisions();
     } finally {
@@ -268,6 +322,395 @@ export function EngagementFormBuilder({
         </div>
       );
     }
+    if (def.type === "billing_cadence") {
+      const cadence = String(params.billingCadence ?? "ONE_TIME");
+      return (
+        <label key={key} className="flex flex-col gap-1 text-sm sm:col-span-2">
+          <span className="text-xs text-[var(--scorp-muted)]">{label}</span>
+          <FieldHint text={def.hint} />
+          <select
+            value={cadence}
+            onChange={(e) => setField("billingCadence", e.target.value as BillingCadence)}
+            className="rounded border border-[var(--scorp-border)] bg-transparent px-3 py-2 text-white"
+          >
+            <option value="ONE_TIME">Paiement unique</option>
+            <option value="WEEKLY">Hebdomadaire</option>
+            <option value="MONTHLY">Mensuel</option>
+            <option value="MILESTONE">Jalons</option>
+            <option value="CUSTOM">Sur mesure</option>
+          </select>
+        </label>
+      );
+    }
+    if (def.type === "payment_schedule") {
+      const schedule = (params.paymentSchedule as PaymentScheduleInstallment[]) ?? [];
+      function applyPreset(
+        preset: "single" | "half" | "threesplit" | "weekly" | "monthly",
+      ) {
+        if (preset === "single") {
+          setField("paymentSchedule", [
+            {
+              id: "p1",
+              label: "Solde unique",
+              kind: "percent",
+              value: 100,
+              dueRule: "on_sign",
+            },
+          ]);
+          setField("billingCadence", "ONE_TIME");
+          return;
+        }
+        if (preset === "half") {
+          setField("paymentSchedule", [
+            {
+              id: "p1",
+              label: "Acompte",
+              kind: "percent",
+              value: 50,
+              dueRule: "on_sign",
+            },
+            {
+              id: "p2",
+              label: "Solde",
+              kind: "percent",
+              value: 50,
+              dueRule: "days_after_sign",
+              dueOffset: 30,
+            },
+          ]);
+          setField("billingCadence", "MILESTONE");
+          return;
+        }
+        if (preset === "threesplit") {
+          setField("paymentSchedule", [
+            { id: "p1", label: "Tranche 1", kind: "percent", value: 40, dueRule: "on_sign" },
+            {
+              id: "p2",
+              label: "Tranche 2",
+              kind: "percent",
+              value: 30,
+              dueRule: "days_after_sign",
+              dueOffset: 30,
+            },
+            {
+              id: "p3",
+              label: "Tranche 3",
+              kind: "percent",
+              value: 30,
+              dueRule: "days_after_sign",
+              dueOffset: 60,
+            },
+          ]);
+          setField("billingCadence", "MILESTONE");
+          return;
+        }
+        if (preset === "weekly") {
+          setField("paymentSchedule", [
+            {
+              id: "w1",
+              label: "Facturation hebdomadaire",
+              kind: "percent",
+              value: 100,
+              dueRule: "weekly",
+              dueWeekday: 1,
+            },
+          ]);
+          setField("billingCadence", "WEEKLY");
+          return;
+        }
+        setField("paymentSchedule", [
+          {
+            id: "m1",
+            label: "Mensualité",
+            kind: "percent",
+            value: 100,
+            dueRule: "monthly",
+            dueMonthDay: 1,
+          },
+        ]);
+        setField("billingCadence", "MONTHLY");
+      }
+      return (
+        <div key={key} className="space-y-3 sm:col-span-2">
+          <div>
+            <span className="text-xs font-medium text-white">{label}</span>
+            <FieldHint text={def.hint} />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["single", "Paiement unique"],
+                ["half", "50 / 50"],
+                ["threesplit", "40 / 30 / 30"],
+                ["weekly", "Hebdo"],
+                ["monthly", "Mensualités"],
+              ] as const
+            ).map(([id, lbl]) => (
+              <button
+                key={id}
+                type="button"
+                className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs text-white"
+                onClick={() => applyPreset(id)}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+          {paymentPercentWarn ? (
+            <p className="text-xs text-amber-200">{paymentPercentWarn}</p>
+          ) : null}
+          {schedule.map((row, i) => (
+            <div key={row.id || i} className="grid gap-2 rounded border border-[var(--scorp-border)] p-3">
+              <input
+                value={row.label}
+                placeholder="Libellé tranche"
+                onChange={(e) => {
+                  const next = [...schedule];
+                  next[i] = { ...row, label: e.target.value };
+                  setField("paymentSchedule", next);
+                }}
+              />
+              <select
+                value={row.kind}
+                onChange={(e) => {
+                  const next = [...schedule];
+                  next[i] = { ...row, kind: e.target.value as "percent" | "fixed" };
+                  setField("paymentSchedule", next);
+                }}
+                className="rounded border border-[var(--scorp-border)] bg-transparent px-2 py-1 text-sm text-white"
+              >
+                <option value="percent">Pourcentage</option>
+                <option value="fixed">Montant fixe USD</option>
+              </select>
+              <input
+                type="number"
+                min={0}
+                value={row.value}
+                onChange={(e) => {
+                  const next = [...schedule];
+                  next[i] = { ...row, value: Number(e.target.value) };
+                  setField("paymentSchedule", next);
+                }}
+              />
+              <select
+                value={row.dueRule}
+                onChange={(e) => {
+                  const next = [...schedule];
+                  next[i] = {
+                    ...row,
+                    dueRule: e.target.value as PaymentScheduleInstallment["dueRule"],
+                  };
+                  setField("paymentSchedule", next);
+                }}
+                className="rounded border border-[var(--scorp-border)] bg-transparent px-2 py-1 text-sm text-white"
+              >
+                <option value="on_sign">À la signature</option>
+                <option value="days_after_sign">Jours après signature</option>
+                <option value="weekly">Hebdomadaire</option>
+                <option value="monthly">Mensuel</option>
+                <option value="custom">Libellé libre</option>
+              </select>
+              {row.dueRule === "days_after_sign" ? (
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="J+"
+                  value={row.dueOffset ?? 0}
+                  onChange={(e) => {
+                    const next = [...schedule];
+                    next[i] = { ...row, dueOffset: Number(e.target.value) };
+                    setField("paymentSchedule", next);
+                  }}
+                />
+              ) : null}
+              {row.dueRule === "custom" ? (
+                <input
+                  value={row.dueLabel ?? ""}
+                  placeholder="Échéance libre"
+                  onChange={(e) => {
+                    const next = [...schedule];
+                    next[i] = { ...row, dueLabel: e.target.value };
+                    setField("paymentSchedule", next);
+                  }}
+                />
+              ) : null}
+              <button
+                type="button"
+                className="text-xs text-[var(--scorp-muted)] text-left"
+                onClick={() => setField("paymentSchedule", schedule.filter((_, j) => j !== i))}
+              >
+                Retirer la tranche
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="text-xs text-[var(--scorp-gold)] underline"
+            onClick={() =>
+              setField("paymentSchedule", [
+                ...schedule,
+                {
+                  id: `pay_${schedule.length + 1}`,
+                  label: "",
+                  kind: "percent",
+                  value: 0,
+                  dueRule: "on_sign",
+                },
+              ])
+            }
+          >
+            Ajouter une tranche
+          </button>
+        </div>
+      );
+    }
+    if (def.type === "in_kind_benefits") {
+      const benefits = (params.inKindBenefits as InKindBenefit[]) ?? [];
+      const sectorId = organization?.defaultSectorId;
+      const categories: InKindBenefitCategory[] = [
+        "hospitality_catering",
+        "fleet_maintenance",
+        "media_influence",
+        "real_estate_access",
+        "security_logistics",
+        "tech_comms",
+        "medical_discretion",
+        "vip_nightlife_intel",
+        "corporate_supplies",
+        "custom_barter",
+      ];
+      return (
+        <div key={key} className="space-y-3 sm:col-span-2">
+          <div>
+            <span className="text-xs font-medium text-white">{label}</span>
+            <FieldHint text={def.hint} />
+          </div>
+          <p className="text-xs text-[var(--scorp-muted)]">
+            Brut {formatUsd(computedGross)}
+            {computedNet < computedGross
+              ? ` · Net financier ${formatUsd(computedNet)}`
+              : ""}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs text-white"
+              onClick={() => setField("inKindBenefits", inKindPresetsForSector(sectorId))}
+            >
+              Suggérer selon le secteur de l&apos;entreprise
+            </button>
+          </div>
+          {benefits.map((row, i) => (
+            <div key={row.id || i} className="grid gap-2 rounded border border-[var(--scorp-border)] p-3">
+              <select
+                value={row.category}
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, category: e.target.value as InKindBenefitCategory };
+                  setField("inKindBenefits", next);
+                }}
+                className="rounded border border-[var(--scorp-border)] bg-transparent px-2 py-1 text-sm text-white"
+              >
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {inKindCategoryLabelFr(c)}
+                  </option>
+                ))}
+              </select>
+              <input
+                value={row.title}
+                placeholder="Intitulé"
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, title: e.target.value };
+                  setField("inKindBenefits", next);
+                }}
+              />
+              <input
+                value={row.quotaLabel}
+                placeholder="Quota / fréquence"
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, quotaLabel: e.target.value };
+                  setField("inKindBenefits", next);
+                }}
+              />
+              <input
+                type="number"
+                min={0}
+                placeholder="Valorisation USD"
+                value={row.estimatedValueUsd}
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, estimatedValueUsd: Number(e.target.value) };
+                  setField("inKindBenefits", next);
+                }}
+              />
+              <input
+                type="number"
+                min={0}
+                placeholder="Pénalité substitution USD"
+                value={row.fallbackPenaltyUsd}
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, fallbackPenaltyUsd: Number(e.target.value) };
+                  setField("inKindBenefits", next);
+                }}
+              />
+              <input
+                value={row.beneficiariesScope}
+                placeholder="Bénéficiaires accrédités"
+                onChange={(e) => {
+                  const next = [...benefits];
+                  next[i] = { ...row, beneficiariesScope: e.target.value };
+                  setField("inKindBenefits", next);
+                }}
+              />
+              <label className="flex items-center gap-2 text-xs text-white">
+                <input
+                  type="checkbox"
+                  checked={row.deductFromTotal}
+                  onChange={(e) => {
+                    const next = [...benefits];
+                    next[i] = { ...row, deductFromTotal: e.target.checked };
+                    setField("inKindBenefits", next);
+                  }}
+                />
+                Déduire du solde financier
+              </label>
+              <button
+                type="button"
+                className="text-xs text-[var(--scorp-muted)] text-left"
+                onClick={() => setField("inKindBenefits", benefits.filter((_, j) => j !== i))}
+              >
+                Retirer la contrepartie
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="text-xs text-[var(--scorp-gold)] underline"
+            onClick={() =>
+              setField("inKindBenefits", [
+                ...benefits,
+                {
+                  id: `inkind_${benefits.length + 1}`,
+                  category: "custom_barter",
+                  title: "",
+                  quotaLabel: "",
+                  estimatedValueUsd: 0,
+                  deductFromTotal: true,
+                  fallbackPenaltyUsd: 0,
+                  beneficiariesScope: "Équipe mandat S·CORP désignée",
+                },
+              ])
+            }
+          >
+            Ajouter une contrepartie
+          </button>
+        </div>
+      );
+    }
     if (def.type === "modules") {
       const mods = (params.modules as Record<string, boolean>) ?? {};
       if (moduleKeys.length === 0) return null;
@@ -311,12 +754,12 @@ export function EngagementFormBuilder({
     );
   }
 
-  return (
-    <div className="portal-card space-y-6 p-6">
+  const formColumn = (
+    <div className="space-y-6">
       <div className="space-y-1">
         <p className="text-sm text-white">{templateMeta.title}</p>
         <p className="text-xs text-[var(--scorp-muted)]">
-          Chaque PDF généré crée une version archivée (historique en bas de page).
+          Chaque révision JPEG est archivée (historique en bas de page).
         </p>
         {templateMeta.formHint ? (
           <p className="rounded border border-[var(--scorp-border)] bg-white/5 p-3 text-xs leading-relaxed text-[var(--scorp-muted)]">
@@ -362,7 +805,10 @@ export function EngagementFormBuilder({
             {group.fields.includes("packageTotalOverride") ? (
               <>
                 <p className="text-sm text-[var(--scorp-gold)] sm:col-span-2">
-                  Total calculé : {formatUsd(computedTotal)}
+                  Total brut : {formatUsd(computedGross)}
+                  {computedNet < computedGross
+                    ? ` · Net financier : ${formatUsd(computedNet)}`
+                    : ""}
                 </p>
                 <label className="flex flex-col gap-1 text-sm sm:col-span-2">
                   <span className="flex items-center gap-2">
@@ -400,24 +846,34 @@ export function EngagementFormBuilder({
           type="button"
           className="scorp-btn-primary px-4 py-2 text-sm"
           disabled={busy !== null || isOrphan}
-          onClick={() => void generate("pdf")}
+          onClick={() => void generateJpeg(false)}
         >
-          {busy === "pdf" ? "PDF…" : "Télécharger PDF"}
+          {busy === "jpeg" ? "JPEG…" : "Générer la révision officielle (JPEG)"}
         </button>
         <button
           type="button"
           className="rounded border border-[var(--scorp-border)] px-4 py-2 text-sm text-white"
           disabled={busy !== null || isOrphan}
-          onClick={() => void generate("html")}
+          onClick={() => void generateJpeg(true)}
         >
-          {busy === "html" ? "Aperçu…" : "Aperçu HTML"}
+          Télécharger en JPEG
         </button>
+        {lastJpegUrl ? (
+          <a
+            className="self-center text-xs text-[var(--scorp-gold)] underline"
+            href={lastJpegUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dernière révision
+          </a>
+        ) : null}
       </div>
 
       {revisions.length > 0 ? (
         <section className="space-y-2 border-t border-[var(--scorp-border)] pt-4">
           <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
-            Historique PDF
+            Historique des révisions (JPEG)
           </h3>
           <ul className="space-y-1 text-xs text-[var(--scorp-muted)]">
             {revisions.map((r) => (
@@ -426,9 +882,9 @@ export function EngagementFormBuilder({
                 <span>{new Date(r.generatedAt).toLocaleString("fr-FR")}</span>
                 <a
                   className="text-[var(--scorp-gold)] underline"
-                  href={`/api/portal/engagements/${engagementId}/revisions/${r.version}/pdf`}
+                  href={`/api/portal/engagements/${engagementId}/revisions/${r.version}/jpeg`}
                 >
-                  Télécharger
+                  Télécharger JPEG
                 </a>
               </li>
             ))}
@@ -443,6 +899,29 @@ export function EngagementFormBuilder({
           redirectHref={deleteRedirectHref}
         />
       ) : null}
+    </div>
+  );
+
+  return (
+    <div className="portal-card p-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+      {formColumn}
+      <aside className="mt-6 lg:mt-0">
+        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">
+          <p className="border-b border-[var(--scorp-border)] px-3 py-2 text-xs text-[var(--scorp-muted)]">
+            Aperçu officiel du mandat
+          </p>
+          {previewHtml ? (
+            <iframe
+              title="Aperçu mandat"
+              className="min-h-[480px] w-full bg-white"
+              srcDoc={previewHtml}
+              sandbox=""
+            />
+          ) : (
+            <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
+          )}
+        </div>
+      </aside>
     </div>
   );
 }

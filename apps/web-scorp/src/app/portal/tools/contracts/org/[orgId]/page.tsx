@@ -116,7 +116,7 @@ export default async function OrgContractDossierPage({
       <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
       {canGenerateMandats ? (
         <Link
-          href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}`}
+          href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}&template=enterprise_mandate`}
           className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
         >
           + Mandat S·CORP

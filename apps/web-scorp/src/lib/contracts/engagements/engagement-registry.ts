@@ -38,6 +38,18 @@ const templateSchema = z.object({
   moduleKeys: z.array(z.string()),
   fieldGroups: z.array(fieldGroupSchema),
   defaultParams: z.record(z.string(), z.unknown()),
+  sortOrder: z.number().optional(),
+  hiddenFromCreation: z.boolean().optional(),
+});
+
+const packSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  templateId: z.string(),
+  suggestedSectorIds: z.array(z.string()).optional(),
+  defaultParams: z.record(z.string(), z.unknown()).optional(),
+  modules: z.record(z.string(), z.boolean()).optional(),
 });
 
 const catalogSchema = z.object({
@@ -54,7 +66,10 @@ const catalogSchema = z.object({
   ),
   fieldDefs: z.record(z.string(), fieldDefSchema),
   templates: z.array(templateSchema),
+  packs: z.array(packSchema).optional(),
 });
+
+export type EngagementPack = z.infer<typeof packSchema>;
 
 export type EngagementFieldDef = z.infer<typeof fieldDefSchema> & { key: string };
 export type EngagementFieldGroup = z.infer<typeof fieldGroupSchema>;
@@ -71,8 +86,54 @@ export function loadEngagementCatalog(): EngagementCatalog {
   return cachedCatalog;
 }
 
+function templateSortOrder(t: EngagementTemplate): number {
+  return t.sortOrder ?? 100;
+}
+
 export function listTemplates(): EngagementTemplate[] {
-  return loadEngagementCatalog().templates;
+  return [...loadEngagementCatalog().templates].sort(
+    (a, b) => templateSortOrder(a) - templateSortOrder(b),
+  );
+}
+
+export function listCreationTemplates(): EngagementTemplate[] {
+  return listTemplates().filter((t) => !t.hiddenFromCreation);
+}
+
+export function listPacks(): EngagementPack[] {
+  return loadEngagementCatalog().packs ?? [];
+}
+
+export function getPack(packId: string): EngagementPack {
+  const p = listPacks().find((x) => x.id === packId);
+  if (!p) throw new Error(`Pack engagement inconnu : ${packId}`);
+  return p;
+}
+
+export function resolvePack(packId: string): {
+  templateId: string;
+  params: Record<string, unknown>;
+} {
+  const pack = getPack(packId);
+  const template = getTemplate(pack.templateId);
+  const baseModules =
+    (template.defaultParams.modules as Record<string, boolean> | undefined) ?? {};
+  const packModules = pack.modules ?? {};
+  const mergedModules = { ...baseModules, ...packModules };
+  const params: Record<string, unknown> = {
+    ...template.defaultParams,
+    ...(pack.defaultParams ?? {}),
+    modules: mergedModules,
+  };
+  return { templateId: pack.templateId, params };
+}
+
+export function suggestPackForSector(sectorId: string | null | undefined): EngagementPack | null {
+  if (!sectorId) return null;
+  const packs = listPacks();
+  const match = packs.find((p) => p.suggestedSectorIds?.includes(sectorId));
+  if (match) return match;
+  return packs.find((p) => p.id === "pack_corporate_shield") ?? packs[0] ?? null;
 }
 
 export function getTemplate(templateId: string): EngagementTemplate {
@@ -114,6 +175,7 @@ export function catalogForApi(): {
   services: EngagementCatalog["services"];
   fieldDefs: EngagementCatalog["fieldDefs"];
   moduleDefs: EngagementCatalog["moduleDefs"];
+  packs: EngagementPack[];
   templates: Array<
     Pick<
       EngagementTemplate,
@@ -130,20 +192,22 @@ export function catalogForApi(): {
   >;
 } {
   const catalog = loadEngagementCatalog();
+  const mapTemplate = (t: EngagementTemplate) => ({
+    id: t.id,
+    title: t.title,
+    formHint: t.formHint,
+    documentTitle: t.documentTitle,
+    category: t.category,
+    pole: t.pole,
+    audience: t.audience,
+    moduleKeys: t.moduleKeys,
+    fieldGroups: t.fieldGroups,
+  });
   return {
     services: catalog.services,
     fieldDefs: catalog.fieldDefs,
     moduleDefs: catalog.moduleDefs,
-    templates: catalog.templates.map((t) => ({
-      id: t.id,
-      title: t.title,
-      formHint: t.formHint,
-      documentTitle: t.documentTitle,
-      category: t.category,
-      pole: t.pole,
-      audience: t.audience,
-      moduleKeys: t.moduleKeys,
-      fieldGroups: t.fieldGroups,
-    })),
+    packs: catalog.packs ?? [],
+    templates: listCreationTemplates().map(mapTemplate),
   };
 }

@@ -1,7 +1,13 @@
 import { formatUsd } from "@/content/honoraires";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
 import {
+  billingCadenceLabelFr,
+  buildInKindBenefitsBlock,
   buildLineItemsBlock,
+  buildPaymentScheduleBlock,
+  grossPackageTotalFromParams,
+  inKindDeductedTotal,
+  netFinancialTotalFromParams,
   packageTotalFromParams,
 } from "@/lib/contracts/engagements/engagement-params-base";
 
@@ -10,7 +16,9 @@ export function engagementTemplateVars(
   documentTitle: string,
 ): { vars: Record<string, string>; modules: Record<string, boolean> } {
   const contractDateFr = params.contractDate.split("-").reverse().join("/");
-  const total = packageTotalFromParams(params);
+  const gross = grossPackageTotalFromParams(params);
+  const net = netFinancialTotalFromParams(params);
+  const inKindDed = inKindDeductedTotal(params);
   const lineItemsBlock = buildLineItemsBlock(params);
   const remise = Math.max(0, Number(params.remiseUsd ?? 0));
   const subtotal = params.lineItems.reduce((sum, row) => sum + row.amountUsd, 0);
@@ -19,24 +27,41 @@ export function engagementTemplateVars(
       ? `Base ${formatUsd(subtotal)} moins remise ${formatUsd(remise)}`
       : "";
 
+  const hasPaymentSchedule = params.paymentSchedule.length > 0;
+  const billingCadence = params.billingCadence as string | undefined;
+
   const modules: Record<string, boolean> = { ...params.modules };
   modules.missionObject = Boolean(params.missionObject && String(params.missionObject).trim());
+  modules.matterRef = Boolean(params.matterRef && String(params.matterRef).trim());
   modules.echeancier =
-    typeof params.echeancierAcomptePct === "number" || Boolean(params.echeancierSoldeLabel);
+    !hasPaymentSchedule &&
+    (typeof params.echeancierAcomptePct === "number" || Boolean(params.echeancierSoldeLabel));
+  modules.paymentSchedule = hasPaymentSchedule;
+  modules.billingCadence = Boolean(billingCadence && billingCadence !== "ONE_TIME") || hasPaymentSchedule;
   modules.depassement = Number(params.amountDepassementHoraire ?? 0) > 0;
   modules.retainer = Number(params.retainerMensuelUsd ?? 0) > 0;
   modules.remiseBlock = remise > 0;
   modules.packageTotalBreakdown = Boolean(packageTotalBreakdown);
+  modules.inKind = params.inKindBenefits.length > 0;
+  modules.inKindNet = inKindDed > 0;
+
+  const paymentScheduleBlock = buildPaymentScheduleBlock(params, gross);
+  const inKindCompensationBlock = buildInKindBenefitsBlock(params);
 
   const vars: Record<string, string> = {
     documentTitle,
     clientLegalName: String(params.clientLegalName),
     cabinetLegalName: String(params.cabinetLegalName),
     contractDate: contractDateFr,
-    packageTotal: formatUsd(total),
+    packageTotal: formatUsd(net > 0 && inKindDed > 0 ? net : gross),
+    grossPackageTotal: formatUsd(gross),
+    netFinancialTotal: formatUsd(net),
     remiseUsd: formatUsd(remise),
     lineItemsBlock: lineItemsBlock || "Honoraires selon postes convenus entre les parties.",
     packageTotalBreakdown,
+    paymentScheduleBlock,
+    inKindCompensationBlock,
+    billingCadenceLabel: billingCadenceLabelFr(billingCadence),
     confidentialiteSurvieAnnees: String(params.confidentialiteSurvieAnnees ?? 10),
     dureeMois: String(params.dureeMois ?? 12),
     echeancierAcomptePct: String(params.echeancierAcomptePct ?? 50),
@@ -47,6 +72,7 @@ export function engagementTemplateVars(
     amountCelluleCrise: formatUsd(Number(params.amountCelluleCrise ?? 0)),
     heuresInclusesCellule: String(params.heuresInclusesCellule ?? 0),
     missionObject: String(params.missionObject ?? ""),
+    matterRef: String(params.matterRef ?? ""),
     retainerMensuelUsd: formatUsd(Number(params.retainerMensuelUsd ?? 0)),
     heuresInclusesMois: String(params.heuresInclusesMois ?? 0),
   };

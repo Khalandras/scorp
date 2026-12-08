@@ -18,7 +18,13 @@ export default async function EngagementEditorPage({ params }: { params: Promise
     where: { id },
     include: {
       organization: {
-        select: { id: true, displayName: true, legalName: true, representativeName: true },
+        select: {
+          id: true,
+          displayName: true,
+          legalName: true,
+          representativeName: true,
+          defaultSectorId: true,
+        },
       },
     },
   });

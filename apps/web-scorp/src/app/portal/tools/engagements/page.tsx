@@ -1,6 +1,6 @@
 import { EngagementsHub } from "@/components/portal/engagements/EngagementsHub";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
-import { catalogForApi } from "@/lib/contracts/engagements/engagement-registry";
+import { catalogForApi, suggestPackForSector } from "@/lib/contracts/engagements/engagement-registry";
 import { canGenerateEngagements, canAccessEngagementTemplate } from "@/lib/engagements/engagement-access";
 import { listEngagementOrganizations } from "@/lib/engagements/engagement-org-access";
 import { requireUser, hasMinRole } from "@/lib/session";
@@ -21,6 +21,7 @@ export default async function EngagementsHubPage({
   const sp = await searchParams;
   const catalog = catalogForApi();
   const templates = catalog.templates.filter((t) => canAccessEngagementTemplate(user, t.id));
+  const packs = catalog.packs;
   const orgs = await listEngagementOrganizations(user);
 
   const where = canGenerateEngagements(user) ? {} : { createdByUserId: user.id };
@@ -44,7 +45,21 @@ export default async function EngagementsHubPage({
       <p className="text-sm text-[var(--scorp-muted)]">{facadePortalEngagements.pageLead}</p>
       <div className="mt-6">
         <EngagementsHub
-          orgs={orgs}
+          orgs={orgs.map((o) => ({
+            id: o.id,
+            displayName: o.displayName,
+            legalName: o.legalName,
+            defaultSectorId: o.defaultSectorId,
+          }))}
+          packs={packs}
+          suggestPackId={
+            sp.orgId
+              ? (() => {
+                  const org = orgs.find((x) => x.id === sp.orgId);
+                  return suggestPackForSector(org?.defaultSectorId)?.id ?? null;
+                })()
+              : null
+          }
           templates={templates}
           engagements={engagements.map((e) => ({
             id: e.id,

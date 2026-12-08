@@ -13,7 +13,9 @@ export async function POST(request: Request, ctx: RouteCtx) {
   const { id } = await ctx.params;
 
   const url = new URL(request.url);
-  const format = url.searchParams.get("format") === "html" ? "html" : "pdf";
+  const formatParam = url.searchParams.get("format");
+  const format =
+    formatParam === "html" ? "html" : formatParam === "pdf" ? "pdf" : "jpeg";
   const force = url.searchParams.get("force") === "1";
 
   const row = await scorpDb.clientEngagement.findUnique({ where: { id } });
@@ -24,32 +26,44 @@ export async function POST(request: Request, ctx: RouteCtx) {
     return NextResponse.json({ error: "organization_required" }, { status: 409 });
   }
 
-  const result = await generateEngagementRevision({
-    engagement: row,
-    userId: user.id,
-    force,
-    format,
-  });
+  if (format === "pdf") {
+    return NextResponse.json({ error: "format_retired" }, { status: 410 });
+  }
 
-  if (result.kind === "html") {
-    return new NextResponse(result.html, {
-      status: 200,
-      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  try {
+    const result = await generateEngagementRevision({
+      engagement: row,
+      userId: user.id,
+      force,
+      format,
     });
-  }
 
-  if (result.kind === "unchanged") {
-    return NextResponse.json({ unchanged: true, version: result.lastVersion }, { status: 200 });
-  }
+    if (result.kind === "html") {
+      return new NextResponse(result.html, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
 
-  const filename = `${row.templateId}-${row.id.slice(0, 8)}-v${result.revision.version}.pdf`;
-  return new NextResponse(new Uint8Array(result.buffer), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${filename}"`,
-      "Cache-Control": "no-store",
-      "X-Engagement-Revision": String(result.revision.version),
-    },
-  });
+    if (result.kind === "unchanged") {
+      const last = await scorpDb.clientEngagementRevision.findFirst({
+        where: { engagementId: row.id },
+        orderBy: { version: "desc" },
+      });
+      return NextResponse.json({
+        unchanged: true,
+        version: result.lastVersion,
+        jpegUrl: last
+          ? `/api/portal/engagements/${encodeURIComponent(row.id)}/revisions/${last.version}/jpeg`
+          : null,
+      });
+    }
+
+    return NextResponse.json({
+      version: result.revision.version,
+      jpegUrl: result.jpegUrl,
+    });
+  } catch {
+    return NextResponse.json({ error: "generation_failed" }, { status: 500 });
+  }
 }

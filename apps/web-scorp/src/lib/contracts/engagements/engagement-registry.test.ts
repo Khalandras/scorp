@@ -10,7 +10,9 @@ describe("engagement-registry", () => {
   it("catalogue valide et templates résolus", () => {
     const api = catalogForApi();
     assert.ok(api.templates.length >= 8);
-    assert.ok(api.templates.some((t) => t.id === "employer_cdi_assistance"));
+    assert.ok(api.templates.some((t) => t.id === "enterprise_mandate"));
+    assert.ok(api.packs.length >= 4);
+    assert.ok(!api.templates.some((t) => t.id === "humane_labs"));
     for (const t of listTemplates()) {
       const p = resolveEngagementParams(t.id, {});
       assert.ok(p.contractDate);

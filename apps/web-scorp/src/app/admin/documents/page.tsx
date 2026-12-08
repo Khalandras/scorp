@@ -38,11 +38,17 @@ export default async function AdminDocumentsPage() {
       {canGenerate || hasMinRole(user.siteRole, SiteRole.ASSISTANT) ? (
         <>
         <p className="mb-4 text-sm text-[var(--scorp-muted)]">
-          Pour retrouver l&apos;historique des PDF, créez et finalisez depuis le dossier entreprise
+          Pour retrouver l&apos;historique des révisions JPEG, créez depuis le dossier entreprise
           (Mandats clients → dossier ou À classer). L&apos;atelier ci-dessous sert aux brouillons et nouveaux modèles.
         </p>
         <EngagementsHub
-          orgs={orgs}
+          orgs={orgs.map((o) => ({
+            id: o.id,
+            displayName: o.displayName,
+            legalName: o.legalName,
+            defaultSectorId: o.defaultSectorId,
+          }))}
+          packs={catalog.packs}
           templates={templates}
           engagements={engagements.map((e) => ({
             id: e.id,

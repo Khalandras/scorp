@@ -56,7 +56,7 @@ export function EmployerOrgCard({
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
   const dossierHref = `/portal/tools/contracts/org/${encodeURIComponent(id)}`;
-  const mandatHref = `/portal/tools/engagements?orgId=${encodeURIComponent(id)}`;
+  const mandatHref = `/portal/tools/engagements?orgId=${encodeURIComponent(id)}&template=enterprise_mandate`;
 
   return (
     <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-3 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
