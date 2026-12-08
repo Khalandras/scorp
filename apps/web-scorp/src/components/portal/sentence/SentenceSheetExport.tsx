@@ -8,6 +8,7 @@ import { sentenceExportHelp } from "@/content/facade-sentence";
 
 export function SentenceSheetExport({
   matterId,
+  legalCorpusKey,
   lines,
   globalLawyer,
   scenarioId,
@@ -15,6 +16,7 @@ export function SentenceSheetExport({
   disabled,
 }: {
   matterId?: string;
+  legalCorpusKey: string;
   lines: SentenceLineInput[];
   globalLawyer: boolean;
   scenarioId: ScenarioId;
@@ -32,7 +34,7 @@ export function SentenceSheetExport({
     setLoading(true);
     setErr(false);
     try {
-      const res = await fetch("/api/portal/sentence/exports", {
+      const res = await fetch(`/api/portal/sentence/exports?corpus=${encodeURIComponent(legalCorpusKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

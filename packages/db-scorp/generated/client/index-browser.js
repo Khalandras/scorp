@@ -174,6 +174,7 @@ exports.Prisma.ModerationLogScalarFieldEnum = {
 
 exports.Prisma.LegalArticleScalarFieldEnum = {
   id: 'id',
+  corpusKey: 'corpusKey',
   workKey: 'workKey',
   reference: 'reference',
   slug: 'slug',
@@ -213,6 +214,7 @@ exports.Prisma.MatterScalarFieldEnum = {
   visibility: 'visibility',
   titleLocked: 'titleLocked',
   factsAt: 'factsAt',
+  legalCorpusKey: 'legalCorpusKey',
   openedAt: 'openedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

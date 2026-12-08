@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { pinMatterArticle } from "@/app/actions";
 import { ArticleBodyWithCrossLinks } from "@/components/portal/ArticleCrossLinks";
@@ -7,6 +8,7 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeCode } from "@/content/facade";
 import { buildArticleHref } from "@/lib/legal/legal-ref-map";
 import { buildFromAskQs } from "@/lib/legal/legal-article-neighbors";
+import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { workLabel } from "@/lib/legal/works";
 import { requireMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -16,40 +18,75 @@ export default async function LegalArticlePage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ pinMatter?: string; from?: string; q?: string; work?: string }>;
+  searchParams: Promise<{
+    pinMatter?: string;
+    from?: string;
+    q?: string;
+    work?: string;
+    corpus?: string;
+  }>;
 }) {
   await requireMinRole(SiteRole.CLIENT);
   const { slug } = await params;
-  const { pinMatter, from, q, work } = await searchParams;
+  const { pinMatter, from, q, work, corpus: corpusParam } = await searchParams;
   const fromAsk = from === "ask";
 
-  const article = await scorpDb.legalArticle.findUnique({ where: { slug } });
+  const cookieStore = await cookies();
+  let matterCorpus: string | null = null;
+  if (pinMatter) {
+    const matter = await scorpDb.matter.findUnique({
+      where: { id: pinMatter },
+      select: { legalCorpusKey: true },
+    });
+    matterCorpus = matter?.legalCorpusKey ?? null;
+  }
+  const corpusKey = resolveCorpusKey({
+    queryCorpus: corpusParam,
+    cookieCorpus: cookieStore.get(corpusCookieName())?.value,
+    matterCorpus,
+  });
+
+  const article = await scorpDb.legalArticle.findFirst({
+    where: { slug, corpusKey },
+  });
   if (!article) notFound();
 
   const [prev, next] = await Promise.all([
     scorpDb.legalArticle.findFirst({
-      where: { workKey: article.workKey, sortOrder: { lt: article.sortOrder } },
+      where: {
+        corpusKey: article.corpusKey,
+        workKey: article.workKey,
+        sortOrder: { lt: article.sortOrder },
+      },
       orderBy: { sortOrder: "desc" },
     }),
     scorpDb.legalArticle.findFirst({
-      where: { workKey: article.workKey, sortOrder: { gt: article.sortOrder } },
+      where: {
+        corpusKey: article.corpusKey,
+        workKey: article.workKey,
+        sortOrder: { gt: article.sortOrder },
+      },
       orderBy: { sortOrder: "asc" },
     }),
   ]);
 
-  const libraryQs = new URLSearchParams({ work: article.workKey });
+  const libraryQs = new URLSearchParams({ work: article.workKey, corpus: corpusKey });
   if (pinMatter) libraryQs.set("pinMatter", pinMatter);
 
   const askBackParams = new URLSearchParams();
+  askBackParams.set("corpus", corpusKey);
   if (q) askBackParams.set("q", q);
   askBackParams.set("work", work ?? article.workKey);
   if (pinMatter) askBackParams.set("pinMatter", pinMatter);
 
   const navQs = fromAsk
-    ? buildFromAskQs({ q, work: work ?? article.workKey, pinMatter })
-    : pinMatter
-      ? `pinMatter=${encodeURIComponent(pinMatter)}`
-      : "";
+    ? buildFromAskQs({ q, work: work ?? article.workKey, pinMatter, corpus: corpusKey })
+    : (() => {
+        const p = new URLSearchParams();
+        p.set("corpus", corpusKey);
+        if (pinMatter) p.set("pinMatter", pinMatter);
+        return p.toString();
+      })();
 
   return (
     <PortalPageFrame title={article.title} kicker={workLabel(article.workKey)}>
@@ -91,7 +128,12 @@ export default async function LegalArticlePage({
 
       <div className="portal-prose-surface mt-6">
         <ScrollReveal>
-          <ArticleBodyWithCrossLinks body={article.body} workKey={article.workKey} pinMatter={pinMatter} />
+          <ArticleBodyWithCrossLinks
+            body={article.body}
+            workKey={article.workKey}
+            corpusKey={corpusKey}
+            pinMatter={pinMatter}
+          />
         </ScrollReveal>
       </div>
 

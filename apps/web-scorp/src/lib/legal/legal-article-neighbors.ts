@@ -5,7 +5,10 @@ export type ArticleNeighbors = { prev?: ArticleNeighbor; next?: ArticleNeighbor 
 
 type HitLike = { slug: string; workKey: string; sortOrder: number };
 
-export async function neighborsBySlug(hits: HitLike[]): Promise<Map<string, ArticleNeighbors>> {
+export async function neighborsBySlug(
+  hits: HitLike[],
+  corpusKey: string,
+): Promise<Map<string, ArticleNeighbors>> {
   const out = new Map<string, ArticleNeighbors>();
   if (hits.length === 0) return out;
 
@@ -13,7 +16,7 @@ export async function neighborsBySlug(hits: HitLike[]): Promise<Map<string, Arti
   const chains = await Promise.all(
     workKeys.map((workKey) =>
       scorpDb.legalArticle.findMany({
-        where: { workKey },
+        where: { workKey, corpusKey },
         select: { slug: true, reference: true, sortOrder: true },
         orderBy: { sortOrder: "asc" },
       }),
@@ -37,11 +40,17 @@ export async function neighborsBySlug(hits: HitLike[]): Promise<Map<string, Arti
   return out;
 }
 
-export function buildFromAskQs(opts: { q?: string; work?: string; pinMatter?: string }): string {
+export function buildFromAskQs(opts: {
+  q?: string;
+  work?: string;
+  pinMatter?: string;
+  corpus?: string;
+}): string {
   const p = new URLSearchParams();
   p.set("from", "ask");
   if (opts.q) p.set("q", opts.q);
   if (opts.work) p.set("work", opts.work);
   if (opts.pinMatter) p.set("pinMatter", opts.pinMatter);
+  if (opts.corpus) p.set("corpus", opts.corpus);
   return p.toString();
 }

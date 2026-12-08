@@ -26,6 +26,7 @@ import { resolveCommisPresenceLocation } from "@/lib/commis/commis-defaults";
 import { normalizePlate } from "@/lib/utils";
 import { allocateMatterNumber, isValidMatterNumber } from "@/lib/matter/allocate-matter-number";
 import { formatPersonName } from "@/lib/client-record";
+import { defaultMatterCorpusKey, isLegalCorpusKey } from "@/lib/legal/legal-corpus";
 import {
   inferEventTypeFromLegacyLabel,
   matterEventLabel,
@@ -304,6 +305,7 @@ export async function createMatterCommisOffice(formData: FormData) {
         procedureHint,
         openedAt: interventionAt,
         factsAt: interventionAt,
+        legalCorpusKey: defaultMatterCorpusKey(),
       },
     });
     await tx.matterAssignment.create({
@@ -419,6 +421,7 @@ export async function createMatterWithClient(formData: FormData) {
         origin,
         status: MatterStatus.OPEN,
         openedAt,
+        legalCorpusKey: defaultMatterCorpusKey(),
       },
     });
 
@@ -472,6 +475,8 @@ export async function updateMatterMeta(matterId: string, formData: FormData) {
   const factsRaw = String(formData.get("factsAt") ?? "").trim();
   const factsAt = factsRaw ? new Date(factsRaw) : null;
 
+  const corpusRaw = String(formData.get("legalCorpusKey") ?? "").trim();
+
   const data: {
     title?: string;
     number?: string;
@@ -481,7 +486,14 @@ export async function updateMatterMeta(matterId: string, formData: FormData) {
     openedAt?: Date;
     titleLocked?: boolean;
     factsAt?: Date | null;
+    legalCorpusKey?: string | null;
   } = { procedureHint, nextDeadlineAt, titleLocked };
+
+  if (corpusRaw === "") {
+    data.legalCorpusKey = null;
+  } else if (isLegalCorpusKey(corpusRaw)) {
+    data.legalCorpusKey = corpusRaw;
+  }
 
   if (title) data.title = title;
   if (numberRaw && hasMinRole(user.siteRole, SiteRole.MANAGER)) {

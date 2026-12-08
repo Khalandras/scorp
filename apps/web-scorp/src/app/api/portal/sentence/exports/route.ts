@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { assertMatterAccess } from "@/lib/matter-access";
+import { resolveRequestCorpusKey } from "@/lib/legal/resolve-request-corpus";
 import { generateSentenceSheetExport } from "@/lib/legal/seven-sentence/generate-sheet-export";
 import type { SentenceLineInput } from "@/lib/legal/seven-sentence/types";
 import { auth } from "@/auth";
@@ -39,15 +40,19 @@ export async function POST(request: Request) {
 
   let matterNumber: string | null = null;
   let matterTitle: string | null = null;
+  let matterId: string | undefined;
   if (parsed.data.matterId) {
-    await assertMatterAccess(user, parsed.data.matterId);
+    matterId = parsed.data.matterId;
+    await assertMatterAccess(user, matterId);
     const matter = await scorpDb.matter.findUnique({
-      where: { id: parsed.data.matterId },
+      where: { id: matterId },
       select: { number: true, title: true },
     });
     matterNumber = matter?.number ?? null;
     matterTitle = matter?.title ?? null;
   }
+
+  const corpusKey = await resolveRequestCorpusKey(request, { matterId });
 
   const out = await generateSentenceSheetExport({
     lines: parsed.data.lines as SentenceLineInput[],
@@ -55,6 +60,7 @@ export async function POST(request: Request) {
     scenarioLabel: parsed.data.scenarioLabel,
     matterNumber,
     matterTitle,
+    corpusKey,
   });
 
   if ("error" in out) {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { assertMatterAccess } from "@/lib/matter-access";
+import { resolveRequestCorpusKey } from "@/lib/legal/resolve-request-corpus";
 import { computeSentence } from "@/lib/legal/seven-sentence/compute";
 import { generateSentenceSheetExport } from "@/lib/legal/seven-sentence/generate-sheet-export";
 import type { SentenceLineInput, SentenceTierId } from "@/lib/legal/seven-sentence/types";
@@ -52,10 +53,11 @@ export async function POST(request: Request) {
 
   const matter = await scorpDb.matter.findUnique({
     where: { id: matterId },
-    select: { number: true, title: true },
+    select: { number: true, title: true, legalCorpusKey: true },
   });
 
-  const result = computeSentence(lines as SentenceLineInput[], { globalLawyer });
+  const corpusKey = await resolveRequestCorpusKey(request, { matterId });
+  const result = computeSentence(lines as SentenceLineInput[], { globalLawyer, corpusKey });
   const inputs = {
     schemaVersion: SENTENCE_SCHEMA_VERSION,
     lines,
@@ -85,6 +87,7 @@ export async function POST(request: Request) {
       matterTitle: matter?.title ?? null,
       evaluationId: evaluation.id,
       scenarioLabel: `Scénario ${inputs.focusedScenario}`,
+      corpusKey,
     });
     if (!("error" in sheet)) {
       sheetExportId = sheet.exportId;

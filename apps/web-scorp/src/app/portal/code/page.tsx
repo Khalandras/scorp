@@ -1,8 +1,15 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
+import { CodeCorpusSwitcher } from "@/components/portal/CodeCorpusSwitcher";
 import { CodeSearchPanel } from "@/components/portal/CodeSearchPanel";
 import { CodeWorkTabs } from "@/components/portal/CodeWorkTabs";
+import {
+  corpusCookieName,
+  listCorpora,
+  resolveCorpusKey,
+} from "@/lib/legal/legal-corpus";
 import { expandQueryTerms, highlightExcerpt, searchArticles } from "@/lib/legal/legal-search";
 import {
   PAGE_SIZE,
@@ -37,10 +44,38 @@ function CodeCorpusIntro() {
 export default async function CodeLibraryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; work?: string; page?: string; pinMatter?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    work?: string;
+    page?: string;
+    pinMatter?: string;
+    corpus?: string;
+  }>;
 }) {
   await requireMinRole(SiteRole.CLIENT);
-  const { q, work: workParam, page: pageParam, pinMatter } = await searchParams;
+  const { q, work: workParam, page: pageParam, pinMatter, corpus: corpusParam } =
+    await searchParams;
+  const cookieStore = await cookies();
+  let matterCorpus: string | null = null;
+  if (pinMatter) {
+    const matter = await scorpDb.matter.findUnique({
+      where: { id: pinMatter },
+      select: { legalCorpusKey: true },
+    });
+    matterCorpus = matter?.legalCorpusKey ?? null;
+  }
+  const corpusKey = resolveCorpusKey({
+    queryCorpus: corpusParam,
+    cookieCorpus: cookieStore.get(corpusCookieName())?.value,
+    matterCorpus,
+  });
+  const corpora = listCorpora();
+
+  const baseParams = () => {
+    const p = new URLSearchParams();
+    p.set("corpus", corpusKey);
+    return p;
+  };
   const { tab, scopeAll, legacyRedirect } = resolveWorkScope(workParam);
   const workTab = scopeAll ? WORK_ALL : tab;
   const page = Math.max(1, Number(pageParam) || 1);
@@ -48,7 +83,7 @@ export default async function CodeLibraryPage({
   const query = (q ?? "").trim();
 
   if (legacyRedirect && workParam) {
-    const params = new URLSearchParams();
+    const params = baseParams();
     params.set("work", tab);
     if (query) params.set("q", query);
     if (pinMatter) params.set("pinMatter", pinMatter);
@@ -57,19 +92,27 @@ export default async function CodeLibraryPage({
   }
 
   const articleHref = (slug: string) => {
-    const p = new URLSearchParams();
+    const p = baseParams();
     if (pinMatter) p.set("pinMatter", pinMatter);
-    const qs = p.toString();
-    return `/portal/code/article/${slug}${qs ? `?${qs}` : ""}`;
+    return `/portal/code/article/${slug}?${p.toString()}`;
   };
 
   const paginationHref = (p: number) => {
-    const params = new URLSearchParams();
+    const params = baseParams();
     params.set("work", workTab);
     if (query) params.set("q", query);
     if (pinMatter) params.set("pinMatter", pinMatter);
     if (p > 1) params.set("page", String(p));
     return `/portal/code?${params.toString()}`;
+  };
+
+  const switcherQs = () => {
+    const p = baseParams();
+    p.set("work", workTab);
+    if (query) p.set("q", query);
+    if (pinMatter) p.set("pinMatter", pinMatter);
+    if (page > 1) p.set("page", String(page));
+    return p.toString();
   };
 
   if (query) {
@@ -78,14 +121,14 @@ export default async function CodeLibraryPage({
       q: query,
       scope,
       workKey: scopeAll ? null : tab,
+      corpusKey,
       limit: PAGE_SIZE + 1,
       offset: skip,
     });
     if (page === 1 && uniqueSlug) {
-      const p = new URLSearchParams();
+      const p = baseParams();
       if (pinMatter) p.set("pinMatter", pinMatter);
-      const qs = p.toString();
-      redirect(`/portal/code/article/${uniqueSlug}${qs ? `?${qs}` : ""}`);
+      redirect(`/portal/code/article/${uniqueSlug}?${p.toString()}`);
     }
     const hasMore = hits.length > PAGE_SIZE;
     const pageHits = hits.slice(0, PAGE_SIZE);
@@ -104,6 +147,11 @@ export default async function CodeLibraryPage({
     return (
       <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
         <CodeCorpusIntro />
+        <CodeCorpusSwitcher
+          corpora={corpora}
+          activeCorpusKey={corpusKey}
+          searchString={switcherQs()}
+        />
 
         {pinMatter ? (
           <p className="portal-card mt-4 border-[var(--scorp-gold)] p-4 text-sm text-[var(--scorp-text)]">
@@ -114,9 +162,15 @@ export default async function CodeLibraryPage({
           </p>
         ) : null}
 
-        <CodeWorkTabs work={workTab} q={query} />
+        <CodeWorkTabs work={workTab} q={query} corpusKey={corpusKey} />
 
-        <CodeSearchPanel defaultQ={query} work={tab} pinMatter={pinMatter} scopeAll={scopeAll} />
+        <CodeSearchPanel
+          defaultQ={query}
+          work={tab}
+          pinMatter={pinMatter}
+          scopeAll={scopeAll}
+          corpusKey={corpusKey}
+        />
 
         <p className="mt-4 text-xs text-[var(--scorp-muted)]">
           {scopeAll ? "Toute la collection" : workLabel(tab)} · {pageHits.length} résultat
@@ -184,7 +238,7 @@ export default async function CodeLibraryPage({
     );
   }
 
-  const where = scopeAll ? {} : { workKey: tab };
+  const where = scopeAll ? { corpusKey } : { corpusKey, workKey: tab };
   const [articles, total] = await Promise.all([
     scorpDb.legalArticle.findMany({
       where,
@@ -202,6 +256,11 @@ export default async function CodeLibraryPage({
   return (
     <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
       <CodeCorpusIntro />
+      <CodeCorpusSwitcher
+        corpora={corpora}
+        activeCorpusKey={corpusKey}
+        searchString={switcherQs()}
+      />
 
       {pinMatter ? (
         <p className="portal-card mt-4 border-[var(--scorp-gold)] p-4 text-sm text-[var(--scorp-text)]">
@@ -212,9 +271,9 @@ export default async function CodeLibraryPage({
         </p>
       ) : null}
 
-      <CodeWorkTabs work={workTab} />
+      <CodeWorkTabs work={workTab} corpusKey={corpusKey} />
 
-      <CodeSearchPanel work={tab} pinMatter={pinMatter} scopeAll={scopeAll} />
+      <CodeSearchPanel work={tab} pinMatter={pinMatter} scopeAll={scopeAll} corpusKey={corpusKey} />
 
       <p className="mt-4 text-xs text-[var(--scorp-muted)]">
         {scopeAll ? "Toute la collection" : workLabel(tab)} · {total} article{total !== 1 ? "s" : ""}

@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { codePortalHref } from "@/lib/legal/legal-corpus";
 import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import { MatterIdentityEdit } from "@/components/portal/matters/MatterIdentityEdit";
 import type { MatterOrigin, MatterStatus } from "@khalandras/db-scorp";
 
 export type MatterIdentityBannerProps = {
   matterId: string;
+  legalCorpusKey: string;
   number: string;
   title: string;
   titleLocked?: boolean;
@@ -35,6 +37,7 @@ function deadlineUrgencyClass(nextDeadlineAt: Date | null | undefined): string {
 export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
   const {
     matterId,
+    legalCorpusKey,
     number,
     title,
     titleLocked = false,
@@ -121,7 +124,11 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
       {staff ? (
         <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
           <Link
-            href={`/portal/code?pinMatter=${matterId}&work=seven-code-penal-crimes-et-peines`}
+            href={codePortalHref({
+              corpusKey: legalCorpusKey,
+              pinMatter: matterId,
+              work: "seven-code-penal-crimes-et-peines",
+            })}
             className="text-[var(--scorp-gold)] hover:underline"
           >
             Bibliothèque · épingler

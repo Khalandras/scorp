@@ -17,12 +17,16 @@ export type GenerateSheetExportInput = {
   matterNumber?: string | null;
   matterTitle?: string | null;
   evaluationId?: string;
+  corpusKey?: string;
 };
 
 export async function generateSentenceSheetExport(
   input: GenerateSheetExportInput,
 ): Promise<{ exportId: string; jpegUrl: string } | { error: "raster_failed" }> {
-  const result = computeSentence(input.lines, { globalLawyer: input.globalLawyer });
+  const result = computeSentence(input.lines, {
+    globalLawyer: input.globalLawyer,
+    corpusKey: input.corpusKey,
+  });
   const html = renderSentenceSheetHtml({
     result,
     scenarioLabel: input.scenarioLabel,

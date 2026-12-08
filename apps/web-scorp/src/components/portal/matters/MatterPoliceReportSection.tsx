@@ -11,10 +11,12 @@ type ReportRow = {
 
 export function MatterPoliceReportSection({
   matterId,
+  legalCorpusKey,
   reports,
   showForm = true,
 }: {
   matterId: string;
+  legalCorpusKey: string;
   reports: ReportRow[];
   showForm?: boolean;
 }) {
@@ -37,7 +39,10 @@ export function MatterPoliceReportSection({
           <h3 className="font-medium text-white">{r.title}</h3>
           {r.analysis ? (
             <div className="mt-4 space-y-4 text-sm text-[var(--scorp-muted)]">
-              <MatterAnalysisView structured={r.analysis.structured as object} />
+              <MatterAnalysisView
+                structured={r.analysis.structured as object}
+                legalCorpusKey={legalCorpusKey}
+              />
             </div>
           ) : null}
           {r.attachments.length > 0 ? (

@@ -16,13 +16,15 @@ export async function AskSourceList({
   hits,
   terms,
   askReturnQs,
+  corpusKey,
 }: {
   hits: LegalSearchHit[];
   terms: string[];
-  askReturnQs: { q: string; work: string; pinMatter?: string };
+  askReturnQs: { q: string; work: string; pinMatter?: string; corpus: string };
+  corpusKey: string;
 }) {
-  const articles = await loadLegalRefSlugMap();
-  const neighborMap = await neighborsBySlug(hits);
+  const articles = await loadLegalRefSlugMap(corpusKey);
+  const neighborMap = await neighborsBySlug(hits, corpusKey);
   const fromAsk = buildFromAskQs(askReturnQs);
 
   const items: AskSourceItem[] = hits.map((h) => {

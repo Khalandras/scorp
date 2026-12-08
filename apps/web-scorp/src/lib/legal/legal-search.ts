@@ -161,11 +161,16 @@ export function buildExtractiveSummary(hits: LegalSearchHit[], _question: string
   return bullets;
 }
 
-export async function resolveReferenceArticles(refKey: string, workKey?: string | null) {
+export async function resolveReferenceArticles(
+  refKey: string,
+  workKey?: string | null,
+  corpusKey?: string | null,
+) {
   const core = normalizeReferenceForMatch(refKey);
   const variants = referenceVariants(core);
   const rows = await scorpDb.legalArticle.findMany({
     where: {
+      ...(corpusKey ? { corpusKey } : {}),
       ...(workKey ? { workKey } : {}),
       OR: variants.flatMap((v) => [
         { reference: { equals: v, mode: "insensitive" as const } },
@@ -181,6 +186,7 @@ type SearchOpts = {
   q: string;
   scope: "all" | "work";
   workKey?: LegalWorkKey | null;
+  corpusKey: string;
   limit?: number;
   offset?: number;
 };
@@ -226,6 +232,7 @@ async function searchFts(opts: SearchOpts, terms: string[]): Promise<LegalSearch
   if (!ftsQuery.trim()) return [];
 
   const workFilter = opts.scope === "work" && opts.workKey ? opts.workKey : null;
+  const corpusFilter = opts.corpusKey;
 
   type RawRow = {
     id: string;
@@ -245,6 +252,7 @@ async function searchFts(opts: SearchOpts, terms: string[]): Promise<LegalSearch
                ts_rank_cd("searchVector", plainto_tsquery('french', ${ftsQuery}))::float AS score
         FROM "LegalArticle"
         WHERE "searchVector" @@ plainto_tsquery('french', ${ftsQuery})
+          AND "corpusKey" = ${corpusFilter}
           AND "workKey" = ${workFilter}
         ORDER BY score DESC, "sortOrder" ASC
         LIMIT ${limit} OFFSET ${offset}
@@ -254,6 +262,7 @@ async function searchFts(opts: SearchOpts, terms: string[]): Promise<LegalSearch
                ts_rank_cd("searchVector", plainto_tsquery('french', ${ftsQuery}))::float AS score
         FROM "LegalArticle"
         WHERE "searchVector" @@ plainto_tsquery('french', ${ftsQuery})
+          AND "corpusKey" = ${corpusFilter}
         ORDER BY score DESC, "sortOrder" ASC
         LIMIT ${limit} OFFSET ${offset}
       `;
@@ -266,6 +275,7 @@ async function searchContains(opts: SearchOpts, terms: string[]): Promise<LegalS
   const offset = opts.offset ?? 0;
   const q = opts.q.trim();
   const where = {
+    corpusKey: opts.corpusKey,
     ...(opts.scope === "work" && opts.workKey ? { workKey: opts.workKey } : {}),
     OR: [
       { reference: { contains: q, mode: "insensitive" as const } },
@@ -299,6 +309,7 @@ export async function searchArticles(opts: SearchOpts): Promise<{
     const resolved = await resolveReferenceArticles(
       ref,
       opts.scope === "work" ? opts.workKey : null,
+      opts.corpusKey,
     );
     const terms = expandQueryTerms(q);
     const hits = resolved.map((r, i) => toHit(r, 10 - i, terms));
@@ -324,8 +335,8 @@ export async function searchArticles(opts: SearchOpts): Promise<{
   return { hits, resolvedReference: null, uniqueSlug: null };
 }
 
-export async function resolveSuggestedReference(label: string) {
+export async function resolveSuggestedReference(label: string, corpusKey?: string | null) {
   const m = label.match(/(\d+(?:\.\d+)+)/);
   if (!m) return [];
-  return resolveReferenceArticles(m[1]!);
+  return resolveReferenceArticles(m[1]!, null, corpusKey ?? undefined);
 }

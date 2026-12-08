@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-08T04:37:21.677Z",
+  "corpusKey": "seven-wl-legacy",
+  "sourceDir": "content/scorp-law/legal/seven-wl/source",
+  "total": 1844,
+  "byWorkKey": {
+    "seven-constitution": 481,
+    "seven-code-penal-crimes-et-peines": 64,
+    "seven-code-procedure-criminelle": 130,
+    "seven-liste-des-infractions": 243,
+    "seven-calculateur": 31,
+    "seven-listes": 7,
+    "seven-code-de-l-irs": 5,
+    "seven-code-de-la-route": 320,
+    "seven-types-d-armes": 79,
+    "seven-regles": 21,
+    "seven-arrestation": 36,
+    "seven-delit-majeur": 15,
+    "seven-proces": 24,
+    "seven-roles": 37,
+    "seven-infractions": 85,
+    "seven-aggravantes": 160,
+    "seven-lspd-types-d-armes": 106
+  }
+}

@@ -60,7 +60,7 @@ export default async function PortalHome() {
                 <PortalCard
                   href="/portal/code"
                   title="Code pénal"
-                  text="Bibliothèque juridique San Andreas (2021)."
+                  text="Bibliothèque juridique Seven WL (éditions Legacy et Thomas)."
                   tool="code"
                   staggerIndex={codeStagger}
                 />

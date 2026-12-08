@@ -1,0 +1,78 @@
+{
+  "fetchedAt": "2026-12-08T04:36:42.786Z",
+  "corpusKey": "seven-wl-thomas",
+  "sheets": {
+    "constitution": {
+      "csvBytes": 321358,
+      "textLines": 2824
+    },
+    "code-penal-crimes-et-peines": {
+      "csvBytes": 61448,
+      "textLines": 492
+    },
+    "code-procedure-criminelle": {
+      "csvBytes": 143517,
+      "textLines": 1357
+    },
+    "liste-des-infractions": {
+      "csvBytes": 321358,
+      "textLines": 2824
+    },
+    "calculateur": {
+      "csvBytes": 2631,
+      "textLines": 26
+    },
+    "listes": {
+      "csvBytes": 1047,
+      "textLines": 9
+    },
+    "code-de-l-irs": {
+      "csvBytes": 401,
+      "textLines": 4
+    },
+    "code-de-la-route": {
+      "csvBytes": 36373,
+      "textLines": 320
+    },
+    "types-d-armes": {
+      "csvBytes": 4088,
+      "textLines": 79
+    },
+    "copy-of-code-de-l-irs": {
+      "csvBytes": 32026,
+      "textLines": 55
+    },
+    "regles": {
+      "csvBytes": 3621,
+      "textLines": 21
+    },
+    "arrestation": {
+      "csvBytes": 4473,
+      "textLines": 36
+    },
+    "delit-majeur": {
+      "csvBytes": 2644,
+      "textLines": 15
+    },
+    "proces": {
+      "csvBytes": 4778,
+      "textLines": 24
+    },
+    "roles": {
+      "csvBytes": 7606,
+      "textLines": 37
+    },
+    "infractions": {
+      "csvBytes": 321358,
+      "textLines": 2824
+    },
+    "aggravantes": {
+      "csvBytes": 321358,
+      "textLines": 2824
+    },
+    "lspd-types-d-armes": {
+      "csvBytes": 321358,
+      "textLines": 2824
+    }
+  }
+}

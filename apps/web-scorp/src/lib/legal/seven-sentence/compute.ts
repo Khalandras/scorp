@@ -52,8 +52,9 @@ function lineMax(
   aggravantIds: string[],
   attempt: boolean,
   complicity: boolean,
+  corpusKey?: string,
 ): LineMaxCore | null {
-  const inf = getInfractionById(infractionId);
+  const inf = getInfractionById(infractionId, corpusKey);
   if (!inf) return null;
   let fine = inf.fineBase * qty;
   let minutes = inf.custodyMinutesBase * qty;
@@ -85,7 +86,8 @@ export function computeSentence(
   lines: SentenceLineInput[],
   options: SentenceComputeOptions = {},
 ): SentenceComputeResult {
-  const { version } = loadSentenceCorpus();
+  const corpusKey = options.corpusKey;
+  const { version } = loadSentenceCorpus(corpusKey);
   const globalLawyer = options.globalLawyer ?? lines.some((l) => l.lawyerPresent);
 
   const results: SentenceLineResult[] = [];
@@ -105,6 +107,7 @@ export function computeSentence(
       line.aggravantIds,
       line.attempt,
       line.complicity,
+      corpusKey,
     );
     if (!base) continue;
     if (base.category === "Crime") hasCrime = true;

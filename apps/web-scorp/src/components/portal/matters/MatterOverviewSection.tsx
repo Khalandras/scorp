@@ -3,6 +3,7 @@ import { MatterTimelineEditor } from "@/components/portal/matters/MatterTimeline
 
 type Props = {
   matterId: string;
+  legalCorpusKey: string;
   nextDeadlineAt: Date | null;
   events: {
     id: string;
@@ -18,6 +19,7 @@ type Props = {
 
 export function MatterOverviewSection({
   matterId,
+  legalCorpusKey,
   nextDeadlineAt,
   events,
   pins,
@@ -58,7 +60,12 @@ export function MatterOverviewSection({
           description: ev.description,
         }))}
       />
-      <MatterPinsSection matterId={matterId} pins={pins} compact />
+      <MatterPinsSection
+        matterId={matterId}
+        pins={pins}
+        legalCorpusKey={legalCorpusKey}
+        compact
+      />
     </div>
   );
 }

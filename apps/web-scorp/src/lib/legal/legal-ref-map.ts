@@ -5,10 +5,11 @@ export const LEGAL_REF_SPLIT = /(\b(?:art\.?|Art\.?)\s*\d+(?:\.\d+)*\b)/gi;
 
 export type RefSlugMap = Map<string, string>;
 
-export async function loadLegalRefSlugMap(): Promise<
+export async function loadLegalRefSlugMap(corpusKey: string): Promise<
   { slug: string; reference: string; workKey: string }[]
 > {
   return scorpDb.legalArticle.findMany({
+    where: { corpusKey },
     select: { slug: true, reference: true, workKey: true },
   });
 }

@@ -1,6 +1,12 @@
 import { SuggestedReferenceLinks } from "@/components/portal/SuggestedReferenceLinks";
 
-export function MatterAnalysisView({ structured }: { structured: object }) {
+export function MatterAnalysisView({
+  structured,
+  legalCorpusKey,
+}: {
+  structured: object;
+  legalCorpusKey: string;
+}) {
   const data = structured as {
     checklist?: { label: string; status: string; detail: string }[];
     defenseAngles?: string[];
@@ -9,7 +15,7 @@ export function MatterAnalysisView({ structured }: { structured: object }) {
   return (
     <>
       {data.suggestedReferences?.length ? (
-        <SuggestedReferenceLinks labels={data.suggestedReferences} />
+        <SuggestedReferenceLinks labels={data.suggestedReferences} legalCorpusKey={legalCorpusKey} />
       ) : null}
       <ul className="list-disc pl-5">
         {data.checklist?.map((c) => (

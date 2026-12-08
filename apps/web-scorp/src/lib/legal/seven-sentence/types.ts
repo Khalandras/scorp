@@ -40,6 +40,7 @@ export type SentenceLineInput = {
 
 export type SentenceComputeOptions = {
   globalLawyer?: boolean;
+  corpusKey?: string;
 };
 
 export type SentenceLineResult = {

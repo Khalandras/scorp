@@ -9,16 +9,21 @@ import {
 export async function ArticleBodyWithCrossLinks({
   body,
   workKey,
+  corpusKey,
   pinMatter,
 }: {
   body: string;
   workKey: string;
+  corpusKey: string;
   pinMatter?: string;
 }) {
-  const articles = await loadLegalRefSlugMap();
+  const articles = await loadLegalRefSlugMap(corpusKey);
   const slugByRef = buildRefSlugMap(articles, workKey);
 
-  const pinQs = pinMatter ? `?pinMatter=${encodeURIComponent(pinMatter)}` : "";
+  const qs = new URLSearchParams();
+  qs.set("corpus", corpusKey);
+  if (pinMatter) qs.set("pinMatter", pinMatter);
+  const pinQs = `?${qs.toString()}`;
   const parts = body.split(LEGAL_REF_SPLIT);
 
   return (

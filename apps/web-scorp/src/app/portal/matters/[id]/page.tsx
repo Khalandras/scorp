@@ -9,6 +9,7 @@ import { MatterPinsSection } from "@/components/portal/matters/MatterPinsSection
 import { MatterLegalPanel } from "@/components/portal/matters/MatterLegalPanel";
 import { MatterPoliceReportSection } from "@/components/portal/matters/MatterPoliceReportSection";
 import { MatterSentenceFormSection } from "@/components/portal/matters/MatterSentenceFormSection";
+import { listCorpora, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { loadSentenceCorpus } from "@/lib/legal/seven-sentence/load-corpus";
 import { MatterTeamPanel } from "@/components/portal/matters/MatterTeamPanel";
 import { MatterDeleteSection } from "@/components/portal/matters/MatterDeleteSection";
@@ -66,7 +67,9 @@ export default async function MatterDetailPage({
     ? lead.user.profile?.displayName ?? lead.user.discordUsername
     : null;
   const staffOptions = staff ? await listMatterStaffOptions() : [];
-  const sentenceCorpusVersion = staff ? loadSentenceCorpus().version : "";
+  const legalCorpusKey = resolveCorpusKey({ matterCorpus: matter.legalCorpusKey });
+  const corpora = listCorpora();
+  const sentenceCorpusVersion = staff ? loadSentenceCorpus(legalCorpusKey).version : "";
 
   const lastReport = matter.reports[matter.reports.length - 1] ?? null;
   const analysisStructured = lastReport?.analysis?.structured as
@@ -92,6 +95,7 @@ export default async function MatterDetailPage({
   const banner = (
     <MatterIdentityBannerSticky
       matterId={matter.id}
+      legalCorpusKey={legalCorpusKey}
       number={matter.number}
       title={matter.title}
       titleLocked={matter.titleLocked}
@@ -139,6 +143,7 @@ export default async function MatterDetailPage({
               <PortalInviteStaffPanel kind="MATTER_CLIENT" matterId={matter.id} />
               <MatterOverviewSection
                 matterId={matter.id}
+                legalCorpusKey={legalCorpusKey}
                 nextDeadlineAt={matter.nextDeadlineAt}
                 events={matter.events}
                 pins={matter.pins}
@@ -157,6 +162,8 @@ export default async function MatterDetailPage({
                 openedAt={matter.openedAt}
                 titleLocked={matter.titleLocked}
                 factsAt={matter.factsAt}
+                legalCorpusKey={matter.legalCorpusKey}
+                corpora={corpora}
               />
               {canPublish ? (
                 <MatterDeleteSection
@@ -168,7 +175,11 @@ export default async function MatterDetailPage({
             </div>
           ) : (
             <div className="space-y-6">
-              <MatterPinsSection matterId={matter.id} pins={matter.pins} />
+              <MatterPinsSection
+                matterId={matter.id}
+                pins={matter.pins}
+                legalCorpusKey={legalCorpusKey}
+              />
               <MatterEvaluationsSection
                 evaluations={matter.evaluations}
                 staff={false}
@@ -181,6 +192,7 @@ export default async function MatterDetailPage({
           staff ? (
             <MatterLegalPanel
               matterId={matter.id}
+              legalCorpusKey={legalCorpusKey}
               pins={matter.pins.map((p) => ({
                 id: p.id,
                 note: p.note,
@@ -195,12 +207,20 @@ export default async function MatterDetailPage({
               charges={analysisStructured?.charges ?? []}
             />
           ) : (
-            <MatterPinsSection matterId={matter.id} pins={matter.pins} />
+            <MatterPinsSection
+              matterId={matter.id}
+              pins={matter.pins}
+              legalCorpusKey={legalCorpusKey}
+            />
           )
         }
         reports={
           staff ? (
-            <MatterPoliceReportSection matterId={matter.id} reports={matter.reports} />
+            <MatterPoliceReportSection
+              matterId={matter.id}
+              reports={matter.reports}
+              legalCorpusKey={legalCorpusKey}
+            />
           ) : (
             <p className="text-sm text-[var(--scorp-muted)]">Accès réservé au cabinet.</p>
           )
@@ -208,7 +228,11 @@ export default async function MatterDetailPage({
         sentence={
           staff ? (
             <div className="space-y-6">
-              <MatterSentenceFormSection matterId={matter.id} corpusVersion={sentenceCorpusVersion} />
+              <MatterSentenceFormSection
+                matterId={matter.id}
+                corpusVersion={sentenceCorpusVersion}
+                legalCorpusKey={legalCorpusKey}
+              />
               <MatterEvaluationsSection
                 evaluations={matter.evaluations}
                 staff

@@ -27,12 +27,20 @@ type LineMeta = {
 export function SentenceCalculatorWorkspace({
   matterId,
   corpusVersion,
+  legalCorpusKey,
   embedded = false,
 }: {
   matterId?: string;
   corpusVersion: string;
+  legalCorpusKey: string;
   embedded?: boolean;
 }) {
+  const corpusQuery = useMemo(() => {
+    const p = new URLSearchParams();
+    p.set("corpus", legalCorpusKey);
+    if (matterId) p.set("matterId", matterId);
+    return p.toString();
+  }, [legalCorpusKey, matterId]);
   const [lines, setLines] = useState<WorkspaceLine[]>([]);
   const [globalLawyer, setGlobalLawyer] = useState(false);
   const [scenarios, setScenarios] = useState<ScenarioState[]>(DEFAULT_SCENARIOS);
@@ -47,7 +55,7 @@ export function SentenceCalculatorWorkspace({
   const result = focusedScenario === "A" ? resultA : resultB;
 
   const fetchCompute = async (payload: ReturnType<typeof linesForScenario>) => {
-    const res = await fetch("/api/portal/sentence/compute", {
+    const res = await fetch(`/api/portal/sentence/compute?${corpusQuery}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lines: payload, globalLawyer }),
@@ -115,7 +123,9 @@ export function SentenceCalculatorWorkspace({
   }, [result]);
 
   const addInfraction = async (infractionId: string) => {
-    const res = await fetch(`/api/portal/sentence/infractions/${encodeURIComponent(infractionId)}`);
+    const res = await fetch(
+      `/api/portal/sentence/infractions/${encodeURIComponent(infractionId)}?${corpusQuery}`,
+    );
     if (!res.ok) return;
     const data = (await res.json()) as {
       infraction: {
@@ -181,7 +191,7 @@ export function SentenceCalculatorWorkspace({
     setSaveState("saving");
     try {
       const scenA = scenarios.find((s) => s.id === "A")!;
-      const res = await fetch("/api/portal/sentence/simulations", {
+      const res = await fetch(`/api/portal/sentence/simulations?${corpusQuery}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -212,7 +222,7 @@ export function SentenceCalculatorWorkspace({
             {SEVEN_CODES_SHEET_LINK_LABEL}
           </a>
         </div>
-        <SentenceInfractionSearch onPick={addInfraction} />
+        <SentenceInfractionSearch onPick={addInfraction} corpusQuery={corpusQuery} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={globalLawyer} onChange={(e) => setGlobalLawyer(e.target.checked)} />
           Avocat présent (dossier entier)
@@ -255,6 +265,7 @@ export function SentenceCalculatorWorkspace({
         <SentenceDiscordExport result={result} />
         <SentenceSheetExport
           matterId={matterId}
+          legalCorpusKey={legalCorpusKey}
           lines={linesForScenario(lines, activeScenario)}
           globalLawyer={globalLawyer}
           scenarioId={focusedScenario}

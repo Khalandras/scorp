@@ -2,6 +2,8 @@ import { updateMatterMeta } from "@/app/actions";
 import { matterStatusLabel } from "@/lib/matter-labels";
 import type { MatterStatus } from "@khalandras/db-scorp";
 
+type CorpusOption = { corpusKey: string; label: string };
+
 type Props = {
   matterId: string;
   title: string;
@@ -13,6 +15,8 @@ type Props = {
   openedAt: Date;
   titleLocked: boolean;
   factsAt: Date | null;
+  legalCorpusKey: string | null;
+  corpora: CorpusOption[];
 };
 
 export function MatterMetaForm({
@@ -26,6 +30,8 @@ export function MatterMetaForm({
   openedAt,
   titleLocked,
   factsAt,
+  legalCorpusKey,
+  corpora,
 }: Props) {
   return (
     <details className="portal-card portal-card--holo text-sm open:p-4">
@@ -56,6 +62,21 @@ export function MatterMetaForm({
           placeholder="Indication procédure"
           className="w-full"
         />
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Édition du code (bibliothèque + barème)
+          <select
+            name="legalCorpusKey"
+            defaultValue={legalCorpusKey ?? ""}
+            className="mt-1 w-full"
+          >
+            <option value="">Préférence collaborateur (cookie)</option>
+            {corpora.map((c) => (
+              <option key={c.corpusKey} value={c.corpusKey}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Date d&apos;ouverture (bordereau commis recalé si présences)
           <input

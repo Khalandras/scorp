@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { pinMatterArticle } from "@/app/actions";
+import { codeArticleHref, codePortalHref } from "@/lib/legal/legal-corpus-shared";
 
 type PinRow = {
   id: string;
@@ -10,17 +11,19 @@ type PinRow = {
   legalArticle: { id: string; slug: string; reference: string; title: string };
 };
 
-type Suggestion = { id: string; reference: string; title: string; excerpt: string };
+type Suggestion = { id: string; slug: string; reference: string; title: string; excerpt: string };
 
 type Charge = { label: string; ref?: string };
 
 export function MatterLegalPanel({
   matterId,
+  legalCorpusKey,
   pins,
   suggestedRefs,
   charges,
 }: {
   matterId: string;
+  legalCorpusKey: string;
   pins: PinRow[];
   suggestedRefs: string[];
   charges: Charge[];
@@ -35,12 +38,14 @@ export function MatterLegalPanel({
       return;
     }
     startTransition(async () => {
-      const res = await fetch(`/api/portal/code/search?q=${encodeURIComponent(query)}&limit=8`);
+      const res = await fetch(
+        `/api/portal/code/search?q=${encodeURIComponent(query)}&limit=8&corpus=${encodeURIComponent(legalCorpusKey)}`,
+      );
       if (!res.ok) return;
       const data = (await res.json()) as { hits: Suggestion[] };
       setHits(data.hits ?? []);
     });
-  }, []);
+  }, [legalCorpusKey]);
 
   useEffect(() => {
     const t = window.setTimeout(() => search(q), 280);
@@ -55,7 +60,10 @@ export function MatterLegalPanel({
           {pins.length === 0 ? <li className="text-[var(--scorp-muted)]">Aucun article.</li> : null}
           {pins.map((p) => (
             <li key={p.id}>
-              <Link href={`/portal/code/article/${p.legalArticle.slug}`} className="scorp-link">
+              <Link
+                href={codeArticleHref(p.legalArticle.slug, legalCorpusKey, matterId)}
+                className="scorp-link"
+              >
                 {p.legalArticle.reference} · {p.legalArticle.title}
               </Link>
             </li>
@@ -80,7 +88,12 @@ export function MatterLegalPanel({
             <p className="mt-3 text-xs text-[var(--scorp-muted)]">
               Articles suggérés : {suggestedRefs.join(", ")}.{" "}
               <Link
-                href={`/portal/code?pinMatter=${matterId}&work=seven-code-penal-crimes-et-peines&q=${encodeURIComponent(suggestedRefs[0] ?? "")}`}
+                href={codePortalHref({
+                  corpusKey: legalCorpusKey,
+                  pinMatter: matterId,
+                  work: "seven-code-penal-crimes-et-peines",
+                  q: suggestedRefs[0] ?? "",
+                })}
                 className="scorp-link"
               >
                 Parcourir
@@ -104,7 +117,12 @@ export function MatterLegalPanel({
             {hits.map((h) => (
               <li key={h.id} className="rounded border border-[var(--scorp-border)] p-3">
                 <p className="text-white">
-                  {h.reference} · {h.title}
+                  <Link
+                    href={codeArticleHref(h.slug, legalCorpusKey, matterId)}
+                    className="scorp-link"
+                  >
+                    {h.reference} · {h.title}
+                  </Link>
                 </p>
                 <p className="mt-1 text-xs text-[var(--scorp-muted)] line-clamp-2">{h.excerpt}</p>
                 <form action={pinMatterArticle.bind(null, matterId)} className="mt-2">

@@ -339,9 +339,10 @@ model ModerationLog {
 
 model LegalArticle {
   id          String   @id @default(cuid())
+  corpusKey   String   @default("seven-wl-legacy")
   workKey     String   @default("seven-code-penal-crimes-et-peines")
   reference   String
-  slug        String   @unique
+  slug        String
   title       String
   body        String   @db.Text
   chapterPath String?
@@ -350,8 +351,10 @@ model LegalArticle {
 
   pins MatterArticlePin[]
 
+  @@unique([corpusKey, slug])
   @@index([reference])
   @@index([workKey])
+  @@index([corpusKey, workKey])
 }
 
 model ClientRecord {
@@ -396,6 +399,7 @@ model Matter {
   visibility     MatterVisibility      @default(PERSONAL)
   titleLocked    Boolean               @default(false)
   factsAt        DateTime?
+  legalCorpusKey String?
   openedAt       DateTime              @default(now())
   createdAt      DateTime              @default(now())
   updatedAt      DateTime              @updatedAt

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { resolveRequestCorpusKey } from "@/lib/legal/resolve-request-corpus";
 import { computeSentence } from "@/lib/legal/seven-sentence/compute";
 import type { SentenceLineInput } from "@/lib/legal/seven-sentence/types";
 import { auth } from "@/auth";
@@ -33,8 +34,10 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
+  const corpusKey = await resolveRequestCorpusKey(request);
   const result = computeSentence(parsed.data.lines as SentenceLineInput[], {
     globalLawyer: parsed.data.globalLawyer,
+    corpusKey,
   });
   return NextResponse.json({ result });
 }

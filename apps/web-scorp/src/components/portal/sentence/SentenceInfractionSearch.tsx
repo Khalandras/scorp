@@ -10,7 +10,13 @@ export type InfractionHit = {
   category: string;
 };
 
-export function SentenceInfractionSearch({ onPick }: { onPick: (id: string) => void }) {
+export function SentenceInfractionSearch({
+  onPick,
+  corpusQuery = "",
+}: {
+  onPick: (id: string) => void;
+  corpusQuery?: string;
+}) {
   const [q, setQ] = useState("");
   const [pending, setPending] = useState(false);
   const [suggestions, setSuggestions] = useState<PortalSearchSuggestRow[]>([]);
@@ -24,7 +30,9 @@ export function SentenceInfractionSearch({ onPick }: { onPick: (id: string) => v
     setPending(true);
     try {
       const p = new URLSearchParams({ q: query, limit: "12" });
-      const res = await fetch(`/api/portal/sentence/infractions?${p}`);
+      const res = await fetch(
+        `/api/portal/sentence/infractions?${corpusQuery ? `${corpusQuery}&` : ""}${p}`,
+      );
       if (!res.ok) {
         setSuggestions([]);
         return;

@@ -20,11 +20,13 @@ export function CodeSearchPanel({
   work,
   pinMatter,
   scopeAll: initialScopeAll = false,
+  corpusKey,
 }: {
   defaultQ?: string;
   work: LegalWorkKey;
   pinMatter?: string;
   scopeAll?: boolean;
+  corpusKey: string;
 }) {
   const router = useRouter();
   const listId = useId();
@@ -45,6 +47,7 @@ export function CodeSearchPanel({
         return;
       }
       const p = new URLSearchParams({ q: query, scope, limit: "10" });
+      p.set("corpus", corpusKey);
       if (!scopeAll) p.set("work", work);
       const res = await fetch(`/api/portal/code/search?${p.toString()}`);
       if (!res.ok) {
@@ -56,7 +59,7 @@ export function CodeSearchPanel({
       setOpen((data.hits?.length ?? 0) > 0);
       setActive(0);
     },
-    [scope, scopeAll, work, pinMatter, router],
+    [scope, scopeAll, work, corpusKey],
   );
 
   useEffect(() => {
@@ -71,11 +74,17 @@ export function CodeSearchPanel({
     const p = new URLSearchParams();
     if (q.trim()) p.set("q", q.trim());
     p.set("work", workParam);
+    p.set("corpus", corpusKey);
     if (pinMatter) p.set("pinMatter", pinMatter);
     router.push(`/portal/code/ask?${p.toString()}`);
   };
 
-  const pinQs = pinMatter ? `?pinMatter=${encodeURIComponent(pinMatter)}` : "";
+  const pinQs = (() => {
+    const p = new URLSearchParams();
+    p.set("corpus", corpusKey);
+    if (pinMatter) p.set("pinMatter", pinMatter);
+    return `?${p.toString()}`;
+  })();
 
   return (
     <div className="portal-card scorp-card-lift relative mt-6 p-4">

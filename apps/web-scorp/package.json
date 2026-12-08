@@ -10,7 +10,8 @@
     "test": "tsx --test src/lib/contracts/*.test.ts src/lib/portal/*.test.ts src/lib/hosted-asset/*.test.ts src/lib/storage/scorp-storage-media-path.test.ts",
     "test:all": "tsx --test src/lib/contracts/*.test.ts src/lib/contracts/org-contract-dossier-access.test.ts src/lib/contracts/mandates/*.test.ts src/lib/contracts/engagements/*.test.ts src/lib/engagements/*.test.ts src/lib/b2b/*.test.ts src/lib/commis/*.test.ts src/lib/matter-event-form.test.ts src/lib/matter-access.test.ts src/lib/matter-list-query.test.ts src/lib/matter-scope.test.ts src/lib/inbox/*.test.ts",
     "test:b2b": "tsx --test src/lib/b2b/*.test.ts",
-    "test:matters": "tsx --test src/lib/client-record.test.ts src/lib/matter/*.test.ts src/lib/commis/*.test.ts"
+    "test:matters": "tsx --test src/lib/client-record.test.ts src/lib/matter/*.test.ts src/lib/commis/*.test.ts",
+    "test:legal": "tsx --test src/lib/legal/legal-corpus.test.ts src/lib/legal/seven-wl-parse.test.ts src/lib/legal/seven-sentence/compute.test.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",

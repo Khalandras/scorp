@@ -1,24 +1,5 @@
 {
-  "generatedAt": "2026-11-23T17:05:29.877Z",
-  "source": "SAN ANDREAS CODES - SEVEN RP",
-  "total": 2591,
-  "byWorkKey": {
-    "seven-constitution": 1,
-    "seven-code-penal-crimes-et-peines": 64,
-    "seven-code-procedure-criminelle": 1357,
-    "seven-liste-des-infractions": 243,
-    "seven-calculateur": 31,
-    "seven-listes": 7,
-    "seven-code-de-l-irs": 5,
-    "seven-code-de-la-route": 320,
-    "seven-types-d-armes": 79,
-    "seven-regles": 21,
-    "seven-arrestation": 36,
-    "seven-delit-majeur": 15,
-    "seven-proces": 24,
-    "seven-roles": 37,
-    "seven-infractions": 85,
-    "seven-aggravantes": 160,
-    "seven-lspd-types-d-armes": 106
-  }
+  "generatedAt": "2026-12-08T04:37:22.288Z",
+  "source": "merged corpora",
+  "total": 5350
 }

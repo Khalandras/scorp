@@ -8,10 +8,10 @@ function norm(s: string): string {
     .replace(/\p{M}/gu, "");
 }
 
-export function searchInfractions(q: string, limit = 12): SevenInfraction[] {
+export function searchInfractions(q: string, limit = 12, corpusKey?: string): SevenInfraction[] {
   const query = norm(q.trim());
   if (query.length < 2) return [];
-  const { infractions } = loadSentenceCorpus();
+  const { infractions } = loadSentenceCorpus(corpusKey);
   const scored: { inf: SevenInfraction; score: number }[] = [];
   for (const inf of infractions) {
     const hay = norm(`${inf.id} ${inf.article} ${inf.label} ${inf.category}`);

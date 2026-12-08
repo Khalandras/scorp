@@ -1,14 +1,15 @@
 #!/usr/bin/env npx tsx
 /**
- * Génère content/scorp-law/sentence-seven/*.json depuis les CSV Seven WL.
+ * Génère content/scorp-law/sentence-seven/{corpusKey}/*.json depuis les CSV Seven WL.
+ * Usage: npx tsx scripts/scorp-law/import-seven-sentence-corpus.ts [--corpus seven-wl-legacy]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getCorpusEntry, loadCorporaRegistry, resolveSourceDir } from "./load-corpora-registry.ts";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SRC = path.join(REPO, "content/scorp-law/legal/seven-wl/source/csv");
-const OUT = path.join(REPO, "content/scorp-law/sentence-seven");
+const OUT_ROOT = path.join(REPO, "content/scorp-law/sentence-seven");
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -54,9 +55,13 @@ function parseMinutesFromPeine(peineBase: string): number {
   return Number.isFinite(num) ? Math.round(num) : 0;
 }
 
-function main() {
+function importOne(corpusKey: string) {
+  const entry = getCorpusEntry(corpusKey);
+  const SRC = path.join(resolveSourceDir(corpusKey), "csv");
+  const OUT = path.join(OUT_ROOT, corpusKey);
+
   const infractionsRows = parseCsv(fs.readFileSync(path.join(SRC, "infractions.csv"), "utf8"));
-  const header = infractionsRows[0];
+  const header = infractionsRows[0]!;
   const infractions = infractionsRows.slice(1).map((cols) => {
     const rec: Record<string, string> = {};
     header.forEach((h, i) => {
@@ -74,7 +79,7 @@ function main() {
   });
 
   const agRows = parseCsv(fs.readFileSync(path.join(SRC, "aggravantes.csv"), "utf8"));
-  const agHeader = agRows[0];
+  const agHeader = agRows[0]!;
   const aggravantsFlat = agRows.slice(1).map((cols) => {
     const rec: Record<string, string> = {};
     agHeader.forEach((h, i) => {
@@ -111,7 +116,8 @@ function main() {
     path.join(OUT, "meta.json"),
     JSON.stringify(
       {
-        spreadsheetId: "1knyhr6WS7Lyna-XpTsTApX2z3C-7pwI-DBl97bHZj1s",
+        corpusKey,
+        spreadsheetId: entry.spreadsheetId,
         importedAt: new Date().toISOString().slice(0, 10),
         infractionCount: infractionsWithAg.length,
         aggravantCount: aggravantsFlat.length,
@@ -128,7 +134,14 @@ function main() {
     ) + "\n",
   );
 
-  console.log(`OK ${infractionsWithAg.length} infractions, ${aggravantsFlat.length} aggravants → ${OUT}`);
+  console.log(`OK ${corpusKey}: ${infractionsWithAg.length} infractions → ${OUT}`);
+}
+
+function main() {
+  const reg = loadCorporaRegistry();
+  const only = process.argv.find((a, i) => process.argv[i - 1] === "--corpus");
+  const targets = only ? reg.corpora.filter((c) => c.corpusKey === only) : reg.corpora;
+  for (const c of targets) importOne(c.corpusKey);
 }
 
 main();

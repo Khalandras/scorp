@@ -11486,6 +11486,7 @@ export namespace Prisma {
 
   export type LegalArticleMinAggregateOutputType = {
     id: string | null
+    corpusKey: string | null
     workKey: string | null
     reference: string | null
     slug: string | null
@@ -11498,6 +11499,7 @@ export namespace Prisma {
 
   export type LegalArticleMaxAggregateOutputType = {
     id: string | null
+    corpusKey: string | null
     workKey: string | null
     reference: string | null
     slug: string | null
@@ -11510,6 +11512,7 @@ export namespace Prisma {
 
   export type LegalArticleCountAggregateOutputType = {
     id: number
+    corpusKey: number
     workKey: number
     reference: number
     slug: number
@@ -11532,6 +11535,7 @@ export namespace Prisma {
 
   export type LegalArticleMinAggregateInputType = {
     id?: true
+    corpusKey?: true
     workKey?: true
     reference?: true
     slug?: true
@@ -11544,6 +11548,7 @@ export namespace Prisma {
 
   export type LegalArticleMaxAggregateInputType = {
     id?: true
+    corpusKey?: true
     workKey?: true
     reference?: true
     slug?: true
@@ -11556,6 +11561,7 @@ export namespace Prisma {
 
   export type LegalArticleCountAggregateInputType = {
     id?: true
+    corpusKey?: true
     workKey?: true
     reference?: true
     slug?: true
@@ -11655,6 +11661,7 @@ export namespace Prisma {
 
   export type LegalArticleGroupByOutputType = {
     id: string
+    corpusKey: string
     workKey: string
     reference: string
     slug: string
@@ -11686,6 +11693,7 @@ export namespace Prisma {
 
   export type LegalArticleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    corpusKey?: boolean
     workKey?: boolean
     reference?: boolean
     slug?: boolean
@@ -11700,6 +11708,7 @@ export namespace Prisma {
 
   export type LegalArticleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    corpusKey?: boolean
     workKey?: boolean
     reference?: boolean
     slug?: boolean
@@ -11712,6 +11721,7 @@ export namespace Prisma {
 
   export type LegalArticleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    corpusKey?: boolean
     workKey?: boolean
     reference?: boolean
     slug?: boolean
@@ -11724,6 +11734,7 @@ export namespace Prisma {
 
   export type LegalArticleSelectScalar = {
     id?: boolean
+    corpusKey?: boolean
     workKey?: boolean
     reference?: boolean
     slug?: boolean
@@ -11734,7 +11745,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type LegalArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "workKey" | "reference" | "slug" | "title" | "body" | "chapterPath" | "sortOrder" | "createdAt", ExtArgs["result"]["legalArticle"]>
+  export type LegalArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "corpusKey" | "workKey" | "reference" | "slug" | "title" | "body" | "chapterPath" | "sortOrder" | "createdAt", ExtArgs["result"]["legalArticle"]>
   export type LegalArticleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pins?: boolean | LegalArticle$pinsArgs<ExtArgs>
     _count?: boolean | LegalArticleCountOutputTypeDefaultArgs<ExtArgs>
@@ -11749,6 +11760,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      corpusKey: string
       workKey: string
       reference: string
       slug: string
@@ -12182,6 +12194,7 @@ export namespace Prisma {
    */
   interface LegalArticleFieldRefs {
     readonly id: FieldRef<"LegalArticle", 'String'>
+    readonly corpusKey: FieldRef<"LegalArticle", 'String'>
     readonly workKey: FieldRef<"LegalArticle", 'String'>
     readonly reference: FieldRef<"LegalArticle", 'String'>
     readonly slug: FieldRef<"LegalArticle", 'String'>
@@ -13912,6 +13925,7 @@ export namespace Prisma {
     visibility: $Enums.MatterVisibility | null
     titleLocked: boolean | null
     factsAt: Date | null
+    legalCorpusKey: string | null
     openedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -13933,6 +13947,7 @@ export namespace Prisma {
     visibility: $Enums.MatterVisibility | null
     titleLocked: boolean | null
     factsAt: Date | null
+    legalCorpusKey: string | null
     openedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -13955,6 +13970,7 @@ export namespace Prisma {
     visibility: number
     titleLocked: number
     factsAt: number
+    legalCorpusKey: number
     openedAt: number
     createdAt: number
     updatedAt: number
@@ -13978,6 +13994,7 @@ export namespace Prisma {
     visibility?: true
     titleLocked?: true
     factsAt?: true
+    legalCorpusKey?: true
     openedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -13999,6 +14016,7 @@ export namespace Prisma {
     visibility?: true
     titleLocked?: true
     factsAt?: true
+    legalCorpusKey?: true
     openedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -14021,6 +14039,7 @@ export namespace Prisma {
     visibility?: true
     titleLocked?: true
     factsAt?: true
+    legalCorpusKey?: true
     openedAt?: true
     createdAt?: true
     updatedAt?: true
@@ -14116,6 +14135,7 @@ export namespace Prisma {
     visibility: $Enums.MatterVisibility
     titleLocked: boolean
     factsAt: Date | null
+    legalCorpusKey: string | null
     openedAt: Date
     createdAt: Date
     updatedAt: Date
@@ -14155,6 +14175,7 @@ export namespace Prisma {
     visibility?: boolean
     titleLocked?: boolean
     factsAt?: boolean
+    legalCorpusKey?: boolean
     openedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -14192,6 +14213,7 @@ export namespace Prisma {
     visibility?: boolean
     titleLocked?: boolean
     factsAt?: boolean
+    legalCorpusKey?: boolean
     openedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -14217,6 +14239,7 @@ export namespace Prisma {
     visibility?: boolean
     titleLocked?: boolean
     factsAt?: boolean
+    legalCorpusKey?: boolean
     openedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -14242,12 +14265,13 @@ export namespace Prisma {
     visibility?: boolean
     titleLocked?: boolean
     factsAt?: boolean
+    legalCorpusKey?: boolean
     openedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type MatterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "title" | "type" | "clientRecordId" | "clientUserId" | "origin" | "status" | "procedureHint" | "nextDeadlineAt" | "parties" | "notes" | "organizationId" | "visibility" | "titleLocked" | "factsAt" | "openedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["matter"]>
+  export type MatterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "title" | "type" | "clientRecordId" | "clientUserId" | "origin" | "status" | "procedureHint" | "nextDeadlineAt" | "parties" | "notes" | "organizationId" | "visibility" | "titleLocked" | "factsAt" | "legalCorpusKey" | "openedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["matter"]>
   export type MatterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clientRecord?: boolean | Matter$clientRecordArgs<ExtArgs>
     client?: boolean | Matter$clientArgs<ExtArgs>
@@ -14311,6 +14335,7 @@ export namespace Prisma {
       visibility: $Enums.MatterVisibility
       titleLocked: boolean
       factsAt: Date | null
+      legalCorpusKey: string | null
       openedAt: Date
       createdAt: Date
       updatedAt: Date
@@ -14767,6 +14792,7 @@ export namespace Prisma {
     readonly visibility: FieldRef<"Matter", 'MatterVisibility'>
     readonly titleLocked: FieldRef<"Matter", 'Boolean'>
     readonly factsAt: FieldRef<"Matter", 'DateTime'>
+    readonly legalCorpusKey: FieldRef<"Matter", 'String'>
     readonly openedAt: FieldRef<"Matter", 'DateTime'>
     readonly createdAt: FieldRef<"Matter", 'DateTime'>
     readonly updatedAt: FieldRef<"Matter", 'DateTime'>
@@ -53800,6 +53826,7 @@ export namespace Prisma {
 
   export const LegalArticleScalarFieldEnum: {
     id: 'id',
+    corpusKey: 'corpusKey',
     workKey: 'workKey',
     reference: 'reference',
     slug: 'slug',
@@ -53845,6 +53872,7 @@ export namespace Prisma {
     visibility: 'visibility',
     titleLocked: 'titleLocked',
     factsAt: 'factsAt',
+    legalCorpusKey: 'legalCorpusKey',
     openedAt: 'openedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -55410,6 +55438,7 @@ export namespace Prisma {
     OR?: LegalArticleWhereInput[]
     NOT?: LegalArticleWhereInput | LegalArticleWhereInput[]
     id?: StringFilter<"LegalArticle"> | string
+    corpusKey?: StringFilter<"LegalArticle"> | string
     workKey?: StringFilter<"LegalArticle"> | string
     reference?: StringFilter<"LegalArticle"> | string
     slug?: StringFilter<"LegalArticle"> | string
@@ -55423,6 +55452,7 @@ export namespace Prisma {
 
   export type LegalArticleOrderByWithRelationInput = {
     id?: SortOrder
+    corpusKey?: SortOrder
     workKey?: SortOrder
     reference?: SortOrder
     slug?: SortOrder
@@ -55436,22 +55466,25 @@ export namespace Prisma {
 
   export type LegalArticleWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    slug?: string
+    corpusKey_slug?: LegalArticleCorpusKeySlugCompoundUniqueInput
     AND?: LegalArticleWhereInput | LegalArticleWhereInput[]
     OR?: LegalArticleWhereInput[]
     NOT?: LegalArticleWhereInput | LegalArticleWhereInput[]
+    corpusKey?: StringFilter<"LegalArticle"> | string
     workKey?: StringFilter<"LegalArticle"> | string
     reference?: StringFilter<"LegalArticle"> | string
+    slug?: StringFilter<"LegalArticle"> | string
     title?: StringFilter<"LegalArticle"> | string
     body?: StringFilter<"LegalArticle"> | string
     chapterPath?: StringNullableFilter<"LegalArticle"> | string | null
     sortOrder?: IntFilter<"LegalArticle"> | number
     createdAt?: DateTimeFilter<"LegalArticle"> | Date | string
     pins?: MatterArticlePinListRelationFilter
-  }, "id" | "slug">
+  }, "id" | "corpusKey_slug">
 
   export type LegalArticleOrderByWithAggregationInput = {
     id?: SortOrder
+    corpusKey?: SortOrder
     workKey?: SortOrder
     reference?: SortOrder
     slug?: SortOrder
@@ -55472,6 +55505,7 @@ export namespace Prisma {
     OR?: LegalArticleScalarWhereWithAggregatesInput[]
     NOT?: LegalArticleScalarWhereWithAggregatesInput | LegalArticleScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"LegalArticle"> | string
+    corpusKey?: StringWithAggregatesFilter<"LegalArticle"> | string
     workKey?: StringWithAggregatesFilter<"LegalArticle"> | string
     reference?: StringWithAggregatesFilter<"LegalArticle"> | string
     slug?: StringWithAggregatesFilter<"LegalArticle"> | string
@@ -55592,6 +55626,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFilter<"Matter"> | $Enums.MatterVisibility
     titleLocked?: BoolFilter<"Matter"> | boolean
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
+    legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
@@ -55628,6 +55663,7 @@ export namespace Prisma {
     visibility?: SortOrder
     titleLocked?: SortOrder
     factsAt?: SortOrderInput | SortOrder
+    legalCorpusKey?: SortOrderInput | SortOrder
     openedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -55667,6 +55703,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFilter<"Matter"> | $Enums.MatterVisibility
     titleLocked?: BoolFilter<"Matter"> | boolean
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
+    legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
@@ -55703,6 +55740,7 @@ export namespace Prisma {
     visibility?: SortOrder
     titleLocked?: SortOrder
     factsAt?: SortOrderInput | SortOrder
+    legalCorpusKey?: SortOrderInput | SortOrder
     openedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -55731,6 +55769,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityWithAggregatesFilter<"Matter"> | $Enums.MatterVisibility
     titleLocked?: BoolWithAggregatesFilter<"Matter"> | boolean
     factsAt?: DateTimeNullableWithAggregatesFilter<"Matter"> | Date | string | null
+    legalCorpusKey?: StringNullableWithAggregatesFilter<"Matter"> | string | null
     openedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
@@ -59077,6 +59116,7 @@ export namespace Prisma {
 
   export type LegalArticleCreateInput = {
     id?: string
+    corpusKey?: string
     workKey?: string
     reference: string
     slug: string
@@ -59090,6 +59130,7 @@ export namespace Prisma {
 
   export type LegalArticleUncheckedCreateInput = {
     id?: string
+    corpusKey?: string
     workKey?: string
     reference: string
     slug: string
@@ -59103,6 +59144,7 @@ export namespace Prisma {
 
   export type LegalArticleUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -59116,6 +59158,7 @@ export namespace Prisma {
 
   export type LegalArticleUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -59129,6 +59172,7 @@ export namespace Prisma {
 
   export type LegalArticleCreateManyInput = {
     id?: string
+    corpusKey?: string
     workKey?: string
     reference: string
     slug: string
@@ -59141,6 +59185,7 @@ export namespace Prisma {
 
   export type LegalArticleUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -59153,6 +59198,7 @@ export namespace Prisma {
 
   export type LegalArticleUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -59275,6 +59321,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59311,6 +59358,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59341,6 +59389,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59377,6 +59426,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59410,6 +59460,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59429,6 +59480,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59451,6 +59503,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63130,8 +63183,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type LegalArticleCorpusKeySlugCompoundUniqueInput = {
+    corpusKey: string
+    slug: string
+  }
+
   export type LegalArticleCountOrderByAggregateInput = {
     id?: SortOrder
+    corpusKey?: SortOrder
     workKey?: SortOrder
     reference?: SortOrder
     slug?: SortOrder
@@ -63148,6 +63207,7 @@ export namespace Prisma {
 
   export type LegalArticleMaxOrderByAggregateInput = {
     id?: SortOrder
+    corpusKey?: SortOrder
     workKey?: SortOrder
     reference?: SortOrder
     slug?: SortOrder
@@ -63160,6 +63220,7 @@ export namespace Prisma {
 
   export type LegalArticleMinOrderByAggregateInput = {
     id?: SortOrder
+    corpusKey?: SortOrder
     workKey?: SortOrder
     reference?: SortOrder
     slug?: SortOrder
@@ -63315,6 +63376,7 @@ export namespace Prisma {
     visibility?: SortOrder
     titleLocked?: SortOrder
     factsAt?: SortOrder
+    legalCorpusKey?: SortOrder
     openedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -63336,6 +63398,7 @@ export namespace Prisma {
     visibility?: SortOrder
     titleLocked?: SortOrder
     factsAt?: SortOrder
+    legalCorpusKey?: SortOrder
     openedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -63357,6 +63420,7 @@ export namespace Prisma {
     visibility?: SortOrder
     titleLocked?: SortOrder
     factsAt?: SortOrder
+    legalCorpusKey?: SortOrder
     openedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -71343,6 +71407,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71377,6 +71442,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73067,6 +73133,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFilter<"Matter"> | $Enums.MatterVisibility
     titleLocked?: BoolFilter<"Matter"> | boolean
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
+    legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
@@ -75014,6 +75081,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75048,6 +75116,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76687,6 +76756,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76722,6 +76792,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76888,6 +76959,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76923,6 +76995,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76952,6 +77025,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -76987,6 +77061,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77262,6 +77337,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77297,6 +77373,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77568,6 +77645,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77603,6 +77681,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77763,6 +77842,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77798,6 +77878,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77948,6 +78029,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77983,6 +78065,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78353,6 +78436,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78388,6 +78472,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78726,6 +78811,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78761,6 +78847,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78783,6 +78870,7 @@ export namespace Prisma {
 
   export type LegalArticleCreateWithoutPinsInput = {
     id?: string
+    corpusKey?: string
     workKey?: string
     reference: string
     slug: string
@@ -78795,6 +78883,7 @@ export namespace Prisma {
 
   export type LegalArticleUncheckedCreateWithoutPinsInput = {
     id?: string
+    corpusKey?: string
     workKey?: string
     reference: string
     slug: string
@@ -78835,6 +78924,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78870,6 +78960,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78898,6 +78989,7 @@ export namespace Prisma {
 
   export type LegalArticleUpdateWithoutPinsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -78910,6 +79002,7 @@ export namespace Prisma {
 
   export type LegalArticleUncheckedUpdateWithoutPinsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
     workKey?: StringFieldUpdateOperationsInput | string
     reference?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -78934,6 +79027,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78969,6 +79063,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79186,6 +79281,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79221,6 +79317,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79451,6 +79548,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79486,6 +79584,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79685,6 +79784,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79720,6 +79820,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80054,6 +80155,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80089,6 +80191,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80249,6 +80352,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80284,6 +80388,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82038,6 +82143,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82072,6 +82178,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83073,6 +83180,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83108,6 +83216,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83482,6 +83591,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83517,6 +83627,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85624,6 +85735,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85659,6 +85771,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86082,6 +86195,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86117,6 +86231,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -88464,6 +88579,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -88499,6 +88615,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -89122,6 +89239,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89157,6 +89275,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -90735,6 +90854,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -91362,6 +91482,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91396,6 +91517,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91428,6 +91550,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93220,6 +93343,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -93294,6 +93418,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93328,6 +93453,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93360,6 +93486,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94549,6 +94676,7 @@ export namespace Prisma {
     visibility?: $Enums.MatterVisibility
     titleLocked?: boolean
     factsAt?: Date | string | null
+    legalCorpusKey?: string | null
     openedAt?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -94857,6 +94985,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94891,6 +95020,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94923,6 +95053,7 @@ export namespace Prisma {
     visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
     titleLocked?: BoolFieldUpdateOperationsInput | boolean
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
