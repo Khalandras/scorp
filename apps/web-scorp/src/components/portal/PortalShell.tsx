@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { PortalShellClient } from "@/components/portal/PortalShellClient";
+import { redirect } from "next/navigation";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { buildPortalNav } from "@/lib/portal-nav";
 import {
@@ -26,17 +27,18 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
       where: { id: session.user.id },
       include: { profile: true },
     });
-    if (user) {
-      account = {
-        displayName: resolveDisplayName(user, session),
-        imageUrl: resolveAvatarUrl(user, session),
-        profileHref: PROFILE_HREF,
-      };
-      const employerPortalAccess = await hasEmployerPortalAccess(user);
-      navItems = buildPortalNav(user, { employerPortalAccess });
-      ledgerAccess = Boolean(user.ledgerAccess);
-      ledgerHudGateEnabled = ledgerAccess && hasMinRole(user.siteRole, SiteRole.ASSISTANT);
+    if (!user) {
+      redirect("/login?error=session_invalid");
     }
+    account = {
+      displayName: resolveDisplayName(user, session),
+      imageUrl: resolveAvatarUrl(user, session),
+      profileHref: PROFILE_HREF,
+    };
+    const employerPortalAccess = await hasEmployerPortalAccess(user);
+    navItems = buildPortalNav(user, { employerPortalAccess });
+    ledgerAccess = Boolean(user.ledgerAccess);
+    ledgerHudGateEnabled = ledgerAccess && hasMinRole(user.siteRole, SiteRole.ASSISTANT);
   }
 
   return (

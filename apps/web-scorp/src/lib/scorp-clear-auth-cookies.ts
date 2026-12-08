@@ -1,54 +1,45 @@
 import type { NextResponse } from "next/server";
-import {
-  legacyKingstonAuthCookieNames,
-  legacySeocorpAuthCookieNames,
-} from "@/lib/scorp-auth-cookies";
-
-const SCORP_AUTH_COOKIE_NAMES = [
-  "__Secure-scorp.session-token",
-  "__Secure-scorp.callback-url",
-  "__Secure-scorp.pkce.code_verifier",
-  "__Secure-scorp.state",
-  "__Secure-scorp.nonce",
-  "__Host-scorp.csrf-token",
-  "scorp.session-token",
-  "scorp.callback-url",
-  "scorp.pkce.code_verifier",
-  "scorp.csrf-token",
-  ...legacyKingstonAuthCookieNames,
-  ...legacySeocorpAuthCookieNames,
-  "__Secure-authjs.session-token",
-  "__Secure-authjs.callback-url",
-  "__Secure-authjs.pkce.code_verifier",
-  "__Host-authjs.csrf-token",
-  "authjs.session-token",
-  "authjs.callback-url",
-  "authjs.pkce.code_verifier",
-];
 
 const APEX_DOMAIN = ".khalandras.eu";
 
-/** Efface les cookies Auth.js scorp + legacy (host + apex). */
-export function appendClearScorpAuthCookies(res: NextResponse): void {
-  const secure = process.env.NODE_ENV === "production";
+/** Cookies session à effacer (JWT). Les pkce/state expirent seuls ; trop de Set-Cookie → 502 nginx. */
+const SCORP_SESSION_COOKIE_NAMES = [
+  "__Secure-scorp.session-token",
+  "scorp.session-token",
+  "__Secure-kingston.session-token",
+  "kingston.session-token",
+  "__Secure-seocorp.session-token",
+  "seocorp.session-token",
+  "__Secure-authjs.session-token",
+  "authjs.session-token",
+] as const;
 
-  for (const name of SCORP_AUTH_COOKIE_NAMES) {
-    res.cookies.set(name, "", {
-      path: "/",
-      maxAge: 0,
-      httpOnly: true,
-      sameSite: "lax",
-      secure: name.startsWith("__Secure") || name.startsWith("__Host") || secure,
-    });
-    if (secure) {
-      res.cookies.set(name, "", {
-        path: "/",
-        domain: APEX_DOMAIN,
-        maxAge: 0,
-        httpOnly: true,
-        sameSite: "lax",
-        secure: true,
-      });
+function clearOne(res: NextResponse, name: string, domain?: string): void {
+  if (name.startsWith("__Host-")) {
+    return;
+  }
+  const secure =
+    process.env.NODE_ENV === "production" ||
+    name.startsWith("__Secure") ||
+    name.startsWith("__Host");
+  res.cookies.set(name, "", {
+    path: "/",
+    maxAge: 0,
+    httpOnly: true,
+    sameSite: "lax",
+    secure,
+    ...(domain ? { domain } : {}),
+  });
+}
+
+/** Efface les JWT session scorp + legacy (host + apex). */
+export function appendClearScorpAuthCookies(res: NextResponse): void {
+  const apex = process.env.NODE_ENV === "production";
+
+  for (const name of SCORP_SESSION_COOKIE_NAMES) {
+    clearOne(res, name);
+    if (apex) {
+      clearOne(res, name, APEX_DOMAIN);
     }
   }
 }

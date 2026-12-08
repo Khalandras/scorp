@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getScorpAuthToken } from "@/lib/middleware-auth-token";
-import { shouldSkipLoginAutoRedirect } from "@/lib/login-skip-auto-redirect";
+import { appendClearScorpAuthCookies } from "@/lib/scorp-clear-auth-cookies";
 import { MIN_CLIENT_RANK, MIN_LEDGER_RANK, SITE_ROLE_RANK } from "@/lib/site-role";
 
 export async function middleware(request: NextRequest) {
@@ -13,9 +13,11 @@ export async function middleware(request: NextRequest) {
   const isMod = Boolean(token?.isMod);
 
   if (pathname === "/login") {
-    const err = request.nextUrl.searchParams.get("error") ?? undefined;
-    if (userId && !shouldSkipLoginAutoRedirect(err)) {
-      return NextResponse.redirect(new URL("/portal", request.url));
+    const err = request.nextUrl.searchParams.get("error");
+    if (err === "session_invalid") {
+      const res = NextResponse.next();
+      appendClearScorpAuthCookies(res);
+      return res;
     }
     return NextResponse.next();
   }

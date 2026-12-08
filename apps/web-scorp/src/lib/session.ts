@@ -20,7 +20,7 @@ export async function requireUser() {
     where: { id: session.user.id },
     include: { profile: true },
   });
-  if (!user) redirect("/api/auth/reset-session?error=session_invalid");
+  if (!user) redirect("/login?error=session_invalid");
   return { session: scorpSession, user };
 }
 
