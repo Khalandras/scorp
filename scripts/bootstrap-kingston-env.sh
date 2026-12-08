@@ -55,7 +55,7 @@ LEDGER_GATE_SECRET=${LEDGER_GATE_SECRET}
 PUBLIC_SITE_URL=https://scorp.khalandras.eu
 AUTH_URL=https://scorp.khalandras.eu
 AUTH_COOKIE_DOMAIN=.khalandras.eu
-AUTH_TRUST_HOST=true
+AUTH_TRUST_HOST=false
 EOF
 
 chmod 600 "$OUT"

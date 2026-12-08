@@ -7,7 +7,10 @@ import { scorpAuthCookies } from "@/lib/scorp-auth-cookies";
 export const authConfig = {
   basePath: "/api/auth",
   secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
-  trustHost: process.env.AUTH_TRUST_HOST === "true" || process.env.NODE_ENV === "production",
+  // AUTH_URL fixe en prod scorp : ne pas déduire l’hôte du proxy (redirect Discord incorrect).
+  trustHost:
+    !process.env.AUTH_URL?.trim() &&
+    (process.env.AUTH_TRUST_HOST === "true" || process.env.NODE_ENV === "production"),
   ...(process.env.NODE_ENV === "production" ? { cookies: scorpAuthCookies() } : {}),
   session: { strategy: "jwt" as const, maxAge: 30 * 24 * 60 * 60 },
   pages: { signIn: "/login" },

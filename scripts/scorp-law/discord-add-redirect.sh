@@ -3,10 +3,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-WEB_ENV="$ROOT/apps/web/.env"
+WEB_ENV="${SCORP_DISCORD_ENV:-$ROOT/apps/web/.env}"
+if [[ ! -f "$WEB_ENV" && -f "$ROOT/../khalandras/apps/web/.env" ]]; then
+  WEB_ENV="$ROOT/../khalandras/apps/web/.env"
+fi
 
 if [[ ! -f "$WEB_ENV" ]]; then
-  echo "Manquant: $WEB_ENV" >&2
+  echo "Manquant: apps/web/.env (monorepo) ou SCORP_DISCORD_ENV" >&2
   exit 1
 fi
 
@@ -20,6 +23,7 @@ if [[ -z "${DISCORD_BOT_TOKEN:-}" ]]; then
   exit 1
 fi
 
-cd "$ROOT/apps/web"
+WEB_ROOT="$(dirname "$WEB_ENV")"
+cd "$WEB_ROOT"
 exec npx --yes tsx scripts/discord-sync-oauth-redirects.ts \
   "https://scorp.khalandras.eu/api/auth/callback/discord"
