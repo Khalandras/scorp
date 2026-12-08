@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { signOut } from "next-auth/react";
-
 export type ScorpHeaderAccountProps = {
   displayName: string;
   imageUrl: string | null;
@@ -37,7 +35,9 @@ export function ScorpHeaderAccount({ displayName, imageUrl, profileHref }: Scorp
         className="scorp-header-account__signout scorp-focus-ring"
         title="Déconnexion"
         aria-label="Déconnexion"
-        onClick={() => signOut({ callbackUrl: "/" })}
+        onClick={() => {
+          window.location.assign("/api/auth/sign-out?next=/");
+        }}
       >
         <SignOutIcon />
       </button>

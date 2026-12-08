@@ -184,6 +184,7 @@ export function ContractEditor({
   const [previewSource, setPreviewSource] = useState<"html" | "deliverable">("html");
   const previewAbortRef = useRef<AbortController | null>(null);
   const [regenBusy, setRegenBusy] = useState(false);
+  const [finalizeBusy, setFinalizeBusy] = useState(false);
   const [payload, setPayload] = useState(initialPayload);
   const initialPayloadKey = useMemo(() => JSON.stringify(initialPayload), [initialPayload]);
   const [sectorId, setSectorId] = useState(initialSectorId);
@@ -307,30 +308,37 @@ export function ContractEditor({
       setMessage("Ce grade exige une finalisation par la direction.");
       return;
     }
-    await saveDraft();
-    const res = await fetch(`/api/portal/contracts/${contractId}/finalize`, { method: "POST" });
-    if (!res.ok) {
+    setFinalizeBusy(true);
+    setRegenFeedbackTone(null);
+    setMessage("Finalisation et génération des images… 1 à 2 minutes. Ne fermez pas la page.");
+    try {
+      await saveDraft();
+      const res = await fetch(`/api/portal/contracts/${contractId}/finalize`, { method: "POST" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (data.details) setErrors(data.details);
+        setMessage("Finalisation impossible.");
+        return;
+      }
       const data = await res.json().catch(() => ({}));
-      if (data.details) setErrors(data.details);
-      setMessage("Finalisation impossible.");
-      return;
+      setStatus("FINAL");
+      if (data.sheet?.updatedAt) setSheetUpdatedAt(data.sheet.updatedAt);
+      if (data.sheet?.pageCount) setSheetPageCount(data.sheet.pageCount);
+      if (data.sheet?.publicPageUrls?.length) setPublicPageUrls(data.sheet.publicPageUrls);
+      if (data.sheet?.sheetRasterStatus) setSheetRasterStatus(data.sheet.sheetRasterStatus);
+      if (data.sheet?.fichePageCount) setFichePageCount(data.sheet.fichePageCount);
+      const msgParts = ["Contrat finalisé."];
+      if (data.rasterWarning) msgParts.push(data.rasterWarning);
+      if (data.sheet?.skippedRaster || data.sheet?.ok === false) {
+        msgParts.push("Images non générées (Chromium indisponible, voir admin).");
+      } else if (data.sheet?.skippedMultiPage) msgParts.push("Une seule image (pdftoppm absent).");
+      else if (data.sheet?.pageCount) msgParts.push(`Contrat complet : ${data.sheet.pageCount} page(s).`);
+      setMessage(msgParts.join(" "));
+      setPreviewTick((t) => t + 1);
+      router.refresh();
+    } finally {
+      setFinalizeBusy(false);
     }
-    const data = await res.json().catch(() => ({}));
-    setStatus("FINAL");
-    if (data.sheet?.updatedAt) setSheetUpdatedAt(data.sheet.updatedAt);
-    if (data.sheet?.pageCount) setSheetPageCount(data.sheet.pageCount);
-    if (data.sheet?.publicPageUrls?.length) setPublicPageUrls(data.sheet.publicPageUrls);
-    if (data.sheet?.sheetRasterStatus) setSheetRasterStatus(data.sheet.sheetRasterStatus);
-    if (data.sheet?.fichePageCount) setFichePageCount(data.sheet.fichePageCount);
-    const msgParts = ["Contrat finalisé."];
-    if (data.rasterWarning) msgParts.push(data.rasterWarning);
-    if (data.sheet?.skippedRaster || data.sheet?.ok === false) {
-      msgParts.push("Images non générées (Chromium indisponible, voir admin).");
-    } else if (data.sheet?.skippedMultiPage) msgParts.push("Une seule image (pdftoppm absent).");
-    else if (data.sheet?.pageCount) msgParts.push(`Contrat complet : ${data.sheet.pageCount} page(s).`);
-    setMessage(msgParts.join(" "));
-    setPreviewTick((t) => t + 1);
-    router.refresh();
   }
 
   async function reopenDraft() {
@@ -982,29 +990,37 @@ export function ContractEditor({
         Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
       </p>
 
+      {finalizeBusy ? (
+        <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
+          Finalisation et génération des images en cours… Ne fermez pas cette page.
+        </p>
+      ) : null}
+
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           className="rounded border border-[var(--scorp-gold)]/40 px-4 py-2 text-sm text-white hover:bg-white/5"
-          disabled={saving}
+          disabled={saving || finalizeBusy}
           onClick={() => void saveDraft()}
         >
           Enregistrer
         </button>
         <a
-          className="rounded border border-white/20 px-4 py-2 text-sm text-white hover:bg-white/5"
+          className={`rounded border border-white/20 px-4 py-2 text-sm text-white hover:bg-white/5 ${finalizeBusy ? "pointer-events-none opacity-50" : ""}`}
           href={`/api/portal/contracts/${contractId}/pdf?format=html&preset=full-legal`}
           target="_blank"
           rel="noreferrer"
+          aria-disabled={finalizeBusy}
         >
           Version longue
         </a>
         <button
           type="button"
-          className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm text-black font-medium"
+          className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm text-black font-medium disabled:opacity-50"
+          disabled={finalizeBusy}
           onClick={() => void finalize()}
         >
-          Finaliser
+          {finalizeBusy ? "Finalisation en cours…" : "Finaliser"}
         </button>
       </div>
     </div>

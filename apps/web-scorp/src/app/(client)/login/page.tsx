@@ -7,6 +7,7 @@ import { LoginSeal } from "@/components/public/LoginSeal";
 import { SecureAccessPanel } from "@/components/public/SecureAccessPanel";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { facadeGate, facadeHudSystem, facadeLabels } from "@/content/facade";
+import { shouldAutoRedirectFromLogin } from "@/lib/login-auto-redirect";
 
 export default async function LoginPage({
   searchParams,
@@ -17,7 +18,7 @@ export default async function LoginPage({
   const callbackUrl = sp.callbackUrl?.startsWith("/") ? sp.callbackUrl : "/portal";
   const oauthError = sp.error;
   const session = await auth();
-  if (session?.user?.id && oauthError !== "acces_refuse") {
+  if (await shouldAutoRedirectFromLogin(session, oauthError)) {
     redirect(callbackUrl);
   }
   const showOAuthRetry =
@@ -50,9 +51,22 @@ export default async function LoginPage({
               </p>
               {oauthError === "session_invalid" && (
                 <p className="mt-4 rounded border border-amber-900/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-100">
-                  Session invalide ou compte introuvable. Réinitialisez la session puis reconnectez-vous avec Discord.
+                  Session invalide ou compte introuvable.{" "}
+                  <a href="/api/auth/reset-session" className="scorp-link">
+                    Réinitialisez la session
+                  </a>
+                  , puis reconnectez-vous (identifiant cabinet ou Discord).
                 </p>
               )}
+              <div className="mt-6 rounded border border-amber-900/40 bg-amber-950/20 px-4 py-3 text-sm text-amber-100/95">
+                <p className="font-medium text-amber-100">{facadeGate.loginInvitationTitle}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--scorp-muted)]">
+                  {facadeGate.loginInvitationBody}
+                </p>
+              </div>
+              <p className="mt-6 text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
+                {facadeGate.loginExistingAccountTitle}
+              </p>
               {oauthError === "acces_refuse" && (
                 <p className="mt-4 rounded border border-red-900/80 bg-red-950/40 px-4 py-3 text-sm text-red-300">
                   Accès refusé. Contactez le cabinet ou soumettez une demande d&apos;accès après connexion.
@@ -69,13 +83,14 @@ export default async function LoginPage({
                 passwordLabel={facadeGate.loginPasswordLabel}
                 submitLabel={facadeGate.loginCredentialsCta}
               />
-              <p className="mt-6 text-center text-xs text-[var(--scorp-muted)]">{facadeGate.loginDiscordDivider}</p>
+              <p className="mt-8 text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
+                {facadeGate.loginDiscordSectionTitle}
+              </p>
               <DiscordLoginSecondary callbackUrl={callbackUrl} />
               <p className="mt-6 rounded border border-[var(--scorp-border)] bg-[color-mix(in_srgb,var(--scorp-surface)_85%,black)] px-4 py-3 text-xs leading-relaxed text-[var(--scorp-muted)]">
                 {facadeGate.discordHint}
               </p>
               <LoginTrust />
-              <p className="mt-4 text-xs leading-relaxed text-[var(--scorp-muted)]">{facadeGate.loginFirstVisit}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                 <Link href="/" className="scorp-link">
                   ← Retour à la vitrine

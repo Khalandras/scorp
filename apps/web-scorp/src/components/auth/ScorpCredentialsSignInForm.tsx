@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 
@@ -34,16 +35,24 @@ export function ScorpCredentialsSignInForm({
           password,
           redirect: false,
           callbackUrl,
-        }).then((res) => {
-          setPending(false);
-          if (res?.error) {
-            setError("Identifiant ou mot de passe incorrect.");
-            return;
-          }
-          if (res?.url) {
-            window.location.assign(res.url);
-          }
-        });
+        })
+          .then((res) => {
+            if (res?.error) {
+              setError("Identifiant ou mot de passe incorrect.");
+              return;
+            }
+            if (res?.url) {
+              window.location.assign(res.url);
+              return;
+            }
+            window.location.assign(callbackUrl);
+          })
+          .catch(() => {
+            setError("Erreur réseau. Réessayez ou réinitialisez la session.");
+          })
+          .finally(() => {
+            setPending(false);
+          });
       }}
     >
       <label className="block text-sm">
@@ -66,7 +75,12 @@ export function ScorpCredentialsSignInForm({
         />
       </label>
       {error ? (
-        <p className="rounded border border-red-900/80 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>
+        <p className="rounded border border-red-900/80 bg-red-950/40 px-4 py-3 text-sm text-red-300">
+          {error}{" "}
+          <Link href="/api/auth/reset-session" className="scorp-link">
+            Réinitialiser la session
+          </Link>
+        </p>
       ) : null}
       <button type="submit" disabled={pending} className="scorp-btn-primary w-full disabled:opacity-60">
         {pending ? "Connexion…" : submitLabel}

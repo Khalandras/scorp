@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
@@ -50,31 +51,46 @@ export function RegisterWithInviteForm({ inviteToken, labels }: Props) {
               redirectPath?: string;
             };
             if (!res.ok) {
-              setPending(false);
               if (data.message) setError(data.message);
               else if (data.error === "username_taken") setError("Cet identifiant est déjà pris.");
-              else if (data.error === "invite_invalid") setError("Invitation invalide ou expirée.");
+              else if (data.error === "invite_invalid") setError(messageForInviteFulfillError("invite_invalid"));
+              else if (data.error === "invite_mismatch")
+                setError("Rouvrez le lien d'invitation du cabinet, puis créez le compte depuis cette page.");
               else if (data.error) setError(messageForInviteFulfillError(data.error));
               else setError("Inscription impossible. Contactez le cabinet.");
               return;
             }
             const redirectPath = data.redirectPath ?? "/portal";
-            const signInRes = await signIn("credentials", {
-              loginUsername,
-              password,
-              redirect: false,
-            });
-            setPending(false);
+            const trySignIn = async () =>
+              signIn("credentials", {
+                loginUsername,
+                password,
+                redirect: false,
+              });
+
+            let signInRes = await trySignIn();
             if (signInRes?.error) {
-              router.push("/login");
+              await new Promise((r) => setTimeout(r, 500));
+              signInRes = await trySignIn();
+            }
+            if (signInRes?.error) {
+              setError(
+                "Compte créé. Connectez-vous avec votre identifiant cabinet depuis la page de connexion.",
+              );
+              return;
+            }
+            if (signInRes?.url) {
+              window.location.assign(signInRes.url);
               return;
             }
             router.push(redirectPath);
             router.refresh();
           })
           .catch(() => {
-            setPending(false);
             setError("Erreur réseau. Réessayez.");
+          })
+          .finally(() => {
+            setPending(false);
           });
       }}
     >
@@ -113,7 +129,14 @@ export function RegisterWithInviteForm({ inviteToken, labels }: Props) {
         />
       </label>
       {error ? (
-        <p className="rounded border border-red-900/80 bg-red-950/40 px-4 py-3 text-sm text-red-300">{error}</p>
+        <p className="rounded border border-red-900/80 bg-red-950/40 px-4 py-3 text-sm text-red-300">
+          {error}{" "}
+          {error.includes("Connectez-vous") ? (
+            <Link href="/login" className="scorp-link">
+              Page de connexion
+            </Link>
+          ) : null}
+        </p>
       ) : null}
       <button type="submit" disabled={pending} className="scorp-btn-primary w-full disabled:opacity-60">
         {pending ? "Création…" : labels.submit}

@@ -5,6 +5,7 @@ import { normalizeLoginUsername, validateLoginUsername } from "@/lib/portal/logi
 import { hashPortalInviteToken } from "@/lib/portal-invite";
 import { resolvePortalInviteByToken } from "@/lib/portal/resolve-portal-invite";
 import { fulfillPortalInviteForUser } from "@/lib/portal/fulfill-portal-invite";
+import { messageForInviteFulfillError } from "@/lib/portal/invite-fulfill-errors";
 import { clearPendingInviteCookie, readPendingInviteHash } from "@/lib/portal/pending-invite-cookie";
 import { z } from "zod";
 
@@ -14,6 +15,10 @@ const bodySchema = z.object({
   displayName: z.string().min(2).max(120),
   inviteToken: z.string().min(16).max(128).optional(),
 });
+
+function fulfillErrorMessage(code: string): string {
+  return messageForInviteFulfillError(code);
+}
 
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
@@ -32,26 +37,48 @@ export async function POST(request: Request) {
 
   const inviteToken = parsed.data.inviteToken?.trim();
   if (!inviteToken) {
-    return NextResponse.json({ error: "invite_required" }, { status: 400 });
+    return NextResponse.json(
+      {
+        error: "invite_required",
+        message: "Création de compte réservée aux liens d'invitation du cabinet.",
+      },
+      { status: 400 },
+    );
   }
 
   const resolved = await resolvePortalInviteByToken(inviteToken);
   if (!resolved.ok) {
-    return NextResponse.json({ error: "invite_invalid", reason: resolved.reason }, { status: 400 });
+    return NextResponse.json(
+      {
+        error: "invite_invalid",
+        message: fulfillErrorMessage("invite_invalid"),
+        reason: resolved.reason,
+      },
+      { status: 400 },
+    );
   }
 
   const pendingHash = await readPendingInviteHash();
   if (pendingHash) {
     const expected = hashPortalInviteToken(inviteToken);
     if (pendingHash !== expected) {
-      return NextResponse.json({ error: "invite_mismatch" }, { status: 400 });
+      return NextResponse.json(
+        {
+          error: "invite_mismatch",
+          message: "Ouvrez d'abord le lien d'invitation reçu, puis créez le compte depuis cette page.",
+        },
+        { status: 400 },
+      );
     }
   }
 
   const loginUsername = normalizeLoginUsername(parsed.data.loginUsername);
   const existing = await scorpDb.user.findUnique({ where: { loginUsername } });
   if (existing) {
-    return NextResponse.json({ error: "username_taken" }, { status: 409 });
+    return NextResponse.json(
+      { error: "username_taken", message: "Cet identifiant est déjà pris." },
+      { status: 409 },
+    );
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
@@ -72,7 +99,11 @@ export async function POST(request: Request) {
   await clearPendingInviteCookie();
 
   if ("error" in fulfill) {
-    return NextResponse.json({ error: fulfill.error }, { status: 400 });
+    await scorpDb.user.delete({ where: { id: user.id } }).catch(() => null);
+    return NextResponse.json(
+      { error: fulfill.error, message: fulfillErrorMessage(fulfill.error) },
+      { status: 400 },
+    );
   }
 
   return NextResponse.json({

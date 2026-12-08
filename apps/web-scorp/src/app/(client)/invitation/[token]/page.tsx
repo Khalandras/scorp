@@ -12,6 +12,7 @@ import { InvitationConsumeButton } from "@/components/auth/InvitationConsumeButt
 import { InvitationStepsHint } from "@/components/auth/InvitationStepsHint";
 import { facadeGate, facadeInvitation } from "@/content/facade";
 import { resolvePortalInviteByToken } from "@/lib/portal/resolve-portal-invite";
+import { setPendingInviteCookie } from "@/lib/portal/pending-invite-cookie";
 
 type Props = { params: Promise<{ token: string }> };
 
@@ -23,6 +24,9 @@ export const metadata = {
 export default async function InvitationPage({ params }: Props) {
   const { token } = await params;
   const resolved = await resolvePortalInviteByToken(token);
+  if (resolved.ok) {
+    await setPendingInviteCookie(token);
+  }
   const session = await auth();
 
   const err =

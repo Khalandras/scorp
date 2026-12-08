@@ -226,10 +226,15 @@ export const facadeGate = {
     "Dossiers, rapports et outils ne sont pas exposés sur la vitrine publique. Chaque connexion est tracée côté cabinet.",
   loginClients: "Consultation des affaires qui vous sont confiées.",
   loginStaff: "Associés : dossiers, outils pénal et administration des accès.",
+  loginExistingAccountTitle: "J'ai déjà un compte",
+  loginInvitationTitle: "Première connexion",
+  loginInvitationBody:
+    "La création de compte se fait uniquement avec le lien personnel envoyé par le cabinet (Discord, mail, rendez-vous). Ouvrez ce lien : il vous mènera à « Créer mon compte ». Il n'y a pas d'inscription libre sur cette page.",
+  loginDiscordSectionTitle: "Compte déjà relié à Discord",
   loginCredentialsCta: "Se connecter",
   loginUsernameLabel: "Identifiant cabinet",
   loginPasswordLabel: "Mot de passe",
-  loginDiscordDivider: "ou, si votre compte est relié à Discord",
+  loginDiscordDivider: "ou",
   loginDiscordCta: "Connexion via Discord",
   loginCta: "Se connecter avec Discord",
   loginFirstVisit:
@@ -311,7 +316,7 @@ export const facadeInvitation = {
 
 export const facadePortal = {
   visitorBanner:
-    "Votre accès est en cours d'examen par la direction du cabinet.",
+    "Connexion Discord sans lien d'invitation : vous êtes visiteur. Pour accéder aux dossiers et outils, utilisez le lien du cabinet ou complétez une demande d'accès.",
   patronWelcome: (orgName: string) =>
     `Compte activé. Vous êtes dirigeant de ${orgName}. Mandats, personnel et contrats B2B sont accessibles depuis ce dossier.`,
   patronWelcomeDismiss: "Fermer",
