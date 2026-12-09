@@ -240,7 +240,7 @@ export const facadeGate = {
   loginDiscordCta: "Connexion via Discord",
   loginCta: "Se connecter avec Discord",
   loginFirstVisit:
-    "Première visite ? Utilisez le lien d'invitation transmis par le cabinet. Sans invitation, seule une demande d'accès reste possible après identification.",
+    "Première visite ? Ouvrez un accès via l'onglet « Créer un accès », ou activez une accréditation nominative transmise par le cabinet. Ensuite, complétez le rattachement dans le sas d'affiliation.",
   discordHint:
     "Discord est facultatif : vous pouvez l'associer plus tard depuis Mon compte pour vous connecter sans saisir votre mot de passe.",
   trustOrigin: `Site officiel hébergé sur ${brand.siteHost}. Les identifiants ne quittent pas cette page.`,

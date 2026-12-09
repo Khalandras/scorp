@@ -75,50 +75,55 @@ export function MatterListCard({
       <Link
         href={`/portal/matters/${matter.id}`}
         prefetch
-        className="absolute inset-0 z-[1] rounded-[inherit]"
+        className="portal-card-hit scorp-focus-ring rounded-[inherit]"
         aria-label={`Ouvrir l'affaire ${matter.title}`}
       />
-      <div className="relative z-[2] flex items-start justify-between gap-2 text-xs text-[var(--scorp-muted)]">
-        <span title="Référence et date">
-          Réf. {matter.number} · {dateLabel} {referenceDate.toLocaleDateString("fr-FR")}
-        </span>
-        <MatterFavoriteToggle matterId={matter.id} initialFavorite={Boolean(matter.isFavorite)} />
-      </div>
-      <h2 className="relative z-[2] mt-1 line-clamp-2 font-medium text-white group-hover:text-[var(--scorp-gold)]">
-        {matter.title}
-      </h2>
-      <p className="relative z-[2] mt-0.5 text-sm">
-        {matter.clientRecord?.id && staffMode ? (
-          <Link
-            href={`/portal/clients/${matter.clientRecord.id}`}
-            className="scorp-focus-ring font-medium text-[var(--scorp-gold)] hover:underline"
-          >
-            {matter.clientRecord.displayName}
-          </Link>
-        ) : (
-          <span className="text-[var(--scorp-muted)]">
-            {matter.clientRecord?.displayName ?? "Personne assistée non renseignée"}
+      <div className="pointer-events-none relative z-[1] flex min-h-0 flex-1 flex-col">
+        <div className="flex items-start justify-between gap-2 text-xs text-[var(--scorp-muted)]">
+          <span title="Référence et date">
+            Réf. {matter.number} · {dateLabel} {referenceDate.toLocaleDateString("fr-FR")}
           </span>
-        )}
-      </p>
-      <div className="relative z-[2] mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-        {matter.organizationId ? (
-          <Badge>
-            Entreprise
-            {organizationDisplayName ? ` · ${organizationDisplayName}` : ""}
-          </Badge>
-        ) : (
-          <Badge muted>Perso</Badge>
-        )}
-        <Badge>{matterOriginLabel[matter.origin]}</Badge>
-        <Badge muted>{matterStatusLabel[matter.status]}</Badge>
-        {matter.nextDeadlineAt ? (
-          <span className={`${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
-            Éch. {new Date(matter.nextDeadlineAt).toLocaleDateString("fr-FR")}
+          <span className="pointer-events-auto">
+            <MatterFavoriteToggle matterId={matter.id} initialFavorite={Boolean(matter.isFavorite)} />
           </span>
-        ) : null}
+        </div>
+        <h2 className="mt-1 line-clamp-2 font-medium text-white group-hover:text-[var(--scorp-gold)]">
+          {matter.title}
+        </h2>
+        <p className="mt-0.5 text-sm">
+          {matter.clientRecord?.id && staffMode ? (
+            <Link
+              href={`/portal/clients/${matter.clientRecord.id}`}
+              className="scorp-focus-ring pointer-events-auto relative font-medium text-[var(--scorp-gold)] hover:underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {matter.clientRecord.displayName}
+            </Link>
+          ) : (
+            <span className="text-[var(--scorp-muted)]">
+              {matter.clientRecord?.displayName ?? "Personne assistée non renseignée"}
+            </span>
+          )}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+          {matter.organizationId ? (
+            <Badge>
+              Entreprise
+              {organizationDisplayName ? ` · ${organizationDisplayName}` : ""}
+            </Badge>
+          ) : (
+            <Badge muted>Perso</Badge>
+          )}
+          <Badge>{matterOriginLabel[matter.origin]}</Badge>
+          <Badge muted>{matterStatusLabel[matter.status]}</Badge>
+          {matter.nextDeadlineAt ? (
+            <span className={`${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
+              Éch. {new Date(matter.nextDeadlineAt).toLocaleDateString("fr-FR")}
+            </span>
+          ) : null}
+        </div>
+        <p className="mt-1.5 text-xs text-[var(--scorp-muted)]">En charge : {leadName}</p>
       </div>
-      <p className="relative z-[2] mt-1.5 text-xs text-[var(--scorp-muted)]">En charge : {leadName}</p>
     </article>
   );
 }

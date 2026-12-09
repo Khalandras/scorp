@@ -1056,7 +1056,7 @@ export function EngagementFormBuilder({
             className="text-xs text-[var(--scorp-gold)] underline"
             onClick={() => void navigator.clipboard.writeText(transmissionRecap)}
           >
-            Copier le récapitulatif
+            Copier le message Discord
           </button>
         </section>
       ) : null}

@@ -63,7 +63,7 @@ export function EmployerOrgCard({
       <Link
         href={dossierHref}
         prefetch
-        className="absolute inset-0 z-[1] rounded-[inherit]"
+        className="portal-card-hit scorp-focus-ring rounded-[inherit]"
         aria-label={`Ouvrir le dossier ${displayName}`}
       />
       <span

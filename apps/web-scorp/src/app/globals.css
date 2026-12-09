@@ -497,9 +497,16 @@ body {
   z-index: 0;
 }
 
-.portal-card--holo > * {
+.portal-card--holo > *:not(.portal-card-hit) {
   position: relative;
   z-index: 1;
+}
+
+/* Calque cliquable sous le contenu (sinon > * force position:relative et casse inset-0) */
+.portal-card-hit {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
 }
 
 .portal-card--holo:hover {
