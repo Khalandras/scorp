@@ -28,18 +28,18 @@ describe("clause-registry", () => {
   it("applique les défauts sur les clauses actives", () => {
     const n = normalizeClauseParams(minimal);
     assert.equal(n.clauseParams?.confidentiality_strict?.incidentReportHours, 24);
-    assert.equal(n.clauseParams?.non_solicitation_clients?.postContractMonths, 12);
+    assert.equal(n.clauseParams?.non_solicitation_clients?.postContractWeeks, 8);
   });
 
-  it("résout 6 mois de non-sollicitation", () => {
+  it("résout 4 semaines de non-sollicitation", () => {
     const payload = normalizeClauseParams({
       ...minimal,
       clauseParams: {
-        non_solicitation_clients: { postContractMonths: 6, lookbackMonths: 6, scopeNote: "" },
+        non_solicitation_clients: { postContractWeeks: 4, lookbackWeeks: 4, scopeNote: "" },
       },
     });
     const resolved = resolveClauseParams(payload);
-    assert.equal(resolved.non_solicitation_clients.postContractMonths, 6);
+    assert.equal(resolved.non_solicitation_clients.postContractWeeks, 4);
   });
 
   it("exige la description véhicule", () => {

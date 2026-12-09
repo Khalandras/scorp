@@ -87,6 +87,7 @@ export const engagementParamsInputSchema = z
     echeancierAcomptePct: z.number().int().min(0).max(100).optional(),
     echeancierSoldeLabel: z.string().max(500).optional(),
     dureeMois: z.number().int().min(0).max(120).optional(),
+    dureeSemaines: z.number().int().min(1).max(52).optional(),
     confidentialiteSurvieAnnees: z.number().int().min(1).max(50).optional(),
     packageTotalOverride: z.number().int().min(0).max(50_000_000).optional().nullable(),
     remiseUsd: z.number().int().min(0).max(50_000_000).optional(),
@@ -122,6 +123,17 @@ export type EngagementParams = Record<string, unknown> & {
 
 export function todayIsoParis(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+}
+
+/** Durée affichée au contrat ; fallback lecture seule depuis dureeMois legacy. */
+export function resolveEngagementDureeSemaines(
+  params: EngagementParams | Record<string, unknown>,
+): number {
+  const w = params.dureeSemaines;
+  if (typeof w === "number" && w >= 1) return w;
+  const m = params.dureeMois;
+  if (typeof m === "number" && m > 0) return Math.max(1, Math.round(m * 4.33));
+  return 4;
 }
 
 export function mergeEngagementParams(

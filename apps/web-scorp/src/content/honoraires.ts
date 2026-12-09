@@ -3,11 +3,74 @@
 export const honorairesRedactedClause =
   "Grille interne réservée aux mandats critique / protecteur de source : palier négocié hors publication et verrouillé sous NDA cabinet.";
 
+export const honorairesDureeInitialeSemaines = 4;
+
 export const honorairesDisclaimers = [
   "Montants indicatifs à Los Santos. Convention d'honoraires écrite avant toute mission ; confirmation au premier contact selon les chefs retenus.",
-  "Socle + palier couvrent la mission jusqu'à comparution ou accord avec le Bureau du Procureur, sauf options annoncées. Les actes judiciaires ci-dessous s'ajoutent lorsque l'acte a lieu.",
-  "Plea et procès ne se cumulent pas sur le même dossier pour la même phase.",
+  "Forfaits hebdomadaires : une facture par semaine, durée initiale de quatre semaines renouvelable par écrit. Les actes judiciaires hors périmètre du forfait s'ajoutent lorsque l'acte a lieu.",
+  "Plea et procès ne se cumulent pas sur le même dossier pour la même phase. Le barème commis d'office est une référence publique distincte des honoraires privés.",
 ] as const;
+
+export const honorairesForfaitsParticulier = [
+  {
+    id: "acces",
+    packId: "pack_part_acces",
+    label: "Accès dossier",
+    detail: "Conseil, suivi dossier et relecture simple. Sans comparution incluse.",
+    amountPerWeek: 3500,
+  },
+  {
+    id: "defense",
+    packId: "pack_part_defense",
+    label: "Défense",
+    detail: "Coordination DOJ et une comparution ou déplacement par semaine.",
+    amountPerWeek: 9000,
+  },
+  {
+    id: "integral",
+    packId: "pack_part_integral",
+    label: "Intégral",
+    detail: "Stratégie complète, priorité associé, volume tribunal raisonnable.",
+    amountPerWeek: 20000,
+  },
+] as const;
+
+export const honorairesForfaitsEntreprise = [
+  {
+    id: "portail",
+    packId: "pack_ent_portail",
+    label: "Portail cabinet",
+    detail: "Accès outils contrats, brouillons CDI et conventions, hotline conseil plafonnée.",
+    amountPerWeek: 8000,
+  },
+  {
+    id: "accompagnement",
+    packId: "pack_ent_accompagnement",
+    label: "Accompagnement",
+    detail: "Revue montages et contrats, veille affaires, interface DOJ si besoin.",
+    amountPerWeek: 25000,
+  },
+  {
+    id: "partenariat",
+    packId: "pack_ent_partenariat",
+    label: "Partenariat stratégique",
+    detail: "Représentation prioritaire, associé référent, cellule crise selon mandat.",
+    amountPerWeek: 70000,
+  },
+] as const;
+
+export type HonorairesForfaitParticulierId =
+  (typeof honorairesForfaitsParticulier)[number]["id"];
+export type HonorairesForfaitEntrepriseId =
+  (typeof honorairesForfaitsEntreprise)[number]["id"];
+
+export function forfaitParticulierById(id: HonorairesForfaitParticulierId) {
+  return honorairesForfaitsParticulier.find((f) => f.id === id);
+}
+
+export function forfaitEntrepriseById(id: HonorairesForfaitEntrepriseId) {
+  return honorairesForfaitsEntreprise.find((f) => f.id === id);
+}
 
 export const honorairesConseil = [
   { id: "express", label: "Conseil express", detail: "≤ 20 min, téléphone ou orientation rapide", amount: 500 },
@@ -15,6 +78,7 @@ export const honorairesConseil = [
   { id: "ecrit", label: "Conseil écrit", detail: "Note stratégique", amount: 2500 },
 ] as const;
 
+/** Mission pénale ponctuelle (hors forfait hebdomadaire). */
 export const honorairesSocleGav = {
   label: "Socle garde à vue",
   detail:
@@ -53,6 +117,11 @@ export const honorairesPaliers = [
   },
 ] as const;
 
+export const honorairesMissionPenaleLegacy = {
+  socle: honorairesSocleGav,
+  paliers: honorairesPaliers,
+} as const;
+
 export type HonorairesActeId = "comparution" | "plea" | "proces";
 
 export const honorairesActesCabinet = [
@@ -87,18 +156,126 @@ export const honorairesBaremeCommis = {
 } as const;
 
 export const honorairesOptions = [
-  "Comparution, plea et procès : suppléments distincts (voir actes judiciaires). Plea ou procès, pas les deux sur la même phase.",
-  "Co-accusés (même opération) : +25 % par personne sur le palier mission",
-  "Urgence de nuit : +500 à 1 000 $ sur le socle",
-  "Hors forfait : appel, habeas long, procès multi-audiences",
+  "Comparution, plea et procès : suppléments distincts lorsque l'acte n'est pas couvert par le forfait hebdomadaire. Plea ou procès, pas les deux sur la même phase.",
+  "Co-accusés (même opération) : +25 % sur le forfait de la semaine concernée",
+  "Urgence de nuit : +500 à 1 000 $ sur la semaine concernée",
+  "Mission pénale à la carte : socle GAV + palier (section mission ponctuelle), hors abonnement hebdo",
 ] as const;
 
 export const honorairesExemple = {
-  palierId: 2 as const,
-  acteIds: ["comparution", "plea"] as const satisfies readonly HonorairesActeId[],
-  label: "Exemple · Palier 2, comparution et plea",
-  detail: "Socle + palier majeur courant, comparution et plea sur le même dossier.",
+  forfaitId: "defense" as const satisfies HonorairesForfaitParticulierId,
+  acteIds: [] as const satisfies readonly HonorairesActeId[],
+  label: "Exemple · Forfait Défense",
+  detail: "9 000 $ / semaine, quatre semaines initiales, une comparution incluse par semaine.",
 } as const;
+
+/** Presets portail : modules engagement par forfait particulier. */
+export function forfaitParticulierModules(
+  id: HonorairesForfaitParticulierId,
+): Record<string, boolean> {
+  const comparution = id === "defense" || id === "integral";
+  return { comparution, plea: false, proces: false };
+}
+
+/** Presets portail : modules engagement par forfait entreprise. */
+export function forfaitEntrepriseModules(
+  id: HonorairesForfaitEntrepriseId,
+): Record<string, boolean> {
+  if (id === "portail") {
+    return {
+      dojLiaison: false,
+      clientNoSoloDoj: false,
+      designatedSpokespersons: false,
+      sectorIntelligence: false,
+      regulatoryLiaison: false,
+      crisisCell: false,
+      mediaTraining: false,
+    };
+  }
+  if (id === "accompagnement") {
+    return {
+      dojLiaison: true,
+      clientNoSoloDoj: true,
+      designatedSpokespersons: true,
+      sectorIntelligence: true,
+      regulatoryLiaison: false,
+      crisisCell: false,
+      mediaTraining: false,
+    };
+  }
+  return {
+    dojLiaison: true,
+    clientNoSoloDoj: true,
+    designatedSpokespersons: true,
+    sectorIntelligence: true,
+    regulatoryLiaison: true,
+    crisisCell: true,
+    mediaTraining: false,
+  };
+}
+
+export const honorairesWeeklyPaymentSchedule = [
+  {
+    id: "w1",
+    label: "Facturation hebdomadaire",
+    kind: "percent" as const,
+    value: 100,
+    dueRule: "weekly" as const,
+    dueWeekday: 1,
+  },
+];
+
+export function forfaitParticulierLineItems(id: HonorairesForfaitParticulierId) {
+  const row = forfaitParticulierById(id);
+  if (!row) return [];
+  return [
+    {
+      id: "forfait_hebdo",
+      label: `Forfait hebdomadaire · ${row.label}`,
+      amountUsd: row.amountPerWeek,
+    },
+  ];
+}
+
+export function forfaitEntrepriseLineItems(id: HonorairesForfaitEntrepriseId) {
+  const row = forfaitEntrepriseById(id);
+  if (!row) return [];
+  return [
+    {
+      id: "forfait_hebdo",
+      label: `Forfait hebdomadaire · ${row.label}`,
+      amountUsd: row.amountPerWeek,
+    },
+  ];
+}
+
+export function applyForfaitParticulierParams(
+  id: HonorairesForfaitParticulierId,
+): Record<string, unknown> {
+  return {
+    dureeSemaines: honorairesDureeInitialeSemaines,
+    billingCadence: "WEEKLY",
+    paymentSchedule: honorairesWeeklyPaymentSchedule,
+    lineItems: forfaitParticulierLineItems(id),
+    modules: forfaitParticulierModules(id),
+    echeancierAcomptePct: 0,
+    echeancierSoldeLabel: "chaque semaine selon échéancier",
+  };
+}
+
+export function applyForfaitEntrepriseParams(
+  id: HonorairesForfaitEntrepriseId,
+): Record<string, unknown> {
+  return {
+    dureeSemaines: honorairesDureeInitialeSemaines,
+    billingCadence: "WEEKLY",
+    paymentSchedule: honorairesWeeklyPaymentSchedule,
+    lineItems: forfaitEntrepriseLineItems(id),
+    modules: forfaitEntrepriseModules(id),
+    echeancierAcomptePct: 0,
+    echeancierSoldeLabel: "chaque semaine selon échéancier",
+  };
+}
 
 export function formatUsd(n: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -118,7 +295,7 @@ function palierAmount(palierId: number): number {
   return tier?.palierAmount ?? 0;
 }
 
-/** Total indicatif mission + actes judiciaires cabinet. */
+/** Total indicatif mission ponctuelle legacy + actes judiciaires cabinet. */
 export function sumHonorairesExample(
   palierId: number,
   acteIds: readonly HonorairesActeId[],
@@ -126,4 +303,9 @@ export function sumHonorairesExample(
   const mission = honorairesSocleGav.amount + palierAmount(palierId);
   const judiciaire = acteIds.reduce((sum, id) => sum + acteCabinetAmount(id), 0);
   return mission + judiciaire;
+}
+
+export function forfaitExempleAmountPerWeek(): number {
+  const row = forfaitParticulierById(honorairesExemple.forfaitId);
+  return row?.amountPerWeek ?? 0;
 }

@@ -30,7 +30,9 @@ Le Client reconnaît le secret professionnel de l'avocat. Les obligations de con
 
 ## 5. Durée
 
-Durée initiale : **{{dureeMois}} mois**, renouvelable par accord écrit.
+Durée initiale : **{{dureeSemaines}} semaines**, renouvelable par accord écrit.
+
+Les structures sous **forfait Portail cabinet** (mandat entreprise distinct) peuvent couvrir l'assistance continue ; le présent mandat à la certification reste facturé **à chaque CDI finalisé** sauf renvoi explicite au mandat Portail.
 
 ## 6. Facturation
 

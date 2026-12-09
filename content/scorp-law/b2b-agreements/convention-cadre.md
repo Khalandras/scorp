@@ -52,7 +52,7 @@ La présente convention n'engage les parties qu'après acceptation de la contrep
 
 ## 5. Durée
 
-Durée initiale : **{{dureeMois}} mois** à compter du **{{contractDate}}**, renouvelable par accord écrit.
+Durée initiale : **{{dureeSemaines}} semaines** à compter du **{{contractDate}}**, renouvelable par accord écrit.
 
 ## 6. Signatures
 

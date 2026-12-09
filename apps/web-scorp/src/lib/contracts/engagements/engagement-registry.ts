@@ -50,6 +50,7 @@ const packSchema = z.object({
   suggestedSectorIds: z.array(z.string()).optional(),
   defaultParams: z.record(z.string(), z.unknown()).optional(),
   modules: z.record(z.string(), z.boolean()).optional(),
+  hiddenFromCreation: z.boolean().optional(),
 });
 
 const catalogSchema = z.object({
@@ -104,6 +105,10 @@ export function listPacks(): EngagementPack[] {
   return loadEngagementCatalog().packs ?? [];
 }
 
+export function listCreationPacks(): EngagementPack[] {
+  return listPacks().filter((p) => !p.hiddenFromCreation);
+}
+
 export function getPack(packId: string): EngagementPack {
   const p = listPacks().find((x) => x.id === packId);
   if (!p) throw new Error(`Pack engagement inconnu : ${packId}`);
@@ -130,10 +135,10 @@ export function resolvePack(packId: string): {
 
 export function suggestPackForSector(sectorId: string | null | undefined): EngagementPack | null {
   if (!sectorId) return null;
-  const packs = listPacks();
+  const packs = listCreationPacks();
   const match = packs.find((p) => p.suggestedSectorIds?.includes(sectorId));
   if (match) return match;
-  return packs.find((p) => p.id === "pack_corporate_shield") ?? packs[0] ?? null;
+  return packs.find((p) => p.id === "pack_ent_portail") ?? packs[0] ?? null;
 }
 
 export function getTemplate(templateId: string): EngagementTemplate {
@@ -207,7 +212,7 @@ export function catalogForApi(): {
     services: catalog.services,
     fieldDefs: catalog.fieldDefs,
     moduleDefs: catalog.moduleDefs,
-    packs: catalog.packs ?? [],
+    packs: listCreationPacks(),
     templates: listCreationTemplates().map(mapTemplate),
   };
 }

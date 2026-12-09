@@ -13,7 +13,8 @@ export const b2bParamsInputSchema = z
     partyBRepresentativeTitle: z.string(),
     sectorLabel: z.string(),
     billingFrequencyLabel: z.string(),
-    dureeMois: z.coerce.number(),
+    dureeMois: z.coerce.number().optional(),
+    dureeSemaines: z.coerce.number().optional(),
     remisePercent: z.coerce.number(),
     remisePlafondUsd: z.coerce.number(),
     packageTotal: z.coerce.number(),
@@ -24,6 +25,14 @@ export const b2bParamsInputSchema = z
 
 export type B2bParamsInput = z.infer<typeof b2bParamsInputSchema>;
 export type B2bParams = B2bParamsInput;
+
+export function resolveB2bDureeSemaines(params: Record<string, unknown>): number {
+  const w = params.dureeSemaines;
+  if (typeof w === "number" && w >= 1) return w;
+  const m = params.dureeMois;
+  if (typeof m === "number" && m > 0) return Math.max(1, Math.round(m * 4.33));
+  return 4;
+}
 
 export function mergeB2bParams(
   defaults: Record<string, unknown>,

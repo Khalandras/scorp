@@ -95,6 +95,12 @@ function enrichClauseDisplay(clauseId: string, params: Record<string, unknown>):
   if (clauseId === "non_solicitation_clients") {
     const scope = String(params.scopeNote ?? "").trim();
     out.scopeSuffix = scope ? ` (${scope})` : "";
+    if (out.postContractWeeks == null && params.postContractMonths != null) {
+      out.postContractWeeks = Math.max(1, Math.round(Number(params.postContractMonths) * 4.33));
+    }
+    if (out.lookbackWeeks == null && params.lookbackMonths != null) {
+      out.lookbackWeeks = Math.max(1, Math.round(Number(params.lookbackMonths) * 4.33));
+    }
   }
   if (clauseId === "participation_standard" || clauseId === "participation_restaurant") {
     const pct = Number(params.personalSalesCommissionPercent);
@@ -104,9 +110,12 @@ function enrichClauseDisplay(clauseId: string, params: Record<string, unknown>):
     } else {
       out.commissionVentPersoBlock = "";
     }
-    const cap = Number(params.monthlyBonusCapAmount);
-    if (Number.isFinite(cap) && cap > 0) {
-      out.monthlyBonusCapBlock = `**Plafond mensuel.** Le total des primes et commissions versées au salarié sur un mois civil ne peut excéder **${cap.toLocaleString("fr-FR")} $**, sans préjudice des plafonds légaux.`;
+    const weeklyCap = Number(params.weeklyBonusCapAmount);
+    const monthlyCap = Number(params.monthlyBonusCapAmount);
+    if (Number.isFinite(weeklyCap) && weeklyCap > 0) {
+      out.monthlyBonusCapBlock = `**Plafond hebdomadaire.** Le total des primes et commissions versées au salarié sur une semaine de paie ne peut excéder **${weeklyCap.toLocaleString("fr-FR")} $**, sans préjudice des plafonds légaux.`;
+    } else if (Number.isFinite(monthlyCap) && monthlyCap > 0) {
+      out.monthlyBonusCapBlock = `**Plafond mensuel.** Le total des primes et commissions versées au salarié sur un mois civil ne peut excéder **${monthlyCap.toLocaleString("fr-FR")} $**, sans préjudice des plafonds légaux.`;
     } else {
       out.monthlyBonusCapBlock = "";
     }

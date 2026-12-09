@@ -36,6 +36,15 @@ describe("renderEngagementDocument", () => {
     assert.match(html, /dossier probatoire/i);
   });
 
+  it("affiche la durée en semaines", () => {
+    const params = resolveEngagementParams("penal_fee_agreement", {
+      clientLegalName: "Client Test",
+      dureeSemaines: 4,
+    });
+    const html = renderEngagementDocument("penal_fee_agreement", params);
+    assert.match(html, /4 semaines/);
+  });
+
   it("affiche un tableau d'échéances structuré", () => {
     const params = resolveEngagementParams("enterprise_mandate", {
       clientLegalName: "Test SA",

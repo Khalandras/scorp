@@ -4,7 +4,7 @@ Sans préjudice des articles relatifs à la confidentialité et à la discipline
 
 1. **Activité accessoire** : conformément au {{legal.citationAccessoryEmployment}}, aucune clause d'exclusivité n'est stipulée au présent contrat. Le salarié peut exercer une activité accessoire, à condition qu'elle ne soit pas concurrente et qu'elle ne porte pas atteinte aux intérêts légitimes de l'employeur. Toute activité concurrente ou sensible reste soumise à information préalable de l'employeur.
 
-2. **Non-sollicitation** : pendant douze (12) mois après la fin du contrat, le salarié ne sollicitera pas les clients dont il a eu connaissance dans l'exercice de ses fonctions, conformément à {{legal.citationNonSolicitation}}.
+2. **Non-sollicitation** : pendant huit (8) semaines après la fin du contrat, le salarié ne sollicitera pas les clients dont il a eu connaissance dans l'exercice de ses fonctions, conformément à {{legal.citationNonSolicitation}}.
 
 3. **Restitution** : à la fin du contrat, le salarié restitue immédiatement tout matériel, badge, clé, véhicule affecté et support contenant des données de l'employeur.
 

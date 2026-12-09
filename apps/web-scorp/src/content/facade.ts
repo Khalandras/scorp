@@ -196,7 +196,7 @@ export const facadeMentions = {
     {
       id: "honoraires",
       title: "Honoraires",
-      body: "Convention d'honoraires écrite avant toute mission. Grille indicative sur la vitrine : socle et paliers selon la gravité, suppléments pour comparution, plea et procès. Montants confirmés au premier contact.",
+      body: "Convention d'honoraires écrite avant toute mission. Forfaits hebdomadaires particuliers et entreprises sur la vitrine, suppléments pour actes judiciaires hors forfait. Montants confirmés au premier contact.",
     },
     {
       id: "registres",

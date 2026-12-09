@@ -5,6 +5,7 @@ import { b2bAgreementsContentRoot } from "@/lib/contracts/b2b/b2b-agreement-path
 import {
   b2bParamsInputSchema,
   mergeB2bParams,
+  resolveB2bDureeSemaines,
   type B2bParams,
 } from "@/lib/contracts/b2b/b2b-params-base";
 import { interpolateEngagementTemplate } from "@/lib/contracts/engagements/engagement-interpolate";
@@ -86,7 +87,10 @@ export function b2bTemplateVars(params: B2bParams): { vars: Record<string, strin
     partyBRepresentativeTitle: String(params.partyBRepresentativeTitle),
     sectorLabel: String(params.sectorLabel),
     billingFrequencyLabel: String(params.billingFrequencyLabel),
-    dureeMois: String(params.dureeMois),
+    dureeSemaines: String(
+      resolveB2bDureeSemaines(params as unknown as Record<string, unknown>),
+    ),
+    dureeMois: String((params as Record<string, unknown>).dureeMois ?? ""),
     remisePercent: String(params.remisePercent),
     remisePlafondUsd: String(params.remisePlafondUsd),
     packageTotal: String(params.packageTotal),

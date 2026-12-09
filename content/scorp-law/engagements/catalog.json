@@ -6,7 +6,7 @@
       "id": "mandat_strategique",
       "label": "Mandat stratégique entreprise",
       "pole": "conseil",
-      "amountHintUsd": [80000, 200000]
+      "amountHintUsd": [8000, 70000]
     },
     {
       "id": "cellule_crise",
@@ -18,13 +18,13 @@
       "id": "mission_penale",
       "label": "Mission défense pénale",
       "pole": "penal",
-      "amountHintUsd": [3500, 31500]
+      "amountHintUsd": [3500, 20000]
     },
     {
       "id": "retainer_conseil",
       "label": "Retainer conseil",
       "pole": "conseil",
-      "amountHintUsd": [3000, 15000]
+      "amountHintUsd": [3500, 25000]
     },
     {
       "id": "nda",
@@ -68,7 +68,8 @@
     "heuresInclusesCellule": { "type": "number", "label": "Heures incluses cellule" },
     "echeancierAcomptePct": { "type": "percent", "label": "Acompte à la signature (%)" },
     "echeancierSoldeLabel": { "type": "text", "label": "Libellé solde" },
-    "dureeMois": { "type": "number", "label": "Durée initiale (mois)" },
+    "dureeMois": { "type": "number", "label": "Durée initiale (mois, legacy)" },
+    "dureeSemaines": { "type": "number", "label": "Durée initiale (semaines)" },
     "confidentialiteSurvieAnnees": { "type": "number", "label": "Survie confidentialité (ans)" },
     "missionObject": {
       "type": "textarea",
@@ -195,7 +196,190 @@
   },
   "packs": [
     {
+      "id": "pack_part_acces",
+      "title": "Accès dossier",
+      "description": "Conseil et suivi sans comparution incluse. 3 500 $ / semaine.",
+      "templateId": "penal_fee_agreement",
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Conseil, orientation et suivi dossier sans comparution incluse.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Accès dossier", "amountUsd": 3500 }
+        ]
+      },
+      "modules": { "comparution": false, "plea": false, "proces": false }
+    },
+    {
+      "id": "pack_part_defense",
+      "title": "Défense",
+      "description": "Coordination DOJ et une comparution par semaine. 9 000 $ / semaine.",
+      "templateId": "penal_fee_agreement",
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Défense pénale avec coordination DOJ et comparution hebdomadaire incluse.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Défense", "amountUsd": 9000 }
+        ]
+      },
+      "modules": { "comparution": true, "plea": false, "proces": false }
+    },
+    {
+      "id": "pack_part_integral",
+      "title": "Intégral",
+      "description": "Stratégie complète et priorité associé. 20 000 $ / semaine.",
+      "templateId": "penal_fee_agreement",
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Défense intégrale, stratégie complète et volume tribunal raisonnable.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Intégral", "amountUsd": 20000 }
+        ]
+      },
+      "modules": { "comparution": true, "plea": false, "proces": false }
+    },
+    {
+      "id": "pack_ent_portail",
+      "title": "Portail cabinet",
+      "description": "Outils contrats, brouillons CDI et hotline conseil. 8 000 $ / semaine.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["retail", "restaurant", "garage", "services"],
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Accès portail contrats, modèles CDI et conventions, hotline conseil plafonnée.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Portail cabinet", "amountUsd": 8000 }
+        ]
+      },
+      "modules": {
+        "dojLiaison": false,
+        "clientNoSoloDoj": false,
+        "designatedSpokespersons": false,
+        "sectorIntelligence": false
+      }
+    },
+    {
+      "id": "pack_ent_accompagnement",
+      "title": "Accompagnement",
+      "description": "Revue montages, veille affaires et interface DOJ. 25 000 $ / semaine.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["holding", "real_estate", "auto_concession", "services"],
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Revue contrats et montages, veille affaires, interface DOJ selon besoin.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Accompagnement", "amountUsd": 25000 }
+        ]
+      },
+      "modules": {
+        "dojLiaison": true,
+        "clientNoSoloDoj": true,
+        "designatedSpokespersons": true,
+        "sectorIntelligence": true
+      }
+    },
+    {
+      "id": "pack_ent_partenariat",
+      "title": "Partenariat stratégique",
+      "description": "Représentation prioritaire et associé référent. 70 000 $ / semaine.",
+      "templateId": "enterprise_mandate",
+      "suggestedSectorIds": ["holding", "real_estate", "justice_mairie"],
+      "defaultParams": {
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "missionObject": "Représentation juridique prioritaire, associé référent et cellule crise selon mandat.",
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Partenariat stratégique", "amountUsd": 70000 }
+        ]
+      },
+      "modules": {
+        "dojLiaison": true,
+        "clientNoSoloDoj": true,
+        "designatedSpokespersons": true,
+        "sectorIntelligence": true,
+        "regulatoryLiaison": true,
+        "crisisCell": true
+      }
+    },
+    {
       "id": "pack_corporate_shield",
+      "hiddenFromCreation": true,
       "title": "Bouclier Corporate",
       "description": "Représentation, exclusivité autorités et interlocuteurs habilités.",
       "templateId": "enterprise_mandate",
@@ -209,6 +393,7 @@
     },
     {
       "id": "pack_crisis_247",
+      "hiddenFromCreation": true,
       "title": "Cellule de Crise 24/7",
       "description": "Intervention d'urgence, media training et liaison Parquet.",
       "templateId": "enterprise_mandate",
@@ -227,6 +412,7 @@
     },
     {
       "id": "pack_investigation_dossier",
+      "hiddenFromCreation": true,
       "title": "Enquête et Montage Dossier",
       "description": "Mandat d'enquête privée et dossier probatoire indexé.",
       "templateId": "investigation_mandate",
@@ -243,6 +429,7 @@
     },
     {
       "id": "pack_strategic_barter",
+      "hiddenFromCreation": true,
       "title": "Alliance et Rétribution Nature",
       "description": "Partenariat privilégié avec compensation croisée.",
       "templateId": "enterprise_mandate",
@@ -317,7 +504,7 @@
         {
           "label": "Conditions",
           "fields": [
-            "dureeMois",
+            "dureeSemaines",
             "amountDepassementHoraire",
             "confidentialiteSurvieAnnees"
           ]
@@ -331,16 +518,25 @@
         "cabinetRepresentativeTitle": "Maître · Associé",
         "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
         "matterRef": "",
-        "echeancierAcomptePct": 50,
-        "echeancierSoldeLabel": "à J+30 suivant la signature",
-        "billingCadence": "ONE_TIME",
-        "paymentSchedule": [],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
         "inKindBenefits": [],
-        "dureeMois": 12,
+        "dureeSemaines": 4,
         "amountDepassementHoraire": 1500,
         "confidentialiteSurvieAnnees": 10,
         "lineItems": [
-          { "id": "forfait", "label": "Forfait mandat", "amountUsd": 80000 }
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Portail cabinet", "amountUsd": 8000 }
         ],
         "modules": {
           "mediaTraining": false,
@@ -524,8 +720,12 @@
           "fields": ["palierId", "lineItems", "modules"]
         },
         {
+          "label": "Échéancier",
+          "fields": ["billingCadence", "paymentSchedule", "echeancierAcomptePct", "echeancierSoldeLabel"]
+        },
+        {
           "label": "Conditions",
-          "fields": ["echeancierAcomptePct", "echeancierSoldeLabel", "confidentialiteSurvieAnnees"]
+          "fields": ["dureeSemaines", "confidentialiteSurvieAnnees"]
         }
       ],
       "defaultParams": {
@@ -534,12 +734,23 @@
         "clientRepresentativeTitle": "Client",
         "missionObject": "Défense pénale selon chefs retenus et convention annexée.",
         "palierId": 2,
-        "echeancierAcomptePct": 100,
-        "echeancierSoldeLabel": "à la signature",
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
         "confidentialiteSurvieAnnees": 10,
         "lineItems": [
-          { "id": "socle_gav", "label": "Socle garde à vue", "amountUsd": 1500 },
-          { "id": "palier", "label": "Palier mission", "amountUsd": 6000 }
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Défense", "amountUsd": 9000 }
         ],
         "modules": { "comparution": true, "plea": false, "proces": false }
       }
@@ -567,11 +778,15 @@
         },
         {
           "label": "Honoraires",
-          "fields": ["retainerMensuelUsd", "heuresInclusesMois", "amountDepassementHoraire"]
+          "fields": ["lineItems", "amountDepassementHoraire"]
+        },
+        {
+          "label": "Échéancier",
+          "fields": ["billingCadence", "paymentSchedule", "echeancierSoldeLabel"]
         },
         {
           "label": "Conditions",
-          "fields": ["dureeMois", "echeancierSoldeLabel", "confidentialiteSurvieAnnees"]
+          "fields": ["dureeSemaines", "confidentialiteSurvieAnnees"]
         }
       ],
       "defaultParams": {
@@ -579,13 +794,24 @@
         "clientRepresentativeName": "",
         "clientRepresentativeTitle": "Représentant habilité",
         "missionObject": "Conseil juridique récurrent et accès prioritaire au cabinet.",
-        "retainerMensuelUsd": 5000,
-        "heuresInclusesMois": 8,
         "amountDepassementHoraire": 1500,
-        "dureeMois": 6,
-        "echeancierSoldeLabel": "facturation mensuelle d'avance",
+        "dureeSemaines": 4,
+        "billingCadence": "WEEKLY",
+        "paymentSchedule": [
+          {
+            "id": "w1",
+            "label": "Facturation hebdomadaire",
+            "kind": "percent",
+            "value": 100,
+            "dueRule": "weekly",
+            "dueWeekday": 1
+          }
+        ],
+        "echeancierSoldeLabel": "chaque semaine selon échéancier",
         "confidentialiteSurvieAnnees": 5,
-        "lineItems": [],
+        "lineItems": [
+          { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Conseil", "amountUsd": 5000 }
+        ],
         "modules": {}
       }
     },
@@ -778,7 +1004,7 @@
           "fields": [
             "echeancierAcomptePct",
             "echeancierSoldeLabel",
-            "dureeMois",
+            "dureeSemaines",
             "confidentialiteSurvieAnnees"
           ]
         }
@@ -791,7 +1017,7 @@
         "cabinetRepresentativeTitle": "Maître · Associé",
         "echeancierAcomptePct": 50,
         "echeancierSoldeLabel": "à la certification de chaque CDI",
-        "dureeMois": 12,
+        "dureeSemaines": 4,
         "confidentialiteSurvieAnnees": 10,
         "remiseUsd": 0,
         "lineItems": [

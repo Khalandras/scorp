@@ -113,7 +113,13 @@ export function B2bAgreementFormBuilder({
   const [payerOrgId, setPayerOrgId] = useState(initial?.payerOrgId ?? authorOrgId);
   const [sectorId, setSectorId] = useState(initial?.sectorId ?? defaultSector);
   const [remisePercent, setRemisePercent] = useState(Number(initial?.params?.remisePercent ?? 0));
-  const [dureeMois, setDureeMois] = useState(Number(initial?.params?.dureeMois ?? 12));
+  const [dureeSemaines, setDureeSemaines] = useState(() => {
+    const w = initial?.params?.dureeSemaines;
+    if (typeof w === "number" && w >= 1) return w;
+    const m = initial?.params?.dureeMois;
+    if (typeof m === "number" && m > 0) return Math.max(1, Math.round(m * 4.33));
+    return 4;
+  });
   const [contractDate, setContractDate] = useState(String(initial?.params?.contractDate ?? ""));
   const [selected, setSelected] = useState<SelectedOfferingLine[]>(initial?.selectedOfferings ?? []);
   const [adHocDraft, setAdHocDraft] = useState({
@@ -288,7 +294,7 @@ export function B2bAgreementFormBuilder({
       params: {
         contractDate: contractDate || new Date().toISOString().slice(0, 10),
         remisePercent,
-        dureeMois,
+        dureeSemaines,
         modules: { remises: remisePercent > 0 },
       },
       selectedOfferings: selected,
@@ -760,12 +766,14 @@ export function B2bAgreementFormBuilder({
             />
           </label>
           <label className="text-xs text-[var(--scorp-muted)]">
-            Durée (mois)
+            Durée (semaines)
             <input
               type="number"
               className="scorp-field mt-1 w-full text-sm"
-              value={dureeMois}
-              onChange={(e) => setDureeMois(Number(e.target.value))}
+              min={1}
+              max={52}
+              value={dureeSemaines}
+              onChange={(e) => setDureeSemaines(Number(e.target.value))}
               disabled={!editable}
             />
           </label>

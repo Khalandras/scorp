@@ -3,15 +3,27 @@
   "fieldDefs": {
     "postContractMonths": {
       "type": "number",
-      "label": "Durée après rupture (mois)",
+      "label": "Durée après rupture (mois, legacy)",
       "min": 1,
       "max": 36
     },
     "lookbackMonths": {
       "type": "number",
-      "label": "Fenêtre clients identifiés (mois)",
+      "label": "Fenêtre clients identifiés (mois, legacy)",
       "min": 1,
       "max": 36
+    },
+    "postContractWeeks": {
+      "type": "number",
+      "label": "Durée après rupture (semaines)",
+      "min": 1,
+      "max": 52
+    },
+    "lookbackWeeks": {
+      "type": "number",
+      "label": "Fenêtre clients identifiés (semaines)",
+      "min": 1,
+      "max": 52
     },
     "scopeNote": {
       "type": "text",
@@ -70,7 +82,14 @@
     },
     "monthlyBonusCapAmount": {
       "type": "number",
-      "label": "Plafond mensuel primes ($)",
+      "label": "Plafond mensuel primes ($, legacy)",
+      "hint": "Optionnel",
+      "min": 0,
+      "max": 99999999
+    },
+    "weeklyBonusCapAmount": {
+      "type": "number",
+      "label": "Plafond hebdomadaire primes ($)",
       "hint": "Optionnel",
       "min": 0,
       "max": 99999999
@@ -119,13 +138,13 @@
       "requiredFields": []
     },
     "non_solicitation_clients": {
-      "fields": ["postContractMonths", "lookbackMonths", "scopeNote"],
+      "fields": ["postContractWeeks", "lookbackWeeks", "scopeNote"],
       "defaults": {
-        "postContractMonths": 12,
-        "lookbackMonths": 12,
+        "postContractWeeks": 8,
+        "lookbackWeeks": 8,
         "scopeNote": ""
       },
-      "requiredFields": ["postContractMonths", "lookbackMonths"]
+      "requiredFields": ["postContractWeeks", "lookbackWeeks"]
     },
     "participation_standard": {
       "fields": [
@@ -134,11 +153,12 @@
         "paymentDelayDays",
         "personalSalesCommissionPercent",
         "personalSalesCommissionBasis",
-        "monthlyBonusCapAmount"
+        "monthlyBonusCapAmount",
+        "weeklyBonusCapAmount"
       ],
       "defaults": {
         "bonusCapPercent": 40,
-        "periodLabel": "l'exercice civil ou la période fixée par l'employeur",
+        "periodLabel": "la semaine civile de paie ou la période fixée par l'employeur",
         "paymentDelayDays": 30
       },
       "requiredFields": ["bonusCapPercent", "periodLabel", "paymentDelayDays"]
@@ -150,11 +170,12 @@
         "paymentDelayDays",
         "personalSalesCommissionPercent",
         "personalSalesCommissionBasis",
-        "monthlyBonusCapAmount"
+        "monthlyBonusCapAmount",
+        "weeklyBonusCapAmount"
       ],
       "defaults": {
         "bonusCapPercent": 40,
-        "periodLabel": "la période comptable interne",
+        "periodLabel": "la semaine comptable interne",
         "paymentDelayDays": 7
       },
       "requiredFields": ["bonusCapPercent", "periodLabel", "paymentDelayDays"]

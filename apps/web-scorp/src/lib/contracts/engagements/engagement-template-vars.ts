@@ -9,6 +9,7 @@ import {
   inKindDeductedTotal,
   netFinancialTotalFromParams,
   packageTotalFromParams,
+  resolveEngagementDureeSemaines,
 } from "@/lib/contracts/engagements/engagement-params-base";
 
 export function engagementTemplateVars(
@@ -63,6 +64,7 @@ export function engagementTemplateVars(
     inKindCompensationBlock,
     billingCadenceLabel: billingCadenceLabelFr(billingCadence),
     confidentialiteSurvieAnnees: String(params.confidentialiteSurvieAnnees ?? 10),
+    dureeSemaines: String(resolveEngagementDureeSemaines(params)),
     dureeMois: String(params.dureeMois ?? 12),
     echeancierAcomptePct: String(params.echeancierAcomptePct ?? 50),
     echeancierSoldeLabel: String(params.echeancierSoldeLabel ?? ""),

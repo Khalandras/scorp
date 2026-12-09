@@ -10,7 +10,8 @@
     "partyBRepresentativeTitle": { "type": "text", "label": "Qualité signataire B" },
     "sectorLabel": { "type": "text", "label": "Secteur d'activité" },
     "billingFrequencyLabel": { "type": "text", "label": "Périodicité de facturation" },
-    "dureeMois": { "type": "number", "label": "Durée initiale (mois)" },
+    "dureeMois": { "type": "number", "label": "Durée initiale (mois, legacy)" },
+    "dureeSemaines": { "type": "number", "label": "Durée initiale (semaines)" },
     "remisePercent": { "type": "percent", "label": "Remise (%)" },
     "remisePlafondUsd": { "type": "usd", "label": "Plafond remise (USD)" },
     "packageTotal": { "type": "usd", "label": "Total convenu" },
@@ -44,7 +45,7 @@
             "contractDate",
             "sectorLabel",
             "billingFrequencyLabel",
-            "dureeMois",
+            "dureeSemaines",
             "remisePercent",
             "remisePlafondUsd"
           ]
@@ -60,7 +61,7 @@
         "partyBRepresentativeTitle": "Représentant habilité",
         "sectorLabel": "",
         "billingFrequencyLabel": "hebdomadaire",
-        "dureeMois": 12,
+        "dureeSemaines": 4,
         "remisePercent": 0,
         "remisePlafondUsd": 0,
         "packageTotal": 0,

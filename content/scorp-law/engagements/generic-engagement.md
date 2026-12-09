@@ -133,7 +133,7 @@ Aucune compensation en nature n'est convenue aux présentes.
 
 ## 5. Durée
 
-Durée initiale : **{{dureeMois}} mois**, sauf résiliation ou renouvellement convenu par écrit.
+Durée initiale : **{{dureeSemaines}} semaines**, sauf résiliation ou renouvellement convenu par écrit.
 
 ## 6. Droit applicable
 
