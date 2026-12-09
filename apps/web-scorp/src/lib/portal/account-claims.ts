@@ -1,9 +1,11 @@
-import { assignEmployerOwner } from "@/lib/portal/assign-employer-owner";
+import { upsertOrganizationMemberInTx } from "@/lib/org/membership-service";
+import { promoteClientIfNeeded } from "@/lib/portal/promote-client";
 import {
   AccountClaimKind,
   AccountClaimStatus,
   MatterStatus,
-  ProfileStatus,
+  OrgRole,
+  OrganizationMemberStatus,
   RequestStatus,
   SiteRole,
   scorpDb,
@@ -27,21 +29,6 @@ function maskOrgName(name: string): string {
 
 function namesMatch(a: string, b: string): boolean {
   return normalizeCivilName(a).toLowerCase() === normalizeCivilName(b).toLowerCase();
-}
-
-async function promoteClientIfNeeded(userId: string) {
-  const user = await scorpDb.user.findUnique({ where: { id: userId } });
-  if (!user) return;
-  if (user.siteRole === SiteRole.VISITOR) {
-    await scorpDb.user.update({
-      where: { id: userId },
-      data: { siteRole: SiteRole.CLIENT },
-    });
-  }
-  await scorpDb.userProfile.updateMany({
-    where: { userId },
-    data: { profileStatus: ProfileStatus.ACTIVE },
-  });
 }
 
 async function linkClientRecordToUser(clientRecordId: string, userId: string) {
@@ -183,19 +170,26 @@ export async function createAccountClaim(input: {
   clientRecordId?: string;
   employerOrgId?: string;
   claimedRoleLabel?: string;
+  requestedOrgRole?: OrgRole;
   identityNote: string;
 }) {
   const targetId = input.kind === AccountClaimKind.CLIENT_RECORD ? input.clientRecordId : input.employerOrgId;
   if (!targetId) return { error: "invalid_target" as const };
 
+  let requestedOrgRole: OrgRole | null = null;
   if (input.kind === AccountClaimKind.EMPLOYER_ORG && input.employerOrgId) {
     const org = await scorpDb.employerOrganization.findUnique({
       where: { id: input.employerOrgId },
       select: { ownerUserId: true, status: true },
     });
     if (!org || org.status !== "ACTIVE") return { error: "invalid_target" as const };
-    if (org.ownerUserId && org.ownerUserId !== input.requesterUserId) {
-      return { error: "target_owned" as const };
+    requestedOrgRole = input.requestedOrgRole ?? OrgRole.CEO;
+    const allowedRoles = new Set<OrgRole>([OrgRole.CEO, OrgRole.CO_OWNER, OrgRole.MANAGER]);
+    if (!allowedRoles.has(requestedOrgRole)) {
+      return { error: "invalid_role" as const };
+    }
+    if (requestedOrgRole === OrgRole.CEO && org.ownerUserId && org.ownerUserId !== input.requesterUserId) {
+      return { error: "ceo_slot_taken" as const };
     }
   }
 
@@ -223,6 +217,7 @@ export async function createAccountClaim(input: {
       clientRecordId: input.kind === AccountClaimKind.CLIENT_RECORD ? targetId : null,
       employerOrgId: input.kind === AccountClaimKind.EMPLOYER_ORG ? targetId : null,
       claimedRoleLabel: input.claimedRoleLabel?.trim() || null,
+      requestedOrgRole: input.kind === AccountClaimKind.EMPLOYER_ORG ? requestedOrgRole : null,
       identityNote: input.identityNote.trim(),
       status: autoApproved ? AccountClaimStatus.APPROVED : AccountClaimStatus.PENDING,
       autoApproved,
@@ -233,17 +228,6 @@ export async function createAccountClaim(input: {
   if (autoApproved && input.kind === AccountClaimKind.CLIENT_RECORD) {
     await linkClientRecordToUser(targetId, input.requesterUserId);
     return { claim, autoApproved: true, nextPath: "/portal/matters" };
-  }
-
-  if (input.kind === AccountClaimKind.EMPLOYER_ORG) {
-    const org = await scorpDb.employerOrganization.findUnique({
-      where: { id: targetId },
-      select: { ownerUserId: true },
-    });
-    if (org?.ownerUserId && org.ownerUserId !== input.requesterUserId) {
-      await scorpDb.accountClaimRequest.delete({ where: { id: claim.id } }).catch(() => null);
-      return { error: "target_owned" as const };
-    }
   }
 
   return { claim, autoApproved: false, nextPath: "/onboarding" };
@@ -259,6 +243,14 @@ export async function approveAccountClaimRequest(
     return { error: "not_pending" as const };
   }
 
+  const reviewer = await scorpDb.user.findUnique({ where: { id: reviewerUserId } });
+  if (!reviewer) return { error: "forbidden" as const };
+
+  const { canApproveAccountClaim } = await import("@/lib/portal/claim-review-access");
+  if (!(await canApproveAccountClaim(reviewer, req))) {
+    return { error: "forbidden" as const };
+  }
+
   const now = new Date();
   if (req.kind === AccountClaimKind.CLIENT_RECORD && req.clientRecordId) {
     const linked = await linkClientRecordToUser(req.clientRecordId, req.requesterUserId);
@@ -270,11 +262,21 @@ export async function approveAccountClaimRequest(
       select: { id: true, clientRecordId: true, ownerUserId: true, status: true },
     });
     if (!org || org.status !== "ACTIVE") return { error: "org_invalid" as const };
-    if (org.ownerUserId && org.ownerUserId !== req.requesterUserId) {
-      return { error: "owner_taken" as const };
+    const requestedRole = req.requestedOrgRole ?? OrgRole.CEO;
+    if (requestedRole === OrgRole.CEO && org.ownerUserId && org.ownerUserId !== req.requesterUserId) {
+      return { error: "ceo_slot_taken" as const };
     }
     await scorpDb.$transaction(async (tx) => {
-      await assignEmployerOwner(tx, org.id, req.requesterUserId, org.clientRecordId);
+      const memberResult = await upsertOrganizationMemberInTx(tx, {
+        organizationId: org.id,
+        userId: req.requesterUserId,
+        orgRole: requestedRole,
+        status: OrganizationMemberStatus.ACTIVE,
+        actorUserId: reviewerUserId,
+        transferPatron: requestedRole === OrgRole.CEO,
+        reassignContractOwnership: false,
+      });
+      if (memberResult.error) throw new Error(memberResult.error);
       await promoteClientIfNeeded(req.requesterUserId);
     });
   }
@@ -294,7 +296,7 @@ export async function approveAccountClaimRequest(
       actorId: reviewerUserId,
       targetUserId: req.requesterUserId,
       action: "account_claim_approved",
-      payload: { claimId },
+      payload: { claimId, requestedOrgRole: req.requestedOrgRole },
     },
   });
 
@@ -309,6 +311,12 @@ export async function rejectAccountClaimRequest(
   const req = await scorpDb.accountClaimRequest.findUnique({ where: { id: claimId } });
   if (!req || req.status !== AccountClaimStatus.PENDING) {
     return { error: "not_pending" as const };
+  }
+  const reviewer = await scorpDb.user.findUnique({ where: { id: reviewerUserId } });
+  if (!reviewer) return { error: "forbidden" as const };
+  const { canApproveAccountClaim } = await import("@/lib/portal/claim-review-access");
+  if (!(await canApproveAccountClaim(reviewer, req))) {
+    return { error: "forbidden" as const };
   }
   await scorpDb.accountClaimRequest.update({
     where: { id: claimId },
@@ -340,6 +348,33 @@ export async function listAccountClaimsForUser(userId: string) {
 
 export async function countPendingAccountClaims(): Promise<number> {
   return scorpDb.accountClaimRequest.count({ where: { status: AccountClaimStatus.PENDING } });
+}
+
+export async function listPendingEmployerClaimsForOrg(orgId: string) {
+  return scorpDb.accountClaimRequest.findMany({
+    where: {
+      status: AccountClaimStatus.PENDING,
+      kind: AccountClaimKind.EMPLOYER_ORG,
+      employerOrgId: orgId,
+      requestedOrgRole: { in: [OrgRole.CO_OWNER, OrgRole.MANAGER] },
+    },
+    orderBy: { createdAt: "asc" },
+    include: {
+      requester: { include: { profile: true } },
+    },
+  });
+}
+
+export async function countPendingEmployerClaimsForOrgs(orgIds: string[]): Promise<number> {
+  if (orgIds.length === 0) return 0;
+  return scorpDb.accountClaimRequest.count({
+    where: {
+      status: AccountClaimStatus.PENDING,
+      kind: AccountClaimKind.EMPLOYER_ORG,
+      employerOrgId: { in: orgIds },
+      requestedOrgRole: { in: [OrgRole.CO_OWNER, OrgRole.MANAGER] },
+    },
+  });
 }
 
 export { RequestStatus };

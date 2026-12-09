@@ -682,6 +682,7 @@ exports.Prisma.AccountClaimRequestScalarFieldEnum = {
   clientRecordId: 'clientRecordId',
   employerOrgId: 'employerOrgId',
   claimedRoleLabel: 'claimedRoleLabel',
+  requestedOrgRole: 'requestedOrgRole',
   identityNote: 'identityNote',
   auditSearchHint: 'auditSearchHint',
   autoApproved: 'autoApproved',

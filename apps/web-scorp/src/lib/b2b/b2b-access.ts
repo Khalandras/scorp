@@ -1,5 +1,7 @@
 import { canCreateContractOnOrg } from "@/lib/contracts/org-access";
 import { isContractsStaff } from "@/lib/contracts/access";
+import type { ClientOrgContext } from "@/lib/org/client-org-context";
+import { memberHasB2bLeadership } from "@/lib/org/org-leadership";
 import type { EmployerOrganizationStatus, InterOrgAgreement, User } from "@khalandras/db-scorp";
 
 type OrgRef = {
@@ -9,17 +11,28 @@ type OrgRef = {
   status: EmployerOrganizationStatus;
 };
 
+function leadershipOnOrg(
+  user: Pick<User, "id">,
+  org: OrgRef,
+  ctx?: ClientOrgContext,
+): boolean {
+  if (org.ownerUserId === user.id) return true;
+  if (ctx) return memberHasB2bLeadership(ctx, org.id);
+  return false;
+}
+
 export function canViewInterOrgAgreement(
   user: Pick<User, "id" | "siteRole">,
   agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
   authorOrg: OrgRef,
   counterpartyOrg: OrgRef,
+  ctx?: ClientOrgContext,
 ): boolean {
   if (isContractsStaff(user)) return true;
-  if (canCreateContractOnOrg(user, authorOrg)) return true;
-  if (canCreateContractOnOrg(user, counterpartyOrg)) return true;
-  if (authorOrg.id === agreement.authorOrgId && authorOrg.ownerUserId === user.id) return true;
-  if (counterpartyOrg.id === agreement.counterpartyOrgId && counterpartyOrg.ownerUserId === user.id)
+  if (canCreateContractOnOrg(user, authorOrg, ctx)) return true;
+  if (canCreateContractOnOrg(user, counterpartyOrg, ctx)) return true;
+  if (authorOrg.id === agreement.authorOrgId && leadershipOnOrg(user, authorOrg, ctx)) return true;
+  if (counterpartyOrg.id === agreement.counterpartyOrgId && leadershipOnOrg(user, counterpartyOrg, ctx))
     return true;
   return false;
 }
@@ -27,20 +40,31 @@ export function canViewInterOrgAgreement(
 export function canEditInterOrgDraft(
   user: Pick<User, "id" | "siteRole">,
   authorOrg: OrgRef,
+  ctx?: ClientOrgContext,
 ): boolean {
-  return canCreateContractOnOrg(user, authorOrg as OrgRef & { status: "ACTIVE" });
+  return canCreateContractOnOrg(user, authorOrg as OrgRef & { status: "ACTIVE" }, ctx);
 }
 
 export function canActAsCounterparty(
   user: Pick<User, "id" | "siteRole">,
   counterpartyOrg: OrgRef,
+  ctx?: ClientOrgContext,
 ): boolean {
   if (isContractsStaff(user)) return true;
-  if (counterpartyOrg.ownerUserId === user.id) return true;
+  if (leadershipOnOrg(user, counterpartyOrg, ctx)) return true;
   if (!counterpartyOrg.ownerUserId && counterpartyOrg.createdByUserId === user.id) return true;
   return false;
 }
 
 export function counterpartyCanAccept(org: Pick<OrgRef, "ownerUserId">): boolean {
   return Boolean(org.ownerUserId);
+}
+
+export function counterpartyUserCanAccept(
+  user: Pick<User, "id">,
+  org: OrgRef,
+  ctx?: ClientOrgContext,
+): boolean {
+  if (!org.ownerUserId) return false;
+  return leadershipOnOrg(user, org, ctx);
 }

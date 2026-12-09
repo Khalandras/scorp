@@ -1162,9 +1162,10 @@ model AccountClaimRequest {
   employerOrg   EmployerOrganization? @relation(fields: [employerOrgId], references: [id], onDelete: SetNull)
 
   claimedRoleLabel String?
-  identityNote     String  @db.Text
+  requestedOrgRole OrgRole?
+  identityNote     String   @db.Text
   auditSearchHint  String?
-  autoApproved     Boolean @default(false)
+  autoApproved     Boolean  @default(false)
 
   reviewedByUserId String?
   reviewedBy       User?   @relation("AccountClaimReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)

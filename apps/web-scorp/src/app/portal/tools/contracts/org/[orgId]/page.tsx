@@ -14,12 +14,15 @@ import { canViewOrgContractDossier } from "@/lib/contracts/org-contract-dossier-
 import { canEditEngagement, canGenerateEngagements } from "@/lib/engagements/engagement-access";
 import { MatterListRow } from "@/components/portal/matters/MatterListRow";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
-import { loadClientOrgContext } from "@/lib/org/client-org-context";
+import { loadClientOrgContext, membershipForOrg } from "@/lib/org/client-org-context";
+import { hasOrgGrant } from "@/lib/org/grants";
 import { loadCompensationPoliciesFile } from "@/lib/contracts/content-loader";
 import { listSectors } from "@/lib/contracts/grille";
 import { hasMinRole } from "@/lib/session";
 import { facadePortal, facadePortalContracts } from "@/content/facade";
 import { OrgB2bPartnersPanel } from "@/components/portal/b2b/OrgB2bPartnersPanel";
+import { canEditEmployerOrg } from "@/lib/contracts/org-access";
+import { canManageOrgMembersForOrg } from "@/lib/org/org-leadership";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 
 export default async function OrgContractDossierPage({
@@ -40,19 +43,13 @@ export default async function OrgContractDossierPage({
 
   const staff = isContractsStaff(user);
   const canGenerateMandats = canGenerateEngagements(user);
-  const portalUsers = staff
-    ? (
-        await scorpDb.user.findMany({
-          where: { siteRole: SiteRole.CLIENT, isBanned: false },
-          include: { profile: true },
-          take: 150,
-          orderBy: { profile: { displayName: "asc" } },
-        })
-      ).map((u) => ({
-        id: u.id,
-        label: u.profile?.displayName ?? u.discordUsername,
-      }))
-    : [];
+  const membership = membershipForOrg(ctx, orgId);
+  const editableOrg = canEditEmployerOrg(user, org, ctx);
+  const showGovernance = staff || canManageOrgMembersForOrg(ctx, orgId);
+  const canWriteContracts =
+    staff || (membership && hasOrgGrant(membership.grants, "contracts:write_org"));
+  const canFinalizeContracts =
+    staff || (membership && hasOrgGrant(membership.grants, "contracts:finalize_org"));
 
   const [contracts, engagements, b2bAgreements, matterWhere] = await Promise.all([
     scorpDb.employmentContract.findMany({
@@ -113,8 +110,10 @@ export default async function OrgContractDossierPage({
 
   const actions = (
     <>
-      <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
-      {canGenerateMandats ? (
+      {canWriteContracts ? (
+        <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
+      ) : null}
+      {canGenerateMandats && canFinalizeContracts ? (
         <Link
           href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}&template=enterprise_mandate`}
           className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
@@ -122,12 +121,14 @@ export default async function OrgContractDossierPage({
           + Mandat S·CORP
         </Link>
       ) : null}
-      <Link
-        href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(orgId)}`}
-        className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-[var(--scorp-gold)] hover:border-[var(--scorp-gold)]"
-      >
-        {facadePortalContracts.dossierInterOrgContract}
-      </Link>
+      {canFinalizeContracts ? (
+        <Link
+          href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(orgId)}`}
+          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-[var(--scorp-gold)] hover:border-[var(--scorp-gold)]"
+        >
+          {facadePortalContracts.dossierInterOrgContract}
+        </Link>
+      ) : null}
       {staff ? (
         <Link
           href={`/portal/matters/new?mode=standard&organizationId=${encodeURIComponent(orgId)}&title=${encodeURIComponent(`Affaire · ${org.displayName}`)}`}
@@ -183,12 +184,14 @@ export default async function OrgContractDossierPage({
           ))}
         </ul>
       )}
-      <Link
-        href={`/portal/tools/contracts?tab=unassigned`}
-        className="text-xs text-[var(--scorp-gold)] underline"
-      >
-        Nouveau mandat
-      </Link>
+      {canFinalizeContracts ? (
+        <Link
+          href={`/portal/tools/contracts?tab=unassigned`}
+          className="text-xs text-[var(--scorp-gold)] underline"
+        >
+          Nouveau mandat
+        </Link>
+      ) : null}
     </div>
   );
 
@@ -228,7 +231,8 @@ export default async function OrgContractDossierPage({
           org={org}
           user={user}
           staff={staff}
-          portalUsers={portalUsers}
+          editable={editableOrg}
+          showGovernance={showGovernance}
           canDeleteOrg={hasMinRole(user.siteRole, SiteRole.MANAGER)}
           sectors={sectors}
           defaultPolicyBySector={defaultPolicyBySector}

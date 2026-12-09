@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { rejectAccountClaimRequest } from "@/lib/portal/account-claims";
-import { canReviewAccountClaims } from "@/lib/portal/claim-review-access";
 import { scorpDb } from "@khalandras/db-scorp";
 import { z } from "zod";
 
@@ -15,8 +14,8 @@ export async function POST(request: Request, ctx: RouteCtx) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const user = await scorpDb.user.findUnique({ where: { id: session.user.id } });
-  if (!user || !canReviewAccountClaims(user)) {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!user) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));

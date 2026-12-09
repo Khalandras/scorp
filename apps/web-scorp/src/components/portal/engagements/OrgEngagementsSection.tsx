@@ -7,10 +7,12 @@ export async function OrgEngagementsSection({
   organizationId,
   user,
   displayName,
+  readOnly = false,
 }: {
   organizationId: string;
   user: MatterAccessUser;
   displayName: string;
+  readOnly?: boolean;
 }) {
   const rows = await scorpDb.clientEngagement.findMany({
     where: { organizationId },
@@ -32,12 +34,14 @@ export async function OrgEngagementsSection({
     <section className="portal-card space-y-3 p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg text-white">Mandats cabinet</h2>
-        <Link
-          href={`/portal/tools/contracts?tab=unassigned`}
-          className="scorp-btn-primary scorp-focus-ring inline-flex text-sm"
-        >
-          Nouveau mandat
-        </Link>
+        {readOnly ? null : (
+          <Link
+            href={`/portal/tools/contracts?tab=unassigned`}
+            className="scorp-btn-primary scorp-focus-ring inline-flex text-sm"
+          >
+            Nouveau mandat
+          </Link>
+        )}
       </div>
       <p className="text-xs text-[var(--scorp-muted)]">Mandats d&apos;honoraires liés à {displayName}.</p>
       {visible.length === 0 ? (

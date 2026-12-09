@@ -23,8 +23,9 @@ import { newB2bReference } from "@/lib/b2b/b2b-reference";
 import {
   canActAsCounterparty,
   canEditInterOrgDraft,
-  counterpartyCanAccept,
+  counterpartyUserCanAccept,
 } from "@/lib/b2b/b2b-access";
+import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import { hashPortalInviteToken, newPortalInviteToken, portalInviteExpiry } from "@/lib/portal-invite";
 import { validateOfferingsForSend } from "@/lib/b2b/b2b-send-offerings-validation";
 
@@ -293,8 +294,9 @@ export async function acceptByCounterparty(user: User, agreementId: string) {
     select: orgSelect,
   });
   if (!counterparty) throw new Error("org_not_found");
-  if (!canActAsCounterparty(user, counterparty)) throw new Error("forbidden");
-  if (!counterpartyCanAccept(counterparty)) throw new Error("owner_required");
+  const ctx = await loadClientOrgContext(user.id);
+  if (!canActAsCounterparty(user, counterparty, ctx)) throw new Error("forbidden");
+  if (!counterpartyUserCanAccept(user, counterparty, ctx)) throw new Error("owner_required");
 
   return scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
@@ -314,7 +316,8 @@ export async function rejectByCounterparty(user: User, agreementId: string, note
     where: { id: row.counterpartyOrgId },
     select: orgSelect,
   });
-  if (!counterparty || !canActAsCounterparty(user, counterparty)) throw new Error("forbidden");
+  const ctx = await loadClientOrgContext(user.id);
+  if (!counterparty || !canActAsCounterparty(user, counterparty, ctx)) throw new Error("forbidden");
 
   return scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
@@ -333,7 +336,8 @@ export async function submitToCabinet(user: User, agreementId: string) {
   if (row.cabinetVisaPolicy !== "REQUIRED_BEFORE_ACTIVE") throw new Error("cabinet_not_required");
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  const ctx = await loadClientOrgContext(user.id);
+  if (!author || !canEditInterOrgDraft(user, author, ctx)) throw new Error("forbidden");
 
   return scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
@@ -492,7 +496,8 @@ export async function confirmCoPresentPartyB(user: User, agreementId: string) {
     where: { id: row.counterpartyOrgId },
     select: orgSelect,
   });
-  if (!counterparty || !canActAsCounterparty(user, counterparty)) throw new Error("forbidden");
+  const ctx = await loadClientOrgContext(user.id);
+  if (!counterparty || !canActAsCounterparty(user, counterparty, ctx)) throw new Error("forbidden");
 
   const now = new Date();
   const params = await refreshParamsForActivation(row, now);
@@ -537,7 +542,8 @@ export async function requestCabinetVisa(user: User, agreementId: string) {
     select: orgSelect,
   });
   if (!author || !counterparty) throw new Error("org_not_found");
-  if (!canEditInterOrgDraft(user, author) && !canActAsCounterparty(user, counterparty)) {
+  const ctx = await loadClientOrgContext(user.id);
+  if (!canEditInterOrgDraft(user, author, ctx) && !canActAsCounterparty(user, counterparty, ctx)) {
     throw new Error("forbidden");
   }
 

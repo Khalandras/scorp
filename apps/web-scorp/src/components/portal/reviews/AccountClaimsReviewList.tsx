@@ -8,6 +8,7 @@ type Row = {
   kind: string;
   identityNote: string;
   claimedRoleLabel: string | null;
+  requestedOrgRole: string | null;
   createdAt: string | Date;
   requester: { profile: { displayName: string } | null; loginUsername: string | null };
   clientRecord: { displayName: string } | null;
@@ -50,6 +51,7 @@ export function AccountClaimsReviewList({ initialRows }: { initialRows: Row[] })
           </p>
           <p className="mt-1 text-xs text-[var(--scorp-muted)]">
             {r.clientRecord?.displayName ?? r.employerOrg?.legalName ?? "Cible"}
+            {r.requestedOrgRole ? ` · rôle ${r.requestedOrgRole}` : ""}
             {r.claimedRoleLabel ? ` · ${r.claimedRoleLabel}` : ""}
           </p>
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">{r.identityNote}</p>

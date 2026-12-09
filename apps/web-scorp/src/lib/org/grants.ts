@@ -66,3 +66,63 @@ export function grantsForOrgRole(orgRole: string): OrgGrants {
 export function mergeGrants(base: OrgGrants, patch: OrgGrants): OrgGrants {
   return { ...base, ...patch };
 }
+
+export type OrgAccessBadge =
+  | "mandats_lecture"
+  | "mandats_gestion"
+  | "cdi_lecture"
+  | "cdi_gestion"
+  | "cdi_finalisation"
+  | "b2b_signature"
+  | "affaires_org"
+  | "gouvernance_membres"
+  | "fiche_structure";
+
+export type OrgAccessSummary = {
+  orgRole: string;
+  status: string;
+  isPatronTitulaire: boolean;
+  badges: OrgAccessBadge[];
+  grants: OrgGrants;
+};
+
+export function getOrgAccessSummary(input: {
+  orgRole: string;
+  status: string;
+  grants: OrgGrants;
+  userId: string;
+  ownerUserId: string | null;
+}): OrgAccessSummary {
+  const { grants } = input;
+  const isPatronTitulaire =
+    input.orgRole === "CEO" &&
+    input.status === "ACTIVE" &&
+    input.ownerUserId != null &&
+    input.ownerUserId === input.userId;
+
+  const badges: OrgAccessBadge[] = [];
+  if (hasOrgGrant(grants, "contracts:read_org")) badges.push("mandats_lecture");
+  if (hasOrgGrant(grants, "contracts:finalize_org")) badges.push("mandats_gestion");
+  if (hasOrgGrant(grants, "contracts:read_org")) badges.push("cdi_lecture");
+  if (hasOrgGrant(grants, "contracts:write_org")) badges.push("cdi_gestion");
+  if (hasOrgGrant(grants, "contracts:finalize_org")) badges.push("cdi_finalisation");
+  if (hasOrgGrant(grants, "contracts:finalize_org")) badges.push("b2b_signature");
+  if (
+    hasOrgGrant(grants, "matters:read_org_broad") ||
+    hasOrgGrant(grants, "matters:read_org_restricted")
+  ) {
+    badges.push("affaires_org");
+  }
+  if (hasOrgGrant(grants, "org:manage_members")) badges.push("gouvernance_membres");
+  if (hasOrgGrant(grants, "org:manage_members") || hasOrgGrant(grants, "contracts:finalize_org")) {
+    badges.push("fiche_structure");
+  }
+
+  return {
+    orgRole: input.orgRole,
+    status: input.status,
+    isPatronTitulaire,
+    badges,
+    grants,
+  };
+}

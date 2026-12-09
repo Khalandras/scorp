@@ -7,7 +7,8 @@ function hasAnyAlert(m: PortalCockpitMetrics): boolean {
     m.urgentDeadlinesCount > 0 ||
     m.pendingB2bCount > 0 ||
     m.unassignedMattersCount > 0 ||
-    m.pendingAccountClaimsCount > 0
+    m.pendingAccountClaimsCount > 0 ||
+    m.pendingPatronOrgClaimsCount > 0
   );
 }
 
@@ -55,6 +56,13 @@ export function PortalPriorityAlerts({ metrics }: { metrics: PortalCockpitMetric
       href: "/portal/reviews/claims",
       label: "Accréditations",
       detail: `${metrics.pendingAccountClaimsCount} à valider`,
+    });
+  }
+  if (metrics.pendingPatronOrgClaimsCount > 0) {
+    tiles.push({
+      href: "/portal/tools/contracts",
+      label: "Rattachements structure",
+      detail: `${metrics.pendingPatronOrgClaimsCount} en attente sur vos structures`,
     });
   }
 

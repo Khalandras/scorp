@@ -4,7 +4,7 @@ import {
   createAccountClaim,
   listAccountClaimsForUser,
 } from "@/lib/portal/account-claims";
-import { AccountClaimKind } from "@khalandras/db-scorp";
+import { AccountClaimKind, OrgRole } from "@khalandras/db-scorp";
 import { claimRateLimit } from "@/lib/portal/claim-rate-limit";
 import { z } from "zod";
 
@@ -17,7 +17,8 @@ const createSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal(AccountClaimKind.EMPLOYER_ORG),
     employerOrgId: z.string().min(1),
-    claimedRoleLabel: z.string().min(2).max(120),
+    requestedOrgRole: z.nativeEnum(OrgRole),
+    claimedRoleLabel: z.string().max(120).optional(),
     identityNote: z.string().min(20).max(4000),
   }),
 ]);
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
     clientRecordId: data.kind === AccountClaimKind.CLIENT_RECORD ? data.clientRecordId : undefined,
     employerOrgId: data.kind === AccountClaimKind.EMPLOYER_ORG ? data.employerOrgId : undefined,
     claimedRoleLabel: data.kind === AccountClaimKind.EMPLOYER_ORG ? data.claimedRoleLabel : undefined,
+    requestedOrgRole: data.kind === AccountClaimKind.EMPLOYER_ORG ? data.requestedOrgRole : undefined,
     identityNote:
       data.identityNote?.trim() ||
       (data.kind === AccountClaimKind.CLIENT_RECORD ? "Rattachement dossier client." : ""),

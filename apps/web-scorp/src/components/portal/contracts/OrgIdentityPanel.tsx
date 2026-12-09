@@ -5,7 +5,7 @@ import {
   legalFormLabelFr,
   sectorLabelFr,
 } from "@/lib/contracts/display-labels";
-import { EmployerOrgAssignPatron } from "@/components/portal/contracts/EmployerOrgAssignPatron";
+import { OrgGovernancePanel } from "@/components/portal/contracts/OrgGovernancePanel";
 import { EmployerOrgLogoUpload } from "@/components/portal/contracts/EmployerOrgLogoUpload";
 import { EmployerOrgSignatureUpload } from "@/components/portal/contracts/EmployerOrgSignatureUpload";
 import { EmployerOrgDeletePanel } from "@/components/portal/contracts/EmployerOrgDeletePanel";
@@ -37,20 +37,22 @@ export function OrgIdentityPanel({
   org,
   user,
   staff,
-  portalUsers,
   canDeleteOrg,
   sectors,
   defaultPolicyBySector,
+  editable: editableProp,
+  showGovernance,
 }: {
   org: OrgRow;
   user: Pick<User, "id" | "siteRole">;
   staff: boolean;
-  portalUsers: { id: string; label: string }[];
   canDeleteOrg?: boolean;
   sectors: Sector[];
   defaultPolicyBySector: PolicyBySector;
+  editable?: boolean;
+  showGovernance?: boolean;
 }) {
-  const editable = canEditEmployerOrg(user, org);
+  const editable = editableProp ?? canEditEmployerOrg(user, org);
 
   return (
     <div className="space-y-4 text-sm">
@@ -129,8 +131,8 @@ export function OrgIdentityPanel({
           ) : null}
         </>
       ) : null}
-      {staff && !org.ownerUserId && portalUsers.length > 0 ? (
-        <EmployerOrgAssignPatron orgId={org.id} orgName={org.displayName} users={portalUsers} />
+      {showGovernance ? (
+        <OrgGovernancePanel orgId={org.id} orgDisplayName={org.displayName} ownerUserId={org.ownerUserId} />
       ) : null}
       {canDeleteOrg ? <EmployerOrgDeletePanel orgId={org.id} displayName={org.displayName} /> : null}
     </div>

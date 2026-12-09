@@ -56078,6 +56078,7 @@ export namespace Prisma {
     clientRecordId: string | null
     employerOrgId: string | null
     claimedRoleLabel: string | null
+    requestedOrgRole: $Enums.OrgRole | null
     identityNote: string | null
     auditSearchHint: string | null
     autoApproved: boolean | null
@@ -56096,6 +56097,7 @@ export namespace Prisma {
     clientRecordId: string | null
     employerOrgId: string | null
     claimedRoleLabel: string | null
+    requestedOrgRole: $Enums.OrgRole | null
     identityNote: string | null
     auditSearchHint: string | null
     autoApproved: boolean | null
@@ -56114,6 +56116,7 @@ export namespace Prisma {
     clientRecordId: number
     employerOrgId: number
     claimedRoleLabel: number
+    requestedOrgRole: number
     identityNote: number
     auditSearchHint: number
     autoApproved: number
@@ -56134,6 +56137,7 @@ export namespace Prisma {
     clientRecordId?: true
     employerOrgId?: true
     claimedRoleLabel?: true
+    requestedOrgRole?: true
     identityNote?: true
     auditSearchHint?: true
     autoApproved?: true
@@ -56152,6 +56156,7 @@ export namespace Prisma {
     clientRecordId?: true
     employerOrgId?: true
     claimedRoleLabel?: true
+    requestedOrgRole?: true
     identityNote?: true
     auditSearchHint?: true
     autoApproved?: true
@@ -56170,6 +56175,7 @@ export namespace Prisma {
     clientRecordId?: true
     employerOrgId?: true
     claimedRoleLabel?: true
+    requestedOrgRole?: true
     identityNote?: true
     auditSearchHint?: true
     autoApproved?: true
@@ -56261,6 +56267,7 @@ export namespace Prisma {
     clientRecordId: string | null
     employerOrgId: string | null
     claimedRoleLabel: string | null
+    requestedOrgRole: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint: string | null
     autoApproved: boolean
@@ -56296,6 +56303,7 @@ export namespace Prisma {
     clientRecordId?: boolean
     employerOrgId?: boolean
     claimedRoleLabel?: boolean
+    requestedOrgRole?: boolean
     identityNote?: boolean
     auditSearchHint?: boolean
     autoApproved?: boolean
@@ -56318,6 +56326,7 @@ export namespace Prisma {
     clientRecordId?: boolean
     employerOrgId?: boolean
     claimedRoleLabel?: boolean
+    requestedOrgRole?: boolean
     identityNote?: boolean
     auditSearchHint?: boolean
     autoApproved?: boolean
@@ -56340,6 +56349,7 @@ export namespace Prisma {
     clientRecordId?: boolean
     employerOrgId?: boolean
     claimedRoleLabel?: boolean
+    requestedOrgRole?: boolean
     identityNote?: boolean
     auditSearchHint?: boolean
     autoApproved?: boolean
@@ -56362,6 +56372,7 @@ export namespace Prisma {
     clientRecordId?: boolean
     employerOrgId?: boolean
     claimedRoleLabel?: boolean
+    requestedOrgRole?: boolean
     identityNote?: boolean
     auditSearchHint?: boolean
     autoApproved?: boolean
@@ -56372,7 +56383,7 @@ export namespace Prisma {
     resolvedAt?: boolean
   }
 
-  export type AccountClaimRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kind" | "status" | "requesterUserId" | "clientRecordId" | "employerOrgId" | "claimedRoleLabel" | "identityNote" | "auditSearchHint" | "autoApproved" | "reviewedByUserId" | "resolutionNote" | "createdAt" | "updatedAt" | "resolvedAt", ExtArgs["result"]["accountClaimRequest"]>
+  export type AccountClaimRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kind" | "status" | "requesterUserId" | "clientRecordId" | "employerOrgId" | "claimedRoleLabel" | "requestedOrgRole" | "identityNote" | "auditSearchHint" | "autoApproved" | "reviewedByUserId" | "resolutionNote" | "createdAt" | "updatedAt" | "resolvedAt", ExtArgs["result"]["accountClaimRequest"]>
   export type AccountClaimRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     requester?: boolean | UserDefaultArgs<ExtArgs>
     clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
@@ -56408,6 +56419,7 @@ export namespace Prisma {
       clientRecordId: string | null
       employerOrgId: string | null
       claimedRoleLabel: string | null
+      requestedOrgRole: $Enums.OrgRole | null
       identityNote: string
       auditSearchHint: string | null
       autoApproved: boolean
@@ -56850,6 +56862,7 @@ export namespace Prisma {
     readonly clientRecordId: FieldRef<"AccountClaimRequest", 'String'>
     readonly employerOrgId: FieldRef<"AccountClaimRequest", 'String'>
     readonly claimedRoleLabel: FieldRef<"AccountClaimRequest", 'String'>
+    readonly requestedOrgRole: FieldRef<"AccountClaimRequest", 'OrgRole'>
     readonly identityNote: FieldRef<"AccountClaimRequest", 'String'>
     readonly auditSearchHint: FieldRef<"AccountClaimRequest", 'String'>
     readonly autoApproved: FieldRef<"AccountClaimRequest", 'Boolean'>
@@ -60377,6 +60390,7 @@ export namespace Prisma {
     clientRecordId: 'clientRecordId',
     employerOrgId: 'employerOrgId',
     claimedRoleLabel: 'claimedRoleLabel',
+    requestedOrgRole: 'requestedOrgRole',
     identityNote: 'identityNote',
     auditSearchHint: 'auditSearchHint',
     autoApproved: 'autoApproved',
@@ -64946,6 +64960,7 @@ export namespace Prisma {
     clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    requestedOrgRole?: EnumOrgRoleNullableFilter<"AccountClaimRequest"> | $Enums.OrgRole | null
     identityNote?: StringFilter<"AccountClaimRequest"> | string
     auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
     autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
@@ -64968,6 +64983,7 @@ export namespace Prisma {
     clientRecordId?: SortOrderInput | SortOrder
     employerOrgId?: SortOrderInput | SortOrder
     claimedRoleLabel?: SortOrderInput | SortOrder
+    requestedOrgRole?: SortOrderInput | SortOrder
     identityNote?: SortOrder
     auditSearchHint?: SortOrderInput | SortOrder
     autoApproved?: SortOrder
@@ -64993,6 +65009,7 @@ export namespace Prisma {
     clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    requestedOrgRole?: EnumOrgRoleNullableFilter<"AccountClaimRequest"> | $Enums.OrgRole | null
     identityNote?: StringFilter<"AccountClaimRequest"> | string
     auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
     autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
@@ -65015,6 +65032,7 @@ export namespace Prisma {
     clientRecordId?: SortOrderInput | SortOrder
     employerOrgId?: SortOrderInput | SortOrder
     claimedRoleLabel?: SortOrderInput | SortOrder
+    requestedOrgRole?: SortOrderInput | SortOrder
     identityNote?: SortOrder
     auditSearchHint?: SortOrderInput | SortOrder
     autoApproved?: SortOrder
@@ -65039,6 +65057,7 @@ export namespace Prisma {
     clientRecordId?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
     employerOrgId?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
     claimedRoleLabel?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    requestedOrgRole?: EnumOrgRoleNullableWithAggregatesFilter<"AccountClaimRequest"> | $Enums.OrgRole | null
     identityNote?: StringWithAggregatesFilter<"AccountClaimRequest"> | string
     auditSearchHint?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
     autoApproved?: BoolWithAggregatesFilter<"AccountClaimRequest"> | boolean
@@ -69360,6 +69379,7 @@ export namespace Prisma {
     kind: $Enums.AccountClaimKind
     status?: $Enums.AccountClaimStatus
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -69381,6 +69401,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -69396,6 +69417,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -69417,6 +69439,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -69435,6 +69458,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -69450,6 +69474,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -69467,6 +69492,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -72839,6 +72865,13 @@ export namespace Prisma {
     not?: NestedEnumAccountClaimStatusFilter<$PrismaModel> | $Enums.AccountClaimStatus
   }
 
+  export type EnumOrgRoleNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgRole | EnumOrgRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrgRoleNullableFilter<$PrismaModel> | $Enums.OrgRole | null
+  }
+
   export type AccountClaimRequestCountOrderByAggregateInput = {
     id?: SortOrder
     kind?: SortOrder
@@ -72847,6 +72880,7 @@ export namespace Prisma {
     clientRecordId?: SortOrder
     employerOrgId?: SortOrder
     claimedRoleLabel?: SortOrder
+    requestedOrgRole?: SortOrder
     identityNote?: SortOrder
     auditSearchHint?: SortOrder
     autoApproved?: SortOrder
@@ -72865,6 +72899,7 @@ export namespace Prisma {
     clientRecordId?: SortOrder
     employerOrgId?: SortOrder
     claimedRoleLabel?: SortOrder
+    requestedOrgRole?: SortOrder
     identityNote?: SortOrder
     auditSearchHint?: SortOrder
     autoApproved?: SortOrder
@@ -72883,6 +72918,7 @@ export namespace Prisma {
     clientRecordId?: SortOrder
     employerOrgId?: SortOrder
     claimedRoleLabel?: SortOrder
+    requestedOrgRole?: SortOrder
     identityNote?: SortOrder
     auditSearchHint?: SortOrder
     autoApproved?: SortOrder
@@ -72911,6 +72947,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
     _max?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+  }
+
+  export type EnumOrgRoleNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgRole | EnumOrgRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrgRoleNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrgRole | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumOrgRoleNullableFilter<$PrismaModel>
+    _max?: NestedEnumOrgRoleNullableFilter<$PrismaModel>
   }
 
   export type HostedFolderNullableScalarRelationFilter = {
@@ -78529,6 +78575,10 @@ export namespace Prisma {
     set?: $Enums.AccountClaimStatus
   }
 
+  export type NullableEnumOrgRoleFieldUpdateOperationsInput = {
+    set?: $Enums.OrgRole | null
+  }
+
   export type UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput = {
     create?: XOR<UserCreateWithoutAccountClaimsSubmittedInput, UserUncheckedCreateWithoutAccountClaimsSubmittedInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountClaimsSubmittedInput
@@ -79607,6 +79657,13 @@ export namespace Prisma {
     not?: NestedEnumAccountClaimStatusFilter<$PrismaModel> | $Enums.AccountClaimStatus
   }
 
+  export type NestedEnumOrgRoleNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgRole | EnumOrgRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrgRoleNullableFilter<$PrismaModel> | $Enums.OrgRole | null
+  }
+
   export type NestedEnumAccountClaimKindWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AccountClaimKind | EnumAccountClaimKindFieldRefInput<$PrismaModel>
     in?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
@@ -79625,6 +79682,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
     _max?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOrgRoleNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgRole | EnumOrgRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrgRole[] | ListEnumOrgRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrgRoleNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrgRole | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumOrgRoleNullableFilter<$PrismaModel>
+    _max?: NestedEnumOrgRoleNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumHostedAssetSourceFilter<$PrismaModel = never> = {
@@ -81420,6 +81487,7 @@ export namespace Prisma {
     kind: $Enums.AccountClaimKind
     status?: $Enums.AccountClaimStatus
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -81439,6 +81507,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -81464,6 +81533,7 @@ export namespace Prisma {
     kind: $Enums.AccountClaimKind
     status?: $Enums.AccountClaimStatus
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -81484,6 +81554,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -82642,6 +82713,7 @@ export namespace Prisma {
     clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
     claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    requestedOrgRole?: EnumOrgRoleNullableFilter<"AccountClaimRequest"> | $Enums.OrgRole | null
     identityNote?: StringFilter<"AccountClaimRequest"> | string
     auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
     autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
@@ -83961,6 +84033,7 @@ export namespace Prisma {
     kind: $Enums.AccountClaimKind
     status?: $Enums.AccountClaimStatus
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -83980,6 +84053,7 @@ export namespace Prisma {
     requesterUserId: string
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -92926,6 +93000,7 @@ export namespace Prisma {
     kind: $Enums.AccountClaimKind
     status?: $Enums.AccountClaimStatus
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -92945,6 +93020,7 @@ export namespace Prisma {
     requesterUserId: string
     clientRecordId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -103367,6 +103443,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -103385,6 +103462,7 @@ export namespace Prisma {
     clientRecordId?: string | null
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -105374,6 +105452,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105393,6 +105472,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105410,6 +105490,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105425,6 +105506,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105445,6 +105527,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105462,6 +105545,7 @@ export namespace Prisma {
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105579,6 +105663,7 @@ export namespace Prisma {
     requesterUserId: string
     employerOrgId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -105897,6 +105982,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105916,6 +106002,7 @@ export namespace Prisma {
     requesterUserId?: StringFieldUpdateOperationsInput | string
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -105933,6 +106020,7 @@ export namespace Prisma {
     requesterUserId?: StringFieldUpdateOperationsInput | string
     employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -107409,6 +107497,7 @@ export namespace Prisma {
     requesterUserId: string
     clientRecordId?: string | null
     claimedRoleLabel?: string | null
+    requestedOrgRole?: $Enums.OrgRole | null
     identityNote: string
     auditSearchHint?: string | null
     autoApproved?: boolean
@@ -107974,6 +108063,7 @@ export namespace Prisma {
     kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
     status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -107993,6 +108083,7 @@ export namespace Prisma {
     requesterUserId?: StringFieldUpdateOperationsInput | string
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean
@@ -108010,6 +108101,7 @@ export namespace Prisma {
     requesterUserId?: StringFieldUpdateOperationsInput | string
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    requestedOrgRole?: NullableEnumOrgRoleFieldUpdateOperationsInput | $Enums.OrgRole | null
     identityNote?: StringFieldUpdateOperationsInput | string
     auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
     autoApproved?: BoolFieldUpdateOperationsInput | boolean

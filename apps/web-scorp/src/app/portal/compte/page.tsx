@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProfileAvatarEditor } from "@/components/portal/ProfileAvatarEditor";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { updateCabinetProfile } from "@/app/profile-actions";
-import { facadeAccount, facadeInvitation } from "@/content/facade";
+import { facadeAccount, facadeInvitation, facadeOnboarding } from "@/content/facade";
 import { resolveAvatarUrl, resolveDisplayName } from "@/lib/scorp-user-presentation";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { PortalAccountSecurityPanel } from "@/components/portal/PortalAccountSecurityPanel";
@@ -134,10 +134,15 @@ export default async function PortalComptePage({
               ))}
             </ul>
           ) : null}
-          {user.siteRole === SiteRole.VISITOR && (
-            <Link href="/onboarding" className="scorp-link mt-4 inline-block text-sm">
-              {facadeAccount.onboardingLink}
-            </Link>
+          {(user.siteRole === SiteRole.VISITOR || user.siteRole === SiteRole.CLIENT) && (
+            <div className="mt-4 flex flex-col gap-2 text-sm">
+              <Link href="/onboarding" className="scorp-link">
+                {facadeAccount.onboardingLink}
+              </Link>
+              <Link href="/onboarding" className="scorp-link">
+                {facadeOnboarding.compteCreateOrgLink}
+              </Link>
+            </div>
           )}
         </section>
       </div>

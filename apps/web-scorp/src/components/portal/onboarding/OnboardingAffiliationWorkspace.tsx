@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { submitAccessRequest } from "@/app/actions";
+import { CreateEmployerOrgForm } from "@/components/portal/onboarding/CreateEmployerOrgForm";
+import { facadeOnboarding } from "@/content/facade";
 
 type ClaimRow = {
   id: string;
@@ -14,10 +16,12 @@ type ClaimRow = {
 
 export function OnboardingAffiliationWorkspace({
   defaultDisplayName,
+  sectors,
 }: {
   defaultDisplayName: string;
+  sectors: { id: string; labelFr: string }[];
 }) {
-  const [mode, setMode] = useState<"choose" | "client" | "employer" | "contact">("choose");
+  const [mode, setMode] = useState<"choose" | "client" | "employer" | "create-org" | "contact">("choose");
   const [claims, setClaims] = useState<ClaimRow[]>([]);
   const [matterNumber, setMatterNumber] = useState("");
   const [civilName, setCivilName] = useState(defaultDisplayName);
@@ -25,8 +29,12 @@ export function OnboardingAffiliationWorkspace({
     null,
   );
   const [orgQuery, setOrgQuery] = useState("");
-  const [orgItems, setOrgItems] = useState<{ id: string; legalNameMasked: string }[]>([]);
+  const [orgItems, setOrgItems] = useState<
+    { id: string; legalNameMasked: string; hasOwner?: boolean }[]
+  >([]);
   const [selectedOrgId, setSelectedOrgId] = useState("");
+  const [selectedOrgHasOwner, setSelectedOrgHasOwner] = useState(false);
+  const [requestedOrgRole, setRequestedOrgRole] = useState<"CEO" | "CO_OWNER" | "MANAGER">("CEO");
   const [roleLabel, setRoleLabel] = useState("");
   const [identityNote, setIdentityNote] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -92,8 +100,18 @@ export function OnboardingAffiliationWorkspace({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind: "EMPLOYER_ORG", query: orgQuery }),
     });
-    const data = (await res.json()) as { items: { id: string; legalNameMasked: string }[] };
+    const data = (await res.json()) as {
+      items: { id: string; legalNameMasked: string; hasOwner?: boolean }[];
+    };
     setOrgItems(data.items ?? []);
+  }
+
+  function pickOrg(id: string) {
+    setSelectedOrgId(id);
+    const row = orgItems.find((o) => o.id === id);
+    const hasOwner = Boolean(row?.hasOwner);
+    setSelectedOrgHasOwner(hasOwner);
+    setRequestedOrgRole(hasOwner ? "CO_OWNER" : "CEO");
   }
 
   async function submitEmployerClaim() {
@@ -107,13 +125,18 @@ export function OnboardingAffiliationWorkspace({
       body: JSON.stringify({
         kind: "EMPLOYER_ORG",
         employerOrgId: selectedOrgId,
+        requestedOrgRole,
         claimedRoleLabel: roleLabel,
         identityNote,
       }),
     });
     if (!res.ok) {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
-      setError(data.error ?? "Demande impossible.");
+      if (data.error === "ceo_slot_taken") {
+        setError("Cette structure a déjà un patron titulaire. Demandez un rattachement en co-patron ou responsable.");
+      } else {
+        setError(data.error ?? "Demande impossible.");
+      }
       return;
     }
     setMessage("Demande de rattachement structure transmise au cabinet.");
@@ -133,7 +156,15 @@ export function OnboardingAffiliationWorkspace({
             ))}
           </ul>
         ) : null}
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2">
+          <button
+            type="button"
+            className="portal-card scorp-card-lift block p-6 text-left"
+            onClick={() => setMode("create-org")}
+          >
+            <p className="font-medium text-white">{facadeOnboarding.createOrgCardTitle}</p>
+            <p className="mt-2 text-xs text-[var(--scorp-muted)]">{facadeOnboarding.createOrgCardHint}</p>
+          </button>
           <button
             type="button"
             className="portal-card scorp-card-lift block p-6 text-left"
@@ -202,6 +233,10 @@ export function OnboardingAffiliationWorkspace({
         </div>
       ) : null}
 
+      {mode === "create-org" ? (
+        <CreateEmployerOrgForm sectors={sectors} defaultRepresentativeName={defaultDisplayName} />
+      ) : null}
+
       {mode === "employer" ? (
         <div className="space-y-3">
           <input
@@ -219,16 +254,48 @@ export function OnboardingAffiliationWorkspace({
                 <button
                   type="button"
                   className={`w-full rounded px-2 py-1 text-left ${selectedOrgId === o.id ? "bg-white/10 text-white" : "text-[var(--scorp-muted)]"}`}
-                  onClick={() => setSelectedOrgId(o.id)}
+                  onClick={() => pickOrg(o.id)}
                 >
                   {o.legalNameMasked}
                 </button>
               </li>
             ))}
           </ul>
+          <fieldset className="space-y-2 text-sm">
+            <legend className="text-[var(--scorp-muted)]">Rôle demandé</legend>
+            {!selectedOrgHasOwner ? (
+              <label className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="requestedOrgRole"
+                  checked={requestedOrgRole === "CEO"}
+                  onChange={() => setRequestedOrgRole("CEO")}
+                />
+                Patron titulaire
+              </label>
+            ) : null}
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="requestedOrgRole"
+                checked={requestedOrgRole === "CO_OWNER"}
+                onChange={() => setRequestedOrgRole("CO_OWNER")}
+              />
+              Co-patron / co-gérant
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="requestedOrgRole"
+                checked={requestedOrgRole === "MANAGER"}
+                onChange={() => setRequestedOrgRole("MANAGER")}
+              />
+              Responsable (RH / opérations)
+            </label>
+          </fieldset>
           <input
             className="scorp-field w-full"
-            placeholder="Fonction (PDG, Gérant…)"
+            placeholder="Fonction affichée (PDG, Gérant…)"
             value={roleLabel}
             onChange={(e) => setRoleLabel(e.target.value)}
           />

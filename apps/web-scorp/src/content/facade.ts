@@ -253,6 +253,30 @@ export const facadeGate = {
   onboardingInternal: "Sans invitation nominative, complétez ce formulaire pour une demande d'accès classique.",
 } as const;
 
+export const facadeOnboarding = {
+  createOrgCardTitle: "Enregistrer une nouvelle société auprès de S·CORP",
+  createOrgCardHint: "Création de la fiche employeur et accès dirigeant immédiat.",
+  createOrgLead:
+    "La structure est enregistrée au nom de Sinclair Corporation. Vous serez désigné patron titulaire sur le portail.",
+  createOrgSubmit: "Enregistrer la société",
+  createOrgSuccess: "Société enregistrée. Vos accès dirigeant sont actifs.",
+  createOrgOpenDossier: "Ouvrir le dossier structure",
+  createOrgError: "Enregistrement refusé. Vérifiez les champs ou contactez le cabinet.",
+  createOrgRateLimited: "Trop de créations récentes. Réessayez plus tard.",
+  compteCreateOrgLink: "Enregistrer une société",
+  orgRoleCeo: "Patron titulaire",
+  orgRoleCoOwner: "Co-patron",
+  orgRoleManager: "Responsable",
+  orgAccessBadgeMandatsLecture: "Mandats (lecture)",
+  orgAccessBadgeMandatsGestion: "Mandats",
+  orgAccessBadgeCdi: "CDI",
+  orgAccessBadgeCdiFinalisation: "Finalisation CDI",
+  orgAccessBadgeB2b: "Conventions B2B",
+  orgAccessBadgeAffaires: "Affaires structure",
+  orgAccessBadgeGouvernance: "Gestion des accès",
+  orgAccessBadgeFiche: "Fiche structure",
+} as const;
+
 export const facadeInvitation = {
   titleGeneric: "Invitation à l'espace sécurisé",
   leadGeneric: "Accès réservé aux personnes invitées par le cabinet.",

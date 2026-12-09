@@ -7,6 +7,9 @@ import { loadClientOrgContext, membershipForOrg } from "@/lib/org/client-org-con
 import { hasOrgGrant } from "@/lib/org/grants";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { OrgEngagementsSection } from "@/components/portal/engagements/OrgEngagementsSection";
+import { OrgPendingClaimsPanel } from "@/components/portal/entreprise/OrgPendingClaimsPanel";
+import { OrgGovernancePanel } from "@/components/portal/contracts/OrgGovernancePanel";
+import { OrgAccessRoleBanner } from "@/components/portal/entreprise/OrgAccessRoleBanner";
 import { facadePortalContracts } from "@/content/facade";
 import { hasMinRole, requireUser } from "@/lib/session";
 import { MatterStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -56,6 +59,15 @@ export default async function EntreprisePortalPage({
       <p className="text-sm text-[var(--scorp-muted)]">
         {org.legalName} · {org.representativeName}
       </p>
+      {membership ? (
+        <OrgAccessRoleBanner
+          orgRole={membership.orgRole}
+          status={membership.status}
+          userId={user.id}
+          ownerUserId={org.ownerUserId}
+        />
+      ) : null}
+      {canManage ? <OrgPendingClaimsPanel orgId={orgId} /> : null}
       {staff ? (
         <Link
           href={`/portal/tools/contracts/org/${encodeURIComponent(orgId)}`}
@@ -81,12 +93,18 @@ export default async function EntreprisePortalPage({
           </Link>
         </section>
       ) : null}
-      {hasMinRole(user.siteRole, SiteRole.ASSISTANT) || membership ? (
+      {hasMinRole(user.siteRole, SiteRole.ASSISTANT) ||
+      (membership && hasOrgGrant(membership.grants, "contracts:read_org")) ? (
         <div className="mt-8">
           <OrgEngagementsSection
             organizationId={orgId}
             user={user}
             displayName={org.displayName}
+            readOnly={
+              membership
+                ? !hasOrgGrant(membership.grants, "contracts:finalize_org") && !staff
+                : false
+            }
           />
         </div>
       ) : null}
@@ -107,9 +125,11 @@ export default async function EntreprisePortalPage({
           ))}
         </ul>
         {canManage ? (
-          <p className="mt-4 text-xs text-[var(--scorp-muted)]">
-            Les invitations passent par l&apos;équipe cabinet (statut PENDING côté staff).
-          </p>
+          <OrgGovernancePanel
+            orgId={orgId}
+            orgDisplayName={org.displayName}
+            ownerUserId={org.ownerUserId}
+          />
         ) : null}
       </section>
     </PortalPageFrame>
