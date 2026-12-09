@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   };
 
   if (format === "jpeg") {
-    const out = await generateCommisBordereauJpeg(params);
+    const out = await generateCommisBordereauJpeg(params, { uploadedById: user.id });
     if ("error" in out) {
       const status = out.error === "empty" ? 400 : 503;
       return NextResponse.json({ error: out.error }, { status });

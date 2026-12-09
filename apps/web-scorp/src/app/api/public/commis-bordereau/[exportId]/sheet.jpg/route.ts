@@ -20,6 +20,7 @@ export async function GET(_request: Request, ctx: Ctx) {
     headers: {
       "Content-Type": file.mimeType,
       "Cache-Control": "public, max-age=86400",
+      "Content-Disposition": 'inline; filename="bordereau.jpg"',
     },
   });
 }

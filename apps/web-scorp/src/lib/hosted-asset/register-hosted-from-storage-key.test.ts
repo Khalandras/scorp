@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { scorpMediaRelativeFromStorageKey } from "@/lib/storage/scorp-storage";
+
+const SAMPLE = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+
+test("chemin commis bordereau reconnu pour alias", () => {
+  const key = `local:commis/bordereau/${SAMPLE}/sheet.jpg`;
+  const rel = scorpMediaRelativeFromStorageKey(key);
+  assert.match(rel, /^commis\/bordereau\/.+\/sheet\.jpg$/i);
+});
+
+test("chemin contrat refuse pour alias commis", () => {
+  const rel = scorpMediaRelativeFromStorageKey("local:contracts/abc123/sheet.jpg");
+  assert.doesNotMatch(rel, /^commis\/bordereau\/.+\/sheet\.jpg$/i);
+});

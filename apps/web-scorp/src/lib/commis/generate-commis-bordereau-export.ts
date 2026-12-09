@@ -12,6 +12,8 @@ import {
   publicCommisBordereauUrl,
 } from "@/lib/commis/commis-bordereau-storage";
 import { renderCommisBordereauHtml } from "@/lib/commis/render-commis-bordereau";
+import { hostedAssetAbsoluteUrl } from "@/lib/hosted-asset/hosted-asset-url";
+import { registerHostedAssetFromStorageKey } from "@/lib/hosted-asset/register-hosted-from-storage-key";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import type { CommisBaremeAmounts } from "@/lib/commis/commis-bareme";
 import { defaultCommisBaremeAmounts } from "@/lib/commis/commis-bareme";
@@ -66,13 +68,45 @@ export async function renderBordereauDocument(
 
 export async function generateCommisBordereauJpeg(
   params: BordereauExportParams,
-): Promise<{ exportId: string; jpegUrl: string } | { error: "raster_failed" | "empty" }> {
+  opts: { uploadedById: string },
+): Promise<
+  | {
+      exportId: string;
+      jpegUrl: string;
+      printerUrl: string | null;
+      hostedAssetId: string | null;
+    }
+  | { error: "raster_failed" | "empty" }
+> {
   const { html, rowCount } = await renderBordereauDocument(params);
   if (rowCount === 0) return { error: "empty" };
   const raster = await htmlToContractJpegPages(html);
   if (!raster?.pages.length) return { error: "raster_failed" };
   const stacked = raster.pages.length > 1 ? await stackJpegPagesVertical(raster.pages) : raster.pages[0]!;
   const exportId = newCommisBordereauExportId();
-  await saveScorpBinaryAtKey(commisBordereauRelativePath(exportId), "image/jpeg", stacked);
-  return { exportId, jpegUrl: publicCommisBordereauUrl(exportId) };
+  const storageKey = await saveScorpBinaryAtKey(
+    commisBordereauRelativePath(exportId),
+    "image/jpeg",
+    stacked,
+  );
+  const { weekFrom, weekTo } = resolveBordereauWeekBounds(params);
+  const label =
+    weekFrom === weekTo
+      ? `Bordereau commis · semaine ${weekFrom}`
+      : `Bordereau commis · ${weekFrom} à ${weekTo}`;
+  const alias = await registerHostedAssetFromStorageKey({
+    storageKey,
+    mimeType: "image/jpeg",
+    byteSize: stacked.length,
+    uploadedById: opts.uploadedById,
+    label,
+  });
+  const hostedAssetId = alias.ok ? alias.id : null;
+  const printerUrl = hostedAssetId ? hostedAssetAbsoluteUrl(hostedAssetId) : null;
+  return {
+    exportId,
+    jpegUrl: publicCommisBordereauUrl(exportId),
+    printerUrl,
+    hostedAssetId,
+  };
 }

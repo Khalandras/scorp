@@ -24,11 +24,17 @@ export async function GET(_request: Request, ctx: Ctx) {
     return new NextResponse(null, { status: 404 });
   }
 
+  const mime = asset.mimeType || file.mimeType;
+  const headers: Record<string, string> = {
+    "Content-Type": mime,
+    "Cache-Control": "public, max-age=86400",
+  };
+  if (mime === "image/jpeg" || mime === "image/jpg") {
+    headers["Content-Disposition"] = 'inline; filename="bordereau.jpg"';
+  }
+
   return new NextResponse(new Uint8Array(file.data), {
     status: 200,
-    headers: {
-      "Content-Type": asset.mimeType || file.mimeType,
-      "Cache-Control": "public, max-age=86400",
-    },
+    headers,
   });
 }
