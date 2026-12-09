@@ -6,6 +6,8 @@ import {
   isStaffMatterUser,
   type MatterAccessUser,
 } from "@/lib/matter-access";
+import { canReviewAccountClaims } from "@/lib/portal/claim-review-access";
+import { countPendingAccountClaims } from "@/lib/portal/account-claims";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import {
@@ -22,6 +24,7 @@ export type PortalCockpitMetrics = {
   urgentDeadlinesCount: number;
   unassignedMattersCount: number;
   pendingB2bCount: number;
+  pendingAccountClaimsCount: number;
 };
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -78,7 +81,9 @@ export async function loadPortalCockpitMetrics(
         ],
       };
 
-  const [waitingInboxCount, urgentDeadlinesCount, unassignedMattersCount, pendingB2bCount] =
+  const claimsReviewer = canReviewAccountClaims(user);
+
+  const [waitingInboxCount, urgentDeadlinesCount, unassignedMattersCount, pendingB2bCount, pendingAccountClaimsCount] =
     await Promise.all([
       scorpDb.inboxThread.count({
         where: { AND: [inboxBase, { status: inboxStatus }] },
@@ -86,6 +91,7 @@ export async function loadPortalCockpitMetrics(
       scorpDb.matter.count({ where: deadlineWhere }),
       unassignedWhere ? scorpDb.matter.count({ where: unassignedWhere }) : Promise.resolve(0),
       scorpDb.interOrgAgreement.count({ where: b2bWhere }),
+      claimsReviewer ? countPendingAccountClaims() : Promise.resolve(0),
     ]);
 
   return {
@@ -93,5 +99,6 @@ export async function loadPortalCockpitMetrics(
     urgentDeadlinesCount,
     unassignedMattersCount,
     pendingB2bCount,
+    pendingAccountClaimsCount,
   };
 }

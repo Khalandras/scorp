@@ -19,6 +19,8 @@ import {
 } from "@/lib/contracts/engagements/engagement-params-base";
 import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementAttachOrg";
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
+import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
+import { balancePaymentSchedulePercents } from "@/lib/engagements/engagement-publish-validation";
 
 type FieldDef = { type: string; label: string; hint?: string };
 type FieldGroup = { label: string; fields: string[] };
@@ -39,10 +41,16 @@ type OrgLink = {
   defaultSectorId?: string | null;
 };
 
+type PackRow = { id: string; title: string; description?: string };
+
 type Props = {
   engagementId: string;
   templateId: string;
   initialParams: Record<string, unknown>;
+  initialUpdatedAt?: string;
+  initialMatterId?: string | null;
+  initialMatterLabel?: string | null;
+  catalogPacks?: PackRow[];
   templateMeta: CatalogTemplate;
   fieldDefs: Record<string, FieldDef>;
   moduleKeys: string[];
@@ -64,6 +72,10 @@ export function EngagementFormBuilder({
   engagementId,
   templateId,
   initialParams,
+  initialUpdatedAt,
+  initialMatterId = null,
+  initialMatterLabel = null,
+  catalogPacks = [],
   templateMeta,
   fieldDefs,
   moduleKeys,
@@ -76,11 +88,26 @@ export function EngagementFormBuilder({
   deleteRedirectHref,
 }: Props) {
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
+  const [matterId, setMatterId] = useState<string | null>(initialMatterId ?? null);
+  const [matterLabel, setMatterLabel] = useState<string | null>(initialMatterLabel);
+  const [updatedAt, setUpdatedAt] = useState(initialUpdatedAt ?? "");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "stale">("idle");
   const [busy, setBusy] = useState<"save" | "jpeg" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string>("");
   const [lastJpegUrl, setLastJpegUrl] = useState<string | null>(null);
+  const [transmissionRecap, setTransmissionRecap] = useState<string | null>(null);
+  const [packConfirm, setPackConfirm] = useState<{ packId: string; mode: "merge" | "replace_financials" } | null>(
+    null,
+  );
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const paramsRef = useRef(params);
+  const matterIdRef = useRef(matterId);
+  const updatedAtRef = useRef(updatedAt);
+  paramsRef.current = params;
+  matterIdRef.current = matterId;
+  updatedAtRef.current = updatedAt;
   const [revisions, setRevisions] = useState<
     { version: number; generatedAt: string; paramsHash: string }[]
   >([]);
@@ -137,22 +164,84 @@ export function EngagementFormBuilder({
 
   const useTotalOverride = params.packageTotalOverride != null;
 
+  const persistDraft = useCallback(
+    async (opts?: { silent?: boolean }) => {
+      if (!opts?.silent) setBusy("save");
+      setSaveStatus("saving");
+      setError(null);
+      try {
+        const res = await fetch(`/api/portal/engagements/${engagementId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            params: paramsRef.current,
+            matterId: matterIdRef.current,
+            syncMatterRef: true,
+            clientUpdatedAt: updatedAtRef.current || undefined,
+          }),
+        });
+        if (res.status === 409) {
+          const data = (await res.json().catch(() => ({}))) as { error?: string };
+          if (data.error === "stale_draft") {
+            setSaveStatus("stale");
+            setError("Conflit de sauvegarde. Rechargez la page.");
+            return false;
+          }
+        }
+        if (!res.ok) {
+          setSaveStatus("error");
+          setError("Sauvegarde impossible.");
+          return false;
+        }
+        const data = (await res.json()) as { engagement?: { updatedAt?: string } };
+        if (data.engagement?.updatedAt) {
+          setUpdatedAt(data.engagement.updatedAt);
+        }
+        setSaveStatus("saved");
+        return true;
+      } finally {
+        if (!opts?.silent) setBusy(null);
+      }
+    },
+    [engagementId],
+  );
+
+  useEffect(() => {
+    if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
+    autosaveTimer.current = setTimeout(() => {
+      void persistDraft({ silent: true });
+    }, 1200);
+    return () => {
+      if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
+    };
+  }, [params, matterId, persistDraft]);
+
   async function save() {
-    setBusy("save");
+    await persistDraft();
+  }
+
+  async function applyPack(packId: string, mode: "merge" | "replace_financials", confirmOverwrite?: boolean) {
     setError(null);
-    try {
-      const res = await fetch(`/api/portal/engagements/${engagementId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ params }),
-      });
-      if (!res.ok) {
-        setError("Sauvegarde impossible.");
+    const res = await fetch(`/api/portal/engagements/${engagementId}/apply-pack`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ packId, mode, confirmOverwrite }),
+    });
+    if (res.status === 409) {
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (data.error === "confirm_required") {
+        setPackConfirm({ packId, mode });
         return;
       }
-    } finally {
-      setBusy(null);
     }
+    if (!res.ok) {
+      setError("Application du pack impossible.");
+      return;
+    }
+    const data = (await res.json()) as { engagement: { params: Record<string, unknown>; updatedAt?: string } };
+    setParams(data.engagement.params);
+    if (data.engagement.updatedAt) setUpdatedAt(data.engagement.updatedAt);
+    setPackConfirm(null);
   }
 
   async function generateJpeg(download: boolean) {
@@ -163,24 +252,27 @@ export function EngagementFormBuilder({
     setBusy("jpeg");
     setError(null);
     try {
-      const patch = await fetch(`/api/portal/engagements/${engagementId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ params }),
+      const ok = await persistDraft({ silent: true });
+      if (!ok) return;
+      if (paymentPercentWarn) {
+        setError("Corrigez l'échéancier à 100 % avant la révision officielle.");
+        return;
+      }
+      const res = await fetch(`/api/portal/engagements/${engagementId}/jpeg?force=1`, {
+        method: "POST",
       });
-      if (!patch.ok) {
-        setError("Sauvegarde impossible.");
-        return;
-      }
-      const res = await fetch(
-        `/api/portal/engagements/${engagementId}/pdf?format=jpeg&force=1`,
-        { method: "POST" },
-      );
       if (!res.ok) {
-        setError("Génération impossible.");
+        const data = (await res.json().catch(() => ({}))) as { message?: string };
+        setError(data.message ?? "Génération impossible.");
         return;
       }
-      const data = (await res.json()) as { jpegUrl?: string; version?: number; unchanged?: boolean };
+      const data = (await res.json()) as {
+        jpegUrl?: string;
+        version?: number;
+        unchanged?: boolean;
+        transmissionRecap?: string;
+      };
+      if (data.transmissionRecap) setTransmissionRecap(data.transmissionRecap);
       const url =
         data.jpegUrl ??
         (data.version
@@ -457,7 +549,21 @@ export function EngagementFormBuilder({
             ))}
           </div>
           {paymentPercentWarn ? (
-            <p className="text-xs text-amber-200">{paymentPercentWarn}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-xs text-amber-200">{paymentPercentWarn}</p>
+              <button
+                type="button"
+                className="text-xs text-[var(--scorp-gold)] underline"
+                onClick={() =>
+                  setField(
+                    "paymentSchedule",
+                    balancePaymentSchedulePercents(schedule),
+                  )
+                }
+              >
+                Ajuster à 100 %
+              </button>
+            </div>
           ) : null}
           {schedule.map((row, i) => (
             <div key={row.id || i} className="grid gap-2 rounded border border-[var(--scorp-border)] p-3">
@@ -796,7 +902,71 @@ export function EngagementFormBuilder({
         </section>
       ) : null}
 
+      <EngagementMatterPicker
+        matterId={matterId}
+        matterLabel={matterLabel}
+        disabled={busy !== null}
+        onLink={(m) => {
+          setMatterId(m.id);
+          setMatterLabel(`${m.number} · ${m.title}`);
+        }}
+        onUnlink={() => {
+          setMatterId(null);
+        }}
+      />
+
+      {catalogPacks.length > 0 ? (
+        <section className="space-y-2">
+          <h2 className="text-sm font-medium text-white">Appliquer un pack</h2>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {catalogPacks.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className="rounded border border-[var(--scorp-border)] p-3 text-left hover:border-[var(--scorp-gold)]"
+                disabled={busy !== null}
+                onClick={() => void applyPack(p.id, "merge")}
+              >
+                <span className="text-sm text-white">{p.title}</span>
+                {p.description ? (
+                  <span className="mt-1 block text-xs text-[var(--scorp-muted)]">{p.description}</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+          {packConfirm ? (
+            <div className="rounded border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">
+              <p>Des honoraires ou contreparties existent. Fusionner ou remplacer ?</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="text-xs underline"
+                  onClick={() => void applyPack(packConfirm.packId, "merge", true)}
+                >
+                  Fusionner
+                </button>
+                <button
+                  type="button"
+                  className="text-xs underline"
+                  onClick={() => void applyPack(packConfirm.packId, "replace_financials", true)}
+                >
+                  Remplacer les montants
+                </button>
+                <button type="button" className="text-xs text-[var(--scorp-muted)]" onClick={() => setPackConfirm(null)}>
+                  Annuler
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
       {error ? <p className="text-xs text-red-400">{error}</p> : null}
+      {saveStatus === "saving" ? (
+        <p className="text-xs text-[var(--scorp-muted)]">Sauvegarde…</p>
+      ) : saveStatus === "saved" ? (
+        <p className="text-xs text-[var(--scorp-muted)]">Enregistré</p>
+      ) : null}
 
       {templateMeta.fieldGroups.map((group) => (
         <section key={group.label} className="space-y-3">
@@ -845,7 +1015,7 @@ export function EngagementFormBuilder({
         <button
           type="button"
           className="scorp-btn-primary px-4 py-2 text-sm"
-          disabled={busy !== null || isOrphan}
+          disabled={busy !== null || isOrphan || Boolean(paymentPercentWarn)}
           onClick={() => void generateJpeg(false)}
         >
           {busy === "jpeg" ? "JPEG…" : "Générer la révision officielle (JPEG)"}
@@ -869,6 +1039,27 @@ export function EngagementFormBuilder({
           </a>
         ) : null}
       </div>
+
+      {transmissionRecap ? (
+        <section className="space-y-2">
+          <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
+            Transmission sécurisée
+          </h3>
+          <textarea
+            readOnly
+            rows={6}
+            className="w-full rounded border border-[var(--scorp-border)] bg-black/30 p-3 text-xs text-white"
+            value={transmissionRecap}
+          />
+          <button
+            type="button"
+            className="text-xs text-[var(--scorp-gold)] underline"
+            onClick={() => void navigator.clipboard.writeText(transmissionRecap)}
+          >
+            Copier le récapitulatif
+          </button>
+        </section>
+      ) : null}
 
       {revisions.length > 0 ? (
         <section className="space-y-2 border-t border-[var(--scorp-border)] pt-4">

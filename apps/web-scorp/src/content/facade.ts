@@ -217,20 +217,22 @@ export const facadeMentions = {
 } as const;
 
 export const facadeGate = {
-  secureChannelLabel: "Canal d'accès sécurisé",
-  loginTitle: "Connexion sécurisée",
-  loginDescription:
-    "Réservé aux clients et collaborateurs du cabinet. Authentification via le canal interne du cabinet.",
-  loginAsideTitle: "Accès réservé",
-  loginAsideBody:
-    "Dossiers, rapports et outils ne sont pas exposés sur la vitrine publique. Chaque connexion est tracée côté cabinet.",
+  secureChannelLabel: "Espace interne",
+  internalBadge: "ESPACE INTERNE · PORTAIL CABINET & PARTENAIRES",
+  profileIndividual: "Suivi des procédures et dossiers confiés au cabinet.",
+  profileEmployer: "Mandats, contrats de personnel et conventions entre structures.",
+  profileStaff: "Dossiers, outils juridiques et coordination interne.",
+  loginTitle: "Portail cabinet",
+  loginDescription: "Accès réservé aux clients, partenaires et collaborateurs Sinclair Corporation.",
+  loginAsideTitle: "Espace interne",
+  loginAsideBody: "Identifiez-vous pour consulter vos dossiers et mandats.",
   loginClients: "Consultation des affaires qui vous sont confiées.",
   loginStaff: "Associés : dossiers, outils pénal et administration des accès.",
   loginExistingAccountTitle: "J'ai déjà un compte",
   loginInvitationTitle: "Première connexion",
   loginInvitationBody:
-    "La création de compte se fait uniquement avec le lien personnel envoyé par le cabinet (Discord, mail, rendez-vous). Ouvrez ce lien : il vous mènera à « Créer mon compte ». Il n'y a pas d'inscription libre sur cette page.",
-  loginDiscordSectionTitle: "Compte déjà relié à Discord",
+    "Ouvrez un accès avec votre identité civile, ou activez une accréditation nominative transmise par le cabinet.",
+  loginDiscordSectionTitle: "Discord",
   loginCredentialsCta: "Se connecter",
   loginUsernameLabel: "Identifiant cabinet",
   loginPasswordLabel: "Mot de passe",
@@ -316,14 +318,14 @@ export const facadeInvitation = {
 
 export const facadePortal = {
   visitorBanner:
-    "Connexion Discord sans lien d'invitation : vous êtes visiteur. Pour accéder aux dossiers et outils, utilisez le lien du cabinet ou complétez une demande d'accès.",
+    "Accès visiteur : rattachez un dossier client, une structure employeur ou transmettez une demande d'accréditation depuis Mon compte ou l'assistant d'entrée.",
   patronWelcome: (orgName: string) =>
     `Compte activé. Vous êtes dirigeant de ${orgName}. Mandats, personnel et contrats B2B sont accessibles depuis ce dossier.`,
   patronWelcomeDismiss: "Fermer",
   welcomeSuffix: "Portail confidentiel.",
   accountCardTitle: "Mon compte",
   accountCardText: "Identité cabinet, portrait professionnel et coordonnées.",
-  hudChannelLabel: "CANAL · SUB ROSA · PORTAIL",
+  hudChannelLabel: "ESPACE INTERNE · PORTAIL CABINET",
 } as const;
 
 export const facadePortalContracts = {

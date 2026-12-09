@@ -17,6 +17,7 @@ export default async function EngagementEditorPage({ params }: { params: Promise
   const row = await scorpDb.clientEngagement.findUnique({
     where: { id },
     include: {
+      matter: { select: { id: true, number: true, title: true } },
       organization: {
         select: {
           id: true,
@@ -59,7 +60,13 @@ export default async function EngagementEditorPage({ params }: { params: Promise
         <EngagementFormBuilder
           engagementId={row.id}
           templateId={row.templateId}
+          initialUpdatedAt={row.updatedAt.toISOString()}
+          initialMatterId={row.matterId}
+          initialMatterLabel={
+            row.matter ? `${row.matter.number} · ${row.matter.title}` : null
+          }
           initialParams={paramsResolved as Record<string, unknown>}
+          catalogPacks={catalog.packs}
           templateMeta={template}
           fieldDefs={catalog.fieldDefs}
           moduleKeys={template.moduleKeys}

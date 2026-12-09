@@ -79,6 +79,13 @@ export async function submitAccessRequest(formData: FormData) {
       },
     });
   }
+  const { createPortalInboxThread } = await import("@/lib/inbox/inbox-service");
+  await createPortalInboxThread({
+    title: "Demande d'accréditation portail",
+    subjectKind: "GENERAL",
+    message: `Rôle demandé : ${roleRequested}\n\n${motive}`,
+    author: user,
+  }).catch(() => null);
   revalidatePath("/onboarding");
   revalidatePath("/portal/compte");
 }
@@ -613,6 +620,13 @@ export async function updateClientRecord(clientRecordId: string, formData: FormD
   const phoneRp = String(formData.get("phoneRp") ?? "").trim() || null;
   const notesRaw = String(formData.get("notes") ?? "").trim();
   const notes = canViewAllMatters(user) ? notesRaw || null : undefined;
+  const portalDiscordRaw = String(formData.get("portalDiscordId") ?? "").trim();
+  const portalDiscordId =
+    canViewAllMatters(user) && portalDiscordRaw
+      ? portalDiscordRaw
+      : canViewAllMatters(user)
+        ? null
+        : undefined;
 
   await scorpDb.clientRecord.update({
     where: { id: clientRecordId },
@@ -620,6 +634,7 @@ export async function updateClientRecord(clientRecordId: string, formData: FormD
       ...(displayName ? { displayName } : {}),
       phoneRp,
       ...(notes !== undefined ? { notes } : {}),
+      ...(portalDiscordId !== undefined ? { portalDiscordId } : {}),
     },
   });
 

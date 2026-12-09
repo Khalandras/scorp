@@ -12,7 +12,8 @@ import { z } from "zod";
 const bodySchema = z.object({
   loginUsername: z.string().min(3).max(32),
   password: z.string().min(12).max(200),
-  displayName: z.string().min(2).max(120),
+  displayName: z.string().min(2).max(120).optional(),
+  civilName: z.string().min(2).max(120).optional(),
   inviteToken: z.string().min(16).max(128).optional(),
 });
 
@@ -35,40 +36,38 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "weak_password", message: pwdErr }, { status: 400 });
   }
 
+  const displayName = (parsed.data.civilName ?? parsed.data.displayName ?? "").trim();
+  if (!displayName) {
+    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
   const inviteToken = parsed.data.inviteToken?.trim();
-  if (!inviteToken) {
-    return NextResponse.json(
-      {
-        error: "invite_required",
-        message: "Création de compte réservée aux liens d'invitation du cabinet.",
-      },
-      { status: 400 },
-    );
-  }
+  let resolvedInvite: Awaited<ReturnType<typeof resolvePortalInviteByToken>> | null = null;
 
-  const resolved = await resolvePortalInviteByToken(inviteToken);
-  if (!resolved.ok) {
-    return NextResponse.json(
-      {
-        error: "invite_invalid",
-        message: fulfillErrorMessage("invite_invalid"),
-        reason: resolved.reason,
-      },
-      { status: 400 },
-    );
-  }
-
-  const pendingHash = await readPendingInviteHash();
-  if (pendingHash) {
-    const expected = hashPortalInviteToken(inviteToken);
-    if (pendingHash !== expected) {
+  if (inviteToken) {
+    resolvedInvite = await resolvePortalInviteByToken(inviteToken);
+    if (!resolvedInvite.ok) {
       return NextResponse.json(
         {
-          error: "invite_mismatch",
-          message: "Ouvrez d'abord le lien d'invitation reçu, puis créez le compte depuis cette page.",
+          error: "invite_invalid",
+          message: fulfillErrorMessage("invite_invalid"),
+          reason: resolvedInvite.reason,
         },
         { status: 400 },
       );
+    }
+    const pendingHash = await readPendingInviteHash();
+    if (pendingHash) {
+      const expected = hashPortalInviteToken(inviteToken);
+      if (pendingHash !== expected) {
+        return NextResponse.json(
+          {
+            error: "invite_mismatch",
+            message: "Ouvrez d'abord le lien d'invitation reçu, puis créez le compte depuis cette page.",
+          },
+          { status: 400 },
+        );
+      }
     }
   }
 
@@ -88,27 +87,37 @@ export async function POST(request: Request) {
       passwordHash,
       profile: {
         create: {
-          displayName: parsed.data.displayName.trim(),
+          displayName,
           profileStatus: ProfileStatus.DRAFT,
         },
       },
     },
   });
 
-  const fulfill = await fulfillPortalInviteForUser(resolved.invite.id, user.id);
-  await clearPendingInviteCookie();
+  if (inviteToken && resolvedInvite?.ok) {
+    const fulfill = await fulfillPortalInviteForUser(resolvedInvite.invite.id, user.id);
+    await clearPendingInviteCookie();
 
-  if ("error" in fulfill) {
-    await scorpDb.user.delete({ where: { id: user.id } }).catch(() => null);
-    return NextResponse.json(
-      { error: fulfill.error, message: fulfillErrorMessage(fulfill.error) },
-      { status: 400 },
-    );
+    if ("error" in fulfill) {
+      await scorpDb.user.delete({ where: { id: user.id } }).catch(() => null);
+      return NextResponse.json(
+        { error: fulfill.error, message: fulfillErrorMessage(fulfill.error) },
+        { status: 400 },
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      redirectPath: fulfill.redirectPath,
+      userId: user.id,
+    });
   }
+
+  await clearPendingInviteCookie().catch(() => null);
 
   return NextResponse.json({
     ok: true,
-    redirectPath: fulfill.redirectPath,
+    next: "/onboarding",
     userId: user.id,
   });
 }

@@ -6,6 +6,10 @@ import { getEngagementApiUser } from "@/lib/engagements/engagement-api-auth";
 import { updateEngagementDraft } from "@/lib/engagements/engagement-db";
 import { assertEngagementOrganization } from "@/lib/engagements/engagement-org-access";
 import { applyOrgToEngagementParams } from "@/lib/engagements/engagement-org-prefill";
+import {
+  loadEngagementMatterForUser,
+  mergeParamsWithMatter,
+} from "@/lib/engagements/engagement-matter-access";
 import { ClientEngagementStatus, scorpDb } from "@khalandras/db-scorp";
 
 type RouteCtx = { params: Promise<{ id: string }> };
@@ -47,11 +51,29 @@ export async function PATCH(request: Request, ctx: RouteCtx) {
     matterId?: string | null;
     organizationId?: string | null;
     attachOrganizationId?: string;
+    syncMatterRef?: boolean;
+    clientUpdatedAt?: string;
   };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  if (row.status === ClientEngagementStatus.FINAL && body.params !== undefined) {
+    return NextResponse.json({ error: "engagement_finalized" }, { status: 409 });
+  }
+
+  if (body.clientUpdatedAt) {
+    const clientTs = new Date(body.clientUpdatedAt).getTime();
+    const serverTs = row.updatedAt.getTime();
+    if (!Number.isNaN(clientTs) && clientTs !== serverTs) {
+      const params = resolveEngagementParams(row.templateId, row.paramsJson as Record<string, unknown>);
+      return NextResponse.json(
+        { error: "stale_draft", engagement: { ...row, params } },
+        { status: 409 },
+      );
+    }
   }
 
   if (body.organizationId === null) {
@@ -76,10 +98,31 @@ export async function PATCH(request: Request, ctx: RouteCtx) {
     paramsJson = applyOrgToEngagementParams(orgCheck.org, base);
   }
 
+  let matterIdPatch = body.matterId;
+  const effectiveOrgId =
+    organizationId ?? body.organizationId?.trim() ?? row.organizationId ?? undefined;
+  if (body.matterId !== undefined && body.matterId !== null) {
+    const matterLoad = await loadEngagementMatterForUser(user, body.matterId, effectiveOrgId);
+    if (!matterLoad.ok) {
+      const status =
+        matterLoad.code === "matter_org_mismatch"
+          ? 409
+          : matterLoad.code === "matter_forbidden"
+            ? 403
+            : 404;
+      return NextResponse.json({ error: matterLoad.code }, { status });
+    }
+    const syncRef = body.syncMatterRef !== false;
+    const base =
+      paramsJson ?? (row.paramsJson as Record<string, unknown>);
+    paramsJson = mergeParamsWithMatter(base, matterLoad.matter, syncRef);
+    matterIdPatch = matterLoad.matter.id;
+  }
+
   const updated = await updateEngagementDraft(row, {
     ...(paramsJson ? { paramsJson } : {}),
     ...(body.status !== undefined ? { status: body.status } : {}),
-    ...(body.matterId !== undefined ? { matterId: body.matterId } : {}),
+    ...(matterIdPatch !== undefined ? { matterId: matterIdPatch } : {}),
     ...(organizationId !== undefined ? { organizationId } : {}),
     updatedByUserId: user.id,
   });

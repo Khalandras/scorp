@@ -19,6 +19,9 @@ import {
   type ClientEngagement,
   scorpDb,
 } from "@khalandras/db-scorp";
+import { assertEngagementPublishable, EngagementPublishError } from "@/lib/engagements/engagement-publish-validation";
+
+export { EngagementPublishError };
 
 export function engagementTitleFromParams(templateId: string, params: EngagementParams): string {
   const t = getTemplate(templateId);
@@ -122,6 +125,8 @@ export async function generateEngagementRevision(input: {
   if (input.format === "html") {
     return { kind: "html", html };
   }
+
+  assertEngagementPublishable(params);
 
   const last = await scorpDb.clientEngagementRevision.findFirst({
     where: { engagementId: input.engagement.id },

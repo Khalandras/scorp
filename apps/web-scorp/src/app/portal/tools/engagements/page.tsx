@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 export default async function EngagementsHubPage({
   searchParams,
 }: {
-  searchParams: Promise<{ template?: string; orgId?: string }>;
+  searchParams: Promise<{ template?: string; orgId?: string; matterId?: string; packId?: string }>;
 }) {
   const { user } = await requireUser();
   if (!hasMinRole(user.siteRole, SiteRole.ASSISTANT) && !user.khandralasModerator && !user.isCeo) {
@@ -72,6 +72,8 @@ export default async function EngagementsHubPage({
           }))}
           initialOrgId={sp.orgId}
           initialTemplate={sp.template}
+          initialMatterId={sp.matterId}
+          initialPackId={sp.packId}
         />
       </div>
     </PortalPageFrame>

@@ -125,6 +125,17 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
             <textarea name="notes" rows={4} defaultValue={record.notes ?? ""} className="mt-1 w-full" />
           </label>
         ) : null}
+        {canViewAllMatters(user) ? (
+          <label className="block">
+            <span className="text-xs text-[var(--scorp-muted)]">Discord dossé (ID numérique, auto-accreditation)</span>
+            <input
+              name="portalDiscordId"
+              defaultValue={record.portalDiscordId ?? ""}
+              className="mt-1 w-full font-mono text-xs"
+              placeholder="ex. 123456789012345678"
+            />
+          </label>
+        ) : null}
         <button type="submit" className="text-xs scorp-link">
           Enregistrer la fiche
         </button>

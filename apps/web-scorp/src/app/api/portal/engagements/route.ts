@@ -10,6 +10,10 @@ import { createEngagementDraft } from "@/lib/engagements/engagement-db";
 import { canGenerateEngagements } from "@/lib/engagements/engagement-access";
 import { assertEngagementOrganization } from "@/lib/engagements/engagement-org-access";
 import { applyOrgToEngagementParams } from "@/lib/engagements/engagement-org-prefill";
+import {
+  loadEngagementMatterForUser,
+  mergeParamsWithMatter,
+} from "@/lib/engagements/engagement-matter-access";
 import { scorpDb } from "@khalandras/db-scorp";
 
 export async function GET(request: Request) {
@@ -105,7 +109,8 @@ export async function POST(request: Request) {
   }
   if (!templateId) return NextResponse.json({ error: "template_required" }, { status: 400 });
 
-  const organizationId = body.organizationId?.trim() || undefined;
+  let organizationId = body.organizationId?.trim() || undefined;
+  const matterId = body.matterId?.trim() || undefined;
 
   try {
     getTemplate(templateId);
@@ -136,10 +141,35 @@ export async function POST(request: Request) {
     mergedParams = applyOrgToEngagementParams(orgCheck.org, mergedParams);
   }
 
+  let resolvedMatterId: string | null = matterId ?? null;
+  if (matterId) {
+    const matterLoad = await loadEngagementMatterForUser(user, matterId, organizationId ?? null);
+    if (!matterLoad.ok) {
+      const status =
+        matterLoad.code === "matter_org_mismatch"
+          ? 409
+          : matterLoad.code === "matter_forbidden"
+            ? 403
+            : 404;
+      return NextResponse.json({ error: matterLoad.code }, { status });
+    }
+    mergedParams = mergeParamsWithMatter(mergedParams, matterLoad.matter, true);
+    if (!organizationId && matterLoad.matter.organizationId) {
+      const orgCheck = await assertEngagementOrganization(user, matterLoad.matter.organizationId);
+      if (!orgCheck.ok) {
+        const status = orgCheck.code === "not_found" ? 404 : 403;
+        return NextResponse.json({ error: orgCheck.code }, { status });
+      }
+      organizationId = matterLoad.matter.organizationId;
+      mergedParams = applyOrgToEngagementParams(orgCheck.org, mergedParams);
+    }
+    resolvedMatterId = matterLoad.matter.id;
+  }
+
   const row = await createEngagementDraft({
     templateId,
     createdByUserId: user.id,
-    matterId: body.matterId,
+    matterId: resolvedMatterId,
     organizationId: organizationId ?? null,
     params: mergedParams,
   });

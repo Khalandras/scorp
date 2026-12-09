@@ -54,7 +54,11 @@ export async function middleware(request: NextRequest) {
     if (!userId) {
       return NextResponse.redirect(new URL("/login", request.url));
     }
-    if (pathname !== "/portal" && (SITE_ROLE_RANK[siteRole] ?? 0) < MIN_CLIENT_RANK) {
+    const rank = SITE_ROLE_RANK[siteRole] ?? 0;
+    if (rank < MIN_CLIENT_RANK) {
+      if (pathname === "/portal" || pathname.startsWith("/portal?")) {
+        return NextResponse.redirect(new URL("/onboarding", request.url));
+      }
       if (pathname.startsWith("/portal/tools") || pathname.startsWith("/portal/matters")) {
         return NextResponse.redirect(new URL("/onboarding", request.url));
       }

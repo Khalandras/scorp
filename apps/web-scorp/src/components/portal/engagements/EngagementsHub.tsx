@@ -43,6 +43,8 @@ export function EngagementsHub({
   engagements,
   initialOrgId,
   initialTemplate,
+  initialMatterId,
+  initialPackId,
 }: {
   orgs: OrgRow[];
   packs: PackRow[];
@@ -51,6 +53,8 @@ export function EngagementsHub({
   engagements: EngagementRow[];
   initialOrgId?: string;
   initialTemplate?: string;
+  initialMatterId?: string;
+  initialPackId?: string;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -61,6 +65,11 @@ export function EngagementsHub({
     const fromUrl = searchParams.get("orgId")?.trim();
     return fromUrl || initialOrgId || "";
   }, [searchParams, initialOrgId]);
+
+  const matterIdFromUrl = useMemo(() => {
+    const fromUrl = searchParams.get("matterId")?.trim();
+    return fromUrl || initialMatterId?.trim() || "";
+  }, [searchParams, initialMatterId]);
 
   const selectedOrg = orgs.find((o) => o.id === selectedOrgId);
 
@@ -89,11 +98,11 @@ export function EngagementsHub({
       const res = await fetch("/api/portal/engagements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          packId
-            ? { packId, organizationId: selectedOrgId }
-            : { templateId, organizationId: selectedOrgId },
-        ),
+        body: JSON.stringify({
+          ...(packId ? { packId } : { templateId }),
+          organizationId: selectedOrgId,
+          ...(matterIdFromUrl ? { matterId: matterIdFromUrl } : {}),
+        }),
       });
       if (!res.ok) {
         setError("Création impossible. Vérifiez l'entreprise sélectionnée.");

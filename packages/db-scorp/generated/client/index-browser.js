@@ -191,6 +191,7 @@ exports.Prisma.ClientRecordScalarFieldEnum = {
   aliases: 'aliases',
   phoneRp: 'phoneRp',
   notes: 'notes',
+  portalDiscordId: 'portalDiscordId',
   linkedUserId: 'linkedUserId',
   createdById: 'createdById',
   createdAt: 'createdAt',
@@ -620,6 +621,24 @@ exports.Prisma.PatronAttachmentRequestScalarFieldEnum = {
   resolvedAt: 'resolvedAt'
 };
 
+exports.Prisma.AccountClaimRequestScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  status: 'status',
+  requesterUserId: 'requesterUserId',
+  clientRecordId: 'clientRecordId',
+  employerOrgId: 'employerOrgId',
+  claimedRoleLabel: 'claimedRoleLabel',
+  identityNote: 'identityNote',
+  auditSearchHint: 'auditSearchHint',
+  autoApproved: 'autoApproved',
+  reviewedByUserId: 'reviewedByUserId',
+  resolutionNote: 'resolutionNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  resolvedAt: 'resolvedAt'
+};
+
 exports.Prisma.HostedFolderScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -893,6 +912,18 @@ exports.PortalInviteStatus = exports.$Enums.PortalInviteStatus = {
   RESERVED: 'RESERVED'
 };
 
+exports.AccountClaimKind = exports.$Enums.AccountClaimKind = {
+  CLIENT_RECORD: 'CLIENT_RECORD',
+  EMPLOYER_ORG: 'EMPLOYER_ORG'
+};
+
+exports.AccountClaimStatus = exports.$Enums.AccountClaimStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.HostedAssetSource = exports.$Enums.HostedAssetSource = {
   FILE: 'FILE',
   URL: 'URL',
@@ -937,6 +968,7 @@ exports.Prisma.ModelName = {
   InterOrgAgreement: 'InterOrgAgreement',
   PortalInvite: 'PortalInvite',
   PatronAttachmentRequest: 'PatronAttachmentRequest',
+  AccountClaimRequest: 'AccountClaimRequest',
   HostedFolder: 'HostedFolder',
   HostedAsset: 'HostedAsset'
 };

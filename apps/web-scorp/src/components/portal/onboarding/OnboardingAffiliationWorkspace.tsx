@@ -1,0 +1,266 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { submitAccessRequest } from "@/app/actions";
+
+type ClaimRow = {
+  id: string;
+  kind: string;
+  status: string;
+  resolutionNote: string | null;
+  createdAt: string;
+};
+
+export function OnboardingAffiliationWorkspace({
+  defaultDisplayName,
+}: {
+  defaultDisplayName: string;
+}) {
+  const [mode, setMode] = useState<"choose" | "client" | "employer" | "contact">("choose");
+  const [claims, setClaims] = useState<ClaimRow[]>([]);
+  const [matterNumber, setMatterNumber] = useState("");
+  const [civilName, setCivilName] = useState(defaultDisplayName);
+  const [clientMatch, setClientMatch] = useState<{ clientRecordId: string; labelMasked: string } | null>(
+    null,
+  );
+  const [orgQuery, setOrgQuery] = useState("");
+  const [orgItems, setOrgItems] = useState<{ id: string; legalNameMasked: string }[]>([]);
+  const [selectedOrgId, setSelectedOrgId] = useState("");
+  const [roleLabel, setRoleLabel] = useState("");
+  const [identityNote, setIdentityNote] = useState("");
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadClaims = useCallback(async () => {
+    const res = await fetch("/api/portal/account-claims");
+    if (!res.ok) return;
+    const data = (await res.json()) as { claims: ClaimRow[] };
+    setClaims(data.claims ?? []);
+  }, []);
+
+  useEffect(() => {
+    void loadClaims();
+  }, [loadClaims]);
+
+  async function searchClient() {
+    setError(null);
+    setClientMatch(null);
+    const res = await fetch("/api/portal/account-claims/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "CLIENT_RECORD",
+        matterNumber: matterNumber.trim(),
+        civilName: civilName.trim(),
+      }),
+    });
+    const data = (await res.json()) as { match?: { clientRecordId: string; labelMasked: string } };
+    if (!data.match) {
+      setError("Aucune correspondance. Vérifiez le numéro de dossier et l'identité civile.");
+      return;
+    }
+    setClientMatch(data.match);
+  }
+
+  async function submitClientClaim() {
+    if (!clientMatch) return;
+    const res = await fetch("/api/portal/account-claims", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "CLIENT_RECORD",
+        clientRecordId: clientMatch.clientRecordId,
+      }),
+    });
+    const data = (await res.json()) as { autoApproved?: boolean; nextPath?: string; error?: string };
+    if (!res.ok) {
+      setError(data.error ?? "Demande impossible.");
+      return;
+    }
+    setMessage(
+      data.autoApproved
+        ? "Dossier rattaché. Vous pouvez accéder à vos affaires."
+        : "Demande transmise au cabinet pour validation.",
+    );
+    void loadClaims();
+  }
+
+  async function searchOrgs() {
+    const res = await fetch("/api/portal/account-claims/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "EMPLOYER_ORG", query: orgQuery }),
+    });
+    const data = (await res.json()) as { items: { id: string; legalNameMasked: string }[] };
+    setOrgItems(data.items ?? []);
+  }
+
+  async function submitEmployerClaim() {
+    if (!selectedOrgId || identityNote.trim().length < 20) {
+      setError("Sélectionnez une structure et décrivez votre fonction (20 caractères minimum).");
+      return;
+    }
+    const res = await fetch("/api/portal/account-claims", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: "EMPLOYER_ORG",
+        employerOrgId: selectedOrgId,
+        claimedRoleLabel: roleLabel,
+        identityNote,
+      }),
+    });
+    if (!res.ok) {
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      setError(data.error ?? "Demande impossible.");
+      return;
+    }
+    setMessage("Demande de rattachement structure transmise au cabinet.");
+    void loadClaims();
+  }
+
+  if (mode === "choose") {
+    return (
+      <div className="space-y-6">
+        {claims.length > 0 ? (
+          <ul className="space-y-2 text-sm text-[var(--scorp-muted)]">
+            {claims.map((c) => (
+              <li key={c.id}>
+                {c.kind} · {c.status}
+                {c.resolutionNote ? ` · ${c.resolutionNote}` : ""}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="grid gap-3 md:grid-cols-3">
+          <button
+            type="button"
+            className="portal-card scorp-card-lift block p-6 text-left"
+            onClick={() => setMode("client")}
+          >
+            <p className="font-medium text-white">Rattacher un dossier client</p>
+            <p className="mt-2 text-xs text-[var(--scorp-muted)]">Par numéro d&apos;affaire et identité civile.</p>
+          </button>
+          <button
+            type="button"
+            className="portal-card scorp-card-lift block p-6 text-left"
+            onClick={() => setMode("employer")}
+          >
+            <p className="font-medium text-white">Rattacher une structure</p>
+            <p className="mt-2 text-xs text-[var(--scorp-muted)]">Société enregistrée chez S·CORP.</p>
+          </button>
+          <button
+            type="button"
+            className="portal-card scorp-card-lift block p-6 text-left"
+            onClick={() => setMode("contact")}
+          >
+            <p className="font-medium text-white">Première prise de contact</p>
+            <p className="mt-2 text-xs text-[var(--scorp-muted)]">Demande d&apos;accréditation et message au cabinet.</p>
+          </button>
+        </div>
+        <Link href="/portal" className="scorp-link text-sm">
+          Retour au portail
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <button type="button" className="text-xs text-[var(--scorp-muted)] underline" onClick={() => setMode("choose")}>
+        ← Retour
+      </button>
+      {message ? <p className="text-sm text-[var(--scorp-gold)]">{message}</p> : null}
+      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+
+      {mode === "client" ? (
+        <div className="space-y-3">
+          <input
+            className="scorp-field w-full"
+            placeholder="Numéro de dossier (MAT-…)"
+            value={matterNumber}
+            onChange={(e) => setMatterNumber(e.target.value)}
+          />
+          <input
+            className="scorp-field w-full"
+            placeholder="Nom & prénom"
+            value={civilName}
+            onChange={(e) => setCivilName(e.target.value)}
+          />
+          <button type="button" className="scorp-btn-secondary" onClick={() => void searchClient()}>
+            Rechercher
+          </button>
+          {clientMatch ? (
+            <div className="rounded border border-[var(--scorp-border)] p-4">
+              <p className="text-sm text-white">Correspondance : {clientMatch.labelMasked}</p>
+              <button type="button" className="scorp-btn-primary mt-3" onClick={() => void submitClientClaim()}>
+                Confirmer le rattachement
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {mode === "employer" ? (
+        <div className="space-y-3">
+          <input
+            className="scorp-field w-full"
+            placeholder="Recherche structure"
+            value={orgQuery}
+            onChange={(e) => setOrgQuery(e.target.value)}
+          />
+          <button type="button" className="scorp-btn-secondary" onClick={() => void searchOrgs()}>
+            Rechercher
+          </button>
+          <ul className="space-y-1 text-sm">
+            {orgItems.map((o) => (
+              <li key={o.id}>
+                <button
+                  type="button"
+                  className={`w-full rounded px-2 py-1 text-left ${selectedOrgId === o.id ? "bg-white/10 text-white" : "text-[var(--scorp-muted)]"}`}
+                  onClick={() => setSelectedOrgId(o.id)}
+                >
+                  {o.legalNameMasked}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <input
+            className="scorp-field w-full"
+            placeholder="Fonction (PDG, Gérant…)"
+            value={roleLabel}
+            onChange={(e) => setRoleLabel(e.target.value)}
+          />
+          <textarea
+            className="scorp-field w-full"
+            rows={4}
+            placeholder="Note justificative"
+            value={identityNote}
+            onChange={(e) => setIdentityNote(e.target.value)}
+          />
+          <button type="button" className="scorp-btn-primary" onClick={() => void submitEmployerClaim()}>
+            Transmettre la demande
+          </button>
+        </div>
+      ) : null}
+
+      {mode === "contact" ? (
+        <form action={submitAccessRequest} className="flex flex-col gap-4">
+          <input type="hidden" name="roleRequested" value="CLIENT" />
+          <label className="text-sm">
+            Nom affiché
+            <input name="displayName" className="scorp-field mt-2 w-full" defaultValue={defaultDisplayName} required />
+          </label>
+          <label className="text-sm">
+            Motif
+            <textarea name="motive" className="scorp-field mt-2 w-full" rows={4} required />
+          </label>
+          <button type="submit" className="scorp-btn-primary w-fit">
+            Envoyer au cabinet
+          </button>
+        </form>
+      ) : null}
+    </div>
+  );
+}

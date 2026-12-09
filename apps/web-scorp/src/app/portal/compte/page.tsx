@@ -20,13 +20,18 @@ export default async function PortalComptePage({
   const displayName = resolveDisplayName(user, session);
   const avatarUrl = resolveAvatarUrl(user, session);
 
-  const [lastRequest, patronPending] = await Promise.all([
+  const [lastRequest, patronPending, accountClaims] = await Promise.all([
     scorpDb.accessRequest.findFirst({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
     }),
     scorpDb.patronAttachmentRequest.findFirst({
       where: { requesterUserId: user.id, status: RequestStatus.PENDING },
+    }),
+    scorpDb.accountClaimRequest.findMany({
+      where: { requesterUserId: user.id },
+      orderBy: { createdAt: "desc" },
+      take: 5,
     }),
   ]);
 
@@ -118,6 +123,16 @@ export default async function PortalComptePage({
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">{accessNote}</p>
           {patronPending ? (
             <p className="mt-2 text-sm text-amber-100">{facadeAccount.patronPending}</p>
+          ) : null}
+          {accountClaims.length > 0 ? (
+            <ul className="mt-3 space-y-1 text-xs text-[var(--scorp-muted)]">
+              {accountClaims.map((c) => (
+                <li key={c.id}>
+                  Demande {c.kind} · {c.status}
+                  {c.resolutionNote ? ` · ${c.resolutionNote}` : ""}
+                </li>
+              ))}
+            </ul>
           ) : null}
           {user.siteRole === SiteRole.VISITOR && (
             <Link href="/onboarding" className="scorp-link mt-4 inline-block text-sm">

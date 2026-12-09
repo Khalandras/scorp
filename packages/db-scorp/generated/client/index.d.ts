@@ -199,6 +199,11 @@ export type PortalInvite = $Result.DefaultSelection<Prisma.$PortalInvitePayload>
  */
 export type PatronAttachmentRequest = $Result.DefaultSelection<Prisma.$PatronAttachmentRequestPayload>
 /**
+ * Model AccountClaimRequest
+ * 
+ */
+export type AccountClaimRequest = $Result.DefaultSelection<Prisma.$AccountClaimRequestPayload>
+/**
  * Model HostedFolder
  * 
  */
@@ -314,6 +319,24 @@ export const PortalInviteStatus: {
 };
 
 export type PortalInviteStatus = (typeof PortalInviteStatus)[keyof typeof PortalInviteStatus]
+
+
+export const AccountClaimKind: {
+  CLIENT_RECORD: 'CLIENT_RECORD',
+  EMPLOYER_ORG: 'EMPLOYER_ORG'
+};
+
+export type AccountClaimKind = (typeof AccountClaimKind)[keyof typeof AccountClaimKind]
+
+
+export const AccountClaimStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type AccountClaimStatus = (typeof AccountClaimStatus)[keyof typeof AccountClaimStatus]
 
 
 export const ProfileStatus: {
@@ -584,6 +607,14 @@ export const InterOrgCabinetVisaStatus: typeof $Enums.InterOrgCabinetVisaStatus
 export type PortalInviteStatus = $Enums.PortalInviteStatus
 
 export const PortalInviteStatus: typeof $Enums.PortalInviteStatus
+
+export type AccountClaimKind = $Enums.AccountClaimKind
+
+export const AccountClaimKind: typeof $Enums.AccountClaimKind
+
+export type AccountClaimStatus = $Enums.AccountClaimStatus
+
+export const AccountClaimStatus: typeof $Enums.AccountClaimStatus
 
 export type ProfileStatus = $Enums.ProfileStatus
 
@@ -1170,6 +1201,16 @@ export class PrismaClient<
   get patronAttachmentRequest(): Prisma.PatronAttachmentRequestDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.accountClaimRequest`: Exposes CRUD operations for the **AccountClaimRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AccountClaimRequests
+    * const accountClaimRequests = await prisma.accountClaimRequest.findMany()
+    * ```
+    */
+  get accountClaimRequest(): Prisma.AccountClaimRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.hostedFolder`: Exposes CRUD operations for the **HostedFolder** model.
     * Example usage:
     * ```ts
@@ -1666,6 +1707,7 @@ export namespace Prisma {
     InterOrgAgreement: 'InterOrgAgreement',
     PortalInvite: 'PortalInvite',
     PatronAttachmentRequest: 'PatronAttachmentRequest',
+    AccountClaimRequest: 'AccountClaimRequest',
     HostedFolder: 'HostedFolder',
     HostedAsset: 'HostedAsset'
   };
@@ -1686,7 +1728,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "hostedFolder" | "hostedAsset"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4428,6 +4470,80 @@ export namespace Prisma {
           }
         }
       }
+      AccountClaimRequest: {
+        payload: Prisma.$AccountClaimRequestPayload<ExtArgs>
+        fields: Prisma.AccountClaimRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AccountClaimRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AccountClaimRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.AccountClaimRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AccountClaimRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          findMany: {
+            args: Prisma.AccountClaimRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>[]
+          }
+          create: {
+            args: Prisma.AccountClaimRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          createMany: {
+            args: Prisma.AccountClaimRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AccountClaimRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.AccountClaimRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          update: {
+            args: Prisma.AccountClaimRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.AccountClaimRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AccountClaimRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AccountClaimRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.AccountClaimRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountClaimRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.AccountClaimRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAccountClaimRequest>
+          }
+          groupBy: {
+            args: Prisma.AccountClaimRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AccountClaimRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AccountClaimRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<AccountClaimRequestCountAggregateOutputType> | number
+          }
+        }
+      }
       HostedFolder: {
         payload: Prisma.$HostedFolderPayload<ExtArgs>
         fields: Prisma.HostedFolderFieldRefs
@@ -4709,6 +4825,7 @@ export namespace Prisma {
     interOrgAgreement?: InterOrgAgreementOmit
     portalInvite?: PortalInviteOmit
     patronAttachmentRequest?: PatronAttachmentRequestOmit
+    accountClaimRequest?: AccountClaimRequestOmit
     hostedFolder?: HostedFolderOmit
     hostedAsset?: HostedAssetOmit
   }
@@ -4828,6 +4945,8 @@ export namespace Prisma {
     interOrgCabinetDecisions: number
     orgServiceOfferingsApproved: number
     hostedAssetsUploaded: number
+    accountClaimsSubmitted: number
+    accountClaimsReviewed: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4868,6 +4987,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: boolean | UserCountOutputTypeCountInterOrgCabinetDecisionsArgs
     orgServiceOfferingsApproved?: boolean | UserCountOutputTypeCountOrgServiceOfferingsApprovedArgs
     hostedAssetsUploaded?: boolean | UserCountOutputTypeCountHostedAssetsUploadedArgs
+    accountClaimsSubmitted?: boolean | UserCountOutputTypeCountAccountClaimsSubmittedArgs
+    accountClaimsReviewed?: boolean | UserCountOutputTypeCountAccountClaimsReviewedArgs
   }
 
   // Custom InputTypes
@@ -5140,6 +5261,20 @@ export namespace Prisma {
     where?: HostedAssetWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAccountClaimsSubmittedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountClaimRequestWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAccountClaimsReviewedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountClaimRequestWhereInput
+  }
+
 
   /**
    * Count Type LegalArticleCountOutputType
@@ -5181,6 +5316,7 @@ export namespace Prisma {
     employerOrganizations: number
     inboxThreads: number
     portalInvites: number
+    accountClaimRequests: number
   }
 
   export type ClientRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5188,6 +5324,7 @@ export namespace Prisma {
     employerOrganizations?: boolean | ClientRecordCountOutputTypeCountEmployerOrganizationsArgs
     inboxThreads?: boolean | ClientRecordCountOutputTypeCountInboxThreadsArgs
     portalInvites?: boolean | ClientRecordCountOutputTypeCountPortalInvitesArgs
+    accountClaimRequests?: boolean | ClientRecordCountOutputTypeCountAccountClaimRequestsArgs
   }
 
   // Custom InputTypes
@@ -5227,6 +5364,13 @@ export namespace Prisma {
    */
   export type ClientRecordCountOutputTypeCountPortalInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PortalInviteWhereInput
+  }
+
+  /**
+   * ClientRecordCountOutputType without action
+   */
+  export type ClientRecordCountOutputTypeCountAccountClaimRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountClaimRequestWhereInput
   }
 
 
@@ -5607,6 +5751,7 @@ export namespace Prisma {
     inboxThreads: number
     portalInvites: number
     patronAttachmentRequests: number
+    accountClaimRequests: number
     serviceOfferings: number
     agreementsAsAuthor: number
     agreementsAsCounterparty: number
@@ -5621,6 +5766,7 @@ export namespace Prisma {
     inboxThreads?: boolean | EmployerOrganizationCountOutputTypeCountInboxThreadsArgs
     portalInvites?: boolean | EmployerOrganizationCountOutputTypeCountPortalInvitesArgs
     patronAttachmentRequests?: boolean | EmployerOrganizationCountOutputTypeCountPatronAttachmentRequestsArgs
+    accountClaimRequests?: boolean | EmployerOrganizationCountOutputTypeCountAccountClaimRequestsArgs
     serviceOfferings?: boolean | EmployerOrganizationCountOutputTypeCountServiceOfferingsArgs
     agreementsAsAuthor?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsAuthorArgs
     agreementsAsCounterparty?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsCounterpartyArgs
@@ -5685,6 +5831,13 @@ export namespace Prisma {
    */
   export type EmployerOrganizationCountOutputTypeCountPatronAttachmentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PatronAttachmentRequestWhereInput
+  }
+
+  /**
+   * EmployerOrganizationCountOutputType without action
+   */
+  export type EmployerOrganizationCountOutputTypeCountAccountClaimRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountClaimRequestWhereInput
   }
 
   /**
@@ -6228,6 +6381,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
+    accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
+    accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6325,6 +6480,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
+    accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
+    accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6371,6 +6528,8 @@ export namespace Prisma {
       interOrgCabinetDecisions: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       orgServiceOfferingsApproved: Prisma.$OrgServiceOfferingPayload<ExtArgs>[]
       hostedAssetsUploaded: Prisma.$HostedAssetPayload<ExtArgs>[]
+      accountClaimsSubmitted: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
+      accountClaimsReviewed: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6820,6 +6979,8 @@ export namespace Prisma {
     interOrgCabinetDecisions<T extends User$interOrgCabinetDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgCabinetDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orgServiceOfferingsApproved<T extends User$orgServiceOfferingsApprovedArgs<ExtArgs> = {}>(args?: Subset<T, User$orgServiceOfferingsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hostedAssetsUploaded<T extends User$hostedAssetsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$hostedAssetsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountClaimsSubmitted<T extends User$accountClaimsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountClaimsReviewed<T extends User$accountClaimsReviewedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8156,6 +8317,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: HostedAssetScalarFieldEnum | HostedAssetScalarFieldEnum[]
+  }
+
+  /**
+   * User.accountClaimsSubmitted
+   */
+  export type User$accountClaimsSubmittedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    where?: AccountClaimRequestWhereInput
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    cursor?: AccountClaimRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
+  }
+
+  /**
+   * User.accountClaimsReviewed
+   */
+  export type User$accountClaimsReviewedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    where?: AccountClaimRequestWhereInput
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    cursor?: AccountClaimRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
   }
 
   /**
@@ -12648,6 +12857,7 @@ export namespace Prisma {
     displayName: string | null
     phoneRp: string | null
     notes: string | null
+    portalDiscordId: string | null
     linkedUserId: string | null
     createdById: string | null
     createdAt: Date | null
@@ -12659,6 +12869,7 @@ export namespace Prisma {
     displayName: string | null
     phoneRp: string | null
     notes: string | null
+    portalDiscordId: string | null
     linkedUserId: string | null
     createdById: string | null
     createdAt: Date | null
@@ -12671,6 +12882,7 @@ export namespace Prisma {
     aliases: number
     phoneRp: number
     notes: number
+    portalDiscordId: number
     linkedUserId: number
     createdById: number
     createdAt: number
@@ -12684,6 +12896,7 @@ export namespace Prisma {
     displayName?: true
     phoneRp?: true
     notes?: true
+    portalDiscordId?: true
     linkedUserId?: true
     createdById?: true
     createdAt?: true
@@ -12695,6 +12908,7 @@ export namespace Prisma {
     displayName?: true
     phoneRp?: true
     notes?: true
+    portalDiscordId?: true
     linkedUserId?: true
     createdById?: true
     createdAt?: true
@@ -12707,6 +12921,7 @@ export namespace Prisma {
     aliases?: true
     phoneRp?: true
     notes?: true
+    portalDiscordId?: true
     linkedUserId?: true
     createdById?: true
     createdAt?: true
@@ -12792,6 +13007,7 @@ export namespace Prisma {
     aliases: string[]
     phoneRp: string | null
     notes: string | null
+    portalDiscordId: string | null
     linkedUserId: string | null
     createdById: string | null
     createdAt: Date
@@ -12821,6 +13037,7 @@ export namespace Prisma {
     aliases?: boolean
     phoneRp?: boolean
     notes?: boolean
+    portalDiscordId?: boolean
     linkedUserId?: boolean
     createdById?: boolean
     createdAt?: boolean
@@ -12831,6 +13048,7 @@ export namespace Prisma {
     employerOrganizations?: boolean | ClientRecord$employerOrganizationsArgs<ExtArgs>
     inboxThreads?: boolean | ClientRecord$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
+    accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientRecord"]>
 
@@ -12840,6 +13058,7 @@ export namespace Prisma {
     aliases?: boolean
     phoneRp?: boolean
     notes?: boolean
+    portalDiscordId?: boolean
     linkedUserId?: boolean
     createdById?: boolean
     createdAt?: boolean
@@ -12854,6 +13073,7 @@ export namespace Prisma {
     aliases?: boolean
     phoneRp?: boolean
     notes?: boolean
+    portalDiscordId?: boolean
     linkedUserId?: boolean
     createdById?: boolean
     createdAt?: boolean
@@ -12868,13 +13088,14 @@ export namespace Prisma {
     aliases?: boolean
     phoneRp?: boolean
     notes?: boolean
+    portalDiscordId?: boolean
     linkedUserId?: boolean
     createdById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ClientRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "aliases" | "phoneRp" | "notes" | "linkedUserId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["clientRecord"]>
+  export type ClientRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "aliases" | "phoneRp" | "notes" | "portalDiscordId" | "linkedUserId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["clientRecord"]>
   export type ClientRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     linkedUser?: boolean | ClientRecord$linkedUserArgs<ExtArgs>
     createdBy?: boolean | ClientRecord$createdByArgs<ExtArgs>
@@ -12882,6 +13103,7 @@ export namespace Prisma {
     employerOrganizations?: boolean | ClientRecord$employerOrganizationsArgs<ExtArgs>
     inboxThreads?: boolean | ClientRecord$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
+    accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12902,6 +13124,7 @@ export namespace Prisma {
       employerOrganizations: Prisma.$EmployerOrganizationPayload<ExtArgs>[]
       inboxThreads: Prisma.$InboxThreadPayload<ExtArgs>[]
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
+      accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12909,6 +13132,7 @@ export namespace Prisma {
       aliases: string[]
       phoneRp: string | null
       notes: string | null
+      portalDiscordId: string | null
       linkedUserId: string | null
       createdById: string | null
       createdAt: Date
@@ -13313,6 +13537,7 @@ export namespace Prisma {
     employerOrganizations<T extends ClientRecord$employerOrganizationsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$employerOrganizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inboxThreads<T extends ClientRecord$inboxThreadsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$inboxThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalInvites<T extends ClientRecord$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountClaimRequests<T extends ClientRecord$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13347,6 +13572,7 @@ export namespace Prisma {
     readonly aliases: FieldRef<"ClientRecord", 'String[]'>
     readonly phoneRp: FieldRef<"ClientRecord", 'String'>
     readonly notes: FieldRef<"ClientRecord", 'String'>
+    readonly portalDiscordId: FieldRef<"ClientRecord", 'String'>
     readonly linkedUserId: FieldRef<"ClientRecord", 'String'>
     readonly createdById: FieldRef<"ClientRecord", 'String'>
     readonly createdAt: FieldRef<"ClientRecord", 'DateTime'>
@@ -13878,6 +14104,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PortalInviteScalarFieldEnum | PortalInviteScalarFieldEnum[]
+  }
+
+  /**
+   * ClientRecord.accountClaimRequests
+   */
+  export type ClientRecord$accountClaimRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    where?: AccountClaimRequestWhereInput
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    cursor?: AccountClaimRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
   }
 
   /**
@@ -36121,6 +36371,7 @@ export namespace Prisma {
     inboxThreads?: boolean | EmployerOrganization$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | EmployerOrganization$portalInvitesArgs<ExtArgs>
     patronAttachmentRequests?: boolean | EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>
+    accountClaimRequests?: boolean | EmployerOrganization$accountClaimRequestsArgs<ExtArgs>
     serviceOfferings?: boolean | EmployerOrganization$serviceOfferingsArgs<ExtArgs>
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
@@ -36209,6 +36460,7 @@ export namespace Prisma {
     inboxThreads?: boolean | EmployerOrganization$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | EmployerOrganization$portalInvitesArgs<ExtArgs>
     patronAttachmentRequests?: boolean | EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>
+    accountClaimRequests?: boolean | EmployerOrganization$accountClaimRequestsArgs<ExtArgs>
     serviceOfferings?: boolean | EmployerOrganization$serviceOfferingsArgs<ExtArgs>
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
@@ -36239,6 +36491,7 @@ export namespace Prisma {
       inboxThreads: Prisma.$InboxThreadPayload<ExtArgs>[]
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
       patronAttachmentRequests: Prisma.$PatronAttachmentRequestPayload<ExtArgs>[]
+      accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       serviceOfferings: Prisma.$OrgServiceOfferingPayload<ExtArgs>[]
       agreementsAsAuthor: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       agreementsAsCounterparty: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
@@ -36667,6 +36920,7 @@ export namespace Prisma {
     inboxThreads<T extends EmployerOrganization$inboxThreadsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$inboxThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalInvites<T extends EmployerOrganization$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     patronAttachmentRequests<T extends EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatronAttachmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountClaimRequests<T extends EmployerOrganization$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     serviceOfferings<T extends EmployerOrganization$serviceOfferingsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$serviceOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsAuthor<T extends EmployerOrganization$agreementsAsAuthorArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsCounterparty<T extends EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -37317,6 +37571,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PatronAttachmentRequestScalarFieldEnum | PatronAttachmentRequestScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerOrganization.accountClaimRequests
+   */
+  export type EmployerOrganization$accountClaimRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    where?: AccountClaimRequestWhereInput
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    cursor?: AccountClaimRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
   }
 
   /**
@@ -51395,6 +51673,1275 @@ export namespace Prisma {
 
 
   /**
+   * Model AccountClaimRequest
+   */
+
+  export type AggregateAccountClaimRequest = {
+    _count: AccountClaimRequestCountAggregateOutputType | null
+    _min: AccountClaimRequestMinAggregateOutputType | null
+    _max: AccountClaimRequestMaxAggregateOutputType | null
+  }
+
+  export type AccountClaimRequestMinAggregateOutputType = {
+    id: string | null
+    kind: $Enums.AccountClaimKind | null
+    status: $Enums.AccountClaimStatus | null
+    requesterUserId: string | null
+    clientRecordId: string | null
+    employerOrgId: string | null
+    claimedRoleLabel: string | null
+    identityNote: string | null
+    auditSearchHint: string | null
+    autoApproved: boolean | null
+    reviewedByUserId: string | null
+    resolutionNote: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    resolvedAt: Date | null
+  }
+
+  export type AccountClaimRequestMaxAggregateOutputType = {
+    id: string | null
+    kind: $Enums.AccountClaimKind | null
+    status: $Enums.AccountClaimStatus | null
+    requesterUserId: string | null
+    clientRecordId: string | null
+    employerOrgId: string | null
+    claimedRoleLabel: string | null
+    identityNote: string | null
+    auditSearchHint: string | null
+    autoApproved: boolean | null
+    reviewedByUserId: string | null
+    resolutionNote: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    resolvedAt: Date | null
+  }
+
+  export type AccountClaimRequestCountAggregateOutputType = {
+    id: number
+    kind: number
+    status: number
+    requesterUserId: number
+    clientRecordId: number
+    employerOrgId: number
+    claimedRoleLabel: number
+    identityNote: number
+    auditSearchHint: number
+    autoApproved: number
+    reviewedByUserId: number
+    resolutionNote: number
+    createdAt: number
+    updatedAt: number
+    resolvedAt: number
+    _all: number
+  }
+
+
+  export type AccountClaimRequestMinAggregateInputType = {
+    id?: true
+    kind?: true
+    status?: true
+    requesterUserId?: true
+    clientRecordId?: true
+    employerOrgId?: true
+    claimedRoleLabel?: true
+    identityNote?: true
+    auditSearchHint?: true
+    autoApproved?: true
+    reviewedByUserId?: true
+    resolutionNote?: true
+    createdAt?: true
+    updatedAt?: true
+    resolvedAt?: true
+  }
+
+  export type AccountClaimRequestMaxAggregateInputType = {
+    id?: true
+    kind?: true
+    status?: true
+    requesterUserId?: true
+    clientRecordId?: true
+    employerOrgId?: true
+    claimedRoleLabel?: true
+    identityNote?: true
+    auditSearchHint?: true
+    autoApproved?: true
+    reviewedByUserId?: true
+    resolutionNote?: true
+    createdAt?: true
+    updatedAt?: true
+    resolvedAt?: true
+  }
+
+  export type AccountClaimRequestCountAggregateInputType = {
+    id?: true
+    kind?: true
+    status?: true
+    requesterUserId?: true
+    clientRecordId?: true
+    employerOrgId?: true
+    claimedRoleLabel?: true
+    identityNote?: true
+    auditSearchHint?: true
+    autoApproved?: true
+    reviewedByUserId?: true
+    resolutionNote?: true
+    createdAt?: true
+    updatedAt?: true
+    resolvedAt?: true
+    _all?: true
+  }
+
+  export type AccountClaimRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccountClaimRequest to aggregate.
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccountClaimRequests to fetch.
+     */
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AccountClaimRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccountClaimRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccountClaimRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AccountClaimRequests
+    **/
+    _count?: true | AccountClaimRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AccountClaimRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AccountClaimRequestMaxAggregateInputType
+  }
+
+  export type GetAccountClaimRequestAggregateType<T extends AccountClaimRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateAccountClaimRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAccountClaimRequest[P]>
+      : GetScalarType<T[P], AggregateAccountClaimRequest[P]>
+  }
+
+
+
+
+  export type AccountClaimRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountClaimRequestWhereInput
+    orderBy?: AccountClaimRequestOrderByWithAggregationInput | AccountClaimRequestOrderByWithAggregationInput[]
+    by: AccountClaimRequestScalarFieldEnum[] | AccountClaimRequestScalarFieldEnum
+    having?: AccountClaimRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AccountClaimRequestCountAggregateInputType | true
+    _min?: AccountClaimRequestMinAggregateInputType
+    _max?: AccountClaimRequestMaxAggregateInputType
+  }
+
+  export type AccountClaimRequestGroupByOutputType = {
+    id: string
+    kind: $Enums.AccountClaimKind
+    status: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId: string | null
+    employerOrgId: string | null
+    claimedRoleLabel: string | null
+    identityNote: string
+    auditSearchHint: string | null
+    autoApproved: boolean
+    reviewedByUserId: string | null
+    resolutionNote: string | null
+    createdAt: Date
+    updatedAt: Date
+    resolvedAt: Date | null
+    _count: AccountClaimRequestCountAggregateOutputType | null
+    _min: AccountClaimRequestMinAggregateOutputType | null
+    _max: AccountClaimRequestMaxAggregateOutputType | null
+  }
+
+  type GetAccountClaimRequestGroupByPayload<T extends AccountClaimRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AccountClaimRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AccountClaimRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AccountClaimRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], AccountClaimRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AccountClaimRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kind?: boolean
+    status?: boolean
+    requesterUserId?: boolean
+    clientRecordId?: boolean
+    employerOrgId?: boolean
+    claimedRoleLabel?: boolean
+    identityNote?: boolean
+    auditSearchHint?: boolean
+    autoApproved?: boolean
+    reviewedByUserId?: boolean
+    resolutionNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    resolvedAt?: boolean
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }, ExtArgs["result"]["accountClaimRequest"]>
+
+  export type AccountClaimRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kind?: boolean
+    status?: boolean
+    requesterUserId?: boolean
+    clientRecordId?: boolean
+    employerOrgId?: boolean
+    claimedRoleLabel?: boolean
+    identityNote?: boolean
+    auditSearchHint?: boolean
+    autoApproved?: boolean
+    reviewedByUserId?: boolean
+    resolutionNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    resolvedAt?: boolean
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }, ExtArgs["result"]["accountClaimRequest"]>
+
+  export type AccountClaimRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kind?: boolean
+    status?: boolean
+    requesterUserId?: boolean
+    clientRecordId?: boolean
+    employerOrgId?: boolean
+    claimedRoleLabel?: boolean
+    identityNote?: boolean
+    auditSearchHint?: boolean
+    autoApproved?: boolean
+    reviewedByUserId?: boolean
+    resolutionNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    resolvedAt?: boolean
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }, ExtArgs["result"]["accountClaimRequest"]>
+
+  export type AccountClaimRequestSelectScalar = {
+    id?: boolean
+    kind?: boolean
+    status?: boolean
+    requesterUserId?: boolean
+    clientRecordId?: boolean
+    employerOrgId?: boolean
+    claimedRoleLabel?: boolean
+    identityNote?: boolean
+    auditSearchHint?: boolean
+    autoApproved?: boolean
+    reviewedByUserId?: boolean
+    resolutionNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    resolvedAt?: boolean
+  }
+
+  export type AccountClaimRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kind" | "status" | "requesterUserId" | "clientRecordId" | "employerOrgId" | "claimedRoleLabel" | "identityNote" | "auditSearchHint" | "autoApproved" | "reviewedByUserId" | "resolutionNote" | "createdAt" | "updatedAt" | "resolvedAt", ExtArgs["result"]["accountClaimRequest"]>
+  export type AccountClaimRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }
+  export type AccountClaimRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }
+  export type AccountClaimRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requester?: boolean | UserDefaultArgs<ExtArgs>
+    clientRecord?: boolean | AccountClaimRequest$clientRecordArgs<ExtArgs>
+    employerOrg?: boolean | AccountClaimRequest$employerOrgArgs<ExtArgs>
+    reviewedBy?: boolean | AccountClaimRequest$reviewedByArgs<ExtArgs>
+  }
+
+  export type $AccountClaimRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AccountClaimRequest"
+    objects: {
+      requester: Prisma.$UserPayload<ExtArgs>
+      clientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
+      employerOrg: Prisma.$EmployerOrganizationPayload<ExtArgs> | null
+      reviewedBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      kind: $Enums.AccountClaimKind
+      status: $Enums.AccountClaimStatus
+      requesterUserId: string
+      clientRecordId: string | null
+      employerOrgId: string | null
+      claimedRoleLabel: string | null
+      identityNote: string
+      auditSearchHint: string | null
+      autoApproved: boolean
+      reviewedByUserId: string | null
+      resolutionNote: string | null
+      createdAt: Date
+      updatedAt: Date
+      resolvedAt: Date | null
+    }, ExtArgs["result"]["accountClaimRequest"]>
+    composites: {}
+  }
+
+  type AccountClaimRequestGetPayload<S extends boolean | null | undefined | AccountClaimRequestDefaultArgs> = $Result.GetResult<Prisma.$AccountClaimRequestPayload, S>
+
+  type AccountClaimRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccountClaimRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AccountClaimRequestCountAggregateInputType | true
+    }
+
+  export interface AccountClaimRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AccountClaimRequest'], meta: { name: 'AccountClaimRequest' } }
+    /**
+     * Find zero or one AccountClaimRequest that matches the filter.
+     * @param {AccountClaimRequestFindUniqueArgs} args - Arguments to find a AccountClaimRequest
+     * @example
+     * // Get one AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AccountClaimRequestFindUniqueArgs>(args: SelectSubset<T, AccountClaimRequestFindUniqueArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AccountClaimRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AccountClaimRequestFindUniqueOrThrowArgs} args - Arguments to find a AccountClaimRequest
+     * @example
+     * // Get one AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AccountClaimRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountClaimRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccountClaimRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestFindFirstArgs} args - Arguments to find a AccountClaimRequest
+     * @example
+     * // Get one AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AccountClaimRequestFindFirstArgs>(args?: SelectSubset<T, AccountClaimRequestFindFirstArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccountClaimRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestFindFirstOrThrowArgs} args - Arguments to find a AccountClaimRequest
+     * @example
+     * // Get one AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AccountClaimRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountClaimRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AccountClaimRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AccountClaimRequests
+     * const accountClaimRequests = await prisma.accountClaimRequest.findMany()
+     * 
+     * // Get first 10 AccountClaimRequests
+     * const accountClaimRequests = await prisma.accountClaimRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const accountClaimRequestWithIdOnly = await prisma.accountClaimRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AccountClaimRequestFindManyArgs>(args?: SelectSubset<T, AccountClaimRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AccountClaimRequest.
+     * @param {AccountClaimRequestCreateArgs} args - Arguments to create a AccountClaimRequest.
+     * @example
+     * // Create one AccountClaimRequest
+     * const AccountClaimRequest = await prisma.accountClaimRequest.create({
+     *   data: {
+     *     // ... data to create a AccountClaimRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends AccountClaimRequestCreateArgs>(args: SelectSubset<T, AccountClaimRequestCreateArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AccountClaimRequests.
+     * @param {AccountClaimRequestCreateManyArgs} args - Arguments to create many AccountClaimRequests.
+     * @example
+     * // Create many AccountClaimRequests
+     * const accountClaimRequest = await prisma.accountClaimRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AccountClaimRequestCreateManyArgs>(args?: SelectSubset<T, AccountClaimRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AccountClaimRequests and returns the data saved in the database.
+     * @param {AccountClaimRequestCreateManyAndReturnArgs} args - Arguments to create many AccountClaimRequests.
+     * @example
+     * // Create many AccountClaimRequests
+     * const accountClaimRequest = await prisma.accountClaimRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AccountClaimRequests and only return the `id`
+     * const accountClaimRequestWithIdOnly = await prisma.accountClaimRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AccountClaimRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountClaimRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AccountClaimRequest.
+     * @param {AccountClaimRequestDeleteArgs} args - Arguments to delete one AccountClaimRequest.
+     * @example
+     * // Delete one AccountClaimRequest
+     * const AccountClaimRequest = await prisma.accountClaimRequest.delete({
+     *   where: {
+     *     // ... filter to delete one AccountClaimRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AccountClaimRequestDeleteArgs>(args: SelectSubset<T, AccountClaimRequestDeleteArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AccountClaimRequest.
+     * @param {AccountClaimRequestUpdateArgs} args - Arguments to update one AccountClaimRequest.
+     * @example
+     * // Update one AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AccountClaimRequestUpdateArgs>(args: SelectSubset<T, AccountClaimRequestUpdateArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AccountClaimRequests.
+     * @param {AccountClaimRequestDeleteManyArgs} args - Arguments to filter AccountClaimRequests to delete.
+     * @example
+     * // Delete a few AccountClaimRequests
+     * const { count } = await prisma.accountClaimRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AccountClaimRequestDeleteManyArgs>(args?: SelectSubset<T, AccountClaimRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccountClaimRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AccountClaimRequests
+     * const accountClaimRequest = await prisma.accountClaimRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AccountClaimRequestUpdateManyArgs>(args: SelectSubset<T, AccountClaimRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccountClaimRequests and returns the data updated in the database.
+     * @param {AccountClaimRequestUpdateManyAndReturnArgs} args - Arguments to update many AccountClaimRequests.
+     * @example
+     * // Update many AccountClaimRequests
+     * const accountClaimRequest = await prisma.accountClaimRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AccountClaimRequests and only return the `id`
+     * const accountClaimRequestWithIdOnly = await prisma.accountClaimRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AccountClaimRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountClaimRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AccountClaimRequest.
+     * @param {AccountClaimRequestUpsertArgs} args - Arguments to update or create a AccountClaimRequest.
+     * @example
+     * // Update or create a AccountClaimRequest
+     * const accountClaimRequest = await prisma.accountClaimRequest.upsert({
+     *   create: {
+     *     // ... data to create a AccountClaimRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AccountClaimRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AccountClaimRequestUpsertArgs>(args: SelectSubset<T, AccountClaimRequestUpsertArgs<ExtArgs>>): Prisma__AccountClaimRequestClient<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AccountClaimRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestCountArgs} args - Arguments to filter AccountClaimRequests to count.
+     * @example
+     * // Count the number of AccountClaimRequests
+     * const count = await prisma.accountClaimRequest.count({
+     *   where: {
+     *     // ... the filter for the AccountClaimRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends AccountClaimRequestCountArgs>(
+      args?: Subset<T, AccountClaimRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AccountClaimRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AccountClaimRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AccountClaimRequestAggregateArgs>(args: Subset<T, AccountClaimRequestAggregateArgs>): Prisma.PrismaPromise<GetAccountClaimRequestAggregateType<T>>
+
+    /**
+     * Group by AccountClaimRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountClaimRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AccountClaimRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AccountClaimRequestGroupByArgs['orderBy'] }
+        : { orderBy?: AccountClaimRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AccountClaimRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccountClaimRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AccountClaimRequest model
+   */
+  readonly fields: AccountClaimRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AccountClaimRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AccountClaimRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    requester<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    clientRecord<T extends AccountClaimRequest$clientRecordArgs<ExtArgs> = {}>(args?: Subset<T, AccountClaimRequest$clientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    employerOrg<T extends AccountClaimRequest$employerOrgArgs<ExtArgs> = {}>(args?: Subset<T, AccountClaimRequest$employerOrgArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    reviewedBy<T extends AccountClaimRequest$reviewedByArgs<ExtArgs> = {}>(args?: Subset<T, AccountClaimRequest$reviewedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AccountClaimRequest model
+   */
+  interface AccountClaimRequestFieldRefs {
+    readonly id: FieldRef<"AccountClaimRequest", 'String'>
+    readonly kind: FieldRef<"AccountClaimRequest", 'AccountClaimKind'>
+    readonly status: FieldRef<"AccountClaimRequest", 'AccountClaimStatus'>
+    readonly requesterUserId: FieldRef<"AccountClaimRequest", 'String'>
+    readonly clientRecordId: FieldRef<"AccountClaimRequest", 'String'>
+    readonly employerOrgId: FieldRef<"AccountClaimRequest", 'String'>
+    readonly claimedRoleLabel: FieldRef<"AccountClaimRequest", 'String'>
+    readonly identityNote: FieldRef<"AccountClaimRequest", 'String'>
+    readonly auditSearchHint: FieldRef<"AccountClaimRequest", 'String'>
+    readonly autoApproved: FieldRef<"AccountClaimRequest", 'Boolean'>
+    readonly reviewedByUserId: FieldRef<"AccountClaimRequest", 'String'>
+    readonly resolutionNote: FieldRef<"AccountClaimRequest", 'String'>
+    readonly createdAt: FieldRef<"AccountClaimRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"AccountClaimRequest", 'DateTime'>
+    readonly resolvedAt: FieldRef<"AccountClaimRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AccountClaimRequest findUnique
+   */
+  export type AccountClaimRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountClaimRequest to fetch.
+     */
+    where: AccountClaimRequestWhereUniqueInput
+  }
+
+  /**
+   * AccountClaimRequest findUniqueOrThrow
+   */
+  export type AccountClaimRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountClaimRequest to fetch.
+     */
+    where: AccountClaimRequestWhereUniqueInput
+  }
+
+  /**
+   * AccountClaimRequest findFirst
+   */
+  export type AccountClaimRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountClaimRequest to fetch.
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccountClaimRequests to fetch.
+     */
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AccountClaimRequests.
+     */
+    cursor?: AccountClaimRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccountClaimRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccountClaimRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AccountClaimRequests.
+     */
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
+  }
+
+  /**
+   * AccountClaimRequest findFirstOrThrow
+   */
+  export type AccountClaimRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountClaimRequest to fetch.
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccountClaimRequests to fetch.
+     */
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AccountClaimRequests.
+     */
+    cursor?: AccountClaimRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccountClaimRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccountClaimRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AccountClaimRequests.
+     */
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
+  }
+
+  /**
+   * AccountClaimRequest findMany
+   */
+  export type AccountClaimRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountClaimRequests to fetch.
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccountClaimRequests to fetch.
+     */
+    orderBy?: AccountClaimRequestOrderByWithRelationInput | AccountClaimRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AccountClaimRequests.
+     */
+    cursor?: AccountClaimRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccountClaimRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccountClaimRequests.
+     */
+    skip?: number
+    distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
+  }
+
+  /**
+   * AccountClaimRequest create
+   */
+  export type AccountClaimRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AccountClaimRequest.
+     */
+    data: XOR<AccountClaimRequestCreateInput, AccountClaimRequestUncheckedCreateInput>
+  }
+
+  /**
+   * AccountClaimRequest createMany
+   */
+  export type AccountClaimRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AccountClaimRequests.
+     */
+    data: AccountClaimRequestCreateManyInput | AccountClaimRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AccountClaimRequest createManyAndReturn
+   */
+  export type AccountClaimRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many AccountClaimRequests.
+     */
+    data: AccountClaimRequestCreateManyInput | AccountClaimRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AccountClaimRequest update
+   */
+  export type AccountClaimRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AccountClaimRequest.
+     */
+    data: XOR<AccountClaimRequestUpdateInput, AccountClaimRequestUncheckedUpdateInput>
+    /**
+     * Choose, which AccountClaimRequest to update.
+     */
+    where: AccountClaimRequestWhereUniqueInput
+  }
+
+  /**
+   * AccountClaimRequest updateMany
+   */
+  export type AccountClaimRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AccountClaimRequests.
+     */
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which AccountClaimRequests to update
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * Limit how many AccountClaimRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccountClaimRequest updateManyAndReturn
+   */
+  export type AccountClaimRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update AccountClaimRequests.
+     */
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which AccountClaimRequests to update
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * Limit how many AccountClaimRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AccountClaimRequest upsert
+   */
+  export type AccountClaimRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AccountClaimRequest to update in case it exists.
+     */
+    where: AccountClaimRequestWhereUniqueInput
+    /**
+     * In case the AccountClaimRequest found by the `where` argument doesn't exist, create a new AccountClaimRequest with this data.
+     */
+    create: XOR<AccountClaimRequestCreateInput, AccountClaimRequestUncheckedCreateInput>
+    /**
+     * In case the AccountClaimRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AccountClaimRequestUpdateInput, AccountClaimRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * AccountClaimRequest delete
+   */
+  export type AccountClaimRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+    /**
+     * Filter which AccountClaimRequest to delete.
+     */
+    where: AccountClaimRequestWhereUniqueInput
+  }
+
+  /**
+   * AccountClaimRequest deleteMany
+   */
+  export type AccountClaimRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccountClaimRequests to delete
+     */
+    where?: AccountClaimRequestWhereInput
+    /**
+     * Limit how many AccountClaimRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccountClaimRequest.clientRecord
+   */
+  export type AccountClaimRequest$clientRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientRecord
+     */
+    select?: ClientRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientRecord
+     */
+    omit?: ClientRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientRecordInclude<ExtArgs> | null
+    where?: ClientRecordWhereInput
+  }
+
+  /**
+   * AccountClaimRequest.employerOrg
+   */
+  export type AccountClaimRequest$employerOrgArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerOrganization
+     */
+    select?: EmployerOrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerOrganization
+     */
+    omit?: EmployerOrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerOrganizationInclude<ExtArgs> | null
+    where?: EmployerOrganizationWhereInput
+  }
+
+  /**
+   * AccountClaimRequest.reviewedBy
+   */
+  export type AccountClaimRequest$reviewedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * AccountClaimRequest without action
+   */
+  export type AccountClaimRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountClaimRequest
+     */
+    select?: AccountClaimRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountClaimRequest
+     */
+    omit?: AccountClaimRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountClaimRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model HostedFolder
    */
 
@@ -53846,6 +55393,7 @@ export namespace Prisma {
     aliases: 'aliases',
     phoneRp: 'phoneRp',
     notes: 'notes',
+    portalDiscordId: 'portalDiscordId',
     linkedUserId: 'linkedUserId',
     createdById: 'createdById',
     createdAt: 'createdAt',
@@ -54369,6 +55917,27 @@ export namespace Prisma {
   };
 
   export type PatronAttachmentRequestScalarFieldEnum = (typeof PatronAttachmentRequestScalarFieldEnum)[keyof typeof PatronAttachmentRequestScalarFieldEnum]
+
+
+  export const AccountClaimRequestScalarFieldEnum: {
+    id: 'id',
+    kind: 'kind',
+    status: 'status',
+    requesterUserId: 'requesterUserId',
+    clientRecordId: 'clientRecordId',
+    employerOrgId: 'employerOrgId',
+    claimedRoleLabel: 'claimedRoleLabel',
+    identityNote: 'identityNote',
+    auditSearchHint: 'auditSearchHint',
+    autoApproved: 'autoApproved',
+    reviewedByUserId: 'reviewedByUserId',
+    resolutionNote: 'resolutionNote',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    resolvedAt: 'resolvedAt'
+  };
+
+  export type AccountClaimRequestScalarFieldEnum = (typeof AccountClaimRequestScalarFieldEnum)[keyof typeof AccountClaimRequestScalarFieldEnum]
 
 
   export const HostedFolderScalarFieldEnum: {
@@ -54991,6 +56560,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'AccountClaimKind'
+   */
+  export type EnumAccountClaimKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountClaimKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'AccountClaimKind[]'
+   */
+  export type ListEnumAccountClaimKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountClaimKind[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AccountClaimStatus'
+   */
+  export type EnumAccountClaimStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountClaimStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'AccountClaimStatus[]'
+   */
+  export type ListEnumAccountClaimStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountClaimStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'HostedAssetSource'
    */
   export type EnumHostedAssetSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostedAssetSource'>
@@ -55064,6 +56661,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
     hostedAssetsUploaded?: HostedAssetListRelationFilter
+    accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
+    accountClaimsReviewed?: AccountClaimRequestListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -55120,6 +56719,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementOrderByRelationAggregateInput
     orgServiceOfferingsApproved?: OrgServiceOfferingOrderByRelationAggregateInput
     hostedAssetsUploaded?: HostedAssetOrderByRelationAggregateInput
+    accountClaimsSubmitted?: AccountClaimRequestOrderByRelationAggregateInput
+    accountClaimsReviewed?: AccountClaimRequestOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -55179,6 +56780,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
     hostedAssetsUploaded?: HostedAssetListRelationFilter
+    accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
+    accountClaimsReviewed?: AccountClaimRequestListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -55525,6 +57128,7 @@ export namespace Prisma {
     aliases?: StringNullableListFilter<"ClientRecord">
     phoneRp?: StringNullableFilter<"ClientRecord"> | string | null
     notes?: StringNullableFilter<"ClientRecord"> | string | null
+    portalDiscordId?: StringNullableFilter<"ClientRecord"> | string | null
     linkedUserId?: StringNullableFilter<"ClientRecord"> | string | null
     createdById?: StringNullableFilter<"ClientRecord"> | string | null
     createdAt?: DateTimeFilter<"ClientRecord"> | Date | string
@@ -55535,6 +57139,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationListRelationFilter
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
+    accountClaimRequests?: AccountClaimRequestListRelationFilter
   }
 
   export type ClientRecordOrderByWithRelationInput = {
@@ -55543,6 +57148,7 @@ export namespace Prisma {
     aliases?: SortOrder
     phoneRp?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    portalDiscordId?: SortOrderInput | SortOrder
     linkedUserId?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -55553,10 +57159,12 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationOrderByRelationAggregateInput
     inboxThreads?: InboxThreadOrderByRelationAggregateInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
+    accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
   }
 
   export type ClientRecordWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    portalDiscordId?: string
     AND?: ClientRecordWhereInput | ClientRecordWhereInput[]
     OR?: ClientRecordWhereInput[]
     NOT?: ClientRecordWhereInput | ClientRecordWhereInput[]
@@ -55574,7 +57182,8 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationListRelationFilter
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
-  }, "id">
+    accountClaimRequests?: AccountClaimRequestListRelationFilter
+  }, "id" | "portalDiscordId">
 
   export type ClientRecordOrderByWithAggregationInput = {
     id?: SortOrder
@@ -55582,6 +57191,7 @@ export namespace Prisma {
     aliases?: SortOrder
     phoneRp?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    portalDiscordId?: SortOrderInput | SortOrder
     linkedUserId?: SortOrderInput | SortOrder
     createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -55600,6 +57210,7 @@ export namespace Prisma {
     aliases?: StringNullableListFilter<"ClientRecord">
     phoneRp?: StringNullableWithAggregatesFilter<"ClientRecord"> | string | null
     notes?: StringNullableWithAggregatesFilter<"ClientRecord"> | string | null
+    portalDiscordId?: StringNullableWithAggregatesFilter<"ClientRecord"> | string | null
     linkedUserId?: StringNullableWithAggregatesFilter<"ClientRecord"> | string | null
     createdById?: StringNullableWithAggregatesFilter<"ClientRecord"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ClientRecord"> | Date | string
@@ -57089,6 +58700,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
     patronAttachmentRequests?: PatronAttachmentRequestListRelationFilter
+    accountClaimRequests?: AccountClaimRequestListRelationFilter
     serviceOfferings?: OrgServiceOfferingListRelationFilter
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
@@ -57124,6 +58736,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadOrderByRelationAggregateInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
     patronAttachmentRequests?: PatronAttachmentRequestOrderByRelationAggregateInput
+    accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
     serviceOfferings?: OrgServiceOfferingOrderByRelationAggregateInput
     agreementsAsAuthor?: InterOrgAgreementOrderByRelationAggregateInput
     agreementsAsCounterparty?: InterOrgAgreementOrderByRelationAggregateInput
@@ -57162,6 +58775,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
     patronAttachmentRequests?: PatronAttachmentRequestListRelationFilter
+    accountClaimRequests?: AccountClaimRequestListRelationFilter
     serviceOfferings?: OrgServiceOfferingListRelationFilter
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
@@ -58460,6 +60074,120 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"PatronAttachmentRequest"> | Date | string | null
   }
 
+  export type AccountClaimRequestWhereInput = {
+    AND?: AccountClaimRequestWhereInput | AccountClaimRequestWhereInput[]
+    OR?: AccountClaimRequestWhereInput[]
+    NOT?: AccountClaimRequestWhereInput | AccountClaimRequestWhereInput[]
+    id?: StringFilter<"AccountClaimRequest"> | string
+    kind?: EnumAccountClaimKindFilter<"AccountClaimRequest"> | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFilter<"AccountClaimRequest"> | $Enums.AccountClaimStatus
+    requesterUserId?: StringFilter<"AccountClaimRequest"> | string
+    clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    identityNote?: StringFilter<"AccountClaimRequest"> | string
+    auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
+    reviewedByUserId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    resolutionNote?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    createdAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    resolvedAt?: DateTimeNullableFilter<"AccountClaimRequest"> | Date | string | null
+    requester?: XOR<UserScalarRelationFilter, UserWhereInput>
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    employerOrg?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    reviewedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type AccountClaimRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    requesterUserId?: SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    employerOrgId?: SortOrderInput | SortOrder
+    claimedRoleLabel?: SortOrderInput | SortOrder
+    identityNote?: SortOrder
+    auditSearchHint?: SortOrderInput | SortOrder
+    autoApproved?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    resolutionNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    requester?: UserOrderByWithRelationInput
+    clientRecord?: ClientRecordOrderByWithRelationInput
+    employerOrg?: EmployerOrganizationOrderByWithRelationInput
+    reviewedBy?: UserOrderByWithRelationInput
+  }
+
+  export type AccountClaimRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AccountClaimRequestWhereInput | AccountClaimRequestWhereInput[]
+    OR?: AccountClaimRequestWhereInput[]
+    NOT?: AccountClaimRequestWhereInput | AccountClaimRequestWhereInput[]
+    kind?: EnumAccountClaimKindFilter<"AccountClaimRequest"> | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFilter<"AccountClaimRequest"> | $Enums.AccountClaimStatus
+    requesterUserId?: StringFilter<"AccountClaimRequest"> | string
+    clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    identityNote?: StringFilter<"AccountClaimRequest"> | string
+    auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
+    reviewedByUserId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    resolutionNote?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    createdAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    resolvedAt?: DateTimeNullableFilter<"AccountClaimRequest"> | Date | string | null
+    requester?: XOR<UserScalarRelationFilter, UserWhereInput>
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    employerOrg?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    reviewedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type AccountClaimRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    requesterUserId?: SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    employerOrgId?: SortOrderInput | SortOrder
+    claimedRoleLabel?: SortOrderInput | SortOrder
+    identityNote?: SortOrder
+    auditSearchHint?: SortOrderInput | SortOrder
+    autoApproved?: SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    resolutionNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    _count?: AccountClaimRequestCountOrderByAggregateInput
+    _max?: AccountClaimRequestMaxOrderByAggregateInput
+    _min?: AccountClaimRequestMinOrderByAggregateInput
+  }
+
+  export type AccountClaimRequestScalarWhereWithAggregatesInput = {
+    AND?: AccountClaimRequestScalarWhereWithAggregatesInput | AccountClaimRequestScalarWhereWithAggregatesInput[]
+    OR?: AccountClaimRequestScalarWhereWithAggregatesInput[]
+    NOT?: AccountClaimRequestScalarWhereWithAggregatesInput | AccountClaimRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AccountClaimRequest"> | string
+    kind?: EnumAccountClaimKindWithAggregatesFilter<"AccountClaimRequest"> | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusWithAggregatesFilter<"AccountClaimRequest"> | $Enums.AccountClaimStatus
+    requesterUserId?: StringWithAggregatesFilter<"AccountClaimRequest"> | string
+    clientRecordId?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    employerOrgId?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    claimedRoleLabel?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    identityNote?: StringWithAggregatesFilter<"AccountClaimRequest"> | string
+    auditSearchHint?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    autoApproved?: BoolWithAggregatesFilter<"AccountClaimRequest"> | boolean
+    reviewedByUserId?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    resolutionNote?: StringNullableWithAggregatesFilter<"AccountClaimRequest"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AccountClaimRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AccountClaimRequest"> | Date | string
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"AccountClaimRequest"> | Date | string | null
+  }
+
   export type HostedFolderWhereInput = {
     AND?: HostedFolderWhereInput | HostedFolderWhereInput[]
     OR?: HostedFolderWhereInput[]
@@ -58662,6 +60390,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -58718,6 +60448,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUpdateInput = {
@@ -58774,6 +60506,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -58830,6 +60564,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -59215,6 +60951,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -59223,6 +60960,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateInput = {
@@ -59231,6 +60969,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -59239,6 +60978,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUpdateInput = {
@@ -59247,6 +60987,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -59255,6 +60996,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateInput = {
@@ -59263,6 +61005,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59271,6 +61014,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordCreateManyInput = {
@@ -59279,6 +61023,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -59291,6 +61036,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59301,6 +61047,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60850,6 +62597,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -60882,6 +62630,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -60914,6 +62663,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -60946,6 +62696,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -62348,6 +64099,128 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type AccountClaimRequestCreateInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+    requester: UserCreateNestedOneWithoutAccountClaimsSubmittedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutAccountClaimRequestsInput
+    employerOrg?: EmployerOrganizationCreateNestedOneWithoutAccountClaimRequestsInput
+    reviewedBy?: UserCreateNestedOneWithoutAccountClaimsReviewedInput
+  }
+
+  export type AccountClaimRequestUncheckedCreateInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requester?: UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutAccountClaimRequestsNestedInput
+    employerOrg?: EmployerOrganizationUpdateOneWithoutAccountClaimRequestsNestedInput
+    reviewedBy?: UserUpdateOneWithoutAccountClaimsReviewedNestedInput
+  }
+
+  export type AccountClaimRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestCreateManyInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type HostedFolderCreateInput = {
     id?: string
     name: string
@@ -62719,6 +64592,12 @@ export namespace Prisma {
     none?: HostedAssetWhereInput
   }
 
+  export type AccountClaimRequestListRelationFilter = {
+    every?: AccountClaimRequestWhereInput
+    some?: AccountClaimRequestWhereInput
+    none?: AccountClaimRequestWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -62821,6 +64700,10 @@ export namespace Prisma {
   }
 
   export type HostedAssetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AccountClaimRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -63270,6 +65153,7 @@ export namespace Prisma {
     aliases?: SortOrder
     phoneRp?: SortOrder
     notes?: SortOrder
+    portalDiscordId?: SortOrder
     linkedUserId?: SortOrder
     createdById?: SortOrder
     createdAt?: SortOrder
@@ -63281,6 +65165,7 @@ export namespace Prisma {
     displayName?: SortOrder
     phoneRp?: SortOrder
     notes?: SortOrder
+    portalDiscordId?: SortOrder
     linkedUserId?: SortOrder
     createdById?: SortOrder
     createdAt?: SortOrder
@@ -63292,6 +65177,7 @@ export namespace Prisma {
     displayName?: SortOrder
     phoneRp?: SortOrder
     notes?: SortOrder
+    portalDiscordId?: SortOrder
     linkedUserId?: SortOrder
     createdById?: SortOrder
     createdAt?: SortOrder
@@ -65388,6 +67274,94 @@ export namespace Prisma {
     resolvedAt?: SortOrder
   }
 
+  export type EnumAccountClaimKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimKind | EnumAccountClaimKindFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimKindFilter<$PrismaModel> | $Enums.AccountClaimKind
+  }
+
+  export type EnumAccountClaimStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimStatus | EnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimStatusFilter<$PrismaModel> | $Enums.AccountClaimStatus
+  }
+
+  export type AccountClaimRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    requesterUserId?: SortOrder
+    clientRecordId?: SortOrder
+    employerOrgId?: SortOrder
+    claimedRoleLabel?: SortOrder
+    identityNote?: SortOrder
+    auditSearchHint?: SortOrder
+    autoApproved?: SortOrder
+    reviewedByUserId?: SortOrder
+    resolutionNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+
+  export type AccountClaimRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    requesterUserId?: SortOrder
+    clientRecordId?: SortOrder
+    employerOrgId?: SortOrder
+    claimedRoleLabel?: SortOrder
+    identityNote?: SortOrder
+    auditSearchHint?: SortOrder
+    autoApproved?: SortOrder
+    reviewedByUserId?: SortOrder
+    resolutionNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+
+  export type AccountClaimRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    requesterUserId?: SortOrder
+    clientRecordId?: SortOrder
+    employerOrgId?: SortOrder
+    claimedRoleLabel?: SortOrder
+    identityNote?: SortOrder
+    auditSearchHint?: SortOrder
+    autoApproved?: SortOrder
+    reviewedByUserId?: SortOrder
+    resolutionNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    resolvedAt?: SortOrder
+  }
+
+  export type EnumAccountClaimKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimKind | EnumAccountClaimKindFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimKindWithAggregatesFilter<$PrismaModel> | $Enums.AccountClaimKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountClaimKindFilter<$PrismaModel>
+    _max?: NestedEnumAccountClaimKindFilter<$PrismaModel>
+  }
+
+  export type EnumAccountClaimStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimStatus | EnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimStatusWithAggregatesFilter<$PrismaModel> | $Enums.AccountClaimStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+    _max?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+  }
+
   export type HostedFolderNullableScalarRelationFilter = {
     is?: HostedFolderWhereInput | null
     isNot?: HostedFolderWhereInput | null
@@ -65764,6 +67738,20 @@ export namespace Prisma {
     connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
   }
 
+  export type AccountClaimRequestCreateNestedManyWithoutRequesterInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput> | AccountClaimRequestCreateWithoutRequesterInput[] | AccountClaimRequestUncheckedCreateWithoutRequesterInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutRequesterInput | AccountClaimRequestCreateOrConnectWithoutRequesterInput[]
+    createMany?: AccountClaimRequestCreateManyRequesterInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
+  export type AccountClaimRequestCreateNestedManyWithoutReviewedByInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput> | AccountClaimRequestCreateWithoutReviewedByInput[] | AccountClaimRequestUncheckedCreateWithoutReviewedByInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutReviewedByInput | AccountClaimRequestCreateOrConnectWithoutReviewedByInput[]
+    createMany?: AccountClaimRequestCreateManyReviewedByInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -66027,6 +68015,20 @@ export namespace Prisma {
     connectOrCreate?: HostedAssetCreateOrConnectWithoutUploadedByInput | HostedAssetCreateOrConnectWithoutUploadedByInput[]
     createMany?: HostedAssetCreateManyUploadedByInputEnvelope
     connect?: HostedAssetWhereUniqueInput | HostedAssetWhereUniqueInput[]
+  }
+
+  export type AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput> | AccountClaimRequestCreateWithoutRequesterInput[] | AccountClaimRequestUncheckedCreateWithoutRequesterInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutRequesterInput | AccountClaimRequestCreateOrConnectWithoutRequesterInput[]
+    createMany?: AccountClaimRequestCreateManyRequesterInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
+  export type AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput> | AccountClaimRequestCreateWithoutReviewedByInput[] | AccountClaimRequestUncheckedCreateWithoutReviewedByInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutReviewedByInput | AccountClaimRequestCreateOrConnectWithoutReviewedByInput[]
+    createMany?: AccountClaimRequestCreateManyReviewedByInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -66581,6 +68583,34 @@ export namespace Prisma {
     deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
   }
 
+  export type AccountClaimRequestUpdateManyWithoutRequesterNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput> | AccountClaimRequestCreateWithoutRequesterInput[] | AccountClaimRequestUncheckedCreateWithoutRequesterInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutRequesterInput | AccountClaimRequestCreateOrConnectWithoutRequesterInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutRequesterInput | AccountClaimRequestUpsertWithWhereUniqueWithoutRequesterInput[]
+    createMany?: AccountClaimRequestCreateManyRequesterInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutRequesterInput | AccountClaimRequestUpdateWithWhereUniqueWithoutRequesterInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutRequesterInput | AccountClaimRequestUpdateManyWithWhereWithoutRequesterInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
+  export type AccountClaimRequestUpdateManyWithoutReviewedByNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput> | AccountClaimRequestCreateWithoutReviewedByInput[] | AccountClaimRequestUncheckedCreateWithoutReviewedByInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutReviewedByInput | AccountClaimRequestCreateOrConnectWithoutReviewedByInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutReviewedByInput | AccountClaimRequestUpsertWithWhereUniqueWithoutReviewedByInput[]
+    createMany?: AccountClaimRequestCreateManyReviewedByInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutReviewedByInput | AccountClaimRequestUpdateWithWhereUniqueWithoutReviewedByInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutReviewedByInput | AccountClaimRequestUpdateManyWithWhereWithoutReviewedByInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -67109,6 +69139,34 @@ export namespace Prisma {
     deleteMany?: HostedAssetScalarWhereInput | HostedAssetScalarWhereInput[]
   }
 
+  export type AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput> | AccountClaimRequestCreateWithoutRequesterInput[] | AccountClaimRequestUncheckedCreateWithoutRequesterInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutRequesterInput | AccountClaimRequestCreateOrConnectWithoutRequesterInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutRequesterInput | AccountClaimRequestUpsertWithWhereUniqueWithoutRequesterInput[]
+    createMany?: AccountClaimRequestCreateManyRequesterInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutRequesterInput | AccountClaimRequestUpdateWithWhereUniqueWithoutRequesterInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutRequesterInput | AccountClaimRequestUpdateManyWithWhereWithoutRequesterInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput> | AccountClaimRequestCreateWithoutReviewedByInput[] | AccountClaimRequestUncheckedCreateWithoutReviewedByInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutReviewedByInput | AccountClaimRequestCreateOrConnectWithoutReviewedByInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutReviewedByInput | AccountClaimRequestUpsertWithWhereUniqueWithoutReviewedByInput[]
+    createMany?: AccountClaimRequestCreateManyReviewedByInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutReviewedByInput | AccountClaimRequestUpdateWithWhereUniqueWithoutReviewedByInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutReviewedByInput | AccountClaimRequestUpdateManyWithWhereWithoutReviewedByInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutProfileInput = {
     create?: XOR<UserCreateWithoutProfileInput, UserUncheckedCreateWithoutProfileInput>
     connectOrCreate?: UserCreateOrConnectWithoutProfileInput
@@ -67257,6 +69315,13 @@ export namespace Prisma {
     connect?: PortalInviteWhereUniqueInput | PortalInviteWhereUniqueInput[]
   }
 
+  export type AccountClaimRequestCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput> | AccountClaimRequestCreateWithoutClientRecordInput[] | AccountClaimRequestUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutClientRecordInput | AccountClaimRequestCreateOrConnectWithoutClientRecordInput[]
+    createMany?: AccountClaimRequestCreateManyClientRecordInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
   export type MatterUncheckedCreateNestedManyWithoutClientRecordInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -67283,6 +69348,13 @@ export namespace Prisma {
     connectOrCreate?: PortalInviteCreateOrConnectWithoutClientRecordInput | PortalInviteCreateOrConnectWithoutClientRecordInput[]
     createMany?: PortalInviteCreateManyClientRecordInputEnvelope
     connect?: PortalInviteWhereUniqueInput | PortalInviteWhereUniqueInput[]
+  }
+
+  export type AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput> | AccountClaimRequestCreateWithoutClientRecordInput[] | AccountClaimRequestUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutClientRecordInput | AccountClaimRequestCreateOrConnectWithoutClientRecordInput[]
+    createMany?: AccountClaimRequestCreateManyClientRecordInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
   }
 
   export type ClientRecordUpdatealiasesInput = {
@@ -67366,6 +69438,20 @@ export namespace Prisma {
     deleteMany?: PortalInviteScalarWhereInput | PortalInviteScalarWhereInput[]
   }
 
+  export type AccountClaimRequestUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput> | AccountClaimRequestCreateWithoutClientRecordInput[] | AccountClaimRequestUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutClientRecordInput | AccountClaimRequestCreateOrConnectWithoutClientRecordInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutClientRecordInput | AccountClaimRequestUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: AccountClaimRequestCreateManyClientRecordInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput | AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput | AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutClientRecordNestedInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -67420,6 +69506,20 @@ export namespace Prisma {
     update?: PortalInviteUpdateWithWhereUniqueWithoutClientRecordInput | PortalInviteUpdateWithWhereUniqueWithoutClientRecordInput[]
     updateMany?: PortalInviteUpdateManyWithWhereWithoutClientRecordInput | PortalInviteUpdateManyWithWhereWithoutClientRecordInput[]
     deleteMany?: PortalInviteScalarWhereInput | PortalInviteScalarWhereInput[]
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput> | AccountClaimRequestCreateWithoutClientRecordInput[] | AccountClaimRequestUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutClientRecordInput | AccountClaimRequestCreateOrConnectWithoutClientRecordInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutClientRecordInput | AccountClaimRequestUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: AccountClaimRequestCreateManyClientRecordInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput | AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput | AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
   }
 
   export type ClientRecordCreateNestedOneWithoutMattersInput = {
@@ -68964,6 +71064,13 @@ export namespace Prisma {
     connect?: PatronAttachmentRequestWhereUniqueInput | PatronAttachmentRequestWhereUniqueInput[]
   }
 
+  export type AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput> | AccountClaimRequestCreateWithoutEmployerOrgInput[] | AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput | AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput[]
+    createMany?: AccountClaimRequestCreateManyEmployerOrgInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
   export type OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput = {
     create?: XOR<OrgServiceOfferingCreateWithoutEmployerOrganizationInput, OrgServiceOfferingUncheckedCreateWithoutEmployerOrganizationInput> | OrgServiceOfferingCreateWithoutEmployerOrganizationInput[] | OrgServiceOfferingUncheckedCreateWithoutEmployerOrganizationInput[]
     connectOrCreate?: OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput | OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput[]
@@ -69039,6 +71146,13 @@ export namespace Prisma {
     connectOrCreate?: PatronAttachmentRequestCreateOrConnectWithoutEmployerOrgInput | PatronAttachmentRequestCreateOrConnectWithoutEmployerOrgInput[]
     createMany?: PatronAttachmentRequestCreateManyEmployerOrgInputEnvelope
     connect?: PatronAttachmentRequestWhereUniqueInput | PatronAttachmentRequestWhereUniqueInput[]
+  }
+
+  export type AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput> | AccountClaimRequestCreateWithoutEmployerOrgInput[] | AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput | AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput[]
+    createMany?: AccountClaimRequestCreateManyEmployerOrgInputEnvelope
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
   }
 
   export type OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput = {
@@ -69207,6 +71321,20 @@ export namespace Prisma {
     deleteMany?: PatronAttachmentRequestScalarWhereInput | PatronAttachmentRequestScalarWhereInput[]
   }
 
+  export type AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput> | AccountClaimRequestCreateWithoutEmployerOrgInput[] | AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput | AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutEmployerOrgInput | AccountClaimRequestUpsertWithWhereUniqueWithoutEmployerOrgInput[]
+    createMany?: AccountClaimRequestCreateManyEmployerOrgInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutEmployerOrgInput | AccountClaimRequestUpdateWithWhereUniqueWithoutEmployerOrgInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutEmployerOrgInput | AccountClaimRequestUpdateManyWithWhereWithoutEmployerOrgInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
   export type OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput = {
     create?: XOR<OrgServiceOfferingCreateWithoutEmployerOrganizationInput, OrgServiceOfferingUncheckedCreateWithoutEmployerOrganizationInput> | OrgServiceOfferingCreateWithoutEmployerOrganizationInput[] | OrgServiceOfferingUncheckedCreateWithoutEmployerOrganizationInput[]
     connectOrCreate?: OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput | OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput[]
@@ -69359,6 +71487,20 @@ export namespace Prisma {
     update?: PatronAttachmentRequestUpdateWithWhereUniqueWithoutEmployerOrgInput | PatronAttachmentRequestUpdateWithWhereUniqueWithoutEmployerOrgInput[]
     updateMany?: PatronAttachmentRequestUpdateManyWithWhereWithoutEmployerOrgInput | PatronAttachmentRequestUpdateManyWithWhereWithoutEmployerOrgInput[]
     deleteMany?: PatronAttachmentRequestScalarWhereInput | PatronAttachmentRequestScalarWhereInput[]
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput = {
+    create?: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput> | AccountClaimRequestCreateWithoutEmployerOrgInput[] | AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput[]
+    connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput | AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput[]
+    upsert?: AccountClaimRequestUpsertWithWhereUniqueWithoutEmployerOrgInput | AccountClaimRequestUpsertWithWhereUniqueWithoutEmployerOrgInput[]
+    createMany?: AccountClaimRequestCreateManyEmployerOrgInputEnvelope
+    set?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    disconnect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    delete?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+    update?: AccountClaimRequestUpdateWithWhereUniqueWithoutEmployerOrgInput | AccountClaimRequestUpdateWithWhereUniqueWithoutEmployerOrgInput[]
+    updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutEmployerOrgInput | AccountClaimRequestUpdateManyWithWhereWithoutEmployerOrgInput[]
+    deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
   }
 
   export type OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput = {
@@ -70333,6 +72475,76 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPatronAttachmentResolvedInput, UserUpdateWithoutPatronAttachmentResolvedInput>, UserUncheckedUpdateWithoutPatronAttachmentResolvedInput>
   }
 
+  export type UserCreateNestedOneWithoutAccountClaimsSubmittedInput = {
+    create?: XOR<UserCreateWithoutAccountClaimsSubmittedInput, UserUncheckedCreateWithoutAccountClaimsSubmittedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountClaimsSubmittedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ClientRecordCreateNestedOneWithoutAccountClaimRequestsInput = {
+    create?: XOR<ClientRecordCreateWithoutAccountClaimRequestsInput, ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput
+    connect?: ClientRecordWhereUniqueInput
+  }
+
+  export type EmployerOrganizationCreateNestedOneWithoutAccountClaimRequestsInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutAccountClaimRequestsInput
+    connect?: EmployerOrganizationWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAccountClaimsReviewedInput = {
+    create?: XOR<UserCreateWithoutAccountClaimsReviewedInput, UserUncheckedCreateWithoutAccountClaimsReviewedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountClaimsReviewedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumAccountClaimKindFieldUpdateOperationsInput = {
+    set?: $Enums.AccountClaimKind
+  }
+
+  export type EnumAccountClaimStatusFieldUpdateOperationsInput = {
+    set?: $Enums.AccountClaimStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput = {
+    create?: XOR<UserCreateWithoutAccountClaimsSubmittedInput, UserUncheckedCreateWithoutAccountClaimsSubmittedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountClaimsSubmittedInput
+    upsert?: UserUpsertWithoutAccountClaimsSubmittedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountClaimsSubmittedInput, UserUpdateWithoutAccountClaimsSubmittedInput>, UserUncheckedUpdateWithoutAccountClaimsSubmittedInput>
+  }
+
+  export type ClientRecordUpdateOneWithoutAccountClaimRequestsNestedInput = {
+    create?: XOR<ClientRecordCreateWithoutAccountClaimRequestsInput, ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput
+    upsert?: ClientRecordUpsertWithoutAccountClaimRequestsInput
+    disconnect?: ClientRecordWhereInput | boolean
+    delete?: ClientRecordWhereInput | boolean
+    connect?: ClientRecordWhereUniqueInput
+    update?: XOR<XOR<ClientRecordUpdateToOneWithWhereWithoutAccountClaimRequestsInput, ClientRecordUpdateWithoutAccountClaimRequestsInput>, ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput>
+  }
+
+  export type EmployerOrganizationUpdateOneWithoutAccountClaimRequestsNestedInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutAccountClaimRequestsInput
+    upsert?: EmployerOrganizationUpsertWithoutAccountClaimRequestsInput
+    disconnect?: EmployerOrganizationWhereInput | boolean
+    delete?: EmployerOrganizationWhereInput | boolean
+    connect?: EmployerOrganizationWhereUniqueInput
+    update?: XOR<XOR<EmployerOrganizationUpdateToOneWithWhereWithoutAccountClaimRequestsInput, EmployerOrganizationUpdateWithoutAccountClaimRequestsInput>, EmployerOrganizationUncheckedUpdateWithoutAccountClaimRequestsInput>
+  }
+
+  export type UserUpdateOneWithoutAccountClaimsReviewedNestedInput = {
+    create?: XOR<UserCreateWithoutAccountClaimsReviewedInput, UserUncheckedCreateWithoutAccountClaimsReviewedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAccountClaimsReviewedInput
+    upsert?: UserUpsertWithoutAccountClaimsReviewedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountClaimsReviewedInput, UserUpdateWithoutAccountClaimsReviewedInput>, UserUncheckedUpdateWithoutAccountClaimsReviewedInput>
+  }
+
   export type HostedFolderCreateNestedOneWithoutChildrenInput = {
     create?: XOR<HostedFolderCreateWithoutChildrenInput, HostedFolderUncheckedCreateWithoutChildrenInput>
     connectOrCreate?: HostedFolderCreateOrConnectWithoutChildrenInput
@@ -71291,6 +73503,40 @@ export namespace Prisma {
     _max?: NestedEnumPortalInviteStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumAccountClaimKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimKind | EnumAccountClaimKindFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimKindFilter<$PrismaModel> | $Enums.AccountClaimKind
+  }
+
+  export type NestedEnumAccountClaimStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimStatus | EnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimStatusFilter<$PrismaModel> | $Enums.AccountClaimStatus
+  }
+
+  export type NestedEnumAccountClaimKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimKind | EnumAccountClaimKindFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimKind[] | ListEnumAccountClaimKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimKindWithAggregatesFilter<$PrismaModel> | $Enums.AccountClaimKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountClaimKindFilter<$PrismaModel>
+    _max?: NestedEnumAccountClaimKindFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAccountClaimStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountClaimStatus | EnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountClaimStatus[] | ListEnumAccountClaimStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountClaimStatusWithAggregatesFilter<$PrismaModel> | $Enums.AccountClaimStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+    _max?: NestedEnumAccountClaimStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumHostedAssetSourceFilter<$PrismaModel = never> = {
     equals?: $Enums.HostedAssetSource | EnumHostedAssetSourceFieldRefInput<$PrismaModel>
     in?: $Enums.HostedAssetSource[] | ListEnumHostedAssetSourceFieldRefInput<$PrismaModel>
@@ -71475,6 +73721,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
@@ -71482,6 +73729,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutLinkedUserInput = {
@@ -71490,6 +73738,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71497,6 +73746,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutLinkedUserInput = {
@@ -71515,6 +73765,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -71522,6 +73773,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCreatedByInput = {
@@ -71530,6 +73782,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71537,6 +73790,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCreatedByInput = {
@@ -71932,6 +74186,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -71963,6 +74218,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -72004,6 +74260,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -72035,6 +74292,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -73005,6 +75263,94 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AccountClaimRequestCreateWithoutRequesterInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+    clientRecord?: ClientRecordCreateNestedOneWithoutAccountClaimRequestsInput
+    employerOrg?: EmployerOrganizationCreateNestedOneWithoutAccountClaimRequestsInput
+    reviewedBy?: UserCreateNestedOneWithoutAccountClaimsReviewedInput
+  }
+
+  export type AccountClaimRequestUncheckedCreateWithoutRequesterInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateOrConnectWithoutRequesterInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    create: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput>
+  }
+
+  export type AccountClaimRequestCreateManyRequesterInputEnvelope = {
+    data: AccountClaimRequestCreateManyRequesterInput | AccountClaimRequestCreateManyRequesterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountClaimRequestCreateWithoutReviewedByInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+    requester: UserCreateNestedOneWithoutAccountClaimsSubmittedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutAccountClaimRequestsInput
+    employerOrg?: EmployerOrganizationCreateNestedOneWithoutAccountClaimRequestsInput
+  }
+
+  export type AccountClaimRequestUncheckedCreateWithoutReviewedByInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateOrConnectWithoutReviewedByInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    create: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput>
+  }
+
+  export type AccountClaimRequestCreateManyReviewedByInputEnvelope = {
+    data: AccountClaimRequestCreateManyReviewedByInput | AccountClaimRequestCreateManyReviewedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserProfileUpsertWithoutUserInput = {
     update: XOR<UserProfileUpdateWithoutUserInput, UserProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
@@ -73164,6 +75510,7 @@ export namespace Prisma {
     aliases?: StringNullableListFilter<"ClientRecord">
     phoneRp?: StringNullableFilter<"ClientRecord"> | string | null
     notes?: StringNullableFilter<"ClientRecord"> | string | null
+    portalDiscordId?: StringNullableFilter<"ClientRecord"> | string | null
     linkedUserId?: StringNullableFilter<"ClientRecord"> | string | null
     createdById?: StringNullableFilter<"ClientRecord"> | string | null
     createdAt?: DateTimeFilter<"ClientRecord"> | Date | string
@@ -74081,6 +76428,59 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
   }
 
+  export type AccountClaimRequestUpsertWithWhereUniqueWithoutRequesterInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    update: XOR<AccountClaimRequestUpdateWithoutRequesterInput, AccountClaimRequestUncheckedUpdateWithoutRequesterInput>
+    create: XOR<AccountClaimRequestCreateWithoutRequesterInput, AccountClaimRequestUncheckedCreateWithoutRequesterInput>
+  }
+
+  export type AccountClaimRequestUpdateWithWhereUniqueWithoutRequesterInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    data: XOR<AccountClaimRequestUpdateWithoutRequesterInput, AccountClaimRequestUncheckedUpdateWithoutRequesterInput>
+  }
+
+  export type AccountClaimRequestUpdateManyWithWhereWithoutRequesterInput = {
+    where: AccountClaimRequestScalarWhereInput
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutRequesterInput>
+  }
+
+  export type AccountClaimRequestScalarWhereInput = {
+    AND?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+    OR?: AccountClaimRequestScalarWhereInput[]
+    NOT?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+    id?: StringFilter<"AccountClaimRequest"> | string
+    kind?: EnumAccountClaimKindFilter<"AccountClaimRequest"> | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFilter<"AccountClaimRequest"> | $Enums.AccountClaimStatus
+    requesterUserId?: StringFilter<"AccountClaimRequest"> | string
+    clientRecordId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    employerOrgId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    claimedRoleLabel?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    identityNote?: StringFilter<"AccountClaimRequest"> | string
+    auditSearchHint?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    autoApproved?: BoolFilter<"AccountClaimRequest"> | boolean
+    reviewedByUserId?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    resolutionNote?: StringNullableFilter<"AccountClaimRequest"> | string | null
+    createdAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"AccountClaimRequest"> | Date | string
+    resolvedAt?: DateTimeNullableFilter<"AccountClaimRequest"> | Date | string | null
+  }
+
+  export type AccountClaimRequestUpsertWithWhereUniqueWithoutReviewedByInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    update: XOR<AccountClaimRequestUpdateWithoutReviewedByInput, AccountClaimRequestUncheckedUpdateWithoutReviewedByInput>
+    create: XOR<AccountClaimRequestCreateWithoutReviewedByInput, AccountClaimRequestUncheckedCreateWithoutReviewedByInput>
+  }
+
+  export type AccountClaimRequestUpdateWithWhereUniqueWithoutReviewedByInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    data: XOR<AccountClaimRequestUpdateWithoutReviewedByInput, AccountClaimRequestUncheckedUpdateWithoutReviewedByInput>
+  }
+
+  export type AccountClaimRequestUpdateManyWithWhereWithoutReviewedByInput = {
+    where: AccountClaimRequestScalarWhereInput
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutReviewedByInput>
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -74134,6 +76534,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -74189,6 +76591,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -74260,6 +76664,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -74315,6 +76721,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -74370,6 +76778,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -74425,6 +76835,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -74496,6 +76908,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -74551,6 +76965,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -74606,6 +77022,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -74661,6 +77079,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -74732,6 +77152,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -74787,6 +77209,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -74890,6 +77314,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -74945,6 +77371,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -75005,6 +77433,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -75060,6 +77490,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -75168,6 +77600,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -75199,6 +77632,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -75309,6 +77743,50 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AccountClaimRequestCreateWithoutClientRecordInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+    requester: UserCreateNestedOneWithoutAccountClaimsSubmittedInput
+    employerOrg?: EmployerOrganizationCreateNestedOneWithoutAccountClaimRequestsInput
+    reviewedBy?: UserCreateNestedOneWithoutAccountClaimsReviewedInput
+  }
+
+  export type AccountClaimRequestUncheckedCreateWithoutClientRecordInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateOrConnectWithoutClientRecordInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    create: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type AccountClaimRequestCreateManyClientRecordInputEnvelope = {
+    data: AccountClaimRequestCreateManyClientRecordInput | AccountClaimRequestCreateManyClientRecordInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutClientRecordsLinkedInput = {
     update: XOR<UserUpdateWithoutClientRecordsLinkedInput, UserUncheckedUpdateWithoutClientRecordsLinkedInput>
     create: XOR<UserCreateWithoutClientRecordsLinkedInput, UserUncheckedCreateWithoutClientRecordsLinkedInput>
@@ -75373,6 +77851,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -75428,6 +77908,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -75494,6 +77976,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -75549,6 +78033,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -75615,12 +78101,29 @@ export namespace Prisma {
     data: XOR<PortalInviteUpdateManyMutationInput, PortalInviteUncheckedUpdateManyWithoutClientRecordInput>
   }
 
+  export type AccountClaimRequestUpsertWithWhereUniqueWithoutClientRecordInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    update: XOR<AccountClaimRequestUpdateWithoutClientRecordInput, AccountClaimRequestUncheckedUpdateWithoutClientRecordInput>
+    create: XOR<AccountClaimRequestCreateWithoutClientRecordInput, AccountClaimRequestUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    data: XOR<AccountClaimRequestUpdateWithoutClientRecordInput, AccountClaimRequestUncheckedUpdateWithoutClientRecordInput>
+  }
+
+  export type AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput = {
+    where: AccountClaimRequestScalarWhereInput
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutClientRecordInput>
+  }
+
   export type ClientRecordCreateWithoutMattersInput = {
     id?: string
     displayName: string
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -75628,6 +78131,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMattersInput = {
@@ -75636,6 +78140,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -75643,6 +78148,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMattersInput = {
@@ -75703,6 +78209,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -75758,6 +78266,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -75790,6 +78300,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -75821,6 +78332,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -76233,6 +78745,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -76240,6 +78753,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMattersInput = {
@@ -76248,6 +78762,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76255,6 +78770,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type UserUpsertWithoutMattersAsClientInput = {
@@ -76321,6 +78837,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -76376,6 +78894,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -76414,6 +78934,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -76445,6 +78966,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -76680,6 +79202,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -76735,6 +79259,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -76877,6 +79403,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -76932,6 +79460,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -77135,6 +79665,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -77190,6 +79722,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -77250,6 +79784,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -77305,6 +79841,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -77453,6 +79991,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -77508,6 +80048,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -77574,6 +80116,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -77629,6 +80173,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -77755,6 +80301,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -77810,6 +80358,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -77958,6 +80508,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -78013,6 +80565,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterCreateWithoutCommisPresencesInput = {
@@ -78234,6 +80788,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -78289,6 +80845,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -78349,6 +80907,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -78404,6 +80964,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -78619,6 +81181,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -78674,6 +81238,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -78740,6 +81306,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -78795,6 +81363,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -79137,6 +81707,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -79192,6 +81764,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -79397,6 +81971,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -79452,6 +82028,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -79658,6 +82236,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -79713,6 +82293,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -79900,6 +82482,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -79955,6 +82539,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -80265,6 +82851,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -80320,6 +82908,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -80468,6 +83058,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -80523,6 +83115,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -81231,6 +83825,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -81286,6 +83882,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -81501,6 +84099,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -81556,6 +84156,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserCreateWithoutAttachmentsInput = {
@@ -81611,6 +84213,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -81666,6 +84270,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -81737,6 +84343,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -81792,6 +84400,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -81847,6 +84457,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -81902,6 +84514,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -81962,6 +84576,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -82017,6 +84633,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -82030,6 +84648,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -82037,6 +84656,7 @@ export namespace Prisma {
     matters?: MatterCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutEmployerOrganizationsInput = {
@@ -82045,6 +84665,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -82052,6 +84673,7 @@ export namespace Prisma {
     matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutEmployerOrganizationsInput = {
@@ -82402,6 +85024,50 @@ export namespace Prisma {
 
   export type PatronAttachmentRequestCreateManyEmployerOrgInputEnvelope = {
     data: PatronAttachmentRequestCreateManyEmployerOrgInput | PatronAttachmentRequestCreateManyEmployerOrgInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountClaimRequestCreateWithoutEmployerOrgInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+    requester: UserCreateNestedOneWithoutAccountClaimsSubmittedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutAccountClaimRequestsInput
+    reviewedBy?: UserCreateNestedOneWithoutAccountClaimsReviewedInput
+  }
+
+  export type AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateOrConnectWithoutEmployerOrgInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    create: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput>
+  }
+
+  export type AccountClaimRequestCreateManyEmployerOrgInputEnvelope = {
+    data: AccountClaimRequestCreateManyEmployerOrgInput | AccountClaimRequestCreateManyEmployerOrgInput[]
     skipDuplicates?: boolean
   }
 
@@ -82771,6 +85437,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -82826,6 +85494,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -82892,6 +85562,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -82947,6 +85619,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -82966,6 +85640,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -82973,6 +85648,7 @@ export namespace Prisma {
     matters?: MatterUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutEmployerOrganizationsInput = {
@@ -82981,6 +85657,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82988,6 +85665,7 @@ export namespace Prisma {
     matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmploymentContractUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -83100,6 +85778,22 @@ export namespace Prisma {
   export type PatronAttachmentRequestUpdateManyWithWhereWithoutEmployerOrgInput = {
     where: PatronAttachmentRequestScalarWhereInput
     data: XOR<PatronAttachmentRequestUpdateManyMutationInput, PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgInput>
+  }
+
+  export type AccountClaimRequestUpsertWithWhereUniqueWithoutEmployerOrgInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    update: XOR<AccountClaimRequestUpdateWithoutEmployerOrgInput, AccountClaimRequestUncheckedUpdateWithoutEmployerOrgInput>
+    create: XOR<AccountClaimRequestCreateWithoutEmployerOrgInput, AccountClaimRequestUncheckedCreateWithoutEmployerOrgInput>
+  }
+
+  export type AccountClaimRequestUpdateWithWhereUniqueWithoutEmployerOrgInput = {
+    where: AccountClaimRequestWhereUniqueInput
+    data: XOR<AccountClaimRequestUpdateWithoutEmployerOrgInput, AccountClaimRequestUncheckedUpdateWithoutEmployerOrgInput>
+  }
+
+  export type AccountClaimRequestUpdateManyWithWhereWithoutEmployerOrgInput = {
+    where: AccountClaimRequestScalarWhereInput
+    data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgInput>
   }
 
   export type OrgServiceOfferingUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -83262,6 +85956,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -83293,6 +85988,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -83357,6 +86053,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -83412,6 +86110,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -83472,6 +86172,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -83527,6 +86229,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -83679,6 +86383,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -83710,6 +86415,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -83780,6 +86486,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -83835,6 +86543,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -83901,6 +86611,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -83956,6 +86668,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -84066,6 +86780,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -84121,6 +86837,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -84237,6 +86955,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -84292,6 +87012,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -84319,6 +87041,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -84350,6 +87073,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -84414,6 +87138,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -84469,6 +87195,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -84512,6 +87240,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -84543,6 +87272,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -84613,6 +87343,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -84668,6 +87400,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -84695,6 +87429,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -84726,6 +87461,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -84790,6 +87526,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -84845,6 +87583,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -84905,6 +87645,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -84960,6 +87702,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -85138,6 +87882,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -85169,6 +87914,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -85239,6 +87985,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -85294,6 +88042,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -85360,6 +88110,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -85415,6 +88167,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -85557,6 +88311,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -85612,6 +88368,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -85625,6 +88383,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -85632,6 +88391,7 @@ export namespace Prisma {
     matters?: MatterCreateNestedManyWithoutClientRecordInput
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutInboxThreadsInput = {
@@ -85640,6 +88400,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -85647,6 +88408,7 @@ export namespace Prisma {
     matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutInboxThreadsInput = {
@@ -85679,6 +88441,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -85710,6 +88473,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -85845,6 +88609,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -85900,6 +88666,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -85999,6 +88767,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -86054,6 +88824,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -86073,6 +88845,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -86080,6 +88853,7 @@ export namespace Prisma {
     matters?: MatterUpdateManyWithoutClientRecordNestedInput
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutInboxThreadsInput = {
@@ -86088,6 +88862,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86095,6 +88870,7 @@ export namespace Prisma {
     matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutInboxThreadsInput = {
@@ -86133,6 +88909,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -86164,6 +88941,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -86311,6 +89089,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -86366,6 +89146,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -86478,6 +89260,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -86533,6 +89317,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -86677,6 +89463,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -86732,6 +89520,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -86840,6 +89630,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -86871,6 +89662,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -86934,6 +89726,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -86989,6 +89783,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -87033,6 +89829,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -87064,6 +89861,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -87133,6 +89931,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -87188,6 +89988,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -87216,6 +90018,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -87247,6 +90050,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -87283,6 +90087,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -87314,6 +90119,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -87350,6 +90156,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -87381,6 +90188,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -87444,6 +90252,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -87499,6 +90309,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -87559,6 +90371,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -87614,6 +90428,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -87674,6 +90490,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -87729,6 +90547,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -87821,6 +90641,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -87852,6 +90673,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -87894,6 +90716,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -87925,6 +90748,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -87967,6 +90791,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -87998,6 +90823,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -88067,6 +90893,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -88122,6 +90950,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -88188,6 +91018,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -88243,6 +91075,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -88309,6 +91143,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -88364,6 +91200,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
@@ -88407,6 +91245,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -88438,6 +91277,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -88536,6 +91376,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
@@ -88543,6 +91384,7 @@ export namespace Prisma {
     matters?: MatterCreateNestedManyWithoutClientRecordInput
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutPortalInvitesInput = {
@@ -88551,6 +91393,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdById?: string | null
     createdAt?: Date | string
@@ -88558,6 +91401,7 @@ export namespace Prisma {
     matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutPortalInvitesInput = {
@@ -88689,6 +91533,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -88744,6 +91590,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -88804,6 +91652,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -88859,6 +91709,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -88919,6 +91771,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -88974,6 +91828,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -89049,6 +91905,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -89080,6 +91937,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -89190,6 +92048,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -89197,6 +92056,7 @@ export namespace Prisma {
     matters?: MatterUpdateManyWithoutClientRecordNestedInput
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutPortalInvitesInput = {
@@ -89205,6 +92065,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89212,6 +92073,7 @@ export namespace Prisma {
     matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutPortalInvitesInput = {
@@ -89355,6 +92217,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -89410,6 +92274,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -89476,6 +92342,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -89531,6 +92399,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -89597,6 +92467,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -89652,6 +92524,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -89738,6 +92612,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
@@ -89769,6 +92644,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
@@ -89833,6 +92709,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -89888,6 +92766,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -89948,6 +92828,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -90003,6 +92885,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -90095,6 +92979,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -90126,6 +93011,7 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -90196,6 +93082,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -90251,6 +93139,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -90317,6 +93207,8 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -90372,6 +93264,724 @@ export namespace Prisma {
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type UserCreateWithoutAccountClaimsSubmittedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserUncheckedCreateWithoutAccountClaimsSubmittedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserCreateOrConnectWithoutAccountClaimsSubmittedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAccountClaimsSubmittedInput, UserUncheckedCreateWithoutAccountClaimsSubmittedInput>
+  }
+
+  export type ClientRecordCreateWithoutAccountClaimRequestsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
+    createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
+    matters?: MatterCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    linkedUserId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput = {
+    where: ClientRecordWhereUniqueInput
+    create: XOR<ClientRecordCreateWithoutAccountClaimRequestsInput, ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput>
+  }
+
+  export type EmployerOrganizationCreateWithoutAccountClaimRequestsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    patronAssignedAt?: Date | string | null
+    status?: $Enums.EmployerOrganizationStatus
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
+    contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+  }
+
+  export type EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    ownerUserId?: string | null
+    createdByUserId: string
+    patronAssignedAt?: Date | string | null
+    clientRecordId?: string | null
+    status?: $Enums.EmployerOrganizationStatus
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+  }
+
+  export type EmployerOrganizationCreateOrConnectWithoutAccountClaimRequestsInput = {
+    where: EmployerOrganizationWhereUniqueInput
+    create: XOR<EmployerOrganizationCreateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput>
+  }
+
+  export type UserCreateWithoutAccountClaimsReviewedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+  }
+
+  export type UserUncheckedCreateWithoutAccountClaimsReviewedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+  }
+
+  export type UserCreateOrConnectWithoutAccountClaimsReviewedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAccountClaimsReviewedInput, UserUncheckedCreateWithoutAccountClaimsReviewedInput>
+  }
+
+  export type UserUpsertWithoutAccountClaimsSubmittedInput = {
+    update: XOR<UserUpdateWithoutAccountClaimsSubmittedInput, UserUncheckedUpdateWithoutAccountClaimsSubmittedInput>
+    create: XOR<UserCreateWithoutAccountClaimsSubmittedInput, UserUncheckedCreateWithoutAccountClaimsSubmittedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAccountClaimsSubmittedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAccountClaimsSubmittedInput, UserUncheckedUpdateWithoutAccountClaimsSubmittedInput>
+  }
+
+  export type UserUpdateWithoutAccountClaimsSubmittedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAccountClaimsSubmittedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type ClientRecordUpsertWithoutAccountClaimRequestsInput = {
+    update: XOR<ClientRecordUpdateWithoutAccountClaimRequestsInput, ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput>
+    create: XOR<ClientRecordCreateWithoutAccountClaimRequestsInput, ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput>
+    where?: ClientRecordWhereInput
+  }
+
+  export type ClientRecordUpdateToOneWithWhereWithoutAccountClaimRequestsInput = {
+    where?: ClientRecordWhereInput
+    data: XOR<ClientRecordUpdateWithoutAccountClaimRequestsInput, ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput>
+  }
+
+  export type ClientRecordUpdateWithoutAccountClaimRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
+    createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
+    matters?: MatterUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type EmployerOrganizationUpsertWithoutAccountClaimRequestsInput = {
+    update: XOR<EmployerOrganizationUpdateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedUpdateWithoutAccountClaimRequestsInput>
+    create: XOR<EmployerOrganizationCreateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput>
+    where?: EmployerOrganizationWhereInput
+  }
+
+  export type EmployerOrganizationUpdateToOneWithWhereWithoutAccountClaimRequestsInput = {
+    where?: EmployerOrganizationWhereInput
+    data: XOR<EmployerOrganizationUpdateWithoutAccountClaimRequestsInput, EmployerOrganizationUncheckedUpdateWithoutAccountClaimRequestsInput>
+  }
+
+  export type EmployerOrganizationUpdateWithoutAccountClaimRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
+    contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+  }
+
+  export type EmployerOrganizationUncheckedUpdateWithoutAccountClaimRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+  }
+
+  export type UserUpsertWithoutAccountClaimsReviewedInput = {
+    update: XOR<UserUpdateWithoutAccountClaimsReviewedInput, UserUncheckedUpdateWithoutAccountClaimsReviewedInput>
+    create: XOR<UserCreateWithoutAccountClaimsReviewedInput, UserUncheckedCreateWithoutAccountClaimsReviewedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAccountClaimsReviewedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAccountClaimsReviewedInput, UserUncheckedUpdateWithoutAccountClaimsReviewedInput>
+  }
+
+  export type UserUpdateWithoutAccountClaimsReviewedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAccountClaimsReviewedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
   }
 
   export type HostedFolderCreateWithoutChildrenInput = {
@@ -90607,6 +94217,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
@@ -90662,6 +94274,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
   }
 
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
@@ -90762,6 +94376,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
@@ -90817,6 +94433,8 @@ export namespace Prisma {
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   }
 
   export type AccessRequestCreateManyUserInput = {
@@ -90866,6 +94484,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -90877,6 +94496,7 @@ export namespace Prisma {
     aliases?: ClientRecordCreatealiasesInput | string[]
     phoneRp?: string | null
     notes?: string | null
+    portalDiscordId?: string | null
     linkedUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -91411,6 +95031,40 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type AccountClaimRequestCreateManyRequesterInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateManyReviewedByInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
   export type AccessRequestUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleRequested?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
@@ -91562,6 +95216,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
@@ -91569,6 +95224,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutLinkedUserInput = {
@@ -91577,6 +95233,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91584,6 +95241,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutLinkedUserInput = {
@@ -91592,6 +95250,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91603,6 +95262,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
@@ -91610,6 +95270,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -91618,6 +95279,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91625,6 +95287,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -91633,6 +95296,7 @@ export namespace Prisma {
     aliases?: ClientRecordUpdatealiasesInput | string[]
     phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
     linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -92031,6 +95695,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -92062,6 +95727,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -92113,6 +95779,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -92144,6 +95811,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -93303,6 +96971,108 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AccountClaimRequestUpdateWithoutRequesterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientRecord?: ClientRecordUpdateOneWithoutAccountClaimRequestsNestedInput
+    employerOrg?: EmployerOrganizationUpdateOneWithoutAccountClaimRequestsNestedInput
+    reviewedBy?: UserUpdateOneWithoutAccountClaimsReviewedNestedInput
+  }
+
+  export type AccountClaimRequestUncheckedUpdateWithoutRequesterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutRequesterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUpdateWithoutReviewedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requester?: UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutAccountClaimRequestsNestedInput
+    employerOrg?: EmployerOrganizationUpdateOneWithoutAccountClaimRequestsNestedInput
+  }
+
+  export type AccountClaimRequestUncheckedUpdateWithoutReviewedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutReviewedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type MatterArticlePinCreateManyLegalArticleInput = {
     id?: string
     matterId: string
@@ -93402,6 +97172,23 @@ export namespace Prisma {
     createdByUserId: string
     createdAt?: Date | string
     revokedAt?: Date | string | null
+  }
+
+  export type AccountClaimRequestCreateManyClientRecordInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    employerOrgId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
   }
 
   export type MatterUpdateWithoutClientRecordInput = {
@@ -93517,6 +97304,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
@@ -93548,6 +97336,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
@@ -93681,6 +97470,57 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requester?: UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput
+    employerOrg?: EmployerOrganizationUpdateOneWithoutAccountClaimRequestsNestedInput
+    reviewedBy?: UserUpdateOneWithoutAccountClaimsReviewedNestedInput
+  }
+
+  export type AccountClaimRequestUncheckedUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    employerOrgId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MatterEventCreateManyMatterInput = {
@@ -94754,6 +98594,23 @@ export namespace Prisma {
     resolvedAt?: Date | string | null
   }
 
+  export type AccountClaimRequestCreateManyEmployerOrgInput = {
+    id?: string
+    kind: $Enums.AccountClaimKind
+    status?: $Enums.AccountClaimStatus
+    requesterUserId: string
+    clientRecordId?: string | null
+    claimedRoleLabel?: string | null
+    identityNote: string
+    auditSearchHint?: string | null
+    autoApproved?: boolean
+    reviewedByUserId?: string | null
+    resolutionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    resolvedAt?: Date | string | null
+  }
+
   export type OrgServiceOfferingCreateManyEmployerOrganizationInput = {
     id?: string
     label: string
@@ -95278,6 +99135,57 @@ export namespace Prisma {
     resolvedById?: NullableStringFieldUpdateOperationsInput | string | null
     resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUpdateWithoutEmployerOrgInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requester?: UserUpdateOneRequiredWithoutAccountClaimsSubmittedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutAccountClaimRequestsNestedInput
+    reviewedBy?: UserUpdateOneWithoutAccountClaimsReviewedNestedInput
+  }
+
+  export type AccountClaimRequestUncheckedUpdateWithoutEmployerOrgInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumAccountClaimKindFieldUpdateOperationsInput | $Enums.AccountClaimKind
+    status?: EnumAccountClaimStatusFieldUpdateOperationsInput | $Enums.AccountClaimStatus
+    requesterUserId?: StringFieldUpdateOperationsInput | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    claimedRoleLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    identityNote?: StringFieldUpdateOperationsInput | string
+    auditSearchHint?: NullableStringFieldUpdateOperationsInput | string | null
+    autoApproved?: BoolFieldUpdateOperationsInput | boolean
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    resolutionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 

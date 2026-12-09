@@ -10,6 +10,11 @@ export async function MatterEngagementsSection({
   matterId: string;
   user: MatterAccessUser;
 }) {
+  const matter = await scorpDb.matter.findUnique({
+    where: { id: matterId },
+    select: { id: true, organizationId: true },
+  });
+
   const rows = await scorpDb.clientEngagement.findMany({
     where: { matterId },
     orderBy: { updatedAt: "desc" },
@@ -25,19 +30,29 @@ export async function MatterEngagementsSection({
   });
 
   const visible = rows.filter((r) => canEditEngagement(user, r));
-  if (visible.length === 0) return null;
+
+  const newMandateQuery = new URLSearchParams({
+    matterId,
+    template: "enterprise_mandate",
+  });
+  if (matter?.organizationId) {
+    newMandateQuery.set("orgId", matter.organizationId);
+  }
+  const newMandateHref = `/portal/tools/engagements?${newMandateQuery.toString()}`;
+
+  if (!matter) return null;
 
   return (
     <section className="portal-card space-y-3 p-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-medium text-white">Conventions</h2>
-        <Link
-          href={`/portal/tools/engagements?template=penal_fee_agreement`}
-          className="text-xs text-[var(--scorp-gold)] underline"
-        >
-          Nouvelle convention
+        <Link href={newMandateHref} className="text-xs text-[var(--scorp-gold)] underline">
+          Nouveau mandat cabinet
         </Link>
       </div>
+      {visible.length === 0 ? (
+        <p className="text-xs text-[var(--scorp-muted)]">Aucun mandat rattaché à cette affaire.</p>
+      ) : null}
       <ul className="divide-y divide-[var(--scorp-border)] text-sm">
         {visible.map((e) => (
           <li key={e.id} className="py-2">

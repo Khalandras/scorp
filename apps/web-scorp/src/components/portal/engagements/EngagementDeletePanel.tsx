@@ -38,7 +38,7 @@ export function EngagementDeletePanel({
     <div className="mt-8">
       <ConfirmDestructiveAction
         title="Supprimer cette convention"
-        description="La convention et l'historique PDF seront effacés. Irréversible."
+        description="La convention et l'historique des révisions officielles seront effacés. Irréversible."
         confirmLabel={confirmLabel}
         buttonLabel="Supprimer la convention"
         busy={busy}
