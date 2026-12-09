@@ -64,6 +64,21 @@ export type MatterAssignment = $Result.DefaultSelection<Prisma.$MatterAssignment
  */
 export type MatterEvent = $Result.DefaultSelection<Prisma.$MatterEventPayload>
 /**
+ * Model MatterCharge
+ * 
+ */
+export type MatterCharge = $Result.DefaultSelection<Prisma.$MatterChargePayload>
+/**
+ * Model MatterParticipant
+ * 
+ */
+export type MatterParticipant = $Result.DefaultSelection<Prisma.$MatterParticipantPayload>
+/**
+ * Model MatterTimeSession
+ * 
+ */
+export type MatterTimeSession = $Result.DefaultSelection<Prisma.$MatterTimeSessionPayload>
+/**
  * Model CommisPresence
  * 
  */
@@ -409,6 +424,46 @@ export const PoliceReportEvidenceSide: {
 export type PoliceReportEvidenceSide = (typeof PoliceReportEvidenceSide)[keyof typeof PoliceReportEvidenceSide]
 
 
+export const MatterChargeProsecutionStatus: {
+  MAINTAINED: 'MAINTAINED',
+  REQUALIFIED: 'REQUALIFIED',
+  DROPPED: 'DROPPED'
+};
+
+export type MatterChargeProsecutionStatus = (typeof MatterChargeProsecutionStatus)[keyof typeof MatterChargeProsecutionStatus]
+
+
+export const MatterChargeStrategy: {
+  PLEA: 'PLEA',
+  TRIAL: 'TRIAL',
+  UNDECIDED: 'UNDECIDED'
+};
+
+export type MatterChargeStrategy = (typeof MatterChargeStrategy)[keyof typeof MatterChargeStrategy]
+
+
+export const MatterParticipantRole: {
+  CLIENT_PRINCIPAL: 'CLIENT_PRINCIPAL',
+  CO_ACCUSE: 'CO_ACCUSE',
+  SOCIETE_CONCERNEE: 'SOCIETE_CONCERNEE',
+  TEMOIN: 'TEMOIN',
+  PARTIE_ADVERSE: 'PARTIE_ADVERSE',
+  PROCUREUR_DOJ: 'PROCUREUR_DOJ'
+};
+
+export type MatterParticipantRole = (typeof MatterParticipantRole)[keyof typeof MatterParticipantRole]
+
+
+export const MatterTimeSessionKind: {
+  GAV: 'GAV',
+  AUDIENCE: 'AUDIENCE',
+  PROCES: 'PROCES',
+  CONSEIL: 'CONSEIL'
+};
+
+export type MatterTimeSessionKind = (typeof MatterTimeSessionKind)[keyof typeof MatterTimeSessionKind]
+
+
 export const AssignmentRole: {
   LEAD: 'LEAD',
   ASSOCIATE: 'ASSOCIATE',
@@ -643,6 +698,22 @@ export const MatterEventType: typeof $Enums.MatterEventType
 export type PoliceReportEvidenceSide = $Enums.PoliceReportEvidenceSide
 
 export const PoliceReportEvidenceSide: typeof $Enums.PoliceReportEvidenceSide
+
+export type MatterChargeProsecutionStatus = $Enums.MatterChargeProsecutionStatus
+
+export const MatterChargeProsecutionStatus: typeof $Enums.MatterChargeProsecutionStatus
+
+export type MatterChargeStrategy = $Enums.MatterChargeStrategy
+
+export const MatterChargeStrategy: typeof $Enums.MatterChargeStrategy
+
+export type MatterParticipantRole = $Enums.MatterParticipantRole
+
+export const MatterParticipantRole: typeof $Enums.MatterParticipantRole
+
+export type MatterTimeSessionKind = $Enums.MatterTimeSessionKind
+
+export const MatterTimeSessionKind: typeof $Enums.MatterTimeSessionKind
 
 export type AssignmentRole = $Enums.AssignmentRole
 
@@ -929,6 +1000,36 @@ export class PrismaClient<
     * ```
     */
   get matterEvent(): Prisma.MatterEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.matterCharge`: Exposes CRUD operations for the **MatterCharge** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatterCharges
+    * const matterCharges = await prisma.matterCharge.findMany()
+    * ```
+    */
+  get matterCharge(): Prisma.MatterChargeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.matterParticipant`: Exposes CRUD operations for the **MatterParticipant** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatterParticipants
+    * const matterParticipants = await prisma.matterParticipant.findMany()
+    * ```
+    */
+  get matterParticipant(): Prisma.MatterParticipantDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.matterTimeSession`: Exposes CRUD operations for the **MatterTimeSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatterTimeSessions
+    * const matterTimeSessions = await prisma.matterTimeSession.findMany()
+    * ```
+    */
+  get matterTimeSession(): Prisma.MatterTimeSessionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.commisPresence`: Exposes CRUD operations for the **CommisPresence** model.
@@ -1680,6 +1781,9 @@ export namespace Prisma {
     MatterUserFavorite: 'MatterUserFavorite',
     MatterAssignment: 'MatterAssignment',
     MatterEvent: 'MatterEvent',
+    MatterCharge: 'MatterCharge',
+    MatterParticipant: 'MatterParticipant',
+    MatterTimeSession: 'MatterTimeSession',
     CommisPresence: 'CommisPresence',
     MatterArticlePin: 'MatterArticlePin',
     PoliceReport: 'PoliceReport',
@@ -1728,7 +1832,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2469,6 +2573,228 @@ export namespace Prisma {
           count: {
             args: Prisma.MatterEventCountArgs<ExtArgs>
             result: $Utils.Optional<MatterEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      MatterCharge: {
+        payload: Prisma.$MatterChargePayload<ExtArgs>
+        fields: Prisma.MatterChargeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatterChargeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatterChargeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          findFirst: {
+            args: Prisma.MatterChargeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatterChargeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          findMany: {
+            args: Prisma.MatterChargeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>[]
+          }
+          create: {
+            args: Prisma.MatterChargeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          createMany: {
+            args: Prisma.MatterChargeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatterChargeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>[]
+          }
+          delete: {
+            args: Prisma.MatterChargeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          update: {
+            args: Prisma.MatterChargeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          deleteMany: {
+            args: Prisma.MatterChargeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatterChargeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatterChargeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>[]
+          }
+          upsert: {
+            args: Prisma.MatterChargeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterChargePayload>
+          }
+          aggregate: {
+            args: Prisma.MatterChargeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatterCharge>
+          }
+          groupBy: {
+            args: Prisma.MatterChargeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatterChargeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatterChargeCountArgs<ExtArgs>
+            result: $Utils.Optional<MatterChargeCountAggregateOutputType> | number
+          }
+        }
+      }
+      MatterParticipant: {
+        payload: Prisma.$MatterParticipantPayload<ExtArgs>
+        fields: Prisma.MatterParticipantFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatterParticipantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatterParticipantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          findFirst: {
+            args: Prisma.MatterParticipantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatterParticipantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          findMany: {
+            args: Prisma.MatterParticipantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>[]
+          }
+          create: {
+            args: Prisma.MatterParticipantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          createMany: {
+            args: Prisma.MatterParticipantCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatterParticipantCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>[]
+          }
+          delete: {
+            args: Prisma.MatterParticipantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          update: {
+            args: Prisma.MatterParticipantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          deleteMany: {
+            args: Prisma.MatterParticipantDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatterParticipantUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatterParticipantUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>[]
+          }
+          upsert: {
+            args: Prisma.MatterParticipantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterParticipantPayload>
+          }
+          aggregate: {
+            args: Prisma.MatterParticipantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatterParticipant>
+          }
+          groupBy: {
+            args: Prisma.MatterParticipantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatterParticipantGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatterParticipantCountArgs<ExtArgs>
+            result: $Utils.Optional<MatterParticipantCountAggregateOutputType> | number
+          }
+        }
+      }
+      MatterTimeSession: {
+        payload: Prisma.$MatterTimeSessionPayload<ExtArgs>
+        fields: Prisma.MatterTimeSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatterTimeSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatterTimeSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.MatterTimeSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatterTimeSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          findMany: {
+            args: Prisma.MatterTimeSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>[]
+          }
+          create: {
+            args: Prisma.MatterTimeSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          createMany: {
+            args: Prisma.MatterTimeSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatterTimeSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.MatterTimeSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          update: {
+            args: Prisma.MatterTimeSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MatterTimeSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatterTimeSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatterTimeSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MatterTimeSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatterTimeSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.MatterTimeSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatterTimeSession>
+          }
+          groupBy: {
+            args: Prisma.MatterTimeSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatterTimeSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatterTimeSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<MatterTimeSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -4798,6 +5124,9 @@ export namespace Prisma {
     matterUserFavorite?: MatterUserFavoriteOmit
     matterAssignment?: MatterAssignmentOmit
     matterEvent?: MatterEventOmit
+    matterCharge?: MatterChargeOmit
+    matterParticipant?: MatterParticipantOmit
+    matterTimeSession?: MatterTimeSessionOmit
     commisPresence?: CommisPresenceOmit
     matterArticlePin?: MatterArticlePinOmit
     policeReport?: PoliceReportOmit
@@ -4918,6 +5247,7 @@ export namespace Prisma {
     matterEvents: number
     commisPresencesAsLawyer: number
     commisPresencesCreated: number
+    matterTimeSessions: number
     matterFavorites: number
     reports: number
     policeReportAttachmentsCreated: number
@@ -4960,6 +5290,7 @@ export namespace Prisma {
     matterEvents?: boolean | UserCountOutputTypeCountMatterEventsArgs
     commisPresencesAsLawyer?: boolean | UserCountOutputTypeCountCommisPresencesAsLawyerArgs
     commisPresencesCreated?: boolean | UserCountOutputTypeCountCommisPresencesCreatedArgs
+    matterTimeSessions?: boolean | UserCountOutputTypeCountMatterTimeSessionsArgs
     matterFavorites?: boolean | UserCountOutputTypeCountMatterFavoritesArgs
     reports?: boolean | UserCountOutputTypeCountReportsArgs
     policeReportAttachmentsCreated?: boolean | UserCountOutputTypeCountPoliceReportAttachmentsCreatedArgs
@@ -5070,6 +5401,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountCommisPresencesCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommisPresenceWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMatterTimeSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterTimeSessionWhereInput
   }
 
   /**
@@ -5317,6 +5655,7 @@ export namespace Prisma {
     inboxThreads: number
     portalInvites: number
     accountClaimRequests: number
+    matterParticipants: number
   }
 
   export type ClientRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5325,6 +5664,7 @@ export namespace Prisma {
     inboxThreads?: boolean | ClientRecordCountOutputTypeCountInboxThreadsArgs
     portalInvites?: boolean | ClientRecordCountOutputTypeCountPortalInvitesArgs
     accountClaimRequests?: boolean | ClientRecordCountOutputTypeCountAccountClaimRequestsArgs
+    matterParticipants?: boolean | ClientRecordCountOutputTypeCountMatterParticipantsArgs
   }
 
   // Custom InputTypes
@@ -5373,6 +5713,13 @@ export namespace Prisma {
     where?: AccountClaimRequestWhereInput
   }
 
+  /**
+   * ClientRecordCountOutputType without action
+   */
+  export type ClientRecordCountOutputTypeCountMatterParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterParticipantWhereInput
+  }
+
 
   /**
    * Count Type MatterCountOutputType
@@ -5390,6 +5737,10 @@ export namespace Prisma {
     clientEngagements: number
     inboxThreads: number
     portalInvites: number
+    charges: number
+    participants: number
+    timeSessions: number
+    interOrgAgreements: number
   }
 
   export type MatterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5404,6 +5755,10 @@ export namespace Prisma {
     clientEngagements?: boolean | MatterCountOutputTypeCountClientEngagementsArgs
     inboxThreads?: boolean | MatterCountOutputTypeCountInboxThreadsArgs
     portalInvites?: boolean | MatterCountOutputTypeCountPortalInvitesArgs
+    charges?: boolean | MatterCountOutputTypeCountChargesArgs
+    participants?: boolean | MatterCountOutputTypeCountParticipantsArgs
+    timeSessions?: boolean | MatterCountOutputTypeCountTimeSessionsArgs
+    interOrgAgreements?: boolean | MatterCountOutputTypeCountInterOrgAgreementsArgs
   }
 
   // Custom InputTypes
@@ -5492,6 +5847,34 @@ export namespace Prisma {
    */
   export type MatterCountOutputTypeCountPortalInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PortalInviteWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountChargesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterChargeWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterParticipantWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountTimeSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterTimeSessionWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountInterOrgAgreementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterOrgAgreementWhereInput
   }
 
 
@@ -5756,6 +6139,7 @@ export namespace Prisma {
     agreementsAsAuthor: number
     agreementsAsCounterparty: number
     agreementsAsPayer: number
+    matterParticipants: number
   }
 
   export type EmployerOrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5771,6 +6155,7 @@ export namespace Prisma {
     agreementsAsAuthor?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsAuthorArgs
     agreementsAsCounterparty?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsCounterpartyArgs
     agreementsAsPayer?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsPayerArgs
+    matterParticipants?: boolean | EmployerOrganizationCountOutputTypeCountMatterParticipantsArgs
   }
 
   // Custom InputTypes
@@ -5866,6 +6251,13 @@ export namespace Prisma {
    */
   export type EmployerOrganizationCountOutputTypeCountAgreementsAsPayerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InterOrgAgreementWhereInput
+  }
+
+  /**
+   * EmployerOrganizationCountOutputType without action
+   */
+  export type EmployerOrganizationCountOutputTypeCountMatterParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterParticipantWhereInput
   }
 
 
@@ -6354,6 +6746,7 @@ export namespace Prisma {
     matterEvents?: boolean | User$matterEventsArgs<ExtArgs>
     commisPresencesAsLawyer?: boolean | User$commisPresencesAsLawyerArgs<ExtArgs>
     commisPresencesCreated?: boolean | User$commisPresencesCreatedArgs<ExtArgs>
+    matterTimeSessions?: boolean | User$matterTimeSessionsArgs<ExtArgs>
     matterFavorites?: boolean | User$matterFavoritesArgs<ExtArgs>
     reports?: boolean | User$reportsArgs<ExtArgs>
     policeReportAttachmentsCreated?: boolean | User$policeReportAttachmentsCreatedArgs<ExtArgs>
@@ -6453,6 +6846,7 @@ export namespace Prisma {
     matterEvents?: boolean | User$matterEventsArgs<ExtArgs>
     commisPresencesAsLawyer?: boolean | User$commisPresencesAsLawyerArgs<ExtArgs>
     commisPresencesCreated?: boolean | User$commisPresencesCreatedArgs<ExtArgs>
+    matterTimeSessions?: boolean | User$matterTimeSessionsArgs<ExtArgs>
     matterFavorites?: boolean | User$matterFavoritesArgs<ExtArgs>
     reports?: boolean | User$reportsArgs<ExtArgs>
     policeReportAttachmentsCreated?: boolean | User$policeReportAttachmentsCreatedArgs<ExtArgs>
@@ -6501,6 +6895,7 @@ export namespace Prisma {
       matterEvents: Prisma.$MatterEventPayload<ExtArgs>[]
       commisPresencesAsLawyer: Prisma.$CommisPresencePayload<ExtArgs>[]
       commisPresencesCreated: Prisma.$CommisPresencePayload<ExtArgs>[]
+      matterTimeSessions: Prisma.$MatterTimeSessionPayload<ExtArgs>[]
       matterFavorites: Prisma.$MatterUserFavoritePayload<ExtArgs>[]
       reports: Prisma.$PoliceReportPayload<ExtArgs>[]
       policeReportAttachmentsCreated: Prisma.$PoliceReportAttachmentPayload<ExtArgs>[]
@@ -6952,6 +7347,7 @@ export namespace Prisma {
     matterEvents<T extends User$matterEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$matterEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     commisPresencesAsLawyer<T extends User$commisPresencesAsLawyerArgs<ExtArgs> = {}>(args?: Subset<T, User$commisPresencesAsLawyerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommisPresencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     commisPresencesCreated<T extends User$commisPresencesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$commisPresencesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommisPresencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matterTimeSessions<T extends User$matterTimeSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$matterTimeSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matterFavorites<T extends User$matterFavoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$matterFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterUserFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reports<T extends User$reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PoliceReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     policeReportAttachmentsCreated<T extends User$policeReportAttachmentsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$policeReportAttachmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PoliceReportAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7669,6 +8065,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CommisPresenceScalarFieldEnum | CommisPresenceScalarFieldEnum[]
+  }
+
+  /**
+   * User.matterTimeSessions
+   */
+  export type User$matterTimeSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    where?: MatterTimeSessionWhereInput
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    cursor?: MatterTimeSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterTimeSessionScalarFieldEnum | MatterTimeSessionScalarFieldEnum[]
   }
 
   /**
@@ -13049,6 +13469,7 @@ export namespace Prisma {
     inboxThreads?: boolean | ClientRecord$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
+    matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientRecord"]>
 
@@ -13104,6 +13525,7 @@ export namespace Prisma {
     inboxThreads?: boolean | ClientRecord$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
+    matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13125,6 +13547,7 @@ export namespace Prisma {
       inboxThreads: Prisma.$InboxThreadPayload<ExtArgs>[]
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
       accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
+      matterParticipants: Prisma.$MatterParticipantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13538,6 +13961,7 @@ export namespace Prisma {
     inboxThreads<T extends ClientRecord$inboxThreadsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$inboxThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalInvites<T extends ClientRecord$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimRequests<T extends ClientRecord$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matterParticipants<T extends ClientRecord$matterParticipantsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$matterParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14131,6 +14555,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClientRecord.matterParticipants
+   */
+  export type ClientRecord$matterParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    where?: MatterParticipantWhereInput
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    cursor?: MatterParticipantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
+  }
+
+  /**
    * ClientRecord without action
    */
   export type ClientRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14443,6 +14891,10 @@ export namespace Prisma {
     clientEngagements?: boolean | Matter$clientEngagementsArgs<ExtArgs>
     inboxThreads?: boolean | Matter$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | Matter$portalInvitesArgs<ExtArgs>
+    charges?: boolean | Matter$chargesArgs<ExtArgs>
+    participants?: boolean | Matter$participantsArgs<ExtArgs>
+    timeSessions?: boolean | Matter$timeSessionsArgs<ExtArgs>
+    interOrgAgreements?: boolean | Matter$interOrgAgreementsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matter"]>
 
@@ -14537,6 +14989,10 @@ export namespace Prisma {
     clientEngagements?: boolean | Matter$clientEngagementsArgs<ExtArgs>
     inboxThreads?: boolean | Matter$inboxThreadsArgs<ExtArgs>
     portalInvites?: boolean | Matter$portalInvitesArgs<ExtArgs>
+    charges?: boolean | Matter$chargesArgs<ExtArgs>
+    participants?: boolean | Matter$participantsArgs<ExtArgs>
+    timeSessions?: boolean | Matter$timeSessionsArgs<ExtArgs>
+    interOrgAgreements?: boolean | Matter$interOrgAgreementsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14567,6 +15023,10 @@ export namespace Prisma {
       clientEngagements: Prisma.$ClientEngagementPayload<ExtArgs>[]
       inboxThreads: Prisma.$InboxThreadPayload<ExtArgs>[]
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
+      charges: Prisma.$MatterChargePayload<ExtArgs>[]
+      participants: Prisma.$MatterParticipantPayload<ExtArgs>[]
+      timeSessions: Prisma.$MatterTimeSessionPayload<ExtArgs>[]
+      interOrgAgreements: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14997,6 +15457,10 @@ export namespace Prisma {
     clientEngagements<T extends Matter$clientEngagementsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$clientEngagementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inboxThreads<T extends Matter$inboxThreadsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$inboxThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalInvites<T extends Matter$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, Matter$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    charges<T extends Matter$chargesArgs<ExtArgs> = {}>(args?: Subset<T, Matter$chargesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participants<T extends Matter$participantsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    timeSessions<T extends Matter$timeSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$timeSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interOrgAgreements<T extends Matter$interOrgAgreementsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$interOrgAgreementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15760,6 +16224,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PortalInviteScalarFieldEnum | PortalInviteScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.charges
+   */
+  export type Matter$chargesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    where?: MatterChargeWhereInput
+    orderBy?: MatterChargeOrderByWithRelationInput | MatterChargeOrderByWithRelationInput[]
+    cursor?: MatterChargeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterChargeScalarFieldEnum | MatterChargeScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.participants
+   */
+  export type Matter$participantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    where?: MatterParticipantWhereInput
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    cursor?: MatterParticipantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.timeSessions
+   */
+  export type Matter$timeSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    where?: MatterTimeSessionWhereInput
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    cursor?: MatterTimeSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterTimeSessionScalarFieldEnum | MatterTimeSessionScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.interOrgAgreements
+   */
+  export type Matter$interOrgAgreementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterOrgAgreement
+     */
+    select?: InterOrgAgreementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterOrgAgreement
+     */
+    omit?: InterOrgAgreementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterOrgAgreementInclude<ExtArgs> | null
+    where?: InterOrgAgreementWhereInput
+    orderBy?: InterOrgAgreementOrderByWithRelationInput | InterOrgAgreementOrderByWithRelationInput[]
+    cursor?: InterOrgAgreementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterOrgAgreementScalarFieldEnum | InterOrgAgreementScalarFieldEnum[]
   }
 
   /**
@@ -18109,6 +18669,7 @@ export namespace Prisma {
     createdById?: boolean
     matter?: boolean | MatterDefaultArgs<ExtArgs>
     createdBy?: boolean | MatterEvent$createdByArgs<ExtArgs>
+    timeSession?: boolean | MatterEvent$timeSessionArgs<ExtArgs>
   }, ExtArgs["result"]["matterEvent"]>
 
   export type MatterEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18149,6 +18710,7 @@ export namespace Prisma {
   export type MatterEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matter?: boolean | MatterDefaultArgs<ExtArgs>
     createdBy?: boolean | MatterEvent$createdByArgs<ExtArgs>
+    timeSession?: boolean | MatterEvent$timeSessionArgs<ExtArgs>
   }
   export type MatterEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matter?: boolean | MatterDefaultArgs<ExtArgs>
@@ -18164,6 +18726,7 @@ export namespace Prisma {
     objects: {
       matter: Prisma.$MatterPayload<ExtArgs>
       createdBy: Prisma.$UserPayload<ExtArgs> | null
+      timeSession: Prisma.$MatterTimeSessionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18569,6 +19132,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     matter<T extends MatterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatterDefaultArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends MatterEvent$createdByArgs<ExtArgs> = {}>(args?: Subset<T, MatterEvent$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    timeSession<T extends MatterEvent$timeSessionArgs<ExtArgs> = {}>(args?: Subset<T, MatterEvent$timeSessionArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19020,6 +19584,25 @@ export namespace Prisma {
   }
 
   /**
+   * MatterEvent.timeSession
+   */
+  export type MatterEvent$timeSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    where?: MatterTimeSessionWhereInput
+  }
+
+  /**
    * MatterEvent without action
    */
   export type MatterEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19035,6 +19618,3743 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MatterEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MatterCharge
+   */
+
+  export type AggregateMatterCharge = {
+    _count: MatterChargeCountAggregateOutputType | null
+    _avg: MatterChargeAvgAggregateOutputType | null
+    _sum: MatterChargeSumAggregateOutputType | null
+    _min: MatterChargeMinAggregateOutputType | null
+    _max: MatterChargeMaxAggregateOutputType | null
+  }
+
+  export type MatterChargeAvgAggregateOutputType = {
+    sortOrder: number | null
+    baseFine: number | null
+    baseJailMinutes: number | null
+    qty: number | null
+  }
+
+  export type MatterChargeSumAggregateOutputType = {
+    sortOrder: number | null
+    baseFine: number | null
+    baseJailMinutes: number | null
+    qty: number | null
+  }
+
+  export type MatterChargeMinAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    sortOrder: number | null
+    corpusKey: string | null
+    infractionId: string | null
+    infractionCode: string | null
+    label: string | null
+    category: string | null
+    baseFine: number | null
+    baseJailMinutes: number | null
+    qty: number | null
+    arrested: boolean | null
+    prosecutionStatus: $Enums.MatterChargeProsecutionStatus | null
+    strategy: $Enums.MatterChargeStrategy | null
+    retained: boolean | null
+    pleaNotes: string | null
+    trialNotes: string | null
+    sourceReportAnalysisId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterChargeMaxAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    sortOrder: number | null
+    corpusKey: string | null
+    infractionId: string | null
+    infractionCode: string | null
+    label: string | null
+    category: string | null
+    baseFine: number | null
+    baseJailMinutes: number | null
+    qty: number | null
+    arrested: boolean | null
+    prosecutionStatus: $Enums.MatterChargeProsecutionStatus | null
+    strategy: $Enums.MatterChargeStrategy | null
+    retained: boolean | null
+    pleaNotes: string | null
+    trialNotes: string | null
+    sourceReportAnalysisId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterChargeCountAggregateOutputType = {
+    id: number
+    matterId: number
+    sortOrder: number
+    corpusKey: number
+    infractionId: number
+    infractionCode: number
+    label: number
+    category: number
+    baseFine: number
+    baseJailMinutes: number
+    qty: number
+    arrested: number
+    prosecutionStatus: number
+    strategy: number
+    retained: number
+    pleaNotes: number
+    trialNotes: number
+    attachmentIds: number
+    sourceReportAnalysisId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MatterChargeAvgAggregateInputType = {
+    sortOrder?: true
+    baseFine?: true
+    baseJailMinutes?: true
+    qty?: true
+  }
+
+  export type MatterChargeSumAggregateInputType = {
+    sortOrder?: true
+    baseFine?: true
+    baseJailMinutes?: true
+    qty?: true
+  }
+
+  export type MatterChargeMinAggregateInputType = {
+    id?: true
+    matterId?: true
+    sortOrder?: true
+    corpusKey?: true
+    infractionId?: true
+    infractionCode?: true
+    label?: true
+    category?: true
+    baseFine?: true
+    baseJailMinutes?: true
+    qty?: true
+    arrested?: true
+    prosecutionStatus?: true
+    strategy?: true
+    retained?: true
+    pleaNotes?: true
+    trialNotes?: true
+    sourceReportAnalysisId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterChargeMaxAggregateInputType = {
+    id?: true
+    matterId?: true
+    sortOrder?: true
+    corpusKey?: true
+    infractionId?: true
+    infractionCode?: true
+    label?: true
+    category?: true
+    baseFine?: true
+    baseJailMinutes?: true
+    qty?: true
+    arrested?: true
+    prosecutionStatus?: true
+    strategy?: true
+    retained?: true
+    pleaNotes?: true
+    trialNotes?: true
+    sourceReportAnalysisId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterChargeCountAggregateInputType = {
+    id?: true
+    matterId?: true
+    sortOrder?: true
+    corpusKey?: true
+    infractionId?: true
+    infractionCode?: true
+    label?: true
+    category?: true
+    baseFine?: true
+    baseJailMinutes?: true
+    qty?: true
+    arrested?: true
+    prosecutionStatus?: true
+    strategy?: true
+    retained?: true
+    pleaNotes?: true
+    trialNotes?: true
+    attachmentIds?: true
+    sourceReportAnalysisId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MatterChargeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterCharge to aggregate.
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterCharges to fetch.
+     */
+    orderBy?: MatterChargeOrderByWithRelationInput | MatterChargeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatterChargeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterCharges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterCharges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatterCharges
+    **/
+    _count?: true | MatterChargeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MatterChargeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MatterChargeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatterChargeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatterChargeMaxAggregateInputType
+  }
+
+  export type GetMatterChargeAggregateType<T extends MatterChargeAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatterCharge]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatterCharge[P]>
+      : GetScalarType<T[P], AggregateMatterCharge[P]>
+  }
+
+
+
+
+  export type MatterChargeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterChargeWhereInput
+    orderBy?: MatterChargeOrderByWithAggregationInput | MatterChargeOrderByWithAggregationInput[]
+    by: MatterChargeScalarFieldEnum[] | MatterChargeScalarFieldEnum
+    having?: MatterChargeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatterChargeCountAggregateInputType | true
+    _avg?: MatterChargeAvgAggregateInputType
+    _sum?: MatterChargeSumAggregateInputType
+    _min?: MatterChargeMinAggregateInputType
+    _max?: MatterChargeMaxAggregateInputType
+  }
+
+  export type MatterChargeGroupByOutputType = {
+    id: string
+    matterId: string
+    sortOrder: number
+    corpusKey: string
+    infractionId: string
+    infractionCode: string | null
+    label: string
+    category: string | null
+    baseFine: number | null
+    baseJailMinutes: number | null
+    qty: number
+    arrested: boolean
+    prosecutionStatus: $Enums.MatterChargeProsecutionStatus
+    strategy: $Enums.MatterChargeStrategy
+    retained: boolean
+    pleaNotes: string | null
+    trialNotes: string | null
+    attachmentIds: string[]
+    sourceReportAnalysisId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MatterChargeCountAggregateOutputType | null
+    _avg: MatterChargeAvgAggregateOutputType | null
+    _sum: MatterChargeSumAggregateOutputType | null
+    _min: MatterChargeMinAggregateOutputType | null
+    _max: MatterChargeMaxAggregateOutputType | null
+  }
+
+  type GetMatterChargeGroupByPayload<T extends MatterChargeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatterChargeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatterChargeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatterChargeGroupByOutputType[P]>
+            : GetScalarType<T[P], MatterChargeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatterChargeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    sortOrder?: boolean
+    corpusKey?: boolean
+    infractionId?: boolean
+    infractionCode?: boolean
+    label?: boolean
+    category?: boolean
+    baseFine?: boolean
+    baseJailMinutes?: boolean
+    qty?: boolean
+    arrested?: boolean
+    prosecutionStatus?: boolean
+    strategy?: boolean
+    retained?: boolean
+    pleaNotes?: boolean
+    trialNotes?: boolean
+    attachmentIds?: boolean
+    sourceReportAnalysisId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matterCharge"]>
+
+  export type MatterChargeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    sortOrder?: boolean
+    corpusKey?: boolean
+    infractionId?: boolean
+    infractionCode?: boolean
+    label?: boolean
+    category?: boolean
+    baseFine?: boolean
+    baseJailMinutes?: boolean
+    qty?: boolean
+    arrested?: boolean
+    prosecutionStatus?: boolean
+    strategy?: boolean
+    retained?: boolean
+    pleaNotes?: boolean
+    trialNotes?: boolean
+    attachmentIds?: boolean
+    sourceReportAnalysisId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matterCharge"]>
+
+  export type MatterChargeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    sortOrder?: boolean
+    corpusKey?: boolean
+    infractionId?: boolean
+    infractionCode?: boolean
+    label?: boolean
+    category?: boolean
+    baseFine?: boolean
+    baseJailMinutes?: boolean
+    qty?: boolean
+    arrested?: boolean
+    prosecutionStatus?: boolean
+    strategy?: boolean
+    retained?: boolean
+    pleaNotes?: boolean
+    trialNotes?: boolean
+    attachmentIds?: boolean
+    sourceReportAnalysisId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["matterCharge"]>
+
+  export type MatterChargeSelectScalar = {
+    id?: boolean
+    matterId?: boolean
+    sortOrder?: boolean
+    corpusKey?: boolean
+    infractionId?: boolean
+    infractionCode?: boolean
+    label?: boolean
+    category?: boolean
+    baseFine?: boolean
+    baseJailMinutes?: boolean
+    qty?: boolean
+    arrested?: boolean
+    prosecutionStatus?: boolean
+    strategy?: boolean
+    retained?: boolean
+    pleaNotes?: boolean
+    trialNotes?: boolean
+    attachmentIds?: boolean
+    sourceReportAnalysisId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MatterChargeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "matterId" | "sortOrder" | "corpusKey" | "infractionId" | "infractionCode" | "label" | "category" | "baseFine" | "baseJailMinutes" | "qty" | "arrested" | "prosecutionStatus" | "strategy" | "retained" | "pleaNotes" | "trialNotes" | "attachmentIds" | "sourceReportAnalysisId" | "createdAt" | "updatedAt", ExtArgs["result"]["matterCharge"]>
+  export type MatterChargeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }
+  export type MatterChargeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }
+  export type MatterChargeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+  }
+
+  export type $MatterChargePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatterCharge"
+    objects: {
+      matter: Prisma.$MatterPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      matterId: string
+      sortOrder: number
+      corpusKey: string
+      infractionId: string
+      infractionCode: string | null
+      label: string
+      category: string | null
+      baseFine: number | null
+      baseJailMinutes: number | null
+      qty: number
+      arrested: boolean
+      prosecutionStatus: $Enums.MatterChargeProsecutionStatus
+      strategy: $Enums.MatterChargeStrategy
+      retained: boolean
+      pleaNotes: string | null
+      trialNotes: string | null
+      attachmentIds: string[]
+      sourceReportAnalysisId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["matterCharge"]>
+    composites: {}
+  }
+
+  type MatterChargeGetPayload<S extends boolean | null | undefined | MatterChargeDefaultArgs> = $Result.GetResult<Prisma.$MatterChargePayload, S>
+
+  type MatterChargeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatterChargeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatterChargeCountAggregateInputType | true
+    }
+
+  export interface MatterChargeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatterCharge'], meta: { name: 'MatterCharge' } }
+    /**
+     * Find zero or one MatterCharge that matches the filter.
+     * @param {MatterChargeFindUniqueArgs} args - Arguments to find a MatterCharge
+     * @example
+     * // Get one MatterCharge
+     * const matterCharge = await prisma.matterCharge.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatterChargeFindUniqueArgs>(args: SelectSubset<T, MatterChargeFindUniqueArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatterCharge that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatterChargeFindUniqueOrThrowArgs} args - Arguments to find a MatterCharge
+     * @example
+     * // Get one MatterCharge
+     * const matterCharge = await prisma.matterCharge.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatterChargeFindUniqueOrThrowArgs>(args: SelectSubset<T, MatterChargeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterCharge that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeFindFirstArgs} args - Arguments to find a MatterCharge
+     * @example
+     * // Get one MatterCharge
+     * const matterCharge = await prisma.matterCharge.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatterChargeFindFirstArgs>(args?: SelectSubset<T, MatterChargeFindFirstArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterCharge that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeFindFirstOrThrowArgs} args - Arguments to find a MatterCharge
+     * @example
+     * // Get one MatterCharge
+     * const matterCharge = await prisma.matterCharge.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatterChargeFindFirstOrThrowArgs>(args?: SelectSubset<T, MatterChargeFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatterCharges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatterCharges
+     * const matterCharges = await prisma.matterCharge.findMany()
+     * 
+     * // Get first 10 MatterCharges
+     * const matterCharges = await prisma.matterCharge.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matterChargeWithIdOnly = await prisma.matterCharge.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatterChargeFindManyArgs>(args?: SelectSubset<T, MatterChargeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatterCharge.
+     * @param {MatterChargeCreateArgs} args - Arguments to create a MatterCharge.
+     * @example
+     * // Create one MatterCharge
+     * const MatterCharge = await prisma.matterCharge.create({
+     *   data: {
+     *     // ... data to create a MatterCharge
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatterChargeCreateArgs>(args: SelectSubset<T, MatterChargeCreateArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatterCharges.
+     * @param {MatterChargeCreateManyArgs} args - Arguments to create many MatterCharges.
+     * @example
+     * // Create many MatterCharges
+     * const matterCharge = await prisma.matterCharge.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatterChargeCreateManyArgs>(args?: SelectSubset<T, MatterChargeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatterCharges and returns the data saved in the database.
+     * @param {MatterChargeCreateManyAndReturnArgs} args - Arguments to create many MatterCharges.
+     * @example
+     * // Create many MatterCharges
+     * const matterCharge = await prisma.matterCharge.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatterCharges and only return the `id`
+     * const matterChargeWithIdOnly = await prisma.matterCharge.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatterChargeCreateManyAndReturnArgs>(args?: SelectSubset<T, MatterChargeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatterCharge.
+     * @param {MatterChargeDeleteArgs} args - Arguments to delete one MatterCharge.
+     * @example
+     * // Delete one MatterCharge
+     * const MatterCharge = await prisma.matterCharge.delete({
+     *   where: {
+     *     // ... filter to delete one MatterCharge
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatterChargeDeleteArgs>(args: SelectSubset<T, MatterChargeDeleteArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatterCharge.
+     * @param {MatterChargeUpdateArgs} args - Arguments to update one MatterCharge.
+     * @example
+     * // Update one MatterCharge
+     * const matterCharge = await prisma.matterCharge.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatterChargeUpdateArgs>(args: SelectSubset<T, MatterChargeUpdateArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatterCharges.
+     * @param {MatterChargeDeleteManyArgs} args - Arguments to filter MatterCharges to delete.
+     * @example
+     * // Delete a few MatterCharges
+     * const { count } = await prisma.matterCharge.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatterChargeDeleteManyArgs>(args?: SelectSubset<T, MatterChargeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterCharges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatterCharges
+     * const matterCharge = await prisma.matterCharge.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatterChargeUpdateManyArgs>(args: SelectSubset<T, MatterChargeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterCharges and returns the data updated in the database.
+     * @param {MatterChargeUpdateManyAndReturnArgs} args - Arguments to update many MatterCharges.
+     * @example
+     * // Update many MatterCharges
+     * const matterCharge = await prisma.matterCharge.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatterCharges and only return the `id`
+     * const matterChargeWithIdOnly = await prisma.matterCharge.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatterChargeUpdateManyAndReturnArgs>(args: SelectSubset<T, MatterChargeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatterCharge.
+     * @param {MatterChargeUpsertArgs} args - Arguments to update or create a MatterCharge.
+     * @example
+     * // Update or create a MatterCharge
+     * const matterCharge = await prisma.matterCharge.upsert({
+     *   create: {
+     *     // ... data to create a MatterCharge
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatterCharge we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatterChargeUpsertArgs>(args: SelectSubset<T, MatterChargeUpsertArgs<ExtArgs>>): Prisma__MatterChargeClient<$Result.GetResult<Prisma.$MatterChargePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatterCharges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeCountArgs} args - Arguments to filter MatterCharges to count.
+     * @example
+     * // Count the number of MatterCharges
+     * const count = await prisma.matterCharge.count({
+     *   where: {
+     *     // ... the filter for the MatterCharges we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatterChargeCountArgs>(
+      args?: Subset<T, MatterChargeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatterChargeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatterCharge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatterChargeAggregateArgs>(args: Subset<T, MatterChargeAggregateArgs>): Prisma.PrismaPromise<GetMatterChargeAggregateType<T>>
+
+    /**
+     * Group by MatterCharge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterChargeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatterChargeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatterChargeGroupByArgs['orderBy'] }
+        : { orderBy?: MatterChargeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatterChargeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatterChargeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatterCharge model
+   */
+  readonly fields: MatterChargeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatterCharge.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatterChargeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    matter<T extends MatterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatterDefaultArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatterCharge model
+   */
+  interface MatterChargeFieldRefs {
+    readonly id: FieldRef<"MatterCharge", 'String'>
+    readonly matterId: FieldRef<"MatterCharge", 'String'>
+    readonly sortOrder: FieldRef<"MatterCharge", 'Int'>
+    readonly corpusKey: FieldRef<"MatterCharge", 'String'>
+    readonly infractionId: FieldRef<"MatterCharge", 'String'>
+    readonly infractionCode: FieldRef<"MatterCharge", 'String'>
+    readonly label: FieldRef<"MatterCharge", 'String'>
+    readonly category: FieldRef<"MatterCharge", 'String'>
+    readonly baseFine: FieldRef<"MatterCharge", 'Int'>
+    readonly baseJailMinutes: FieldRef<"MatterCharge", 'Int'>
+    readonly qty: FieldRef<"MatterCharge", 'Int'>
+    readonly arrested: FieldRef<"MatterCharge", 'Boolean'>
+    readonly prosecutionStatus: FieldRef<"MatterCharge", 'MatterChargeProsecutionStatus'>
+    readonly strategy: FieldRef<"MatterCharge", 'MatterChargeStrategy'>
+    readonly retained: FieldRef<"MatterCharge", 'Boolean'>
+    readonly pleaNotes: FieldRef<"MatterCharge", 'String'>
+    readonly trialNotes: FieldRef<"MatterCharge", 'String'>
+    readonly attachmentIds: FieldRef<"MatterCharge", 'String[]'>
+    readonly sourceReportAnalysisId: FieldRef<"MatterCharge", 'String'>
+    readonly createdAt: FieldRef<"MatterCharge", 'DateTime'>
+    readonly updatedAt: FieldRef<"MatterCharge", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatterCharge findUnique
+   */
+  export type MatterChargeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterCharge to fetch.
+     */
+    where: MatterChargeWhereUniqueInput
+  }
+
+  /**
+   * MatterCharge findUniqueOrThrow
+   */
+  export type MatterChargeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterCharge to fetch.
+     */
+    where: MatterChargeWhereUniqueInput
+  }
+
+  /**
+   * MatterCharge findFirst
+   */
+  export type MatterChargeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterCharge to fetch.
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterCharges to fetch.
+     */
+    orderBy?: MatterChargeOrderByWithRelationInput | MatterChargeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterCharges.
+     */
+    cursor?: MatterChargeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterCharges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterCharges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterCharges.
+     */
+    distinct?: MatterChargeScalarFieldEnum | MatterChargeScalarFieldEnum[]
+  }
+
+  /**
+   * MatterCharge findFirstOrThrow
+   */
+  export type MatterChargeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterCharge to fetch.
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterCharges to fetch.
+     */
+    orderBy?: MatterChargeOrderByWithRelationInput | MatterChargeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterCharges.
+     */
+    cursor?: MatterChargeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterCharges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterCharges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterCharges.
+     */
+    distinct?: MatterChargeScalarFieldEnum | MatterChargeScalarFieldEnum[]
+  }
+
+  /**
+   * MatterCharge findMany
+   */
+  export type MatterChargeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterCharges to fetch.
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterCharges to fetch.
+     */
+    orderBy?: MatterChargeOrderByWithRelationInput | MatterChargeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatterCharges.
+     */
+    cursor?: MatterChargeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterCharges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterCharges.
+     */
+    skip?: number
+    distinct?: MatterChargeScalarFieldEnum | MatterChargeScalarFieldEnum[]
+  }
+
+  /**
+   * MatterCharge create
+   */
+  export type MatterChargeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MatterCharge.
+     */
+    data: XOR<MatterChargeCreateInput, MatterChargeUncheckedCreateInput>
+  }
+
+  /**
+   * MatterCharge createMany
+   */
+  export type MatterChargeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatterCharges.
+     */
+    data: MatterChargeCreateManyInput | MatterChargeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatterCharge createManyAndReturn
+   */
+  export type MatterChargeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatterCharges.
+     */
+    data: MatterChargeCreateManyInput | MatterChargeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterCharge update
+   */
+  export type MatterChargeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MatterCharge.
+     */
+    data: XOR<MatterChargeUpdateInput, MatterChargeUncheckedUpdateInput>
+    /**
+     * Choose, which MatterCharge to update.
+     */
+    where: MatterChargeWhereUniqueInput
+  }
+
+  /**
+   * MatterCharge updateMany
+   */
+  export type MatterChargeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatterCharges.
+     */
+    data: XOR<MatterChargeUpdateManyMutationInput, MatterChargeUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterCharges to update
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * Limit how many MatterCharges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterCharge updateManyAndReturn
+   */
+  export type MatterChargeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * The data used to update MatterCharges.
+     */
+    data: XOR<MatterChargeUpdateManyMutationInput, MatterChargeUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterCharges to update
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * Limit how many MatterCharges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterCharge upsert
+   */
+  export type MatterChargeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MatterCharge to update in case it exists.
+     */
+    where: MatterChargeWhereUniqueInput
+    /**
+     * In case the MatterCharge found by the `where` argument doesn't exist, create a new MatterCharge with this data.
+     */
+    create: XOR<MatterChargeCreateInput, MatterChargeUncheckedCreateInput>
+    /**
+     * In case the MatterCharge was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatterChargeUpdateInput, MatterChargeUncheckedUpdateInput>
+  }
+
+  /**
+   * MatterCharge delete
+   */
+  export type MatterChargeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+    /**
+     * Filter which MatterCharge to delete.
+     */
+    where: MatterChargeWhereUniqueInput
+  }
+
+  /**
+   * MatterCharge deleteMany
+   */
+  export type MatterChargeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterCharges to delete
+     */
+    where?: MatterChargeWhereInput
+    /**
+     * Limit how many MatterCharges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterCharge without action
+   */
+  export type MatterChargeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterCharge
+     */
+    select?: MatterChargeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterCharge
+     */
+    omit?: MatterChargeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterChargeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MatterParticipant
+   */
+
+  export type AggregateMatterParticipant = {
+    _count: MatterParticipantCountAggregateOutputType | null
+    _avg: MatterParticipantAvgAggregateOutputType | null
+    _sum: MatterParticipantSumAggregateOutputType | null
+    _min: MatterParticipantMinAggregateOutputType | null
+    _max: MatterParticipantMaxAggregateOutputType | null
+  }
+
+  export type MatterParticipantAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type MatterParticipantSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type MatterParticipantMinAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    role: $Enums.MatterParticipantRole | null
+    clientRecordId: string | null
+    organizationId: string | null
+    displayName: string | null
+    notes: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterParticipantMaxAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    role: $Enums.MatterParticipantRole | null
+    clientRecordId: string | null
+    organizationId: string | null
+    displayName: string | null
+    notes: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterParticipantCountAggregateOutputType = {
+    id: number
+    matterId: number
+    role: number
+    clientRecordId: number
+    organizationId: number
+    displayName: number
+    notes: number
+    sortOrder: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MatterParticipantAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type MatterParticipantSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type MatterParticipantMinAggregateInputType = {
+    id?: true
+    matterId?: true
+    role?: true
+    clientRecordId?: true
+    organizationId?: true
+    displayName?: true
+    notes?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterParticipantMaxAggregateInputType = {
+    id?: true
+    matterId?: true
+    role?: true
+    clientRecordId?: true
+    organizationId?: true
+    displayName?: true
+    notes?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterParticipantCountAggregateInputType = {
+    id?: true
+    matterId?: true
+    role?: true
+    clientRecordId?: true
+    organizationId?: true
+    displayName?: true
+    notes?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MatterParticipantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterParticipant to aggregate.
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterParticipants to fetch.
+     */
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatterParticipantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterParticipants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterParticipants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatterParticipants
+    **/
+    _count?: true | MatterParticipantCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MatterParticipantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MatterParticipantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatterParticipantMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatterParticipantMaxAggregateInputType
+  }
+
+  export type GetMatterParticipantAggregateType<T extends MatterParticipantAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatterParticipant]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatterParticipant[P]>
+      : GetScalarType<T[P], AggregateMatterParticipant[P]>
+  }
+
+
+
+
+  export type MatterParticipantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterParticipantWhereInput
+    orderBy?: MatterParticipantOrderByWithAggregationInput | MatterParticipantOrderByWithAggregationInput[]
+    by: MatterParticipantScalarFieldEnum[] | MatterParticipantScalarFieldEnum
+    having?: MatterParticipantScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatterParticipantCountAggregateInputType | true
+    _avg?: MatterParticipantAvgAggregateInputType
+    _sum?: MatterParticipantSumAggregateInputType
+    _min?: MatterParticipantMinAggregateInputType
+    _max?: MatterParticipantMaxAggregateInputType
+  }
+
+  export type MatterParticipantGroupByOutputType = {
+    id: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId: string | null
+    organizationId: string | null
+    displayName: string
+    notes: string | null
+    sortOrder: number
+    createdAt: Date
+    updatedAt: Date
+    _count: MatterParticipantCountAggregateOutputType | null
+    _avg: MatterParticipantAvgAggregateOutputType | null
+    _sum: MatterParticipantSumAggregateOutputType | null
+    _min: MatterParticipantMinAggregateOutputType | null
+    _max: MatterParticipantMaxAggregateOutputType | null
+  }
+
+  type GetMatterParticipantGroupByPayload<T extends MatterParticipantGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatterParticipantGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatterParticipantGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatterParticipantGroupByOutputType[P]>
+            : GetScalarType<T[P], MatterParticipantGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatterParticipantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    role?: boolean
+    clientRecordId?: boolean
+    organizationId?: boolean
+    displayName?: boolean
+    notes?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }, ExtArgs["result"]["matterParticipant"]>
+
+  export type MatterParticipantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    role?: boolean
+    clientRecordId?: boolean
+    organizationId?: boolean
+    displayName?: boolean
+    notes?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }, ExtArgs["result"]["matterParticipant"]>
+
+  export type MatterParticipantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    role?: boolean
+    clientRecordId?: boolean
+    organizationId?: boolean
+    displayName?: boolean
+    notes?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }, ExtArgs["result"]["matterParticipant"]>
+
+  export type MatterParticipantSelectScalar = {
+    id?: boolean
+    matterId?: boolean
+    role?: boolean
+    clientRecordId?: boolean
+    organizationId?: boolean
+    displayName?: boolean
+    notes?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MatterParticipantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "matterId" | "role" | "clientRecordId" | "organizationId" | "displayName" | "notes" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["matterParticipant"]>
+  export type MatterParticipantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }
+  export type MatterParticipantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }
+  export type MatterParticipantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    clientRecord?: boolean | MatterParticipant$clientRecordArgs<ExtArgs>
+    organization?: boolean | MatterParticipant$organizationArgs<ExtArgs>
+  }
+
+  export type $MatterParticipantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatterParticipant"
+    objects: {
+      matter: Prisma.$MatterPayload<ExtArgs>
+      clientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
+      organization: Prisma.$EmployerOrganizationPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      matterId: string
+      role: $Enums.MatterParticipantRole
+      clientRecordId: string | null
+      organizationId: string | null
+      displayName: string
+      notes: string | null
+      sortOrder: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["matterParticipant"]>
+    composites: {}
+  }
+
+  type MatterParticipantGetPayload<S extends boolean | null | undefined | MatterParticipantDefaultArgs> = $Result.GetResult<Prisma.$MatterParticipantPayload, S>
+
+  type MatterParticipantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatterParticipantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatterParticipantCountAggregateInputType | true
+    }
+
+  export interface MatterParticipantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatterParticipant'], meta: { name: 'MatterParticipant' } }
+    /**
+     * Find zero or one MatterParticipant that matches the filter.
+     * @param {MatterParticipantFindUniqueArgs} args - Arguments to find a MatterParticipant
+     * @example
+     * // Get one MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatterParticipantFindUniqueArgs>(args: SelectSubset<T, MatterParticipantFindUniqueArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatterParticipant that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatterParticipantFindUniqueOrThrowArgs} args - Arguments to find a MatterParticipant
+     * @example
+     * // Get one MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatterParticipantFindUniqueOrThrowArgs>(args: SelectSubset<T, MatterParticipantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterParticipant that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantFindFirstArgs} args - Arguments to find a MatterParticipant
+     * @example
+     * // Get one MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatterParticipantFindFirstArgs>(args?: SelectSubset<T, MatterParticipantFindFirstArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterParticipant that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantFindFirstOrThrowArgs} args - Arguments to find a MatterParticipant
+     * @example
+     * // Get one MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatterParticipantFindFirstOrThrowArgs>(args?: SelectSubset<T, MatterParticipantFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatterParticipants that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatterParticipants
+     * const matterParticipants = await prisma.matterParticipant.findMany()
+     * 
+     * // Get first 10 MatterParticipants
+     * const matterParticipants = await prisma.matterParticipant.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matterParticipantWithIdOnly = await prisma.matterParticipant.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatterParticipantFindManyArgs>(args?: SelectSubset<T, MatterParticipantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatterParticipant.
+     * @param {MatterParticipantCreateArgs} args - Arguments to create a MatterParticipant.
+     * @example
+     * // Create one MatterParticipant
+     * const MatterParticipant = await prisma.matterParticipant.create({
+     *   data: {
+     *     // ... data to create a MatterParticipant
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatterParticipantCreateArgs>(args: SelectSubset<T, MatterParticipantCreateArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatterParticipants.
+     * @param {MatterParticipantCreateManyArgs} args - Arguments to create many MatterParticipants.
+     * @example
+     * // Create many MatterParticipants
+     * const matterParticipant = await prisma.matterParticipant.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatterParticipantCreateManyArgs>(args?: SelectSubset<T, MatterParticipantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatterParticipants and returns the data saved in the database.
+     * @param {MatterParticipantCreateManyAndReturnArgs} args - Arguments to create many MatterParticipants.
+     * @example
+     * // Create many MatterParticipants
+     * const matterParticipant = await prisma.matterParticipant.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatterParticipants and only return the `id`
+     * const matterParticipantWithIdOnly = await prisma.matterParticipant.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatterParticipantCreateManyAndReturnArgs>(args?: SelectSubset<T, MatterParticipantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatterParticipant.
+     * @param {MatterParticipantDeleteArgs} args - Arguments to delete one MatterParticipant.
+     * @example
+     * // Delete one MatterParticipant
+     * const MatterParticipant = await prisma.matterParticipant.delete({
+     *   where: {
+     *     // ... filter to delete one MatterParticipant
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatterParticipantDeleteArgs>(args: SelectSubset<T, MatterParticipantDeleteArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatterParticipant.
+     * @param {MatterParticipantUpdateArgs} args - Arguments to update one MatterParticipant.
+     * @example
+     * // Update one MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatterParticipantUpdateArgs>(args: SelectSubset<T, MatterParticipantUpdateArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatterParticipants.
+     * @param {MatterParticipantDeleteManyArgs} args - Arguments to filter MatterParticipants to delete.
+     * @example
+     * // Delete a few MatterParticipants
+     * const { count } = await prisma.matterParticipant.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatterParticipantDeleteManyArgs>(args?: SelectSubset<T, MatterParticipantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterParticipants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatterParticipants
+     * const matterParticipant = await prisma.matterParticipant.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatterParticipantUpdateManyArgs>(args: SelectSubset<T, MatterParticipantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterParticipants and returns the data updated in the database.
+     * @param {MatterParticipantUpdateManyAndReturnArgs} args - Arguments to update many MatterParticipants.
+     * @example
+     * // Update many MatterParticipants
+     * const matterParticipant = await prisma.matterParticipant.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatterParticipants and only return the `id`
+     * const matterParticipantWithIdOnly = await prisma.matterParticipant.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatterParticipantUpdateManyAndReturnArgs>(args: SelectSubset<T, MatterParticipantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatterParticipant.
+     * @param {MatterParticipantUpsertArgs} args - Arguments to update or create a MatterParticipant.
+     * @example
+     * // Update or create a MatterParticipant
+     * const matterParticipant = await prisma.matterParticipant.upsert({
+     *   create: {
+     *     // ... data to create a MatterParticipant
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatterParticipant we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatterParticipantUpsertArgs>(args: SelectSubset<T, MatterParticipantUpsertArgs<ExtArgs>>): Prisma__MatterParticipantClient<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatterParticipants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantCountArgs} args - Arguments to filter MatterParticipants to count.
+     * @example
+     * // Count the number of MatterParticipants
+     * const count = await prisma.matterParticipant.count({
+     *   where: {
+     *     // ... the filter for the MatterParticipants we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatterParticipantCountArgs>(
+      args?: Subset<T, MatterParticipantCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatterParticipantCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatterParticipant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatterParticipantAggregateArgs>(args: Subset<T, MatterParticipantAggregateArgs>): Prisma.PrismaPromise<GetMatterParticipantAggregateType<T>>
+
+    /**
+     * Group by MatterParticipant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterParticipantGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatterParticipantGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatterParticipantGroupByArgs['orderBy'] }
+        : { orderBy?: MatterParticipantGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatterParticipantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatterParticipantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatterParticipant model
+   */
+  readonly fields: MatterParticipantFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatterParticipant.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatterParticipantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    matter<T extends MatterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatterDefaultArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    clientRecord<T extends MatterParticipant$clientRecordArgs<ExtArgs> = {}>(args?: Subset<T, MatterParticipant$clientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    organization<T extends MatterParticipant$organizationArgs<ExtArgs> = {}>(args?: Subset<T, MatterParticipant$organizationArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatterParticipant model
+   */
+  interface MatterParticipantFieldRefs {
+    readonly id: FieldRef<"MatterParticipant", 'String'>
+    readonly matterId: FieldRef<"MatterParticipant", 'String'>
+    readonly role: FieldRef<"MatterParticipant", 'MatterParticipantRole'>
+    readonly clientRecordId: FieldRef<"MatterParticipant", 'String'>
+    readonly organizationId: FieldRef<"MatterParticipant", 'String'>
+    readonly displayName: FieldRef<"MatterParticipant", 'String'>
+    readonly notes: FieldRef<"MatterParticipant", 'String'>
+    readonly sortOrder: FieldRef<"MatterParticipant", 'Int'>
+    readonly createdAt: FieldRef<"MatterParticipant", 'DateTime'>
+    readonly updatedAt: FieldRef<"MatterParticipant", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatterParticipant findUnique
+   */
+  export type MatterParticipantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterParticipant to fetch.
+     */
+    where: MatterParticipantWhereUniqueInput
+  }
+
+  /**
+   * MatterParticipant findUniqueOrThrow
+   */
+  export type MatterParticipantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterParticipant to fetch.
+     */
+    where: MatterParticipantWhereUniqueInput
+  }
+
+  /**
+   * MatterParticipant findFirst
+   */
+  export type MatterParticipantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterParticipant to fetch.
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterParticipants to fetch.
+     */
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterParticipants.
+     */
+    cursor?: MatterParticipantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterParticipants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterParticipants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterParticipants.
+     */
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
+  }
+
+  /**
+   * MatterParticipant findFirstOrThrow
+   */
+  export type MatterParticipantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterParticipant to fetch.
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterParticipants to fetch.
+     */
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterParticipants.
+     */
+    cursor?: MatterParticipantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterParticipants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterParticipants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterParticipants.
+     */
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
+  }
+
+  /**
+   * MatterParticipant findMany
+   */
+  export type MatterParticipantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterParticipants to fetch.
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterParticipants to fetch.
+     */
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatterParticipants.
+     */
+    cursor?: MatterParticipantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterParticipants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterParticipants.
+     */
+    skip?: number
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
+  }
+
+  /**
+   * MatterParticipant create
+   */
+  export type MatterParticipantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MatterParticipant.
+     */
+    data: XOR<MatterParticipantCreateInput, MatterParticipantUncheckedCreateInput>
+  }
+
+  /**
+   * MatterParticipant createMany
+   */
+  export type MatterParticipantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatterParticipants.
+     */
+    data: MatterParticipantCreateManyInput | MatterParticipantCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatterParticipant createManyAndReturn
+   */
+  export type MatterParticipantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatterParticipants.
+     */
+    data: MatterParticipantCreateManyInput | MatterParticipantCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterParticipant update
+   */
+  export type MatterParticipantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MatterParticipant.
+     */
+    data: XOR<MatterParticipantUpdateInput, MatterParticipantUncheckedUpdateInput>
+    /**
+     * Choose, which MatterParticipant to update.
+     */
+    where: MatterParticipantWhereUniqueInput
+  }
+
+  /**
+   * MatterParticipant updateMany
+   */
+  export type MatterParticipantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatterParticipants.
+     */
+    data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterParticipants to update
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * Limit how many MatterParticipants to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterParticipant updateManyAndReturn
+   */
+  export type MatterParticipantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * The data used to update MatterParticipants.
+     */
+    data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterParticipants to update
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * Limit how many MatterParticipants to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterParticipant upsert
+   */
+  export type MatterParticipantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MatterParticipant to update in case it exists.
+     */
+    where: MatterParticipantWhereUniqueInput
+    /**
+     * In case the MatterParticipant found by the `where` argument doesn't exist, create a new MatterParticipant with this data.
+     */
+    create: XOR<MatterParticipantCreateInput, MatterParticipantUncheckedCreateInput>
+    /**
+     * In case the MatterParticipant was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatterParticipantUpdateInput, MatterParticipantUncheckedUpdateInput>
+  }
+
+  /**
+   * MatterParticipant delete
+   */
+  export type MatterParticipantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    /**
+     * Filter which MatterParticipant to delete.
+     */
+    where: MatterParticipantWhereUniqueInput
+  }
+
+  /**
+   * MatterParticipant deleteMany
+   */
+  export type MatterParticipantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterParticipants to delete
+     */
+    where?: MatterParticipantWhereInput
+    /**
+     * Limit how many MatterParticipants to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterParticipant.clientRecord
+   */
+  export type MatterParticipant$clientRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientRecord
+     */
+    select?: ClientRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientRecord
+     */
+    omit?: ClientRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientRecordInclude<ExtArgs> | null
+    where?: ClientRecordWhereInput
+  }
+
+  /**
+   * MatterParticipant.organization
+   */
+  export type MatterParticipant$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerOrganization
+     */
+    select?: EmployerOrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerOrganization
+     */
+    omit?: EmployerOrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerOrganizationInclude<ExtArgs> | null
+    where?: EmployerOrganizationWhereInput
+  }
+
+  /**
+   * MatterParticipant without action
+   */
+  export type MatterParticipantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MatterTimeSession
+   */
+
+  export type AggregateMatterTimeSession = {
+    _count: MatterTimeSessionCountAggregateOutputType | null
+    _avg: MatterTimeSessionAvgAggregateOutputType | null
+    _sum: MatterTimeSessionSumAggregateOutputType | null
+    _min: MatterTimeSessionMinAggregateOutputType | null
+    _max: MatterTimeSessionMaxAggregateOutputType | null
+  }
+
+  export type MatterTimeSessionAvgAggregateOutputType = {
+    durationSeconds: number | null
+  }
+
+  export type MatterTimeSessionSumAggregateOutputType = {
+    durationSeconds: number | null
+  }
+
+  export type MatterTimeSessionMinAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    userId: string | null
+    kind: $Enums.MatterTimeSessionKind | null
+    startedAt: Date | null
+    endedAt: Date | null
+    durationSeconds: number | null
+    nightEmergency: boolean | null
+    summary: string | null
+    matterEventId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterTimeSessionMaxAggregateOutputType = {
+    id: string | null
+    matterId: string | null
+    userId: string | null
+    kind: $Enums.MatterTimeSessionKind | null
+    startedAt: Date | null
+    endedAt: Date | null
+    durationSeconds: number | null
+    nightEmergency: boolean | null
+    summary: string | null
+    matterEventId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatterTimeSessionCountAggregateOutputType = {
+    id: number
+    matterId: number
+    userId: number
+    kind: number
+    startedAt: number
+    endedAt: number
+    durationSeconds: number
+    nightEmergency: number
+    summary: number
+    matterEventId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MatterTimeSessionAvgAggregateInputType = {
+    durationSeconds?: true
+  }
+
+  export type MatterTimeSessionSumAggregateInputType = {
+    durationSeconds?: true
+  }
+
+  export type MatterTimeSessionMinAggregateInputType = {
+    id?: true
+    matterId?: true
+    userId?: true
+    kind?: true
+    startedAt?: true
+    endedAt?: true
+    durationSeconds?: true
+    nightEmergency?: true
+    summary?: true
+    matterEventId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterTimeSessionMaxAggregateInputType = {
+    id?: true
+    matterId?: true
+    userId?: true
+    kind?: true
+    startedAt?: true
+    endedAt?: true
+    durationSeconds?: true
+    nightEmergency?: true
+    summary?: true
+    matterEventId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatterTimeSessionCountAggregateInputType = {
+    id?: true
+    matterId?: true
+    userId?: true
+    kind?: true
+    startedAt?: true
+    endedAt?: true
+    durationSeconds?: true
+    nightEmergency?: true
+    summary?: true
+    matterEventId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MatterTimeSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterTimeSession to aggregate.
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterTimeSessions to fetch.
+     */
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatterTimeSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterTimeSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterTimeSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatterTimeSessions
+    **/
+    _count?: true | MatterTimeSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MatterTimeSessionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MatterTimeSessionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatterTimeSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatterTimeSessionMaxAggregateInputType
+  }
+
+  export type GetMatterTimeSessionAggregateType<T extends MatterTimeSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatterTimeSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatterTimeSession[P]>
+      : GetScalarType<T[P], AggregateMatterTimeSession[P]>
+  }
+
+
+
+
+  export type MatterTimeSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatterTimeSessionWhereInput
+    orderBy?: MatterTimeSessionOrderByWithAggregationInput | MatterTimeSessionOrderByWithAggregationInput[]
+    by: MatterTimeSessionScalarFieldEnum[] | MatterTimeSessionScalarFieldEnum
+    having?: MatterTimeSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatterTimeSessionCountAggregateInputType | true
+    _avg?: MatterTimeSessionAvgAggregateInputType
+    _sum?: MatterTimeSessionSumAggregateInputType
+    _min?: MatterTimeSessionMinAggregateInputType
+    _max?: MatterTimeSessionMaxAggregateInputType
+  }
+
+  export type MatterTimeSessionGroupByOutputType = {
+    id: string
+    matterId: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date
+    endedAt: Date | null
+    durationSeconds: number | null
+    nightEmergency: boolean
+    summary: string | null
+    matterEventId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MatterTimeSessionCountAggregateOutputType | null
+    _avg: MatterTimeSessionAvgAggregateOutputType | null
+    _sum: MatterTimeSessionSumAggregateOutputType | null
+    _min: MatterTimeSessionMinAggregateOutputType | null
+    _max: MatterTimeSessionMaxAggregateOutputType | null
+  }
+
+  type GetMatterTimeSessionGroupByPayload<T extends MatterTimeSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatterTimeSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatterTimeSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatterTimeSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], MatterTimeSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatterTimeSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    userId?: boolean
+    kind?: boolean
+    startedAt?: boolean
+    endedAt?: boolean
+    durationSeconds?: boolean
+    nightEmergency?: boolean
+    summary?: boolean
+    matterEventId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }, ExtArgs["result"]["matterTimeSession"]>
+
+  export type MatterTimeSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    userId?: boolean
+    kind?: boolean
+    startedAt?: boolean
+    endedAt?: boolean
+    durationSeconds?: boolean
+    nightEmergency?: boolean
+    summary?: boolean
+    matterEventId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }, ExtArgs["result"]["matterTimeSession"]>
+
+  export type MatterTimeSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matterId?: boolean
+    userId?: boolean
+    kind?: boolean
+    startedAt?: boolean
+    endedAt?: boolean
+    durationSeconds?: boolean
+    nightEmergency?: boolean
+    summary?: boolean
+    matterEventId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }, ExtArgs["result"]["matterTimeSession"]>
+
+  export type MatterTimeSessionSelectScalar = {
+    id?: boolean
+    matterId?: boolean
+    userId?: boolean
+    kind?: boolean
+    startedAt?: boolean
+    endedAt?: boolean
+    durationSeconds?: boolean
+    nightEmergency?: boolean
+    summary?: boolean
+    matterEventId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MatterTimeSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "matterId" | "userId" | "kind" | "startedAt" | "endedAt" | "durationSeconds" | "nightEmergency" | "summary" | "matterEventId" | "createdAt" | "updatedAt", ExtArgs["result"]["matterTimeSession"]>
+  export type MatterTimeSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }
+  export type MatterTimeSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }
+  export type MatterTimeSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | MatterDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    matterEvent?: boolean | MatterTimeSession$matterEventArgs<ExtArgs>
+  }
+
+  export type $MatterTimeSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatterTimeSession"
+    objects: {
+      matter: Prisma.$MatterPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+      matterEvent: Prisma.$MatterEventPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      matterId: string
+      userId: string
+      kind: $Enums.MatterTimeSessionKind
+      startedAt: Date
+      endedAt: Date | null
+      durationSeconds: number | null
+      nightEmergency: boolean
+      summary: string | null
+      matterEventId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["matterTimeSession"]>
+    composites: {}
+  }
+
+  type MatterTimeSessionGetPayload<S extends boolean | null | undefined | MatterTimeSessionDefaultArgs> = $Result.GetResult<Prisma.$MatterTimeSessionPayload, S>
+
+  type MatterTimeSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatterTimeSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatterTimeSessionCountAggregateInputType | true
+    }
+
+  export interface MatterTimeSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatterTimeSession'], meta: { name: 'MatterTimeSession' } }
+    /**
+     * Find zero or one MatterTimeSession that matches the filter.
+     * @param {MatterTimeSessionFindUniqueArgs} args - Arguments to find a MatterTimeSession
+     * @example
+     * // Get one MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatterTimeSessionFindUniqueArgs>(args: SelectSubset<T, MatterTimeSessionFindUniqueArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatterTimeSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatterTimeSessionFindUniqueOrThrowArgs} args - Arguments to find a MatterTimeSession
+     * @example
+     * // Get one MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatterTimeSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, MatterTimeSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterTimeSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionFindFirstArgs} args - Arguments to find a MatterTimeSession
+     * @example
+     * // Get one MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatterTimeSessionFindFirstArgs>(args?: SelectSubset<T, MatterTimeSessionFindFirstArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatterTimeSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionFindFirstOrThrowArgs} args - Arguments to find a MatterTimeSession
+     * @example
+     * // Get one MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatterTimeSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, MatterTimeSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatterTimeSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatterTimeSessions
+     * const matterTimeSessions = await prisma.matterTimeSession.findMany()
+     * 
+     * // Get first 10 MatterTimeSessions
+     * const matterTimeSessions = await prisma.matterTimeSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matterTimeSessionWithIdOnly = await prisma.matterTimeSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatterTimeSessionFindManyArgs>(args?: SelectSubset<T, MatterTimeSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatterTimeSession.
+     * @param {MatterTimeSessionCreateArgs} args - Arguments to create a MatterTimeSession.
+     * @example
+     * // Create one MatterTimeSession
+     * const MatterTimeSession = await prisma.matterTimeSession.create({
+     *   data: {
+     *     // ... data to create a MatterTimeSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatterTimeSessionCreateArgs>(args: SelectSubset<T, MatterTimeSessionCreateArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatterTimeSessions.
+     * @param {MatterTimeSessionCreateManyArgs} args - Arguments to create many MatterTimeSessions.
+     * @example
+     * // Create many MatterTimeSessions
+     * const matterTimeSession = await prisma.matterTimeSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatterTimeSessionCreateManyArgs>(args?: SelectSubset<T, MatterTimeSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatterTimeSessions and returns the data saved in the database.
+     * @param {MatterTimeSessionCreateManyAndReturnArgs} args - Arguments to create many MatterTimeSessions.
+     * @example
+     * // Create many MatterTimeSessions
+     * const matterTimeSession = await prisma.matterTimeSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatterTimeSessions and only return the `id`
+     * const matterTimeSessionWithIdOnly = await prisma.matterTimeSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatterTimeSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, MatterTimeSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatterTimeSession.
+     * @param {MatterTimeSessionDeleteArgs} args - Arguments to delete one MatterTimeSession.
+     * @example
+     * // Delete one MatterTimeSession
+     * const MatterTimeSession = await prisma.matterTimeSession.delete({
+     *   where: {
+     *     // ... filter to delete one MatterTimeSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatterTimeSessionDeleteArgs>(args: SelectSubset<T, MatterTimeSessionDeleteArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatterTimeSession.
+     * @param {MatterTimeSessionUpdateArgs} args - Arguments to update one MatterTimeSession.
+     * @example
+     * // Update one MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatterTimeSessionUpdateArgs>(args: SelectSubset<T, MatterTimeSessionUpdateArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatterTimeSessions.
+     * @param {MatterTimeSessionDeleteManyArgs} args - Arguments to filter MatterTimeSessions to delete.
+     * @example
+     * // Delete a few MatterTimeSessions
+     * const { count } = await prisma.matterTimeSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatterTimeSessionDeleteManyArgs>(args?: SelectSubset<T, MatterTimeSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterTimeSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatterTimeSessions
+     * const matterTimeSession = await prisma.matterTimeSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatterTimeSessionUpdateManyArgs>(args: SelectSubset<T, MatterTimeSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatterTimeSessions and returns the data updated in the database.
+     * @param {MatterTimeSessionUpdateManyAndReturnArgs} args - Arguments to update many MatterTimeSessions.
+     * @example
+     * // Update many MatterTimeSessions
+     * const matterTimeSession = await prisma.matterTimeSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatterTimeSessions and only return the `id`
+     * const matterTimeSessionWithIdOnly = await prisma.matterTimeSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatterTimeSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, MatterTimeSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatterTimeSession.
+     * @param {MatterTimeSessionUpsertArgs} args - Arguments to update or create a MatterTimeSession.
+     * @example
+     * // Update or create a MatterTimeSession
+     * const matterTimeSession = await prisma.matterTimeSession.upsert({
+     *   create: {
+     *     // ... data to create a MatterTimeSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatterTimeSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatterTimeSessionUpsertArgs>(args: SelectSubset<T, MatterTimeSessionUpsertArgs<ExtArgs>>): Prisma__MatterTimeSessionClient<$Result.GetResult<Prisma.$MatterTimeSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatterTimeSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionCountArgs} args - Arguments to filter MatterTimeSessions to count.
+     * @example
+     * // Count the number of MatterTimeSessions
+     * const count = await prisma.matterTimeSession.count({
+     *   where: {
+     *     // ... the filter for the MatterTimeSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatterTimeSessionCountArgs>(
+      args?: Subset<T, MatterTimeSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatterTimeSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatterTimeSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatterTimeSessionAggregateArgs>(args: Subset<T, MatterTimeSessionAggregateArgs>): Prisma.PrismaPromise<GetMatterTimeSessionAggregateType<T>>
+
+    /**
+     * Group by MatterTimeSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatterTimeSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatterTimeSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatterTimeSessionGroupByArgs['orderBy'] }
+        : { orderBy?: MatterTimeSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatterTimeSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatterTimeSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatterTimeSession model
+   */
+  readonly fields: MatterTimeSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatterTimeSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatterTimeSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    matter<T extends MatterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatterDefaultArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    matterEvent<T extends MatterTimeSession$matterEventArgs<ExtArgs> = {}>(args?: Subset<T, MatterTimeSession$matterEventArgs<ExtArgs>>): Prisma__MatterEventClient<$Result.GetResult<Prisma.$MatterEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatterTimeSession model
+   */
+  interface MatterTimeSessionFieldRefs {
+    readonly id: FieldRef<"MatterTimeSession", 'String'>
+    readonly matterId: FieldRef<"MatterTimeSession", 'String'>
+    readonly userId: FieldRef<"MatterTimeSession", 'String'>
+    readonly kind: FieldRef<"MatterTimeSession", 'MatterTimeSessionKind'>
+    readonly startedAt: FieldRef<"MatterTimeSession", 'DateTime'>
+    readonly endedAt: FieldRef<"MatterTimeSession", 'DateTime'>
+    readonly durationSeconds: FieldRef<"MatterTimeSession", 'Int'>
+    readonly nightEmergency: FieldRef<"MatterTimeSession", 'Boolean'>
+    readonly summary: FieldRef<"MatterTimeSession", 'String'>
+    readonly matterEventId: FieldRef<"MatterTimeSession", 'String'>
+    readonly createdAt: FieldRef<"MatterTimeSession", 'DateTime'>
+    readonly updatedAt: FieldRef<"MatterTimeSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatterTimeSession findUnique
+   */
+  export type MatterTimeSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterTimeSession to fetch.
+     */
+    where: MatterTimeSessionWhereUniqueInput
+  }
+
+  /**
+   * MatterTimeSession findUniqueOrThrow
+   */
+  export type MatterTimeSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterTimeSession to fetch.
+     */
+    where: MatterTimeSessionWhereUniqueInput
+  }
+
+  /**
+   * MatterTimeSession findFirst
+   */
+  export type MatterTimeSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterTimeSession to fetch.
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterTimeSessions to fetch.
+     */
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterTimeSessions.
+     */
+    cursor?: MatterTimeSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterTimeSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterTimeSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterTimeSessions.
+     */
+    distinct?: MatterTimeSessionScalarFieldEnum | MatterTimeSessionScalarFieldEnum[]
+  }
+
+  /**
+   * MatterTimeSession findFirstOrThrow
+   */
+  export type MatterTimeSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterTimeSession to fetch.
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterTimeSessions to fetch.
+     */
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatterTimeSessions.
+     */
+    cursor?: MatterTimeSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterTimeSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterTimeSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatterTimeSessions.
+     */
+    distinct?: MatterTimeSessionScalarFieldEnum | MatterTimeSessionScalarFieldEnum[]
+  }
+
+  /**
+   * MatterTimeSession findMany
+   */
+  export type MatterTimeSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which MatterTimeSessions to fetch.
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatterTimeSessions to fetch.
+     */
+    orderBy?: MatterTimeSessionOrderByWithRelationInput | MatterTimeSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatterTimeSessions.
+     */
+    cursor?: MatterTimeSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatterTimeSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatterTimeSessions.
+     */
+    skip?: number
+    distinct?: MatterTimeSessionScalarFieldEnum | MatterTimeSessionScalarFieldEnum[]
+  }
+
+  /**
+   * MatterTimeSession create
+   */
+  export type MatterTimeSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MatterTimeSession.
+     */
+    data: XOR<MatterTimeSessionCreateInput, MatterTimeSessionUncheckedCreateInput>
+  }
+
+  /**
+   * MatterTimeSession createMany
+   */
+  export type MatterTimeSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatterTimeSessions.
+     */
+    data: MatterTimeSessionCreateManyInput | MatterTimeSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatterTimeSession createManyAndReturn
+   */
+  export type MatterTimeSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatterTimeSessions.
+     */
+    data: MatterTimeSessionCreateManyInput | MatterTimeSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterTimeSession update
+   */
+  export type MatterTimeSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MatterTimeSession.
+     */
+    data: XOR<MatterTimeSessionUpdateInput, MatterTimeSessionUncheckedUpdateInput>
+    /**
+     * Choose, which MatterTimeSession to update.
+     */
+    where: MatterTimeSessionWhereUniqueInput
+  }
+
+  /**
+   * MatterTimeSession updateMany
+   */
+  export type MatterTimeSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatterTimeSessions.
+     */
+    data: XOR<MatterTimeSessionUpdateManyMutationInput, MatterTimeSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterTimeSessions to update
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * Limit how many MatterTimeSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterTimeSession updateManyAndReturn
+   */
+  export type MatterTimeSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update MatterTimeSessions.
+     */
+    data: XOR<MatterTimeSessionUpdateManyMutationInput, MatterTimeSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which MatterTimeSessions to update
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * Limit how many MatterTimeSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MatterTimeSession upsert
+   */
+  export type MatterTimeSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MatterTimeSession to update in case it exists.
+     */
+    where: MatterTimeSessionWhereUniqueInput
+    /**
+     * In case the MatterTimeSession found by the `where` argument doesn't exist, create a new MatterTimeSession with this data.
+     */
+    create: XOR<MatterTimeSessionCreateInput, MatterTimeSessionUncheckedCreateInput>
+    /**
+     * In case the MatterTimeSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatterTimeSessionUpdateInput, MatterTimeSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * MatterTimeSession delete
+   */
+  export type MatterTimeSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
+    /**
+     * Filter which MatterTimeSession to delete.
+     */
+    where: MatterTimeSessionWhereUniqueInput
+  }
+
+  /**
+   * MatterTimeSession deleteMany
+   */
+  export type MatterTimeSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatterTimeSessions to delete
+     */
+    where?: MatterTimeSessionWhereInput
+    /**
+     * Limit how many MatterTimeSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatterTimeSession.matterEvent
+   */
+  export type MatterTimeSession$matterEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterEvent
+     */
+    select?: MatterEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterEvent
+     */
+    omit?: MatterEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterEventInclude<ExtArgs> | null
+    where?: MatterEventWhereInput
+  }
+
+  /**
+   * MatterTimeSession without action
+   */
+  export type MatterTimeSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterTimeSession
+     */
+    select?: MatterTimeSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterTimeSession
+     */
+    omit?: MatterTimeSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterTimeSessionInclude<ExtArgs> | null
   }
 
 
@@ -36376,6 +40696,7 @@ export namespace Prisma {
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
     agreementsAsPayer?: boolean | EmployerOrganization$agreementsAsPayerArgs<ExtArgs>
+    matterParticipants?: boolean | EmployerOrganization$matterParticipantsArgs<ExtArgs>
     _count?: boolean | EmployerOrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employerOrganization"]>
 
@@ -36465,6 +40786,7 @@ export namespace Prisma {
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
     agreementsAsPayer?: boolean | EmployerOrganization$agreementsAsPayerArgs<ExtArgs>
+    matterParticipants?: boolean | EmployerOrganization$matterParticipantsArgs<ExtArgs>
     _count?: boolean | EmployerOrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EmployerOrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -36496,6 +40818,7 @@ export namespace Prisma {
       agreementsAsAuthor: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       agreementsAsCounterparty: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       agreementsAsPayer: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
+      matterParticipants: Prisma.$MatterParticipantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -36925,6 +41248,7 @@ export namespace Prisma {
     agreementsAsAuthor<T extends EmployerOrganization$agreementsAsAuthorArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsCounterparty<T extends EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsPayer<T extends EmployerOrganization$agreementsAsPayerArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsPayerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matterParticipants<T extends EmployerOrganization$matterParticipantsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$matterParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -37691,6 +42015,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InterOrgAgreementScalarFieldEnum | InterOrgAgreementScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerOrganization.matterParticipants
+   */
+  export type EmployerOrganization$matterParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatterParticipant
+     */
+    select?: MatterParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatterParticipant
+     */
+    omit?: MatterParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterParticipantInclude<ExtArgs> | null
+    where?: MatterParticipantWhereInput
+    orderBy?: MatterParticipantOrderByWithRelationInput | MatterParticipantOrderByWithRelationInput[]
+    cursor?: MatterParticipantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MatterParticipantScalarFieldEnum | MatterParticipantScalarFieldEnum[]
   }
 
   /**
@@ -47581,6 +51929,7 @@ export namespace Prisma {
     authorOrgId: string | null
     counterpartyOrgId: string | null
     payerOrgId: string | null
+    matterId: string | null
     sectorId: string | null
     activationMode: $Enums.InterOrgActivationMode | null
     cabinetVisaPolicy: $Enums.InterOrgCabinetVisaPolicy | null
@@ -47616,6 +51965,7 @@ export namespace Prisma {
     authorOrgId: string | null
     counterpartyOrgId: string | null
     payerOrgId: string | null
+    matterId: string | null
     sectorId: string | null
     activationMode: $Enums.InterOrgActivationMode | null
     cabinetVisaPolicy: $Enums.InterOrgCabinetVisaPolicy | null
@@ -47651,6 +52001,7 @@ export namespace Prisma {
     authorOrgId: number
     counterpartyOrgId: number
     payerOrgId: number
+    matterId: number
     sectorId: number
     paramsJson: number
     selectedOfferingsJson: number
@@ -47699,6 +52050,7 @@ export namespace Prisma {
     authorOrgId?: true
     counterpartyOrgId?: true
     payerOrgId?: true
+    matterId?: true
     sectorId?: true
     activationMode?: true
     cabinetVisaPolicy?: true
@@ -47734,6 +52086,7 @@ export namespace Prisma {
     authorOrgId?: true
     counterpartyOrgId?: true
     payerOrgId?: true
+    matterId?: true
     sectorId?: true
     activationMode?: true
     cabinetVisaPolicy?: true
@@ -47769,6 +52122,7 @@ export namespace Prisma {
     authorOrgId?: true
     counterpartyOrgId?: true
     payerOrgId?: true
+    matterId?: true
     sectorId?: true
     paramsJson?: true
     selectedOfferingsJson?: true
@@ -47894,6 +52248,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId: string | null
     sectorId: string
     paramsJson: JsonValue
     selectedOfferingsJson: JsonValue
@@ -47951,6 +52306,7 @@ export namespace Prisma {
     authorOrgId?: boolean
     counterpartyOrgId?: boolean
     payerOrgId?: boolean
+    matterId?: boolean
     sectorId?: boolean
     paramsJson?: boolean
     selectedOfferingsJson?: boolean
@@ -47981,6 +52337,7 @@ export namespace Prisma {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -47997,6 +52354,7 @@ export namespace Prisma {
     authorOrgId?: boolean
     counterpartyOrgId?: boolean
     payerOrgId?: boolean
+    matterId?: boolean
     sectorId?: boolean
     paramsJson?: boolean
     selectedOfferingsJson?: boolean
@@ -48027,6 +52385,7 @@ export namespace Prisma {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -48041,6 +52400,7 @@ export namespace Prisma {
     authorOrgId?: boolean
     counterpartyOrgId?: boolean
     payerOrgId?: boolean
+    matterId?: boolean
     sectorId?: boolean
     paramsJson?: boolean
     selectedOfferingsJson?: boolean
@@ -48071,6 +52431,7 @@ export namespace Prisma {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -48085,6 +52446,7 @@ export namespace Prisma {
     authorOrgId?: boolean
     counterpartyOrgId?: boolean
     payerOrgId?: boolean
+    matterId?: boolean
     sectorId?: boolean
     paramsJson?: boolean
     selectedOfferingsJson?: boolean
@@ -48114,11 +52476,12 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
+  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "matterId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
   export type InterOrgAgreementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -48129,6 +52492,7 @@ export namespace Prisma {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -48137,6 +52501,7 @@ export namespace Prisma {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     payerOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
+    matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
@@ -48148,6 +52513,7 @@ export namespace Prisma {
       authorOrg: Prisma.$EmployerOrganizationPayload<ExtArgs>
       counterpartyOrg: Prisma.$EmployerOrganizationPayload<ExtArgs>
       payerOrg: Prisma.$EmployerOrganizationPayload<ExtArgs>
+      matter: Prisma.$MatterPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs>
       updatedBy: Prisma.$UserPayload<ExtArgs> | null
       cabinetDecidedBy: Prisma.$UserPayload<ExtArgs> | null
@@ -48162,6 +52528,7 @@ export namespace Prisma {
       authorOrgId: string
       counterpartyOrgId: string
       payerOrgId: string
+      matterId: string | null
       sectorId: string
       paramsJson: Prisma.JsonValue
       selectedOfferingsJson: Prisma.JsonValue
@@ -48586,6 +52953,7 @@ export namespace Prisma {
     authorOrg<T extends EmployerOrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganizationDefaultArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     counterpartyOrg<T extends EmployerOrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganizationDefaultArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     payerOrg<T extends EmployerOrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganizationDefaultArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    matter<T extends InterOrgAgreement$matterArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$matterArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     updatedBy<T extends InterOrgAgreement$updatedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$updatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     cabinetDecidedBy<T extends InterOrgAgreement$cabinetDecidedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -48627,6 +52995,7 @@ export namespace Prisma {
     readonly authorOrgId: FieldRef<"InterOrgAgreement", 'String'>
     readonly counterpartyOrgId: FieldRef<"InterOrgAgreement", 'String'>
     readonly payerOrgId: FieldRef<"InterOrgAgreement", 'String'>
+    readonly matterId: FieldRef<"InterOrgAgreement", 'String'>
     readonly sectorId: FieldRef<"InterOrgAgreement", 'String'>
     readonly paramsJson: FieldRef<"InterOrgAgreement", 'Json'>
     readonly selectedOfferingsJson: FieldRef<"InterOrgAgreement", 'Json'>
@@ -49047,6 +53416,25 @@ export namespace Prisma {
      * Limit how many InterOrgAgreements to delete.
      */
     limit?: number
+  }
+
+  /**
+   * InterOrgAgreement.matter
+   */
+  export type InterOrgAgreement$matterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Matter
+     */
+    select?: MatterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Matter
+     */
+    omit?: MatterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterInclude<ExtArgs> | null
+    where?: MatterWhereInput
   }
 
   /**
@@ -55463,6 +59851,67 @@ export namespace Prisma {
   export type MatterEventScalarFieldEnum = (typeof MatterEventScalarFieldEnum)[keyof typeof MatterEventScalarFieldEnum]
 
 
+  export const MatterChargeScalarFieldEnum: {
+    id: 'id',
+    matterId: 'matterId',
+    sortOrder: 'sortOrder',
+    corpusKey: 'corpusKey',
+    infractionId: 'infractionId',
+    infractionCode: 'infractionCode',
+    label: 'label',
+    category: 'category',
+    baseFine: 'baseFine',
+    baseJailMinutes: 'baseJailMinutes',
+    qty: 'qty',
+    arrested: 'arrested',
+    prosecutionStatus: 'prosecutionStatus',
+    strategy: 'strategy',
+    retained: 'retained',
+    pleaNotes: 'pleaNotes',
+    trialNotes: 'trialNotes',
+    attachmentIds: 'attachmentIds',
+    sourceReportAnalysisId: 'sourceReportAnalysisId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MatterChargeScalarFieldEnum = (typeof MatterChargeScalarFieldEnum)[keyof typeof MatterChargeScalarFieldEnum]
+
+
+  export const MatterParticipantScalarFieldEnum: {
+    id: 'id',
+    matterId: 'matterId',
+    role: 'role',
+    clientRecordId: 'clientRecordId',
+    organizationId: 'organizationId',
+    displayName: 'displayName',
+    notes: 'notes',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MatterParticipantScalarFieldEnum = (typeof MatterParticipantScalarFieldEnum)[keyof typeof MatterParticipantScalarFieldEnum]
+
+
+  export const MatterTimeSessionScalarFieldEnum: {
+    id: 'id',
+    matterId: 'matterId',
+    userId: 'userId',
+    kind: 'kind',
+    startedAt: 'startedAt',
+    endedAt: 'endedAt',
+    durationSeconds: 'durationSeconds',
+    nightEmergency: 'nightEmergency',
+    summary: 'summary',
+    matterEventId: 'matterEventId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MatterTimeSessionScalarFieldEnum = (typeof MatterTimeSessionScalarFieldEnum)[keyof typeof MatterTimeSessionScalarFieldEnum]
+
+
   export const CommisPresenceScalarFieldEnum: {
     id: 'id',
     matterId: 'matterId',
@@ -55850,6 +60299,7 @@ export namespace Prisma {
     authorOrgId: 'authorOrgId',
     counterpartyOrgId: 'counterpartyOrgId',
     payerOrgId: 'payerOrgId',
+    matterId: 'matterId',
     sectorId: 'sectorId',
     paramsJson: 'paramsJson',
     selectedOfferingsJson: 'selectedOfferingsJson',
@@ -56220,6 +60670,62 @@ export namespace Prisma {
    * Reference to a field of type 'MatterEventType[]'
    */
   export type ListEnumMatterEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterEventType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterChargeProsecutionStatus'
+   */
+  export type EnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterChargeProsecutionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterChargeProsecutionStatus[]'
+   */
+  export type ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterChargeProsecutionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterChargeStrategy'
+   */
+  export type EnumMatterChargeStrategyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterChargeStrategy'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterChargeStrategy[]'
+   */
+  export type ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterChargeStrategy[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterParticipantRole'
+   */
+  export type EnumMatterParticipantRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterParticipantRole'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterParticipantRole[]'
+   */
+  export type ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterParticipantRole[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterTimeSessionKind'
+   */
+  export type EnumMatterTimeSessionKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterTimeSessionKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'MatterTimeSessionKind[]'
+   */
+  export type ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatterTimeSessionKind[]'>
     
 
 
@@ -56634,6 +61140,7 @@ export namespace Prisma {
     matterEvents?: MatterEventListRelationFilter
     commisPresencesAsLawyer?: CommisPresenceListRelationFilter
     commisPresencesCreated?: CommisPresenceListRelationFilter
+    matterTimeSessions?: MatterTimeSessionListRelationFilter
     matterFavorites?: MatterUserFavoriteListRelationFilter
     reports?: PoliceReportListRelationFilter
     policeReportAttachmentsCreated?: PoliceReportAttachmentListRelationFilter
@@ -56692,6 +61199,7 @@ export namespace Prisma {
     matterEvents?: MatterEventOrderByRelationAggregateInput
     commisPresencesAsLawyer?: CommisPresenceOrderByRelationAggregateInput
     commisPresencesCreated?: CommisPresenceOrderByRelationAggregateInput
+    matterTimeSessions?: MatterTimeSessionOrderByRelationAggregateInput
     matterFavorites?: MatterUserFavoriteOrderByRelationAggregateInput
     reports?: PoliceReportOrderByRelationAggregateInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentOrderByRelationAggregateInput
@@ -56753,6 +61261,7 @@ export namespace Prisma {
     matterEvents?: MatterEventListRelationFilter
     commisPresencesAsLawyer?: CommisPresenceListRelationFilter
     commisPresencesCreated?: CommisPresenceListRelationFilter
+    matterTimeSessions?: MatterTimeSessionListRelationFilter
     matterFavorites?: MatterUserFavoriteListRelationFilter
     reports?: PoliceReportListRelationFilter
     policeReportAttachmentsCreated?: PoliceReportAttachmentListRelationFilter
@@ -57140,6 +61649,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
+    matterParticipants?: MatterParticipantListRelationFilter
   }
 
   export type ClientRecordOrderByWithRelationInput = {
@@ -57160,6 +61670,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadOrderByRelationAggregateInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
     accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
+    matterParticipants?: MatterParticipantOrderByRelationAggregateInput
   }
 
   export type ClientRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -57183,6 +61694,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
+    matterParticipants?: MatterParticipantListRelationFilter
   }, "id" | "portalDiscordId">
 
   export type ClientRecordOrderByWithAggregationInput = {
@@ -57255,6 +61767,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementListRelationFilter
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
+    charges?: MatterChargeListRelationFilter
+    participants?: MatterParticipantListRelationFilter
+    timeSessions?: MatterTimeSessionListRelationFilter
+    interOrgAgreements?: InterOrgAgreementListRelationFilter
   }
 
   export type MatterOrderByWithRelationInput = {
@@ -57292,6 +61808,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementOrderByRelationAggregateInput
     inboxThreads?: InboxThreadOrderByRelationAggregateInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
+    charges?: MatterChargeOrderByRelationAggregateInput
+    participants?: MatterParticipantOrderByRelationAggregateInput
+    timeSessions?: MatterTimeSessionOrderByRelationAggregateInput
+    interOrgAgreements?: InterOrgAgreementOrderByRelationAggregateInput
   }
 
   export type MatterWhereUniqueInput = Prisma.AtLeast<{
@@ -57332,6 +61852,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementListRelationFilter
     inboxThreads?: InboxThreadListRelationFilter
     portalInvites?: PortalInviteListRelationFilter
+    charges?: MatterChargeListRelationFilter
+    participants?: MatterParticipantListRelationFilter
+    timeSessions?: MatterTimeSessionListRelationFilter
+    interOrgAgreements?: InterOrgAgreementListRelationFilter
   }, "id" | "number">
 
   export type MatterOrderByWithAggregationInput = {
@@ -57515,6 +62039,7 @@ export namespace Prisma {
     createdById?: StringNullableFilter<"MatterEvent"> | string | null
     matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    timeSession?: XOR<MatterTimeSessionNullableScalarRelationFilter, MatterTimeSessionWhereInput> | null
   }
 
   export type MatterEventOrderByWithRelationInput = {
@@ -57527,6 +62052,7 @@ export namespace Prisma {
     createdById?: SortOrderInput | SortOrder
     matter?: MatterOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
+    timeSession?: MatterTimeSessionOrderByWithRelationInput
   }
 
   export type MatterEventWhereUniqueInput = Prisma.AtLeast<{
@@ -57542,6 +62068,7 @@ export namespace Prisma {
     createdById?: StringNullableFilter<"MatterEvent"> | string | null
     matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    timeSession?: XOR<MatterTimeSessionNullableScalarRelationFilter, MatterTimeSessionWhereInput> | null
   }, "id">
 
   export type MatterEventOrderByWithAggregationInput = {
@@ -57568,6 +62095,329 @@ export namespace Prisma {
     label?: StringWithAggregatesFilter<"MatterEvent"> | string
     description?: StringNullableWithAggregatesFilter<"MatterEvent"> | string | null
     createdById?: StringNullableWithAggregatesFilter<"MatterEvent"> | string | null
+  }
+
+  export type MatterChargeWhereInput = {
+    AND?: MatterChargeWhereInput | MatterChargeWhereInput[]
+    OR?: MatterChargeWhereInput[]
+    NOT?: MatterChargeWhereInput | MatterChargeWhereInput[]
+    id?: StringFilter<"MatterCharge"> | string
+    matterId?: StringFilter<"MatterCharge"> | string
+    sortOrder?: IntFilter<"MatterCharge"> | number
+    corpusKey?: StringFilter<"MatterCharge"> | string
+    infractionId?: StringFilter<"MatterCharge"> | string
+    infractionCode?: StringNullableFilter<"MatterCharge"> | string | null
+    label?: StringFilter<"MatterCharge"> | string
+    category?: StringNullableFilter<"MatterCharge"> | string | null
+    baseFine?: IntNullableFilter<"MatterCharge"> | number | null
+    baseJailMinutes?: IntNullableFilter<"MatterCharge"> | number | null
+    qty?: IntFilter<"MatterCharge"> | number
+    arrested?: BoolFilter<"MatterCharge"> | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFilter<"MatterCharge"> | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFilter<"MatterCharge"> | $Enums.MatterChargeStrategy
+    retained?: BoolFilter<"MatterCharge"> | boolean
+    pleaNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    trialNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    attachmentIds?: StringNullableListFilter<"MatterCharge">
+    sourceReportAnalysisId?: StringNullableFilter<"MatterCharge"> | string | null
+    createdAt?: DateTimeFilter<"MatterCharge"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterCharge"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+  }
+
+  export type MatterChargeOrderByWithRelationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    sortOrder?: SortOrder
+    corpusKey?: SortOrder
+    infractionId?: SortOrder
+    infractionCode?: SortOrderInput | SortOrder
+    label?: SortOrder
+    category?: SortOrderInput | SortOrder
+    baseFine?: SortOrderInput | SortOrder
+    baseJailMinutes?: SortOrderInput | SortOrder
+    qty?: SortOrder
+    arrested?: SortOrder
+    prosecutionStatus?: SortOrder
+    strategy?: SortOrder
+    retained?: SortOrder
+    pleaNotes?: SortOrderInput | SortOrder
+    trialNotes?: SortOrderInput | SortOrder
+    attachmentIds?: SortOrder
+    sourceReportAnalysisId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    matter?: MatterOrderByWithRelationInput
+  }
+
+  export type MatterChargeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MatterChargeWhereInput | MatterChargeWhereInput[]
+    OR?: MatterChargeWhereInput[]
+    NOT?: MatterChargeWhereInput | MatterChargeWhereInput[]
+    matterId?: StringFilter<"MatterCharge"> | string
+    sortOrder?: IntFilter<"MatterCharge"> | number
+    corpusKey?: StringFilter<"MatterCharge"> | string
+    infractionId?: StringFilter<"MatterCharge"> | string
+    infractionCode?: StringNullableFilter<"MatterCharge"> | string | null
+    label?: StringFilter<"MatterCharge"> | string
+    category?: StringNullableFilter<"MatterCharge"> | string | null
+    baseFine?: IntNullableFilter<"MatterCharge"> | number | null
+    baseJailMinutes?: IntNullableFilter<"MatterCharge"> | number | null
+    qty?: IntFilter<"MatterCharge"> | number
+    arrested?: BoolFilter<"MatterCharge"> | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFilter<"MatterCharge"> | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFilter<"MatterCharge"> | $Enums.MatterChargeStrategy
+    retained?: BoolFilter<"MatterCharge"> | boolean
+    pleaNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    trialNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    attachmentIds?: StringNullableListFilter<"MatterCharge">
+    sourceReportAnalysisId?: StringNullableFilter<"MatterCharge"> | string | null
+    createdAt?: DateTimeFilter<"MatterCharge"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterCharge"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+  }, "id">
+
+  export type MatterChargeOrderByWithAggregationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    sortOrder?: SortOrder
+    corpusKey?: SortOrder
+    infractionId?: SortOrder
+    infractionCode?: SortOrderInput | SortOrder
+    label?: SortOrder
+    category?: SortOrderInput | SortOrder
+    baseFine?: SortOrderInput | SortOrder
+    baseJailMinutes?: SortOrderInput | SortOrder
+    qty?: SortOrder
+    arrested?: SortOrder
+    prosecutionStatus?: SortOrder
+    strategy?: SortOrder
+    retained?: SortOrder
+    pleaNotes?: SortOrderInput | SortOrder
+    trialNotes?: SortOrderInput | SortOrder
+    attachmentIds?: SortOrder
+    sourceReportAnalysisId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MatterChargeCountOrderByAggregateInput
+    _avg?: MatterChargeAvgOrderByAggregateInput
+    _max?: MatterChargeMaxOrderByAggregateInput
+    _min?: MatterChargeMinOrderByAggregateInput
+    _sum?: MatterChargeSumOrderByAggregateInput
+  }
+
+  export type MatterChargeScalarWhereWithAggregatesInput = {
+    AND?: MatterChargeScalarWhereWithAggregatesInput | MatterChargeScalarWhereWithAggregatesInput[]
+    OR?: MatterChargeScalarWhereWithAggregatesInput[]
+    NOT?: MatterChargeScalarWhereWithAggregatesInput | MatterChargeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatterCharge"> | string
+    matterId?: StringWithAggregatesFilter<"MatterCharge"> | string
+    sortOrder?: IntWithAggregatesFilter<"MatterCharge"> | number
+    corpusKey?: StringWithAggregatesFilter<"MatterCharge"> | string
+    infractionId?: StringWithAggregatesFilter<"MatterCharge"> | string
+    infractionCode?: StringNullableWithAggregatesFilter<"MatterCharge"> | string | null
+    label?: StringWithAggregatesFilter<"MatterCharge"> | string
+    category?: StringNullableWithAggregatesFilter<"MatterCharge"> | string | null
+    baseFine?: IntNullableWithAggregatesFilter<"MatterCharge"> | number | null
+    baseJailMinutes?: IntNullableWithAggregatesFilter<"MatterCharge"> | number | null
+    qty?: IntWithAggregatesFilter<"MatterCharge"> | number
+    arrested?: BoolWithAggregatesFilter<"MatterCharge"> | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusWithAggregatesFilter<"MatterCharge"> | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyWithAggregatesFilter<"MatterCharge"> | $Enums.MatterChargeStrategy
+    retained?: BoolWithAggregatesFilter<"MatterCharge"> | boolean
+    pleaNotes?: StringNullableWithAggregatesFilter<"MatterCharge"> | string | null
+    trialNotes?: StringNullableWithAggregatesFilter<"MatterCharge"> | string | null
+    attachmentIds?: StringNullableListFilter<"MatterCharge">
+    sourceReportAnalysisId?: StringNullableWithAggregatesFilter<"MatterCharge"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MatterCharge"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MatterCharge"> | Date | string
+  }
+
+  export type MatterParticipantWhereInput = {
+    AND?: MatterParticipantWhereInput | MatterParticipantWhereInput[]
+    OR?: MatterParticipantWhereInput[]
+    NOT?: MatterParticipantWhereInput | MatterParticipantWhereInput[]
+    id?: StringFilter<"MatterParticipant"> | string
+    matterId?: StringFilter<"MatterParticipant"> | string
+    role?: EnumMatterParticipantRoleFilter<"MatterParticipant"> | $Enums.MatterParticipantRole
+    clientRecordId?: StringNullableFilter<"MatterParticipant"> | string | null
+    organizationId?: StringNullableFilter<"MatterParticipant"> | string | null
+    displayName?: StringFilter<"MatterParticipant"> | string
+    notes?: StringNullableFilter<"MatterParticipant"> | string | null
+    sortOrder?: IntFilter<"MatterParticipant"> | number
+    createdAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+  }
+
+  export type MatterParticipantOrderByWithRelationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    role?: SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    displayName?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    matter?: MatterOrderByWithRelationInput
+    clientRecord?: ClientRecordOrderByWithRelationInput
+    organization?: EmployerOrganizationOrderByWithRelationInput
+  }
+
+  export type MatterParticipantWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MatterParticipantWhereInput | MatterParticipantWhereInput[]
+    OR?: MatterParticipantWhereInput[]
+    NOT?: MatterParticipantWhereInput | MatterParticipantWhereInput[]
+    matterId?: StringFilter<"MatterParticipant"> | string
+    role?: EnumMatterParticipantRoleFilter<"MatterParticipant"> | $Enums.MatterParticipantRole
+    clientRecordId?: StringNullableFilter<"MatterParticipant"> | string | null
+    organizationId?: StringNullableFilter<"MatterParticipant"> | string | null
+    displayName?: StringFilter<"MatterParticipant"> | string
+    notes?: StringNullableFilter<"MatterParticipant"> | string | null
+    sortOrder?: IntFilter<"MatterParticipant"> | number
+    createdAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+  }, "id">
+
+  export type MatterParticipantOrderByWithAggregationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    role?: SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    displayName?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MatterParticipantCountOrderByAggregateInput
+    _avg?: MatterParticipantAvgOrderByAggregateInput
+    _max?: MatterParticipantMaxOrderByAggregateInput
+    _min?: MatterParticipantMinOrderByAggregateInput
+    _sum?: MatterParticipantSumOrderByAggregateInput
+  }
+
+  export type MatterParticipantScalarWhereWithAggregatesInput = {
+    AND?: MatterParticipantScalarWhereWithAggregatesInput | MatterParticipantScalarWhereWithAggregatesInput[]
+    OR?: MatterParticipantScalarWhereWithAggregatesInput[]
+    NOT?: MatterParticipantScalarWhereWithAggregatesInput | MatterParticipantScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatterParticipant"> | string
+    matterId?: StringWithAggregatesFilter<"MatterParticipant"> | string
+    role?: EnumMatterParticipantRoleWithAggregatesFilter<"MatterParticipant"> | $Enums.MatterParticipantRole
+    clientRecordId?: StringNullableWithAggregatesFilter<"MatterParticipant"> | string | null
+    organizationId?: StringNullableWithAggregatesFilter<"MatterParticipant"> | string | null
+    displayName?: StringWithAggregatesFilter<"MatterParticipant"> | string
+    notes?: StringNullableWithAggregatesFilter<"MatterParticipant"> | string | null
+    sortOrder?: IntWithAggregatesFilter<"MatterParticipant"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"MatterParticipant"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MatterParticipant"> | Date | string
+  }
+
+  export type MatterTimeSessionWhereInput = {
+    AND?: MatterTimeSessionWhereInput | MatterTimeSessionWhereInput[]
+    OR?: MatterTimeSessionWhereInput[]
+    NOT?: MatterTimeSessionWhereInput | MatterTimeSessionWhereInput[]
+    id?: StringFilter<"MatterTimeSession"> | string
+    matterId?: StringFilter<"MatterTimeSession"> | string
+    userId?: StringFilter<"MatterTimeSession"> | string
+    kind?: EnumMatterTimeSessionKindFilter<"MatterTimeSession"> | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    endedAt?: DateTimeNullableFilter<"MatterTimeSession"> | Date | string | null
+    durationSeconds?: IntNullableFilter<"MatterTimeSession"> | number | null
+    nightEmergency?: BoolFilter<"MatterTimeSession"> | boolean
+    summary?: StringNullableFilter<"MatterTimeSession"> | string | null
+    matterEventId?: StringNullableFilter<"MatterTimeSession"> | string | null
+    createdAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    matterEvent?: XOR<MatterEventNullableScalarRelationFilter, MatterEventWhereInput> | null
+  }
+
+  export type MatterTimeSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    startedAt?: SortOrder
+    endedAt?: SortOrderInput | SortOrder
+    durationSeconds?: SortOrderInput | SortOrder
+    nightEmergency?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    matterEventId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    matter?: MatterOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+    matterEvent?: MatterEventOrderByWithRelationInput
+  }
+
+  export type MatterTimeSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    matterEventId?: string
+    AND?: MatterTimeSessionWhereInput | MatterTimeSessionWhereInput[]
+    OR?: MatterTimeSessionWhereInput[]
+    NOT?: MatterTimeSessionWhereInput | MatterTimeSessionWhereInput[]
+    matterId?: StringFilter<"MatterTimeSession"> | string
+    userId?: StringFilter<"MatterTimeSession"> | string
+    kind?: EnumMatterTimeSessionKindFilter<"MatterTimeSession"> | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    endedAt?: DateTimeNullableFilter<"MatterTimeSession"> | Date | string | null
+    durationSeconds?: IntNullableFilter<"MatterTimeSession"> | number | null
+    nightEmergency?: BoolFilter<"MatterTimeSession"> | boolean
+    summary?: StringNullableFilter<"MatterTimeSession"> | string | null
+    createdAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    matter?: XOR<MatterScalarRelationFilter, MatterWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    matterEvent?: XOR<MatterEventNullableScalarRelationFilter, MatterEventWhereInput> | null
+  }, "id" | "matterEventId">
+
+  export type MatterTimeSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    startedAt?: SortOrder
+    endedAt?: SortOrderInput | SortOrder
+    durationSeconds?: SortOrderInput | SortOrder
+    nightEmergency?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    matterEventId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MatterTimeSessionCountOrderByAggregateInput
+    _avg?: MatterTimeSessionAvgOrderByAggregateInput
+    _max?: MatterTimeSessionMaxOrderByAggregateInput
+    _min?: MatterTimeSessionMinOrderByAggregateInput
+    _sum?: MatterTimeSessionSumOrderByAggregateInput
+  }
+
+  export type MatterTimeSessionScalarWhereWithAggregatesInput = {
+    AND?: MatterTimeSessionScalarWhereWithAggregatesInput | MatterTimeSessionScalarWhereWithAggregatesInput[]
+    OR?: MatterTimeSessionScalarWhereWithAggregatesInput[]
+    NOT?: MatterTimeSessionScalarWhereWithAggregatesInput | MatterTimeSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatterTimeSession"> | string
+    matterId?: StringWithAggregatesFilter<"MatterTimeSession"> | string
+    userId?: StringWithAggregatesFilter<"MatterTimeSession"> | string
+    kind?: EnumMatterTimeSessionKindWithAggregatesFilter<"MatterTimeSession"> | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeWithAggregatesFilter<"MatterTimeSession"> | Date | string
+    endedAt?: DateTimeNullableWithAggregatesFilter<"MatterTimeSession"> | Date | string | null
+    durationSeconds?: IntNullableWithAggregatesFilter<"MatterTimeSession"> | number | null
+    nightEmergency?: BoolWithAggregatesFilter<"MatterTimeSession"> | boolean
+    summary?: StringNullableWithAggregatesFilter<"MatterTimeSession"> | string | null
+    matterEventId?: StringNullableWithAggregatesFilter<"MatterTimeSession"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MatterTimeSession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MatterTimeSession"> | Date | string
   }
 
   export type CommisPresenceWhereInput = {
@@ -58705,6 +63555,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
     agreementsAsPayer?: InterOrgAgreementListRelationFilter
+    matterParticipants?: MatterParticipantListRelationFilter
   }
 
   export type EmployerOrganizationOrderByWithRelationInput = {
@@ -58741,6 +63592,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementOrderByRelationAggregateInput
     agreementsAsCounterparty?: InterOrgAgreementOrderByRelationAggregateInput
     agreementsAsPayer?: InterOrgAgreementOrderByRelationAggregateInput
+    matterParticipants?: MatterParticipantOrderByRelationAggregateInput
   }
 
   export type EmployerOrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -58780,6 +63632,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
     agreementsAsPayer?: InterOrgAgreementListRelationFilter
+    matterParticipants?: MatterParticipantListRelationFilter
   }, "id">
 
   export type EmployerOrganizationOrderByWithAggregationInput = {
@@ -59646,6 +64499,7 @@ export namespace Prisma {
     authorOrgId?: StringFilter<"InterOrgAgreement"> | string
     counterpartyOrgId?: StringFilter<"InterOrgAgreement"> | string
     payerOrgId?: StringFilter<"InterOrgAgreement"> | string
+    matterId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sectorId?: StringFilter<"InterOrgAgreement"> | string
     paramsJson?: JsonFilter<"InterOrgAgreement">
     selectedOfferingsJson?: JsonFilter<"InterOrgAgreement">
@@ -59676,6 +64530,7 @@ export namespace Prisma {
     authorOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
     counterpartyOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
     payerOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -59691,6 +64546,7 @@ export namespace Prisma {
     authorOrgId?: SortOrder
     counterpartyOrgId?: SortOrder
     payerOrgId?: SortOrder
+    matterId?: SortOrderInput | SortOrder
     sectorId?: SortOrder
     paramsJson?: SortOrder
     selectedOfferingsJson?: SortOrder
@@ -59721,6 +64577,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationOrderByWithRelationInput
     counterpartyOrg?: EmployerOrganizationOrderByWithRelationInput
     payerOrg?: EmployerOrganizationOrderByWithRelationInput
+    matter?: MatterOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     updatedBy?: UserOrderByWithRelationInput
     cabinetDecidedBy?: UserOrderByWithRelationInput
@@ -59739,6 +64596,7 @@ export namespace Prisma {
     authorOrgId?: StringFilter<"InterOrgAgreement"> | string
     counterpartyOrgId?: StringFilter<"InterOrgAgreement"> | string
     payerOrgId?: StringFilter<"InterOrgAgreement"> | string
+    matterId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sectorId?: StringFilter<"InterOrgAgreement"> | string
     paramsJson?: JsonFilter<"InterOrgAgreement">
     selectedOfferingsJson?: JsonFilter<"InterOrgAgreement">
@@ -59769,6 +64627,7 @@ export namespace Prisma {
     authorOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
     counterpartyOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
     payerOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -59784,6 +64643,7 @@ export namespace Prisma {
     authorOrgId?: SortOrder
     counterpartyOrgId?: SortOrder
     payerOrgId?: SortOrder
+    matterId?: SortOrderInput | SortOrder
     sectorId?: SortOrder
     paramsJson?: SortOrder
     selectedOfferingsJson?: SortOrder
@@ -59830,6 +64690,7 @@ export namespace Prisma {
     authorOrgId?: StringWithAggregatesFilter<"InterOrgAgreement"> | string
     counterpartyOrgId?: StringWithAggregatesFilter<"InterOrgAgreement"> | string
     payerOrgId?: StringWithAggregatesFilter<"InterOrgAgreement"> | string
+    matterId?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
     sectorId?: StringWithAggregatesFilter<"InterOrgAgreement"> | string
     paramsJson?: JsonWithAggregatesFilter<"InterOrgAgreement">
     selectedOfferingsJson?: JsonWithAggregatesFilter<"InterOrgAgreement">
@@ -60363,6 +65224,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -60421,6 +65283,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -60479,6 +65342,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -60537,6 +65401,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -60961,6 +65826,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateInput = {
@@ -60979,6 +65845,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUpdateInput = {
@@ -60997,6 +65864,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateInput = {
@@ -61015,6 +65883,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordCreateManyInput = {
@@ -61086,6 +65955,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateInput = {
@@ -61120,6 +65993,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUpdateInput = {
@@ -61154,6 +66031,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateInput = {
@@ -61188,6 +66069,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateManyInput = {
@@ -61364,6 +66249,7 @@ export namespace Prisma {
     description?: string | null
     matter: MatterCreateNestedOneWithoutEventsInput
     createdBy?: UserCreateNestedOneWithoutMatterEventsInput
+    timeSession?: MatterTimeSessionCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventUncheckedCreateInput = {
@@ -61374,6 +66260,7 @@ export namespace Prisma {
     label: string
     description?: string | null
     createdById?: string | null
+    timeSession?: MatterTimeSessionUncheckedCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventUpdateInput = {
@@ -61384,6 +66271,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     matter?: MatterUpdateOneRequiredWithoutEventsNestedInput
     createdBy?: UserUpdateOneWithoutMatterEventsNestedInput
+    timeSession?: MatterTimeSessionUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventUncheckedUpdateInput = {
@@ -61394,6 +66282,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    timeSession?: MatterTimeSessionUncheckedUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventCreateManyInput = {
@@ -61422,6 +66311,363 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MatterChargeCreateInput = {
+    id?: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutChargesInput
+  }
+
+  export type MatterChargeUncheckedCreateInput = {
+    id?: string
+    matterId: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterChargeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutChargesNestedInput
+  }
+
+  export type MatterChargeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterChargeCreateManyInput = {
+    id?: string
+    matterId: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterChargeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterChargeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantCreateInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutParticipantsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutMatterParticipantsInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMatterParticipantsInput
+  }
+
+  export type MatterParticipantUncheckedCreateInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutParticipantsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutMatterParticipantsNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMatterParticipantsNestedInput
+  }
+
+  export type MatterParticipantUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantCreateManyInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionCreateInput = {
+    id?: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutTimeSessionsInput
+    user: UserCreateNestedOneWithoutMatterTimeSessionsInput
+    matterEvent?: MatterEventCreateNestedOneWithoutTimeSessionInput
+  }
+
+  export type MatterTimeSessionUncheckedCreateInput = {
+    id?: string
+    matterId: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutTimeSessionsNestedInput
+    user?: UserUpdateOneRequiredWithoutMatterTimeSessionsNestedInput
+    matterEvent?: MatterEventUpdateOneWithoutTimeSessionNestedInput
+  }
+
+  export type MatterTimeSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionCreateManyInput = {
+    id?: string
+    matterId: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CommisPresenceCreateInput = {
@@ -62602,6 +67848,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateInput = {
@@ -62635,6 +67882,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUpdateInput = {
@@ -62668,6 +67916,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateInput = {
@@ -62701,6 +67950,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationCreateManyInput = {
@@ -63658,6 +68908,7 @@ export namespace Prisma {
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
@@ -63673,6 +68924,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -63736,6 +68988,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
@@ -63751,6 +69004,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -63790,6 +69044,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -63860,6 +69115,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -64484,6 +69740,12 @@ export namespace Prisma {
     none?: CommisPresenceWhereInput
   }
 
+  export type MatterTimeSessionListRelationFilter = {
+    every?: MatterTimeSessionWhereInput
+    some?: MatterTimeSessionWhereInput
+    none?: MatterTimeSessionWhereInput
+  }
+
   export type MatterUserFavoriteListRelationFilter = {
     every?: MatterUserFavoriteWhereInput
     some?: MatterUserFavoriteWhereInput
@@ -64628,6 +69890,10 @@ export namespace Prisma {
   }
 
   export type CommisPresenceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MatterTimeSessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -65147,6 +70413,16 @@ export namespace Prisma {
     isNot?: UserWhereInput | null
   }
 
+  export type MatterParticipantListRelationFilter = {
+    every?: MatterParticipantWhereInput
+    some?: MatterParticipantWhereInput
+    none?: MatterParticipantWhereInput
+  }
+
+  export type MatterParticipantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ClientRecordCountOrderByAggregateInput = {
     id?: SortOrder
     displayName?: SortOrder
@@ -65243,6 +70519,16 @@ export namespace Prisma {
   export type EmployerOrganizationNullableScalarRelationFilter = {
     is?: EmployerOrganizationWhereInput | null
     isNot?: EmployerOrganizationWhereInput | null
+  }
+
+  export type MatterChargeListRelationFilter = {
+    every?: MatterChargeWhereInput
+    some?: MatterChargeWhereInput
+    none?: MatterChargeWhereInput
+  }
+
+  export type MatterChargeOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type MatterCountOrderByAggregateInput = {
@@ -65462,6 +70748,11 @@ export namespace Prisma {
     not?: NestedEnumMatterEventTypeFilter<$PrismaModel> | $Enums.MatterEventType
   }
 
+  export type MatterTimeSessionNullableScalarRelationFilter = {
+    is?: MatterTimeSessionWhereInput | null
+    isNot?: MatterTimeSessionWhereInput | null
+  }
+
   export type MatterEventCountOrderByAggregateInput = {
     id?: SortOrder
     matterId?: SortOrder
@@ -65500,6 +70791,290 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMatterEventTypeFilter<$PrismaModel>
     _max?: NestedEnumMatterEventTypeFilter<$PrismaModel>
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EnumMatterChargeProsecutionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeProsecutionStatus | EnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel> | $Enums.MatterChargeProsecutionStatus
+  }
+
+  export type EnumMatterChargeStrategyFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeStrategy | EnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeStrategyFilter<$PrismaModel> | $Enums.MatterChargeStrategy
+  }
+
+  export type MatterChargeCountOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    sortOrder?: SortOrder
+    corpusKey?: SortOrder
+    infractionId?: SortOrder
+    infractionCode?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    baseFine?: SortOrder
+    baseJailMinutes?: SortOrder
+    qty?: SortOrder
+    arrested?: SortOrder
+    prosecutionStatus?: SortOrder
+    strategy?: SortOrder
+    retained?: SortOrder
+    pleaNotes?: SortOrder
+    trialNotes?: SortOrder
+    attachmentIds?: SortOrder
+    sourceReportAnalysisId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterChargeAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    baseFine?: SortOrder
+    baseJailMinutes?: SortOrder
+    qty?: SortOrder
+  }
+
+  export type MatterChargeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    sortOrder?: SortOrder
+    corpusKey?: SortOrder
+    infractionId?: SortOrder
+    infractionCode?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    baseFine?: SortOrder
+    baseJailMinutes?: SortOrder
+    qty?: SortOrder
+    arrested?: SortOrder
+    prosecutionStatus?: SortOrder
+    strategy?: SortOrder
+    retained?: SortOrder
+    pleaNotes?: SortOrder
+    trialNotes?: SortOrder
+    sourceReportAnalysisId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterChargeMinOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    sortOrder?: SortOrder
+    corpusKey?: SortOrder
+    infractionId?: SortOrder
+    infractionCode?: SortOrder
+    label?: SortOrder
+    category?: SortOrder
+    baseFine?: SortOrder
+    baseJailMinutes?: SortOrder
+    qty?: SortOrder
+    arrested?: SortOrder
+    prosecutionStatus?: SortOrder
+    strategy?: SortOrder
+    retained?: SortOrder
+    pleaNotes?: SortOrder
+    trialNotes?: SortOrder
+    sourceReportAnalysisId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterChargeSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+    baseFine?: SortOrder
+    baseJailMinutes?: SortOrder
+    qty?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type EnumMatterChargeProsecutionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeProsecutionStatus | EnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeProsecutionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MatterChargeProsecutionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel>
+    _max?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel>
+  }
+
+  export type EnumMatterChargeStrategyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeStrategy | EnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeStrategyWithAggregatesFilter<$PrismaModel> | $Enums.MatterChargeStrategy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterChargeStrategyFilter<$PrismaModel>
+    _max?: NestedEnumMatterChargeStrategyFilter<$PrismaModel>
+  }
+
+  export type EnumMatterParticipantRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterParticipantRole | EnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterParticipantRoleFilter<$PrismaModel> | $Enums.MatterParticipantRole
+  }
+
+  export type MatterParticipantCountOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    role?: SortOrder
+    clientRecordId?: SortOrder
+    organizationId?: SortOrder
+    displayName?: SortOrder
+    notes?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterParticipantAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type MatterParticipantMaxOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    role?: SortOrder
+    clientRecordId?: SortOrder
+    organizationId?: SortOrder
+    displayName?: SortOrder
+    notes?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterParticipantMinOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    role?: SortOrder
+    clientRecordId?: SortOrder
+    organizationId?: SortOrder
+    displayName?: SortOrder
+    notes?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterParticipantSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type EnumMatterParticipantRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterParticipantRole | EnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterParticipantRoleWithAggregatesFilter<$PrismaModel> | $Enums.MatterParticipantRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterParticipantRoleFilter<$PrismaModel>
+    _max?: NestedEnumMatterParticipantRoleFilter<$PrismaModel>
+  }
+
+  export type EnumMatterTimeSessionKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterTimeSessionKind | EnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel> | $Enums.MatterTimeSessionKind
+  }
+
+  export type MatterEventNullableScalarRelationFilter = {
+    is?: MatterEventWhereInput | null
+    isNot?: MatterEventWhereInput | null
+  }
+
+  export type MatterTimeSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    startedAt?: SortOrder
+    endedAt?: SortOrder
+    durationSeconds?: SortOrder
+    nightEmergency?: SortOrder
+    summary?: SortOrder
+    matterEventId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterTimeSessionAvgOrderByAggregateInput = {
+    durationSeconds?: SortOrder
+  }
+
+  export type MatterTimeSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    startedAt?: SortOrder
+    endedAt?: SortOrder
+    durationSeconds?: SortOrder
+    nightEmergency?: SortOrder
+    summary?: SortOrder
+    matterEventId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterTimeSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    matterId?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    startedAt?: SortOrder
+    endedAt?: SortOrder
+    durationSeconds?: SortOrder
+    nightEmergency?: SortOrder
+    summary?: SortOrder
+    matterEventId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatterTimeSessionSumOrderByAggregateInput = {
+    durationSeconds?: SortOrder
+  }
+
+  export type EnumMatterTimeSessionKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterTimeSessionKind | EnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterTimeSessionKindWithAggregatesFilter<$PrismaModel> | $Enums.MatterTimeSessionKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel>
+    _max?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel>
   }
 
   export type EnumCommisActBillingStatusFilter<$PrismaModel = never> = {
@@ -66499,17 +72074,6 @@ export namespace Prisma {
     not?: NestedEnumEmployerKindFilter<$PrismaModel> | $Enums.EmployerKind
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type EnumContractSheetRasterStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.ContractSheetRasterStatus | EnumContractSheetRasterStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.ContractSheetRasterStatus[] | ListEnumContractSheetRasterStatusFieldRefInput<$PrismaModel> | null
@@ -66642,22 +72206,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEmployerKindFilter<$PrismaModel>
     _max?: NestedEnumEmployerKindFilter<$PrismaModel>
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type EnumContractSheetRasterStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -66992,6 +72540,7 @@ export namespace Prisma {
     authorOrgId?: SortOrder
     counterpartyOrgId?: SortOrder
     payerOrgId?: SortOrder
+    matterId?: SortOrder
     sectorId?: SortOrder
     paramsJson?: SortOrder
     selectedOfferingsJson?: SortOrder
@@ -67034,6 +72583,7 @@ export namespace Prisma {
     authorOrgId?: SortOrder
     counterpartyOrgId?: SortOrder
     payerOrgId?: SortOrder
+    matterId?: SortOrder
     sectorId?: SortOrder
     activationMode?: SortOrder
     cabinetVisaPolicy?: SortOrder
@@ -67069,6 +72619,7 @@ export namespace Prisma {
     authorOrgId?: SortOrder
     counterpartyOrgId?: SortOrder
     payerOrgId?: SortOrder
+    matterId?: SortOrder
     sectorId?: SortOrder
     activationMode?: SortOrder
     cabinetVisaPolicy?: SortOrder
@@ -67549,6 +73100,13 @@ export namespace Prisma {
     connect?: CommisPresenceWhereUniqueInput | CommisPresenceWhereUniqueInput[]
   }
 
+  export type MatterTimeSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput> | MatterTimeSessionCreateWithoutUserInput[] | MatterTimeSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutUserInput | MatterTimeSessionCreateOrConnectWithoutUserInput[]
+    createMany?: MatterTimeSessionCreateManyUserInputEnvelope
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+  }
+
   export type MatterUserFavoriteCreateNestedManyWithoutUserInput = {
     create?: XOR<MatterUserFavoriteCreateWithoutUserInput, MatterUserFavoriteUncheckedCreateWithoutUserInput> | MatterUserFavoriteCreateWithoutUserInput[] | MatterUserFavoriteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MatterUserFavoriteCreateOrConnectWithoutUserInput | MatterUserFavoriteCreateOrConnectWithoutUserInput[]
@@ -67826,6 +73384,13 @@ export namespace Prisma {
     connectOrCreate?: CommisPresenceCreateOrConnectWithoutCreatedByInput | CommisPresenceCreateOrConnectWithoutCreatedByInput[]
     createMany?: CommisPresenceCreateManyCreatedByInputEnvelope
     connect?: CommisPresenceWhereUniqueInput | CommisPresenceWhereUniqueInput[]
+  }
+
+  export type MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput> | MatterTimeSessionCreateWithoutUserInput[] | MatterTimeSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutUserInput | MatterTimeSessionCreateOrConnectWithoutUserInput[]
+    createMany?: MatterTimeSessionCreateManyUserInputEnvelope
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
   }
 
   export type MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput = {
@@ -68203,6 +73768,20 @@ export namespace Prisma {
     update?: CommisPresenceUpdateWithWhereUniqueWithoutCreatedByInput | CommisPresenceUpdateWithWhereUniqueWithoutCreatedByInput[]
     updateMany?: CommisPresenceUpdateManyWithWhereWithoutCreatedByInput | CommisPresenceUpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: CommisPresenceScalarWhereInput | CommisPresenceScalarWhereInput[]
+  }
+
+  export type MatterTimeSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput> | MatterTimeSessionCreateWithoutUserInput[] | MatterTimeSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutUserInput | MatterTimeSessionCreateOrConnectWithoutUserInput[]
+    upsert?: MatterTimeSessionUpsertWithWhereUniqueWithoutUserInput | MatterTimeSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MatterTimeSessionCreateManyUserInputEnvelope
+    set?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    disconnect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    delete?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    update?: MatterTimeSessionUpdateWithWhereUniqueWithoutUserInput | MatterTimeSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MatterTimeSessionUpdateManyWithWhereWithoutUserInput | MatterTimeSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
   }
 
   export type MatterUserFavoriteUpdateManyWithoutUserNestedInput = {
@@ -68759,6 +74338,20 @@ export namespace Prisma {
     update?: CommisPresenceUpdateWithWhereUniqueWithoutCreatedByInput | CommisPresenceUpdateWithWhereUniqueWithoutCreatedByInput[]
     updateMany?: CommisPresenceUpdateManyWithWhereWithoutCreatedByInput | CommisPresenceUpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: CommisPresenceScalarWhereInput | CommisPresenceScalarWhereInput[]
+  }
+
+  export type MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput> | MatterTimeSessionCreateWithoutUserInput[] | MatterTimeSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutUserInput | MatterTimeSessionCreateOrConnectWithoutUserInput[]
+    upsert?: MatterTimeSessionUpsertWithWhereUniqueWithoutUserInput | MatterTimeSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MatterTimeSessionCreateManyUserInputEnvelope
+    set?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    disconnect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    delete?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    update?: MatterTimeSessionUpdateWithWhereUniqueWithoutUserInput | MatterTimeSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MatterTimeSessionUpdateManyWithWhereWithoutUserInput | MatterTimeSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
   }
 
   export type MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput = {
@@ -69322,6 +74915,13 @@ export namespace Prisma {
     connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
   }
 
+  export type MatterParticipantCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput> | MatterParticipantCreateWithoutClientRecordInput[] | MatterParticipantUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutClientRecordInput | MatterParticipantCreateOrConnectWithoutClientRecordInput[]
+    createMany?: MatterParticipantCreateManyClientRecordInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+  }
+
   export type MatterUncheckedCreateNestedManyWithoutClientRecordInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -69355,6 +74955,13 @@ export namespace Prisma {
     connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutClientRecordInput | AccountClaimRequestCreateOrConnectWithoutClientRecordInput[]
     createMany?: AccountClaimRequestCreateManyClientRecordInputEnvelope
     connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
+  export type MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput> | MatterParticipantCreateWithoutClientRecordInput[] | MatterParticipantUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutClientRecordInput | MatterParticipantCreateOrConnectWithoutClientRecordInput[]
+    createMany?: MatterParticipantCreateManyClientRecordInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
   }
 
   export type ClientRecordUpdatealiasesInput = {
@@ -69452,6 +75059,20 @@ export namespace Prisma {
     deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
   }
 
+  export type MatterParticipantUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput> | MatterParticipantCreateWithoutClientRecordInput[] | MatterParticipantUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutClientRecordInput | MatterParticipantCreateOrConnectWithoutClientRecordInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutClientRecordInput | MatterParticipantUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: MatterParticipantCreateManyClientRecordInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput | MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutClientRecordInput | MatterParticipantUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutClientRecordNestedInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -69520,6 +75141,20 @@ export namespace Prisma {
     update?: AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput | AccountClaimRequestUpdateWithWhereUniqueWithoutClientRecordInput[]
     updateMany?: AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput | AccountClaimRequestUpdateManyWithWhereWithoutClientRecordInput[]
     deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput> | MatterParticipantCreateWithoutClientRecordInput[] | MatterParticipantUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutClientRecordInput | MatterParticipantCreateOrConnectWithoutClientRecordInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutClientRecordInput | MatterParticipantUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: MatterParticipantCreateManyClientRecordInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput | MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutClientRecordInput | MatterParticipantUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
   }
 
   export type ClientRecordCreateNestedOneWithoutMattersInput = {
@@ -69617,6 +75252,34 @@ export namespace Prisma {
     connect?: PortalInviteWhereUniqueInput | PortalInviteWhereUniqueInput[]
   }
 
+  export type MatterChargeCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput> | MatterChargeCreateWithoutMatterInput[] | MatterChargeUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterChargeCreateOrConnectWithoutMatterInput | MatterChargeCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterChargeCreateManyMatterInputEnvelope
+    connect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+  }
+
+  export type MatterParticipantCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput> | MatterParticipantCreateWithoutMatterInput[] | MatterParticipantUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutMatterInput | MatterParticipantCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterParticipantCreateManyMatterInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+  }
+
+  export type MatterTimeSessionCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput> | MatterTimeSessionCreateWithoutMatterInput[] | MatterTimeSessionUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterInput | MatterTimeSessionCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterTimeSessionCreateManyMatterInputEnvelope
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+  }
+
+  export type InterOrgAgreementCreateNestedManyWithoutMatterInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput> | InterOrgAgreementCreateWithoutMatterInput[] | InterOrgAgreementUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutMatterInput | InterOrgAgreementCreateOrConnectWithoutMatterInput[]
+    createMany?: InterOrgAgreementCreateManyMatterInputEnvelope
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+  }
+
   export type MatterEventUncheckedCreateNestedManyWithoutMatterInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -69692,6 +75355,34 @@ export namespace Prisma {
     connectOrCreate?: PortalInviteCreateOrConnectWithoutMatterInput | PortalInviteCreateOrConnectWithoutMatterInput[]
     createMany?: PortalInviteCreateManyMatterInputEnvelope
     connect?: PortalInviteWhereUniqueInput | PortalInviteWhereUniqueInput[]
+  }
+
+  export type MatterChargeUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput> | MatterChargeCreateWithoutMatterInput[] | MatterChargeUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterChargeCreateOrConnectWithoutMatterInput | MatterChargeCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterChargeCreateManyMatterInputEnvelope
+    connect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+  }
+
+  export type MatterParticipantUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput> | MatterParticipantCreateWithoutMatterInput[] | MatterParticipantUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutMatterInput | MatterParticipantCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterParticipantCreateManyMatterInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+  }
+
+  export type MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput> | MatterTimeSessionCreateWithoutMatterInput[] | MatterTimeSessionUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterInput | MatterTimeSessionCreateOrConnectWithoutMatterInput[]
+    createMany?: MatterTimeSessionCreateManyMatterInputEnvelope
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+  }
+
+  export type InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput> | InterOrgAgreementCreateWithoutMatterInput[] | InterOrgAgreementUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutMatterInput | InterOrgAgreementCreateOrConnectWithoutMatterInput[]
+    createMany?: InterOrgAgreementCreateManyMatterInputEnvelope
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
   }
 
   export type EnumMatterTypeFieldUpdateOperationsInput = {
@@ -69894,6 +75585,62 @@ export namespace Prisma {
     deleteMany?: PortalInviteScalarWhereInput | PortalInviteScalarWhereInput[]
   }
 
+  export type MatterChargeUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput> | MatterChargeCreateWithoutMatterInput[] | MatterChargeUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterChargeCreateOrConnectWithoutMatterInput | MatterChargeCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterChargeUpsertWithWhereUniqueWithoutMatterInput | MatterChargeUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterChargeCreateManyMatterInputEnvelope
+    set?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    disconnect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    delete?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    connect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    update?: MatterChargeUpdateWithWhereUniqueWithoutMatterInput | MatterChargeUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterChargeUpdateManyWithWhereWithoutMatterInput | MatterChargeUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterChargeScalarWhereInput | MatterChargeScalarWhereInput[]
+  }
+
+  export type MatterParticipantUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput> | MatterParticipantCreateWithoutMatterInput[] | MatterParticipantUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutMatterInput | MatterParticipantCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutMatterInput | MatterParticipantUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterParticipantCreateManyMatterInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutMatterInput | MatterParticipantUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutMatterInput | MatterParticipantUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
+  export type MatterTimeSessionUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput> | MatterTimeSessionCreateWithoutMatterInput[] | MatterTimeSessionUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterInput | MatterTimeSessionCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterTimeSessionUpsertWithWhereUniqueWithoutMatterInput | MatterTimeSessionUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterTimeSessionCreateManyMatterInputEnvelope
+    set?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    disconnect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    delete?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    update?: MatterTimeSessionUpdateWithWhereUniqueWithoutMatterInput | MatterTimeSessionUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterTimeSessionUpdateManyWithWhereWithoutMatterInput | MatterTimeSessionUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
+  }
+
+  export type InterOrgAgreementUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput> | InterOrgAgreementCreateWithoutMatterInput[] | InterOrgAgreementUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutMatterInput | InterOrgAgreementCreateOrConnectWithoutMatterInput[]
+    upsert?: InterOrgAgreementUpsertWithWhereUniqueWithoutMatterInput | InterOrgAgreementUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: InterOrgAgreementCreateManyMatterInputEnvelope
+    set?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    disconnect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    delete?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    update?: InterOrgAgreementUpdateWithWhereUniqueWithoutMatterInput | InterOrgAgreementUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutMatterInput | InterOrgAgreementUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
+  }
+
   export type MatterEventUncheckedUpdateManyWithoutMatterNestedInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -70048,6 +75795,62 @@ export namespace Prisma {
     deleteMany?: PortalInviteScalarWhereInput | PortalInviteScalarWhereInput[]
   }
 
+  export type MatterChargeUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput> | MatterChargeCreateWithoutMatterInput[] | MatterChargeUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterChargeCreateOrConnectWithoutMatterInput | MatterChargeCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterChargeUpsertWithWhereUniqueWithoutMatterInput | MatterChargeUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterChargeCreateManyMatterInputEnvelope
+    set?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    disconnect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    delete?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    connect?: MatterChargeWhereUniqueInput | MatterChargeWhereUniqueInput[]
+    update?: MatterChargeUpdateWithWhereUniqueWithoutMatterInput | MatterChargeUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterChargeUpdateManyWithWhereWithoutMatterInput | MatterChargeUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterChargeScalarWhereInput | MatterChargeScalarWhereInput[]
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput> | MatterParticipantCreateWithoutMatterInput[] | MatterParticipantUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutMatterInput | MatterParticipantCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutMatterInput | MatterParticipantUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterParticipantCreateManyMatterInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutMatterInput | MatterParticipantUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutMatterInput | MatterParticipantUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
+  export type MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput> | MatterTimeSessionCreateWithoutMatterInput[] | MatterTimeSessionUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterInput | MatterTimeSessionCreateOrConnectWithoutMatterInput[]
+    upsert?: MatterTimeSessionUpsertWithWhereUniqueWithoutMatterInput | MatterTimeSessionUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: MatterTimeSessionCreateManyMatterInputEnvelope
+    set?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    disconnect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    delete?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    connect?: MatterTimeSessionWhereUniqueInput | MatterTimeSessionWhereUniqueInput[]
+    update?: MatterTimeSessionUpdateWithWhereUniqueWithoutMatterInput | MatterTimeSessionUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: MatterTimeSessionUpdateManyWithWhereWithoutMatterInput | MatterTimeSessionUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
+  }
+
+  export type InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput> | InterOrgAgreementCreateWithoutMatterInput[] | InterOrgAgreementUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutMatterInput | InterOrgAgreementCreateOrConnectWithoutMatterInput[]
+    upsert?: InterOrgAgreementUpsertWithWhereUniqueWithoutMatterInput | InterOrgAgreementUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: InterOrgAgreementCreateManyMatterInputEnvelope
+    set?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    disconnect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    delete?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    update?: InterOrgAgreementUpdateWithWhereUniqueWithoutMatterInput | InterOrgAgreementUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutMatterInput | InterOrgAgreementUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutMatterFavoritesInput = {
     create?: XOR<UserCreateWithoutMatterFavoritesInput, UserUncheckedCreateWithoutMatterFavoritesInput>
     connectOrCreate?: UserCreateOrConnectWithoutMatterFavoritesInput
@@ -70136,6 +75939,18 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type MatterTimeSessionCreateNestedOneWithoutMatterEventInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterEventInput
+    connect?: MatterTimeSessionWhereUniqueInput
+  }
+
+  export type MatterTimeSessionUncheckedCreateNestedOneWithoutMatterEventInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterEventInput
+    connect?: MatterTimeSessionWhereUniqueInput
+  }
+
   export type EnumMatterEventTypeFieldUpdateOperationsInput = {
     set?: $Enums.MatterEventType
   }
@@ -70156,6 +75971,163 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatterEventsInput, UserUpdateWithoutMatterEventsInput>, UserUncheckedUpdateWithoutMatterEventsInput>
+  }
+
+  export type MatterTimeSessionUpdateOneWithoutMatterEventNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterEventInput
+    upsert?: MatterTimeSessionUpsertWithoutMatterEventInput
+    disconnect?: MatterTimeSessionWhereInput | boolean
+    delete?: MatterTimeSessionWhereInput | boolean
+    connect?: MatterTimeSessionWhereUniqueInput
+    update?: XOR<XOR<MatterTimeSessionUpdateToOneWithWhereWithoutMatterEventInput, MatterTimeSessionUpdateWithoutMatterEventInput>, MatterTimeSessionUncheckedUpdateWithoutMatterEventInput>
+  }
+
+  export type MatterTimeSessionUncheckedUpdateOneWithoutMatterEventNestedInput = {
+    create?: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
+    connectOrCreate?: MatterTimeSessionCreateOrConnectWithoutMatterEventInput
+    upsert?: MatterTimeSessionUpsertWithoutMatterEventInput
+    disconnect?: MatterTimeSessionWhereInput | boolean
+    delete?: MatterTimeSessionWhereInput | boolean
+    connect?: MatterTimeSessionWhereUniqueInput
+    update?: XOR<XOR<MatterTimeSessionUpdateToOneWithWhereWithoutMatterEventInput, MatterTimeSessionUpdateWithoutMatterEventInput>, MatterTimeSessionUncheckedUpdateWithoutMatterEventInput>
+  }
+
+  export type MatterChargeCreateattachmentIdsInput = {
+    set: string[]
+  }
+
+  export type MatterCreateNestedOneWithoutChargesInput = {
+    create?: XOR<MatterCreateWithoutChargesInput, MatterUncheckedCreateWithoutChargesInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutChargesInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.MatterChargeProsecutionStatus
+  }
+
+  export type EnumMatterChargeStrategyFieldUpdateOperationsInput = {
+    set?: $Enums.MatterChargeStrategy
+  }
+
+  export type MatterChargeUpdateattachmentIdsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type MatterUpdateOneRequiredWithoutChargesNestedInput = {
+    create?: XOR<MatterCreateWithoutChargesInput, MatterUncheckedCreateWithoutChargesInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutChargesInput
+    upsert?: MatterUpsertWithoutChargesInput
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutChargesInput, MatterUpdateWithoutChargesInput>, MatterUncheckedUpdateWithoutChargesInput>
+  }
+
+  export type MatterCreateNestedOneWithoutParticipantsInput = {
+    create?: XOR<MatterCreateWithoutParticipantsInput, MatterUncheckedCreateWithoutParticipantsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutParticipantsInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type ClientRecordCreateNestedOneWithoutMatterParticipantsInput = {
+    create?: XOR<ClientRecordCreateWithoutMatterParticipantsInput, ClientRecordUncheckedCreateWithoutMatterParticipantsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutMatterParticipantsInput
+    connect?: ClientRecordWhereUniqueInput
+  }
+
+  export type EmployerOrganizationCreateNestedOneWithoutMatterParticipantsInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedCreateWithoutMatterParticipantsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutMatterParticipantsInput
+    connect?: EmployerOrganizationWhereUniqueInput
+  }
+
+  export type EnumMatterParticipantRoleFieldUpdateOperationsInput = {
+    set?: $Enums.MatterParticipantRole
+  }
+
+  export type MatterUpdateOneRequiredWithoutParticipantsNestedInput = {
+    create?: XOR<MatterCreateWithoutParticipantsInput, MatterUncheckedCreateWithoutParticipantsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutParticipantsInput
+    upsert?: MatterUpsertWithoutParticipantsInput
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutParticipantsInput, MatterUpdateWithoutParticipantsInput>, MatterUncheckedUpdateWithoutParticipantsInput>
+  }
+
+  export type ClientRecordUpdateOneWithoutMatterParticipantsNestedInput = {
+    create?: XOR<ClientRecordCreateWithoutMatterParticipantsInput, ClientRecordUncheckedCreateWithoutMatterParticipantsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutMatterParticipantsInput
+    upsert?: ClientRecordUpsertWithoutMatterParticipantsInput
+    disconnect?: ClientRecordWhereInput | boolean
+    delete?: ClientRecordWhereInput | boolean
+    connect?: ClientRecordWhereUniqueInput
+    update?: XOR<XOR<ClientRecordUpdateToOneWithWhereWithoutMatterParticipantsInput, ClientRecordUpdateWithoutMatterParticipantsInput>, ClientRecordUncheckedUpdateWithoutMatterParticipantsInput>
+  }
+
+  export type EmployerOrganizationUpdateOneWithoutMatterParticipantsNestedInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedCreateWithoutMatterParticipantsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutMatterParticipantsInput
+    upsert?: EmployerOrganizationUpsertWithoutMatterParticipantsInput
+    disconnect?: EmployerOrganizationWhereInput | boolean
+    delete?: EmployerOrganizationWhereInput | boolean
+    connect?: EmployerOrganizationWhereUniqueInput
+    update?: XOR<XOR<EmployerOrganizationUpdateToOneWithWhereWithoutMatterParticipantsInput, EmployerOrganizationUpdateWithoutMatterParticipantsInput>, EmployerOrganizationUncheckedUpdateWithoutMatterParticipantsInput>
+  }
+
+  export type MatterCreateNestedOneWithoutTimeSessionsInput = {
+    create?: XOR<MatterCreateWithoutTimeSessionsInput, MatterUncheckedCreateWithoutTimeSessionsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutTimeSessionsInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMatterTimeSessionsInput = {
+    create?: XOR<UserCreateWithoutMatterTimeSessionsInput, UserUncheckedCreateWithoutMatterTimeSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatterTimeSessionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MatterEventCreateNestedOneWithoutTimeSessionInput = {
+    create?: XOR<MatterEventCreateWithoutTimeSessionInput, MatterEventUncheckedCreateWithoutTimeSessionInput>
+    connectOrCreate?: MatterEventCreateOrConnectWithoutTimeSessionInput
+    connect?: MatterEventWhereUniqueInput
+  }
+
+  export type EnumMatterTimeSessionKindFieldUpdateOperationsInput = {
+    set?: $Enums.MatterTimeSessionKind
+  }
+
+  export type MatterUpdateOneRequiredWithoutTimeSessionsNestedInput = {
+    create?: XOR<MatterCreateWithoutTimeSessionsInput, MatterUncheckedCreateWithoutTimeSessionsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutTimeSessionsInput
+    upsert?: MatterUpsertWithoutTimeSessionsInput
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutTimeSessionsInput, MatterUpdateWithoutTimeSessionsInput>, MatterUncheckedUpdateWithoutTimeSessionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutMatterTimeSessionsNestedInput = {
+    create?: XOR<UserCreateWithoutMatterTimeSessionsInput, UserUncheckedCreateWithoutMatterTimeSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMatterTimeSessionsInput
+    upsert?: UserUpsertWithoutMatterTimeSessionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMatterTimeSessionsInput, UserUpdateWithoutMatterTimeSessionsInput>, UserUncheckedUpdateWithoutMatterTimeSessionsInput>
+  }
+
+  export type MatterEventUpdateOneWithoutTimeSessionNestedInput = {
+    create?: XOR<MatterEventCreateWithoutTimeSessionInput, MatterEventUncheckedCreateWithoutTimeSessionInput>
+    connectOrCreate?: MatterEventCreateOrConnectWithoutTimeSessionInput
+    upsert?: MatterEventUpsertWithoutTimeSessionInput
+    disconnect?: MatterEventWhereInput | boolean
+    delete?: MatterEventWhereInput | boolean
+    connect?: MatterEventWhereUniqueInput
+    update?: XOR<XOR<MatterEventUpdateToOneWithWhereWithoutTimeSessionInput, MatterEventUpdateWithoutTimeSessionInput>, MatterEventUncheckedUpdateWithoutTimeSessionInput>
   }
 
   export type MatterCreateNestedOneWithoutCommisPresencesInput = {
@@ -71099,6 +77071,13 @@ export namespace Prisma {
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
   }
 
+  export type MatterParticipantCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput> | MatterParticipantCreateWithoutOrganizationInput[] | MatterParticipantUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutOrganizationInput | MatterParticipantCreateOrConnectWithoutOrganizationInput[]
+    createMany?: MatterParticipantCreateManyOrganizationInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+  }
+
   export type EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput = {
     create?: XOR<EmploymentContractCreateWithoutEmployerOrganizationInput, EmploymentContractUncheckedCreateWithoutEmployerOrganizationInput> | EmploymentContractCreateWithoutEmployerOrganizationInput[] | EmploymentContractUncheckedCreateWithoutEmployerOrganizationInput[]
     connectOrCreate?: EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput | EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput[]
@@ -71181,6 +77160,13 @@ export namespace Prisma {
     connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutPayerOrgInput | InterOrgAgreementCreateOrConnectWithoutPayerOrgInput[]
     createMany?: InterOrgAgreementCreateManyPayerOrgInputEnvelope
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+  }
+
+  export type MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput> | MatterParticipantCreateWithoutOrganizationInput[] | MatterParticipantUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutOrganizationInput | MatterParticipantCreateOrConnectWithoutOrganizationInput[]
+    createMany?: MatterParticipantCreateManyOrganizationInputEnvelope
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
   }
 
   export type EnumEmployerLegalFormFieldUpdateOperationsInput = {
@@ -71391,6 +77377,20 @@ export namespace Prisma {
     deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
   }
 
+  export type MatterParticipantUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput> | MatterParticipantCreateWithoutOrganizationInput[] | MatterParticipantUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutOrganizationInput | MatterParticipantCreateOrConnectWithoutOrganizationInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutOrganizationInput | MatterParticipantUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: MatterParticipantCreateManyOrganizationInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput | MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutOrganizationInput | MatterParticipantUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
   export type EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput = {
     create?: XOR<EmploymentContractCreateWithoutEmployerOrganizationInput, EmploymentContractUncheckedCreateWithoutEmployerOrganizationInput> | EmploymentContractCreateWithoutEmployerOrganizationInput[] | EmploymentContractUncheckedCreateWithoutEmployerOrganizationInput[]
     connectOrCreate?: EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput | EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput[]
@@ -71557,6 +77557,20 @@ export namespace Prisma {
     update?: InterOrgAgreementUpdateWithWhereUniqueWithoutPayerOrgInput | InterOrgAgreementUpdateWithWhereUniqueWithoutPayerOrgInput[]
     updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutPayerOrgInput | InterOrgAgreementUpdateManyWithWhereWithoutPayerOrgInput[]
     deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput> | MatterParticipantCreateWithoutOrganizationInput[] | MatterParticipantUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: MatterParticipantCreateOrConnectWithoutOrganizationInput | MatterParticipantCreateOrConnectWithoutOrganizationInput[]
+    upsert?: MatterParticipantUpsertWithWhereUniqueWithoutOrganizationInput | MatterParticipantUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: MatterParticipantCreateManyOrganizationInputEnvelope
+    set?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    disconnect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    delete?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+    update?: MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput | MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: MatterParticipantUpdateManyWithWhereWithoutOrganizationInput | MatterParticipantUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
   }
 
   export type MatterCreateNestedOneWithoutClientEngagementsInput = {
@@ -71775,14 +77789,6 @@ export namespace Prisma {
 
   export type EnumEmployerKindFieldUpdateOperationsInput = {
     set?: $Enums.EmployerKind
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput = {
@@ -72129,6 +78135,12 @@ export namespace Prisma {
     connect?: EmployerOrganizationWhereUniqueInput
   }
 
+  export type MatterCreateNestedOneWithoutInterOrgAgreementsInput = {
+    create?: XOR<MatterCreateWithoutInterOrgAgreementsInput, MatterUncheckedCreateWithoutInterOrgAgreementsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutInterOrgAgreementsInput
+    connect?: MatterWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput = {
     create?: XOR<UserCreateWithoutInterOrgAgreementsCreatedInput, UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput>
     connectOrCreate?: UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput
@@ -72199,6 +78211,16 @@ export namespace Prisma {
     upsert?: EmployerOrganizationUpsertWithoutAgreementsAsPayerInput
     connect?: EmployerOrganizationWhereUniqueInput
     update?: XOR<XOR<EmployerOrganizationUpdateToOneWithWhereWithoutAgreementsAsPayerInput, EmployerOrganizationUpdateWithoutAgreementsAsPayerInput>, EmployerOrganizationUncheckedUpdateWithoutAgreementsAsPayerInput>
+  }
+
+  export type MatterUpdateOneWithoutInterOrgAgreementsNestedInput = {
+    create?: XOR<MatterCreateWithoutInterOrgAgreementsInput, MatterUncheckedCreateWithoutInterOrgAgreementsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutInterOrgAgreementsInput
+    upsert?: MatterUpsertWithoutInterOrgAgreementsInput
+    disconnect?: MatterWhereInput | boolean
+    delete?: MatterWhereInput | boolean
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutInterOrgAgreementsInput, MatterUpdateWithoutInterOrgAgreementsInput>, MatterUncheckedUpdateWithoutInterOrgAgreementsInput>
   }
 
   export type UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput = {
@@ -73069,6 +79091,101 @@ export namespace Prisma {
     _max?: NestedEnumMatterEventTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeProsecutionStatus | EnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel> | $Enums.MatterChargeProsecutionStatus
+  }
+
+  export type NestedEnumMatterChargeStrategyFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeStrategy | EnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeStrategyFilter<$PrismaModel> | $Enums.MatterChargeStrategy
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumMatterChargeProsecutionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeProsecutionStatus | EnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeProsecutionStatus[] | ListEnumMatterChargeProsecutionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeProsecutionStatusWithAggregatesFilter<$PrismaModel> | $Enums.MatterChargeProsecutionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel>
+    _max?: NestedEnumMatterChargeProsecutionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMatterChargeStrategyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterChargeStrategy | EnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterChargeStrategy[] | ListEnumMatterChargeStrategyFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterChargeStrategyWithAggregatesFilter<$PrismaModel> | $Enums.MatterChargeStrategy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterChargeStrategyFilter<$PrismaModel>
+    _max?: NestedEnumMatterChargeStrategyFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMatterParticipantRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterParticipantRole | EnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterParticipantRoleFilter<$PrismaModel> | $Enums.MatterParticipantRole
+  }
+
+  export type NestedEnumMatterParticipantRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterParticipantRole | EnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterParticipantRole[] | ListEnumMatterParticipantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterParticipantRoleWithAggregatesFilter<$PrismaModel> | $Enums.MatterParticipantRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterParticipantRoleFilter<$PrismaModel>
+    _max?: NestedEnumMatterParticipantRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMatterTimeSessionKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterTimeSessionKind | EnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel> | $Enums.MatterTimeSessionKind
+  }
+
+  export type NestedEnumMatterTimeSessionKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MatterTimeSessionKind | EnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MatterTimeSessionKind[] | ListEnumMatterTimeSessionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumMatterTimeSessionKindWithAggregatesFilter<$PrismaModel> | $Enums.MatterTimeSessionKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel>
+    _max?: NestedEnumMatterTimeSessionKindFilter<$PrismaModel>
+  }
+
   export type NestedEnumCommisActBillingStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CommisActBillingStatus | EnumCommisActBillingStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CommisActBillingStatus[] | ListEnumCommisActBillingStatusFieldRefInput<$PrismaModel>
@@ -73101,17 +79218,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPoliceReportEvidenceSideFilter<$PrismaModel>
     _max?: NestedEnumPoliceReportEvidenceSideFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -73288,22 +79394,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEmployerKindFilter<$PrismaModel>
     _max?: NestedEnumEmployerKindFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumContractSheetRasterStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -73670,6 +79760,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientInput = {
@@ -73703,6 +79797,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientInput = {
@@ -73730,6 +79828,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutLinkedUserInput = {
@@ -73747,6 +79846,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutLinkedUserInput = {
@@ -73774,6 +79874,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCreatedByInput = {
@@ -73791,6 +79892,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCreatedByInput = {
@@ -73862,6 +79964,7 @@ export namespace Prisma {
     label: string
     description?: string | null
     matter: MatterCreateNestedOneWithoutEventsInput
+    timeSession?: MatterTimeSessionCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventUncheckedCreateWithoutCreatedByInput = {
@@ -73871,6 +79974,7 @@ export namespace Prisma {
     eventType?: $Enums.MatterEventType
     label: string
     description?: string | null
+    timeSession?: MatterTimeSessionUncheckedCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventCreateOrConnectWithoutCreatedByInput = {
@@ -73980,6 +80084,44 @@ export namespace Prisma {
 
   export type CommisPresenceCreateManyCreatedByInputEnvelope = {
     data: CommisPresenceCreateManyCreatedByInput | CommisPresenceCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatterTimeSessionCreateWithoutUserInput = {
+    id?: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutTimeSessionsInput
+    matterEvent?: MatterEventCreateNestedOneWithoutTimeSessionInput
+  }
+
+  export type MatterTimeSessionUncheckedCreateWithoutUserInput = {
+    id?: string
+    matterId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionCreateOrConnectWithoutUserInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    create: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type MatterTimeSessionCreateManyUserInputEnvelope = {
+    data: MatterTimeSessionCreateManyUserInput | MatterTimeSessionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -74191,6 +80333,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutOwnerUserInput = {
@@ -74223,6 +80366,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutOwnerUserInput = {
@@ -74265,6 +80409,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutCreatedByInput = {
@@ -74297,6 +80442,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutCreatedByInput = {
@@ -74960,6 +81106,7 @@ export namespace Prisma {
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -74974,6 +81121,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -75046,6 +81194,7 @@ export namespace Prisma {
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -75060,6 +81209,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -75132,6 +81282,7 @@ export namespace Prisma {
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -75146,6 +81297,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -75659,6 +81811,40 @@ export namespace Prisma {
   export type CommisPresenceUpdateManyWithWhereWithoutCreatedByInput = {
     where: CommisPresenceScalarWhereInput
     data: XOR<CommisPresenceUpdateManyMutationInput, CommisPresenceUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type MatterTimeSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    update: XOR<MatterTimeSessionUpdateWithoutUserInput, MatterTimeSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<MatterTimeSessionCreateWithoutUserInput, MatterTimeSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type MatterTimeSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    data: XOR<MatterTimeSessionUpdateWithoutUserInput, MatterTimeSessionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MatterTimeSessionUpdateManyWithWhereWithoutUserInput = {
+    where: MatterTimeSessionScalarWhereInput
+    data: XOR<MatterTimeSessionUpdateManyMutationInput, MatterTimeSessionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type MatterTimeSessionScalarWhereInput = {
+    AND?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
+    OR?: MatterTimeSessionScalarWhereInput[]
+    NOT?: MatterTimeSessionScalarWhereInput | MatterTimeSessionScalarWhereInput[]
+    id?: StringFilter<"MatterTimeSession"> | string
+    matterId?: StringFilter<"MatterTimeSession"> | string
+    userId?: StringFilter<"MatterTimeSession"> | string
+    kind?: EnumMatterTimeSessionKindFilter<"MatterTimeSession"> | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    endedAt?: DateTimeNullableFilter<"MatterTimeSession"> | Date | string | null
+    durationSeconds?: IntNullableFilter<"MatterTimeSession"> | number | null
+    nightEmergency?: BoolFilter<"MatterTimeSession"> | boolean
+    summary?: StringNullableFilter<"MatterTimeSession"> | string | null
+    matterEventId?: StringNullableFilter<"MatterTimeSession"> | string | null
+    createdAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterTimeSession"> | Date | string
   }
 
   export type MatterUserFavoriteUpsertWithWhereUniqueWithoutUserInput = {
@@ -76298,6 +82484,7 @@ export namespace Prisma {
     authorOrgId?: StringFilter<"InterOrgAgreement"> | string
     counterpartyOrgId?: StringFilter<"InterOrgAgreement"> | string
     payerOrgId?: StringFilter<"InterOrgAgreement"> | string
+    matterId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sectorId?: StringFilter<"InterOrgAgreement"> | string
     paramsJson?: JsonFilter<"InterOrgAgreement">
     selectedOfferingsJson?: JsonFilter<"InterOrgAgreement">
@@ -76507,6 +82694,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -76564,6 +82752,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -76637,6 +82826,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -76694,6 +82884,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -76751,6 +82942,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -76808,6 +83000,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -76881,6 +83074,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -76938,6 +83132,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -76995,6 +83190,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -77052,6 +83248,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -77125,6 +83322,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -77182,6 +83380,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -77287,6 +83486,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -77344,6 +83544,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -77406,6 +83607,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -77463,6 +83665,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -77530,6 +83733,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientRecordInput = {
@@ -77563,6 +83770,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientRecordInput = {
@@ -77605,6 +83816,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutClientRecordInput = {
@@ -77637,6 +83849,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutClientRecordInput = {
@@ -77787,6 +84000,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MatterParticipantCreateWithoutClientRecordInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutParticipantsInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMatterParticipantsInput
+  }
+
+  export type MatterParticipantUncheckedCreateWithoutClientRecordInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantCreateOrConnectWithoutClientRecordInput = {
+    where: MatterParticipantWhereUniqueInput
+    create: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type MatterParticipantCreateManyClientRecordInputEnvelope = {
+    data: MatterParticipantCreateManyClientRecordInput | MatterParticipantCreateManyClientRecordInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutClientRecordsLinkedInput = {
     update: XOR<UserUpdateWithoutClientRecordsLinkedInput, UserUncheckedUpdateWithoutClientRecordsLinkedInput>
     create: XOR<UserCreateWithoutClientRecordsLinkedInput, UserUncheckedCreateWithoutClientRecordsLinkedInput>
@@ -77824,6 +84071,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -77881,6 +84129,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -77949,6 +84198,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -78006,6 +84256,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -78117,6 +84368,38 @@ export namespace Prisma {
     data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutClientRecordInput>
   }
 
+  export type MatterParticipantUpsertWithWhereUniqueWithoutClientRecordInput = {
+    where: MatterParticipantWhereUniqueInput
+    update: XOR<MatterParticipantUpdateWithoutClientRecordInput, MatterParticipantUncheckedUpdateWithoutClientRecordInput>
+    create: XOR<MatterParticipantCreateWithoutClientRecordInput, MatterParticipantUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput = {
+    where: MatterParticipantWhereUniqueInput
+    data: XOR<MatterParticipantUpdateWithoutClientRecordInput, MatterParticipantUncheckedUpdateWithoutClientRecordInput>
+  }
+
+  export type MatterParticipantUpdateManyWithWhereWithoutClientRecordInput = {
+    where: MatterParticipantScalarWhereInput
+    data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyWithoutClientRecordInput>
+  }
+
+  export type MatterParticipantScalarWhereInput = {
+    AND?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+    OR?: MatterParticipantScalarWhereInput[]
+    NOT?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+    id?: StringFilter<"MatterParticipant"> | string
+    matterId?: StringFilter<"MatterParticipant"> | string
+    role?: EnumMatterParticipantRoleFilter<"MatterParticipant"> | $Enums.MatterParticipantRole
+    clientRecordId?: StringNullableFilter<"MatterParticipant"> | string | null
+    organizationId?: StringNullableFilter<"MatterParticipant"> | string | null
+    displayName?: StringFilter<"MatterParticipant"> | string
+    notes?: StringNullableFilter<"MatterParticipant"> | string | null
+    sortOrder?: IntFilter<"MatterParticipant"> | number
+    createdAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterParticipant"> | Date | string
+  }
+
   export type ClientRecordCreateWithoutMattersInput = {
     id?: string
     displayName: string
@@ -78132,6 +84415,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMattersInput = {
@@ -78149,6 +84433,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMattersInput = {
@@ -78182,6 +84467,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -78239,6 +84525,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -78305,6 +84592,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutMattersInput = {
@@ -78337,6 +84625,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutMattersInput = {
@@ -78351,6 +84640,7 @@ export namespace Prisma {
     label: string
     description?: string | null
     createdBy?: UserCreateNestedOneWithoutMatterEventsInput
+    timeSession?: MatterTimeSessionCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventUncheckedCreateWithoutMatterInput = {
@@ -78360,6 +84650,7 @@ export namespace Prisma {
     label: string
     description?: string | null
     createdById?: string | null
+    timeSession?: MatterTimeSessionUncheckedCreateNestedOneWithoutMatterEventInput
   }
 
   export type MatterEventCreateOrConnectWithoutMatterInput = {
@@ -78728,6 +85019,222 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MatterChargeCreateWithoutMatterInput = {
+    id?: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterChargeUncheckedCreateWithoutMatterInput = {
+    id?: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterChargeCreateOrConnectWithoutMatterInput = {
+    where: MatterChargeWhereUniqueInput
+    create: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterChargeCreateManyMatterInputEnvelope = {
+    data: MatterChargeCreateManyMatterInput | MatterChargeCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatterParticipantCreateWithoutMatterInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMatterParticipantsInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMatterParticipantsInput
+  }
+
+  export type MatterParticipantUncheckedCreateWithoutMatterInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantCreateOrConnectWithoutMatterInput = {
+    where: MatterParticipantWhereUniqueInput
+    create: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterParticipantCreateManyMatterInputEnvelope = {
+    data: MatterParticipantCreateManyMatterInput | MatterParticipantCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatterTimeSessionCreateWithoutMatterInput = {
+    id?: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMatterTimeSessionsInput
+    matterEvent?: MatterEventCreateNestedOneWithoutTimeSessionInput
+  }
+
+  export type MatterTimeSessionUncheckedCreateWithoutMatterInput = {
+    id?: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionCreateOrConnectWithoutMatterInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    create: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterTimeSessionCreateManyMatterInputEnvelope = {
+    data: MatterTimeSessionCreateManyMatterInput | MatterTimeSessionCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InterOrgAgreementCreateWithoutMatterInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    sentAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
+    counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
+    payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
+    updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementUncheckedCreateWithoutMatterInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    authorOrgId: string
+    counterpartyOrgId: string
+    payerOrgId: string
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    sentAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    cabinetDecidedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementCreateOrConnectWithoutMatterInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    create: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput>
+  }
+
+  export type InterOrgAgreementCreateManyMatterInputEnvelope = {
+    data: InterOrgAgreementCreateManyMatterInput | InterOrgAgreementCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClientRecordUpsertWithoutMattersInput = {
     update: XOR<ClientRecordUpdateWithoutMattersInput, ClientRecordUncheckedUpdateWithoutMattersInput>
     create: XOR<ClientRecordCreateWithoutMattersInput, ClientRecordUncheckedCreateWithoutMattersInput>
@@ -78754,6 +85261,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMattersInput = {
@@ -78771,6 +85279,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type UserUpsertWithoutMattersAsClientInput = {
@@ -78810,6 +85319,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -78867,6 +85377,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -78939,6 +85450,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutMattersInput = {
@@ -78971,6 +85483,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type MatterEventUpsertWithWhereUniqueWithoutMatterInput = {
@@ -79149,6 +85662,97 @@ export namespace Prisma {
     data: XOR<PortalInviteUpdateManyMutationInput, PortalInviteUncheckedUpdateManyWithoutMatterInput>
   }
 
+  export type MatterChargeUpsertWithWhereUniqueWithoutMatterInput = {
+    where: MatterChargeWhereUniqueInput
+    update: XOR<MatterChargeUpdateWithoutMatterInput, MatterChargeUncheckedUpdateWithoutMatterInput>
+    create: XOR<MatterChargeCreateWithoutMatterInput, MatterChargeUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterChargeUpdateWithWhereUniqueWithoutMatterInput = {
+    where: MatterChargeWhereUniqueInput
+    data: XOR<MatterChargeUpdateWithoutMatterInput, MatterChargeUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type MatterChargeUpdateManyWithWhereWithoutMatterInput = {
+    where: MatterChargeScalarWhereInput
+    data: XOR<MatterChargeUpdateManyMutationInput, MatterChargeUncheckedUpdateManyWithoutMatterInput>
+  }
+
+  export type MatterChargeScalarWhereInput = {
+    AND?: MatterChargeScalarWhereInput | MatterChargeScalarWhereInput[]
+    OR?: MatterChargeScalarWhereInput[]
+    NOT?: MatterChargeScalarWhereInput | MatterChargeScalarWhereInput[]
+    id?: StringFilter<"MatterCharge"> | string
+    matterId?: StringFilter<"MatterCharge"> | string
+    sortOrder?: IntFilter<"MatterCharge"> | number
+    corpusKey?: StringFilter<"MatterCharge"> | string
+    infractionId?: StringFilter<"MatterCharge"> | string
+    infractionCode?: StringNullableFilter<"MatterCharge"> | string | null
+    label?: StringFilter<"MatterCharge"> | string
+    category?: StringNullableFilter<"MatterCharge"> | string | null
+    baseFine?: IntNullableFilter<"MatterCharge"> | number | null
+    baseJailMinutes?: IntNullableFilter<"MatterCharge"> | number | null
+    qty?: IntFilter<"MatterCharge"> | number
+    arrested?: BoolFilter<"MatterCharge"> | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFilter<"MatterCharge"> | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFilter<"MatterCharge"> | $Enums.MatterChargeStrategy
+    retained?: BoolFilter<"MatterCharge"> | boolean
+    pleaNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    trialNotes?: StringNullableFilter<"MatterCharge"> | string | null
+    attachmentIds?: StringNullableListFilter<"MatterCharge">
+    sourceReportAnalysisId?: StringNullableFilter<"MatterCharge"> | string | null
+    createdAt?: DateTimeFilter<"MatterCharge"> | Date | string
+    updatedAt?: DateTimeFilter<"MatterCharge"> | Date | string
+  }
+
+  export type MatterParticipantUpsertWithWhereUniqueWithoutMatterInput = {
+    where: MatterParticipantWhereUniqueInput
+    update: XOR<MatterParticipantUpdateWithoutMatterInput, MatterParticipantUncheckedUpdateWithoutMatterInput>
+    create: XOR<MatterParticipantCreateWithoutMatterInput, MatterParticipantUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterParticipantUpdateWithWhereUniqueWithoutMatterInput = {
+    where: MatterParticipantWhereUniqueInput
+    data: XOR<MatterParticipantUpdateWithoutMatterInput, MatterParticipantUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type MatterParticipantUpdateManyWithWhereWithoutMatterInput = {
+    where: MatterParticipantScalarWhereInput
+    data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyWithoutMatterInput>
+  }
+
+  export type MatterTimeSessionUpsertWithWhereUniqueWithoutMatterInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    update: XOR<MatterTimeSessionUpdateWithoutMatterInput, MatterTimeSessionUncheckedUpdateWithoutMatterInput>
+    create: XOR<MatterTimeSessionCreateWithoutMatterInput, MatterTimeSessionUncheckedCreateWithoutMatterInput>
+  }
+
+  export type MatterTimeSessionUpdateWithWhereUniqueWithoutMatterInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    data: XOR<MatterTimeSessionUpdateWithoutMatterInput, MatterTimeSessionUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type MatterTimeSessionUpdateManyWithWhereWithoutMatterInput = {
+    where: MatterTimeSessionScalarWhereInput
+    data: XOR<MatterTimeSessionUpdateManyMutationInput, MatterTimeSessionUncheckedUpdateManyWithoutMatterInput>
+  }
+
+  export type InterOrgAgreementUpsertWithWhereUniqueWithoutMatterInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    update: XOR<InterOrgAgreementUpdateWithoutMatterInput, InterOrgAgreementUncheckedUpdateWithoutMatterInput>
+    create: XOR<InterOrgAgreementCreateWithoutMatterInput, InterOrgAgreementUncheckedCreateWithoutMatterInput>
+  }
+
+  export type InterOrgAgreementUpdateWithWhereUniqueWithoutMatterInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    data: XOR<InterOrgAgreementUpdateWithoutMatterInput, InterOrgAgreementUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type InterOrgAgreementUpdateManyWithWhereWithoutMatterInput = {
+    where: InterOrgAgreementScalarWhereInput
+    data: XOR<InterOrgAgreementUpdateManyMutationInput, InterOrgAgreementUncheckedUpdateManyWithoutMatterInput>
+  }
+
   export type UserCreateWithoutMatterFavoritesInput = {
     id?: string
     loginUsername?: string | null
@@ -79176,6 +85780,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
@@ -79233,6 +85838,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
@@ -79299,6 +85905,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutFavoritesInput = {
@@ -79332,6 +85942,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutFavoritesInput = {
@@ -79377,6 +85991,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
@@ -79434,6 +86049,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -79506,6 +86122,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutFavoritesInput = {
@@ -79539,6 +86159,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateWithoutAssignmentsInput = {
@@ -79572,6 +86196,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAssignmentsInput = {
@@ -79605,6 +86233,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAssignmentsInput = {
@@ -79638,6 +86270,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -79695,6 +86328,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -79757,6 +86391,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -79814,6 +86449,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -79892,6 +86528,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAssignmentsInput = {
@@ -79925,6 +86565,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsInput = {
@@ -79964,6 +86608,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -80021,6 +86666,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -80089,6 +86735,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -80146,6 +86793,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -80208,6 +86856,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEventsInput = {
@@ -80241,6 +86893,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEventsInput = {
@@ -80274,6 +86930,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -80331,6 +86988,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -80365,6 +87023,39 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutMatterEventsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutMatterEventsInput, UserUncheckedCreateWithoutMatterEventsInput>
+  }
+
+  export type MatterTimeSessionCreateWithoutMatterEventInput = {
+    id?: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutTimeSessionsInput
+    user: UserCreateNestedOneWithoutMatterTimeSessionsInput
+  }
+
+  export type MatterTimeSessionUncheckedCreateWithoutMatterEventInput = {
+    id?: string
+    matterId: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionCreateOrConnectWithoutMatterEventInput = {
+    where: MatterTimeSessionWhereUniqueInput
+    create: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
   }
 
   export type MatterUpsertWithoutEventsInput = {
@@ -80409,6 +87100,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEventsInput = {
@@ -80442,6 +87137,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterEventsInput = {
@@ -80481,6 +87180,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -80538,6 +87238,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -80567,6 +87268,1077 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type MatterTimeSessionUpsertWithoutMatterEventInput = {
+    update: XOR<MatterTimeSessionUpdateWithoutMatterEventInput, MatterTimeSessionUncheckedUpdateWithoutMatterEventInput>
+    create: XOR<MatterTimeSessionCreateWithoutMatterEventInput, MatterTimeSessionUncheckedCreateWithoutMatterEventInput>
+    where?: MatterTimeSessionWhereInput
+  }
+
+  export type MatterTimeSessionUpdateToOneWithWhereWithoutMatterEventInput = {
+    where?: MatterTimeSessionWhereInput
+    data: XOR<MatterTimeSessionUpdateWithoutMatterEventInput, MatterTimeSessionUncheckedUpdateWithoutMatterEventInput>
+  }
+
+  export type MatterTimeSessionUpdateWithoutMatterEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutTimeSessionsNestedInput
+    user?: UserUpdateOneRequiredWithoutMatterTimeSessionsNestedInput
+  }
+
+  export type MatterTimeSessionUncheckedUpdateWithoutMatterEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterCreateWithoutChargesInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutChargesInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutChargesInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutChargesInput, MatterUncheckedCreateWithoutChargesInput>
+  }
+
+  export type MatterUpsertWithoutChargesInput = {
+    update: XOR<MatterUpdateWithoutChargesInput, MatterUncheckedUpdateWithoutChargesInput>
+    create: XOR<MatterCreateWithoutChargesInput, MatterUncheckedCreateWithoutChargesInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutChargesInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutChargesInput, MatterUncheckedUpdateWithoutChargesInput>
+  }
+
+  export type MatterUpdateWithoutChargesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutChargesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterCreateWithoutParticipantsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutParticipantsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutParticipantsInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutParticipantsInput, MatterUncheckedCreateWithoutParticipantsInput>
+  }
+
+  export type ClientRecordCreateWithoutMatterParticipantsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
+    createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
+    matters?: MatterCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordUncheckedCreateWithoutMatterParticipantsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    linkedUserId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordCreateOrConnectWithoutMatterParticipantsInput = {
+    where: ClientRecordWhereUniqueInput
+    create: XOR<ClientRecordCreateWithoutMatterParticipantsInput, ClientRecordUncheckedCreateWithoutMatterParticipantsInput>
+  }
+
+  export type EmployerOrganizationCreateWithoutMatterParticipantsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    patronAssignedAt?: Date | string | null
+    status?: $Enums.EmployerOrganizationStatus
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
+    contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+  }
+
+  export type EmployerOrganizationUncheckedCreateWithoutMatterParticipantsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    ownerUserId?: string | null
+    createdByUserId: string
+    patronAssignedAt?: Date | string | null
+    clientRecordId?: string | null
+    status?: $Enums.EmployerOrganizationStatus
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+  }
+
+  export type EmployerOrganizationCreateOrConnectWithoutMatterParticipantsInput = {
+    where: EmployerOrganizationWhereUniqueInput
+    create: XOR<EmployerOrganizationCreateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedCreateWithoutMatterParticipantsInput>
+  }
+
+  export type MatterUpsertWithoutParticipantsInput = {
+    update: XOR<MatterUpdateWithoutParticipantsInput, MatterUncheckedUpdateWithoutParticipantsInput>
+    create: XOR<MatterCreateWithoutParticipantsInput, MatterUncheckedCreateWithoutParticipantsInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutParticipantsInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutParticipantsInput, MatterUncheckedUpdateWithoutParticipantsInput>
+  }
+
+  export type MatterUpdateWithoutParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+  }
+
+  export type ClientRecordUpsertWithoutMatterParticipantsInput = {
+    update: XOR<ClientRecordUpdateWithoutMatterParticipantsInput, ClientRecordUncheckedUpdateWithoutMatterParticipantsInput>
+    create: XOR<ClientRecordCreateWithoutMatterParticipantsInput, ClientRecordUncheckedCreateWithoutMatterParticipantsInput>
+    where?: ClientRecordWhereInput
+  }
+
+  export type ClientRecordUpdateToOneWithWhereWithoutMatterParticipantsInput = {
+    where?: ClientRecordWhereInput
+    data: XOR<ClientRecordUpdateWithoutMatterParticipantsInput, ClientRecordUncheckedUpdateWithoutMatterParticipantsInput>
+  }
+
+  export type ClientRecordUpdateWithoutMatterParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
+    createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
+    matters?: MatterUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type ClientRecordUncheckedUpdateWithoutMatterParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type EmployerOrganizationUpsertWithoutMatterParticipantsInput = {
+    update: XOR<EmployerOrganizationUpdateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedUpdateWithoutMatterParticipantsInput>
+    create: XOR<EmployerOrganizationCreateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedCreateWithoutMatterParticipantsInput>
+    where?: EmployerOrganizationWhereInput
+  }
+
+  export type EmployerOrganizationUpdateToOneWithWhereWithoutMatterParticipantsInput = {
+    where?: EmployerOrganizationWhereInput
+    data: XOR<EmployerOrganizationUpdateWithoutMatterParticipantsInput, EmployerOrganizationUncheckedUpdateWithoutMatterParticipantsInput>
+  }
+
+  export type EmployerOrganizationUpdateWithoutMatterParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
+    contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+  }
+
+  export type EmployerOrganizationUncheckedUpdateWithoutMatterParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+  }
+
+  export type MatterCreateWithoutTimeSessionsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutTimeSessionsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutTimeSessionsInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutTimeSessionsInput, MatterUncheckedCreateWithoutTimeSessionsInput>
+  }
+
+  export type UserCreateWithoutMatterTimeSessionsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserUncheckedCreateWithoutMatterTimeSessionsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserCreateOrConnectWithoutMatterTimeSessionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMatterTimeSessionsInput, UserUncheckedCreateWithoutMatterTimeSessionsInput>
+  }
+
+  export type MatterEventCreateWithoutTimeSessionInput = {
+    id?: string
+    occurredAt: Date | string
+    eventType?: $Enums.MatterEventType
+    label: string
+    description?: string | null
+    matter: MatterCreateNestedOneWithoutEventsInput
+    createdBy?: UserCreateNestedOneWithoutMatterEventsInput
+  }
+
+  export type MatterEventUncheckedCreateWithoutTimeSessionInput = {
+    id?: string
+    matterId: string
+    occurredAt: Date | string
+    eventType?: $Enums.MatterEventType
+    label: string
+    description?: string | null
+    createdById?: string | null
+  }
+
+  export type MatterEventCreateOrConnectWithoutTimeSessionInput = {
+    where: MatterEventWhereUniqueInput
+    create: XOR<MatterEventCreateWithoutTimeSessionInput, MatterEventUncheckedCreateWithoutTimeSessionInput>
+  }
+
+  export type MatterUpsertWithoutTimeSessionsInput = {
+    update: XOR<MatterUpdateWithoutTimeSessionsInput, MatterUncheckedUpdateWithoutTimeSessionsInput>
+    create: XOR<MatterCreateWithoutTimeSessionsInput, MatterUncheckedCreateWithoutTimeSessionsInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutTimeSessionsInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutTimeSessionsInput, MatterUncheckedUpdateWithoutTimeSessionsInput>
+  }
+
+  export type MatterUpdateWithoutTimeSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutTimeSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+  }
+
+  export type UserUpsertWithoutMatterTimeSessionsInput = {
+    update: XOR<UserUpdateWithoutMatterTimeSessionsInput, UserUncheckedUpdateWithoutMatterTimeSessionsInput>
+    create: XOR<UserCreateWithoutMatterTimeSessionsInput, UserUncheckedCreateWithoutMatterTimeSessionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMatterTimeSessionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMatterTimeSessionsInput, UserUncheckedUpdateWithoutMatterTimeSessionsInput>
+  }
+
+  export type UserUpdateWithoutMatterTimeSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMatterTimeSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type MatterEventUpsertWithoutTimeSessionInput = {
+    update: XOR<MatterEventUpdateWithoutTimeSessionInput, MatterEventUncheckedUpdateWithoutTimeSessionInput>
+    create: XOR<MatterEventCreateWithoutTimeSessionInput, MatterEventUncheckedCreateWithoutTimeSessionInput>
+    where?: MatterEventWhereInput
+  }
+
+  export type MatterEventUpdateToOneWithWhereWithoutTimeSessionInput = {
+    where?: MatterEventWhereInput
+    data: XOR<MatterEventUpdateWithoutTimeSessionInput, MatterEventUncheckedUpdateWithoutTimeSessionInput>
+  }
+
+  export type MatterEventUpdateWithoutTimeSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    eventType?: EnumMatterEventTypeFieldUpdateOperationsInput | $Enums.MatterEventType
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    matter?: MatterUpdateOneRequiredWithoutEventsNestedInput
+    createdBy?: UserUpdateOneWithoutMatterEventsNestedInput
+  }
+
+  export type MatterEventUncheckedUpdateWithoutTimeSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    eventType?: EnumMatterEventTypeFieldUpdateOperationsInput | $Enums.MatterEventType
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type MatterCreateWithoutCommisPresencesInput = {
@@ -80600,6 +88372,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCommisPresencesInput = {
@@ -80633,6 +88409,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCommisPresencesInput = {
@@ -80761,6 +88541,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -80818,6 +88599,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -80880,6 +88662,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -80937,6 +88720,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -81015,6 +88799,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCommisPresencesInput = {
@@ -81048,6 +88836,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type CommisPresenceUpsertWithoutCoCounselPresencesInput = {
@@ -81154,6 +88946,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -81211,6 +89004,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -81279,6 +89073,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -81336,6 +89131,7 @@ export namespace Prisma {
     matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -81398,6 +89194,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPinsInput = {
@@ -81431,6 +89231,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPinsInput = {
@@ -81511,6 +89315,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPinsInput = {
@@ -81544,6 +89352,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type LegalArticleUpsertWithoutPinsInput = {
@@ -81614,6 +89426,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportsInput = {
@@ -81647,6 +89463,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportsInput = {
@@ -81681,6 +89501,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
@@ -81738,6 +89559,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
@@ -81872,6 +89694,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportsInput = {
@@ -81905,6 +89731,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutReportsInput = {
@@ -81945,6 +89775,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
@@ -82002,6 +89833,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -82143,6 +89975,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportAttachmentsInput = {
@@ -82176,6 +90012,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportAttachmentsInput = {
@@ -82210,6 +90050,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
@@ -82267,6 +90108,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
@@ -82383,6 +90225,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportAttachmentsInput = {
@@ -82416,6 +90262,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutPoliceReportAttachmentsCreatedInput = {
@@ -82456,6 +90306,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
@@ -82513,6 +90364,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -82758,6 +90610,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEvaluationsInput = {
@@ -82791,6 +90647,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEvaluationsInput = {
@@ -82825,6 +90685,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -82882,6 +90743,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -82959,6 +90821,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEvaluationsInput = {
@@ -82992,6 +90858,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutEvaluationsInput = {
@@ -83032,6 +90902,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -83089,6 +90960,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -83799,6 +91671,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -83856,6 +91729,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -84073,6 +91947,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -84130,6 +92005,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -84187,6 +92063,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -84244,6 +92121,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -84317,6 +92195,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -84374,6 +92253,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -84431,6 +92311,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -84488,6 +92369,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -84550,6 +92432,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -84607,6 +92490,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -84657,6 +92541,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutEmployerOrganizationsInput = {
@@ -84674,6 +92559,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutEmployerOrganizationsInput = {
@@ -84782,6 +92668,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutOrganizationInput = {
@@ -84815,6 +92705,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutOrganizationInput = {
@@ -85147,6 +93041,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
@@ -85161,6 +93056,7 @@ export namespace Prisma {
     title: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -85233,6 +93129,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
@@ -85247,6 +93144,7 @@ export namespace Prisma {
     title: string
     authorOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -85319,6 +93217,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
@@ -85333,6 +93232,7 @@ export namespace Prisma {
     title: string
     authorOrgId: string
     counterpartyOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -85370,6 +93270,40 @@ export namespace Prisma {
 
   export type InterOrgAgreementCreateManyPayerOrgInputEnvelope = {
     data: InterOrgAgreementCreateManyPayerOrgInput | InterOrgAgreementCreateManyPayerOrgInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatterParticipantCreateWithoutOrganizationInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter: MatterCreateNestedOneWithoutParticipantsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutMatterParticipantsInput
+  }
+
+  export type MatterParticipantUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantCreateOrConnectWithoutOrganizationInput = {
+    where: MatterParticipantWhereUniqueInput
+    create: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type MatterParticipantCreateManyOrganizationInputEnvelope = {
+    data: MatterParticipantCreateManyOrganizationInput | MatterParticipantCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -85411,6 +93345,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -85468,6 +93403,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -85536,6 +93472,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -85593,6 +93530,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -85649,6 +93587,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutEmployerOrganizationsInput = {
@@ -85666,6 +93605,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmploymentContractUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -85860,6 +93800,22 @@ export namespace Prisma {
     data: XOR<InterOrgAgreementUpdateManyMutationInput, InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgInput>
   }
 
+  export type MatterParticipantUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: MatterParticipantWhereUniqueInput
+    update: XOR<MatterParticipantUpdateWithoutOrganizationInput, MatterParticipantUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<MatterParticipantCreateWithoutOrganizationInput, MatterParticipantUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: MatterParticipantWhereUniqueInput
+    data: XOR<MatterParticipantUpdateWithoutOrganizationInput, MatterParticipantUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type MatterParticipantUpdateManyWithWhereWithoutOrganizationInput = {
+    where: MatterParticipantScalarWhereInput
+    data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
   export type MatterCreateWithoutClientEngagementsInput = {
     id?: string
     number: string
@@ -85891,6 +93847,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientEngagementsInput = {
@@ -85924,6 +93884,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientEngagementsInput = {
@@ -85961,6 +93925,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutClientEngagementsInput = {
@@ -85993,6 +93958,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutClientEngagementsInput = {
@@ -86027,6 +93993,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -86084,6 +94051,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -86146,6 +94114,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -86203,6 +94172,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -86312,6 +94282,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientEngagementsInput = {
@@ -86345,6 +94319,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutClientEngagementsInput = {
@@ -86388,6 +94366,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutClientEngagementsInput = {
@@ -86420,6 +94399,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsCreatedInput = {
@@ -86460,6 +94440,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -86517,6 +94498,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -86585,6 +94567,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -86642,6 +94625,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -86754,6 +94738,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -86811,6 +94796,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -86929,6 +94915,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -86986,6 +94973,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -87046,6 +95034,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutMembersInput = {
@@ -87078,6 +95067,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutMembersInput = {
@@ -87112,6 +95102,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -87169,6 +95160,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -87245,6 +95237,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutMembersInput = {
@@ -87277,6 +95270,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutOrganizationMembersInput = {
@@ -87317,6 +95311,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -87374,6 +95369,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -87434,6 +95430,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutContractsInput = {
@@ -87466,6 +95463,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutContractsInput = {
@@ -87500,6 +95498,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -87557,6 +95556,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -87619,6 +95619,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -87676,6 +95677,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -87887,6 +95889,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutContractsInput = {
@@ -87919,6 +95922,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsOwnedInput = {
@@ -87959,6 +95963,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -88016,6 +96021,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -88084,6 +96090,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -88141,6 +96148,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -88285,6 +96293,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -88342,6 +96351,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -88392,6 +96402,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutInboxThreadsInput = {
@@ -88409,6 +96420,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutInboxThreadsInput = {
@@ -88446,6 +96458,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutInboxThreadsInput = {
@@ -88478,6 +96491,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutInboxThreadsInput = {
@@ -88516,6 +96530,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInboxThreadsInput = {
@@ -88549,6 +96567,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInboxThreadsInput = {
@@ -88583,6 +96605,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -88640,6 +96663,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -88741,6 +96765,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -88798,6 +96823,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -88854,6 +96880,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutInboxThreadsInput = {
@@ -88871,6 +96898,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutInboxThreadsInput = {
@@ -88914,6 +96942,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutInboxThreadsInput = {
@@ -88946,6 +96975,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type MatterUpsertWithoutInboxThreadsInput = {
@@ -88990,6 +97020,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInboxThreadsInput = {
@@ -89023,6 +97057,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInboxThreadsAssignedInput = {
@@ -89063,6 +97101,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -89120,6 +97159,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -89234,6 +97274,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -89291,6 +97332,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -89437,6 +97479,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -89494,6 +97537,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -89634,6 +97678,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutServiceOfferingsInput = {
@@ -89666,6 +97711,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutServiceOfferingsInput = {
@@ -89700,6 +97746,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -89757,6 +97804,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -89833,6 +97881,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutServiceOfferingsInput = {
@@ -89865,6 +97914,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutOrgServiceOfferingsApprovedInput = {
@@ -89905,6 +97955,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -89962,6 +98013,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -90022,6 +98074,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutAgreementsAsAuthorInput = {
@@ -90054,6 +98107,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutAgreementsAsAuthorInput = {
@@ -90091,6 +98145,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutAgreementsAsCounterpartyInput = {
@@ -90123,6 +98178,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutAgreementsAsCounterpartyInput = {
@@ -90160,6 +98216,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutAgreementsAsPayerInput = {
@@ -90192,11 +98249,91 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutAgreementsAsPayerInput = {
     where: EmployerOrganizationWhereUniqueInput
     create: XOR<EmployerOrganizationCreateWithoutAgreementsAsPayerInput, EmployerOrganizationUncheckedCreateWithoutAgreementsAsPayerInput>
+  }
+
+  export type MatterCreateWithoutInterOrgAgreementsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutInterOrgAgreementsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutInterOrgAgreementsInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutInterOrgAgreementsInput, MatterUncheckedCreateWithoutInterOrgAgreementsInput>
   }
 
   export type UserCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -90226,6 +98363,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -90283,6 +98421,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -90345,6 +98484,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -90402,6 +98542,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -90464,6 +98605,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -90521,6 +98663,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -90645,6 +98788,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutAgreementsAsAuthorInput = {
@@ -90677,6 +98821,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAgreementsAsCounterpartyInput = {
@@ -90720,6 +98865,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutAgreementsAsCounterpartyInput = {
@@ -90752,6 +98898,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAgreementsAsPayerInput = {
@@ -90795,6 +98942,7 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutAgreementsAsPayerInput = {
@@ -90827,6 +98975,92 @@ export namespace Prisma {
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type MatterUpsertWithoutInterOrgAgreementsInput = {
+    update: XOR<MatterUpdateWithoutInterOrgAgreementsInput, MatterUncheckedUpdateWithoutInterOrgAgreementsInput>
+    create: XOR<MatterCreateWithoutInterOrgAgreementsInput, MatterUncheckedCreateWithoutInterOrgAgreementsInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutInterOrgAgreementsInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutInterOrgAgreementsInput, MatterUncheckedUpdateWithoutInterOrgAgreementsInput>
+  }
+
+  export type MatterUpdateWithoutInterOrgAgreementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutInterOrgAgreementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsCreatedInput = {
@@ -90867,6 +99101,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -90924,6 +99159,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -90992,6 +99228,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -91049,6 +99286,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -91117,6 +99355,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -91174,6 +99413,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -91250,6 +99490,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutPortalInvitesInput = {
@@ -91282,6 +99523,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutPortalInvitesInput = {
@@ -91322,6 +99564,7 @@ export namespace Prisma {
     authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
     counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
@@ -91336,6 +99579,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -91385,6 +99629,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutPortalInvitesInput = {
@@ -91402,6 +99647,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutPortalInvitesInput = {
@@ -91440,6 +99686,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPortalInvitesInput = {
@@ -91473,6 +99723,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPortalInvitesInput = {
@@ -91507,6 +99761,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -91564,6 +99819,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -91626,6 +99882,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -91683,6 +99940,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -91745,6 +100003,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -91802,6 +100061,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -91910,6 +100170,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutPortalInvitesInput = {
@@ -91942,6 +100203,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type InterOrgAgreementUpsertWithoutPortalInvitesInput = {
@@ -91988,6 +100250,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
@@ -92002,6 +100265,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -92057,6 +100321,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutPortalInvitesInput = {
@@ -92074,6 +100339,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutPortalInvitesInput = {
@@ -92118,6 +100384,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPortalInvitesInput = {
@@ -92151,6 +100421,10 @@ export namespace Prisma {
     commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesConsumedInput = {
@@ -92191,6 +100465,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -92248,6 +100523,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -92316,6 +100592,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -92373,6 +100650,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -92441,6 +100719,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -92498,6 +100777,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -92617,6 +100897,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -92649,6 +100930,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -92683,6 +100965,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -92740,6 +101023,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -92802,6 +101086,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -92859,6 +101144,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -92984,6 +101270,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -93016,6 +101303,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentRequestsInput = {
@@ -93056,6 +101344,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -93113,6 +101402,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -93181,6 +101471,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -93238,6 +101529,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -93295,6 +101587,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -93352,6 +101645,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -93402,6 +101696,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput = {
@@ -93419,6 +101714,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput = {
@@ -93456,6 +101752,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationUncheckedCreateWithoutAccountClaimRequestsInput = {
@@ -93488,6 +101785,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type EmployerOrganizationCreateOrConnectWithoutAccountClaimRequestsInput = {
@@ -93522,6 +101820,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -93579,6 +101878,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -93652,6 +101952,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -93709,6 +102010,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -93765,6 +102067,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput = {
@@ -93782,6 +102085,7 @@ export namespace Prisma {
     employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAccountClaimRequestsInput = {
@@ -93825,6 +102129,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutAccountClaimRequestsInput = {
@@ -93857,6 +102162,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutAccountClaimsReviewedInput = {
@@ -93897,6 +102203,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -93954,6 +102261,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -94191,6 +102499,7 @@ export namespace Prisma {
     matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
     reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
@@ -94248,6 +102557,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
     commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
     matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
     reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -94350,6 +102660,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
@@ -94407,6 +102718,7 @@ export namespace Prisma {
     matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
     commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
     commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
     matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
     reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
     policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -94561,6 +102873,20 @@ export namespace Prisma {
     pleaStatus?: $Enums.CommisActBillingStatus
     trialStatus?: $Enums.CommisActBillingStatus
     notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionCreateManyUserInput = {
+    id?: string
+    matterId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -94900,6 +103226,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -94937,6 +103264,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -94974,6 +103302,7 @@ export namespace Prisma {
     authorOrgId: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -95153,6 +103482,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientInput = {
@@ -95186,6 +103519,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientInput = {
@@ -95225,6 +103562,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutLinkedUserInput = {
@@ -95242,6 +103580,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutLinkedUserInput = {
@@ -95271,6 +103610,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -95288,6 +103628,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -95357,6 +103698,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     matter?: MatterUpdateOneRequiredWithoutEventsNestedInput
+    timeSession?: MatterTimeSessionUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventUncheckedUpdateWithoutCreatedByInput = {
@@ -95366,6 +103708,7 @@ export namespace Prisma {
     eventType?: EnumMatterEventTypeFieldUpdateOperationsInput | $Enums.MatterEventType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    timeSession?: MatterTimeSessionUncheckedUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventUncheckedUpdateManyWithoutCreatedByInput = {
@@ -95491,6 +103834,48 @@ export namespace Prisma {
     pleaStatus?: EnumCommisActBillingStatusFieldUpdateOperationsInput | $Enums.CommisActBillingStatus
     trialStatus?: EnumCommisActBillingStatusFieldUpdateOperationsInput | $Enums.CommisActBillingStatus
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutTimeSessionsNestedInput
+    matterEvent?: MatterEventUpdateOneWithoutTimeSessionNestedInput
+  }
+
+  export type MatterTimeSessionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -95700,6 +104085,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutOwnerUserInput = {
@@ -95732,6 +104118,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserInput = {
@@ -95784,6 +104171,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutCreatedByInput = {
@@ -95816,6 +104204,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateManyWithoutCreatedByInput = {
@@ -96578,6 +104967,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -96592,6 +104982,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -96630,6 +105021,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -96691,6 +105083,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -96705,6 +105098,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -96743,6 +105137,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -96804,6 +105199,7 @@ export namespace Prisma {
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -96818,6 +105214,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -96856,6 +105253,7 @@ export namespace Prisma {
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -97191,6 +105589,18 @@ export namespace Prisma {
     resolvedAt?: Date | string | null
   }
 
+  export type MatterParticipantCreateManyClientRecordInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type MatterUpdateWithoutClientRecordInput = {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
@@ -97222,6 +105632,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientRecordInput = {
@@ -97255,6 +105669,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientRecordInput = {
@@ -97309,6 +105727,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateWithoutClientRecordInput = {
@@ -97341,6 +105760,7 @@ export namespace Prisma {
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type EmployerOrganizationUncheckedUpdateManyWithoutClientRecordInput = {
@@ -97523,6 +105943,42 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type MatterParticipantUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutParticipantsNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMatterParticipantsNestedInput
+  }
+
+  export type MatterParticipantUncheckedUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterEventCreateManyMatterInput = {
     id?: string
     occurredAt: Date | string
@@ -97654,6 +106110,93 @@ export namespace Prisma {
     revokedAt?: Date | string | null
   }
 
+  export type MatterChargeCreateManyMatterInput = {
+    id?: string
+    sortOrder?: number
+    corpusKey: string
+    infractionId: string
+    infractionCode?: string | null
+    label: string
+    category?: string | null
+    baseFine?: number | null
+    baseJailMinutes?: number | null
+    qty?: number
+    arrested?: boolean
+    prosecutionStatus?: $Enums.MatterChargeProsecutionStatus
+    strategy?: $Enums.MatterChargeStrategy
+    retained?: boolean
+    pleaNotes?: string | null
+    trialNotes?: string | null
+    attachmentIds?: MatterChargeCreateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantCreateManyMatterInput = {
+    id?: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    organizationId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterTimeSessionCreateManyMatterInput = {
+    id?: string
+    userId: string
+    kind: $Enums.MatterTimeSessionKind
+    startedAt: Date | string
+    endedAt?: Date | string | null
+    durationSeconds?: number | null
+    nightEmergency?: boolean
+    summary?: string | null
+    matterEventId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterOrgAgreementCreateManyMatterInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    authorOrgId: string
+    counterpartyOrgId: string
+    payerOrgId: string
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    sentAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    cabinetDecidedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type MatterEventUpdateWithoutMatterInput = {
     id?: StringFieldUpdateOperationsInput | string
     occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -97661,6 +106204,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: UserUpdateOneWithoutMatterEventsNestedInput
+    timeSession?: MatterTimeSessionUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventUncheckedUpdateWithoutMatterInput = {
@@ -97670,6 +106214,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    timeSession?: MatterTimeSessionUncheckedUpdateOneWithoutMatterEventNestedInput
   }
 
   export type MatterEventUncheckedUpdateManyWithoutMatterInput = {
@@ -98057,6 +106602,269 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MatterChargeUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterChargeUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterChargeUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    infractionId?: StringFieldUpdateOperationsInput | string
+    infractionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    baseFine?: NullableIntFieldUpdateOperationsInput | number | null
+    baseJailMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    qty?: IntFieldUpdateOperationsInput | number
+    arrested?: BoolFieldUpdateOperationsInput | boolean
+    prosecutionStatus?: EnumMatterChargeProsecutionStatusFieldUpdateOperationsInput | $Enums.MatterChargeProsecutionStatus
+    strategy?: EnumMatterChargeStrategyFieldUpdateOperationsInput | $Enums.MatterChargeStrategy
+    retained?: BoolFieldUpdateOperationsInput | boolean
+    pleaNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    trialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentIds?: MatterChargeUpdateattachmentIdsInput | string[]
+    sourceReportAnalysisId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMatterParticipantsNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMatterParticipantsNestedInput
+  }
+
+  export type MatterParticipantUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMatterTimeSessionsNestedInput
+    matterEvent?: MatterEventUpdateOneWithoutTimeSessionNestedInput
+  }
+
+  export type MatterTimeSessionUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterTimeSessionUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumMatterTimeSessionKindFieldUpdateOperationsInput | $Enums.MatterTimeSessionKind
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    nightEmergency?: BoolFieldUpdateOperationsInput | boolean
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    matterEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterOrgAgreementUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
+    counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
+    payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
+    updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
+  }
+
+  export type InterOrgAgreementUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    authorOrgId?: StringFieldUpdateOperationsInput | string
+    counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    payerOrgId?: StringFieldUpdateOperationsInput | string
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
+  }
+
+  export type InterOrgAgreementUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    authorOrgId?: StringFieldUpdateOperationsInput | string
+    counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    payerOrgId?: StringFieldUpdateOperationsInput | string
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CommisPresenceCreateManyPrimaryPresenceInput = {
@@ -98636,6 +107444,7 @@ export namespace Prisma {
     title: string
     counterpartyOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -98673,6 +107482,7 @@ export namespace Prisma {
     title: string
     authorOrgId: string
     payerOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -98710,6 +107520,7 @@ export namespace Prisma {
     title: string
     authorOrgId: string
     counterpartyOrgId: string
+    matterId?: string | null
     sectorId: string
     paramsJson: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -98735,6 +107546,18 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatterParticipantCreateManyOrganizationInput = {
+    id?: string
+    matterId: string
+    role: $Enums.MatterParticipantRole
+    clientRecordId?: string | null
+    displayName: string
+    notes?: string | null
+    sortOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -98859,6 +107682,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutOrganizationInput = {
@@ -98892,6 +107719,10 @@ export namespace Prisma {
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutOrganizationInput = {
@@ -99272,6 +108103,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
@@ -99286,6 +108118,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99324,6 +108157,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99385,6 +108219,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
@@ -99399,6 +108234,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     authorOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99437,6 +108273,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     authorOrgId?: StringFieldUpdateOperationsInput | string
     payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99498,6 +108335,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
     counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
@@ -99512,6 +108350,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99550,6 +108389,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     authorOrgId?: StringFieldUpdateOperationsInput | string
     counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
     sectorId?: StringFieldUpdateOperationsInput | string
     paramsJson?: JsonNullValueInput | InputJsonValue
     selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
@@ -99575,6 +108415,42 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneRequiredWithoutParticipantsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutMatterParticipantsNestedInput
+  }
+
+  export type MatterParticipantUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatterParticipantUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matterId?: StringFieldUpdateOperationsInput | string
+    role?: EnumMatterParticipantRoleFieldUpdateOperationsInput | $Enums.MatterParticipantRole
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayName?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

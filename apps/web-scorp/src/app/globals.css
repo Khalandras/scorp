@@ -3551,3 +3551,15 @@ a.scorp-link:hover {
   color: var(--scorp-gold);
   background: color-mix(in srgb, var(--scorp-gold) 8%, transparent);
 }
+
+html.portal-field-mode .portal-shell-aside {
+  width: 3.5rem;
+}
+
+html.portal-field-mode .portal-side-nav-label {
+  display: none;
+}
+
+html.portal-field-mode .portal-nav-badge {
+  display: none;
+}

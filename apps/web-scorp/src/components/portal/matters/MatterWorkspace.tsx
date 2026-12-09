@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 export type MatterWorkspaceTab =
   | "overview"
   | "presences"
+  | "penal"
   | "legal"
   | "reports"
   | "sentence"
@@ -16,6 +17,7 @@ export type MatterWorkspaceTab =
 const TAB_LABELS: Record<MatterWorkspaceTab, string> = {
   overview: "Vue d’ensemble",
   presences: "Présences",
+  penal: "Qualification pénale",
   legal: "Juridique",
   reports: "PV & analyses",
   sentence: "Simulation pénale",
@@ -38,6 +40,7 @@ export function MatterWorkspace({
   banner,
   overview,
   presences,
+  penal,
   legal,
   reports,
   sentence,
@@ -51,6 +54,7 @@ export function MatterWorkspace({
   banner: ReactNode;
   overview: ReactNode;
   presences?: ReactNode;
+  penal?: ReactNode;
   legal: ReactNode;
   reports: ReactNode;
   sentence: ReactNode;
@@ -65,6 +69,7 @@ export function MatterWorkspace({
     ? [
         "overview",
         ...(showCommisPresencesTab ? (["presences"] as const) : []),
+        "penal",
         "legal",
         "reports",
         "sentence",
@@ -80,6 +85,7 @@ export function MatterWorkspace({
   const panels: Partial<Record<MatterWorkspaceTab, ReactNode>> = {
     overview,
     presences,
+    penal,
     legal,
     reports,
     sentence,
@@ -88,7 +94,7 @@ export function MatterWorkspace({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-5">
       <div className="portal-matter-banner-sticky z-20 pb-4">{banner}</div>
       <nav
         className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"

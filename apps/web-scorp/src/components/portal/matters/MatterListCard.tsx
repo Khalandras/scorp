@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import { MatterFavoriteToggle } from "@/components/portal/matters/MatterFavoriteToggle";
 import { AssignmentRole, MatterOrigin, type MatterStatus, type MatterType } from "@khalandras/db-scorp";
@@ -72,12 +73,14 @@ export function MatterListCard({
 
   return (
     <article className={cardClass}>
-      <Link
+      <PortalTransitionLink
         href={`/portal/matters/${matter.id}`}
         prefetch
         className="portal-card-hit scorp-focus-ring rounded-[inherit]"
         aria-label={`Ouvrir l'affaire ${matter.title}`}
-      />
+      >
+        <span className="sr-only">Ouvrir l&apos;affaire</span>
+      </PortalTransitionLink>
       <div className="pointer-events-none relative z-[1] flex min-h-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2 text-xs text-[var(--scorp-muted)]">
           <span title="Référence et date">

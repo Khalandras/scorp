@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HonorairesSectionRail } from "@/components/public/HonorairesSectionRail";
+import { HonorairesSimulator } from "@/components/public/HonorairesSimulator";
 import { RedactedText } from "@/components/public/RedactedText";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
@@ -36,7 +38,8 @@ export default function HonorairesPage() {
   const exempleForfait = forfaitExempleAmountPerWeek();
 
   return (
-    <div className="pb-16">
+    <div className="pb-12">
+      <HonorairesSectionRail />
       <PublicPageHeader
         kicker="Tarification"
         title="Honoraires indicatifs"
@@ -45,10 +48,13 @@ export default function HonorairesPage() {
         breadcrumb="honoraires"
       />
 
-      <div className="mx-auto mt-10 max-w-6xl px-4">
+      <div className="mx-auto mt-8 max-w-6xl px-4">
         <ScrollReveal>
           <MotionFormula />
         </ScrollReveal>
+        <div className="mt-6">
+          <HonorairesSimulator />
+        </div>
       </div>
 
       <SectionShell
@@ -63,7 +69,7 @@ export default function HonorairesPage() {
           {honorairesConseil.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel border border-[var(--scorp-border)] p-6"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[var(--scorp-border)] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
@@ -84,7 +90,7 @@ export default function HonorairesPage() {
           {honorairesForfaitsParticulier.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel border border-[var(--scorp-border)] p-6"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[var(--scorp-border)] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
@@ -106,7 +112,7 @@ export default function HonorairesPage() {
           {honorairesForfaitsEntreprise.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel border border-[color-mix(in_srgb,var(--scorp-gold)_20%,var(--scorp-border))] p-6"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[color-mix(in_srgb,var(--scorp-gold)_20%,var(--scorp-border))] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
@@ -128,7 +134,7 @@ export default function HonorairesPage() {
           {honorairesActesCabinet.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel border border-[color-mix(in_srgb,var(--scorp-gold)_25%,var(--scorp-border))] p-6"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[color-mix(in_srgb,var(--scorp-gold)_25%,var(--scorp-border))] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
@@ -183,11 +189,11 @@ export default function HonorairesPage() {
         <p className="mt-2 font-display text-xl text-[var(--scorp-gold)]">
           Socle {formatUsd(honorairesMissionPenaleLegacy.socle.amount)} + palier
         </p>
-        <div className="mt-8 grid gap-4">
+        <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {honorairesMissionPenaleLegacy.paliers.map((tier) => (
             <article
               key={tier.id}
-              className="scorp-marble-surface scorp-hud-panel flex flex-col gap-3 border border-[var(--scorp-border)] p-6 md:flex-row md:items-center md:justify-between"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive flex flex-col gap-3 border border-[var(--scorp-border)] p-5 md:flex-row md:items-center md:justify-between"
             >
               <div>
                 <p className="font-display text-lg text-white">{tier.label}</p>

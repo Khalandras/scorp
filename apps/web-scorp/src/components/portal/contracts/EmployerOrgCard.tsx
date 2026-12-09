@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { ContractsNewButton } from "@/components/portal/contracts/ContractsNewButton";
 
 function initialsFromName(name: string): string {
@@ -60,12 +61,14 @@ export function EmployerOrgCard({
 
   return (
     <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-3 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
-      <Link
+      <PortalTransitionLink
         href={dossierHref}
         prefetch
         className="portal-card-hit scorp-focus-ring rounded-[inherit]"
         aria-label={`Ouvrir le dossier ${displayName}`}
-      />
+      >
+        <span className="sr-only">Ouvrir le dossier</span>
+      </PortalTransitionLink>
       <span
         className="pointer-events-none absolute right-3 top-3 z-[2] text-sm text-[var(--scorp-muted)] transition-colors group-hover:text-[var(--scorp-gold)]"
         aria-hidden

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { useMemo, useState } from "react";
 import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
@@ -40,9 +40,12 @@ export function ClientsListWorkspace({ clients }: { clients: ClientListRow[] }) 
         ) : (
           filtered.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 p-4 hover:bg-white/[0.03]">
-              <Link href={`/portal/clients/${c.id}`} className="scorp-link font-medium text-[var(--scorp-gold)]">
+              <PortalTransitionLink
+                href={`/portal/clients/${c.id}`}
+                className="scorp-link font-medium text-[var(--scorp-gold)]"
+              >
                 {c.displayName}
-              </Link>
+              </PortalTransitionLink>
               <span className="text-xs text-[var(--scorp-muted)]">
                 {c.phone ? `${c.phone} · ` : ""}
                 {c.organizationName ?? "Sans structure"}

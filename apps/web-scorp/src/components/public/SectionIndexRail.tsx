@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import { vitrineHomeSections } from "@/lib/vitrine-sections";
 
-export function SectionIndexRail() {
-  const [active, setActive] = useState<string>(vitrineHomeSections[0]!.id);
+type Section = { id: string; label: string };
+
+export function SectionIndexRail({ sections }: { sections?: Section[] }) {
+  const list = sections ?? vitrineHomeSections;
+  const [active, setActive] = useState<string>(list[0]!.id);
 
   useEffect(() => {
-    const elements = vitrineHomeSections
+    const elements = list
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => Boolean(el));
     if (elements.length === 0) return;
@@ -24,7 +27,7 @@ export function SectionIndexRail() {
 
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [list]);
 
   return (
     <aside
@@ -32,7 +35,7 @@ export function SectionIndexRail() {
       aria-hidden
     >
       <ul className="space-y-3 text-right font-mono text-[10px] uppercase tracking-widest text-[var(--scorp-muted)]">
-        {vitrineHomeSections.map((s, i) => {
+        {list.map((s, i) => {
           const isActive = active === s.id;
           return (
             <li key={s.id} className="flex items-center justify-end gap-2">

@@ -5,6 +5,12 @@ import { MatterListCard } from "@/components/portal/matters/MatterListCard";
 import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
 import { readSearchParam, replaceSearchParams } from "@/lib/portal/replace-search-params";
+import { MattersKanban } from "@/components/portal/matters/MattersKanban";
+import {
+  MattersViewToggle,
+  readMattersViewMode,
+  type MattersViewMode,
+} from "@/components/portal/matters/MattersViewToggle";
 import {
   AssignmentRole,
   MatterOrigin,
@@ -73,6 +79,7 @@ export function MattersListWorkspace({
   const [q, setQ] = useState(() => readSearchParam("q") ?? "");
   const [tactical, setTactical] = useState<TacticalFilter>(() => parseTactical(readSearchParam("tactical")));
   const [sortQuick, setSortQuick] = useState<SortQuick>(() => parseSortQuick(readSearchParam("sortQuick")));
+  const [viewMode, setViewMode] = useState<MattersViewMode>(() => readMattersViewMode());
 
   const syncUrl = useCallback((nextQ: string, nextTactical: TacticalFilter, nextSort: SortQuick) => {
     replaceSearchParams((params) => {
@@ -187,9 +194,16 @@ export function MattersListWorkspace({
         >
           Plus récents
         </button>
+        {staffMode ? (
+          <span className="ml-auto">
+            <MattersViewToggle value={viewMode} onChange={setViewMode} />
+          </span>
+        ) : null}
       </div>
       {filtered.length === 0 ? (
         <p className="text-sm text-[var(--scorp-muted)]">Aucun dossier pour ces critères.</p>
+      ) : viewMode === "kanban" && staffMode ? (
+        <MattersKanban matters={filtered} staffMode={staffMode} />
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((m) => (

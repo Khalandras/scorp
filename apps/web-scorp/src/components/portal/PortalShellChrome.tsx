@@ -9,6 +9,7 @@ import {
   PortalCommandPalette,
   usePortalCommandPaletteHotkey,
 } from "@/components/portal/PortalCommandPalette";
+import { PortalMotionProvider } from "@/components/motion/PortalMotionPrimitives";
 
 export function PortalShellChrome({
   children,
@@ -28,15 +29,15 @@ export function PortalShellChrome({
   usePortalCommandPaletteHotkey(onPaletteOpen);
 
   return (
-    <>
+    <PortalMotionProvider>
       <PortalRouteProgressBar />
       <PortalBootSequence />
       <PortalCommandPalette open={paletteOpen} onClose={onPaletteClose} ledgerAccess={ledgerAccess} />
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-0 px-4 md:gap-8">
-        <aside className="portal-chrome-scanlines relative hidden w-52 shrink-0 border-r border-[var(--portal-border)] py-8 md:block">
+        <aside className="portal-chrome-scanlines portal-shell-aside relative hidden w-52 shrink-0 border-r border-[var(--portal-border)] py-4 md:py-5 md:block">
           <PortalSideNav items={navItems} />
         </aside>
-        <div className="min-w-0 flex-1 py-6 md:py-8">
+        <div className="min-w-0 flex-1 py-4 md:py-5">
           <div className="mb-4 flex items-center gap-2 md:hidden">
             <PortalNavDrawer items={navItems} />
             <button
@@ -50,6 +51,6 @@ export function PortalShellChrome({
           {children}
         </div>
       </div>
-    </>
+    </PortalMotionProvider>
   );
 }

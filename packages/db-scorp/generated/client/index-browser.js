@@ -246,6 +246,58 @@ exports.Prisma.MatterEventScalarFieldEnum = {
   createdById: 'createdById'
 };
 
+exports.Prisma.MatterChargeScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  sortOrder: 'sortOrder',
+  corpusKey: 'corpusKey',
+  infractionId: 'infractionId',
+  infractionCode: 'infractionCode',
+  label: 'label',
+  category: 'category',
+  baseFine: 'baseFine',
+  baseJailMinutes: 'baseJailMinutes',
+  qty: 'qty',
+  arrested: 'arrested',
+  prosecutionStatus: 'prosecutionStatus',
+  strategy: 'strategy',
+  retained: 'retained',
+  pleaNotes: 'pleaNotes',
+  trialNotes: 'trialNotes',
+  attachmentIds: 'attachmentIds',
+  sourceReportAnalysisId: 'sourceReportAnalysisId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MatterParticipantScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  role: 'role',
+  clientRecordId: 'clientRecordId',
+  organizationId: 'organizationId',
+  displayName: 'displayName',
+  notes: 'notes',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MatterTimeSessionScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  userId: 'userId',
+  kind: 'kind',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  durationSeconds: 'durationSeconds',
+  nightEmergency: 'nightEmergency',
+  summary: 'summary',
+  matterEventId: 'matterEventId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.CommisPresenceScalarFieldEnum = {
   id: 'id',
   matterId: 'matterId',
@@ -561,6 +613,7 @@ exports.Prisma.InterOrgAgreementScalarFieldEnum = {
   authorOrgId: 'authorOrgId',
   counterpartyOrgId: 'counterpartyOrgId',
   payerOrgId: 'payerOrgId',
+  matterId: 'matterId',
   sectorId: 'sectorId',
   paramsJson: 'paramsJson',
   selectedOfferingsJson: 'selectedOfferingsJson',
@@ -760,6 +813,34 @@ exports.MatterEventType = exports.$Enums.MatterEventType = {
   OTHER: 'OTHER'
 };
 
+exports.MatterChargeProsecutionStatus = exports.$Enums.MatterChargeProsecutionStatus = {
+  MAINTAINED: 'MAINTAINED',
+  REQUALIFIED: 'REQUALIFIED',
+  DROPPED: 'DROPPED'
+};
+
+exports.MatterChargeStrategy = exports.$Enums.MatterChargeStrategy = {
+  PLEA: 'PLEA',
+  TRIAL: 'TRIAL',
+  UNDECIDED: 'UNDECIDED'
+};
+
+exports.MatterParticipantRole = exports.$Enums.MatterParticipantRole = {
+  CLIENT_PRINCIPAL: 'CLIENT_PRINCIPAL',
+  CO_ACCUSE: 'CO_ACCUSE',
+  SOCIETE_CONCERNEE: 'SOCIETE_CONCERNEE',
+  TEMOIN: 'TEMOIN',
+  PARTIE_ADVERSE: 'PARTIE_ADVERSE',
+  PROCUREUR_DOJ: 'PROCUREUR_DOJ'
+};
+
+exports.MatterTimeSessionKind = exports.$Enums.MatterTimeSessionKind = {
+  GAV: 'GAV',
+  AUDIENCE: 'AUDIENCE',
+  PROCES: 'PROCES',
+  CONSEIL: 'CONSEIL'
+};
+
 exports.CommisActBillingStatus = exports.$Enums.CommisActBillingStatus = {
   PENDING: 'PENDING',
   YES: 'YES',
@@ -941,6 +1022,9 @@ exports.Prisma.ModelName = {
   MatterUserFavorite: 'MatterUserFavorite',
   MatterAssignment: 'MatterAssignment',
   MatterEvent: 'MatterEvent',
+  MatterCharge: 'MatterCharge',
+  MatterParticipant: 'MatterParticipant',
+  MatterTimeSession: 'MatterTimeSession',
   CommisPresence: 'CommisPresence',
   MatterArticlePin: 'MatterArticlePin',
   PoliceReport: 'PoliceReport',

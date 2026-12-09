@@ -3,23 +3,30 @@
 import { useState } from "react";
 import { addCalendarDaysIso } from "@/lib/commis/commis-week";
 import Link from "next/link";
+import { usePortalExportOverlay } from "@/components/motion/PortalMotionPrimitives";
 
 type Props = {
   weekStart: string;
 };
 
 export function CommisBordereauActions({ weekStart }: Props) {
-  const [busy, setBusy] = useState<"pdf" | "html" | null>(null);
+  const overlay = usePortalExportOverlay();
+  const [busy, setBusy] = useState<"jpeg" | "html" | null>(null);
   const prev = addCalendarDaysIso(weekStart, -7);
   const next = addCalendarDaysIso(weekStart, 7);
 
-  async function download(format: "pdf" | "html") {
+  async function run(format: "jpeg" | "html") {
     setBusy(format);
+    if (format === "jpeg") overlay.show("Génération du bordereau JPEG…");
     try {
-      const res = await fetch(`/api/portal/tools/commis-bordereau/pdf?format=${format}`, {
+      const endpoint =
+        format === "jpeg"
+          ? `/api/portal/tools/commis-bordereau/export?format=jpeg`
+          : `/api/portal/tools/commis-bordereau/pdf?format=html`;
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ weekStart }),
+        body: JSON.stringify({ weekStart, anonymized: true }),
       });
       if (!res.ok) return;
       if (format === "html") {
@@ -31,15 +38,11 @@ export function CommisBordereauActions({ weekStart }: Props) {
         }
         return;
       }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `bordereau-commis-${weekStart}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const data = (await res.json()) as { jpegUrl: string };
+      window.open(data.jpegUrl, "_blank");
     } finally {
       setBusy(null);
+      overlay.hide();
     }
   }
 
@@ -55,15 +58,15 @@ export function CommisBordereauActions({ weekStart }: Props) {
         type="button"
         className="scorp-btn-primary px-3 py-1.5 text-xs"
         disabled={busy !== null}
-        onClick={() => download("pdf")}
+        onClick={() => void run("jpeg")}
       >
-        {busy === "pdf" ? "PDF…" : "Télécharger PDF"}
+        {busy === "jpeg" ? "JPEG…" : "Générer JPEG"}
       </button>
       <button
         type="button"
         className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white"
         disabled={busy !== null}
-        onClick={() => download("html")}
+        onClick={() => void run("html")}
       >
         {busy === "html" ? "Aperçu…" : "Aperçu HTML"}
       </button>

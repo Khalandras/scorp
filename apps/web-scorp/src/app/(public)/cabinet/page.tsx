@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { VitrineReadingComfortToggle } from "@/components/public/VitrineReadingComfortToggle";
+import { VitrineSectionReveal } from "@/components/motion/VitrineMotionPrimitives";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { ScorpCharterConstellation } from "@/components/public/charter";
@@ -25,8 +27,12 @@ export default function CabinetPage() {
         hud
         breadcrumb="cabinet"
       />
-      <div className="mx-auto mt-12 max-w-6xl space-y-12 px-4">
-        <ScrollReveal className="max-w-3xl space-y-6 text-[var(--scorp-muted)] leading-relaxed">
+      <div className="mx-auto mt-4 flex max-w-6xl justify-end px-4">
+        <VitrineReadingComfortToggle />
+      </div>
+      <div className="mx-auto mt-8 max-w-6xl space-y-8 px-4">
+        <ScrollReveal>
+        <VitrineSectionReveal className="max-w-3xl space-y-6 text-[var(--scorp-muted)] leading-relaxed">
           {facadeCabinet.intro.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
@@ -38,6 +44,7 @@ export default function CabinetPage() {
               </li>
             ))}
           </ol>
+        </VitrineSectionReveal>
         </ScrollReveal>
         <ScrollReveal>
           <div className="scorp-hero-perspective overflow-hidden rounded-[var(--scorp-radius)] border border-[var(--scorp-border)] bg-[var(--scorp-bg-elevated)] p-4 md:p-6">

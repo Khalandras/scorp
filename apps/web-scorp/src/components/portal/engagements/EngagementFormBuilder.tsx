@@ -21,6 +21,7 @@ import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementA
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
 import { balancePaymentSchedulePercents } from "@/lib/engagements/engagement-publish-validation";
+import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 
 type FieldDef = { type: string; label: string; hint?: string };
 type FieldGroup = { label: string; fields: string[] };
@@ -156,7 +157,7 @@ export function EngagementFormBuilder({
     if (previewTimer.current) clearTimeout(previewTimer.current);
     previewTimer.current = setTimeout(() => {
       void refreshPreview();
-    }, 400);
+    }, 600);
     return () => {
       if (previewTimer.current) clearTimeout(previewTimer.current);
     };
@@ -1094,7 +1095,8 @@ export function EngagementFormBuilder({
   );
 
   return (
-    <div className="portal-card p-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+    <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+      <PortalExportOverlay open={busy === "jpeg"} label="Génération JPEG du mandat" />
       {formColumn}
       <aside className="mt-6 lg:mt-0">
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">

@@ -142,6 +142,34 @@ enum PoliceReportEvidenceSide {
   DEFENSE
 }
 
+enum MatterChargeProsecutionStatus {
+  MAINTAINED
+  REQUALIFIED
+  DROPPED
+}
+
+enum MatterChargeStrategy {
+  PLEA
+  TRIAL
+  UNDECIDED
+}
+
+enum MatterParticipantRole {
+  CLIENT_PRINCIPAL
+  CO_ACCUSE
+  SOCIETE_CONCERNEE
+  TEMOIN
+  PARTIE_ADVERSE
+  PROCUREUR_DOJ
+}
+
+enum MatterTimeSessionKind {
+  GAV
+  AUDIENCE
+  PROCES
+  CONSEIL
+}
+
 enum AssignmentRole {
   LEAD
   ASSOCIATE
@@ -277,6 +305,7 @@ model User {
   matterEvents                   MatterEvent[]
   commisPresencesAsLawyer        CommisPresence[]           @relation("CommisPresenceLawyer")
   commisPresencesCreated         CommisPresence[]           @relation("CommisPresenceCreatedBy")
+  matterTimeSessions             MatterTimeSession[]
   matterFavorites                MatterUserFavorite[]
   reports                        PoliceReport[]
   policeReportAttachmentsCreated PoliceReportAttachment[]   @relation("PoliceReportAttachmentCreatedBy")
@@ -390,6 +419,7 @@ model ClientRecord {
   inboxThreads          InboxThread[]
   portalInvites         PortalInvite[]
   accountClaimRequests  AccountClaimRequest[]
+  matterParticipants    MatterParticipant[]
 
   @@index([displayName])
   @@index([linkedUserId])
@@ -420,17 +450,21 @@ model Matter {
   createdAt      DateTime              @default(now())
   updatedAt      DateTime              @updatedAt
 
-  events            MatterEvent[]
-  favorites         MatterUserFavorite[]
-  assignments       MatterAssignment[]
-  pins              MatterArticlePin[]
-  reports           PoliceReport[]
-  reportAttachments PoliceReportAttachment[]
-  evaluations       SentenceEvaluation[]
-  commisPresences   CommisPresence[]
-  clientEngagements ClientEngagement[]
-  inboxThreads      InboxThread[]
-  portalInvites     PortalInvite[]
+  events             MatterEvent[]
+  favorites          MatterUserFavorite[]
+  assignments        MatterAssignment[]
+  pins               MatterArticlePin[]
+  reports            PoliceReport[]
+  reportAttachments  PoliceReportAttachment[]
+  evaluations        SentenceEvaluation[]
+  commisPresences    CommisPresence[]
+  clientEngagements  ClientEngagement[]
+  inboxThreads       InboxThread[]
+  portalInvites      PortalInvite[]
+  charges            MatterCharge[]
+  participants       MatterParticipant[]
+  timeSessions       MatterTimeSession[]
+  interOrgAgreements InterOrgAgreement[]
 
   @@index([clientUserId])
   @@index([clientRecordId])
@@ -469,18 +503,89 @@ model MatterAssignment {
 }
 
 model MatterEvent {
-  id          String          @id @default(cuid())
+  id          String             @id @default(cuid())
   matterId    String
-  matter      Matter          @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  matter      Matter             @relation(fields: [matterId], references: [id], onDelete: Cascade)
   occurredAt  DateTime
-  eventType   MatterEventType @default(OTHER)
+  eventType   MatterEventType    @default(OTHER)
   label       String
-  description String?         @db.Text
+  description String?            @db.Text
   createdById String?
-  createdBy   User?           @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdBy   User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  timeSession MatterTimeSession?
 
   @@index([matterId])
   @@index([matterId, eventType])
+}
+
+model MatterCharge {
+  id                     String                        @id @default(cuid())
+  matterId               String
+  matter                 Matter                        @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  sortOrder              Int                           @default(0)
+  corpusKey              String
+  infractionId           String
+  infractionCode         String?
+  label                  String
+  category               String?
+  baseFine               Int?
+  baseJailMinutes        Int?
+  qty                    Int                           @default(1)
+  arrested               Boolean                       @default(true)
+  prosecutionStatus      MatterChargeProsecutionStatus @default(MAINTAINED)
+  strategy               MatterChargeStrategy          @default(UNDECIDED)
+  retained               Boolean                       @default(false)
+  pleaNotes              String?                       @db.Text
+  trialNotes             String?                       @db.Text
+  attachmentIds          String[]                      @default([])
+  sourceReportAnalysisId String?
+  createdAt              DateTime                      @default(now())
+  updatedAt              DateTime                      @updatedAt
+
+  @@index([matterId])
+  @@index([matterId, retained])
+}
+
+model MatterParticipant {
+  id             String                @id @default(cuid())
+  matterId       String
+  matter         Matter                @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  role           MatterParticipantRole
+  clientRecordId String?
+  clientRecord   ClientRecord?         @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
+  organizationId String?
+  organization   EmployerOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  displayName    String
+  notes          String?               @db.Text
+  sortOrder      Int                   @default(0)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@index([matterId])
+  @@index([clientRecordId])
+  @@index([organizationId])
+}
+
+model MatterTimeSession {
+  id              String                @id @default(cuid())
+  matterId        String
+  matter          Matter                @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User                  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  kind            MatterTimeSessionKind
+  startedAt       DateTime
+  endedAt         DateTime?
+  durationSeconds Int?
+  nightEmergency  Boolean               @default(false)
+  summary         String?               @db.Text
+  matterEventId   String?               @unique
+  matterEvent     MatterEvent?          @relation(fields: [matterEventId], references: [id], onDelete: SetNull)
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([matterId])
+  @@index([userId])
+  @@index([matterId, endedAt])
 }
 
 model CommisPresence {
@@ -741,6 +846,7 @@ model EmployerOrganization {
   agreementsAsAuthor       InterOrgAgreement[]       @relation("InterOrgAgreementAuthor")
   agreementsAsCounterparty InterOrgAgreement[]       @relation("InterOrgAgreementCounterparty")
   agreementsAsPayer        InterOrgAgreement[]       @relation("InterOrgAgreementPayer")
+  matterParticipants       MatterParticipant[]
 
   @@index([ownerUserId])
   @@index([createdByUserId])
@@ -945,6 +1051,8 @@ model InterOrgAgreement {
   counterpartyOrg        EmployerOrganization       @relation("InterOrgAgreementCounterparty", fields: [counterpartyOrgId], references: [id], onDelete: Restrict)
   payerOrgId             String
   payerOrg               EmployerOrganization       @relation("InterOrgAgreementPayer", fields: [payerOrgId], references: [id], onDelete: Restrict)
+  matterId               String?
+  matter                 Matter?                    @relation(fields: [matterId], references: [id], onDelete: SetNull)
   sectorId               String
   paramsJson             Json
   selectedOfferingsJson  Json                       @default("[]")
@@ -981,6 +1089,7 @@ model InterOrgAgreement {
   @@index([authorOrgId])
   @@index([counterpartyOrgId])
   @@index([createdByUserId])
+  @@index([matterId])
 }
 
 model PortalInvite {

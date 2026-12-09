@@ -15,6 +15,10 @@ import {
   fetchCommisBordereauRows,
   fetchCommisBordereauRowsForRange,
 } from "@/lib/commis/fetch-commis-bordereau";
+import {
+  formatBordereauRangeCoverageLabel,
+  formatBordereauRangeToolbarLabel,
+} from "@/lib/commis/format-bordereau-range-label";
 import { formatWeekLabelFr, mondayOfWeekParis, parseWeekStart } from "@/lib/commis/commis-week";
 import { canViewAllMatters } from "@/lib/matter-access";
 import { hasMinRole, requireUser } from "@/lib/session";
@@ -66,10 +70,17 @@ export default async function CommisBordereauPage({
   const weekFrom =
     sp.weekFrom && parseWeekStart(sp.weekFrom) ? sp.weekFrom : weekStart;
   const weekTo = sp.weekTo && parseWeekStart(sp.weekTo) ? sp.weekTo : weekFrom;
+  const rangeOrderInvalid = Boolean(rangeMode && weekFrom.localeCompare(weekTo) > 0);
+  const rangeCoverageLabel = rangeMode
+    ? formatBordereauRangeCoverageLabel(weekFrom, weekTo)
+    : null;
 
-  const rawRows = rangeMode
-    ? await fetchCommisBordereauRowsForRange(weekFrom, weekTo, baremeAmounts)
-    : await fetchCommisBordereauRows(weekStart, baremeAmounts);
+  const rawRows =
+    rangeOrderInvalid
+      ? []
+      : rangeMode
+        ? await fetchCommisBordereauRowsForRange(weekFrom, weekTo, baremeAmounts)
+        : await fetchCommisBordereauRows(weekStart, baremeAmounts);
 
   const view = sp.view === "control" && hasMinRole(user.siteRole, SiteRole.MANAGER) ? "control" : "doj";
   const acts = aggregateCommisBordereauActs(rawRows, baremeAmounts);
@@ -81,7 +92,7 @@ export default async function CommisBordereauPage({
   const baremeLabels = commisBaremeLabelRows(baremeAmounts);
 
   const periodLabel = rangeMode
-    ? `${formatWeekLabelFr(weekFrom)} → ${formatWeekLabelFr(weekTo)}`
+    ? formatBordereauRangeToolbarLabel(weekFrom, weekTo)
     : formatWeekLabelFr(weekStart);
 
   const defaultBaremeHrefParams = new URLSearchParams();
@@ -98,6 +109,14 @@ export default async function CommisBordereauPage({
   return (
     <PortalPageFrame title="Bordereau commis" kicker="Indemnités DOJ · cabinet">
       <p className="text-sm text-[var(--scorp-muted)]">{periodLabel}</p>
+      {rangeCoverageLabel ? (
+        <p className="mt-1 text-xs text-[var(--scorp-muted)]">{rangeCoverageLabel}</p>
+      ) : null}
+      {rangeOrderInvalid ? (
+        <p className="mt-2 text-xs text-red-400">
+          La semaine de début doit être antérieure ou égale à la semaine de fin.
+        </p>
+      ) : null}
       {baremeCustomized ? (
         <p className="mt-1 text-xs text-[var(--scorp-gold)]">
           Barème personnalisé pour cet affichage et les exports.{" "}
@@ -139,7 +158,9 @@ export default async function CommisBordereauPage({
               <input name="weekFrom" type="date" defaultValue={weekFrom} className="w-auto" />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="text-xs text-[var(--scorp-muted)]">Semaine fin (lundi)</span>
+              <span className="text-xs text-[var(--scorp-muted)]">
+                Semaine de fin (lundi de la dernière semaine incluse)
+              </span>
               <input name="weekTo" type="date" defaultValue={weekTo} className="w-auto" />
             </label>
           </>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { facadePortalB2b } from "@/content/facade";
 import {
   publicB2bFullStackedUrl,
-  publicB2bPdfUrl,
   publicB2bSharePageUrl,
   publicB2bSheetPageUrl,
 } from "@/lib/b2b/b2b-render-storage";
@@ -21,8 +20,6 @@ export function B2bDeliverablesPanel({ agreementId, status, sheetPageCount }: Pr
   const [message, setMessage] = useState<string | null>(null);
   const shareUrl = publicB2bSharePageUrl(agreementId);
   const publicFull = publicB2bFullStackedUrl(agreementId);
-  const publicPdf = publicB2bPdfUrl(agreementId);
-
   async function regen() {
     if (status !== "ACTIVE") {
       setMessage(facadePortalB2b.deliverablesNeedActive);
@@ -92,9 +89,6 @@ export function B2bDeliverablesPanel({ agreementId, status, sheetPageCount }: Pr
           ))}
           <a href={publicFull} target="_blank" rel="noreferrer" className="scorp-link text-xs">
             JPEG empilé
-          </a>
-          <a href={publicPdf} target="_blank" rel="noreferrer" className="scorp-link text-xs">
-            PDF certifié
           </a>
         </div>
       ) : count > 0 ? (

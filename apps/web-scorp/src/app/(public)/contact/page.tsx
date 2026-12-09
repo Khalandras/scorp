@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicContactForm } from "@/components/public/PublicContactForm";
+import { VitrineReadingComfortToggle } from "@/components/public/VitrineReadingComfortToggle";
+import { VitrineSectionReveal } from "@/components/motion/VitrineMotionPrimitives";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { brand } from "@/content/brand";
@@ -25,33 +27,42 @@ export default function ContactPage() {
         hud
         breadcrumb="contact"
       />
-      <p className="mx-auto mt-4 max-w-6xl px-4 text-sm italic text-[var(--scorp-muted)]">{facadeContact.recommendation}</p>
-      <div className="mx-auto mt-12 grid max-w-6xl gap-8 px-4 md:grid-cols-2">
+      <div className="mx-auto mt-4 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4">
+        <p className="text-sm italic text-[var(--scorp-muted)]">{facadeContact.recommendation}</p>
+        <VitrineReadingComfortToggle />
+      </div>
+      <div className="mx-auto mt-10 grid max-w-6xl gap-6 px-4 md:grid-cols-2">
         <ScrollReveal>
-          <div className="scorp-marble-surface h-full p-8">
-            <h2 className="font-display text-xl text-white">{facadeContact.centralTitle}</h2>
-            <p className="mt-4 text-[var(--scorp-muted)]">Los Santos, Comté de San Andreas</p>
-            <p className="mt-6 text-sm leading-relaxed text-white">{facadeContact.centralNote}</p>
-            <p className="mt-4 text-sm text-[var(--scorp-muted)]">{facadeContact.centralAlt}</p>
-            <p className="mt-4 text-sm text-[var(--scorp-muted)]">{facadeContact.cabinetNote}</p>
-          </div>
+          <VitrineSectionReveal>
+            <div className="scorp-marble-surface h-full p-5">
+              <h2 className="font-display text-xl text-white">{facadeContact.centralTitle}</h2>
+              <p className="mt-4 text-[var(--scorp-muted)]">Los Santos, Comté de San Andreas</p>
+              <p className="mt-6 text-sm leading-relaxed text-white">{facadeContact.centralNote}</p>
+              <p className="mt-4 text-sm text-[var(--scorp-muted)]">{facadeContact.centralAlt}</p>
+              <p className="mt-4 text-sm text-[var(--scorp-muted)]">{facadeContact.cabinetNote}</p>
+            </div>
+          </VitrineSectionReveal>
         </ScrollReveal>
         <ScrollReveal>
-          <div className="scorp-marble-surface flex h-full flex-col p-8">
-            <h2 className="font-display text-xl text-white">{facadeContact.formTitle}</h2>
-            <PublicContactForm />
-          </div>
+          <VitrineSectionReveal>
+            <div className="scorp-marble-surface flex h-full flex-col p-5">
+              <h2 className="font-display text-xl text-white">{facadeContact.formTitle}</h2>
+              <PublicContactForm />
+            </div>
+          </VitrineSectionReveal>
         </ScrollReveal>
       </div>
       <div className="mx-auto mt-8 max-w-6xl px-4">
         <ScrollReveal>
-          <div className="scorp-marble-surface p-8">
+          <VitrineSectionReveal>
+          <div className="scorp-marble-surface p-5">
             <h2 className="font-display text-xl text-white">Correspondance confidentielle</h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--scorp-muted)]">{facadeContact.confidentialNote}</p>
             <Link href="/login" className="scorp-btn-primary mt-8 inline-flex w-fit">
               {facadeLabels.accessCta}
             </Link>
           </div>
+          </VitrineSectionReveal>
         </ScrollReveal>
       </div>
     </div>

@@ -13,10 +13,14 @@ import { sentencePortalTeaser } from "@/content/facade-sentence";
 import { canViewAllMatters } from "@/lib/matter-access";
 import { resolveDisplayName } from "@/lib/scorp-user-presentation";
 import { PortalPriorityAlerts } from "@/components/portal/PortalPriorityAlerts";
+import { PortalCockpitMetricsBar } from "@/components/portal/PortalCockpitMetricsBar";
+import { PortalClientHomeBanner } from "@/components/portal/PortalClientHomeBanner";
 import { matterPortalCardSpan } from "@/lib/matter-portal-card-span";
 import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
+import { buildMatterListWhere } from "@/lib/matter-list-query";
+import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import { requireUser, hasMinRole } from "@/lib/session";
-import { SiteRole } from "@khalandras/db-scorp";
+import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 export default async function PortalHome() {
   const { session, user } = await requireUser();
@@ -28,20 +32,40 @@ export default async function PortalHome() {
     : 0;
   let stagger = 0;
 
+  const clientBlocks = !staff && hasMinRole(user.siteRole, SiteRole.CLIENT)
+    ? await (async () => {
+        const orgContext = await loadClientOrgContext(user.id);
+        const matters = await scorpDb.matter.findMany({
+          where: buildMatterListWhere(user, {}, orgContext),
+          take: 3,
+          orderBy: { updatedAt: "desc" },
+          select: { id: true, number: true, title: true },
+        });
+        return matters.map((m) => ({
+          title: m.number,
+          text: m.title,
+          href: `/portal/matters/${m.id}`,
+          label: "Ouvrir le dossier",
+        }));
+      })()
+    : [];
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="mx-auto max-w-6xl px-4 py-5">
       <ZoneEntryFade>
         <p className="portal-signal-label">{facadeLabels.internalSpace}</p>
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>
         <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadePortal.welcomeSuffix}</p>
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} />
+      {staff ? <PortalCockpitMetricsBar metrics={cockpitMetrics} /> : null}
+      {!staff ? <PortalClientHomeBanner blocks={clientBlocks} /> : null}
       {user.siteRole === SiteRole.VISITOR && (
         <VisitorStamp href="/onboarding" linkLabel="Compléter votre demande">
           {facadePortal.visitorBanner}
         </VisitorStamp>
       )}
-      <PortalGridReveal className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <PortalGridReveal className="mt-5 grid grid-flow-row-dense gap-3 md:grid-cols-2 lg:grid-cols-3">
         <PortalCard
           href="/portal/compte"
           title={facadePortal.accountCardTitle}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { formatBordereauRangeToolbarLabel } from "@/lib/commis/format-bordereau-range-label";
 import { addCalendarDaysIso } from "@/lib/commis/commis-week";
 import {
   appendBaremeQueryToParams,
@@ -81,7 +82,7 @@ export function CommisBordereauToolbar({
         </Link>
         {rangeMode ? (
           <span className="text-xs text-[var(--scorp-muted)]">
-            Plage {weekFrom} → {weekTo}
+            {formatBordereauRangeToolbarLabel(weekFrom, weekTo)}
           </span>
         ) : (
           <Link href={buildHref({ mode: "range", week: undefined, weekFrom: weekStart, weekTo: weekStart })} className="text-xs scorp-link">

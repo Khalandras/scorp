@@ -18,7 +18,7 @@ export function PortalCard({
     <PortalTransitionLink
       href={href}
       prefetch={true}
-      className="scorp-card-lift scorp-focus-ring portal-card portal-card--holo flex gap-4 p-6"
+      className="scorp-card-lift scorp-focus-ring portal-card portal-card--holo flex gap-4 p-4"
       style={{ transitionDelay: staggerIndex ? `${staggerIndex * 60}ms` : undefined }}
     >
       <PortalToolIcon kind={tool} className="mt-0.5" />

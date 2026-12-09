@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePortalExportOverlay } from "@/components/motion/PortalMotionPrimitives";
 
 export type BordereauExportBody = {
   weekStart?: string;
@@ -19,15 +20,17 @@ export function CommisBordereauExport({
   body: BordereauExportBody;
   disabled?: boolean;
 }) {
+  const overlay = usePortalExportOverlay();
   const [jpegUrl, setJpegUrl] = useState<string | null>(null);
   const [exportId, setExportId] = useState<string | null>(null);
-  const [busy, setBusy] = useState<"jpeg" | "html" | "pdf" | null>(null);
+  const [busy, setBusy] = useState<"jpeg" | "html" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  async function run(format: "jpeg" | "html" | "pdf") {
+  async function run(format: "jpeg" | "html") {
     setBusy(format);
     setErr(null);
+    if (format === "jpeg") overlay.show("Génération du bordereau JPEG…");
     try {
       const res = await fetch(`/api/portal/tools/commis-bordereau/export?format=${format}`, {
         method: "POST",
@@ -45,25 +48,15 @@ export function CommisBordereauExport({
         setExportId(data.exportId);
         return;
       }
-      if (format === "html") {
-        const html = await res.text();
-        const w = window.open("", "_blank");
-        if (w) {
-          w.document.write(html);
-          w.document.close();
-        }
-        return;
+      const html = await res.text();
+      const w = window.open("", "_blank");
+      if (w) {
+        w.document.write(html);
+        w.document.close();
       }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const suffix = body.weekFrom && body.weekTo ? `${body.weekFrom}_a_${body.weekTo}` : body.weekStart ?? "semaine";
-      a.download = `bordereau-commis-${suffix}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
     } finally {
       setBusy(null);
+      overlay.hide();
     }
   }
 
@@ -92,14 +85,6 @@ export function CommisBordereauExport({
           onClick={() => void run("html")}
         >
           {busy === "html" ? "Aperçu…" : "Aperçu HTML"}
-        </button>
-        <button
-          type="button"
-          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white"
-          disabled={disabled || busy !== null}
-          onClick={() => void run("pdf")}
-        >
-          {busy === "pdf" ? "PDF…" : "PDF"}
         </button>
         {jpegUrl ? (
           <>

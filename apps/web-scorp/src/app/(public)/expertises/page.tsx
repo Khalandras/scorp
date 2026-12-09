@@ -3,6 +3,8 @@ import Link from "next/link";
 import { RedactedText } from "@/components/public/RedactedText";
 import { DomainGrid } from "@/components/public/DomainGrid";
 import { facadeExpertisesRedactedClause } from "@/content/facade";
+import { VitrineReadingComfortToggle } from "@/components/public/VitrineReadingComfortToggle";
+import { VitrineSectionReveal } from "@/components/motion/VitrineMotionPrimitives";
 import { PublicPageHeader } from "@/components/public/PublicPageHeader";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { SectionShell } from "@/components/public/SectionShell";
@@ -45,6 +47,9 @@ export default function ExpertisesPage() {
         hud
         breadcrumb="expertises"
       />
+      <div className="mx-auto flex max-w-6xl justify-end px-4 pt-2">
+        <VitrineReadingComfortToggle />
+      </div>
       <SectionShell kicker="Vue d'ensemble" title="Répartition des compétences" contentVisibility>
         <DomainGrid />
       </SectionShell>
@@ -59,6 +64,7 @@ export default function ExpertisesPage() {
         <div className="scorp-section-cv space-y-12">
           {details.map((d, i) => (
             <ScrollReveal key={d.id}>
+              <VitrineSectionReveal>
               <article
                 id={d.id}
                 className="scroll-mt-28 grid gap-4 border-t border-[var(--scorp-border)] pt-10 md:grid-cols-[4rem_1fr]"
@@ -77,6 +83,7 @@ export default function ExpertisesPage() {
                   </p>
                 </div>
               </article>
+              </VitrineSectionReveal>
             </ScrollReveal>
           ))}
           <Link href="/contact" className="scorp-btn-primary scorp-link-cta inline-flex">

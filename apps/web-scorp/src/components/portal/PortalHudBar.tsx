@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { LedgerPortalHudGate } from "@/components/portal/LedgerPortalHudGate";
+import { PortalChronoHeader } from "@/components/portal/PortalChronoHeader";
+import { PortalFieldModeToggle } from "@/components/portal/PortalFieldModeToggle";
+import { PortalRecentsBar } from "@/components/portal/PortalRecentsBar";
 import { facadePortal } from "@/content/facade";
 
 function formatClock(d: Date): string {
@@ -39,6 +42,9 @@ export function PortalHudBar({
           Recherche · Ctrl+K
         </button>
       ) : null}
+      <PortalFieldModeToggle />
+      <PortalRecentsBar />
+      <PortalChronoHeader />
       {clock ? (
         <span className="ml-auto tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span>
       ) : null}

@@ -987,7 +987,7 @@ export function ContractEditor({
       {message && <p className="text-sm text-[var(--scorp-muted)]">{message}</p>}
 
       <p className="text-xs text-[var(--scorp-muted)]">
-        Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
+        Les fiches JPEG officielles apparaissent après finalisation et génération des livrables.
       </p>
 
       {finalizeBusy ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { useEffect, useMemo, useState } from "react";
 import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
@@ -58,7 +58,10 @@ export function B2bAgreementsList({ organizationId }: { organizationId?: string 
     <ul className="space-y-3">
       {filtered.map((r) => (
         <li key={r.id}>
-          <Link href={`/portal/conventions/${r.id}`} className="portal-card block p-4 text-sm scorp-card-lift">
+          <PortalTransitionLink
+            href={`/portal/conventions/${r.id}`}
+            className="portal-card block p-4 text-sm scorp-card-lift"
+          >
             <p className="text-white">{r.title}</p>
             <p className="mt-1 text-xs text-[var(--scorp-muted)]">
               {r.reference} · {STATUS_LABELS[r.status] ?? r.status}
@@ -69,7 +72,7 @@ export function B2bAgreementsList({ organizationId }: { organizationId?: string 
             <p className="text-xs text-[var(--scorp-muted)]">
               {r.authorOrg.displayName} ↔ {r.counterpartyOrg.displayName}
             </p>
-          </Link>
+          </PortalTransitionLink>
         </li>
       ))}
     </ul>

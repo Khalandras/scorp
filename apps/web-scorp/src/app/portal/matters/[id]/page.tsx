@@ -15,6 +15,11 @@ import { MatterTeamPanel } from "@/components/portal/matters/MatterTeamPanel";
 import { MatterDeleteSection } from "@/components/portal/matters/MatterDeleteSection";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { MatterWorkspace } from "@/components/portal/matters/MatterWorkspace";
+import { MatterPenalMatrixPanel } from "@/components/portal/matters/MatterPenalMatrixPanel";
+import { MatterActorsBar } from "@/components/portal/matters/MatterActorsBar";
+import { MatterContextActions } from "@/components/portal/matters/MatterContextActions";
+import { MatterStatusStepper } from "@/components/portal/matters/MatterStatusStepper";
+import { MatterPresenceHeartbeat } from "@/components/portal/matters/MatterPresenceHeartbeat";
 import { CommisPresencesSection } from "@/components/portal/matters/CommisPresencesSection";
 import { MatterEngagementsSection } from "@/components/portal/matters/MatterEngagementsSection";
 import {
@@ -93,31 +98,47 @@ export default async function MatterDetailPage({
   });
 
   const banner = (
-    <MatterIdentityBannerSticky
-      matterId={matter.id}
-      legalCorpusKey={legalCorpusKey}
-      number={matter.number}
-      title={matter.title}
-      titleLocked={matter.titleLocked}
-      canEditNumber={hasMinRole(user.siteRole, SiteRole.MANAGER)}
-      origin={matter.origin}
-      status={matter.status}
-      procedureHint={matter.procedureHint}
-      nextDeadlineAt={matter.nextDeadlineAt}
-      clientRecordId={matter.clientRecordId}
-      clientDisplayName={matter.clientRecord?.displayName ?? null}
-      organizationId={matter.organizationId}
-      organizationDisplayName={matter.organization?.displayName ?? null}
-      leadName={leadName}
-      staff={staff}
-      ledgerAccess={user.ledgerAccess}
-      ledgerGateOpen={ledgerGateOpen}
-      waitingReplyCount={waitingReplyCount}
-    />
+    <>
+      <MatterIdentityBannerSticky
+        matterId={matter.id}
+        legalCorpusKey={legalCorpusKey}
+        number={matter.number}
+        title={matter.title}
+        titleLocked={matter.titleLocked}
+        canEditNumber={hasMinRole(user.siteRole, SiteRole.MANAGER)}
+        origin={matter.origin}
+        status={matter.status}
+        procedureHint={matter.procedureHint}
+        nextDeadlineAt={matter.nextDeadlineAt}
+        clientRecordId={matter.clientRecordId}
+        clientDisplayName={matter.clientRecord?.displayName ?? null}
+        organizationId={matter.organizationId}
+        organizationDisplayName={matter.organization?.displayName ?? null}
+        leadName={leadName}
+        staff={staff}
+        ledgerAccess={user.ledgerAccess}
+        ledgerGateOpen={ledgerGateOpen}
+        waitingReplyCount={waitingReplyCount}
+      />
+      <MatterStatusStepper status={matter.status} />
+      <MatterContextActions matterId={matter.id} number={matter.number} title={matter.title} />
+      {staff ? (
+        <MatterActorsBar
+          clientId={matter.clientRecordId}
+          clientName={matter.clientRecord?.displayName ?? null}
+          actors={matter.assignments.map((a) => ({
+            role: a.role,
+            userId: a.userId,
+            name: a.user.profile?.displayName ?? a.user.discordUsername,
+          }))}
+        />
+      ) : null}
+    </>
   );
 
   return (
     <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-10 text-sm text-[var(--scorp-muted)]">Chargement…</div>}>
+      {staff ? <MatterPresenceHeartbeat matterId={matter.id} /> : null}
       <MatterWorkspace
         matterId={matter.id}
         staff={staff}
@@ -132,6 +153,11 @@ export default async function MatterDetailPage({
               showBordereauLink={canSeeBordereau}
               staffOptions={staffOptions}
             />
+          ) : null
+        }
+        penal={
+          staff ? (
+            <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
           ) : null
         }
         overview={

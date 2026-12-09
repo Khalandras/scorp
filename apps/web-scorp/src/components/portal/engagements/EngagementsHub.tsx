@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { facadePortalEngagements } from "@/content/facade";
@@ -118,7 +119,7 @@ export function EngagementsHub({
   const orgLocked = Boolean(selectedOrgId && selectedOrg);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {!orgLocked ? (
         <p className="text-sm text-[var(--scorp-muted)]">
           Choisissez une entreprise ci-dessous, ou partez de{" "}
@@ -287,7 +288,7 @@ export function EngagementsHub({
           <ul className="divide-y divide-[var(--scorp-border)] rounded-lg border border-[var(--scorp-border)]">
             {filteredEngagements.map((e) => (
               <li key={e.id}>
-                <Link
+                <PortalTransitionLink
                   href={`/portal/tools/engagements/${e.id}`}
                   className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-white/5"
                 >
@@ -303,7 +304,7 @@ export function EngagementsHub({
                     {e.orgDisplayName ? `${e.orgDisplayName} · ` : ""}
                     {e.status} · {new Date(e.updatedAt).toLocaleDateString("fr-FR")}
                   </span>
-                </Link>
+                </PortalTransitionLink>
               </li>
             ))}
           </ul>

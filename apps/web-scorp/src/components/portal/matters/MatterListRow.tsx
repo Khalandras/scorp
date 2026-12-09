@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import {
   AssignmentRole,
@@ -41,7 +41,7 @@ export function MatterListRow({
     matter.nextDeadlineAt.getTime() > Date.now();
 
   return (
-    <Link
+    <PortalTransitionLink
       href={`/portal/matters/${matter.id}`}
       className={`portal-card portal-card--holo scorp-card-lift scorp-focus-ring block p-4 ${
         commis ? "border-l-2 border-l-[var(--scorp-gold)]" : ""
@@ -77,7 +77,7 @@ export function MatterListRow({
         {commis ? <Badge>Commis</Badge> : null}
         <span className="text-[var(--scorp-muted)]">En charge : {leadName}</span>
       </div>
-    </Link>
+    </PortalTransitionLink>
   );
 }
 
