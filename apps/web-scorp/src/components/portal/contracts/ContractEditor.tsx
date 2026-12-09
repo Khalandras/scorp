@@ -1005,15 +1005,6 @@ export function ContractEditor({
         >
           Enregistrer
         </button>
-        <a
-          className={`rounded border border-white/20 px-4 py-2 text-sm text-white hover:bg-white/5 ${finalizeBusy ? "pointer-events-none opacity-50" : ""}`}
-          href={`/api/portal/contracts/${contractId}/pdf?format=html&preset=full-legal`}
-          target="_blank"
-          rel="noreferrer"
-          aria-disabled={finalizeBusy}
-        >
-          Version longue
-        </a>
         <button
           type="button"
           className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm text-black font-medium disabled:opacity-50"

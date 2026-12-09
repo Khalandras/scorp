@@ -4,6 +4,8 @@ import Link from "next/link";
 import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { EngagementsKanban } from "@/components/portal/engagements/EngagementsKanban";
+import { PortalListToolbar } from "@/components/portal/PortalListToolbar";
 import { facadePortalEngagements } from "@/content/facade";
 
 type OrgRow = {
@@ -61,6 +63,7 @@ export function EngagementsHub({
   const searchParams = useSearchParams();
   const [creating, setCreating] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [view, setView] = useState<"list" | "kanban">("list");
 
   const selectedOrgId = useMemo(() => {
     const fromUrl = searchParams.get("orgId")?.trim();
@@ -278,12 +281,34 @@ export function EngagementsHub({
         )}
       </section>
 
-      <section>
-        <h2 className="mb-3 text-sm font-medium text-white">Brouillons récents</h2>
+      <section className="space-y-3">
+        <PortalListToolbar
+          title="Mandats"
+          viewToggle={
+            <>
+              <button
+                type="button"
+                className={`text-xs px-2 py-1 ${view === "list" ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}
+                onClick={() => setView("list")}
+              >
+                Liste
+              </button>
+              <button
+                type="button"
+                className={`text-xs px-2 py-1 ${view === "kanban" ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}
+                onClick={() => setView("kanban")}
+              >
+                Kanban
+              </button>
+            </>
+          }
+        />
         {filteredEngagements.length === 0 ? (
           <p className="text-sm text-[var(--scorp-muted)]">
             {selectedOrgId ? "Aucun brouillon pour cette entreprise." : "Aucun brouillon pour l'instant."}
           </p>
+        ) : view === "kanban" ? (
+          <EngagementsKanban engagements={filteredEngagements} />
         ) : (
           <ul className="divide-y divide-[var(--scorp-border)] rounded-lg border border-[var(--scorp-border)]">
             {filteredEngagements.map((e) => (

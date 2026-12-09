@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { Suspense, useCallback, useState } from "react";
+import { JpegLightboxProvider } from "@/components/portal/JpegLightboxProvider";
+import { PortalQuickPeek } from "@/components/portal/PortalQuickPeek";
 import { ScorpHeaderAccount } from "@/components/public/ScorpHeaderAccount";
 import { PortalHudBar } from "@/components/portal/PortalHudBar";
 import { PortalNavMetricsProvider } from "@/components/portal/PortalNavMetricsProvider";
@@ -55,15 +57,20 @@ export function PortalShellClient({
       <main className="flex flex-1 flex-col">
         <PortalNavMetricsProvider baseItems={navItems}>
           {(badgedNav) => (
-            <PortalShellChrome
-              navItems={badgedNav}
-              ledgerAccess={ledgerAccess}
-              paletteOpen={paletteOpen}
-              onPaletteOpen={openPalette}
-              onPaletteClose={closePalette}
-            >
-              {children}
-            </PortalShellChrome>
+            <JpegLightboxProvider>
+              <PortalShellChrome
+                navItems={badgedNav}
+                ledgerAccess={ledgerAccess}
+                paletteOpen={paletteOpen}
+                onPaletteOpen={openPalette}
+                onPaletteClose={closePalette}
+              >
+                {children}
+              </PortalShellChrome>
+              <Suspense fallback={null}>
+                <PortalQuickPeek />
+              </Suspense>
+            </JpegLightboxProvider>
           )}
         </PortalNavMetricsProvider>
       </main>

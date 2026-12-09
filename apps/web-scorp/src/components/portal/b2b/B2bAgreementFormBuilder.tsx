@@ -48,6 +48,7 @@ type AgreementPayload = {
   authorOrg?: { displayName: string; legalName: string };
   counterpartyOrg?: { displayName: string; legalName: string };
   payerOrg?: { displayName: string };
+  matterId?: string | null;
 };
 
 type CatalogOffering = {
@@ -148,6 +149,9 @@ export function B2bAgreementFormBuilder({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [agreement, setAgreement] = useState<AgreementPayload | null>(initial ?? null);
+  const [matterId, setMatterId] = useState<string | null>(initial?.matterId ?? null);
+  const [matterSearch, setMatterSearch] = useState("");
+  const [matterOptions, setMatterOptions] = useState<{ id: string; label: string }[]>([]);
 
   const id = agreement?.id ?? agreementId;
 
@@ -252,6 +256,7 @@ export function B2bAgreementFormBuilder({
     if (Array.isArray(a.customArticlesJson)) setCustomArticles(a.customArticlesJson);
     if (a.activationMode) setActivationMode(a.activationMode as B2bActivationMode);
     if (a.cabinetVisaPolicy) setCabinetVisaPolicy(a.cabinetVisaPolicy as B2bCabinetVisaPolicy);
+    if (a.matterId !== undefined) setMatterId(a.matterId ?? null);
   }, [id]);
 
   useEffect(() => {
@@ -265,6 +270,27 @@ export function B2bAgreementFormBuilder({
   useEffect(() => {
     if (id && !initial) void refreshAgreement();
   }, [id, initial, refreshAgreement]);
+
+  useEffect(() => {
+    if (matterSearch.trim().length < 2) {
+      setMatterOptions([]);
+      return;
+    }
+    const t = window.setTimeout(() => {
+      void fetch(`/api/portal/command-search?q=${encodeURIComponent(matterSearch.trim())}`)
+        .then((r) => r.json())
+        .then((d) => {
+          setMatterOptions(
+            (d.matters as { id: string; label: string }[] | undefined)?.map((m) => ({
+              id: m.id,
+              label: m.label,
+            })) ?? [],
+          );
+        })
+        .catch(() => setMatterOptions([]));
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [matterSearch]);
 
   const sectorReady = sectors.length > 0 && Boolean(sectorId);
 
@@ -300,6 +326,7 @@ export function B2bAgreementFormBuilder({
       selectedOfferings: selected,
       customArticles: customArticles,
       ...(activationMode ? { activationMode, cabinetVisaPolicy } : {}),
+      matterId: matterId || null,
     };
     try {
       const res = await fetch(id ? `/api/portal/b2b/agreements/${id}` : "/api/portal/b2b/agreements", {
@@ -539,6 +566,43 @@ export function B2bAgreementFormBuilder({
               </option>
             ))}
           </select>
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Affaire liée (optionnel)
+          <input
+            className="scorp-field mt-1 w-full text-sm"
+            placeholder="Rechercher numéro ou titre d'affaire"
+            value={matterSearch}
+            onChange={(e) => setMatterSearch(e.target.value)}
+            disabled={!editable}
+          />
+          {matterId ? (
+            <span className="mt-1 block text-xs text-white">
+              Liée ·{" "}
+              <button type="button" className="scorp-link" onClick={() => setMatterId(null)}>
+                Retirer
+              </button>
+            </span>
+          ) : null}
+          {matterOptions.length > 0 ? (
+            <ul className="mt-1 max-h-32 overflow-y-auto rounded border border-white/10 text-xs">
+              {matterOptions.map((m) => (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    className="w-full px-2 py-1.5 text-left hover:bg-white/5"
+                    onClick={() => {
+                      setMatterId(m.id);
+                      setMatterSearch(m.label);
+                      setMatterOptions([]);
+                    }}
+                  >
+                    {m.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </label>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Domaine d&apos;activité du contrat

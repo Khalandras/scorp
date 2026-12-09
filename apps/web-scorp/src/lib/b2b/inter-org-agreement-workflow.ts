@@ -201,6 +201,7 @@ export async function updateInterOrgDraft(
     title?: string;
     activationMode?: "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
     cabinetVisaPolicy?: "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
+    matterId?: string | null;
   },
 ) {
   const row = await scorpDb.interOrgAgreement.findUnique({ where: { id: agreementId } });
@@ -231,6 +232,12 @@ export async function updateInterOrgDraft(
   });
   resolveB2bParams(row.templateId, params);
 
+  let matterId: string | null | undefined = patch.matterId;
+  if (matterId !== undefined && matterId !== null) {
+    const matter = await scorpDb.matter.findUnique({ where: { id: matterId }, select: { id: true } });
+    if (!matter) throw new Error("matter_not_found");
+  }
+
   return scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
     data: {
@@ -238,6 +245,7 @@ export async function updateInterOrgDraft(
       sectorId,
       activationMode,
       cabinetVisaPolicy,
+      ...(matterId !== undefined ? { matterId } : {}),
       paramsJson: params as Prisma.InputJsonValue,
       selectedOfferingsJson: selected as Prisma.InputJsonValue,
       customArticlesJson: articles as unknown as Prisma.InputJsonValue,

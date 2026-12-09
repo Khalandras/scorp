@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { facadeIntro } from "@/content/facade";
 
 const lsFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
@@ -39,7 +40,7 @@ export function VitrineLiveTelemetry() {
       <span className="scorp-telemetry-cell">LS // {clock || "00:00:00"} PST</span>
       <span className="scorp-telemetry-cell">SECTOR // {sector}%</span>
       <span className="scorp-telemetry-cell">
-        CHANNEL // ENCRYPTED · SUB ROSA READY
+        {facadeIntro.onlineTicker}
         {!reduced ? <span className="scorp-telemetry-dot" /> : null}
       </span>
     </div>

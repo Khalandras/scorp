@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+/** @deprecated Préférer JpegLightboxModal + useJpegLightbox */
 export function JpegLightbox({
   pages,
   open,

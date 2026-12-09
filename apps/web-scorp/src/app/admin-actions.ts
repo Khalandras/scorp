@@ -140,8 +140,12 @@ export async function updateUserAdmin(formData: FormData) {
 
   if (siteRole === SiteRole.CEO && !actor.isCeo) return;
 
-  const ledgerAccess = formData.get("ledgerAccess") === "on";
-  const ledgerWrite = formData.get("ledgerWrite") === "on";
+  let ledgerAccess = formData.get("ledgerAccess") === "on";
+  let ledgerWrite = formData.get("ledgerWrite") === "on";
+  if (!actor.isCeo) {
+    ledgerAccess = target.ledgerAccess;
+    ledgerWrite = target.ledgerWrite;
+  }
   const showOnVitrine = formData.get("showOnVitrine") === "on";
   let isBanned = formData.get("isBanned") === "on";
   let khandralasModerator = formData.get("khandralasModerator") === "on";

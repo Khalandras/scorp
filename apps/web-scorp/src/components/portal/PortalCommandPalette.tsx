@@ -83,14 +83,14 @@ export function PortalCommandPalette({ open, onClose, ledgerAccess }: Props) {
   const ledgerCommand: Item[] = useMemo(() => {
     if (!ledgerAccess) return [];
     const needle = normalizeForSearch(q);
-    if (needle && !needle.includes("grand") && !needle.includes("livre") && !needle.includes("sub")) {
+    if (needle && !needle.includes("registre") && !needle.includes("ledger")) {
       if (!q.startsWith(">")) return [];
     }
     return [
       {
         id: "ledger",
-        label: "> GRAND LIVRE (SUB ROSA)",
-        href: "/ledger",
+        label: "> Registre interne",
+        href: "/ledger/unlock",
         group: "Commande",
       },
     ];

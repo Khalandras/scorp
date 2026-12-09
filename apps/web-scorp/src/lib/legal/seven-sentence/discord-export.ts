@@ -28,3 +28,27 @@ _${result.disclaimer}_
 
 [${SEVEN_CODES_SHEET_LINK_LABEL}](${SEVEN_CODES_SPREADSHEET_URL})`;
 }
+
+export function formatAudienceKitDiscordMemo(input: {
+  matterNumber: string;
+  matterTitle: string;
+  clientName: string | null;
+  jpegUrl: string;
+  pleaFine?: number | null;
+  trialFine?: number | null;
+}): string {
+  const lines = [
+    `## Kit d'audience · ${input.matterNumber}`,
+    input.matterTitle,
+    input.clientName ? `Client : **${input.clientName}**` : "",
+    "",
+    `[JPEG kit](${input.jpegUrl})`,
+  ].filter(Boolean);
+  if (input.pleaFine != null || input.trialFine != null) {
+    lines.push("");
+    if (input.pleaFine != null) lines.push(`Transaction indicative : **${input.pleaFine} $**`);
+    if (input.trialFine != null) lines.push(`Procès indicatif : **${input.trialFine} $**`);
+  }
+  lines.push("", "_Simulation interne Sinclair Corporation · Los Santos_");
+  return lines.join("\n");
+}

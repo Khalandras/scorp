@@ -141,7 +141,14 @@ export async function updateUserFlags(
   },
 ) {
   const { user } = await requireStaff();
-  await scorpDb.user.update({ where: { id: userId }, data });
+  const target = await scorpDb.user.findUnique({ where: { id: userId } });
+  if (!target) return;
+  const patch = { ...data };
+  if (!user.isCeo) {
+    delete patch.ledgerAccess;
+    delete patch.ledgerWrite;
+  }
+  await scorpDb.user.update({ where: { id: userId }, data: patch });
   await scorpDb.moderationLog.create({
     data: { actorId: user.id, targetUserId: userId, action: "user_update", payload: data },
   });

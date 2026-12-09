@@ -74,6 +74,7 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
     title?: string;
     activationMode?: "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
     cabinetVisaPolicy?: "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
+    matterId?: string | null;
   };
   try {
     body = await request.json();
@@ -87,7 +88,13 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   } catch (e) {
     const code = e instanceof Error ? e.message : "error";
     const status =
-      code === "forbidden" ? 403 : code === "not_editable" ? 409 : 400;
+      code === "forbidden"
+        ? 403
+        : code === "not_editable"
+          ? 409
+          : code === "matter_not_found"
+            ? 400
+            : 400;
     return NextResponse.json({ error: code }, { status });
   }
 }

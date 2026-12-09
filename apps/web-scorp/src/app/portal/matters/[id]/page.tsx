@@ -16,6 +16,7 @@ import { MatterDeleteSection } from "@/components/portal/matters/MatterDeleteSec
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { MatterWorkspace } from "@/components/portal/matters/MatterWorkspace";
 import { MatterPenalMatrixPanel } from "@/components/portal/matters/MatterPenalMatrixPanel";
+import { MatterParticipantsPanel } from "@/components/portal/matters/MatterParticipantsPanel";
 import { MatterActorsBar } from "@/components/portal/matters/MatterActorsBar";
 import { MatterContextActions } from "@/components/portal/matters/MatterContextActions";
 import { MatterStatusStepper } from "@/components/portal/matters/MatterStatusStepper";
@@ -157,7 +158,10 @@ export default async function MatterDetailPage({
         }
         penal={
           staff ? (
-            <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
+            <div className="space-y-6">
+              <MatterParticipantsPanel matterId={matter.id} clientRecordId={matter.clientRecordId} />
+              <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
+            </div>
           ) : null
         }
         overview={

@@ -49,7 +49,7 @@ export function ContractsRegenAllDeliverables() {
     <div className="portal-card p-4 space-y-3">
       <p className="text-sm text-white">Livrables (staff)</p>
       <p className="text-xs text-[var(--scorp-muted)]">
-        Régénère PDF et images pour tous les contrats finalisés, utile après une mise à jour du modèle visuel.
+        Régénère les images JPEG pour tous les contrats finalisés, utile après une mise à jour du modèle visuel.
       </p>
       <div className="flex flex-wrap gap-2">
         <button

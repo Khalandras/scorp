@@ -3,6 +3,8 @@ import { computeSentence } from "@/lib/legal/seven-sentence/compute";
 import { htmlToSentenceSheetJpeg } from "@/lib/legal/seven-sentence/raster-sheet";
 import { chargesToSentenceLines, listMatterCharges } from "@/lib/matters/matter-charges";
 import { resolveCorpusKey } from "@/lib/legal/legal-corpus";
+import { formatAudienceKitDiscordMemo } from "@/lib/legal/seven-sentence/discord-export";
+import { computeMatterChargeScenarios } from "@/lib/matters/matter-charge-scenarios";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import { MatterChargeProsecutionStatus, scorpDb } from "@khalandras/db-scorp";
 
@@ -75,5 +77,27 @@ export async function generateAudienceKitJpeg(matterId: string, baseUrl: string)
   const key = `matters/${matterId}/audience-kit/${exportId}.jpg`;
   await saveScorpBinaryAtKey(key, "image/jpeg", jpeg);
   const jpegUrl = `${baseUrl}/api/portal/matters/${encodeURIComponent(matterId)}/audience-kit/${encodeURIComponent(exportId)}/jpeg`;
-  return { exportId, jpegUrl };
+  const matter = await scorpDb.matter.findUnique({
+    where: { id: matterId },
+    select: {
+      number: true,
+      title: true,
+      legalCorpusKey: true,
+      clientRecord: { select: { displayName: true } },
+    },
+  });
+  const scenarios = matter
+    ? await computeMatterChargeScenarios(matterId, matter.legalCorpusKey)
+    : null;
+  const discordMemo = matter
+    ? formatAudienceKitDiscordMemo({
+        matterNumber: matter.number,
+        matterTitle: matter.title,
+        clientName: matter.clientRecord?.displayName ?? null,
+        jpegUrl,
+        pleaFine: scenarios?.plea?.retainedFine ?? null,
+        trialFine: scenarios?.trial?.retainedFine ?? null,
+      })
+    : "";
+  return { exportId, jpegUrl, discordMemo };
 }

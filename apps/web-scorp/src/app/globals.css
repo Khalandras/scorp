@@ -3563,3 +3563,16 @@ html.portal-field-mode .portal-side-nav-label {
 html.portal-field-mode .portal-nav-badge {
   display: none;
 }
+
+.scorp-honoraires-table th {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--scorp-muted);
+  border-bottom: 1px solid var(--scorp-border);
+}
+
+.scorp-honoraires-table td {
+  border-bottom: 1px solid color-mix(in srgb, var(--scorp-border) 60%, transparent);
+}

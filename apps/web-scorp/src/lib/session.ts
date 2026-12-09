@@ -1,6 +1,6 @@
 import { auth, type ScorpSession } from "@/auth";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { hasMinRole } from "@/lib/site-role";
 
 export async function getSession() {
@@ -45,7 +45,7 @@ export async function requireStaff() {
 export async function requireLedger() {
   const { session, user } = await requireUser();
   if (!user.ledgerAccess) {
-    redirect("/portal");
+    notFound();
   }
   return { session, user };
 }

@@ -121,14 +121,23 @@ export default async function AdminUsersPage({
                 </label>
               </div>
               <div className="flex flex-wrap gap-4 text-sm">
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" name="ledgerAccess" defaultChecked={u.ledgerAccess} />
-                  Registre (lecture)
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" name="ledgerWrite" defaultChecked={u.ledgerWrite} />
-                  Registre (écriture)
-                </label>
+                {actor.isCeo ? (
+                  <>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" name="ledgerAccess" defaultChecked={u.ledgerAccess} />
+                      Registre (lecture)
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" name="ledgerWrite" defaultChecked={u.ledgerWrite} />
+                      Registre (écriture)
+                    </label>
+                  </>
+                ) : (
+                  <span className="text-xs text-[var(--scorp-muted)]">
+                    Registre : réservé à la direction ({u.ledgerAccess ? "lecture" : "non"}
+                    {u.ledgerWrite ? ", écriture" : ""})
+                  </span>
+                )}
                 <label className="flex items-center gap-2">
                   <input type="checkbox" name="showOnVitrine" defaultChecked={u.showOnVitrine} />
                   Vitrine équipe

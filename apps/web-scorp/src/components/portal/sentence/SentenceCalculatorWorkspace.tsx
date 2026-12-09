@@ -103,6 +103,79 @@ export function SentenceCalculatorWorkspace({
     };
   }, [runCompute]);
 
+  useEffect(() => {
+    if (!matterId) return;
+    const key = `matter:${matterId}:sentence-import`;
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw) as { matterId?: string; chargeIds?: string[] };
+      if (parsed.matterId !== matterId) return;
+      sessionStorage.removeItem(key);
+      void (async () => {
+        const res = await fetch(`/api/portal/matters/${matterId}/charges`);
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          charges: {
+            id: string;
+            infractionId: string;
+            infractionCode: string | null;
+            label: string;
+            category: string | null;
+            qty: number;
+          }[];
+        };
+        const ids = parsed.chargeIds?.length ? new Set(parsed.chargeIds) : null;
+        const rows = data.charges.filter((c) => !ids || ids.has(c.id));
+        if (rows.length === 0) return;
+        const nextLines: WorkspaceLine[] = rows.map((c) => ({
+          clientLineId: c.id,
+          infractionId: c.infractionId,
+          article: c.infractionCode ?? "",
+          label: c.label,
+          category: c.category ?? "",
+          qty: c.qty,
+          aggravantIds: [],
+          attempt: false,
+          complicity: false,
+          lawyerPresent: true,
+          selectedTier: "nominal",
+        }));
+        setLines(nextLines);
+        setScenarios((prev) =>
+          prev.map((s) => ({
+            ...s,
+            lineTiers: Object.fromEntries(nextLines.map((l) => [l.clientLineId, "nominal" as const])),
+          })),
+        );
+      })();
+    } catch {
+      sessionStorage.removeItem(key);
+    }
+  }, [matterId]);
+
+  const pushToChargeMatrix = async () => {
+    if (!matterId || lines.length === 0) return;
+    setSaveState("saving");
+    try {
+      for (const line of lines) {
+        await fetch(`/api/portal/matters/${matterId}/charges`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: line.clientLineId,
+            retained: true,
+            qty: line.qty,
+          }),
+        });
+      }
+      setSaveState("ok");
+      setTimeout(() => setSaveState("idle"), 3000);
+    } catch {
+      setSaveState("err");
+    }
+  };
+
   const setLineTier = (lineId: string, tier: SentenceTierId) => {
     setScenarios((prev) =>
       prev.map((s) =>
@@ -274,6 +347,14 @@ export function SentenceCalculatorWorkspace({
         />
         {matterId ? (
           <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              disabled={lines.length === 0 || saveState === "saving"}
+              className="rounded border border-white/20 px-4 py-2 text-sm text-white disabled:opacity-50"
+              onClick={() => void pushToChargeMatrix()}
+            >
+              Pousser vers la matrice
+            </button>
             <button
               type="button"
               disabled={!result || saveState === "saving"}

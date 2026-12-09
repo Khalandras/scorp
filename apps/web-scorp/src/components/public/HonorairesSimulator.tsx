@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   honorairesActesCabinet,
   honorairesForfaitsEntreprise,
@@ -20,8 +20,17 @@ const PROFILES = [
   { id: "penal", label: "Urgence pénale" },
 ];
 
-export function HonorairesSimulator() {
-  const [profile, setProfile] = useState("all");
+export function HonorairesSimulator({
+  pageProfile,
+  onPageProfileChange,
+}: {
+  pageProfile?: string;
+  onPageProfileChange?: (p: string) => void;
+} = {}) {
+  const [profile, setProfile] = useState(pageProfile ?? "all");
+  useEffect(() => {
+    if (pageProfile) setProfile(pageProfile);
+  }, [pageProfile]);
   const [partForfait, setPartForfait] = useState(honorairesForfaitsParticulier[0]!.id);
   const [entForfait, setEntForfait] = useState(honorairesForfaitsEntreprise[0]!.id);
   const [palier, setPalier] = useState(1);
@@ -65,7 +74,14 @@ export function HonorairesSimulator() {
     <div className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[var(--scorp-border)] p-5">
       <p className="text-xs uppercase tracking-widest text-[var(--scorp-gold)]">Simulateur indicatif</p>
       <div className="mt-3">
-        <VitrineProfileFilter value={profile} onChange={setProfile} options={PROFILES} />
+        <VitrineProfileFilter
+          value={profile}
+          onChange={(v) => {
+            setProfile(v);
+            onPageProfileChange?.(v);
+          }}
+          options={PROFILES}
+        />
       </div>
       {profile === "part" ? (
         <label className="mt-3 block text-sm">

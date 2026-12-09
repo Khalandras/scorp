@@ -14,7 +14,7 @@ export const facadeHero = {
   name: brand.publicHeroTitle,
   subtitle: brand.publicHeroSubtitle,
   lead: "Défense pénale, enquête et conseil devant les juridictions de San Andreas. Trois pôles, une exigence commune.",
-  subRosa: "Sub rosa : les affaires sensibles ne circulent pas hors des voies prévues.",
+  subRosa: "Les affaires sensibles sont traitées hors des circuits grand public, sur audition préalable.",
   quote:
     "La défense ne commence pas à la barre. Elle commence quand le client confie les faits, et quand chaque pièce a été relue.",
   quoteAuthor: "Maître Zachary Sinclair",
@@ -68,10 +68,10 @@ export const facadeCharterBand = {
 } as const;
 
 export const facadeCharterRedactedClause =
-  "Canal d'urgence et filière renseignement : activation sous protocole sub rosa uniquement, sans trace dans les circuits grand public.";
+  "Canal d'urgence et filière renseignement : activation sur protocole cabinet uniquement, sans diffusion hors entretiens prévus.";
 
 export const facadeExpertisesRedactedClause =
-  "Intervention immédiate hors plages de permanence : cellule Inquiry mobilisable sur filière chiffrée dédiée aux dossiers sensibles.";
+  "Intervention immédiate hors plages de permanence : cellule Inquiry mobilisable sur dossiers sensibles, sous accord préalable du cabinet.";
 
 export const facadeCharter = [
   {

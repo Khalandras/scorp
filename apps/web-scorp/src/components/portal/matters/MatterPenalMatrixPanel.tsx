@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { MatterChargeCompareBar } from "@/components/portal/matters/MatterChargeCompareBar";
 import { SentenceInfractionSearch } from "@/components/portal/sentence/SentenceInfractionSearch";
 import { usePortalExportOverlay } from "@/components/motion/PortalMotionPrimitives";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
+import type { MatterChargeScenarios } from "@/lib/matters/matter-charge-scenarios";
 import type { MatterChargeStrategy } from "@khalandras/db-scorp";
 
 type ChargeRow = {
@@ -26,13 +28,16 @@ export function MatterPenalMatrixPanel({
   const overlay = usePortalExportOverlay();
   const toast = useScorpToast();
   const [charges, setCharges] = useState<ChargeRow[]>([]);
+  const [scenarios, setScenarios] = useState<MatterChargeScenarios | null>(null);
+  const [lastDiscordMemo, setLastDiscordMemo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/portal/matters/${matterId}/charges`);
     if (!res.ok) return;
-    const data = (await res.json()) as { charges: ChargeRow[] };
+    const data = (await res.json()) as { charges: ChargeRow[]; scenarios: MatterChargeScenarios | null };
     setCharges(data.charges ?? []);
+    setScenarios(data.scenarios ?? null);
   }, [matterId]);
 
   useEffect(() => {
@@ -80,9 +85,20 @@ export function MatterPenalMatrixPanel({
       toast.error("Kit impossible à générer.");
       return;
     }
-    const data = (await res.json()) as { jpegUrl: string };
+    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    setLastDiscordMemo(data.discordMemo ?? null);
     window.open(data.jpegUrl, "_blank");
     toast.success("Kit d'audience prêt.");
+  }
+
+  async function copyDiscordMemo() {
+    const text = lastDiscordMemo;
+    if (!text) {
+      toast.error("Générez d'abord le kit JPEG.");
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    toast.success("Mémo Discord copié.");
   }
 
   function pushToCalculator() {
@@ -94,6 +110,7 @@ export function MatterPenalMatrixPanel({
 
   return (
     <div className="space-y-4">
+      <MatterChargeCompareBar scenarios={scenarios} />
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -110,6 +127,14 @@ export function MatterPenalMatrixPanel({
           onClick={() => void exportKit()}
         >
           Kit d&apos;audience JPEG
+        </button>
+        <button
+          type="button"
+          className="scorp-btn-ghost px-3 py-1.5 text-xs"
+          disabled={!lastDiscordMemo}
+          onClick={() => void copyDiscordMemo()}
+        >
+          Copier mémo Discord
         </button>
         <Link
           href={`/portal/matters/${matterId}?tab=sentence`}

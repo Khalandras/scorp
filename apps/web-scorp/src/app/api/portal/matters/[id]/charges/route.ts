@@ -6,6 +6,7 @@ import {
   updateMatterCharge,
 } from "@/lib/matters/matter-charges";
 import { importChargesFromLatestAnalysis } from "@/lib/matters/import-analysis-charges";
+import { computeMatterChargeScenarios } from "@/lib/matters/matter-charge-scenarios";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { hasMinRole, requireUser } from "@/lib/session";
 import { MatterChargeProsecutionStatus, MatterChargeStrategy, scorpDb, SiteRole } from "@khalandras/db-scorp";
@@ -17,8 +18,16 @@ export async function GET(_req: Request, ctx: Ctx) {
   const { user } = await requireUser();
   const { id } = await ctx.params;
   await assertMatterAccess(user, id);
+  const matter = await scorpDb.matter.findUnique({
+    where: { id },
+    select: { legalCorpusKey: true },
+  });
   const charges = await listMatterCharges(id);
-  return NextResponse.json({ charges });
+  const scenarios =
+    hasMinRole(user.siteRole, SiteRole.ASSISTANT)
+      ? await computeMatterChargeScenarios(id, matter?.legalCorpusKey ?? null)
+      : null;
+  return NextResponse.json({ charges, scenarios });
 }
 
 const postSchema = z.object({
