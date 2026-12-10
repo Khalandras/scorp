@@ -222,6 +222,8 @@ export async function updateUserAdmin(formData: FormData) {
       },
       update: { orgRole, grants, status: "ACTIVE" },
     });
+    const { syncOrgPortalAccessForUser } = await import("@/lib/portal/sync-org-portal-access");
+    await syncOrgPortalAccessForUser(userId, { orgRole, becameActive: true });
   }
 
   await scorpDb.moderationLog.create({

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
 import { upsertOrganizationMember } from "@/lib/org/membership-service";
+import { syncOrgPortalAccessForUser } from "@/lib/portal/sync-org-portal-access";
 import { OrgRole, OrganizationMemberStatus, scorpDb } from "@khalandras/db-scorp";
 import { z } from "zod";
 
@@ -90,6 +91,10 @@ export async function POST(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
 
+  if (status === OrganizationMemberStatus.ACTIVE) {
+    await syncOrgPortalAccessForUser(userId, { orgRole, becameActive: true });
+  }
+
   return NextResponse.json({ ok: true }, { status: 201 });
 }
 
@@ -135,6 +140,10 @@ export async function PATCH(request: Request, ctx: Ctx) {
 
   if (result.error) {
     return NextResponse.json({ error: result.error }, { status: 400 });
+  }
+
+  if (status === OrganizationMemberStatus.ACTIVE) {
+    await syncOrgPortalAccessForUser(parsed.data.userId, { orgRole, becameActive: true });
   }
 
   return NextResponse.json({ ok: true });

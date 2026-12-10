@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { getScorpAuthToken } from "@/lib/middleware-auth-token";
 import { appendClearScorpAuthCookies } from "@/lib/scorp-clear-auth-cookies";
 import { MIN_CLIENT_RANK, MIN_LEDGER_RANK, SITE_ROLE_RANK } from "@/lib/site-role";
+import { satisfiesClientPortalRank } from "@/lib/portal/middleware-client-rank";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -54,12 +55,19 @@ export async function middleware(request: NextRequest) {
     if (!userId) {
       return NextResponse.redirect(new URL("/login", request.url));
     }
-    const rank = SITE_ROLE_RANK[siteRole] ?? 0;
-    if (rank < MIN_CLIENT_RANK) {
+    const clientPortal = await satisfiesClientPortalRank(siteRole, userId);
+    if (!clientPortal) {
       if (pathname === "/portal" || pathname.startsWith("/portal?")) {
         return NextResponse.redirect(new URL("/onboarding", request.url));
       }
-      if (pathname.startsWith("/portal/tools") || pathname.startsWith("/portal/matters")) {
+      if (
+        pathname.startsWith("/portal/tools") ||
+        pathname.startsWith("/portal/matters") ||
+        pathname.startsWith("/portal/conventions") ||
+        pathname.startsWith("/portal/entreprise") ||
+        pathname.startsWith("/portal/inbox") ||
+        pathname.startsWith("/portal/code")
+      ) {
         return NextResponse.redirect(new URL("/onboarding", request.url));
       }
     }

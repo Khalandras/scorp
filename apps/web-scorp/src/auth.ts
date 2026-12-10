@@ -168,8 +168,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           delete (token as Record<string, unknown>).sub;
         }
       } else if (account?.provider === "credentials" && token.sub) {
+        const userId = token.sub as string;
+        const { healVisitorOrgPortalAccess } = await import("@/lib/portal/sync-org-portal-access");
+        await healVisitorOrgPortalAccess(userId);
         const user = await scorpDb.user.findUnique({
-          where: { id: token.sub as string },
+          where: { id: userId },
           include: { profile: true },
         });
         if (user) {
@@ -178,8 +181,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           delete (token as Record<string, unknown>).sub;
         }
       } else if (token.sub) {
+        const userId = token.sub as string;
+        const { healVisitorOrgPortalAccess } = await import("@/lib/portal/sync-org-portal-access");
+        await healVisitorOrgPortalAccess(userId);
         const user = await scorpDb.user.findUnique({
-          where: { id: token.sub as string },
+          where: { id: userId },
           include: { profile: true },
         });
         if (user) {

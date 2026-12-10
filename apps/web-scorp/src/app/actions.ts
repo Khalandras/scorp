@@ -292,6 +292,13 @@ export async function createMatterCommisOffice(formData: FormData) {
   const matter = await scorpDb.$transaction(async (tx) => {
     let recordId = clientRecordIdFromForm;
     if (!recordId) {
+      if (displayName) {
+        const dup = await tx.clientRecord.findFirst({
+          where: { displayName: { equals: displayName, mode: "insensitive" } },
+        });
+        if (dup) recordId = dup.id;
+      }
+      if (!recordId) {
       const clientRecord = await tx.clientRecord.create({
         data: {
           displayName,
@@ -299,6 +306,7 @@ export async function createMatterCommisOffice(formData: FormData) {
         },
       });
       recordId = clientRecord.id;
+      }
     } else {
       const existing = await tx.clientRecord.findUnique({ where: { id: recordId } });
       if (existing && displayName) {
