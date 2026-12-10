@@ -30,6 +30,7 @@ enum HostedAssetSource {
 
 enum PortalInviteKind {
   EMPLOYER_OWNER
+  EMPLOYER_CO_OWNER
   CLIENT_RECORD
   MATTER_CLIENT
   ORG_B2B_SIGNER

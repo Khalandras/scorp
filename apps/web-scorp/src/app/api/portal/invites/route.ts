@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PortalInviteKind, PortalInviteStatus, scorpDb } from "@khalandras/db-scorp";
 import { getContractsApiUser } from "@/lib/contracts/api-auth";
 import { isContractsStaff } from "@/lib/contracts/access";
+import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
 import {
   hashPortalInviteToken,
   newPortalInviteToken,
@@ -14,6 +15,10 @@ import { z } from "zod";
 const bodySchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("EMPLOYER_OWNER"),
+    employerOrgId: z.string().min(1),
+  }),
+  z.object({
+    kind: z.literal("EMPLOYER_CO_OWNER"),
     employerOrgId: z.string().min(1),
   }),
   z.object({
@@ -36,13 +41,25 @@ export async function POST(request: Request) {
   const authResult = await getContractsApiUser();
   if ("error" in authResult) return authResult.error;
   const { user } = authResult;
-  if (!isContractsStaff(user)) {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  }
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  const kind = parsed.data.kind;
+  if (kind === "EMPLOYER_CO_OWNER") {
+    const org = await scorpDb.employerOrganization.findUnique({
+      where: { id: parsed.data.employerOrgId },
+    });
+    if (!org || org.status !== "ACTIVE" || !org.ownerUserId) {
+      return NextResponse.json({ error: "org_not_found" }, { status: 404 });
+    }
+    if (!(await canManageOrgGovernance(user, org.id))) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+  } else if (!isContractsStaff(user)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
   const token = newPortalInviteToken();
@@ -57,6 +74,21 @@ export async function POST(request: Request) {
     await scorpDb.portalInvite.create({
       data: {
         kind: PortalInviteKind.EMPLOYER_OWNER,
+        tokenHash,
+        employerOrgId: org.id,
+        expiresAt,
+        createdByUserId: user.id,
+        status: PortalInviteStatus.ACTIVE,
+      },
+    });
+  } else if (parsed.data.kind === "EMPLOYER_CO_OWNER") {
+    const org = await scorpDb.employerOrganization.findUnique({ where: { id: parsed.data.employerOrgId } });
+    if (!org || org.status !== "ACTIVE" || !org.ownerUserId) {
+      return NextResponse.json({ error: "org_not_found" }, { status: 404 });
+    }
+    await scorpDb.portalInvite.create({
+      data: {
+        kind: PortalInviteKind.EMPLOYER_CO_OWNER,
         tokenHash,
         employerOrgId: org.id,
         expiresAt,

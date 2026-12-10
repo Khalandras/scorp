@@ -6,6 +6,7 @@ import {
   sectorLabelFr,
 } from "@/lib/contracts/display-labels";
 import { OrgGovernancePanel } from "@/components/portal/contracts/OrgGovernancePanel";
+import { OrgPendingClaimsPanel } from "@/components/portal/entreprise/OrgPendingClaimsPanel";
 import { EmployerOrgLogoUpload } from "@/components/portal/contracts/EmployerOrgLogoUpload";
 import { EmployerOrgSignatureUpload } from "@/components/portal/contracts/EmployerOrgSignatureUpload";
 import { EmployerOrgDeletePanel } from "@/components/portal/contracts/EmployerOrgDeletePanel";
@@ -132,7 +133,10 @@ export function OrgIdentityPanel({
         </>
       ) : null}
       {showGovernance ? (
-        <OrgGovernancePanel orgId={org.id} orgDisplayName={org.displayName} ownerUserId={org.ownerUserId} />
+        <>
+          <OrgPendingClaimsPanel orgId={org.id} />
+          <OrgGovernancePanel orgId={org.id} orgDisplayName={org.displayName} ownerUserId={org.ownerUserId} />
+        </>
       ) : null}
       {canDeleteOrg ? <EmployerOrgDeletePanel orgId={org.id} displayName={org.displayName} /> : null}
     </div>

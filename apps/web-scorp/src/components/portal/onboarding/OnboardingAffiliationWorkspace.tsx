@@ -12,6 +12,7 @@ type ClaimRow = {
   status: string;
   resolutionNote: string | null;
   createdAt: string;
+  requestedOrgRole?: string | null;
 };
 
 export function OnboardingAffiliationWorkspace({
@@ -139,8 +140,21 @@ export function OnboardingAffiliationWorkspace({
       }
       return;
     }
-    setMessage("Demande de rattachement structure transmise au cabinet.");
+    setMessage(
+      requestedOrgRole === "CEO"
+        ? "Demande de rattachement patron transmise au cabinet."
+        : "Demande de copatronat transmise. Le titulaire ou le cabinet validera votre accès.",
+    );
     void loadClaims();
+  }
+
+  function claimStatusLabel(c: ClaimRow): string | null {
+    if (c.kind !== "EMPLOYER_ORG" || c.status !== "PENDING") return null;
+    const role = c.requestedOrgRole ?? "CEO";
+    if (role === "CO_OWNER" || role === "MANAGER") {
+      return "Votre demande de copatronat est en attente de validation par le titulaire de l'entreprise ou le cabinet S·CORP.";
+    }
+    return "Votre demande de rattachement patron est en attente de validation par le cabinet S·CORP.";
   }
 
   if (mode === "choose") {
@@ -148,12 +162,16 @@ export function OnboardingAffiliationWorkspace({
       <div className="space-y-6">
         {claims.length > 0 ? (
           <ul className="space-y-2 text-sm text-[var(--scorp-muted)]">
-            {claims.map((c) => (
-              <li key={c.id}>
-                {c.kind} · {c.status}
-                {c.resolutionNote ? ` · ${c.resolutionNote}` : ""}
-              </li>
-            ))}
+            {claims.map((c) => {
+              const pendingHint = claimStatusLabel(c);
+              return (
+                <li key={c.id}>
+                  {c.kind} · {c.status}
+                  {c.resolutionNote ? ` · ${c.resolutionNote}` : ""}
+                  {pendingHint ? <p className="mt-1 text-xs text-amber-200/90">{pendingHint}</p> : null}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
         <div className="grid gap-3 md:grid-cols-2">
@@ -263,17 +281,19 @@ export function OnboardingAffiliationWorkspace({
           </ul>
           <fieldset className="space-y-2 text-sm">
             <legend className="text-[var(--scorp-muted)]">Rôle demandé</legend>
-            {!selectedOrgHasOwner ? (
-              <label className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  name="requestedOrgRole"
-                  checked={requestedOrgRole === "CEO"}
-                  onChange={() => setRequestedOrgRole("CEO")}
-                />
-                Patron titulaire
-              </label>
-            ) : null}
+            <label className="flex items-center gap-2 text-[var(--scorp-muted)]">
+              <input
+                type="radio"
+                name="requestedOrgRole"
+                checked={requestedOrgRole === "CEO"}
+                disabled={selectedOrgHasOwner}
+                onChange={() => setRequestedOrgRole("CEO")}
+              />
+              Patron titulaire
+              {selectedOrgHasOwner ? (
+                <span className="text-xs">(titulaire principal déjà en poste — demande de copatronat)</span>
+              ) : null}
+            </label>
             <label className="flex items-center gap-2">
               <input
                 type="radio"

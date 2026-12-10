@@ -22,7 +22,7 @@ import { hasMinRole } from "@/lib/session";
 import { facadePortal, facadePortalContracts } from "@/content/facade";
 import { OrgB2bPartnersPanel } from "@/components/portal/b2b/OrgB2bPartnersPanel";
 import { canEditEmployerOrg } from "@/lib/contracts/org-access";
-import { canManageOrgMembersForOrg } from "@/lib/org/org-leadership";
+import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 
 export default async function OrgContractDossierPage({
@@ -45,7 +45,7 @@ export default async function OrgContractDossierPage({
   const canGenerateMandats = canGenerateEngagements(user);
   const membership = membershipForOrg(ctx, orgId);
   const editableOrg = canEditEmployerOrg(user, org, ctx);
-  const showGovernance = staff || canManageOrgMembersForOrg(ctx, orgId);
+  const showGovernance = await canManageOrgGovernance(user, orgId);
   const canWriteContracts =
     staff || (membership && hasOrgGrant(membership.grants, "contracts:write_org"));
   const canFinalizeContracts =

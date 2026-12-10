@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getContractsApiUser } from "@/lib/contracts/api-auth";
-import { isContractsStaff } from "@/lib/contracts/access";
+import { isContractsStaff, orgContractIdsForUser } from "@/lib/contracts/access";
 import {
   buildInitialOrgPay,
   defaultScorpPayload,
@@ -8,7 +8,7 @@ import {
 } from "@/lib/contracts/enrich-payload";
 import type { CompensationModel } from "@/lib/contracts/compensation-policies";
 import { createDraftContract } from "@/lib/contracts/contract-db";
-import { canCreateContractOnOrg, contractOwnerUserIdForOrg } from "@/lib/contracts/org-access";
+import { canCreateContractOnOrgAsync, contractOwnerUserIdForOrg } from "@/lib/contracts/org-access";
 import { EmployerKind, scorpDb } from "@khalandras/db-scorp";
 import { loadGrille } from "@/lib/contracts/content-loader";
 import { lookupSectorGrade } from "@/lib/contracts/grille";
@@ -20,7 +20,15 @@ export async function GET() {
   const { user } = authResult;
   const { listContractsScope } = await import("@/lib/contracts/access");
   const scope = listContractsScope(user);
-  const where = scope.staffView ? {} : { ownerUserId: scope.ownerUserId };
+  const orgMemberContractIds = scope.staffView ? [] : await orgContractIdsForUser(user.id);
+  const where = scope.staffView
+    ? {}
+    : {
+        OR: [
+          { ownerUserId: scope.ownerUserId },
+          ...(orgMemberContractIds.length > 0 ? [{ id: { in: orgMemberContractIds } }] : []),
+        ],
+      };
   const rows = await scorpDb.employmentContract.findMany({
     where,
     orderBy: { updatedAt: "desc" },
@@ -58,7 +66,7 @@ export async function POST(request: Request) {
         status: "ACTIVE",
       },
     });
-    if (!org || !canCreateContractOnOrg(user, org)) {
+    if (!org || !(await canCreateContractOnOrgAsync(user, org))) {
       return NextResponse.json({ error: "org_not_found" }, { status: 404 });
     }
     const grille = loadGrille();

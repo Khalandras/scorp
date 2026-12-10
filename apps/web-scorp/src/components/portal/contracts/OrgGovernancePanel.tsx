@@ -58,6 +58,8 @@ export function OrgGovernancePanel({
   const [orgRole, setOrgRole] = useState<(typeof ROLE_OPTIONS)[number]["value"]>("CO_OWNER");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [coOwnerInviteUrl, setCoOwnerInviteUrl] = useState<string | null>(null);
+  const [coOwnerInviteBusy, setCoOwnerInviteBusy] = useState(false);
 
   const loadMembers = useCallback(async () => {
     const res = await fetch(`/api/portal/employer-orgs/${orgId}/members`);
@@ -160,9 +162,40 @@ export function OrgGovernancePanel({
 
   const activeMembers = members.filter((m) => m.status === "ACTIVE" || m.status === "PENDING");
 
+  async function createCoOwnerInvite() {
+    setCoOwnerInviteBusy(true);
+    setCoOwnerInviteUrl(null);
+    const res = await fetch("/api/portal/invites", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "EMPLOYER_CO_OWNER", employerOrgId: orgId }),
+    });
+    setCoOwnerInviteBusy(false);
+    if (!res.ok) return;
+    const data = (await res.json()) as { url?: string };
+    if (data.url) setCoOwnerInviteUrl(data.url);
+  }
+
   return (
     <div className="mt-4 space-y-4 border-t border-white/10 pt-4">
       <h3 className="text-sm font-medium text-white">Gouvernance et accès</h3>
+
+      {ownerUserId ? (
+        <div className="rounded border border-white/10 bg-black/20 p-3 text-xs">
+          <p className="text-[var(--scorp-muted)]">Inviter un co-patron (lien personnel)</p>
+          <button
+            type="button"
+            className="mt-2 rounded border border-[var(--scorp-gold)]/40 px-2 py-1 text-white disabled:opacity-50"
+            disabled={coOwnerInviteBusy}
+            onClick={() => void createCoOwnerInvite()}
+          >
+            {coOwnerInviteBusy ? "…" : "Générer le lien co-patron"}
+          </button>
+          {coOwnerInviteUrl ? (
+            <p className="mt-2 break-all font-mono text-[10px] text-amber-200/90">{coOwnerInviteUrl}</p>
+          ) : null}
+        </div>
+      ) : null}
 
       <InputSuggestSection
         query={query}

@@ -50,12 +50,21 @@ export default async function InvitationPage({ params }: Props) {
     const orgName =
       resolved.invite.employerOrg?.legalName || resolved.invite.employerOrg?.displayName || "";
 
-    if (resolved.invite.kind === PortalInviteKind.EMPLOYER_OWNER && resolved.invite.employerOrg) {
-      title = facadeInvitation.titleEmployerDirigeant(orgName);
-      detail = facadeInvitation.leadEmployer;
-      body = facadeInvitation.leadEmployer;
+    if (
+      (resolved.invite.kind === PortalInviteKind.EMPLOYER_OWNER ||
+        resolved.invite.kind === PortalInviteKind.EMPLOYER_CO_OWNER) &&
+      resolved.invite.employerOrg
+    ) {
+      const coOwner = resolved.invite.kind === PortalInviteKind.EMPLOYER_CO_OWNER;
+      title = coOwner ? `Co-patron · ${orgName}` : facadeInvitation.titleEmployerDirigeant(orgName);
+      detail = coOwner
+        ? `Invitation à rejoindre ${orgName} en tant que co-patron sur le portail S·CORP.`
+        : facadeInvitation.leadEmployer;
+      body = detail;
       createAccountLabel = facadeInvitation.createAccountEmployer;
-      useInviteLabel = facadeInvitation.useInviteEmployer(orgName);
+      useInviteLabel = coOwner
+        ? `Accepter l'invitation co-patron (${orgName})`
+        : facadeInvitation.useInviteEmployer(orgName);
       steps = facadeInvitation.stepsEmployer;
       showDiscordSecondary = false;
     } else if (resolved.invite.kind === PortalInviteKind.ORG_B2B_SIGNER && resolved.invite.employerOrg) {

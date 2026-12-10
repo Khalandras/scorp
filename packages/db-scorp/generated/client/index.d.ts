@@ -304,6 +304,7 @@ export type HostedAssetSource = (typeof HostedAssetSource)[keyof typeof HostedAs
 
 export const PortalInviteKind: {
   EMPLOYER_OWNER: 'EMPLOYER_OWNER',
+  EMPLOYER_CO_OWNER: 'EMPLOYER_CO_OWNER',
   CLIENT_RECORD: 'CLIENT_RECORD',
   MATTER_CLIENT: 'MATTER_CLIENT',
   ORG_B2B_SIGNER: 'ORG_B2B_SIGNER'

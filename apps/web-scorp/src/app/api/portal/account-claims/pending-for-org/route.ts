@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { isContractsStaff } from "@/lib/contracts/access";
-import { loadClientOrgContext } from "@/lib/org/client-org-context";
-import { canManageOrgMembersForOrg } from "@/lib/org/org-leadership";
+import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
 import { listPendingEmployerClaimsForOrg } from "@/lib/portal/account-claims";
 import { scorpDb } from "@khalandras/db-scorp";
 
@@ -21,9 +19,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "invalid_org" }, { status: 400 });
   }
 
-  const staff = isContractsStaff(user);
-  const ctx = await loadClientOrgContext(user.id);
-  if (!staff && !canManageOrgMembersForOrg(ctx, orgId)) {
+  if (!(await canManageOrgGovernance(user, orgId))) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

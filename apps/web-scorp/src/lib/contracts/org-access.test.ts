@@ -34,4 +34,32 @@ describe("org-access", () => {
     assert.equal(canEditEmployerOrg(staff, org), true);
     assert.equal(canEditEmployerOrg(patron, org), false);
   });
+
+  it("canCreateContractOnOrg via membership grants sans être owner", () => {
+    const org = {
+      id: "org-fukaru",
+      ownerUserId: "patron1",
+      createdByUserId: "patron1",
+      status: "ACTIVE" as const,
+    };
+    const copatron = { id: "co1", siteRole: "CLIENT" as const };
+    const ctx = {
+      clientKind: "MIXED" as const,
+      memberships: [
+        {
+          organizationId: "org-fukaru",
+          orgRole: "CO_OWNER" as const,
+          status: "ACTIVE" as const,
+          grants: {
+            "contracts:read_org": true,
+            "contracts:write_org": true,
+            "contracts:finalize_org": true,
+            "org:manage_members": true,
+          },
+        },
+      ],
+    };
+    assert.equal(canCreateContractOnOrg(copatron, org), false);
+    assert.equal(canCreateContractOnOrg(copatron, org, ctx), true);
+  });
 });

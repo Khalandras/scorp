@@ -10,6 +10,7 @@ import {
 describe("invite-cabinet-credentials", () => {
   it("exige identifiant pour dirigeant et B2B", () => {
     assert.equal(inviteKindRequiresCabinetCredentials(PortalInviteKind.EMPLOYER_OWNER), true);
+    assert.equal(inviteKindRequiresCabinetCredentials(PortalInviteKind.EMPLOYER_CO_OWNER), false);
     assert.equal(inviteKindRequiresCabinetCredentials(PortalInviteKind.ORG_B2B_SIGNER), true);
     assert.equal(inviteKindRequiresCabinetCredentials(PortalInviteKind.MATTER_CLIENT), false);
   });

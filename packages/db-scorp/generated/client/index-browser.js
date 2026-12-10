@@ -1092,6 +1092,7 @@ exports.InterOrgCabinetVisaStatus = exports.$Enums.InterOrgCabinetVisaStatus = {
 
 exports.PortalInviteKind = exports.$Enums.PortalInviteKind = {
   EMPLOYER_OWNER: 'EMPLOYER_OWNER',
+  EMPLOYER_CO_OWNER: 'EMPLOYER_CO_OWNER',
   CLIENT_RECORD: 'CLIENT_RECORD',
   MATTER_CLIENT: 'MATTER_CLIENT',
   ORG_B2B_SIGNER: 'ORG_B2B_SIGNER'

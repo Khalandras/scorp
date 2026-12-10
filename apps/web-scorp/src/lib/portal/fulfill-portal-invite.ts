@@ -206,6 +206,76 @@ async function fulfillEmployerOwnerInvite(
   return { kind: "patron_assigned", redirectPath };
 }
 
+async function fulfillEmployerCoOwnerInvite(
+  inviteId: string,
+  userId: string,
+  employerOrgId: string,
+  redirectPath: string,
+): Promise<FulfillInviteResult> {
+  const invite = await scorpDb.portalInvite.findUnique({ where: { id: inviteId } });
+  if (!invite || !isInviteConsumableByUser(invite, userId)) {
+    return { error: "invite_invalid" };
+  }
+
+  const org = await scorpDb.employerOrganization.findUnique({
+    where: { id: employerOrgId },
+    select: { id: true, ownerUserId: true, status: true },
+  });
+  if (!org || org.status !== "ACTIVE") return { error: "org_not_found" };
+  if (!org.ownerUserId) return { error: "patron_required" };
+
+  try {
+    await scorpDb.$transaction(async (tx) => {
+      const fresh = await tx.portalInvite.findUnique({ where: { id: inviteId } });
+      if (!fresh || !isInviteConsumableByUser(fresh, userId)) {
+        throw new Error("invite_invalid");
+      }
+
+      const memberResult = await upsertOrganizationMemberInTx(tx, {
+        organizationId: employerOrgId,
+        userId,
+        orgRole: OrgRole.CO_OWNER,
+        status: OrganizationMemberStatus.ACTIVE,
+        actorUserId: userId,
+        transferPatron: false,
+        reassignContractOwnership: false,
+      });
+      if (memberResult.error) throw new Error(memberResult.error);
+
+      await promoteUserForPortalClient(tx, userId);
+
+      const now = new Date();
+      await tx.portalInvite.update({
+        where: { id: inviteId },
+        data: {
+          status: PortalInviteStatus.CONSUMED,
+          consumedAt: now,
+          consumedByUserId: userId,
+          reservedForUserId: null,
+        },
+      });
+
+      await tx.moderationLog.create({
+        data: {
+          actorId: userId,
+          targetUserId: userId,
+          action: "co_owner_via_invite",
+          payload: { inviteId, employerOrgId },
+        },
+      });
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "claim_failed";
+    if (msg === "invite_invalid" || msg === "org_not_found") return { error: msg };
+    return { error: "claim_failed" };
+  }
+
+  const { syncOrgPortalAccessForUser } = await import("@/lib/portal/sync-org-portal-access");
+  await syncOrgPortalAccessForUser(userId, { orgRole: OrgRole.CO_OWNER, becameActive: true });
+
+  return { kind: "patron_assigned", redirectPath };
+}
+
 export async function fulfillPortalInviteForUser(
   inviteId: string,
   userId: string,
@@ -292,6 +362,12 @@ export async function fulfillPortalInviteForUser(
     if (!invite.employerOrgId) return { error: "invite_misconfigured" };
     const redirectPath = employerOwnerRedirectPath(invite.employerOrgId);
     return fulfillEmployerOwnerInvite(inviteId, userId, invite.employerOrgId, redirectPath);
+  }
+
+  if (invite.kind === PortalInviteKind.EMPLOYER_CO_OWNER) {
+    if (!invite.employerOrgId) return { error: "invite_misconfigured" };
+    const redirectPath = employerOwnerRedirectPath(invite.employerOrgId);
+    return fulfillEmployerCoOwnerInvite(inviteId, userId, invite.employerOrgId, redirectPath);
   }
 
   return { error: "invite_kind_unknown" };
