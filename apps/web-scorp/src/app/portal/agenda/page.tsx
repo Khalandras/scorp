@@ -49,7 +49,8 @@ export default async function PortalAgendaPage() {
 
   return (
     <PortalPageFrame title="Agenda cabinet" kicker="Docket">
-      <section className="portal-card p-4">
+      <div className="grid gap-4 lg:grid-cols-3">
+      <section className="portal-card portal-card--holo p-4">
         <h2 className="text-sm text-[var(--scorp-gold)]">Tâches dossier</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {tasks.map((t) => (
@@ -64,7 +65,7 @@ export default async function PortalAgendaPage() {
           {tasks.length === 0 ? <li className="text-[var(--scorp-muted)]">Rien de planifié.</li> : null}
         </ul>
       </section>
-      <section className="portal-card mt-4 p-4">
+      <section className="portal-card portal-card--holo p-4">
         <h2 className="text-sm text-[var(--scorp-gold)]">Échéances affaires</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {deadlines.map((m) => (
@@ -78,7 +79,7 @@ export default async function PortalAgendaPage() {
           ))}
         </ul>
       </section>
-      <section className="portal-card mt-4 p-4">
+      <section className="portal-card portal-card--holo p-4">
         <h2 className="text-sm text-[var(--scorp-gold)]">Honoraires · échéances mandats</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {installments.map((i) => (
@@ -89,6 +90,7 @@ export default async function PortalAgendaPage() {
           ))}
         </ul>
       </section>
+      </div>
     </PortalPageFrame>
   );
 }

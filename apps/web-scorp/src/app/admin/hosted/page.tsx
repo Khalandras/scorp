@@ -1,5 +1,4 @@
 import { AdminHostedAssetPanel } from "@/components/admin/AdminHostedAssetPanel";
-import { AdminNav } from "@/components/admin/AdminNav";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeAdminHosted } from "@/content/facade";
 import { scorpPublicBaseUrl } from "@/lib/scorp-public-url";
@@ -54,7 +53,6 @@ export default async function AdminHostedPage({
 
   return (
     <PortalPageFrame title={facadeAdminHosted.pageTitle} kicker="Administration">
-      <AdminNav />
       <AdminHostedAssetPanel
         assets={assets}
         folders={folderRows}

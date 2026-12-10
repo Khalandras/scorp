@@ -1,14 +1,12 @@
 import Link from "next/link";
 import {
-  approveB2bCabinetForm,
-  approveOrgServiceOfferingForm,
-  rejectB2bCabinetForm,
-  rejectOrgServiceOfferingForm,
-} from "@/app/admin-actions";
-import { AdminNav } from "@/components/admin/AdminNav";
+  AdminB2bAgreementsPanel,
+  type AdminB2bAgreementRow,
+  type AdminB2bOfferingRow,
+} from "@/components/admin/AdminB2bAgreementsPanel";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
-import { requireStaff } from "@/lib/session";
 import { facadePortalB2b } from "@/content/facade";
+import { requireStaff } from "@/lib/session";
 import {
   InterOrgAgreementStatus,
   InterOrgCabinetVisaStatus,
@@ -70,11 +68,38 @@ export default async function AdminB2bAgreementsPage({
 
   const agreementsTabActive = !showHistory && !showOfferings;
 
+  const agreementRows: AdminB2bAgreementRow[] = agreements.map((ag) => {
+    const canDecide =
+      ag.status === InterOrgAgreementStatus.PENDING_CABINET ||
+      (ag.status === InterOrgAgreementStatus.ACTIVE &&
+        ag.cabinetVisaStatus === InterOrgCabinetVisaStatus.PENDING);
+    return {
+      id: ag.id,
+      title: ag.title,
+      reference: ag.reference,
+      status: ag.status,
+      cabinetVisaStatus: ag.cabinetVisaStatus,
+      submittedToCabinetAt: ag.submittedToCabinetAt?.toISOString() ?? null,
+      authorOrgName: ag.authorOrg.legalName || ag.authorOrg.displayName,
+      counterpartyOrgName: ag.counterpartyOrg.legalName || ag.counterpartyOrg.displayName,
+      payerOrgName: ag.payerOrg.legalName || ag.payerOrg.displayName,
+      cabinetDecisionNote: ag.cabinetDecisionNote,
+      canDecide,
+      sheetPageHref: `/api/portal/b2b/agreements/${ag.id}/pages/1`,
+    };
+  });
+
+  const offeringRows: AdminB2bOfferingRow[] = pendingOfferings.map((o) => ({
+    id: o.id,
+    label: o.label,
+    description: o.description,
+    unitPrice: o.unitPrice.toString(),
+    orgName: o.employerOrganization.legalName || o.employerOrganization.displayName,
+  }));
+
   return (
     <PortalPageFrame title={facadePortalB2b.listTitle} kicker="Administration">
-      <AdminNav />
-      <h1 className="text-lg text-white">{facadePortalB2b.adminVisaTitle}</h1>
-      <p className="mt-2 text-sm text-[var(--scorp-muted)]">
+      <p className="text-sm text-[var(--scorp-muted)]">
         Contrôle de validité sans qualité de co-contractant.
       </p>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
@@ -100,103 +125,11 @@ export default async function AdminB2bAgreementsPage({
         </Link>
       </div>
 
-      {showOfferings ? (
-        <ul className="mt-8 space-y-4">
-          {pendingOfferings.length === 0 ? (
-            <li className="text-sm text-[var(--scorp-muted)]">Aucune offre en attente.</li>
-          ) : (
-            pendingOfferings.map((o) => (
-              <li key={o.id} className="portal-card space-y-2 p-4 text-sm">
-                <p className="text-white">{o.label}</p>
-                <p className="text-xs text-[var(--scorp-muted)]">
-                  {o.employerOrganization.legalName || o.employerOrganization.displayName} · {o.unitPrice} USD
-                </p>
-                {o.description ? <p className="text-[var(--scorp-muted)]">{o.description}</p> : null}
-                <div className="flex flex-wrap gap-4">
-                  <form action={approveOrgServiceOfferingForm} className="flex flex-wrap items-end gap-2">
-                    <input type="hidden" name="offeringId" value={o.id} />
-                    <input name="resolutionNote" placeholder="Note (optionnel)" className="scorp-field text-sm" />
-                    <button type="submit" className="scorp-btn-primary text-sm">
-                      Approuver libellé
-                    </button>
-                  </form>
-                  <form action={rejectOrgServiceOfferingForm} className="flex flex-1 flex-wrap items-end gap-2">
-                    <input type="hidden" name="offeringId" value={o.id} />
-                    <input
-                      name="resolutionNote"
-                      placeholder="Motif du refus"
-                      className="scorp-field min-w-[12rem] flex-1 text-sm"
-                    />
-                    <button type="submit" className="scorp-btn-secondary text-sm">
-                      Refuser
-                    </button>
-                  </form>
-                </div>
-              </li>
-            ))
-          )}
-        </ul>
-      ) : (
-        <ul className="mt-8 space-y-4">
-          {agreements.length === 0 ? (
-            <li className="text-sm text-[var(--scorp-muted)]">Aucune convention.</li>
-          ) : (
-            agreements.map((ag) => (
-              <li key={ag.id} className="portal-card space-y-3 p-4 text-sm">
-                <p className="text-white">{ag.title}</p>
-                <p className="text-xs text-[var(--scorp-muted)]">
-                  {ag.reference} · {ag.status}
-                  {ag.status === InterOrgAgreementStatus.ACTIVE &&
-                  ag.cabinetVisaStatus === InterOrgCabinetVisaStatus.PENDING
-                    ? " · visa post-activation"
-                    : ""}
-                  {ag.submittedToCabinetAt
-                    ? ` · soumise ${ag.submittedToCabinetAt.toISOString().slice(0, 10)}`
-                    : ""}
-                </p>
-                <p className="text-[var(--scorp-muted)]">
-                  {ag.authorOrg.legalName} ↔ {ag.counterpartyOrg.legalName} · payeur {ag.payerOrg.displayName}
-                </p>
-                <p>
-                  <Link href={`/api/portal/b2b/agreements/${ag.id}/preview`} className="scorp-link text-xs">
-                    Aperçu document
-                  </Link>
-                  {" · "}
-                  <Link href={`/portal/conventions/${ag.id}`} className="scorp-link text-xs">
-                    Fiche portail
-                  </Link>
-                </p>
-                {ag.status === InterOrgAgreementStatus.PENDING_CABINET ||
-                (ag.status === InterOrgAgreementStatus.ACTIVE &&
-                  ag.cabinetVisaStatus === InterOrgCabinetVisaStatus.PENDING) ? (
-                  <div className="flex flex-wrap gap-4">
-                    <form action={approveB2bCabinetForm} className="flex flex-wrap items-end gap-2">
-                      <input type="hidden" name="agreementId" value={ag.id} />
-                      <input name="resolutionNote" placeholder="Note (optionnel)" className="scorp-field text-sm" />
-                      <button type="submit" className="scorp-btn-primary text-sm">
-                        Valider
-                      </button>
-                    </form>
-                    <form action={rejectB2bCabinetForm} className="flex flex-1 flex-wrap items-end gap-2">
-                      <input type="hidden" name="agreementId" value={ag.id} />
-                      <input
-                        name="resolutionNote"
-                        placeholder="Motif du refus"
-                        className="scorp-field min-w-[12rem] flex-1 text-sm"
-                      />
-                      <button type="submit" className="scorp-btn-secondary text-sm">
-                        Refuser
-                      </button>
-                    </form>
-                  </div>
-                ) : ag.cabinetDecisionNote ? (
-                  <p className="text-[var(--scorp-muted)]">{ag.cabinetDecisionNote}</p>
-                ) : null}
-              </li>
-            ))
-          )}
-        </ul>
-      )}
+      <AdminB2bAgreementsPanel
+        mode={showOfferings ? "offerings" : "agreements"}
+        agreements={agreementRows}
+        offerings={offeringRows}
+      />
     </PortalPageFrame>
   );
 }

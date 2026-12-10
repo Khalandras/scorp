@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { approveAccessRequestForm, rejectAccessRequestForm } from "@/app/admin-actions";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminStatusBadge } from "@/components/admin/AdminStatusBadge";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
+import { requestStatusLabel } from "@/lib/admin/admin-labels";
 import { rolesForStaff, SITE_ROLE_LABELS } from "@/lib/admin-roles";
 import { requireStaff } from "@/lib/session";
 import { RequestStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -30,7 +31,6 @@ export default async function AdminRequestsPage({
 
   return (
     <PortalPageFrame title="Demandes d'accès" kicker="Administration">
-      <AdminNav />
       <div className="flex gap-2 text-sm">
         <Link
           href="/admin/requests"
@@ -48,7 +48,7 @@ export default async function AdminRequestsPage({
       </div>
       <ul className="mt-8 space-y-4">
         {requests.map((req) => (
-          <li key={req.id} className="portal-card p-5 text-sm">
+          <li key={req.id} className="portal-card portal-card--holo p-5 text-sm">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-lg text-white">{req.user.profile?.displayName ?? "Sans nom"}</p>
@@ -67,9 +67,10 @@ export default async function AdminRequestsPage({
                   <p className="mt-2 text-xs text-[var(--scorp-gold-dim)]">Note : {req.resolutionNote}</p>
                 ) : null}
               </div>
-              <span className="rounded border border-[var(--portal-border)] px-2 py-0.5 text-xs uppercase tracking-wider text-[var(--scorp-muted)]">
-                {req.status}
-              </span>
+              {(() => {
+                const st = requestStatusLabel(req.status);
+                return <AdminStatusBadge label={st.label} tone={st.tone} />;
+              })()}
             </div>
             {req.status === RequestStatus.PENDING ? (
               <div className="mt-4 flex flex-col gap-3 border-t border-[var(--portal-border)] pt-4 lg:flex-row lg:items-end">

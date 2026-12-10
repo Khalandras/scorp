@@ -17,6 +17,7 @@ import { PortalCockpitMetricsBar } from "@/components/portal/PortalCockpitMetric
 import { PortalClientHomeBanner } from "@/components/portal/PortalClientHomeBanner";
 import { matterPortalCardSpan } from "@/lib/matter-portal-card-span";
 import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
+import { canReviewAccountClaimsAsCabinet } from "@/lib/portal/claim-review-access";
 import { PatronBriefing } from "@/components/portal/PatronBriefing";
 import { loadPatronBriefing } from "@/lib/portal/load-patron-briefing";
 import { PocketTerminalCard } from "@/components/portal/PocketTerminalCard";
@@ -29,6 +30,7 @@ export default async function PortalHome() {
   const { session, user } = await requireUser();
   const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
   const cockpitMetrics = await loadPortalCockpitMetrics(user);
+  const accountClaimsHref = canReviewAccountClaimsAsCabinet(user) ? "/portal/reviews/claims" : null;
   const showPatronBriefing =
     staff && (hasMinRole(user.siteRole, SiteRole.MANAGER) || user.isCeo);
   const patronBriefing = showPatronBriefing ? await loadPatronBriefing() : null;
@@ -64,7 +66,9 @@ export default async function PortalHome() {
         <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadePortal.welcomeSuffix}</p>
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} />
-      {staff ? <PortalCockpitMetricsBar metrics={cockpitMetrics} /> : null}
+      {staff ? (
+        <PortalCockpitMetricsBar metrics={cockpitMetrics} accountClaimsHref={accountClaimsHref} />
+      ) : null}
       {patronBriefing ? <PatronBriefing data={patronBriefing} /> : null}
       {!staff ? <PortalClientHomeBanner blocks={clientBlocks} /> : null}
       {!staff && clientBlocks[0] ? (

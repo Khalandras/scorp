@@ -3,8 +3,9 @@ import {
   approvePatronAttachmentRequestForm,
   rejectPatronAttachmentRequestForm,
 } from "@/app/admin-actions";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminStatusBadge } from "@/components/admin/AdminStatusBadge";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
+import { requestStatusLabel } from "@/lib/admin/admin-labels";
 import { requireStaff } from "@/lib/session";
 import { RequestStatus, scorpDb } from "@khalandras/db-scorp";
 
@@ -23,7 +24,7 @@ export default async function AdminPatronRequestsPage({
       : { status: RequestStatus.PENDING },
     include: {
       requester: { include: { profile: true } },
-      employerOrg: { select: { displayName: true, legalName: true } },
+      employerOrg: { select: { id: true, displayName: true, legalName: true } },
     },
     orderBy: { createdAt: showHistory ? "desc" : "asc" },
     take: showHistory ? 50 : undefined,
@@ -31,9 +32,7 @@ export default async function AdminPatronRequestsPage({
 
   return (
     <PortalPageFrame title="Rattachements dirigeants" kicker="Administration">
-      <AdminNav />
-      <h1 className="text-lg text-white">Demandes de rattachement à une structure</h1>
-      <div className="mt-4 flex gap-2 text-sm">
+      <div className="flex gap-2 text-sm">
         <Link
           href="/admin/patron-requests"
           className={!showHistory ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)] scorp-link"}
@@ -53,14 +52,27 @@ export default async function AdminPatronRequestsPage({
           <li className="text-sm text-[var(--scorp-muted)]">Aucune demande.</li>
         ) : (
           requests.map((req) => (
-            <li key={req.id} className="portal-card space-y-3 p-4 text-sm">
-              <p className="text-white">
-                {req.requester.profile?.displayName ?? req.requester.loginUsername ?? "Compte"} →{" "}
-                {req.employerOrg.legalName || req.employerOrg.displayName}
-              </p>
+            <li key={req.id} className="portal-card portal-card--holo space-y-3 p-4 text-sm">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="text-white">
+                  {req.requester.profile?.displayName ?? req.requester.loginUsername ?? "Compte"} →{" "}
+                  {req.employerOrg.legalName || req.employerOrg.displayName}
+                </p>
+                <AdminStatusBadge {...requestStatusLabel(req.status)} />
+              </div>
               <p className="text-xs text-[var(--scorp-muted)]">
-                {req.createdAt.toISOString().slice(0, 10)}
-                {req.status !== RequestStatus.PENDING ? ` · ${req.status}` : ""}
+                {req.createdAt.toLocaleString("fr-FR")}
+                {req.employerOrgId ? (
+                  <>
+                    {" · "}
+                    <Link
+                      href={`/portal/tools/contracts/org/${req.employerOrgId}`}
+                      className="scorp-link"
+                    >
+                      Dossier structure
+                    </Link>
+                  </>
+                ) : null}
               </p>
               {req.status === RequestStatus.PENDING ? (
                 <div className="flex flex-wrap gap-4">

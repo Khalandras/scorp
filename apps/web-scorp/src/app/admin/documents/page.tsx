@@ -1,4 +1,3 @@
-import { AdminNav } from "@/components/admin/AdminNav";
 import { EngagementsHub } from "@/components/portal/engagements/EngagementsHub";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { catalogForApi } from "@/lib/contracts/engagements/engagement-registry";
@@ -34,13 +33,13 @@ export default async function AdminDocumentsPage() {
 
   return (
     <PortalPageFrame title="Documents juridiques" kicker="Administration">
-      <AdminNav />
       {canGenerate || hasMinRole(user.siteRole, SiteRole.ASSISTANT) ? (
         <>
         <p className="mb-4 text-sm text-[var(--scorp-muted)]">
           Pour retrouver l&apos;historique des révisions JPEG, créez depuis le dossier entreprise
           (Mandats clients → dossier ou À classer). L&apos;atelier ci-dessous sert aux brouillons et nouveaux modèles.
         </p>
+        <div className="portal-card portal-card--holo">
         <EngagementsHub
           orgs={orgs.map((o) => ({
             id: o.id,
@@ -60,6 +59,7 @@ export default async function AdminDocumentsPage() {
             updatedAt: e.updatedAt.toISOString(),
           }))}
         />
+        </div>
         </>
       ) : (
         <p className="text-sm text-[var(--scorp-muted)]">
