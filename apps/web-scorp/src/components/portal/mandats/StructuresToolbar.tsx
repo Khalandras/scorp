@@ -14,7 +14,11 @@ import { mergeSearchParams } from "@/lib/portal/merge-search-params";
 const LOCAL_ONLY_SUGGEST_ORG_COUNT = 30;
 const LOCAL_SUGGEST_CAP = 200;
 
-export type StructuresQuickFilter = "all" | "active" | "no_patron";
+export type StructuresQuickFilter =
+  | "all"
+  | "active_partners"
+  | "negotiation"
+  | "alerts";
 
 type OrgRow = OrgFilterRow & {
   counts?: { cdi: number; conventions: number; affaires: number };
@@ -41,6 +45,8 @@ export function StructuresToolbar({
   quickFilter,
   onQuickFilterChange,
   createOrgAction,
+  structuresView = "grid",
+  onStructuresViewChange,
 }: {
   orgs: OrgRow[];
   staff: boolean;
@@ -50,6 +56,8 @@ export function StructuresToolbar({
   quickFilter: StructuresQuickFilter;
   onQuickFilterChange: (next: StructuresQuickFilter) => void;
   createOrgAction?: ReactNode;
+  structuresView?: "grid" | "pipeline";
+  onStructuresViewChange?: (view: "grid" | "pipeline") => void;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -161,25 +169,48 @@ export function StructuresToolbar({
             ))}
           </ul>
         ) : null}
-        <div className="font-portal-mono flex flex-wrap gap-2 text-[10px] uppercase tracking-wider">
+        <div className="font-portal-mono flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wider">
           <button type="button" className={chipClass(quickFilter === "all")} onClick={() => onQuickFilterChange("all")}>
             Toutes
           </button>
           <button
             type="button"
-            className={chipClass(quickFilter === "active")}
-            onClick={() => onQuickFilterChange("active")}
+            className={chipClass(quickFilter === "active_partners")}
+            onClick={() => onQuickFilterChange("active_partners")}
           >
-            Avec activité (&gt; 0)
+            Partenaires actifs
           </button>
-          {staff ? (
-            <button
-              type="button"
-              className={chipClass(quickFilter === "no_patron")}
-              onClick={() => onQuickFilterChange("no_patron")}
-            >
-              Sans patron rattaché
-            </button>
+          <button
+            type="button"
+            className={chipClass(quickFilter === "negotiation")}
+            onClick={() => onQuickFilterChange("negotiation")}
+          >
+            En négociation
+          </button>
+          <button
+            type="button"
+            className={chipClass(quickFilter === "alerts")}
+            onClick={() => onQuickFilterChange("alerts")}
+          >
+            Alertes / à relancer
+          </button>
+          {onStructuresViewChange ? (
+            <span className="ml-auto flex gap-1 normal-case">
+              <button
+                type="button"
+                className={chipClass(structuresView === "grid")}
+                onClick={() => onStructuresViewChange("grid")}
+              >
+                Grille
+              </button>
+              <button
+                type="button"
+                className={chipClass(structuresView === "pipeline")}
+                onClick={() => onStructuresViewChange("pipeline")}
+              >
+                Pipeline
+              </button>
+            </span>
           ) : null}
         </div>
       </div>

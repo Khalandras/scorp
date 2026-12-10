@@ -17,7 +17,8 @@ import { PortalCockpitMetricsBar } from "@/components/portal/PortalCockpitMetric
 import { PortalClientHomeBanner } from "@/components/portal/PortalClientHomeBanner";
 import { matterPortalCardSpan } from "@/lib/matter-portal-card-span";
 import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
-import { TreasuryHub } from "@/components/portal/TreasuryHub";
+import { PatronBriefing } from "@/components/portal/PatronBriefing";
+import { loadPatronBriefing } from "@/lib/portal/load-patron-briefing";
 import { PocketTerminalCard } from "@/components/portal/PocketTerminalCard";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
@@ -26,9 +27,12 @@ import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 export default async function PortalHome() {
   const { session, user } = await requireUser();
-  const cockpitMetrics = await loadPortalCockpitMetrics(user);
-  const name = resolveDisplayName(user, session);
   const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
+  const cockpitMetrics = await loadPortalCockpitMetrics(user);
+  const showPatronBriefing =
+    staff && (hasMinRole(user.siteRole, SiteRole.MANAGER) || user.isCeo);
+  const patronBriefing = showPatronBriefing ? await loadPatronBriefing() : null;
+  const name = resolveDisplayName(user, session);
   const matterSpan = hasMinRole(user.siteRole, SiteRole.CLIENT)
     ? await matterPortalCardSpan(user)
     : 0;
@@ -61,7 +65,7 @@ export default async function PortalHome() {
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} />
       {staff ? <PortalCockpitMetricsBar metrics={cockpitMetrics} /> : null}
-      {staff && hasMinRole(user.siteRole, SiteRole.MANAGER) ? <TreasuryHub /> : null}
+      {patronBriefing ? <PatronBriefing data={patronBriefing} /> : null}
       {!staff ? <PortalClientHomeBanner blocks={clientBlocks} /> : null}
       {!staff && clientBlocks[0] ? (
         <PocketTerminalCard matterHref={clientBlocks[0].href} matterLabel={clientBlocks[0].title} />

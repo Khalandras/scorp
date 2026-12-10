@@ -521,11 +521,25 @@ exports.Prisma.EmployerOrganizationScalarFieldEnum = {
   patronAssignedAt: 'patronAssignedAt',
   clientRecordId: 'clientRecordId',
   status: 'status',
+  crmStage: 'crmStage',
+  accountTier: 'accountTier',
+  lastInteractionAt: 'lastInteractionAt',
   logoStorageKey: 'logoStorageKey',
   representativeSignatureStorageKey: 'representativeSignatureStorageKey',
   contractThemeJson: 'contractThemeJson',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CrmInteractionLogScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  organizationId: 'organizationId',
+  clientRecordId: 'clientRecordId',
+  matterId: 'matterId',
+  authorUserId: 'authorUserId',
+  kind: 'kind',
+  summary: 'summary'
 };
 
 exports.Prisma.ClientEngagementScalarFieldEnum = {
@@ -988,6 +1002,29 @@ exports.EmployerOrganizationStatus = exports.$Enums.EmployerOrganizationStatus =
   ARCHIVED: 'ARCHIVED'
 };
 
+exports.OrgCrmStage = exports.$Enums.OrgCrmStage = {
+  PROSPECT: 'PROSPECT',
+  CONTACTED: 'CONTACTED',
+  PROPOSAL: 'PROPOSAL',
+  ACTIVE: 'ACTIVE',
+  RENEWAL: 'RENEWAL'
+};
+
+exports.OrgAccountTier = exports.$Enums.OrgAccountTier = {
+  S: 'S',
+  A: 'A',
+  B: 'B',
+  WATCH: 'WATCH'
+};
+
+exports.CrmInteractionKind = exports.$Enums.CrmInteractionKind = {
+  CALL: 'CALL',
+  MEETING: 'MEETING',
+  PAYMENT: 'PAYMENT',
+  NOTE: 'NOTE',
+  SYSTEM: 'SYSTEM'
+};
+
 exports.ClientEngagementStatus = exports.$Enums.ClientEngagementStatus = {
   DRAFT: 'DRAFT',
   NEGOTIATING: 'NEGOTIATING',
@@ -1170,6 +1207,7 @@ exports.Prisma.ModelName = {
   Sighting: 'Sighting',
   Attachment: 'Attachment',
   EmployerOrganization: 'EmployerOrganization',
+  CrmInteractionLog: 'CrmInteractionLog',
   ClientEngagement: 'ClientEngagement',
   ClientEngagementRevision: 'ClientEngagementRevision',
   OrganizationMember: 'OrganizationMember',

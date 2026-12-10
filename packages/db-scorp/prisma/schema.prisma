@@ -238,6 +238,29 @@ enum EmployerOrganizationStatus {
   ARCHIVED
 }
 
+enum OrgCrmStage {
+  PROSPECT
+  CONTACTED
+  PROPOSAL
+  ACTIVE
+  RENEWAL
+}
+
+enum OrgAccountTier {
+  S
+  A
+  B
+  WATCH
+}
+
+enum CrmInteractionKind {
+  CALL
+  MEETING
+  PAYMENT
+  NOTE
+  SYSTEM
+}
+
 enum EmployerLegalForm {
   LTD
   SOLE_PROP
@@ -371,6 +394,7 @@ model User {
   hostedAssetsUploaded        HostedAsset[]            @relation("HostedAssetUploader")
   accountClaimsSubmitted      AccountClaimRequest[]    @relation("AccountClaimRequester")
   accountClaimsReviewed       AccountClaimRequest[]    @relation("AccountClaimReviewer")
+  crmInteractionLogsAuthored  CrmInteractionLog[]
 
   @@index([discordId])
   @@index([loginUsername])
@@ -464,6 +488,7 @@ model ClientRecord {
   portalInvites PortalInvite[]
   accountClaimRequests AccountClaimRequest[]
   matterParticipants   MatterParticipant[]
+  crmInteractionLogs   CrmInteractionLog[]
 
   @@index([displayName])
   @@index([linkedUserId])
@@ -513,6 +538,7 @@ model Matter {
   internalNotes     MatterInternalNote[]
   auditLogs         MatterAuditLog[]
   exports           MatterExport[]
+  crmInteractionLogs CrmInteractionLog[]
 
   @@index([clientUserId])
   @@index([clientRecordId])
@@ -939,6 +965,9 @@ model EmployerOrganization {
   clientRecordId        String?
   clientRecord          ClientRecord?            @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
   status                EmployerOrganizationStatus @default(ACTIVE)
+  crmStage              OrgCrmStage              @default(PROSPECT)
+  accountTier           OrgAccountTier           @default(B)
+  lastInteractionAt     DateTime?
   logoStorageKey        String?
   representativeSignatureStorageKey String?
   contractThemeJson     Json?
@@ -946,6 +975,7 @@ model EmployerOrganization {
   updatedAt             DateTime                 @updatedAt
 
   contracts EmploymentContract[]
+  crmInteractionLogs    CrmInteractionLog[]
   matters   Matter[]
   members   OrganizationMember[]
   clientEngagements ClientEngagement[]
@@ -963,6 +993,26 @@ model EmployerOrganization {
   @@index([createdByUserId])
   @@index([clientRecordId])
   @@index([status])
+  @@index([lastInteractionAt])
+}
+
+model CrmInteractionLog {
+  id               String             @id @default(cuid())
+  createdAt        DateTime           @default(now())
+  organizationId   String?
+  organization     EmployerOrganization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  clientRecordId   String?
+  clientRecord     ClientRecord?      @relation(fields: [clientRecordId], references: [id], onDelete: Cascade)
+  matterId         String?
+  matter           Matter?            @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  authorUserId     String
+  author           User               @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+  kind             CrmInteractionKind @default(NOTE)
+  summary          String             @db.VarChar(500)
+
+  @@index([organizationId, createdAt])
+  @@index([clientRecordId, createdAt])
+  @@index([matterId, createdAt])
 }
 
 model ClientEngagement {

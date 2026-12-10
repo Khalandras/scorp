@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { canEditEngagement } from "@/lib/engagements/engagement-access";
 import { generatePaymentReceiptJpeg } from "@/lib/engagements/receipt-render";
+import { createCrmInteraction } from "@/lib/portal/crm-interactions";
 import { hasMinRole, requireUser } from "@/lib/session";
-import { EngagementInstallmentStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
+import {
+  CrmInteractionKind,
+  EngagementInstallmentStatus,
+  SiteRole,
+  scorpDb,
+} from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -29,6 +35,15 @@ export async function POST(_request: Request, ctx: Ctx) {
       markedByUserId: user.id,
     },
   });
+
+  if (installment.engagement.organizationId) {
+    await createCrmInteraction({
+      authorUserId: user.id,
+      organizationId: installment.engagement.organizationId,
+      kind: CrmInteractionKind.PAYMENT,
+      summary: `Encaissement · ${installment.label}`,
+    });
+  }
 
   const receipt = await generatePaymentReceiptJpeg(id, user.id);
   if ("error" in receipt) {

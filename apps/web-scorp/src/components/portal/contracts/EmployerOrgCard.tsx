@@ -39,6 +39,11 @@ export function EmployerOrgCard({
   counts,
   staff,
   canGenerateMandats,
+  crmStage,
+  accountTier,
+  healthStatus = "green",
+  healthHint = "",
+  onQuickPreview,
 }: {
   id: string;
   displayName: string;
@@ -52,7 +57,14 @@ export function EmployerOrgCard({
   counts: { cdi: number; conventions: number; affaires: number };
   staff: boolean;
   canGenerateMandats?: boolean;
+  crmStage?: string;
+  accountTier?: string;
+  healthStatus?: "green" | "orange" | "red";
+  healthHint?: string;
+  onQuickPreview?: () => void;
 }) {
+  const healthDot =
+    healthStatus === "red" ? "🔴" : healthStatus === "orange" ? "🟠" : "🟢";
   const logoUrl = logoStorageKey
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
@@ -89,7 +101,17 @@ export function EmployerOrgCard({
             )}
           </div>
           <div className="min-w-0 flex-1 pr-6">
-            <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-sm" title={healthHint}>
+                {healthDot}
+              </span>
+              <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
+              {accountTier === "S" ? (
+                <span className="rounded border border-[var(--scorp-gold)]/50 px-1 py-0.5 font-portal-mono text-[8px] uppercase tracking-wide text-[var(--scorp-gold)]">
+                  Tier S
+                </span>
+              ) : null}
+            </div>
             <p className="mt-0.5 truncate text-xs text-[var(--scorp-muted)]">{legalName}</p>
             {sectorLabel || legalFormLabel ? (
               <p className="mt-1 text-[10px] text-[var(--scorp-muted)]">
@@ -138,6 +160,18 @@ export function EmployerOrgCard({
         >
           + Convention B2B
         </Link>
+        {onQuickPreview ? (
+          <button
+            type="button"
+            className={footerActionClass}
+            onClick={(e) => {
+              e.stopPropagation();
+              onQuickPreview();
+            }}
+          >
+            Aperçu
+          </button>
+        ) : null}
         <Link
           href={dossierHref}
           className="relative ml-auto text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"

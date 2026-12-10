@@ -37,6 +37,7 @@ export function OrgContractDossierWorkspace({
   affaires,
   echanges,
   actions,
+  interactionBar,
 }: {
   orgId: string;
   displayName: string;
@@ -49,6 +50,7 @@ export function OrgContractDossierWorkspace({
   affaires: ReactNode;
   echanges: ReactNode;
   actions: ReactNode;
+  interactionBar?: ReactNode;
 }) {
   const searchParams = useSearchParams();
   const raw = searchParams.get("tab");
@@ -83,6 +85,7 @@ export function OrgContractDossierWorkspace({
         <h1 className="mt-2 font-display text-xl text-white">{displayName}</h1>
         <p className="text-sm text-[var(--scorp-muted)]">{legalName}</p>
       </div>
+      {interactionBar}
       <div className="flex flex-wrap gap-2">{actions}</div>
       {clientRecordId ? (
         <p className="text-xs text-[var(--scorp-muted)]">

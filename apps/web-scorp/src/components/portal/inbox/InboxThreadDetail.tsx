@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { InboxComposer } from "@/components/portal/inbox/InboxComposer";
 
 type Attachment = { id: string; fileName: string };
 type Message = {
@@ -18,6 +19,7 @@ type Thread = {
   status: string;
   publicSenderName: string | null;
   publicSenderContact: string | null;
+  organization?: { id: string; displayName: string } | null;
   messages: Message[];
 };
 
@@ -192,52 +194,9 @@ export function InboxThreadDetail({ threadId }: { threadId: string }) {
         setInternalNote={setInternalNote}
         canManage={canManage}
         error={error}
+        organizationDisplayName={thread.organization?.displayName ?? null}
         onSend={() => void send()}
       />
-    </div>
-  );
-}
-
-function InboxComposer(props: {
-  body: string;
-  setBody: (v: string) => void;
-  files: FileList | null;
-  setFiles: (v: FileList | null) => void;
-  internalNote: boolean;
-  setInternalNote: (v: boolean) => void;
-  canManage: boolean;
-  error: string | null;
-  onSend: () => void;
-}) {
-  return (
-    <div className="portal-card space-y-3 p-6">
-      <textarea
-        className="scorp-field w-full"
-        rows={4}
-        value={props.body}
-        onChange={(e) => props.setBody(e.target.value)}
-        placeholder="Réponse…"
-      />
-      <input
-        type="file"
-        multiple
-        accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,application/pdf,image/*"
-        onChange={(e) => props.setFiles(e.target.files)}
-      />
-      {props.canManage && (
-        <label className="flex items-center gap-2 text-xs text-[var(--scorp-muted)]">
-          <input
-            type="checkbox"
-            checked={props.internalNote}
-            onChange={(e) => props.setInternalNote(e.target.checked)}
-          />
-          Note interne (non visible client)
-        </label>
-      )}
-      {props.error && <p className="text-sm text-red-300">{props.error}</p>}
-      <button type="button" className="scorp-btn-primary text-sm" onClick={props.onSend}>
-        Envoyer
-      </button>
     </div>
   );
 }

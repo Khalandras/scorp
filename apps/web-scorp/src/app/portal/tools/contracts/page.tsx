@@ -17,7 +17,8 @@ import { listSectors } from "@/lib/contracts/grille";
 import { loadCompensationPoliciesFile } from "@/lib/contracts/content-loader";
 import { catalogForApi } from "@/lib/contracts/engagements/engagement-registry";
 import { MandatsClientsWorkspace } from "@/components/portal/mandats/MandatsClientsWorkspace";
-import { MatterStatus, scorpDb, SiteRole } from "@khalandras/db-scorp";
+import { loadCrmOrgSnapshots } from "@/lib/portal/crm-org-snapshot";
+import { ClientEngagementStatus, MatterStatus, scorpDb, SiteRole } from "@khalandras/db-scorp";
 
 export default async function ContractsHomePage({
   searchParams,
@@ -82,17 +83,42 @@ export default async function ContractsHomePage({
   const sectors = listSectors().map((s) => ({ id: s.id, labelFr: s.labelFr }));
   const defaultPolicyBySector = loadCompensationPoliciesFile().defaultPolicyBySector;
 
-  const orgCards = orgs.map((o) => ({
-    id: o.id,
-    displayName: o.displayName,
-    legalName: o.legalName,
-    representativeName: o.representativeName,
-    hasPatronAccount: o.ownerUserId != null,
-    legalFormLabel: legalFormLabelFr(o.legalForm),
-    logoStorageKey: o.logoStorageKey ?? null,
-    sectorLabel: o.defaultSectorId ? sectorLabelFr(o.defaultSectorId) : null,
-    counts: countsByOrg.get(o.id) ?? { cdi: 0, conventions: 0, affaires: 0 },
-  }));
+  const crmSnapshots = await loadCrmOrgSnapshots(orgIds);
+
+  const negotiatingOrgIds = new Set<string>();
+  if (orgIds.length > 0) {
+    const negotiating = await scorpDb.clientEngagement.findMany({
+      where: {
+        organizationId: { in: orgIds },
+        status: ClientEngagementStatus.NEGOTIATING,
+      },
+      select: { organizationId: true },
+      distinct: ["organizationId"],
+    });
+    for (const row of negotiating) {
+      if (row.organizationId) negotiatingOrgIds.add(row.organizationId);
+    }
+  }
+
+  const orgCards = orgs.map((o) => {
+    const crm = crmSnapshots.get(o.id);
+    return {
+      id: o.id,
+      displayName: o.displayName,
+      legalName: o.legalName,
+      representativeName: o.representativeName,
+      hasPatronAccount: o.ownerUserId != null,
+      legalFormLabel: legalFormLabelFr(o.legalForm),
+      logoStorageKey: o.logoStorageKey ?? null,
+      sectorLabel: o.defaultSectorId ? sectorLabelFr(o.defaultSectorId) : null,
+      counts: countsByOrg.get(o.id) ?? { cdi: 0, conventions: 0, affaires: 0 },
+      crmStage: crm?.crmStage ?? "PROSPECT",
+      accountTier: crm?.accountTier ?? "B",
+      healthStatus: crm?.healthStatus ?? "green",
+      healthHint: crm?.healthHint ?? "",
+      hasFinalMandate: crm?.hasFinalMandate ?? false,
+    };
+  });
 
   const unassigned =
     showEngagementsAtelier
@@ -168,6 +194,7 @@ export default async function ContractsHomePage({
         <Suspense fallback={<p className="text-sm text-[var(--scorp-muted)]">Chargement…</p>}>
           <MandatsClientsWorkspace
             orgs={orgCards}
+            negotiatingOrgIds={[...negotiatingOrgIds]}
             initialQ={initialQ}
             staff={staff}
             canGenerateMandats={canGenerateMandats}

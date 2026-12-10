@@ -179,6 +179,11 @@ export type Attachment = $Result.DefaultSelection<Prisma.$AttachmentPayload>
  */
 export type EmployerOrganization = $Result.DefaultSelection<Prisma.$EmployerOrganizationPayload>
 /**
+ * Model CrmInteractionLog
+ * 
+ */
+export type CrmInteractionLog = $Result.DefaultSelection<Prisma.$CrmInteractionLogPayload>
+/**
  * Model ClientEngagement
  * 
  */
@@ -605,6 +610,38 @@ export const EmployerOrganizationStatus: {
 export type EmployerOrganizationStatus = (typeof EmployerOrganizationStatus)[keyof typeof EmployerOrganizationStatus]
 
 
+export const OrgCrmStage: {
+  PROSPECT: 'PROSPECT',
+  CONTACTED: 'CONTACTED',
+  PROPOSAL: 'PROPOSAL',
+  ACTIVE: 'ACTIVE',
+  RENEWAL: 'RENEWAL'
+};
+
+export type OrgCrmStage = (typeof OrgCrmStage)[keyof typeof OrgCrmStage]
+
+
+export const OrgAccountTier: {
+  S: 'S',
+  A: 'A',
+  B: 'B',
+  WATCH: 'WATCH'
+};
+
+export type OrgAccountTier = (typeof OrgAccountTier)[keyof typeof OrgAccountTier]
+
+
+export const CrmInteractionKind: {
+  CALL: 'CALL',
+  MEETING: 'MEETING',
+  PAYMENT: 'PAYMENT',
+  NOTE: 'NOTE',
+  SYSTEM: 'SYSTEM'
+};
+
+export type CrmInteractionKind = (typeof CrmInteractionKind)[keyof typeof CrmInteractionKind]
+
+
 export const EmployerLegalForm: {
   LTD: 'LTD',
   SOLE_PROP: 'SOLE_PROP',
@@ -838,6 +875,18 @@ export const EmployerKind: typeof $Enums.EmployerKind
 export type EmployerOrganizationStatus = $Enums.EmployerOrganizationStatus
 
 export const EmployerOrganizationStatus: typeof $Enums.EmployerOrganizationStatus
+
+export type OrgCrmStage = $Enums.OrgCrmStage
+
+export const OrgCrmStage: typeof $Enums.OrgCrmStage
+
+export type OrgAccountTier = $Enums.OrgAccountTier
+
+export const OrgAccountTier: typeof $Enums.OrgAccountTier
+
+export type CrmInteractionKind = $Enums.CrmInteractionKind
+
+export const CrmInteractionKind: typeof $Enums.CrmInteractionKind
 
 export type EmployerLegalForm = $Enums.EmployerLegalForm
 
@@ -1326,6 +1375,16 @@ export class PrismaClient<
     * ```
     */
   get employerOrganization(): Prisma.EmployerOrganizationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.crmInteractionLog`: Exposes CRUD operations for the **CrmInteractionLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CrmInteractionLogs
+    * const crmInteractionLogs = await prisma.crmInteractionLog.findMany()
+    * ```
+    */
+  get crmInteractionLog(): Prisma.CrmInteractionLogDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.clientEngagement`: Exposes CRUD operations for the **ClientEngagement** model.
@@ -1980,6 +2039,7 @@ export namespace Prisma {
     Sighting: 'Sighting',
     Attachment: 'Attachment',
     EmployerOrganization: 'EmployerOrganization',
+    CrmInteractionLog: 'CrmInteractionLog',
     ClientEngagement: 'ClientEngagement',
     ClientEngagementRevision: 'ClientEngagementRevision',
     OrganizationMember: 'OrganizationMember',
@@ -2016,7 +2076,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4462,6 +4522,80 @@ export namespace Prisma {
           }
         }
       }
+      CrmInteractionLog: {
+        payload: Prisma.$CrmInteractionLogPayload<ExtArgs>
+        fields: Prisma.CrmInteractionLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CrmInteractionLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CrmInteractionLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          findFirst: {
+            args: Prisma.CrmInteractionLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CrmInteractionLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          findMany: {
+            args: Prisma.CrmInteractionLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>[]
+          }
+          create: {
+            args: Prisma.CrmInteractionLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          createMany: {
+            args: Prisma.CrmInteractionLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CrmInteractionLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>[]
+          }
+          delete: {
+            args: Prisma.CrmInteractionLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          update: {
+            args: Prisma.CrmInteractionLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.CrmInteractionLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CrmInteractionLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CrmInteractionLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.CrmInteractionLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrmInteractionLogPayload>
+          }
+          aggregate: {
+            args: Prisma.CrmInteractionLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCrmInteractionLog>
+          }
+          groupBy: {
+            args: Prisma.CrmInteractionLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CrmInteractionLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CrmInteractionLogCountArgs<ExtArgs>
+            result: $Utils.Optional<CrmInteractionLogCountAggregateOutputType> | number
+          }
+        }
+      }
       ClientEngagement: {
         payload: Prisma.$ClientEngagementPayload<ExtArgs>
         fields: Prisma.ClientEngagementFieldRefs
@@ -5923,6 +6057,7 @@ export namespace Prisma {
     sighting?: SightingOmit
     attachment?: AttachmentOmit
     employerOrganization?: EmployerOrganizationOmit
+    crmInteractionLog?: CrmInteractionLogOmit
     clientEngagement?: ClientEngagementOmit
     clientEngagementRevision?: ClientEngagementRevisionOmit
     organizationMember?: OrganizationMemberOmit
@@ -6069,6 +6204,7 @@ export namespace Prisma {
     hostedAssetsUploaded: number
     accountClaimsSubmitted: number
     accountClaimsReviewed: number
+    crmInteractionLogsAuthored: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6120,6 +6256,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: boolean | UserCountOutputTypeCountHostedAssetsUploadedArgs
     accountClaimsSubmitted?: boolean | UserCountOutputTypeCountAccountClaimsSubmittedArgs
     accountClaimsReviewed?: boolean | UserCountOutputTypeCountAccountClaimsReviewedArgs
+    crmInteractionLogsAuthored?: boolean | UserCountOutputTypeCountCrmInteractionLogsAuthoredArgs
   }
 
   // Custom InputTypes
@@ -6469,6 +6606,13 @@ export namespace Prisma {
     where?: AccountClaimRequestWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCrmInteractionLogsAuthoredArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrmInteractionLogWhereInput
+  }
+
 
   /**
    * Count Type LegalArticleCountOutputType
@@ -6512,6 +6656,7 @@ export namespace Prisma {
     portalInvites: number
     accountClaimRequests: number
     matterParticipants: number
+    crmInteractionLogs: number
   }
 
   export type ClientRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6521,6 +6666,7 @@ export namespace Prisma {
     portalInvites?: boolean | ClientRecordCountOutputTypeCountPortalInvitesArgs
     accountClaimRequests?: boolean | ClientRecordCountOutputTypeCountAccountClaimRequestsArgs
     matterParticipants?: boolean | ClientRecordCountOutputTypeCountMatterParticipantsArgs
+    crmInteractionLogs?: boolean | ClientRecordCountOutputTypeCountCrmInteractionLogsArgs
   }
 
   // Custom InputTypes
@@ -6576,6 +6722,13 @@ export namespace Prisma {
     where?: MatterParticipantWhereInput
   }
 
+  /**
+   * ClientRecordCountOutputType without action
+   */
+  export type ClientRecordCountOutputTypeCountCrmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrmInteractionLogWhereInput
+  }
+
 
   /**
    * Count Type MatterCountOutputType
@@ -6601,6 +6754,7 @@ export namespace Prisma {
     internalNotes: number
     auditLogs: number
     exports: number
+    crmInteractionLogs: number
   }
 
   export type MatterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6623,6 +6777,7 @@ export namespace Prisma {
     internalNotes?: boolean | MatterCountOutputTypeCountInternalNotesArgs
     auditLogs?: boolean | MatterCountOutputTypeCountAuditLogsArgs
     exports?: boolean | MatterCountOutputTypeCountExportsArgs
+    crmInteractionLogs?: boolean | MatterCountOutputTypeCountCrmInteractionLogsArgs
   }
 
   // Custom InputTypes
@@ -6767,6 +6922,13 @@ export namespace Prisma {
    */
   export type MatterCountOutputTypeCountExportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatterExportWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountCrmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrmInteractionLogWhereInput
   }
 
 
@@ -7020,6 +7182,7 @@ export namespace Prisma {
 
   export type EmployerOrganizationCountOutputType = {
     contracts: number
+    crmInteractionLogs: number
     matters: number
     members: number
     clientEngagements: number
@@ -7036,6 +7199,7 @@ export namespace Prisma {
 
   export type EmployerOrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contracts?: boolean | EmployerOrganizationCountOutputTypeCountContractsArgs
+    crmInteractionLogs?: boolean | EmployerOrganizationCountOutputTypeCountCrmInteractionLogsArgs
     matters?: boolean | EmployerOrganizationCountOutputTypeCountMattersArgs
     members?: boolean | EmployerOrganizationCountOutputTypeCountMembersArgs
     clientEngagements?: boolean | EmployerOrganizationCountOutputTypeCountClientEngagementsArgs
@@ -7066,6 +7230,13 @@ export namespace Prisma {
    */
   export type EmployerOrganizationCountOutputTypeCountContractsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmploymentContractWhereInput
+  }
+
+  /**
+   * EmployerOrganizationCountOutputType without action
+   */
+  export type EmployerOrganizationCountOutputTypeCountCrmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrmInteractionLogWhereInput
   }
 
   /**
@@ -7685,6 +7856,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
     accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
+    crmInteractionLogsAuthored?: boolean | User$crmInteractionLogsAuthoredArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -7793,6 +7965,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
     accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
+    crmInteractionLogsAuthored?: boolean | User$crmInteractionLogsAuthoredArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7850,6 +8023,7 @@ export namespace Prisma {
       hostedAssetsUploaded: Prisma.$HostedAssetPayload<ExtArgs>[]
       accountClaimsSubmitted: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       accountClaimsReviewed: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
+      crmInteractionLogsAuthored: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8310,6 +8484,7 @@ export namespace Prisma {
     hostedAssetsUploaded<T extends User$hostedAssetsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$hostedAssetsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimsSubmitted<T extends User$accountClaimsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimsReviewed<T extends User$accountClaimsReviewedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    crmInteractionLogsAuthored<T extends User$crmInteractionLogsAuthoredArgs<ExtArgs> = {}>(args?: Subset<T, User$crmInteractionLogsAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9910,6 +10085,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AccountClaimRequestScalarFieldEnum | AccountClaimRequestScalarFieldEnum[]
+  }
+
+  /**
+   * User.crmInteractionLogsAuthored
+   */
+  export type User$crmInteractionLogsAuthoredArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    where?: CrmInteractionLogWhereInput
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    cursor?: CrmInteractionLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
   }
 
   /**
@@ -14687,6 +14886,7 @@ export namespace Prisma {
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientRecord"]>
 
@@ -14743,6 +14943,7 @@ export namespace Prisma {
     portalInvites?: boolean | ClientRecord$portalInvitesArgs<ExtArgs>
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14765,6 +14966,7 @@ export namespace Prisma {
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
       accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       matterParticipants: Prisma.$MatterParticipantPayload<ExtArgs>[]
+      crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15179,6 +15381,7 @@ export namespace Prisma {
     portalInvites<T extends ClientRecord$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimRequests<T extends ClientRecord$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matterParticipants<T extends ClientRecord$matterParticipantsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$matterParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    crmInteractionLogs<T extends ClientRecord$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15796,6 +15999,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClientRecord.crmInteractionLogs
+   */
+  export type ClientRecord$crmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    where?: CrmInteractionLogWhereInput
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    cursor?: CrmInteractionLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
    * ClientRecord without action
    */
   export type ClientRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16116,6 +16343,7 @@ export namespace Prisma {
     internalNotes?: boolean | Matter$internalNotesArgs<ExtArgs>
     auditLogs?: boolean | Matter$auditLogsArgs<ExtArgs>
     exports?: boolean | Matter$exportsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matter"]>
 
@@ -16218,6 +16446,7 @@ export namespace Prisma {
     internalNotes?: boolean | Matter$internalNotesArgs<ExtArgs>
     auditLogs?: boolean | Matter$auditLogsArgs<ExtArgs>
     exports?: boolean | Matter$exportsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16256,6 +16485,7 @@ export namespace Prisma {
       internalNotes: Prisma.$MatterInternalNotePayload<ExtArgs>[]
       auditLogs: Prisma.$MatterAuditLogPayload<ExtArgs>[]
       exports: Prisma.$MatterExportPayload<ExtArgs>[]
+      crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16694,6 +16924,7 @@ export namespace Prisma {
     internalNotes<T extends Matter$internalNotesArgs<ExtArgs> = {}>(args?: Subset<T, Matter$internalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterInternalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends Matter$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     exports<T extends Matter$exportsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$exportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterExportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    crmInteractionLogs<T extends Matter$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17649,6 +17880,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MatterExportScalarFieldEnum | MatterExportScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.crmInteractionLogs
+   */
+  export type Matter$crmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    where?: CrmInteractionLogWhereInput
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    cursor?: CrmInteractionLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
   }
 
   /**
@@ -46246,6 +46501,9 @@ export namespace Prisma {
     patronAssignedAt: Date | null
     clientRecordId: string | null
     status: $Enums.EmployerOrganizationStatus | null
+    crmStage: $Enums.OrgCrmStage | null
+    accountTier: $Enums.OrgAccountTier | null
+    lastInteractionAt: Date | null
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
     createdAt: Date | null
@@ -46266,6 +46524,9 @@ export namespace Prisma {
     patronAssignedAt: Date | null
     clientRecordId: string | null
     status: $Enums.EmployerOrganizationStatus | null
+    crmStage: $Enums.OrgCrmStage | null
+    accountTier: $Enums.OrgAccountTier | null
+    lastInteractionAt: Date | null
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
     createdAt: Date | null
@@ -46286,6 +46547,9 @@ export namespace Prisma {
     patronAssignedAt: number
     clientRecordId: number
     status: number
+    crmStage: number
+    accountTier: number
+    lastInteractionAt: number
     logoStorageKey: number
     representativeSignatureStorageKey: number
     contractThemeJson: number
@@ -46309,6 +46573,9 @@ export namespace Prisma {
     patronAssignedAt?: true
     clientRecordId?: true
     status?: true
+    crmStage?: true
+    accountTier?: true
+    lastInteractionAt?: true
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
     createdAt?: true
@@ -46329,6 +46596,9 @@ export namespace Prisma {
     patronAssignedAt?: true
     clientRecordId?: true
     status?: true
+    crmStage?: true
+    accountTier?: true
+    lastInteractionAt?: true
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
     createdAt?: true
@@ -46349,6 +46619,9 @@ export namespace Prisma {
     patronAssignedAt?: true
     clientRecordId?: true
     status?: true
+    crmStage?: true
+    accountTier?: true
+    lastInteractionAt?: true
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
     contractThemeJson?: true
@@ -46443,6 +46716,9 @@ export namespace Prisma {
     patronAssignedAt: Date | null
     clientRecordId: string | null
     status: $Enums.EmployerOrganizationStatus
+    crmStage: $Enums.OrgCrmStage
+    accountTier: $Enums.OrgAccountTier
+    lastInteractionAt: Date | null
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
     contractThemeJson: JsonValue | null
@@ -46481,6 +46757,9 @@ export namespace Prisma {
     patronAssignedAt?: boolean
     clientRecordId?: boolean
     status?: boolean
+    crmStage?: boolean
+    accountTier?: boolean
+    lastInteractionAt?: boolean
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
@@ -46490,6 +46769,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     clientRecord?: boolean | EmployerOrganization$clientRecordArgs<ExtArgs>
     contracts?: boolean | EmployerOrganization$contractsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | EmployerOrganization$crmInteractionLogsArgs<ExtArgs>
     matters?: boolean | EmployerOrganization$mattersArgs<ExtArgs>
     members?: boolean | EmployerOrganization$membersArgs<ExtArgs>
     clientEngagements?: boolean | EmployerOrganization$clientEngagementsArgs<ExtArgs>
@@ -46519,6 +46799,9 @@ export namespace Prisma {
     patronAssignedAt?: boolean
     clientRecordId?: boolean
     status?: boolean
+    crmStage?: boolean
+    accountTier?: boolean
+    lastInteractionAt?: boolean
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
@@ -46543,6 +46826,9 @@ export namespace Prisma {
     patronAssignedAt?: boolean
     clientRecordId?: boolean
     status?: boolean
+    crmStage?: boolean
+    accountTier?: boolean
+    lastInteractionAt?: boolean
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
@@ -46567,6 +46853,9 @@ export namespace Prisma {
     patronAssignedAt?: boolean
     clientRecordId?: boolean
     status?: boolean
+    crmStage?: boolean
+    accountTier?: boolean
+    lastInteractionAt?: boolean
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
@@ -46574,12 +46863,13 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type EmployerOrganizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "legalName" | "addressRp" | "defaultSectorId" | "legalForm" | "compensationPolicy" | "representativeName" | "ownerUserId" | "createdByUserId" | "patronAssignedAt" | "clientRecordId" | "status" | "logoStorageKey" | "representativeSignatureStorageKey" | "contractThemeJson" | "createdAt" | "updatedAt", ExtArgs["result"]["employerOrganization"]>
+  export type EmployerOrganizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "legalName" | "addressRp" | "defaultSectorId" | "legalForm" | "compensationPolicy" | "representativeName" | "ownerUserId" | "createdByUserId" | "patronAssignedAt" | "clientRecordId" | "status" | "crmStage" | "accountTier" | "lastInteractionAt" | "logoStorageKey" | "representativeSignatureStorageKey" | "contractThemeJson" | "createdAt" | "updatedAt", ExtArgs["result"]["employerOrganization"]>
   export type EmployerOrganizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     ownerUser?: boolean | EmployerOrganization$ownerUserArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     clientRecord?: boolean | EmployerOrganization$clientRecordArgs<ExtArgs>
     contracts?: boolean | EmployerOrganization$contractsArgs<ExtArgs>
+    crmInteractionLogs?: boolean | EmployerOrganization$crmInteractionLogsArgs<ExtArgs>
     matters?: boolean | EmployerOrganization$mattersArgs<ExtArgs>
     members?: boolean | EmployerOrganization$membersArgs<ExtArgs>
     clientEngagements?: boolean | EmployerOrganization$clientEngagementsArgs<ExtArgs>
@@ -46612,6 +46902,7 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       clientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
       contracts: Prisma.$EmploymentContractPayload<ExtArgs>[]
+      crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
       matters: Prisma.$MatterPayload<ExtArgs>[]
       members: Prisma.$OrganizationMemberPayload<ExtArgs>[]
       clientEngagements: Prisma.$ClientEngagementPayload<ExtArgs>[]
@@ -46639,6 +46930,9 @@ export namespace Prisma {
       patronAssignedAt: Date | null
       clientRecordId: string | null
       status: $Enums.EmployerOrganizationStatus
+      crmStage: $Enums.OrgCrmStage
+      accountTier: $Enums.OrgAccountTier
+      lastInteractionAt: Date | null
       logoStorageKey: string | null
       representativeSignatureStorageKey: string | null
       contractThemeJson: Prisma.JsonValue | null
@@ -47042,6 +47336,7 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     clientRecord<T extends EmployerOrganization$clientRecordArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$clientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     contracts<T extends EmployerOrganization$contractsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmploymentContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    crmInteractionLogs<T extends EmployerOrganization$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matters<T extends EmployerOrganization$mattersArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$mattersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     members<T extends EmployerOrganization$membersArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clientEngagements<T extends EmployerOrganization$clientEngagementsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$clientEngagementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -47096,6 +47391,9 @@ export namespace Prisma {
     readonly patronAssignedAt: FieldRef<"EmployerOrganization", 'DateTime'>
     readonly clientRecordId: FieldRef<"EmployerOrganization", 'String'>
     readonly status: FieldRef<"EmployerOrganization", 'EmployerOrganizationStatus'>
+    readonly crmStage: FieldRef<"EmployerOrganization", 'OrgCrmStage'>
+    readonly accountTier: FieldRef<"EmployerOrganization", 'OrgAccountTier'>
+    readonly lastInteractionAt: FieldRef<"EmployerOrganization", 'DateTime'>
     readonly logoStorageKey: FieldRef<"EmployerOrganization", 'String'>
     readonly representativeSignatureStorageKey: FieldRef<"EmployerOrganization", 'String'>
     readonly contractThemeJson: FieldRef<"EmployerOrganization", 'Json'>
@@ -47559,6 +47857,30 @@ export namespace Prisma {
   }
 
   /**
+   * EmployerOrganization.crmInteractionLogs
+   */
+  export type EmployerOrganization$crmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    where?: CrmInteractionLogWhereInput
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    cursor?: CrmInteractionLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
    * EmployerOrganization.matters
    */
   export type EmployerOrganization$mattersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -47862,6 +48184,1184 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: EmployerOrganizationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CrmInteractionLog
+   */
+
+  export type AggregateCrmInteractionLog = {
+    _count: CrmInteractionLogCountAggregateOutputType | null
+    _min: CrmInteractionLogMinAggregateOutputType | null
+    _max: CrmInteractionLogMaxAggregateOutputType | null
+  }
+
+  export type CrmInteractionLogMinAggregateOutputType = {
+    id: string | null
+    createdAt: Date | null
+    organizationId: string | null
+    clientRecordId: string | null
+    matterId: string | null
+    authorUserId: string | null
+    kind: $Enums.CrmInteractionKind | null
+    summary: string | null
+  }
+
+  export type CrmInteractionLogMaxAggregateOutputType = {
+    id: string | null
+    createdAt: Date | null
+    organizationId: string | null
+    clientRecordId: string | null
+    matterId: string | null
+    authorUserId: string | null
+    kind: $Enums.CrmInteractionKind | null
+    summary: string | null
+  }
+
+  export type CrmInteractionLogCountAggregateOutputType = {
+    id: number
+    createdAt: number
+    organizationId: number
+    clientRecordId: number
+    matterId: number
+    authorUserId: number
+    kind: number
+    summary: number
+    _all: number
+  }
+
+
+  export type CrmInteractionLogMinAggregateInputType = {
+    id?: true
+    createdAt?: true
+    organizationId?: true
+    clientRecordId?: true
+    matterId?: true
+    authorUserId?: true
+    kind?: true
+    summary?: true
+  }
+
+  export type CrmInteractionLogMaxAggregateInputType = {
+    id?: true
+    createdAt?: true
+    organizationId?: true
+    clientRecordId?: true
+    matterId?: true
+    authorUserId?: true
+    kind?: true
+    summary?: true
+  }
+
+  export type CrmInteractionLogCountAggregateInputType = {
+    id?: true
+    createdAt?: true
+    organizationId?: true
+    clientRecordId?: true
+    matterId?: true
+    authorUserId?: true
+    kind?: true
+    summary?: true
+    _all?: true
+  }
+
+  export type CrmInteractionLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrmInteractionLog to aggregate.
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrmInteractionLogs to fetch.
+     */
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CrmInteractionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrmInteractionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrmInteractionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CrmInteractionLogs
+    **/
+    _count?: true | CrmInteractionLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CrmInteractionLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CrmInteractionLogMaxAggregateInputType
+  }
+
+  export type GetCrmInteractionLogAggregateType<T extends CrmInteractionLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateCrmInteractionLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCrmInteractionLog[P]>
+      : GetScalarType<T[P], AggregateCrmInteractionLog[P]>
+  }
+
+
+
+
+  export type CrmInteractionLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrmInteractionLogWhereInput
+    orderBy?: CrmInteractionLogOrderByWithAggregationInput | CrmInteractionLogOrderByWithAggregationInput[]
+    by: CrmInteractionLogScalarFieldEnum[] | CrmInteractionLogScalarFieldEnum
+    having?: CrmInteractionLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CrmInteractionLogCountAggregateInputType | true
+    _min?: CrmInteractionLogMinAggregateInputType
+    _max?: CrmInteractionLogMaxAggregateInputType
+  }
+
+  export type CrmInteractionLogGroupByOutputType = {
+    id: string
+    createdAt: Date
+    organizationId: string | null
+    clientRecordId: string | null
+    matterId: string | null
+    authorUserId: string
+    kind: $Enums.CrmInteractionKind
+    summary: string
+    _count: CrmInteractionLogCountAggregateOutputType | null
+    _min: CrmInteractionLogMinAggregateOutputType | null
+    _max: CrmInteractionLogMaxAggregateOutputType | null
+  }
+
+  type GetCrmInteractionLogGroupByPayload<T extends CrmInteractionLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CrmInteractionLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CrmInteractionLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CrmInteractionLogGroupByOutputType[P]>
+            : GetScalarType<T[P], CrmInteractionLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CrmInteractionLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    organizationId?: boolean
+    clientRecordId?: boolean
+    matterId?: boolean
+    authorUserId?: boolean
+    kind?: boolean
+    summary?: boolean
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["crmInteractionLog"]>
+
+  export type CrmInteractionLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    organizationId?: boolean
+    clientRecordId?: boolean
+    matterId?: boolean
+    authorUserId?: boolean
+    kind?: boolean
+    summary?: boolean
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["crmInteractionLog"]>
+
+  export type CrmInteractionLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    organizationId?: boolean
+    clientRecordId?: boolean
+    matterId?: boolean
+    authorUserId?: boolean
+    kind?: boolean
+    summary?: boolean
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["crmInteractionLog"]>
+
+  export type CrmInteractionLogSelectScalar = {
+    id?: boolean
+    createdAt?: boolean
+    organizationId?: boolean
+    clientRecordId?: boolean
+    matterId?: boolean
+    authorUserId?: boolean
+    kind?: boolean
+    summary?: boolean
+  }
+
+  export type CrmInteractionLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "organizationId" | "clientRecordId" | "matterId" | "authorUserId" | "kind" | "summary", ExtArgs["result"]["crmInteractionLog"]>
+  export type CrmInteractionLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CrmInteractionLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CrmInteractionLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | CrmInteractionLog$organizationArgs<ExtArgs>
+    clientRecord?: boolean | CrmInteractionLog$clientRecordArgs<ExtArgs>
+    matter?: boolean | CrmInteractionLog$matterArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CrmInteractionLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CrmInteractionLog"
+    objects: {
+      organization: Prisma.$EmployerOrganizationPayload<ExtArgs> | null
+      clientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
+      matter: Prisma.$MatterPayload<ExtArgs> | null
+      author: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      createdAt: Date
+      organizationId: string | null
+      clientRecordId: string | null
+      matterId: string | null
+      authorUserId: string
+      kind: $Enums.CrmInteractionKind
+      summary: string
+    }, ExtArgs["result"]["crmInteractionLog"]>
+    composites: {}
+  }
+
+  type CrmInteractionLogGetPayload<S extends boolean | null | undefined | CrmInteractionLogDefaultArgs> = $Result.GetResult<Prisma.$CrmInteractionLogPayload, S>
+
+  type CrmInteractionLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CrmInteractionLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CrmInteractionLogCountAggregateInputType | true
+    }
+
+  export interface CrmInteractionLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CrmInteractionLog'], meta: { name: 'CrmInteractionLog' } }
+    /**
+     * Find zero or one CrmInteractionLog that matches the filter.
+     * @param {CrmInteractionLogFindUniqueArgs} args - Arguments to find a CrmInteractionLog
+     * @example
+     * // Get one CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CrmInteractionLogFindUniqueArgs>(args: SelectSubset<T, CrmInteractionLogFindUniqueArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CrmInteractionLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CrmInteractionLogFindUniqueOrThrowArgs} args - Arguments to find a CrmInteractionLog
+     * @example
+     * // Get one CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CrmInteractionLogFindUniqueOrThrowArgs>(args: SelectSubset<T, CrmInteractionLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CrmInteractionLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogFindFirstArgs} args - Arguments to find a CrmInteractionLog
+     * @example
+     * // Get one CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CrmInteractionLogFindFirstArgs>(args?: SelectSubset<T, CrmInteractionLogFindFirstArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CrmInteractionLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogFindFirstOrThrowArgs} args - Arguments to find a CrmInteractionLog
+     * @example
+     * // Get one CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CrmInteractionLogFindFirstOrThrowArgs>(args?: SelectSubset<T, CrmInteractionLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CrmInteractionLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CrmInteractionLogs
+     * const crmInteractionLogs = await prisma.crmInteractionLog.findMany()
+     * 
+     * // Get first 10 CrmInteractionLogs
+     * const crmInteractionLogs = await prisma.crmInteractionLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const crmInteractionLogWithIdOnly = await prisma.crmInteractionLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CrmInteractionLogFindManyArgs>(args?: SelectSubset<T, CrmInteractionLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CrmInteractionLog.
+     * @param {CrmInteractionLogCreateArgs} args - Arguments to create a CrmInteractionLog.
+     * @example
+     * // Create one CrmInteractionLog
+     * const CrmInteractionLog = await prisma.crmInteractionLog.create({
+     *   data: {
+     *     // ... data to create a CrmInteractionLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends CrmInteractionLogCreateArgs>(args: SelectSubset<T, CrmInteractionLogCreateArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CrmInteractionLogs.
+     * @param {CrmInteractionLogCreateManyArgs} args - Arguments to create many CrmInteractionLogs.
+     * @example
+     * // Create many CrmInteractionLogs
+     * const crmInteractionLog = await prisma.crmInteractionLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CrmInteractionLogCreateManyArgs>(args?: SelectSubset<T, CrmInteractionLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CrmInteractionLogs and returns the data saved in the database.
+     * @param {CrmInteractionLogCreateManyAndReturnArgs} args - Arguments to create many CrmInteractionLogs.
+     * @example
+     * // Create many CrmInteractionLogs
+     * const crmInteractionLog = await prisma.crmInteractionLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CrmInteractionLogs and only return the `id`
+     * const crmInteractionLogWithIdOnly = await prisma.crmInteractionLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CrmInteractionLogCreateManyAndReturnArgs>(args?: SelectSubset<T, CrmInteractionLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CrmInteractionLog.
+     * @param {CrmInteractionLogDeleteArgs} args - Arguments to delete one CrmInteractionLog.
+     * @example
+     * // Delete one CrmInteractionLog
+     * const CrmInteractionLog = await prisma.crmInteractionLog.delete({
+     *   where: {
+     *     // ... filter to delete one CrmInteractionLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CrmInteractionLogDeleteArgs>(args: SelectSubset<T, CrmInteractionLogDeleteArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CrmInteractionLog.
+     * @param {CrmInteractionLogUpdateArgs} args - Arguments to update one CrmInteractionLog.
+     * @example
+     * // Update one CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CrmInteractionLogUpdateArgs>(args: SelectSubset<T, CrmInteractionLogUpdateArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CrmInteractionLogs.
+     * @param {CrmInteractionLogDeleteManyArgs} args - Arguments to filter CrmInteractionLogs to delete.
+     * @example
+     * // Delete a few CrmInteractionLogs
+     * const { count } = await prisma.crmInteractionLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CrmInteractionLogDeleteManyArgs>(args?: SelectSubset<T, CrmInteractionLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CrmInteractionLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CrmInteractionLogs
+     * const crmInteractionLog = await prisma.crmInteractionLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CrmInteractionLogUpdateManyArgs>(args: SelectSubset<T, CrmInteractionLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CrmInteractionLogs and returns the data updated in the database.
+     * @param {CrmInteractionLogUpdateManyAndReturnArgs} args - Arguments to update many CrmInteractionLogs.
+     * @example
+     * // Update many CrmInteractionLogs
+     * const crmInteractionLog = await prisma.crmInteractionLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CrmInteractionLogs and only return the `id`
+     * const crmInteractionLogWithIdOnly = await prisma.crmInteractionLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CrmInteractionLogUpdateManyAndReturnArgs>(args: SelectSubset<T, CrmInteractionLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CrmInteractionLog.
+     * @param {CrmInteractionLogUpsertArgs} args - Arguments to update or create a CrmInteractionLog.
+     * @example
+     * // Update or create a CrmInteractionLog
+     * const crmInteractionLog = await prisma.crmInteractionLog.upsert({
+     *   create: {
+     *     // ... data to create a CrmInteractionLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CrmInteractionLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CrmInteractionLogUpsertArgs>(args: SelectSubset<T, CrmInteractionLogUpsertArgs<ExtArgs>>): Prisma__CrmInteractionLogClient<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CrmInteractionLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogCountArgs} args - Arguments to filter CrmInteractionLogs to count.
+     * @example
+     * // Count the number of CrmInteractionLogs
+     * const count = await prisma.crmInteractionLog.count({
+     *   where: {
+     *     // ... the filter for the CrmInteractionLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends CrmInteractionLogCountArgs>(
+      args?: Subset<T, CrmInteractionLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CrmInteractionLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CrmInteractionLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CrmInteractionLogAggregateArgs>(args: Subset<T, CrmInteractionLogAggregateArgs>): Prisma.PrismaPromise<GetCrmInteractionLogAggregateType<T>>
+
+    /**
+     * Group by CrmInteractionLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrmInteractionLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CrmInteractionLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CrmInteractionLogGroupByArgs['orderBy'] }
+        : { orderBy?: CrmInteractionLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CrmInteractionLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCrmInteractionLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CrmInteractionLog model
+   */
+  readonly fields: CrmInteractionLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CrmInteractionLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CrmInteractionLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends CrmInteractionLog$organizationArgs<ExtArgs> = {}>(args?: Subset<T, CrmInteractionLog$organizationArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    clientRecord<T extends CrmInteractionLog$clientRecordArgs<ExtArgs> = {}>(args?: Subset<T, CrmInteractionLog$clientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    matter<T extends CrmInteractionLog$matterArgs<ExtArgs> = {}>(args?: Subset<T, CrmInteractionLog$matterArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CrmInteractionLog model
+   */
+  interface CrmInteractionLogFieldRefs {
+    readonly id: FieldRef<"CrmInteractionLog", 'String'>
+    readonly createdAt: FieldRef<"CrmInteractionLog", 'DateTime'>
+    readonly organizationId: FieldRef<"CrmInteractionLog", 'String'>
+    readonly clientRecordId: FieldRef<"CrmInteractionLog", 'String'>
+    readonly matterId: FieldRef<"CrmInteractionLog", 'String'>
+    readonly authorUserId: FieldRef<"CrmInteractionLog", 'String'>
+    readonly kind: FieldRef<"CrmInteractionLog", 'CrmInteractionKind'>
+    readonly summary: FieldRef<"CrmInteractionLog", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CrmInteractionLog findUnique
+   */
+  export type CrmInteractionLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CrmInteractionLog to fetch.
+     */
+    where: CrmInteractionLogWhereUniqueInput
+  }
+
+  /**
+   * CrmInteractionLog findUniqueOrThrow
+   */
+  export type CrmInteractionLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CrmInteractionLog to fetch.
+     */
+    where: CrmInteractionLogWhereUniqueInput
+  }
+
+  /**
+   * CrmInteractionLog findFirst
+   */
+  export type CrmInteractionLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CrmInteractionLog to fetch.
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrmInteractionLogs to fetch.
+     */
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrmInteractionLogs.
+     */
+    cursor?: CrmInteractionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrmInteractionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrmInteractionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrmInteractionLogs.
+     */
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
+   * CrmInteractionLog findFirstOrThrow
+   */
+  export type CrmInteractionLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CrmInteractionLog to fetch.
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrmInteractionLogs to fetch.
+     */
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrmInteractionLogs.
+     */
+    cursor?: CrmInteractionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrmInteractionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrmInteractionLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrmInteractionLogs.
+     */
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
+   * CrmInteractionLog findMany
+   */
+  export type CrmInteractionLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CrmInteractionLogs to fetch.
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrmInteractionLogs to fetch.
+     */
+    orderBy?: CrmInteractionLogOrderByWithRelationInput | CrmInteractionLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CrmInteractionLogs.
+     */
+    cursor?: CrmInteractionLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrmInteractionLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrmInteractionLogs.
+     */
+    skip?: number
+    distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
+   * CrmInteractionLog create
+   */
+  export type CrmInteractionLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CrmInteractionLog.
+     */
+    data: XOR<CrmInteractionLogCreateInput, CrmInteractionLogUncheckedCreateInput>
+  }
+
+  /**
+   * CrmInteractionLog createMany
+   */
+  export type CrmInteractionLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CrmInteractionLogs.
+     */
+    data: CrmInteractionLogCreateManyInput | CrmInteractionLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CrmInteractionLog createManyAndReturn
+   */
+  export type CrmInteractionLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many CrmInteractionLogs.
+     */
+    data: CrmInteractionLogCreateManyInput | CrmInteractionLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CrmInteractionLog update
+   */
+  export type CrmInteractionLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CrmInteractionLog.
+     */
+    data: XOR<CrmInteractionLogUpdateInput, CrmInteractionLogUncheckedUpdateInput>
+    /**
+     * Choose, which CrmInteractionLog to update.
+     */
+    where: CrmInteractionLogWhereUniqueInput
+  }
+
+  /**
+   * CrmInteractionLog updateMany
+   */
+  export type CrmInteractionLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CrmInteractionLogs.
+     */
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyInput>
+    /**
+     * Filter which CrmInteractionLogs to update
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * Limit how many CrmInteractionLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CrmInteractionLog updateManyAndReturn
+   */
+  export type CrmInteractionLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * The data used to update CrmInteractionLogs.
+     */
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyInput>
+    /**
+     * Filter which CrmInteractionLogs to update
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * Limit how many CrmInteractionLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CrmInteractionLog upsert
+   */
+  export type CrmInteractionLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CrmInteractionLog to update in case it exists.
+     */
+    where: CrmInteractionLogWhereUniqueInput
+    /**
+     * In case the CrmInteractionLog found by the `where` argument doesn't exist, create a new CrmInteractionLog with this data.
+     */
+    create: XOR<CrmInteractionLogCreateInput, CrmInteractionLogUncheckedCreateInput>
+    /**
+     * In case the CrmInteractionLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CrmInteractionLogUpdateInput, CrmInteractionLogUncheckedUpdateInput>
+  }
+
+  /**
+   * CrmInteractionLog delete
+   */
+  export type CrmInteractionLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
+    /**
+     * Filter which CrmInteractionLog to delete.
+     */
+    where: CrmInteractionLogWhereUniqueInput
+  }
+
+  /**
+   * CrmInteractionLog deleteMany
+   */
+  export type CrmInteractionLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrmInteractionLogs to delete
+     */
+    where?: CrmInteractionLogWhereInput
+    /**
+     * Limit how many CrmInteractionLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CrmInteractionLog.organization
+   */
+  export type CrmInteractionLog$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerOrganization
+     */
+    select?: EmployerOrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerOrganization
+     */
+    omit?: EmployerOrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerOrganizationInclude<ExtArgs> | null
+    where?: EmployerOrganizationWhereInput
+  }
+
+  /**
+   * CrmInteractionLog.clientRecord
+   */
+  export type CrmInteractionLog$clientRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientRecord
+     */
+    select?: ClientRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientRecord
+     */
+    omit?: ClientRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientRecordInclude<ExtArgs> | null
+    where?: ClientRecordWhereInput
+  }
+
+  /**
+   * CrmInteractionLog.matter
+   */
+  export type CrmInteractionLog$matterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Matter
+     */
+    select?: MatterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Matter
+     */
+    omit?: MatterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterInclude<ExtArgs> | null
+    where?: MatterWhereInput
+  }
+
+  /**
+   * CrmInteractionLog without action
+   */
+  export type CrmInteractionLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrmInteractionLog
+     */
+    select?: CrmInteractionLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CrmInteractionLog
+     */
+    omit?: CrmInteractionLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CrmInteractionLogInclude<ExtArgs> | null
   }
 
 
@@ -70480,6 +71980,9 @@ export namespace Prisma {
     patronAssignedAt: 'patronAssignedAt',
     clientRecordId: 'clientRecordId',
     status: 'status',
+    crmStage: 'crmStage',
+    accountTier: 'accountTier',
+    lastInteractionAt: 'lastInteractionAt',
     logoStorageKey: 'logoStorageKey',
     representativeSignatureStorageKey: 'representativeSignatureStorageKey',
     contractThemeJson: 'contractThemeJson',
@@ -70488,6 +71991,20 @@ export namespace Prisma {
   };
 
   export type EmployerOrganizationScalarFieldEnum = (typeof EmployerOrganizationScalarFieldEnum)[keyof typeof EmployerOrganizationScalarFieldEnum]
+
+
+  export const CrmInteractionLogScalarFieldEnum: {
+    id: 'id',
+    createdAt: 'createdAt',
+    organizationId: 'organizationId',
+    clientRecordId: 'clientRecordId',
+    matterId: 'matterId',
+    authorUserId: 'authorUserId',
+    kind: 'kind',
+    summary: 'summary'
+  };
+
+  export type CrmInteractionLogScalarFieldEnum = (typeof CrmInteractionLogScalarFieldEnum)[keyof typeof CrmInteractionLogScalarFieldEnum]
 
 
   export const ClientEngagementScalarFieldEnum: {
@@ -71265,6 +72782,48 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'OrgCrmStage'
+   */
+  export type EnumOrgCrmStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgCrmStage'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrgCrmStage[]'
+   */
+  export type ListEnumOrgCrmStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgCrmStage[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrgAccountTier'
+   */
+  export type EnumOrgAccountTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgAccountTier'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrgAccountTier[]'
+   */
+  export type ListEnumOrgAccountTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgAccountTier[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CrmInteractionKind'
+   */
+  export type EnumCrmInteractionKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CrmInteractionKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'CrmInteractionKind[]'
+   */
+  export type ListEnumCrmInteractionKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CrmInteractionKind[]'>
+    
+
+
+  /**
    * Reference to a field of type 'ClientEngagementStatus'
    */
   export type EnumClientEngagementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientEngagementStatus'>
@@ -71657,6 +73216,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetListRelationFilter
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
     accountClaimsReviewed?: AccountClaimRequestListRelationFilter
+    crmInteractionLogsAuthored?: CrmInteractionLogListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -71724,6 +73284,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetOrderByRelationAggregateInput
     accountClaimsSubmitted?: AccountClaimRequestOrderByRelationAggregateInput
     accountClaimsReviewed?: AccountClaimRequestOrderByRelationAggregateInput
+    crmInteractionLogsAuthored?: CrmInteractionLogOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -71794,6 +73355,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetListRelationFilter
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
     accountClaimsReviewed?: AccountClaimRequestListRelationFilter
+    crmInteractionLogsAuthored?: CrmInteractionLogListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -72181,6 +73743,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     matterParticipants?: MatterParticipantListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
   }
 
   export type ClientRecordOrderByWithRelationInput = {
@@ -72202,6 +73765,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteOrderByRelationAggregateInput
     accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
     matterParticipants?: MatterParticipantOrderByRelationAggregateInput
+    crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
   }
 
   export type ClientRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -72226,6 +73790,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     matterParticipants?: MatterParticipantListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
   }, "id" | "portalDiscordId">
 
   export type ClientRecordOrderByWithAggregationInput = {
@@ -72306,6 +73871,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteListRelationFilter
     auditLogs?: MatterAuditLogListRelationFilter
     exports?: MatterExportListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
   }
 
   export type MatterOrderByWithRelationInput = {
@@ -72351,6 +73917,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteOrderByRelationAggregateInput
     auditLogs?: MatterAuditLogOrderByRelationAggregateInput
     exports?: MatterExportOrderByRelationAggregateInput
+    crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
   }
 
   export type MatterWhereUniqueInput = Prisma.AtLeast<{
@@ -72399,6 +73966,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteListRelationFilter
     auditLogs?: MatterAuditLogListRelationFilter
     exports?: MatterExportListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
   }, "id" | "number">
 
   export type MatterOrderByWithAggregationInput = {
@@ -74371,6 +75939,9 @@ export namespace Prisma {
     patronAssignedAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     clientRecordId?: StringNullableFilter<"EmployerOrganization"> | string | null
     status?: EnumEmployerOrganizationStatusFilter<"EmployerOrganization"> | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFilter<"EmployerOrganization"> | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFilter<"EmployerOrganization"> | $Enums.OrgAccountTier
+    lastInteractionAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
@@ -74380,6 +75951,7 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
     contracts?: EmploymentContractListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
     matters?: MatterListRelationFilter
     members?: OrganizationMemberListRelationFilter
     clientEngagements?: ClientEngagementListRelationFilter
@@ -74408,6 +75980,9 @@ export namespace Prisma {
     patronAssignedAt?: SortOrderInput | SortOrder
     clientRecordId?: SortOrderInput | SortOrder
     status?: SortOrder
+    crmStage?: SortOrder
+    accountTier?: SortOrder
+    lastInteractionAt?: SortOrderInput | SortOrder
     logoStorageKey?: SortOrderInput | SortOrder
     representativeSignatureStorageKey?: SortOrderInput | SortOrder
     contractThemeJson?: SortOrderInput | SortOrder
@@ -74417,6 +75992,7 @@ export namespace Prisma {
     createdBy?: UserOrderByWithRelationInput
     clientRecord?: ClientRecordOrderByWithRelationInput
     contracts?: EmploymentContractOrderByRelationAggregateInput
+    crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
     matters?: MatterOrderByRelationAggregateInput
     members?: OrganizationMemberOrderByRelationAggregateInput
     clientEngagements?: ClientEngagementOrderByRelationAggregateInput
@@ -74448,6 +76024,9 @@ export namespace Prisma {
     patronAssignedAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     clientRecordId?: StringNullableFilter<"EmployerOrganization"> | string | null
     status?: EnumEmployerOrganizationStatusFilter<"EmployerOrganization"> | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFilter<"EmployerOrganization"> | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFilter<"EmployerOrganization"> | $Enums.OrgAccountTier
+    lastInteractionAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
@@ -74457,6 +76036,7 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
     contracts?: EmploymentContractListRelationFilter
+    crmInteractionLogs?: CrmInteractionLogListRelationFilter
     matters?: MatterListRelationFilter
     members?: OrganizationMemberListRelationFilter
     clientEngagements?: ClientEngagementListRelationFilter
@@ -74485,6 +76065,9 @@ export namespace Prisma {
     patronAssignedAt?: SortOrderInput | SortOrder
     clientRecordId?: SortOrderInput | SortOrder
     status?: SortOrder
+    crmStage?: SortOrder
+    accountTier?: SortOrder
+    lastInteractionAt?: SortOrderInput | SortOrder
     logoStorageKey?: SortOrderInput | SortOrder
     representativeSignatureStorageKey?: SortOrderInput | SortOrder
     contractThemeJson?: SortOrderInput | SortOrder
@@ -74512,11 +76095,93 @@ export namespace Prisma {
     patronAssignedAt?: DateTimeNullableWithAggregatesFilter<"EmployerOrganization"> | Date | string | null
     clientRecordId?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     status?: EnumEmployerOrganizationStatusWithAggregatesFilter<"EmployerOrganization"> | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageWithAggregatesFilter<"EmployerOrganization"> | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierWithAggregatesFilter<"EmployerOrganization"> | $Enums.OrgAccountTier
+    lastInteractionAt?: DateTimeNullableWithAggregatesFilter<"EmployerOrganization"> | Date | string | null
     logoStorageKey?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableWithAggregatesFilter<"EmployerOrganization">
     createdAt?: DateTimeWithAggregatesFilter<"EmployerOrganization"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"EmployerOrganization"> | Date | string
+  }
+
+  export type CrmInteractionLogWhereInput = {
+    AND?: CrmInteractionLogWhereInput | CrmInteractionLogWhereInput[]
+    OR?: CrmInteractionLogWhereInput[]
+    NOT?: CrmInteractionLogWhereInput | CrmInteractionLogWhereInput[]
+    id?: StringFilter<"CrmInteractionLog"> | string
+    createdAt?: DateTimeFilter<"CrmInteractionLog"> | Date | string
+    organizationId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    clientRecordId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    matterId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    authorUserId?: StringFilter<"CrmInteractionLog"> | string
+    kind?: EnumCrmInteractionKindFilter<"CrmInteractionLog"> | $Enums.CrmInteractionKind
+    summary?: StringFilter<"CrmInteractionLog"> | string
+    organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CrmInteractionLogOrderByWithRelationInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    matterId?: SortOrderInput | SortOrder
+    authorUserId?: SortOrder
+    kind?: SortOrder
+    summary?: SortOrder
+    organization?: EmployerOrganizationOrderByWithRelationInput
+    clientRecord?: ClientRecordOrderByWithRelationInput
+    matter?: MatterOrderByWithRelationInput
+    author?: UserOrderByWithRelationInput
+  }
+
+  export type CrmInteractionLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CrmInteractionLogWhereInput | CrmInteractionLogWhereInput[]
+    OR?: CrmInteractionLogWhereInput[]
+    NOT?: CrmInteractionLogWhereInput | CrmInteractionLogWhereInput[]
+    createdAt?: DateTimeFilter<"CrmInteractionLog"> | Date | string
+    organizationId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    clientRecordId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    matterId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    authorUserId?: StringFilter<"CrmInteractionLog"> | string
+    kind?: EnumCrmInteractionKindFilter<"CrmInteractionLog"> | $Enums.CrmInteractionKind
+    summary?: StringFilter<"CrmInteractionLog"> | string
+    organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+    author?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CrmInteractionLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    matterId?: SortOrderInput | SortOrder
+    authorUserId?: SortOrder
+    kind?: SortOrder
+    summary?: SortOrder
+    _count?: CrmInteractionLogCountOrderByAggregateInput
+    _max?: CrmInteractionLogMaxOrderByAggregateInput
+    _min?: CrmInteractionLogMinOrderByAggregateInput
+  }
+
+  export type CrmInteractionLogScalarWhereWithAggregatesInput = {
+    AND?: CrmInteractionLogScalarWhereWithAggregatesInput | CrmInteractionLogScalarWhereWithAggregatesInput[]
+    OR?: CrmInteractionLogScalarWhereWithAggregatesInput[]
+    NOT?: CrmInteractionLogScalarWhereWithAggregatesInput | CrmInteractionLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CrmInteractionLog"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"CrmInteractionLog"> | Date | string
+    organizationId?: StringNullableWithAggregatesFilter<"CrmInteractionLog"> | string | null
+    clientRecordId?: StringNullableWithAggregatesFilter<"CrmInteractionLog"> | string | null
+    matterId?: StringNullableWithAggregatesFilter<"CrmInteractionLog"> | string | null
+    authorUserId?: StringWithAggregatesFilter<"CrmInteractionLog"> | string
+    kind?: EnumCrmInteractionKindWithAggregatesFilter<"CrmInteractionLog"> | $Enums.CrmInteractionKind
+    summary?: StringWithAggregatesFilter<"CrmInteractionLog"> | string
   }
 
   export type ClientEngagementWhereInput = {
@@ -76408,6 +78073,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -76475,6 +78141,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUpdateInput = {
@@ -76542,6 +78209,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -76609,6 +78277,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -77039,6 +78708,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateInput = {
@@ -77058,6 +78728,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUpdateInput = {
@@ -77077,6 +78748,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateInput = {
@@ -77096,6 +78768,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordCreateManyInput = {
@@ -77175,6 +78848,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateInput = {
@@ -77217,6 +78891,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUpdateInput = {
@@ -77259,6 +78934,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateInput = {
@@ -77301,6 +78977,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateManyInput = {
@@ -79347,6 +81024,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -79356,6 +81036,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -79384,12 +81065,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -79415,6 +81100,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -79424,6 +81112,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -79452,12 +81141,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -79486,6 +81179,9 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -79504,6 +81200,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -79525,11 +81224,87 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrmInteractionLogCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+    organization?: EmployerOrganizationCreateNestedOneWithoutCrmInteractionLogsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutCrmInteractionLogsInput
+    matter?: MatterCreateNestedOneWithoutCrmInteractionLogsInput
+    author: UserCreateNestedOneWithoutCrmInteractionLogsAuthoredInput
+  }
+
+  export type CrmInteractionLogUncheckedCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+    organization?: EmployerOrganizationUpdateOneWithoutCrmInteractionLogsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutCrmInteractionLogsNestedInput
+    matter?: MatterUpdateOneWithoutCrmInteractionLogsNestedInput
+    author?: UserUpdateOneRequiredWithoutCrmInteractionLogsAuthoredNestedInput
+  }
+
+  export type CrmInteractionLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogCreateManyInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
   }
 
   export type ClientEngagementCreateInput = {
@@ -81757,6 +83532,12 @@ export namespace Prisma {
     none?: AccountClaimRequestWhereInput
   }
 
+  export type CrmInteractionLogListRelationFilter = {
+    every?: CrmInteractionLogWhereInput
+    some?: CrmInteractionLogWhereInput
+    none?: CrmInteractionLogWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -81887,6 +83668,10 @@ export namespace Prisma {
   }
 
   export type AccountClaimRequestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CrmInteractionLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -83864,6 +85649,20 @@ export namespace Prisma {
     not?: NestedEnumEmployerOrganizationStatusFilter<$PrismaModel> | $Enums.EmployerOrganizationStatus
   }
 
+  export type EnumOrgCrmStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgCrmStage | EnumOrgCrmStageFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgCrmStageFilter<$PrismaModel> | $Enums.OrgCrmStage
+  }
+
+  export type EnumOrgAccountTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgAccountTier | EnumOrgAccountTierFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgAccountTierFilter<$PrismaModel> | $Enums.OrgAccountTier
+  }
+
   export type EmployerOrganizationCountOrderByAggregateInput = {
     id?: SortOrder
     displayName?: SortOrder
@@ -83878,6 +85677,9 @@ export namespace Prisma {
     patronAssignedAt?: SortOrder
     clientRecordId?: SortOrder
     status?: SortOrder
+    crmStage?: SortOrder
+    accountTier?: SortOrder
+    lastInteractionAt?: SortOrder
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
     contractThemeJson?: SortOrder
@@ -83899,6 +85701,9 @@ export namespace Prisma {
     patronAssignedAt?: SortOrder
     clientRecordId?: SortOrder
     status?: SortOrder
+    crmStage?: SortOrder
+    accountTier?: SortOrder
+    lastInteractionAt?: SortOrder
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
     createdAt?: SortOrder
@@ -83919,6 +85724,9 @@ export namespace Prisma {
     patronAssignedAt?: SortOrder
     clientRecordId?: SortOrder
     status?: SortOrder
+    crmStage?: SortOrder
+    accountTier?: SortOrder
+    lastInteractionAt?: SortOrder
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
     createdAt?: SortOrder
@@ -83955,16 +85763,86 @@ export namespace Prisma {
     _max?: NestedEnumEmployerOrganizationStatusFilter<$PrismaModel>
   }
 
-  export type EnumClientEngagementStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ClientEngagementStatus | EnumClientEngagementStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ClientEngagementStatus[] | ListEnumClientEngagementStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ClientEngagementStatus[] | ListEnumClientEngagementStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumClientEngagementStatusFilter<$PrismaModel> | $Enums.ClientEngagementStatus
+  export type EnumOrgCrmStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgCrmStage | EnumOrgCrmStageFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgCrmStageWithAggregatesFilter<$PrismaModel> | $Enums.OrgCrmStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgCrmStageFilter<$PrismaModel>
+    _max?: NestedEnumOrgCrmStageFilter<$PrismaModel>
+  }
+
+  export type EnumOrgAccountTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgAccountTier | EnumOrgAccountTierFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgAccountTierWithAggregatesFilter<$PrismaModel> | $Enums.OrgAccountTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgAccountTierFilter<$PrismaModel>
+    _max?: NestedEnumOrgAccountTierFilter<$PrismaModel>
+  }
+
+  export type EnumCrmInteractionKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.CrmInteractionKind | EnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCrmInteractionKindFilter<$PrismaModel> | $Enums.CrmInteractionKind
   }
 
   export type MatterNullableScalarRelationFilter = {
     is?: MatterWhereInput | null
     isNot?: MatterWhereInput | null
+  }
+
+  export type CrmInteractionLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    organizationId?: SortOrder
+    clientRecordId?: SortOrder
+    matterId?: SortOrder
+    authorUserId?: SortOrder
+    kind?: SortOrder
+    summary?: SortOrder
+  }
+
+  export type CrmInteractionLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    organizationId?: SortOrder
+    clientRecordId?: SortOrder
+    matterId?: SortOrder
+    authorUserId?: SortOrder
+    kind?: SortOrder
+    summary?: SortOrder
+  }
+
+  export type CrmInteractionLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    organizationId?: SortOrder
+    clientRecordId?: SortOrder
+    matterId?: SortOrder
+    authorUserId?: SortOrder
+    kind?: SortOrder
+    summary?: SortOrder
+  }
+
+  export type EnumCrmInteractionKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CrmInteractionKind | EnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCrmInteractionKindWithAggregatesFilter<$PrismaModel> | $Enums.CrmInteractionKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCrmInteractionKindFilter<$PrismaModel>
+    _max?: NestedEnumCrmInteractionKindFilter<$PrismaModel>
+  }
+
+  export type EnumClientEngagementStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClientEngagementStatus | EnumClientEngagementStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ClientEngagementStatus[] | ListEnumClientEngagementStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ClientEngagementStatus[] | ListEnumClientEngagementStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumClientEngagementStatusFilter<$PrismaModel> | $Enums.ClientEngagementStatus
   }
 
   export type EngagementInstallmentListRelationFilter = {
@@ -85716,6 +87594,13 @@ export namespace Prisma {
     connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
   }
 
+  export type CrmInteractionLogCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput> | CrmInteractionLogCreateWithoutAuthorInput[] | CrmInteractionLogUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutAuthorInput | CrmInteractionLogCreateOrConnectWithoutAuthorInput[]
+    createMany?: CrmInteractionLogCreateManyAuthorInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -86056,6 +87941,13 @@ export namespace Prisma {
     connectOrCreate?: AccountClaimRequestCreateOrConnectWithoutReviewedByInput | AccountClaimRequestCreateOrConnectWithoutReviewedByInput[]
     createMany?: AccountClaimRequestCreateManyReviewedByInputEnvelope
     connect?: AccountClaimRequestWhereUniqueInput | AccountClaimRequestWhereUniqueInput[]
+  }
+
+  export type CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput> | CrmInteractionLogCreateWithoutAuthorInput[] | CrmInteractionLogUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutAuthorInput | CrmInteractionLogCreateOrConnectWithoutAuthorInput[]
+    createMany?: CrmInteractionLogCreateManyAuthorInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -86764,6 +88656,20 @@ export namespace Prisma {
     deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
   }
 
+  export type CrmInteractionLogUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput> | CrmInteractionLogCreateWithoutAuthorInput[] | CrmInteractionLogUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutAuthorInput | CrmInteractionLogCreateOrConnectWithoutAuthorInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutAuthorInput | CrmInteractionLogUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CrmInteractionLogCreateManyAuthorInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutAuthorInput | CrmInteractionLogUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutAuthorInput | CrmInteractionLogUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -87446,6 +89352,20 @@ export namespace Prisma {
     deleteMany?: AccountClaimRequestScalarWhereInput | AccountClaimRequestScalarWhereInput[]
   }
 
+  export type CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput> | CrmInteractionLogCreateWithoutAuthorInput[] | CrmInteractionLogUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutAuthorInput | CrmInteractionLogCreateOrConnectWithoutAuthorInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutAuthorInput | CrmInteractionLogUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CrmInteractionLogCreateManyAuthorInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutAuthorInput | CrmInteractionLogUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutAuthorInput | CrmInteractionLogUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutProfileInput = {
     create?: XOR<UserCreateWithoutProfileInput, UserUncheckedCreateWithoutProfileInput>
     connectOrCreate?: UserCreateOrConnectWithoutProfileInput
@@ -87624,6 +89544,13 @@ export namespace Prisma {
     connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
   }
 
+  export type CrmInteractionLogCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput> | CrmInteractionLogCreateWithoutClientRecordInput[] | CrmInteractionLogUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutClientRecordInput | CrmInteractionLogCreateOrConnectWithoutClientRecordInput[]
+    createMany?: CrmInteractionLogCreateManyClientRecordInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
   export type MatterUncheckedCreateNestedManyWithoutClientRecordInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -87664,6 +89591,13 @@ export namespace Prisma {
     connectOrCreate?: MatterParticipantCreateOrConnectWithoutClientRecordInput | MatterParticipantCreateOrConnectWithoutClientRecordInput[]
     createMany?: MatterParticipantCreateManyClientRecordInputEnvelope
     connect?: MatterParticipantWhereUniqueInput | MatterParticipantWhereUniqueInput[]
+  }
+
+  export type CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput> | CrmInteractionLogCreateWithoutClientRecordInput[] | CrmInteractionLogUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutClientRecordInput | CrmInteractionLogCreateOrConnectWithoutClientRecordInput[]
+    createMany?: CrmInteractionLogCreateManyClientRecordInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
   export type ClientRecordUpdatealiasesInput = {
@@ -87775,6 +89709,20 @@ export namespace Prisma {
     deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
   }
 
+  export type CrmInteractionLogUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput> | CrmInteractionLogCreateWithoutClientRecordInput[] | CrmInteractionLogUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutClientRecordInput | CrmInteractionLogCreateOrConnectWithoutClientRecordInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutClientRecordInput | CrmInteractionLogUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: CrmInteractionLogCreateManyClientRecordInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput | CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput | CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutClientRecordNestedInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -87857,6 +89805,20 @@ export namespace Prisma {
     update?: MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput | MatterParticipantUpdateWithWhereUniqueWithoutClientRecordInput[]
     updateMany?: MatterParticipantUpdateManyWithWhereWithoutClientRecordInput | MatterParticipantUpdateManyWithWhereWithoutClientRecordInput[]
     deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput> | CrmInteractionLogCreateWithoutClientRecordInput[] | CrmInteractionLogUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutClientRecordInput | CrmInteractionLogCreateOrConnectWithoutClientRecordInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutClientRecordInput | CrmInteractionLogUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: CrmInteractionLogCreateManyClientRecordInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput | CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput | CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
   export type ClientRecordCreateNestedOneWithoutMattersInput = {
@@ -88010,6 +89972,13 @@ export namespace Prisma {
     connect?: MatterExportWhereUniqueInput | MatterExportWhereUniqueInput[]
   }
 
+  export type CrmInteractionLogCreateNestedManyWithoutMatterInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput> | CrmInteractionLogCreateWithoutMatterInput[] | CrmInteractionLogUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutMatterInput | CrmInteractionLogCreateOrConnectWithoutMatterInput[]
+    createMany?: CrmInteractionLogCreateManyMatterInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
   export type MatterEventUncheckedCreateNestedManyWithoutMatterInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -88141,6 +90110,13 @@ export namespace Prisma {
     connectOrCreate?: MatterExportCreateOrConnectWithoutMatterInput | MatterExportCreateOrConnectWithoutMatterInput[]
     createMany?: MatterExportCreateManyMatterInputEnvelope
     connect?: MatterExportWhereUniqueInput | MatterExportWhereUniqueInput[]
+  }
+
+  export type CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput> | CrmInteractionLogCreateWithoutMatterInput[] | CrmInteractionLogUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutMatterInput | CrmInteractionLogCreateOrConnectWithoutMatterInput[]
+    createMany?: CrmInteractionLogCreateManyMatterInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
   export type EnumMatterTypeFieldUpdateOperationsInput = {
@@ -88455,6 +90431,20 @@ export namespace Prisma {
     deleteMany?: MatterExportScalarWhereInput | MatterExportScalarWhereInput[]
   }
 
+  export type CrmInteractionLogUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput> | CrmInteractionLogCreateWithoutMatterInput[] | CrmInteractionLogUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutMatterInput | CrmInteractionLogCreateOrConnectWithoutMatterInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutMatterInput | CrmInteractionLogUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: CrmInteractionLogCreateManyMatterInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput | CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutMatterInput | CrmInteractionLogUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
   export type MatterEventUncheckedUpdateManyWithoutMatterNestedInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -88719,6 +90709,20 @@ export namespace Prisma {
     update?: MatterExportUpdateWithWhereUniqueWithoutMatterInput | MatterExportUpdateWithWhereUniqueWithoutMatterInput[]
     updateMany?: MatterExportUpdateManyWithWhereWithoutMatterInput | MatterExportUpdateManyWithWhereWithoutMatterInput[]
     deleteMany?: MatterExportScalarWhereInput | MatterExportScalarWhereInput[]
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput> | CrmInteractionLogCreateWithoutMatterInput[] | CrmInteractionLogUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutMatterInput | CrmInteractionLogCreateOrConnectWithoutMatterInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutMatterInput | CrmInteractionLogUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: CrmInteractionLogCreateManyMatterInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput | CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutMatterInput | CrmInteractionLogUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutMatterFavoritesInput = {
@@ -90018,6 +92022,13 @@ export namespace Prisma {
     connect?: EmploymentContractWhereUniqueInput | EmploymentContractWhereUniqueInput[]
   }
 
+  export type CrmInteractionLogCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput> | CrmInteractionLogCreateWithoutOrganizationInput[] | CrmInteractionLogUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutOrganizationInput | CrmInteractionLogCreateOrConnectWithoutOrganizationInput[]
+    createMany?: CrmInteractionLogCreateManyOrganizationInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
   export type MatterCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<MatterCreateWithoutOrganizationInput, MatterUncheckedCreateWithoutOrganizationInput> | MatterCreateWithoutOrganizationInput[] | MatterUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutOrganizationInput | MatterCreateOrConnectWithoutOrganizationInput[]
@@ -90107,6 +92118,13 @@ export namespace Prisma {
     connectOrCreate?: EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput | EmploymentContractCreateOrConnectWithoutEmployerOrganizationInput[]
     createMany?: EmploymentContractCreateManyEmployerOrganizationInputEnvelope
     connect?: EmploymentContractWhereUniqueInput | EmploymentContractWhereUniqueInput[]
+  }
+
+  export type CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput> | CrmInteractionLogCreateWithoutOrganizationInput[] | CrmInteractionLogUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutOrganizationInput | CrmInteractionLogCreateOrConnectWithoutOrganizationInput[]
+    createMany?: CrmInteractionLogCreateManyOrganizationInputEnvelope
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
   export type MatterUncheckedCreateNestedManyWithoutOrganizationInput = {
@@ -90205,6 +92223,14 @@ export namespace Prisma {
     set?: $Enums.EmployerOrganizationStatus
   }
 
+  export type EnumOrgCrmStageFieldUpdateOperationsInput = {
+    set?: $Enums.OrgCrmStage
+  }
+
+  export type EnumOrgAccountTierFieldUpdateOperationsInput = {
+    set?: $Enums.OrgAccountTier
+  }
+
   export type UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput = {
     create?: XOR<UserCreateWithoutEmployerOrganizationsOwnedInput, UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput>
     connectOrCreate?: UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput
@@ -90245,6 +92271,20 @@ export namespace Prisma {
     update?: EmploymentContractUpdateWithWhereUniqueWithoutEmployerOrganizationInput | EmploymentContractUpdateWithWhereUniqueWithoutEmployerOrganizationInput[]
     updateMany?: EmploymentContractUpdateManyWithWhereWithoutEmployerOrganizationInput | EmploymentContractUpdateManyWithWhereWithoutEmployerOrganizationInput[]
     deleteMany?: EmploymentContractScalarWhereInput | EmploymentContractScalarWhereInput[]
+  }
+
+  export type CrmInteractionLogUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput> | CrmInteractionLogCreateWithoutOrganizationInput[] | CrmInteractionLogUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutOrganizationInput | CrmInteractionLogCreateOrConnectWithoutOrganizationInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutOrganizationInput | CrmInteractionLogUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: CrmInteractionLogCreateManyOrganizationInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutOrganizationInput | CrmInteractionLogUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutOrganizationInput | CrmInteractionLogUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
   export type MatterUpdateManyWithoutOrganizationNestedInput = {
@@ -90429,6 +92469,20 @@ export namespace Prisma {
     deleteMany?: EmploymentContractScalarWhereInput | EmploymentContractScalarWhereInput[]
   }
 
+  export type CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput> | CrmInteractionLogCreateWithoutOrganizationInput[] | CrmInteractionLogUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutOrganizationInput | CrmInteractionLogCreateOrConnectWithoutOrganizationInput[]
+    upsert?: CrmInteractionLogUpsertWithWhereUniqueWithoutOrganizationInput | CrmInteractionLogUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: CrmInteractionLogCreateManyOrganizationInputEnvelope
+    set?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    disconnect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    delete?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+    update?: CrmInteractionLogUpdateWithWhereUniqueWithoutOrganizationInput | CrmInteractionLogUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutOrganizationInput | CrmInteractionLogUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutOrganizationNestedInput = {
     create?: XOR<MatterCreateWithoutOrganizationInput, MatterUncheckedCreateWithoutOrganizationInput> | MatterCreateWithoutOrganizationInput[] | MatterUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutOrganizationInput | MatterCreateOrConnectWithoutOrganizationInput[]
@@ -90595,6 +92649,72 @@ export namespace Prisma {
     update?: MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput | MatterParticipantUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: MatterParticipantUpdateManyWithWhereWithoutOrganizationInput | MatterParticipantUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: MatterParticipantScalarWhereInput | MatterParticipantScalarWhereInput[]
+  }
+
+  export type EmployerOrganizationCreateNestedOneWithoutCrmInteractionLogsInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutCrmInteractionLogsInput
+    connect?: EmployerOrganizationWhereUniqueInput
+  }
+
+  export type ClientRecordCreateNestedOneWithoutCrmInteractionLogsInput = {
+    create?: XOR<ClientRecordCreateWithoutCrmInteractionLogsInput, ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutCrmInteractionLogsInput
+    connect?: ClientRecordWhereUniqueInput
+  }
+
+  export type MatterCreateNestedOneWithoutCrmInteractionLogsInput = {
+    create?: XOR<MatterCreateWithoutCrmInteractionLogsInput, MatterUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutCrmInteractionLogsInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCrmInteractionLogsAuthoredInput = {
+    create?: XOR<UserCreateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCrmInteractionKindFieldUpdateOperationsInput = {
+    set?: $Enums.CrmInteractionKind
+  }
+
+  export type EmployerOrganizationUpdateOneWithoutCrmInteractionLogsNestedInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutCrmInteractionLogsInput
+    upsert?: EmployerOrganizationUpsertWithoutCrmInteractionLogsInput
+    disconnect?: EmployerOrganizationWhereInput | boolean
+    delete?: EmployerOrganizationWhereInput | boolean
+    connect?: EmployerOrganizationWhereUniqueInput
+    update?: XOR<XOR<EmployerOrganizationUpdateToOneWithWhereWithoutCrmInteractionLogsInput, EmployerOrganizationUpdateWithoutCrmInteractionLogsInput>, EmployerOrganizationUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type ClientRecordUpdateOneWithoutCrmInteractionLogsNestedInput = {
+    create?: XOR<ClientRecordCreateWithoutCrmInteractionLogsInput, ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutCrmInteractionLogsInput
+    upsert?: ClientRecordUpsertWithoutCrmInteractionLogsInput
+    disconnect?: ClientRecordWhereInput | boolean
+    delete?: ClientRecordWhereInput | boolean
+    connect?: ClientRecordWhereUniqueInput
+    update?: XOR<XOR<ClientRecordUpdateToOneWithWhereWithoutCrmInteractionLogsInput, ClientRecordUpdateWithoutCrmInteractionLogsInput>, ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type MatterUpdateOneWithoutCrmInteractionLogsNestedInput = {
+    create?: XOR<MatterCreateWithoutCrmInteractionLogsInput, MatterUncheckedCreateWithoutCrmInteractionLogsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutCrmInteractionLogsInput
+    upsert?: MatterUpsertWithoutCrmInteractionLogsInput
+    disconnect?: MatterWhereInput | boolean
+    delete?: MatterWhereInput | boolean
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutCrmInteractionLogsInput, MatterUpdateWithoutCrmInteractionLogsInput>, MatterUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCrmInteractionLogsAuthoredNestedInput = {
+    create?: XOR<UserCreateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput
+    upsert?: UserUpsertWithoutCrmInteractionLogsAuthoredInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCrmInteractionLogsAuthoredInput, UserUpdateWithoutCrmInteractionLogsAuthoredInput>, UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput>
   }
 
   export type MatterCreateNestedOneWithoutClientEngagementsInput = {
@@ -92468,6 +94588,20 @@ export namespace Prisma {
     not?: NestedEnumEmployerOrganizationStatusFilter<$PrismaModel> | $Enums.EmployerOrganizationStatus
   }
 
+  export type NestedEnumOrgCrmStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgCrmStage | EnumOrgCrmStageFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgCrmStageFilter<$PrismaModel> | $Enums.OrgCrmStage
+  }
+
+  export type NestedEnumOrgAccountTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgAccountTier | EnumOrgAccountTierFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgAccountTierFilter<$PrismaModel> | $Enums.OrgAccountTier
+  }
+
   export type NestedEnumEmployerLegalFormWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.EmployerLegalForm | EnumEmployerLegalFormFieldRefInput<$PrismaModel>
     in?: $Enums.EmployerLegalForm[] | ListEnumEmployerLegalFormFieldRefInput<$PrismaModel>
@@ -92496,6 +94630,43 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEmployerOrganizationStatusFilter<$PrismaModel>
     _max?: NestedEnumEmployerOrganizationStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOrgCrmStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgCrmStage | EnumOrgCrmStageFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgCrmStage[] | ListEnumOrgCrmStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgCrmStageWithAggregatesFilter<$PrismaModel> | $Enums.OrgCrmStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgCrmStageFilter<$PrismaModel>
+    _max?: NestedEnumOrgCrmStageFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOrgAccountTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgAccountTier | EnumOrgAccountTierFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgAccountTier[] | ListEnumOrgAccountTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgAccountTierWithAggregatesFilter<$PrismaModel> | $Enums.OrgAccountTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgAccountTierFilter<$PrismaModel>
+    _max?: NestedEnumOrgAccountTierFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCrmInteractionKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.CrmInteractionKind | EnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCrmInteractionKindFilter<$PrismaModel> | $Enums.CrmInteractionKind
+  }
+
+  export type NestedEnumCrmInteractionKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CrmInteractionKind | EnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCrmInteractionKindWithAggregatesFilter<$PrismaModel> | $Enums.CrmInteractionKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCrmInteractionKindFilter<$PrismaModel>
+    _max?: NestedEnumCrmInteractionKindFilter<$PrismaModel>
   }
 
   export type NestedEnumClientEngagementStatusFilter<$PrismaModel = never> = {
@@ -93080,6 +95251,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientInput = {
@@ -93121,6 +95293,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientInput = {
@@ -93149,6 +95322,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutLinkedUserInput = {
@@ -93167,6 +95341,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutLinkedUserInput = {
@@ -93195,6 +95370,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCreatedByInput = {
@@ -93213,6 +95389,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCreatedByInput = {
@@ -93854,6 +96031,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -93862,6 +96042,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -93889,12 +96070,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -93930,6 +96115,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -93938,6 +96126,7 @@ export namespace Prisma {
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -93965,12 +96154,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -95051,6 +97244,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CrmInteractionLogCreateWithoutAuthorInput = {
+    id?: string
+    createdAt?: Date | string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+    organization?: EmployerOrganizationCreateNestedOneWithoutCrmInteractionLogsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutCrmInteractionLogsInput
+    matter?: MatterCreateNestedOneWithoutCrmInteractionLogsInput
+  }
+
+  export type CrmInteractionLogUncheckedCreateWithoutAuthorInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    matterId?: string | null
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogCreateOrConnectWithoutAuthorInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    create: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type CrmInteractionLogCreateManyAuthorInputEnvelope = {
+    data: CrmInteractionLogCreateManyAuthorInput | CrmInteractionLogCreateManyAuthorInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserProfileUpsertWithoutUserInput = {
     update: XOR<UserProfileUpdateWithoutUserInput, UserProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
@@ -95810,6 +98033,9 @@ export namespace Prisma {
     patronAssignedAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     clientRecordId?: StringNullableFilter<"EmployerOrganization"> | string | null
     status?: EnumEmployerOrganizationStatusFilter<"EmployerOrganization"> | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFilter<"EmployerOrganization"> | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFilter<"EmployerOrganization"> | $Enums.OrgAccountTier
+    lastInteractionAt?: DateTimeNullableFilter<"EmployerOrganization"> | Date | string | null
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
@@ -96422,6 +98648,36 @@ export namespace Prisma {
     data: XOR<AccountClaimRequestUpdateManyMutationInput, AccountClaimRequestUncheckedUpdateManyWithoutReviewedByInput>
   }
 
+  export type CrmInteractionLogUpsertWithWhereUniqueWithoutAuthorInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    update: XOR<CrmInteractionLogUpdateWithoutAuthorInput, CrmInteractionLogUncheckedUpdateWithoutAuthorInput>
+    create: XOR<CrmInteractionLogCreateWithoutAuthorInput, CrmInteractionLogUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type CrmInteractionLogUpdateWithWhereUniqueWithoutAuthorInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    data: XOR<CrmInteractionLogUpdateWithoutAuthorInput, CrmInteractionLogUncheckedUpdateWithoutAuthorInput>
+  }
+
+  export type CrmInteractionLogUpdateManyWithWhereWithoutAuthorInput = {
+    where: CrmInteractionLogScalarWhereInput
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutAuthorInput>
+  }
+
+  export type CrmInteractionLogScalarWhereInput = {
+    AND?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+    OR?: CrmInteractionLogScalarWhereInput[]
+    NOT?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+    id?: StringFilter<"CrmInteractionLog"> | string
+    createdAt?: DateTimeFilter<"CrmInteractionLog"> | Date | string
+    organizationId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    clientRecordId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    matterId?: StringNullableFilter<"CrmInteractionLog"> | string | null
+    authorUserId?: StringFilter<"CrmInteractionLog"> | string
+    kind?: EnumCrmInteractionKindFilter<"CrmInteractionLog"> | $Enums.CrmInteractionKind
+    summary?: StringFilter<"CrmInteractionLog"> | string
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -96486,6 +98742,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -96552,6 +98809,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -96634,6 +98892,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -96700,6 +98959,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -96766,6 +99026,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -96832,6 +99093,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -96914,6 +99176,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -96980,6 +99243,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -97046,6 +99310,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -97112,6 +99377,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -97183,6 +99449,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsAcknowledgedInput = {
@@ -97249,6 +99516,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsAcknowledgedInput = {
@@ -97331,6 +99599,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -97397,6 +99666,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutModerationLogsAcknowledgedInput = {
@@ -97474,6 +99744,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsAcknowledgedInput = {
@@ -97540,6 +99811,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -97654,6 +99926,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -97720,6 +99993,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -97791,6 +100065,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -97857,6 +100132,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -97903,6 +100179,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientRecordInput = {
@@ -97944,6 +100221,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientRecordInput = {
@@ -97967,6 +100245,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -97975,6 +100256,7 @@ export namespace Prisma {
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -98002,12 +100284,16 @@ export namespace Prisma {
     createdByUserId: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -98206,6 +100492,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CrmInteractionLogCreateWithoutClientRecordInput = {
+    id?: string
+    createdAt?: Date | string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+    organization?: EmployerOrganizationCreateNestedOneWithoutCrmInteractionLogsInput
+    matter?: MatterCreateNestedOneWithoutCrmInteractionLogsInput
+    author: UserCreateNestedOneWithoutCrmInteractionLogsAuthoredInput
+  }
+
+  export type CrmInteractionLogUncheckedCreateWithoutClientRecordInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogCreateOrConnectWithoutClientRecordInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    create: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type CrmInteractionLogCreateManyClientRecordInputEnvelope = {
+    data: CrmInteractionLogCreateManyClientRecordInput | CrmInteractionLogCreateManyClientRecordInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutClientRecordsLinkedInput = {
     update: XOR<UserUpdateWithoutClientRecordsLinkedInput, UserUncheckedUpdateWithoutClientRecordsLinkedInput>
     create: XOR<UserCreateWithoutClientRecordsLinkedInput, UserUncheckedCreateWithoutClientRecordsLinkedInput>
@@ -98281,6 +100597,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -98347,6 +100664,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -98424,6 +100742,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -98490,6 +100809,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -98604,6 +100924,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"MatterParticipant"> | Date | string
   }
 
+  export type CrmInteractionLogUpsertWithWhereUniqueWithoutClientRecordInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    update: XOR<CrmInteractionLogUpdateWithoutClientRecordInput, CrmInteractionLogUncheckedUpdateWithoutClientRecordInput>
+    create: XOR<CrmInteractionLogCreateWithoutClientRecordInput, CrmInteractionLogUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    data: XOR<CrmInteractionLogUpdateWithoutClientRecordInput, CrmInteractionLogUncheckedUpdateWithoutClientRecordInput>
+  }
+
+  export type CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput = {
+    where: CrmInteractionLogScalarWhereInput
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutClientRecordInput>
+  }
+
   export type ClientRecordCreateWithoutMattersInput = {
     id?: string
     displayName: string
@@ -98620,6 +100956,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMattersInput = {
@@ -98638,6 +100975,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMattersInput = {
@@ -98709,6 +101047,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -98775,6 +101114,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -98793,6 +101133,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -98802,6 +101145,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
@@ -98829,12 +101173,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
@@ -99575,6 +101923,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CrmInteractionLogCreateWithoutMatterInput = {
+    id?: string
+    createdAt?: Date | string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+    organization?: EmployerOrganizationCreateNestedOneWithoutCrmInteractionLogsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutCrmInteractionLogsInput
+    author: UserCreateNestedOneWithoutCrmInteractionLogsAuthoredInput
+  }
+
+  export type CrmInteractionLogUncheckedCreateWithoutMatterInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogCreateOrConnectWithoutMatterInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    create: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput>
+  }
+
+  export type CrmInteractionLogCreateManyMatterInputEnvelope = {
+    data: CrmInteractionLogCreateManyMatterInput | CrmInteractionLogCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClientRecordUpsertWithoutMattersInput = {
     update: XOR<ClientRecordUpdateWithoutMattersInput, ClientRecordUncheckedUpdateWithoutMattersInput>
     create: XOR<ClientRecordCreateWithoutMattersInput, ClientRecordUncheckedCreateWithoutMattersInput>
@@ -99602,6 +101980,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMattersInput = {
@@ -99620,6 +101999,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type UserUpsertWithoutMattersAsClientInput = {
@@ -99697,6 +102077,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -99763,6 +102144,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -99787,6 +102169,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -99796,6 +102181,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
@@ -99823,12 +102209,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -100173,6 +102563,22 @@ export namespace Prisma {
     data: XOR<MatterExportUpdateManyMutationInput, MatterExportUncheckedUpdateManyWithoutMatterInput>
   }
 
+  export type CrmInteractionLogUpsertWithWhereUniqueWithoutMatterInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    update: XOR<CrmInteractionLogUpdateWithoutMatterInput, CrmInteractionLogUncheckedUpdateWithoutMatterInput>
+    create: XOR<CrmInteractionLogCreateWithoutMatterInput, CrmInteractionLogUncheckedCreateWithoutMatterInput>
+  }
+
+  export type CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    data: XOR<CrmInteractionLogUpdateWithoutMatterInput, CrmInteractionLogUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type CrmInteractionLogUpdateManyWithWhereWithoutMatterInput = {
+    where: CrmInteractionLogScalarWhereInput
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutMatterInput>
+  }
+
   export type UserCreateWithoutMatterFavoritesInput = {
     id?: string
     loginUsername?: string | null
@@ -100237,6 +102643,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -100303,6 +102710,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -100349,6 +102757,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutFavoritesInput = {
@@ -100390,6 +102799,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutFavoritesInput = {
@@ -100472,6 +102882,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -100538,6 +102949,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -100590,6 +103002,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutFavoritesInput = {
@@ -100631,6 +103044,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateWithoutAssignmentsInput = {
@@ -100672,6 +103086,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAssignmentsInput = {
@@ -100713,6 +103128,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAssignmentsInput = {
@@ -100784,6 +103200,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -100850,6 +103267,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -100921,6 +103339,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -100987,6 +103406,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -101044,6 +103464,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAssignmentsInput = {
@@ -101085,6 +103506,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsInput = {
@@ -101162,6 +103584,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -101228,6 +103651,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -101305,6 +103729,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -101371,6 +103796,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -101412,6 +103838,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEventsInput = {
@@ -101453,6 +103880,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEventsInput = {
@@ -101524,6 +103952,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -101590,6 +104019,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -101680,6 +104110,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEventsInput = {
@@ -101721,6 +104152,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterEventsInput = {
@@ -101798,6 +104230,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -101864,6 +104297,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterTimeSessionUpsertWithoutMatterEventInput = {
@@ -101944,6 +104378,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutChargesInput = {
@@ -101985,6 +104420,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutChargesInput = {
@@ -102042,6 +104478,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutChargesInput = {
@@ -102083,6 +104520,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateWithoutParticipantsInput = {
@@ -102124,6 +104562,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutParticipantsInput = {
@@ -102165,6 +104604,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutParticipantsInput = {
@@ -102188,6 +104628,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMatterParticipantsInput = {
@@ -102206,6 +104647,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMatterParticipantsInput = {
@@ -102224,6 +104666,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -102233,6 +104678,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -102260,12 +104706,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -102334,6 +104784,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutParticipantsInput = {
@@ -102375,6 +104826,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type ClientRecordUpsertWithoutMatterParticipantsInput = {
@@ -102404,6 +104856,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMatterParticipantsInput = {
@@ -102422,6 +104875,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMatterParticipantsInput = {
@@ -102446,6 +104900,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -102455,6 +104912,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -102482,12 +104940,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -102540,6 +105002,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTimeSessionsInput = {
@@ -102581,6 +105044,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTimeSessionsInput = {
@@ -102652,6 +105116,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterTimeSessionsInput = {
@@ -102718,6 +105183,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterTimeSessionsInput = {
@@ -102800,6 +105266,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTimeSessionsInput = {
@@ -102841,6 +105308,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTimeSessionsInput = {
@@ -102918,6 +105386,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTimeSessionsInput = {
@@ -102984,6 +105453,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterEventUpsertWithoutTimeSessionInput = {
@@ -103056,6 +105526,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCommisPresencesInput = {
@@ -103097,6 +105568,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCommisPresencesInput = {
@@ -103263,6 +105735,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -103329,6 +105802,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -103400,6 +105874,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -103466,6 +105941,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -103523,6 +105999,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCommisPresencesInput = {
@@ -103564,6 +106041,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type CommisPresenceUpsertWithoutCoCounselPresencesInput = {
@@ -103708,6 +106186,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -103774,6 +106253,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -103851,6 +106331,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -103917,6 +106398,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -103958,6 +106440,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPinsInput = {
@@ -103999,6 +106482,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPinsInput = {
@@ -104087,6 +106571,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPinsInput = {
@@ -104128,6 +106613,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type LegalArticleUpsertWithoutPinsInput = {
@@ -104206,6 +106692,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportsInput = {
@@ -104247,6 +106734,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportsInput = {
@@ -104318,6 +106806,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -104384,6 +106873,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -104506,6 +106996,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportsInput = {
@@ -104547,6 +107038,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutReportsInput = {
@@ -104624,6 +107116,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -104690,6 +107183,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -104811,6 +107305,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportAttachmentsInput = {
@@ -104852,6 +107347,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportAttachmentsInput = {
@@ -104923,6 +107419,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEvidenceVerifiedInput = {
@@ -104989,6 +107486,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEvidenceVerifiedInput = {
@@ -105060,6 +107558,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -105126,6 +107625,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -105222,6 +107722,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportAttachmentsInput = {
@@ -105263,6 +107764,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutEvidenceVerifiedInput = {
@@ -105340,6 +107842,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvidenceVerifiedInput = {
@@ -105406,6 +107909,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutPoliceReportAttachmentsCreatedInput = {
@@ -105483,6 +107987,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -105549,6 +108054,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutTasksInput = {
@@ -105590,6 +108096,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTasksInput = {
@@ -105631,6 +108138,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTasksInput = {
@@ -105702,6 +108210,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksAssignedInput = {
@@ -105768,6 +108277,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksAssignedInput = {
@@ -105839,6 +108349,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksCreatedInput = {
@@ -105905,6 +108416,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksCreatedInput = {
@@ -105962,6 +108474,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTasksInput = {
@@ -106003,6 +108516,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksAssignedInput = {
@@ -106080,6 +108594,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksAssignedInput = {
@@ -106146,6 +108661,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksCreatedInput = {
@@ -106223,6 +108739,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksCreatedInput = {
@@ -106289,6 +108806,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutInternalNotesInput = {
@@ -106330,6 +108848,7 @@ export namespace Prisma {
     tasks?: MatterTaskCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInternalNotesInput = {
@@ -106371,6 +108890,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInternalNotesInput = {
@@ -106442,6 +108962,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterInternalNotesInput = {
@@ -106508,6 +109029,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterInternalNotesInput = {
@@ -106565,6 +109087,7 @@ export namespace Prisma {
     tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInternalNotesInput = {
@@ -106606,6 +109129,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterInternalNotesInput = {
@@ -106683,6 +109207,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterInternalNotesInput = {
@@ -106749,6 +109274,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutAuditLogsInput = {
@@ -106790,6 +109316,7 @@ export namespace Prisma {
     tasks?: MatterTaskCreateNestedManyWithoutMatterInput
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAuditLogsInput = {
@@ -106831,6 +109358,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAuditLogsInput = {
@@ -106902,6 +109430,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterAuditLogsInput = {
@@ -106968,6 +109497,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterAuditLogsInput = {
@@ -107025,6 +109555,7 @@ export namespace Prisma {
     tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAuditLogsInput = {
@@ -107066,6 +109597,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAuditLogsInput = {
@@ -107143,6 +109675,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAuditLogsInput = {
@@ -107209,6 +109742,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MatterCreateWithoutExportsInput = {
@@ -107250,6 +109784,7 @@ export namespace Prisma {
     tasks?: MatterTaskCreateNestedManyWithoutMatterInput
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutExportsInput = {
@@ -107291,6 +109826,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutExportsInput = {
@@ -107362,6 +109898,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMatterExportsCreatedInput = {
@@ -107428,6 +109965,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMatterExportsCreatedInput = {
@@ -107485,6 +110023,7 @@ export namespace Prisma {
     tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutExportsInput = {
@@ -107526,6 +110065,7 @@ export namespace Prisma {
     tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterExportsCreatedInput = {
@@ -107603,6 +110143,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterExportsCreatedInput = {
@@ -107669,6 +110210,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -107894,6 +110436,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEvaluationsInput = {
@@ -107935,6 +110478,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEvaluationsInput = {
@@ -108006,6 +110550,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -108072,6 +110617,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -108129,6 +110675,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEvaluationsInput = {
@@ -108170,6 +110717,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutEvaluationsInput = {
@@ -108247,6 +110795,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -108313,6 +110862,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -109032,6 +111582,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -109098,6 +111649,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -109324,6 +111876,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -109390,6 +111943,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutAttachmentsInput = {
@@ -109456,6 +112010,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -109522,6 +112077,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -109604,6 +112160,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -109670,6 +112227,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -109736,6 +112294,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -109802,6 +112361,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -109873,6 +112433,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -109939,6 +112500,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -109962,6 +112524,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutEmployerOrganizationsInput = {
@@ -109980,6 +112543,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutEmployerOrganizationsInput = {
@@ -110057,6 +112621,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CrmInteractionLogCreateWithoutOrganizationInput = {
+    id?: string
+    createdAt?: Date | string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+    clientRecord?: ClientRecordCreateNestedOneWithoutCrmInteractionLogsInput
+    matter?: MatterCreateNestedOneWithoutCrmInteractionLogsInput
+    author: UserCreateNestedOneWithoutCrmInteractionLogsAuthoredInput
+  }
+
+  export type CrmInteractionLogUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    createdAt?: Date | string
+    clientRecordId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
+  export type CrmInteractionLogCreateOrConnectWithoutOrganizationInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    create: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type CrmInteractionLogCreateManyOrganizationInputEnvelope = {
+    data: CrmInteractionLogCreateManyOrganizationInput | CrmInteractionLogCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MatterCreateWithoutOrganizationInput = {
     id?: string
     number: string
@@ -110096,6 +112690,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutOrganizationInput = {
@@ -110137,6 +112732,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutOrganizationInput = {
@@ -110814,6 +113410,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -110880,6 +113477,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -110957,6 +113555,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -111023,6 +113622,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -111052,6 +113652,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutEmployerOrganizationsInput = {
@@ -111070,6 +113671,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmploymentContractUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -111086,6 +113688,22 @@ export namespace Prisma {
   export type EmploymentContractUpdateManyWithWhereWithoutEmployerOrganizationInput = {
     where: EmploymentContractScalarWhereInput
     data: XOR<EmploymentContractUpdateManyMutationInput, EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationInput>
+  }
+
+  export type CrmInteractionLogUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    update: XOR<CrmInteractionLogUpdateWithoutOrganizationInput, CrmInteractionLogUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<CrmInteractionLogCreateWithoutOrganizationInput, CrmInteractionLogUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type CrmInteractionLogUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: CrmInteractionLogWhereUniqueInput
+    data: XOR<CrmInteractionLogUpdateWithoutOrganizationInput, CrmInteractionLogUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type CrmInteractionLogUpdateManyWithWhereWithoutOrganizationInput = {
+    where: CrmInteractionLogScalarWhereInput
+    data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutOrganizationInput>
   }
 
   export type MatterUpsertWithWhereUniqueWithoutOrganizationInput = {
@@ -111280,6 +113898,730 @@ export namespace Prisma {
     data: XOR<MatterParticipantUpdateManyMutationInput, MatterParticipantUncheckedUpdateManyWithoutOrganizationInput>
   }
 
+  export type EmployerOrganizationCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    patronAssignedAt?: Date | string | null
+    status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
+    contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type EmployerOrganizationUncheckedCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    ownerUserId?: string | null
+    createdByUserId: string
+    patronAssignedAt?: Date | string | null
+    clientRecordId?: string | null
+    status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type EmployerOrganizationCreateOrConnectWithoutCrmInteractionLogsInput = {
+    where: EmployerOrganizationWhereUniqueInput
+    create: XOR<EmployerOrganizationCreateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedCreateWithoutCrmInteractionLogsInput>
+  }
+
+  export type ClientRecordCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
+    createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
+    matters?: MatterCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    linkedUserId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordCreateOrConnectWithoutCrmInteractionLogsInput = {
+    where: ClientRecordWhereUniqueInput
+    create: XOR<ClientRecordCreateWithoutCrmInteractionLogsInput, ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput>
+  }
+
+  export type MatterCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
+    exports?: MatterExportCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutCrmInteractionLogsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
+    exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutCrmInteractionLogsInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutCrmInteractionLogsInput, MatterUncheckedCreateWithoutCrmInteractionLogsInput>
+  }
+
+  export type UserCreateWithoutCrmInteractionLogsAuthoredInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  }
+
+  export type UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput>
+  }
+
+  export type EmployerOrganizationUpsertWithoutCrmInteractionLogsInput = {
+    update: XOR<EmployerOrganizationUpdateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedUpdateWithoutCrmInteractionLogsInput>
+    create: XOR<EmployerOrganizationCreateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedCreateWithoutCrmInteractionLogsInput>
+    where?: EmployerOrganizationWhereInput
+  }
+
+  export type EmployerOrganizationUpdateToOneWithWhereWithoutCrmInteractionLogsInput = {
+    where?: EmployerOrganizationWhereInput
+    data: XOR<EmployerOrganizationUpdateWithoutCrmInteractionLogsInput, EmployerOrganizationUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type EmployerOrganizationUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
+    contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type EmployerOrganizationUncheckedUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type ClientRecordUpsertWithoutCrmInteractionLogsInput = {
+    update: XOR<ClientRecordUpdateWithoutCrmInteractionLogsInput, ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput>
+    create: XOR<ClientRecordCreateWithoutCrmInteractionLogsInput, ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput>
+    where?: ClientRecordWhereInput
+  }
+
+  export type ClientRecordUpdateToOneWithWhereWithoutCrmInteractionLogsInput = {
+    where?: ClientRecordWhereInput
+    data: XOR<ClientRecordUpdateWithoutCrmInteractionLogsInput, ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type ClientRecordUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
+    createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
+    matters?: MatterUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type MatterUpsertWithoutCrmInteractionLogsInput = {
+    update: XOR<MatterUpdateWithoutCrmInteractionLogsInput, MatterUncheckedUpdateWithoutCrmInteractionLogsInput>
+    create: XOR<MatterCreateWithoutCrmInteractionLogsInput, MatterUncheckedCreateWithoutCrmInteractionLogsInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutCrmInteractionLogsInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutCrmInteractionLogsInput, MatterUncheckedUpdateWithoutCrmInteractionLogsInput>
+  }
+
+  export type MatterUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutCrmInteractionLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+  }
+
+  export type UserUpsertWithoutCrmInteractionLogsAuthoredInput = {
+    update: XOR<UserUpdateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput>
+    create: XOR<UserCreateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCrmInteractionLogsAuthoredInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCrmInteractionLogsAuthoredInput, UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput>
+  }
+
+  export type UserUpdateWithoutCrmInteractionLogsAuthoredInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  }
+
   export type MatterCreateWithoutClientEngagementsInput = {
     id?: string
     number: string
@@ -111319,6 +114661,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientEngagementsInput = {
@@ -111360,6 +114703,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientEngagementsInput = {
@@ -111378,6 +114722,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -111387,6 +114734,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
@@ -111414,12 +114762,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
@@ -111502,6 +114854,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -111568,6 +114921,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -111639,6 +114993,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -111705,6 +115060,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -111836,6 +115192,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientEngagementsInput = {
@@ -111877,6 +115234,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutClientEngagementsInput = {
@@ -111901,6 +115259,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -111910,6 +115271,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
@@ -111937,12 +115299,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -112031,6 +115397,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -112097,6 +115464,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -112174,6 +115542,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -112240,6 +115609,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -112398,6 +115768,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -112464,6 +115835,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -112593,6 +115965,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -112659,6 +116032,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -112672,6 +116046,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -112681,6 +116058,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
@@ -112708,12 +116086,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
@@ -112796,6 +116178,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -112862,6 +116245,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -112891,6 +116275,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -112900,6 +116287,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
@@ -112927,12 +116315,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -113021,6 +116413,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -113087,6 +116480,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -113100,6 +116494,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -113108,6 +116505,7 @@ export namespace Prisma {
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -113136,11 +116534,15 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -113224,6 +116626,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -113290,6 +116693,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -113361,6 +116765,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -113427,6 +116832,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -113591,6 +116997,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -113599,6 +117008,7 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -113627,11 +117037,15 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -113721,6 +117135,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -113787,6 +117202,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -113864,6 +117280,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -113930,6 +117347,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -114083,6 +117501,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -114149,6 +117568,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -114172,6 +117592,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutInboxThreadsInput = {
@@ -114190,6 +117611,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutInboxThreadsInput = {
@@ -114208,6 +117630,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -114217,6 +117642,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -114244,12 +117670,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -114307,6 +117737,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInboxThreadsInput = {
@@ -114348,6 +117779,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInboxThreadsInput = {
@@ -114419,6 +117851,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -114485,6 +117918,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -114595,6 +118029,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -114661,6 +118096,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -114690,6 +118126,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutInboxThreadsInput = {
@@ -114708,6 +118145,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutInboxThreadsInput = {
@@ -114732,6 +118170,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -114741,6 +118182,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -114768,12 +118210,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -114837,6 +118283,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInboxThreadsInput = {
@@ -114878,6 +118325,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInboxThreadsAssignedInput = {
@@ -114955,6 +118403,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -115021,6 +118470,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -115144,6 +118594,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -115210,6 +118661,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -115365,6 +118817,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -115431,6 +118884,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -115524,6 +118978,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -115533,6 +118990,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -115560,12 +119018,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -115648,6 +119110,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -115714,6 +119177,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -115743,6 +119207,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -115752,6 +119219,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -115779,12 +119247,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -115873,6 +119345,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -115939,6 +119412,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -115952,6 +119426,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -115961,6 +119438,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -115988,12 +119466,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -116023,6 +119505,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -116032,6 +119517,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -116059,12 +119545,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -116094,6 +119584,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -116103,6 +119596,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -116130,12 +119624,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -116193,6 +119691,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInterOrgAgreementsInput = {
@@ -116234,6 +119733,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInterOrgAgreementsInput = {
@@ -116305,6 +119805,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -116371,6 +119872,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -116442,6 +119944,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -116508,6 +120011,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -116579,6 +120083,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -116645,6 +120150,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -116722,6 +120228,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -116731,6 +120240,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -116758,12 +120268,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -116799,6 +120313,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -116808,6 +120325,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -116835,12 +120353,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -116876,6 +120398,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -116885,6 +120410,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -116912,12 +120438,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -116981,6 +120511,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInterOrgAgreementsInput = {
@@ -117022,6 +120553,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsCreatedInput = {
@@ -117099,6 +120631,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -117165,6 +120698,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -117242,6 +120776,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -117308,6 +120843,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -117385,6 +120921,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -117451,6 +120988,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
@@ -117480,6 +121018,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -117489,6 +121030,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -117516,12 +121058,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -117639,6 +121185,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutPortalInvitesInput = {
@@ -117657,6 +121204,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutPortalInvitesInput = {
@@ -117703,6 +121251,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPortalInvitesInput = {
@@ -117744,6 +121293,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPortalInvitesInput = {
@@ -117815,6 +121365,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -117881,6 +121432,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -117952,6 +121504,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -118018,6 +121571,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -118089,6 +121643,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -118155,6 +121710,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -118216,6 +121772,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -118225,6 +121784,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -118252,12 +121812,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -118387,6 +121951,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutPortalInvitesInput = {
@@ -118405,6 +121970,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutPortalInvitesInput = {
@@ -118457,6 +122023,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPortalInvitesInput = {
@@ -118498,6 +122065,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesConsumedInput = {
@@ -118575,6 +122143,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -118641,6 +122210,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -118718,6 +122288,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -118784,6 +122355,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -118861,6 +122433,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -118927,6 +122500,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -118999,6 +122573,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -119008,6 +122585,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -119035,12 +122613,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -119123,6 +122705,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -119189,6 +122772,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -119260,6 +122844,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -119326,6 +122911,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -119404,6 +122990,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -119413,6 +123002,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -119440,12 +123030,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -119534,6 +123128,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -119600,6 +123195,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -119677,6 +123273,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -119743,6 +123340,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutAccountClaimsSubmittedInput = {
@@ -119809,6 +123407,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsSubmittedInput = {
@@ -119875,6 +123474,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsSubmittedInput = {
@@ -119898,6 +123498,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput = {
@@ -119916,6 +123517,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput = {
@@ -119934,6 +123536,9 @@ export namespace Prisma {
     representativeName: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -119943,6 +123548,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
     clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
     contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
     matters?: MatterCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
@@ -119970,12 +123576,16 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
     matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
     members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
     clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -120058,6 +123668,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsReviewedInput = {
@@ -120124,6 +123735,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsReviewedInput = {
@@ -120206,6 +123818,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsSubmittedInput = {
@@ -120272,6 +123885,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ClientRecordUpsertWithoutAccountClaimRequestsInput = {
@@ -120301,6 +123915,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput = {
@@ -120319,6 +123934,7 @@ export namespace Prisma {
     inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAccountClaimRequestsInput = {
@@ -120343,6 +123959,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -120352,6 +123971,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -120379,12 +123999,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -120473,6 +124097,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsReviewedInput = {
@@ -120539,6 +124164,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type HostedFolderCreateWithoutChildrenInput = {
@@ -120785,6 +124411,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
@@ -120851,6 +124478,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
@@ -120962,6 +124590,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
@@ -121028,6 +124657,7 @@ export namespace Prisma {
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ClientEngagementCreateWithoutInstallmentsInput = {
@@ -121310,6 +124940,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutPortalNotificationsInput = {
@@ -121376,6 +125007,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutPortalNotificationsInput = {
@@ -121458,6 +125090,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalNotificationsInput = {
@@ -121524,6 +125157,7 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type AccessRequestCreateManyUserInput = {
@@ -121825,6 +125459,9 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -121845,6 +125482,9 @@ export namespace Prisma {
     patronAssignedAt?: Date | string | null
     clientRecordId?: string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -122260,6 +125900,16 @@ export namespace Prisma {
     resolvedAt?: Date | string | null
   }
 
+  export type CrmInteractionLogCreateManyAuthorInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    matterId?: string | null
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
   export type AccessRequestUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleRequested?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
@@ -122392,6 +126042,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientInput = {
@@ -122433,6 +126084,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientInput = {
@@ -122473,6 +126125,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutLinkedUserInput = {
@@ -122491,6 +126144,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutLinkedUserInput = {
@@ -122521,6 +126175,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -122539,6 +126194,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -123201,6 +126857,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -123209,6 +126868,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -123236,12 +126896,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -123269,6 +126933,9 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -123287,6 +126954,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -123295,6 +126965,7 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -123322,12 +126993,16 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -123355,6 +127030,9 @@ export namespace Prisma {
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -124616,6 +128294,36 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type CrmInteractionLogUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+    organization?: EmployerOrganizationUpdateOneWithoutCrmInteractionLogsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutCrmInteractionLogsNestedInput
+    matter?: MatterUpdateOneWithoutCrmInteractionLogsNestedInput
+  }
+
+  export type CrmInteractionLogUncheckedUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
   export type MatterArticlePinCreateManyLegalArticleInput = {
     id?: string
     matterId: string
@@ -124675,6 +128383,9 @@ export namespace Prisma {
     createdByUserId: string
     patronAssignedAt?: Date | string | null
     status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -124747,6 +128458,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type CrmInteractionLogCreateManyClientRecordInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
   export type MatterUpdateWithoutClientRecordInput = {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
@@ -124786,6 +128507,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientRecordInput = {
@@ -124827,6 +128549,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientRecordInput = {
@@ -124862,6 +128585,9 @@ export namespace Prisma {
     representativeName?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -124870,6 +128596,7 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
     contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
@@ -124897,12 +128624,16 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
     matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
     members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
     clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -124930,6 +128661,9 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
@@ -125134,6 +128868,36 @@ export namespace Prisma {
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrmInteractionLogUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+    organization?: EmployerOrganizationUpdateOneWithoutCrmInteractionLogsNestedInput
+    matter?: MatterUpdateOneWithoutCrmInteractionLogsNestedInput
+    author?: UserUpdateOneRequiredWithoutCrmInteractionLogsAuthoredNestedInput
+  }
+
+  export type CrmInteractionLogUncheckedUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
   }
 
   export type MatterEventCreateManyMatterInput = {
@@ -125391,6 +129155,16 @@ export namespace Prisma {
     storageKey: string
     createdByUserId: string
     createdAt?: Date | string
+  }
+
+  export type CrmInteractionLogCreateManyMatterInput = {
+    id?: string
+    createdAt?: Date | string
+    organizationId?: string | null
+    clientRecordId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
   }
 
   export type MatterEventUpdateWithoutMatterInput = {
@@ -126182,6 +129956,36 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CrmInteractionLogUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+    organization?: EmployerOrganizationUpdateOneWithoutCrmInteractionLogsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutCrmInteractionLogsNestedInput
+    author?: UserUpdateOneRequiredWithoutCrmInteractionLogsAuthoredNestedInput
+  }
+
+  export type CrmInteractionLogUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
   export type CommisPresenceCreateManyPrimaryPresenceInput = {
     id?: string
     matterId: string
@@ -126639,6 +130443,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type CrmInteractionLogCreateManyOrganizationInput = {
+    id?: string
+    createdAt?: Date | string
+    clientRecordId?: string | null
+    matterId?: string | null
+    authorUserId: string
+    kind?: $Enums.CrmInteractionKind
+    summary: string
+  }
+
   export type MatterCreateManyOrganizationInput = {
     id?: string
     number: string
@@ -126983,6 +130797,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CrmInteractionLogUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+    clientRecord?: ClientRecordUpdateOneWithoutCrmInteractionLogsNestedInput
+    matter?: MatterUpdateOneWithoutCrmInteractionLogsNestedInput
+    author?: UserUpdateOneRequiredWithoutCrmInteractionLogsAuthoredNestedInput
+  }
+
+  export type CrmInteractionLogUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CrmInteractionLogUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorUserId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
+    summary?: StringFieldUpdateOperationsInput | string
+  }
+
   export type MatterUpdateWithoutOrganizationInput = {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
@@ -127022,6 +130866,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutOrganizationInput = {
@@ -127063,6 +130908,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutOrganizationInput = {

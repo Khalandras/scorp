@@ -21,8 +21,11 @@ import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPan
 import { ClientUserSuggestField } from "@/components/portal/clients/ClientUserSuggestField";
 import { VaultDrawer } from "@/components/portal/VaultDrawer";
 import { RelationMapPanel } from "@/components/portal/RelationMapPanel";
+import { CrmActivityFeed } from "@/components/portal/crm/CrmActivityFeed";
+import { QuickInteractionBar } from "@/components/portal/crm/QuickInteractionBar";
 import { LedgerSubRosaLatch } from "@/components/portal/ledger/LedgerSubRosaLatch";
 import { hasLedgerGateCookie } from "@/lib/ledger-gate";
+import { listCrmInteractionLogs } from "@/lib/portal/crm-interactions";
 
 export default async function ClientRecordPage({ params }: { params: Promise<{ id: string }> }) {
   const { user } = await requireMinRole(SiteRole.ASSISTANT);
@@ -55,6 +58,15 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
   });
 
   if (!record) notFound();
+
+  const crmLogs = await listCrmInteractionLogs({ clientRecordId: id, take: 12 });
+  const crmLogRows = crmLogs.map((l) => ({
+    id: l.id,
+    kind: l.kind,
+    summary: l.summary,
+    createdAt: l.createdAt.toISOString(),
+    authorName: l.author.profile?.displayName ?? l.author.discordUsername ?? "Cabinet",
+  }));
 
   const employerOrgs = await scorpDb.employerOrganization.findMany({
     where: { clientRecordId: id, status: "ACTIVE" },
@@ -91,7 +103,14 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
 
   return (
     <PortalPageFrame title={record.displayName} kicker="Fiche personne">
-      <div className="flex flex-wrap items-center gap-3">
+      <QuickInteractionBar clientRecordId={id} initialLogs={crmLogRows} />
+      <div className="mt-4 portal-card p-4">
+        <h2 className="text-sm font-medium text-[var(--scorp-gold)]">Activité CRM</h2>
+        <div className="mt-3">
+          <CrmActivityFeed logs={crmLogRows} />
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           href={`/portal/matters?q=${encodeURIComponent(record.displayName)}`}
           className="text-xs scorp-link"

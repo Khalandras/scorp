@@ -23,6 +23,9 @@ import { facadePortal, facadePortalContracts } from "@/content/facade";
 import { OrgB2bPartnersPanel } from "@/components/portal/b2b/OrgB2bPartnersPanel";
 import { canEditEmployerOrg } from "@/lib/contracts/org-access";
 import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
+import { CrmActivityFeed } from "@/components/portal/crm/CrmActivityFeed";
+import { QuickInteractionBar } from "@/components/portal/crm/QuickInteractionBar";
+import { listCrmInteractionLogs } from "@/lib/portal/crm-interactions";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 
 export default async function OrgContractDossierPage({
@@ -42,6 +45,16 @@ export default async function OrgContractDossierPage({
   if (!(await canViewOrgContractDossier(user, org, ctx))) notFound();
 
   const staff = isContractsStaff(user);
+  const crmLogs = staff
+    ? await listCrmInteractionLogs({ organizationId: orgId, take: 12 })
+    : [];
+  const crmLogRows = crmLogs.map((l) => ({
+    id: l.id,
+    kind: l.kind,
+    summary: l.summary,
+    createdAt: l.createdAt.toISOString(),
+    authorName: l.author.profile?.displayName ?? l.author.discordUsername ?? "Cabinet",
+  }));
   const canGenerateMandats = canGenerateEngagements(user);
   const membership = membershipForOrg(ctx, orgId);
   const editableOrg = canEditEmployerOrg(user, org, ctx);
@@ -221,8 +234,23 @@ export default async function OrgContractDossierPage({
   );
 
   const echangesPanel = (
-    <InboxThreadPanel organizationId={org.id} newThreadTitle={`Structure · ${org.displayName}`} />
+    <div className="space-y-4">
+      {staff ? (
+        <div className="portal-card p-6">
+          <h2 className="text-sm font-medium text-white">Chronologie CRM</h2>
+          <div className="mt-3">
+            <CrmActivityFeed logs={crmLogRows} />
+          </div>
+        </div>
+      ) : null}
+      <InboxThreadPanel organizationId={org.id} newThreadTitle={`Structure · ${org.displayName}`} />
+    </div>
   );
+
+  const interactionBar =
+    staff ? (
+      <QuickInteractionBar organizationId={org.id} initialLogs={crmLogRows} />
+    ) : null;
 
   const identityPanel = (
     <div className="space-y-4">
@@ -268,6 +296,7 @@ export default async function OrgContractDossierPage({
           partenairesPanel={partenairesPanel}
           affaires={affairesPanel}
           echanges={echangesPanel}
+          interactionBar={interactionBar}
         />
       </Suspense>
     </PortalPageFrame>

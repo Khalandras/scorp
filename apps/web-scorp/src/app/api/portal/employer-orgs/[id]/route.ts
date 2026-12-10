@@ -6,7 +6,14 @@ import {
   employerOrgDeleteBlockers,
 } from "@/lib/contracts/employer-org-delete";
 import { hasMinRole } from "@/lib/session";
-import { CompensationPolicy, EmployerLegalForm, SiteRole, scorpDb } from "@khalandras/db-scorp";
+import {
+  CompensationPolicy,
+  EmployerLegalForm,
+  OrgAccountTier,
+  OrgCrmStage,
+  SiteRole,
+  scorpDb,
+} from "@khalandras/db-scorp";
 import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
 import { validateOrgThemeOverride } from "@/lib/contracts/org-theme-override";
 import { z } from "zod";
@@ -20,6 +27,8 @@ const patchSchema = z.object({
   compensationPolicy: z.nativeEnum(CompensationPolicy).optional(),
   representativeName: z.string().min(2).max(120).optional(),
   status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
+  crmStage: z.nativeEnum(OrgCrmStage).optional(),
+  accountTier: z.nativeEnum(OrgAccountTier).optional(),
   contractThemeJson: z.unknown().optional(),
 });
 
@@ -65,6 +74,8 @@ export async function PATCH(request: Request, ctx: Ctx) {
     compensationPolicy: data.compensationPolicy,
     representativeName: data.representativeName,
     status: data.status,
+    crmStage: data.crmStage,
+    accountTier: data.accountTier,
     ...(contractThemeJson !== undefined ? { contractThemeJson } : {}),
   };
 
