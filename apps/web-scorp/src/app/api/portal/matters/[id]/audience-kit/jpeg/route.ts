@@ -14,7 +14,7 @@ export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   await assertMatterAccess(user, id);
   const baseUrl = new URL(request.url).origin;
-  const out = await generateAudienceKitJpeg(id, baseUrl);
+  const out = await generateAudienceKitJpeg(id, baseUrl, user.id);
   if ("error" in out) {
     const status = out.error === "not_found" ? 404 : 503;
     return NextResponse.json({ error: out.error }, { status });

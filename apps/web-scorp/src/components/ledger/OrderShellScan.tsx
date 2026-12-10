@@ -6,7 +6,6 @@ import {
   LEDGER_UNSEALED_SESSION_KEY,
   LEDGER_UNSEAL_HANDOFF_MS,
 } from "@/lib/ledger-seal-manifest";
-import { CyberHudCursor } from "@/components/ui/CyberHudCursor";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export function OrderShellScan({
@@ -71,7 +70,6 @@ export function OrderShellScan({
       <div
         className={`flex flex-col${viewportLock ? " h-dvh overflow-hidden" : " min-h-screen"} ${shellClass}`}
       >
-        {!reduce ? <CyberHudCursor /> : null}
         {children}
       </div>
     );
@@ -85,13 +83,10 @@ export function OrderShellScan({
     .filter(Boolean)
     .join(" ");
 
-  const showHudCursor = !reduce && scanMode === "unseal";
-
   return (
     <div
       className={`flex flex-col${viewportLock ? " h-dvh overflow-hidden" : " min-h-screen"} ${shellClass}`}
     >
-      {showHudCursor ? <CyberHudCursor /> : null}
       {children}
     </div>
   );

@@ -39,7 +39,7 @@ export function ContractDeletePanel({
     <div>
       <ConfirmDestructiveAction
         title="Supprimer ce contrat"
-        description="Le contrat et ses livrables (PDF, vignettes) seront effacés définitivement. Irréversible."
+        description="Le contrat et ses livrables archivés seront effacés définitivement. Irréversible."
         confirmLabel={confirmLabel}
         buttonLabel="Supprimer le contrat"
         busy={busy}

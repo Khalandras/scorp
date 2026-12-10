@@ -8,7 +8,7 @@ import {
 } from "@khalandras/db-scorp";
 import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
 import { upsertOrganizationMemberInTx } from "@/lib/org/membership-service";
-import { promoteClientIfNeeded } from "@/lib/portal/promote-client";
+import { syncOrgPortalAccessForUser } from "@/lib/portal/sync-org-portal-access";
 
 export type CreateEmployerOrgInput = {
   displayName: string;
@@ -28,6 +28,11 @@ export async function createEmployerOrgSelfService(
   const compensationPolicy =
     input.compensationPolicy ?? defaultPolicyForSector(input.defaultSectorId);
 
+  const profile = await scorpDb.userProfile.findUnique({
+    where: { userId: user.id },
+    select: { displayName: true },
+  });
+
   let clientRecordId = input.clientRecordId;
   if (!clientRecordId) {
     const linked = await scorpDb.clientRecord.findFirst({
@@ -38,6 +43,18 @@ export async function createEmployerOrgSelfService(
   }
 
   const organizationId = await scorpDb.$transaction(async (tx) => {
+  let resolvedClientRecordId = clientRecordId;
+    if (!resolvedClientRecordId) {
+      const created = await tx.clientRecord.create({
+        data: {
+          displayName: input.representativeName.trim() || profile?.displayName || input.displayName,
+          linkedUserId: user.id,
+          createdById: user.id,
+        },
+      });
+      resolvedClientRecordId = created.id;
+    }
+
     const org = await tx.employerOrganization.create({
       data: {
         displayName: input.displayName,
@@ -49,7 +66,7 @@ export async function createEmployerOrgSelfService(
         representativeName: input.representativeName,
         ownerUserId: null,
         createdByUserId: user.id,
-        clientRecordId: clientRecordId ?? null,
+        clientRecordId: resolvedClientRecordId,
       },
     });
 
@@ -70,7 +87,7 @@ export async function createEmployerOrgSelfService(
     return org.id;
   });
 
-  await promoteClientIfNeeded(user.id);
+  await syncOrgPortalAccessForUser(user.id, { orgRole: OrgRole.CEO, becameActive: true });
 
   await scorpDb.moderationLog.create({
     data: {
@@ -78,6 +95,14 @@ export async function createEmployerOrgSelfService(
       action: "employer_org_self_created",
       payload: { organizationId },
     },
+  });
+
+  const { notifyManagers } = await import("@/lib/portal/notify-managers");
+  await notifyManagers({
+    kind: "structure_self_service",
+    title: "Structure auto-enregistrée",
+    body: "Une nouvelle organisation employeur a été créée en self-service.",
+    href: "/portal/reviews/structures",
   });
 
   return { organizationId };

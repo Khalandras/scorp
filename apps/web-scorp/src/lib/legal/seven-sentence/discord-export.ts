@@ -49,6 +49,6 @@ export function formatAudienceKitDiscordMemo(input: {
     if (input.pleaFine != null) lines.push(`Transaction indicative : **${input.pleaFine} $**`);
     if (input.trialFine != null) lines.push(`Procès indicatif : **${input.trialFine} $**`);
   }
-  lines.push("", "_Simulation interne Sinclair Corporation · Los Santos_");
+  lines.push("", "_S·CORP. · Los Santos, San Andreas_");
   return lines.join("\n");
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { SignalCenterDrawer } from "@/components/portal/SignalCenterDrawer";
 import { LedgerPortalHudGate } from "@/components/portal/LedgerPortalHudGate";
 import { PortalChronoHeader } from "@/components/portal/PortalChronoHeader";
 import { PortalFieldModeToggle } from "@/components/portal/PortalFieldModeToggle";
@@ -19,6 +20,21 @@ export function PortalHudBar({
   onOpenCommandPalette?: () => void;
 }) {
   const [clock, setClock] = useState<string | null>(null);
+  const [signalsOpen, setSignalsOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+
+  const refreshUnread = useCallback(async () => {
+    const res = await fetch("/api/portal/notifications");
+    if (!res.ok) return;
+    const data = (await res.json()) as { unreadCount?: number };
+    setUnread(data.unreadCount ?? 0);
+  }, []);
+
+  useEffect(() => {
+    void refreshUnread();
+    const id = window.setInterval(() => void refreshUnread(), 60_000);
+    return () => window.clearInterval(id);
+  }, [refreshUnread]);
 
   useEffect(() => {
     const tick = () => setClock(formatClock(new Date()));
@@ -45,9 +61,29 @@ export function PortalHudBar({
       <PortalFieldModeToggle />
       <PortalRecentsBar />
       <PortalChronoHeader />
+      <button
+        type="button"
+        onClick={() => setSignalsOpen(true)}
+        className="relative font-portal-mono text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+        aria-label="Signaux"
+      >
+        Signal
+        {unread > 0 ? (
+          <span className="absolute -right-2 -top-1 min-w-[14px] rounded-full bg-[var(--scorp-gold)] px-1 text-[9px] text-black">
+            {unread > 9 ? "9+" : unread}
+          </span>
+        ) : null}
+      </button>
       {clock ? (
         <span className="ml-auto tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span>
       ) : null}
+      <SignalCenterDrawer
+        open={signalsOpen}
+        onClose={() => {
+          setSignalsOpen(false);
+          void refreshUnread();
+        }}
+      />
     </div>
   );
 }

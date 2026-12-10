@@ -15,6 +15,10 @@ export async function GET(request: Request, ctx: Ctx) {
   const authResult = await getContractsApiUser();
   if ("error" in authResult) return authResult.error;
   const { user } = authResult;
+  const { portalPdfForbidden } = await import("@/lib/portal/pdf-portal-guard");
+  if (portalPdfForbidden(user)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
   const { id } = await ctx.params;
   const contract = await scorpDb.employmentContract.findUnique({ where: { id } });
   if (!contract || !(await canReadContract(user, contract))) {

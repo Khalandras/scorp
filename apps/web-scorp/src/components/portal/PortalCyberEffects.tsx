@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { CyberHudCursor } from "@/components/ui/CyberHudCursor";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const HOLO_SELECTOR = ".portal-card--holo";
@@ -26,10 +25,5 @@ export function PortalCyberEffects({ children }: { children: React.ReactNode }) 
     return () => document.removeEventListener("pointermove", onMove);
   }, [reduce]);
 
-  return (
-    <>
-      {children}
-      <CyberHudCursor />
-    </>
-  );
+  return <>{children}</>;
 }

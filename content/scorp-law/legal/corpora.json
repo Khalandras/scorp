@@ -4,8 +4,8 @@
   "corpora": [
     {
       "corpusKey": "seven-wl-legacy",
-      "label": "Seven WL (export août 2026)",
-      "shortLabel": "Legacy",
+      "label": "Édition historique (août 2026)",
+      "shortLabel": "Historique",
       "spreadsheetId": "1knyhr6WS7Lyna-XpTsTApX2z3C-7pwI-DBl97bHZj1s",
       "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1knyhr6WS7Lyna-XpTsTApX2z3C-7pwI-DBl97bHZj1s/edit",
       "sourceDir": "content/scorp-law/legal/seven-wl/source",
@@ -14,8 +14,8 @@
     },
     {
       "corpusKey": "seven-wl-thomas",
-      "label": "San Andreas (Thomas, livre complet)",
-      "shortLabel": "Thomas",
+      "label": "Édition intégrale (Thomas)",
+      "shortLabel": "Intégrale",
       "spreadsheetId": "1B6bYqqM5Gs0o5gKrO2b6f-2edjPD96h3KzkOxerUugU",
       "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1B6bYqqM5Gs0o5gKrO2b6f-2edjPD96h3KzkOxerUugU/edit",
       "sourceDir": "content/scorp-law/legal/seven-wl-thomas/source",

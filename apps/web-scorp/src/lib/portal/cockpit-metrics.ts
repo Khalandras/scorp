@@ -9,6 +9,7 @@ import {
 import { canReviewAccountClaimsAsCabinet } from "@/lib/portal/claim-review-access";
 import { patronManageableOrgIds } from "@/lib/portal/claim-review-access";
 import { countPendingAccountClaims, countPendingEmployerClaimsForOrgs } from "@/lib/portal/account-claims";
+import { countUnacknowledgedSelfServiceOrgs } from "@/lib/portal/ack-moderation-log";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import {
@@ -27,6 +28,7 @@ export type PortalCockpitMetrics = {
   pendingB2bCount: number;
   pendingAccountClaimsCount: number;
   pendingPatronOrgClaimsCount: number;
+  selfServiceOrgsUnacknowledged: number;
 };
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -93,6 +95,7 @@ export async function loadPortalCockpitMetrics(
     pendingB2bCount,
     pendingAccountClaimsCount,
     pendingPatronOrgClaimsCount,
+    selfServiceOrgsUnacknowledged,
   ] =
     await Promise.all([
       scorpDb.inboxThread.count({
@@ -105,6 +108,7 @@ export async function loadPortalCockpitMetrics(
       manageableOrgs.length > 0
         ? countPendingEmployerClaimsForOrgs(manageableOrgs)
         : Promise.resolve(0),
+      claimsReviewer ? countUnacknowledgedSelfServiceOrgs() : Promise.resolve(0),
     ]);
 
   return {
@@ -114,5 +118,6 @@ export async function loadPortalCockpitMetrics(
     pendingB2bCount,
     pendingAccountClaimsCount,
     pendingPatronOrgClaimsCount,
+    selfServiceOrgsUnacknowledged,
   };
 }

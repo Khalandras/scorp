@@ -21,14 +21,14 @@ export function MatterLedgerLinkSection({
           </Link>
         ) : (
           <Link href="/ledger/unlock" className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]">
-            Ouvrir le coffre
+            Déverrouiller le registre
           </Link>
         )}
       </div>
       <p className="mt-2 text-sm text-[var(--scorp-muted)]">
         {ledgerGateOpen
           ? "Lier un véhicule connu au dossier (plaque)."
-          : "Le registre est verrouillé. Déverrouillez le coffre pour lier un véhicule à ce dossier."}
+          : "Le registre interne est verrouillé. Déverrouillez-le pour lier un véhicule à ce dossier."}
       </p>
       {ledgerGateOpen ? (
         <form action={linkLedgerVehicleToMatter.bind(null, matterId)} className="mt-3 flex gap-2 text-sm">

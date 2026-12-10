@@ -18,6 +18,9 @@ import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { EmployerOrgSignatureUpload } from "@/components/portal/contracts/EmployerOrgSignatureUpload";
 import { canEditEmployerOrg } from "@/lib/contracts/org-access";
 import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPanel";
+import { ClientUserSuggestField } from "@/components/portal/clients/ClientUserSuggestField";
+import { VaultDrawer } from "@/components/portal/VaultDrawer";
+import { RelationMapPanel } from "@/components/portal/RelationMapPanel";
 
 export default async function ClientRecordPage({ params }: { params: Promise<{ id: string }> }) {
   const { user } = await requireMinRole(SiteRole.ASSISTANT);
@@ -83,15 +86,6 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
     ? record.matters
     : record.matters.filter((m) => m.assignments.some((a) => a.userId === user.id));
 
-  const portalUsers = canManageAssignments(user)
-    ? await scorpDb.user.findMany({
-        where: { siteRole: SiteRole.CLIENT, isBanned: false },
-        include: { profile: true },
-        take: 100,
-        orderBy: { profile: { displayName: "asc" } },
-      })
-    : [];
-
   return (
     <PortalPageFrame title={record.displayName} kicker="Fiche personne">
       <div className="flex flex-wrap items-center gap-3">
@@ -151,15 +145,8 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
           </span>
         </p>
       ) : canManageAssignments(user) ? (
-        <form action={linkClientToUser.bind(null, id)} className="portal-card mt-4 flex flex-wrap gap-2 p-4 text-sm">
-          <select name="linkedUserId" className="min-w-[200px]">
-            <option value="">Aucun compte</option>
-            {portalUsers.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.profile?.displayName ?? u.discordUsername}
-              </option>
-            ))}
-          </select>
+        <form action={linkClientToUser.bind(null, id)} className="portal-card mt-4 flex flex-wrap items-end gap-2 p-4 text-sm">
+          <ClientUserSuggestField name="linkedUserId" />
           <button type="submit" className="rounded bg-[var(--scorp-gold)] px-3 py-1 text-xs text-black">
             Lier au portail
           </button>
@@ -257,6 +244,11 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
           <MatterListRow key={m.id} matter={m} />
         ))}
       </ul>
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <VaultDrawer parentType="CLIENT_RECORD" parentId={id} />
+        <RelationMapPanel clientRecordId={id} />
+      </div>
 
       <div className="mt-8">
         <InboxThreadPanel clientRecordId={record.id} title="Échanges liés au client" />

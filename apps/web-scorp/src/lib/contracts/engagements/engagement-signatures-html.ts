@@ -10,7 +10,13 @@ import type { EngagementParams } from "@/lib/contracts/engagements/engagement-pa
 export function renderEngagementSignaturesBlock(params: EngagementParams): string {
   const scriptFont = cssFontFamily("Caveat");
   const clientSig = renderTypographicSignature(String(params.clientRepresentativeName), scriptFont);
-  const cabinetSig = `<div class="signature-script-wrap">${renderTypographicSignature(String(params.cabinetRepresentativeName), scriptFont)}</div>`;
+  const cabinetOverride =
+    typeof params.cabinetSignatureHtml === "string" && params.cabinetSignatureHtml.trim()
+      ? params.cabinetSignatureHtml
+      : null;
+  const cabinetSig = cabinetOverride
+    ? `<div class="signature-script-wrap">${cabinetOverride}</div>`
+    : `<div class="signature-script-wrap">${renderTypographicSignature(String(params.cabinetRepresentativeName), scriptFont)}</div>`;
   const seal = readContractAssetDataUrl("tampon-scorp.png", "image/png");
 
   return `<div class="signature-block">

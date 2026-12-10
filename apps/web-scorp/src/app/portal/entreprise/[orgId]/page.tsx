@@ -10,6 +10,8 @@ import { OrgEngagementsSection } from "@/components/portal/engagements/OrgEngage
 import { OrgPendingClaimsPanel } from "@/components/portal/entreprise/OrgPendingClaimsPanel";
 import { OrgGovernancePanel } from "@/components/portal/contracts/OrgGovernancePanel";
 import { OrgAccessRoleBanner } from "@/components/portal/entreprise/OrgAccessRoleBanner";
+import { VaultDrawer } from "@/components/portal/VaultDrawer";
+import { RelationMapPanel } from "@/components/portal/RelationMapPanel";
 import { facadePortalContracts } from "@/content/facade";
 import { hasMinRole, requireUser } from "@/lib/session";
 import { MatterStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
@@ -108,6 +110,11 @@ export default async function EntreprisePortalPage({
           />
         </div>
       ) : null}
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <VaultDrawer parentType="ORG" parentId={orgId} />
+        {org.clientRecordId ? <RelationMapPanel clientRecordId={org.clientRecordId} /> : null}
+      </div>
+
       <div className="mt-8">
         <InboxThreadPanel organizationId={orgId} newThreadTitle={`Structure · ${org.displayName}`} />
       </div>

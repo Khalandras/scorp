@@ -16,7 +16,7 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-export async function renderAudienceKitHtml(matterId: string) {
+export async function renderAudienceKitHtml(matterId: string, attorneyUserId?: string) {
   const matter = await scorpDb.matter.findUnique({
     where: { id: matterId },
     include: {
@@ -52,6 +52,14 @@ export async function renderAudienceKitHtml(matterId: string) {
     ? `<p>Amende indicative : ${result.retainedFine} $ · Détention : ${result.retainedCustodyMinutes} min</p>`
     : `<p class="muted">Aucune simulation chiffrée.</p>`;
 
+  let sig = "";
+  const sigUserId =
+    attorneyUserId ?? matter.assignments.find((a) => a.role === "LEAD")?.userId ?? null;
+  if (sigUserId) {
+    const { matterAttorneySignatureSection } = await import("@/lib/matters/matter-jpeg-export");
+    sig = await matterAttorneySignatureSection(sigUserId);
+  }
+
   return `<!DOCTYPE html><html><head><meta charset="utf-8"/><style>
     body{font-family:Georgia,serif;padding:32px;color:#111;max-width:720px}
     h1{font-size:22px} table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
@@ -64,12 +72,17 @@ export async function renderAudienceKitHtml(matterId: string) {
   <h2>Chefs et stratégie</h2>
   <table><thead><tr><th>Chef</th><th>Accusation</th><th>Stratégie</th><th>Retenu</th></tr></thead><tbody>${rows}</tbody></table>
   <h2>Peine comparée</h2>${peine}
-  <p class="muted">Sinclair Corporation · Los Santos</p>
+  ${sig}
+  <p class="muted">S·CORP. · Los Santos, San Andreas</p>
   </body></html>`;
 }
 
-export async function generateAudienceKitJpeg(matterId: string, baseUrl: string) {
-  const html = await renderAudienceKitHtml(matterId);
+export async function generateAudienceKitJpeg(
+  matterId: string,
+  baseUrl: string,
+  createdByUserId?: string,
+) {
+  const html = await renderAudienceKitHtml(matterId, createdByUserId);
   if (!html) return { error: "not_found" as const };
   const jpeg = await htmlToSentenceSheetJpeg(html);
   if (!jpeg) return { error: "raster_failed" as const };

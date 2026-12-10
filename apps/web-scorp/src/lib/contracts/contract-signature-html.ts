@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { contractsContentRoot } from "@/lib/contracts/paths";
+import { cssFontFamily } from "@/lib/contracts/css-font-family";
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 
 /** Valeur sûre pour attribut HTML style (guillemets simples sur le nom de famille). */
@@ -85,12 +86,7 @@ export function signatureFontMetaTags(
   return `<meta name="scorp-signature-fonts" content="${json}"/>${pngMeta}`;
 }
 
-export function cssFontFamily(family: string): string {
-  const safe = family.replace(/["']/g, "").trim();
-  if (!safe) return DEFAULT_SCRIPT_SIGNATURE_FONT;
-  const escaped = safe.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-  return `'${escaped}', cursive`;
-}
+export { cssFontFamily };
 
 export function signatureInlineStyle(scriptFont: string, tiltDeg: number): string {
   return `font-family:${scriptFont};transform:rotate(${tiltDeg}deg)`;
@@ -101,6 +97,21 @@ export function signatureTiltDeg(contractId: string | undefined, role: "employer
   const hex = createHash("sha256").update(seed).digest("hex").slice(0, 6);
   const n = Number.parseInt(hex, 16) % 11;
   return -5 - n;
+}
+
+export async function resolveUserSignatureBlock(userId: string): Promise<string> {
+  const { scorpDb } = await import("@khalandras/db-scorp");
+  const user = await scorpDb.user.findUnique({
+    where: { id: userId },
+    include: { profile: true },
+  });
+  if (!user?.profile) return "";
+  const text = user.profile.signatureText?.trim() || user.profile.displayName;
+  const font = cssFontFamily(user.profile.signatureFont || "Caveat");
+  const title = user.profile.signatureTitle?.trim();
+  const sig = renderTypographicSignature(text, font, { role: "employee" });
+  if (!sig) return "";
+  return `${sig}${title ? `<div class="muted" style="font-size:10px;margin-top:4px">${escapeHtml(title)}</div>` : ""}`;
 }
 
 export function renderTypographicSignature(

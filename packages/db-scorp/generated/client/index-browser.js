@@ -146,6 +146,9 @@ exports.Prisma.UserProfileScalarFieldEnum = {
   title: 'title',
   phoneRp: 'phoneRp',
   bio: 'bio',
+  signatureText: 'signatureText',
+  signatureFont: 'signatureFont',
+  signatureTitle: 'signatureTitle',
   profileStatus: 'profileStatus',
   clientKind: 'clientKind',
   updatedAt: 'updatedAt'
@@ -169,6 +172,8 @@ exports.Prisma.ModerationLogScalarFieldEnum = {
   targetUserId: 'targetUserId',
   action: 'action',
   payload: 'payload',
+  acknowledgedAt: 'acknowledgedAt',
+  acknowledgedByUserId: 'acknowledgedByUserId',
   createdAt: 'createdAt'
 };
 
@@ -346,7 +351,50 @@ exports.Prisma.PoliceReportAttachmentScalarFieldEnum = {
   storageKey: 'storageKey',
   caption: 'caption',
   sortOrder: 'sortOrder',
+  custodyStatus: 'custodyStatus',
+  verifiedByUserId: 'verifiedByUserId',
+  verifiedAt: 'verifiedAt',
+  originNote: 'originNote',
   createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MatterTaskScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  title: 'title',
+  assignedToUserId: 'assignedToUserId',
+  dueAt: 'dueAt',
+  completedAt: 'completedAt',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MatterInternalNoteScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  authorUserId: 'authorUserId',
+  content: 'content',
+  pinned: 'pinned',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MatterAuditLogScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MatterExportScalarFieldEnum = {
+  id: 'id',
+  matterId: 'matterId',
+  kind: 'kind',
+  storageKey: 'storageKey',
+  createdByUserId: 'createdByUserId',
   createdAt: 'createdAt'
 };
 
@@ -714,6 +762,54 @@ exports.Prisma.HostedAssetScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.EngagementInstallmentScalarFieldEnum = {
+  id: 'id',
+  engagementId: 'engagementId',
+  sortOrder: 'sortOrder',
+  label: 'label',
+  dueAt: 'dueAt',
+  amountCents: 'amountCents',
+  percent: 'percent',
+  inKindDescription: 'inKindDescription',
+  status: 'status',
+  paidAt: 'paidAt',
+  markedByUserId: 'markedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PaymentReceiptScalarFieldEnum = {
+  id: 'id',
+  installmentId: 'installmentId',
+  storageKey: 'storageKey',
+  sha256: 'sha256',
+  generatedAt: 'generatedAt',
+  generatedByUserId: 'generatedByUserId'
+};
+
+exports.Prisma.VaultIndexScalarFieldEnum = {
+  id: 'id',
+  anchorType: 'anchorType',
+  anchorId: 'anchorId',
+  documentKind: 'documentKind',
+  title: 'title',
+  storageKey: 'storageKey',
+  jpegUrl: 'jpegUrl',
+  sourceId: 'sourceId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PortalNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  title: 'title',
+  body: 'body',
+  href: 'href',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -815,6 +911,8 @@ exports.MatterEventType = exports.$Enums.MatterEventType = {
 };
 
 exports.MatterChargeProsecutionStatus = exports.$Enums.MatterChargeProsecutionStatus = {
+  ARRESTED: 'ARRESTED',
+  CHARGED_DOJ: 'CHARGED_DOJ',
   MAINTAINED: 'MAINTAINED',
   REQUALIFIED: 'REQUALIFIED',
   DROPPED: 'DROPPED'
@@ -851,6 +949,19 @@ exports.CommisActBillingStatus = exports.$Enums.CommisActBillingStatus = {
 exports.PoliceReportEvidenceSide = exports.$Enums.PoliceReportEvidenceSide = {
   CHARGE: 'CHARGE',
   DEFENSE: 'DEFENSE'
+};
+
+exports.EvidenceCustodyStatus = exports.$Enums.EvidenceCustodyStatus = {
+  VALIDATED: 'VALIDATED',
+  PROCEDURAL_DEFECT: 'PROCEDURAL_DEFECT',
+  SEALED: 'SEALED'
+};
+
+exports.MatterExportKind = exports.$Enums.MatterExportKind = {
+  AUDIENCE_KIT: 'AUDIENCE_KIT',
+  PLEA_OFFER: 'PLEA_OFFER',
+  SUMMONS: 'SUMMONS',
+  EVIDENCE_ROLL: 'EVIDENCE_ROLL'
 };
 
 exports.LedgerPersonStatus = exports.$Enums.LedgerPersonStatus = {
@@ -1012,6 +1123,18 @@ exports.HostedAssetSource = exports.$Enums.HostedAssetSource = {
   PASTE: 'PASTE'
 };
 
+exports.EngagementInstallmentStatus = exports.$Enums.EngagementInstallmentStatus = {
+  DUE: 'DUE',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE'
+};
+
+exports.VaultAnchorType = exports.$Enums.VaultAnchorType = {
+  CLIENT_RECORD: 'CLIENT_RECORD',
+  ORG: 'ORG',
+  MATTER: 'MATTER'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   UserProfile: 'UserProfile',
@@ -1030,6 +1153,10 @@ exports.Prisma.ModelName = {
   MatterArticlePin: 'MatterArticlePin',
   PoliceReport: 'PoliceReport',
   PoliceReportAttachment: 'PoliceReportAttachment',
+  MatterTask: 'MatterTask',
+  MatterInternalNote: 'MatterInternalNote',
+  MatterAuditLog: 'MatterAuditLog',
+  MatterExport: 'MatterExport',
   ReportAnalysis: 'ReportAnalysis',
   Offense: 'Offense',
   SentenceRule: 'SentenceRule',
@@ -1055,7 +1182,11 @@ exports.Prisma.ModelName = {
   PatronAttachmentRequest: 'PatronAttachmentRequest',
   AccountClaimRequest: 'AccountClaimRequest',
   HostedFolder: 'HostedFolder',
-  HostedAsset: 'HostedAsset'
+  HostedAsset: 'HostedAsset',
+  EngagementInstallment: 'EngagementInstallment',
+  PaymentReceipt: 'PaymentReceipt',
+  VaultIndex: 'VaultIndex',
+  PortalNotification: 'PortalNotification'
 };
 
 /**

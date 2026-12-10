@@ -10,6 +10,10 @@ export async function GET(_request: Request, ctx: RouteCtx) {
   const authResult = await getEngagementApiUser();
   if ("error" in authResult) return authResult.error;
   const { user } = authResult;
+  const { portalPdfForbidden } = await import("@/lib/portal/pdf-portal-guard");
+  if (portalPdfForbidden(user)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
   const { id, v } = await ctx.params;
   const version = Number.parseInt(v, 10);
   if (!Number.isFinite(version) || version < 1) {

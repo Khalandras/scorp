@@ -44,6 +44,7 @@ const patchSchema = z.object({
   pleaNotes: z.string().max(8000).optional(),
   trialNotes: z.string().max(8000).optional(),
   attachmentIds: z.array(z.string()).optional(),
+  arrested: z.boolean().optional(),
 });
 
 export async function POST(request: Request, ctx: Ctx) {

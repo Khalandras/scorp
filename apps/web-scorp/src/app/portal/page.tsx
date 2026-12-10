@@ -17,6 +17,8 @@ import { PortalCockpitMetricsBar } from "@/components/portal/PortalCockpitMetric
 import { PortalClientHomeBanner } from "@/components/portal/PortalClientHomeBanner";
 import { matterPortalCardSpan } from "@/lib/matter-portal-card-span";
 import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
+import { TreasuryHub } from "@/components/portal/TreasuryHub";
+import { PocketTerminalCard } from "@/components/portal/PocketTerminalCard";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import { requireUser, hasMinRole } from "@/lib/session";
@@ -59,7 +61,13 @@ export default async function PortalHome() {
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} />
       {staff ? <PortalCockpitMetricsBar metrics={cockpitMetrics} /> : null}
+      {staff && hasMinRole(user.siteRole, SiteRole.MANAGER) ? <TreasuryHub /> : null}
       {!staff ? <PortalClientHomeBanner blocks={clientBlocks} /> : null}
+      {!staff && clientBlocks[0] ? (
+        <PocketTerminalCard matterHref={clientBlocks[0].href} matterLabel={clientBlocks[0].title} />
+      ) : !staff ? (
+        <PocketTerminalCard />
+      ) : null}
       {user.siteRole === SiteRole.VISITOR && (
         <VisitorStamp href="/onboarding" linkLabel="Compléter votre demande">
           {facadePortal.visitorBanner}
@@ -84,7 +92,7 @@ export default async function PortalHome() {
                 <PortalCard
                   href="/portal/code"
                   title="Code pénal"
-                  text="Bibliothèque juridique Seven WL (éditions Legacy et Thomas)."
+                  text="Bibliothèque des codes de San Andreas (éditions cabinet)."
                   tool="code"
                   staggerIndex={codeStagger}
                 />
@@ -99,6 +107,15 @@ export default async function PortalHome() {
               </>
             );
           })()}
+        {staff && (
+          <PortalCard
+            href="/portal/agenda"
+            title="Agenda"
+            text="Tâches, échéances affaires et mandats sur 14 jours."
+            tool="matters"
+            staggerIndex={stagger++}
+          />
+        )}
         {staff && (
           <PortalCard
             href="/portal/tools/sentence"

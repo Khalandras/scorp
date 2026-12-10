@@ -119,6 +119,8 @@ export type EngagementParams = Record<string, unknown> & {
   modules: Record<string, boolean>;
   paymentSchedule: PaymentScheduleInstallment[];
   inKindBenefits: InKindBenefit[];
+  /** HTML griffe cabinet (génération raster, non persisté). */
+  cabinetSignatureHtml?: string;
 };
 
 export function todayIsoParis(): string {

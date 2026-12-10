@@ -143,9 +143,36 @@ enum PoliceReportEvidenceSide {
 }
 
 enum MatterChargeProsecutionStatus {
+  ARRESTED
+  CHARGED_DOJ
   MAINTAINED
   REQUALIFIED
   DROPPED
+}
+
+enum EvidenceCustodyStatus {
+  VALIDATED
+  PROCEDURAL_DEFECT
+  SEALED
+}
+
+enum MatterExportKind {
+  AUDIENCE_KIT
+  PLEA_OFFER
+  SUMMONS
+  EVIDENCE_ROLL
+}
+
+enum EngagementInstallmentStatus {
+  DUE
+  PAID
+  OVERDUE
+}
+
+enum VaultAnchorType {
+  CLIENT_RECORD
+  ORG
+  MATTER
 }
 
 enum MatterChargeStrategy {
@@ -296,7 +323,8 @@ model User {
 
   profile          UserProfile?
   accessRequests   AccessRequest[]
-  moderationLogs   ModerationLog[] @relation("ModerationActor")
+  moderationLogs            ModerationLog[] @relation("ModerationActor")
+  moderationLogsAcknowledged  ModerationLog[] @relation("ModerationAcknowledgedBy")
   mattersAsClient       Matter[]            @relation("MatterClient")
   clientRecordsLinked   ClientRecord[]      @relation("ClientRecordPortalUser")
   clientRecordsCreated  ClientRecord[]      @relation("ClientRecordCreatedBy")
@@ -306,6 +334,13 @@ model User {
   commisPresencesAsLawyer CommisPresence[] @relation("CommisPresenceLawyer")
   commisPresencesCreated CommisPresence[] @relation("CommisPresenceCreatedBy")
   matterTimeSessions     MatterTimeSession[]
+  matterTasksAssigned    MatterTask[]            @relation("MatterTaskAssignee")
+  matterTasksCreated     MatterTask[]            @relation("MatterTaskCreator")
+  matterInternalNotes    MatterInternalNote[]
+  matterAuditLogs        MatterAuditLog[]
+  matterExportsCreated   MatterExport[]
+  portalNotifications    PortalNotification[]
+  evidenceVerified       PoliceReportAttachment[] @relation("EvidenceVerifiedBy")
   matterFavorites        MatterUserFavorite[]
   reports          PoliceReport[]
   policeReportAttachmentsCreated PoliceReportAttachment[] @relation("PoliceReportAttachmentCreatedBy")
@@ -342,16 +377,19 @@ model User {
 }
 
 model UserProfile {
-  userId        String        @id
-  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  displayName   String
-  avatarUrl     String?
-  title         String?
-  phoneRp       String?
-  bio           String?       @db.Text
-  profileStatus ProfileStatus @default(DRAFT)
-  clientKind    ClientKind    @default(INDIVIDUAL)
-  updatedAt     DateTime      @updatedAt
+  userId           String        @id
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName      String
+  avatarUrl        String?
+  title            String?
+  phoneRp          String?
+  bio              String?       @db.Text
+  signatureText    String?
+  signatureFont    String?
+  signatureTitle   String?
+  profileStatus    ProfileStatus @default(DRAFT)
+  clientKind       ClientKind    @default(INDIVIDUAL)
+  updatedAt        DateTime      @updatedAt
 }
 
 model AccessRequest {
@@ -371,13 +409,18 @@ model AccessRequest {
 }
 
 model ModerationLog {
-  id           String   @id @default(cuid())
-  actorId      String
-  actor        User     @relation("ModerationActor", fields: [actorId], references: [id])
-  targetUserId String?
-  action       String
-  payload      Json?
-  createdAt    DateTime @default(now())
+  id                    String    @id @default(cuid())
+  actorId               String
+  actor                 User      @relation("ModerationActor", fields: [actorId], references: [id])
+  targetUserId          String?
+  action                String
+  payload               Json?
+  acknowledgedAt        DateTime?
+  acknowledgedByUserId    String?
+  acknowledgedBy        User?     @relation("ModerationAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
+  createdAt             DateTime  @default(now())
+
+  @@index([action, acknowledgedAt])
 }
 
 model LegalArticle {
@@ -465,6 +508,10 @@ model Matter {
   participants      MatterParticipant[]
   timeSessions      MatterTimeSession[]
   interOrgAgreements InterOrgAgreement[]
+  tasks             MatterTask[]
+  internalNotes     MatterInternalNote[]
+  auditLogs         MatterAuditLog[]
+  exports           MatterExport[]
 
   @@index([clientUserId])
   @@index([clientRecordId])
@@ -650,21 +697,84 @@ model PoliceReport {
 }
 
 model PoliceReportAttachment {
-  id           String                   @id @default(cuid())
-  reportId     String
-  report       PoliceReport             @relation(fields: [reportId], references: [id], onDelete: Cascade)
-  matterId     String
-  matter       Matter                   @relation(fields: [matterId], references: [id], onDelete: Cascade)
-  side         PoliceReportEvidenceSide
-  storageKey   String
-  caption      String?
-  sortOrder    Int                      @default(0)
-  createdById  String?
-  createdBy    User?                    @relation("PoliceReportAttachmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
-  createdAt    DateTime                 @default(now())
+  id                String                   @id @default(cuid())
+  reportId          String
+  report            PoliceReport             @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  matterId          String
+  matter            Matter                   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  side              PoliceReportEvidenceSide
+  storageKey        String
+  caption           String?
+  sortOrder         Int                      @default(0)
+  custodyStatus     EvidenceCustodyStatus    @default(SEALED)
+  verifiedByUserId  String?
+  verifiedBy        User?                    @relation("EvidenceVerifiedBy", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+  verifiedAt        DateTime?
+  originNote        String?                  @db.Text
+  createdById       String?
+  createdBy         User?                    @relation("PoliceReportAttachmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt         DateTime                 @default(now())
 
   @@index([reportId])
   @@index([matterId])
+}
+
+model MatterTask {
+  id               String    @id @default(cuid())
+  matterId         String
+  matter           Matter    @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  title            String
+  assignedToUserId String?
+  assignedTo       User?     @relation("MatterTaskAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  dueAt            DateTime?
+  completedAt      DateTime?
+  createdByUserId  String
+  createdBy        User      @relation("MatterTaskCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([matterId])
+  @@index([assignedToUserId, dueAt])
+}
+
+model MatterInternalNote {
+  id             String   @id @default(cuid())
+  matterId       String
+  matter         Matter   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  authorUserId   String
+  author         User     @relation(fields: [authorUserId], references: [id], onDelete: Restrict)
+  content        String   @db.Text
+  pinned         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([matterId, createdAt])
+}
+
+model MatterAuditLog {
+  id           String   @id @default(cuid())
+  matterId     String
+  matter       Matter   @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  actorUserId  String?
+  actor        User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  action       String
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now())
+
+  @@index([matterId, createdAt])
+}
+
+model MatterExport {
+  id              String           @id @default(cuid())
+  matterId        String
+  matter          Matter           @relation(fields: [matterId], references: [id], onDelete: Cascade)
+  kind            MatterExportKind
+  storageKey      String
+  createdByUserId String
+  createdBy       User             @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime         @default(now())
+
+  @@index([matterId, kind])
+  @@index([matterId, createdAt])
 }
 
 model ReportAnalysis {
@@ -874,6 +984,7 @@ model ClientEngagement {
   createdAt          DateTime                 @default(now())
   updatedAt          DateTime                 @updatedAt
   revisions          ClientEngagementRevision[]
+  installments       EngagementInstallment[]
 
   @@index([templateId, status])
   @@index([matterId])
@@ -1212,4 +1323,63 @@ model HostedAsset {
   @@index([uploadedById])
   @@index([createdAt])
   @@index([folderId])
+}
+
+model EngagementInstallment {
+  id                String                    @id @default(cuid())
+  engagementId      String
+  engagement        ClientEngagement          @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  sortOrder         Int                       @default(0)
+  label             String
+  dueAt             DateTime?
+  amountCents       Int?
+  percent           Decimal?                  @db.Decimal(5, 2)
+  inKindDescription String?
+  status            EngagementInstallmentStatus @default(DUE)
+  paidAt            DateTime?
+  markedByUserId    String?
+  receipt           PaymentReceipt?
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+
+  @@index([engagementId])
+  @@index([status, dueAt])
+}
+
+model PaymentReceipt {
+  id                String                @id @default(cuid())
+  installmentId     String                @unique
+  installment       EngagementInstallment @relation(fields: [installmentId], references: [id], onDelete: Cascade)
+  storageKey        String
+  sha256            String
+  generatedAt       DateTime              @default(now())
+  generatedByUserId String
+}
+
+model VaultIndex {
+  id           String          @id @default(cuid())
+  anchorType   VaultAnchorType
+  anchorId     String
+  documentKind String
+  title        String
+  storageKey   String?
+  jpegUrl      String?
+  sourceId     String
+  createdAt    DateTime        @default(now())
+
+  @@index([anchorType, anchorId, createdAt])
+}
+
+model PortalNotification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  title     String
+  body      String?
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
 }

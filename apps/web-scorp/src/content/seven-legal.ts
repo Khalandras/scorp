@@ -6,6 +6,6 @@ export const SEVEN_CODES_SPREADSHEET_ID = SEVEN_CODES_SPREADSHEET_THOMAS_ID;
 
 export const SEVEN_CODES_SPREADSHEET_URL = `https://docs.google.com/spreadsheets/d/${SEVEN_CODES_SPREADSHEET_THOMAS_ID}/edit`;
 
-export const SEVEN_CODES_PORTAL_TITLE = "Codes San Andreas (Seven WL)";
+export const SEVEN_CODES_PORTAL_TITLE = "Codes de l'État de San Andreas";
 
 export const SEVEN_CODES_SHEET_LINK_LABEL = "Ouvrir le classeur source";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { JpegPreviewFrame } from "@/components/portal/JpegPreviewFrame";
 
 export function JpegLightboxModal({
   pages,
@@ -58,13 +59,7 @@ export function JpegLightboxModal({
         </div>
       </div>
       <div className="mt-4 flex flex-1 items-center justify-center overflow-auto">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={page.src}
-          alt=""
-          className="max-h-full object-contain"
-          style={{ width: zoom === 150 ? "150%" : "100%" }}
-        />
+        <JpegPreviewFrame src={page.src} alt={page.label} />
       </div>
     </div>
   );

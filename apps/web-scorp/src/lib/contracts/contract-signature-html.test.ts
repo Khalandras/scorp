@@ -27,4 +27,10 @@ describe("contract signature html", () => {
     const style = signatureInlineStyle("'Caveat', cursive", -7);
     assert.equal(style, "font-family:'Caveat', cursive;transform:rotate(-7deg)");
   });
+
+  it("renderTypographicSignature accepte un titre griffe via bloc composite", () => {
+    const font = cssFontFamily("Caveat");
+    const sig = renderTypographicSignature("Maître Alan", font);
+    assert.ok(sig.includes("Maître Alan"));
+  });
 });

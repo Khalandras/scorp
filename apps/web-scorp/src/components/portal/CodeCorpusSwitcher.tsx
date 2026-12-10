@@ -52,7 +52,7 @@ export function CodeCorpusSwitcher({
       </select>
       {isLegacy ? (
         <p className="text-xs text-[var(--scorp-muted)]">
-          Édition historique, utile pour comparer avec la version Thomas.
+          Édition historique, utile pour comparer avec l&apos;édition intégrale.
         </p>
       ) : null}
     </div>

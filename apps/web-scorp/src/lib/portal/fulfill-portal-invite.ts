@@ -1,4 +1,6 @@
 import {
+  OrgRole,
+  OrganizationMemberStatus,
   PortalInviteKind,
   PortalInviteStatus,
   ProfileStatus,
@@ -7,7 +9,7 @@ import {
   type Prisma,
   scorpDb,
 } from "@khalandras/db-scorp";
-import { assignEmployerOwner } from "@/lib/portal/assign-employer-owner";
+import { upsertOrganizationMemberInTx } from "@/lib/org/membership-service";
 import {
   b2bSignerDefaultRedirect,
   b2bSignerRedirectAfterClaim,
@@ -72,7 +74,16 @@ async function claimEmployerOwnerFromInvite(
   if (org.ownerUserId && org.ownerUserId !== params.userId) throw new Error("org_already_owned");
 
   if (!org.ownerUserId) {
-    await assignEmployerOwner(tx, params.employerOrgId, params.userId, params.clientRecordId ?? org.clientRecordId);
+    const memberResult = await upsertOrganizationMemberInTx(tx, {
+      organizationId: params.employerOrgId,
+      userId: params.userId,
+      orgRole: OrgRole.CEO,
+      status: OrganizationMemberStatus.ACTIVE,
+      actorUserId: params.userId,
+      transferPatron: true,
+      reassignContractOwnership: true,
+    });
+    if (memberResult.error) throw new Error(memberResult.error);
   }
 
   await promoteUserForPortalClient(tx, params.userId);
@@ -306,7 +317,16 @@ export async function approvePatronAttachmentRequest(
 
   const now = new Date();
   await scorpDb.$transaction(async (tx) => {
-    await assignEmployerOwner(tx, req.employerOrgId, req.requesterUserId, req.employerOrg.clientRecordId);
+    const memberResult = await upsertOrganizationMemberInTx(tx, {
+      organizationId: req.employerOrgId,
+      userId: req.requesterUserId,
+      orgRole: OrgRole.CEO,
+      status: OrganizationMemberStatus.ACTIVE,
+      actorUserId: resolverUserId,
+      transferPatron: true,
+      reassignContractOwnership: true,
+    });
+    if (memberResult.error) throw new Error(memberResult.error);
     await promoteUserForPortalClient(tx, req.requesterUserId);
 
     await tx.patronAttachmentRequest.update({

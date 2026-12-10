@@ -64,6 +64,11 @@ export async function POST(request: Request) {
     });
   }
 
+  const { portalPdfForbidden } = await import("@/lib/portal/pdf-portal-guard");
+  if (portalPdfForbidden(user)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
   const pdf = await htmlToPdfBuffer(html);
   const filename = `bordereau-commis-${bounds.weekFrom}${bounds.weekTo !== bounds.weekFrom ? `_a_${bounds.weekTo}` : ""}.pdf`;
   return new NextResponse(new Uint8Array(pdf), {

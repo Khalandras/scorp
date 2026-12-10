@@ -6,6 +6,8 @@ import { facadeAccount, facadeInvitation, facadeOnboarding } from "@/content/fac
 import { resolveAvatarUrl, resolveDisplayName } from "@/lib/scorp-user-presentation";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { PortalAccountSecurityPanel } from "@/components/portal/PortalAccountSecurityPanel";
+import { SignatureOfficiellePanel } from "@/components/portal/SignatureOfficiellePanel";
+import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import { requireUser } from "@/lib/session";
 import { RequestStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
 
@@ -58,6 +60,13 @@ export default async function PortalComptePage({
           </p>
         ) : null}
         <ProfileAvatarEditor displayName={displayName} previewUrl={avatarUrl} />
+
+        <SignatureOfficiellePanel
+          defaultText={user.profile?.signatureText ?? user.profile?.displayName ?? displayName}
+          defaultFont={user.profile?.signatureFont ?? "Caveat"}
+          defaultTitle={user.profile?.signatureTitle ?? user.profile?.title ?? ""}
+          fonts={loadSignatureFontCatalog()}
+        />
 
         <section className="portal-card p-6">
           <h2 className="font-display text-xl text-white">{facadeAccount.identityTitle}</h2>

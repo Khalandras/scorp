@@ -277,7 +277,11 @@ export async function approveAccountClaimRequest(
         reassignContractOwnership: false,
       });
       if (memberResult.error) throw new Error(memberResult.error);
-      await promoteClientIfNeeded(req.requesterUserId);
+    });
+    const { syncOrgPortalAccessForUser } = await import("@/lib/portal/sync-org-portal-access");
+    await syncOrgPortalAccessForUser(req.requesterUserId, {
+      orgRole: requestedRole,
+      becameActive: true,
     });
   }
 

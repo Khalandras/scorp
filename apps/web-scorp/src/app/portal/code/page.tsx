@@ -28,7 +28,7 @@ import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 function CodeCorpusIntro() {
   return (
     <p className="text-sm text-[var(--scorp-muted)]">
-      {SEVEN_CODES_PORTAL_TITLE} · corpus indexé aligné sur le serveur Seven.{" "}
+      {SEVEN_CODES_PORTAL_TITLE} · corpus indexé des éditions consultables au cabinet.{" "}
       <a
         href={SEVEN_CODES_SPREADSHEET_URL}
         className="scorp-link"

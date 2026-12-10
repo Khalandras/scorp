@@ -87,7 +87,7 @@ export function MatterMetaForm({
           />
         </label>
         <label className="block text-xs text-[var(--scorp-muted)]">
-          Date des faits ou arrestation (RP, pour le titre auto)
+          Date des faits ou arrestation (pour le titre auto)
           <input
             type="datetime-local"
             name="factsAt"

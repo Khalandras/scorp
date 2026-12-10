@@ -76,7 +76,7 @@ export async function updateEngagementDraft(
   ) as EngagementParams;
   const paramsHash = hashEngagementParams(params);
   const title = engagementTitleFromParams(engagement.templateId, params);
-  return scorpDb.clientEngagement.update({
+  const updated = await scorpDb.clientEngagement.update({
     where: { id: engagement.id },
     data: {
       paramsJson: params as object,
@@ -90,6 +90,11 @@ export async function updateEngagementDraft(
       ...(patch.status === ClientEngagementStatus.FINAL ? { finalizedAt: new Date() } : {}),
     },
   });
+  if (patch.status === ClientEngagementStatus.FINAL) {
+    const { syncEngagementInstallmentsFromParams } = await import("@/lib/engagements/installment-sync");
+    await syncEngagementInstallmentsFromParams(updated.id);
+  }
+  return updated;
 }
 
 export function renderEngagementHtmlForParams(
@@ -115,11 +120,14 @@ export async function generateEngagementRevision(input: {
     }
   | { kind: "unchanged"; lastVersion: number }
 > {
-  const params = resolveEngagementParams(
+  const baseParams = resolveEngagementParams(
     input.engagement.templateId,
     input.engagement.paramsJson as Record<string, unknown>,
   ) as EngagementParams;
-  const paramsHash = hashEngagementParams(params);
+  const { resolveUserSignatureBlock } = await import("@/lib/contracts/contract-signature-html");
+  const cabinetSignatureHtml = await resolveUserSignatureBlock(input.userId);
+  const params = { ...baseParams, cabinetSignatureHtml } as EngagementParams;
+  const paramsHash = hashEngagementParams(baseParams);
   const html = renderEngagementDocument(input.engagement.templateId, params);
 
   if (input.format === "html") {
@@ -171,7 +179,7 @@ export async function generateEngagementRevision(input: {
     data: {
       engagementId: input.engagement.id,
       version,
-      paramsSnapshotJson: params as object,
+      paramsSnapshotJson: baseParams as object,
       paramsHash,
       pdfStorageKey,
       pdfSha256,

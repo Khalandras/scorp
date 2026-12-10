@@ -632,7 +632,7 @@ export const facadeLedgerGate = {
 export const facadeAdminHosted = {
   pageTitle: "Fichiers hébergés",
   pageLead:
-    "Images servies en lien public scorp.khalandras.eu (Discord, fiches, RP). Upload réservé au staff.",
+    "Images servies en lien public scorp.khalandras.eu (Discord, fiches dossier). Upload réservé au staff.",
   pasteZone: "Cliquez ici puis Ctrl+V ou déposez une image",
   pasteClickHint: "Le collage fonctionne partout sur la page, sauf dans les champs texte.",
   pasteNoImage: "Aucune image dans le presse-papiers.",

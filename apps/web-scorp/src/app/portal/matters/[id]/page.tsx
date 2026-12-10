@@ -16,6 +16,9 @@ import { MatterDeleteSection } from "@/components/portal/matters/MatterDeleteSec
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { MatterWorkspace } from "@/components/portal/matters/MatterWorkspace";
 import { MatterPenalMatrixPanel } from "@/components/portal/matters/MatterPenalMatrixPanel";
+import { MatterTimeSessionPanel } from "@/components/portal/matters/MatterTimeSessionPanel";
+import { MatterTaskPanel } from "@/components/portal/matters/MatterTaskPanel";
+import { MatterInternalNotePanel } from "@/components/portal/matters/MatterInternalNotePanel";
 import { MatterParticipantsPanel } from "@/components/portal/matters/MatterParticipantsPanel";
 import { MatterActorsBar } from "@/components/portal/matters/MatterActorsBar";
 import { MatterContextActions } from "@/components/portal/matters/MatterContextActions";
@@ -159,14 +162,18 @@ export default async function MatterDetailPage({
         penal={
           staff ? (
             <div className="space-y-6">
+              <MatterTimeSessionPanel matterId={matter.id} />
               <MatterParticipantsPanel matterId={matter.id} clientRecordId={matter.clientRecordId} />
               <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
+              <MatterTaskPanel matterId={matter.id} />
+              <MatterInternalNotePanel matterId={matter.id} />
             </div>
           ) : null
         }
         overview={
           staff ? (
             <div className="space-y-6">
+              <MatterTimeSessionPanel matterId={matter.id} />
               {user.ledgerAccess ? (
                 <MatterLedgerLinkSection matterId={matter.id} ledgerGateOpen={ledgerGateOpen} />
               ) : null}

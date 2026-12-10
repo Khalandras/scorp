@@ -43,6 +43,9 @@
   --scorp-glow: 0 12px 32px -8px color-mix(in srgb, var(--scorp-gold) 22%, transparent);
   --scorp-signal-cold: #5c6370;
   --font-portal-mono: "JetBrains Mono", ui-monospace, monospace;
+  --portal-depth-scene: #060708;
+  --portal-depth-panel: #0c0e14;
+  --portal-depth-active: #141820;
 }
 
 body {
@@ -300,6 +303,28 @@ body {
 
 .portal-card:hover {
   border-color: color-mix(in srgb, var(--scorp-gold) 35%, transparent);
+}
+
+.portal-corner-frame {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--scorp-gold) 12%, transparent),
+    0 12px 40px -20px rgb(0 0 0 / 0.7);
+  background: linear-gradient(
+    165deg,
+    var(--portal-depth-panel) 0%,
+    var(--portal-depth-scene) 100%
+  );
+}
+
+.portal-badge-metal {
+  background: color-mix(in srgb, var(--portal-depth-active) 88%, var(--scorp-gold) 4%);
+}
+
+.portal-jpeg-sheet-frame {
+  border: 1px solid color-mix(in srgb, var(--scorp-gold) 20%, transparent);
+  background: var(--portal-depth-scene);
+  padding: 8px;
+  border-radius: var(--scorp-radius);
 }
 
 .employer-logo-plate {

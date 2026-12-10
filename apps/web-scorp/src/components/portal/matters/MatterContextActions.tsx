@@ -37,6 +37,12 @@ export function MatterContextActions({
       >
         Lien peek
       </a>
+      <a
+        href={`/portal/matters/${matterId}/briefing`}
+        className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+      >
+        Briefing
+      </a>
       <span className="text-xs text-[var(--scorp-muted)]">{title}</span>
     </div>
   );

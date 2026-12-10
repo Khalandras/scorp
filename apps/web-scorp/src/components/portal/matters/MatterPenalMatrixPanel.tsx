@@ -16,6 +16,7 @@ type ChargeRow = {
   prosecutionStatus: string;
   strategy: MatterChargeStrategy;
   retained: boolean;
+  arrested: boolean;
 };
 
 export function MatterPenalMatrixPanel({
@@ -77,6 +78,57 @@ export function MatterPenalMatrixPanel({
     void load();
   }
 
+  async function exportPlea() {
+    overlay.show("Préparation de l'offre de transaction…");
+    const res = await fetch(`/api/portal/matters/${matterId}/plea-offer/jpeg`, { method: "POST" });
+    overlay.hide();
+    if (!res.ok) {
+      toast.error("Export impossible.");
+      return;
+    }
+    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    setLastDiscordMemo(data.discordMemo ?? null);
+    window.open(data.jpegUrl, "_blank");
+    toast.success("Offre de transaction prête.");
+  }
+
+  async function exportEvidenceRoll() {
+    overlay.show("Bordereau de pièces…");
+    const res = await fetch(`/api/portal/matters/${matterId}/evidence-roll/jpeg`, { method: "POST" });
+    overlay.hide();
+    if (!res.ok) {
+      toast.error("Bordereau impossible.");
+      return;
+    }
+    const data = (await res.json()) as { jpegUrl: string };
+    window.open(data.jpegUrl, "_blank");
+  }
+
+  async function exportSummons() {
+    const recipientName = window.prompt("Destinataire");
+    if (!recipientName) return;
+    const subject = window.prompt("Objet de la mise en demeure") ?? "Mise en demeure";
+    overlay.show("Sommation officielle…");
+    const res = await fetch(`/api/portal/matters/${matterId}/summons/jpeg`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        recipientName,
+        subject,
+        deadlineDays: 8,
+        consequences: "Poursuites et diligences complémentaires du cabinet.",
+      }),
+    });
+    overlay.hide();
+    if (!res.ok) {
+      toast.error("Sommation impossible.");
+      return;
+    }
+    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    setLastDiscordMemo(data.discordMemo ?? null);
+    window.open(data.jpegUrl, "_blank");
+  }
+
   async function exportKit() {
     overlay.show("Préparation du kit d'audience…");
     const res = await fetch(`/api/portal/matters/${matterId}/audience-kit/jpeg`, { method: "POST" });
@@ -128,6 +180,15 @@ export function MatterPenalMatrixPanel({
         >
           Kit d&apos;audience JPEG
         </button>
+        <button type="button" className="scorp-btn-secondary px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportPlea()}>
+          Offre de transaction JPEG
+        </button>
+        <button type="button" className="scorp-btn-ghost px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportSummons()}>
+          Sommation JPEG
+        </button>
+        <button type="button" className="scorp-btn-ghost px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportEvidenceRoll()}>
+          Bordereau pièces
+        </button>
         <button
           type="button"
           className="scorp-btn-ghost px-3 py-1.5 text-xs"
@@ -158,30 +219,54 @@ export function MatterPenalMatrixPanel({
                 {c.infractionCode ? `${c.infractionCode} · ` : ""}
                 {c.label}
               </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  className={
-                    c.strategy === "PLEA"
-                      ? "rounded bg-[var(--scorp-gold)]/20 px-2 py-0.5 text-xs text-[var(--scorp-gold)]"
-                      : "rounded border border-white/15 px-2 py-0.5 text-xs"
-                  }
-                  onClick={() => void patch(c.id, { strategy: "PLEA" })}
-                >
-                  Transaction
-                </button>
-                <button
-                  type="button"
-                  className={
-                    c.strategy === "TRIAL"
-                      ? "rounded bg-white/15 px-2 py-0.5 text-xs text-white"
-                      : "rounded border border-white/15 px-2 py-0.5 text-xs"
-                  }
-                  onClick={() => void patch(c.id, { strategy: "TRIAL" })}
-                >
-                  Procès
-                </button>
-                <label className="flex items-center gap-1 text-xs text-[var(--scorp-muted)]">
+              <div className="mt-2 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
+                <label className="flex flex-col gap-1 text-[var(--scorp-muted)]">
+                  Arrestation
+                  <input
+                    type="checkbox"
+                    checked={c.arrested}
+                    onChange={(e) => void patch(c.id, { arrested: e.target.checked })}
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-[var(--scorp-muted)]">
+                  Accusation DOJ
+                  <select
+                    className="scorp-field"
+                    value={c.prosecutionStatus}
+                    onChange={(e) => void patch(c.id, { prosecutionStatus: e.target.value })}
+                  >
+                    <option value="ARRESTED">Arrestation</option>
+                    <option value="CHARGED_DOJ">Accusation DOJ</option>
+                    <option value="MAINTAINED">Maintenu</option>
+                    <option value="REQUALIFIED">Requalifié</option>
+                    <option value="DROPPED">Abandonné</option>
+                  </select>
+                </label>
+                <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    className={
+                      c.strategy === "PLEA"
+                        ? "rounded bg-[var(--scorp-gold)]/20 px-2 py-0.5 text-[var(--scorp-gold)]"
+                        : "rounded border border-white/15 px-2 py-0.5"
+                    }
+                    onClick={() => void patch(c.id, { strategy: "PLEA" })}
+                  >
+                    Transaction
+                  </button>
+                  <button
+                    type="button"
+                    className={
+                      c.strategy === "TRIAL"
+                        ? "rounded bg-white/15 px-2 py-0.5 text-white"
+                        : "rounded border border-white/15 px-2 py-0.5"
+                    }
+                    onClick={() => void patch(c.id, { strategy: "TRIAL" })}
+                  >
+                    Procès
+                  </button>
+                </div>
+                <label className="flex items-center gap-1 text-[var(--scorp-muted)]">
                   <input
                     type="checkbox"
                     checked={c.retained}

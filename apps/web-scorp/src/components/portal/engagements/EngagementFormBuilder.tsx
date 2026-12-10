@@ -22,6 +22,8 @@ import { EngagementDeletePanel } from "@/components/portal/engagements/Engagemen
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
 import { balancePaymentSchedulePercents } from "@/lib/engagements/engagement-publish-validation";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
+import { RevisionCompareDrawer } from "@/components/portal/RevisionCompareDrawer";
+import { ClausePlaybookDrawer } from "@/components/portal/ClausePlaybookDrawer";
 
 type FieldDef = { type: string; label: string; hint?: string };
 type FieldGroup = { label: string; fields: string[] };
@@ -1061,6 +1063,18 @@ export function EngagementFormBuilder({
           </button>
         </section>
       ) : null}
+
+      <div className="flex flex-wrap items-center gap-4 border-t border-[var(--scorp-border)] pt-4">
+        <ClausePlaybookDrawer
+          onInsert={(text) =>
+            setParams((p) => ({
+              ...p,
+              missionObject: `${String(p.missionObject ?? "")}\n\n${text}`.trim(),
+            }))
+          }
+        />
+        {revisions.length >= 2 ? <RevisionCompareDrawer engagementId={engagementId} /> : null}
+      </div>
 
       {revisions.length > 0 ? (
         <section className="space-y-2 border-t border-[var(--scorp-border)] pt-4">

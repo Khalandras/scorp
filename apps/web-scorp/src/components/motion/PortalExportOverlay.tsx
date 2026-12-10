@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -18,6 +19,39 @@ type ExportOverlayApi = {
 };
 
 const ExportOverlayContext = createContext<ExportOverlayApi | null>(null);
+
+const EXPORT_STEPS = ["Préparation", "Gravure", "Sceau"] as const;
+
+function ExportOverlayPanel({ label }: { label: string }) {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    setStep(0);
+    const a = window.setTimeout(() => setStep(1), 450);
+    const b = window.setTimeout(() => setStep(2), 1100);
+    return () => {
+      window.clearTimeout(a);
+      window.clearTimeout(b);
+    };
+  }, [label]);
+
+  return (
+    <div className="portal-boot-progress mx-4 w-full max-w-xs text-center">
+      <p className="font-portal-mono mb-3 text-xs text-[var(--scorp-gold)]">{label}</p>
+      <p className="mb-4 text-[10px] text-[var(--scorp-muted)]">{EXPORT_STEPS[step]}</p>
+      <motion.svg
+        viewBox="0 0 64 64"
+        className="mx-auto h-16 w-16"
+        aria-hidden
+        initial={{ opacity: 0.35, rotate: -90 }}
+        animate={{ opacity: step >= 2 ? 1 : 0.7, rotate: step >= 2 ? 0 : -45 }}
+        transition={{ duration: 0.8, ease: PORTAL_EASE }}
+      >
+        <circle cx="32" cy="32" r="28" fill="none" stroke="var(--scorp-gold)" strokeWidth="2" />
+      </motion.svg>
+    </div>
+  );
+}
 
 export function PortalExportOverlayProvider({ children }: { children: ReactNode }) {
   const [label, setLabel] = useState<string | null>(null);
@@ -50,10 +84,7 @@ export function PortalExportOverlayProvider({ children }: { children: ReactNode 
             aria-live="polite"
             role="status"
           >
-            <div className="portal-boot-progress mx-4 w-full max-w-xs">
-              <p className="font-portal-mono mb-3 text-center text-xs text-[var(--scorp-gold)]">{label}</p>
-              <span />
-            </div>
+            <ExportOverlayPanel label={label} />
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -85,10 +116,7 @@ export function PortalExportOverlay({ open, label }: { open: boolean; label: str
           aria-live="polite"
           role="status"
         >
-          <div className="portal-boot-progress mx-4 w-full max-w-xs">
-            <p className="font-portal-mono mb-3 text-center text-xs text-[var(--scorp-gold)]">{label}</p>
-            <span />
-          </div>
+          <ExportOverlayPanel label={label} />
         </motion.div>
       ) : null}
     </AnimatePresence>
