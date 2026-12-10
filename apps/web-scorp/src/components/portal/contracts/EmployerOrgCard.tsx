@@ -60,7 +60,7 @@ export function EmployerOrgCard({
   const mandatHref = `/portal/tools/engagements?orgId=${encodeURIComponent(id)}&template=enterprise_mandate`;
 
   return (
-    <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-3 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
+    <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-2 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
       <PortalTransitionLink
         href={dossierHref}
         prefetch
@@ -75,7 +75,7 @@ export function EmployerOrgCard({
       >
         ↗
       </span>
-      <div className="pointer-events-none relative z-[2] flex flex-col gap-3">
+      <div className="pointer-events-none relative z-[2] flex flex-col gap-2">
         <div className="flex min-w-0 items-start gap-3">
           <div
             className="employer-logo-plate flex size-12 shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 p-1"
@@ -100,22 +100,24 @@ export function EmployerOrgCard({
             ) : null}
           </div>
         </div>
-        <div className="min-h-[1.25rem] text-[10px] text-[var(--scorp-muted)]">
-          {representativeName ? (
-            <span>
-              Dir. : {representativeName}
-              {staff && !hasPatronAccount ? (
-                <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
-                  Compte non rattaché
-                </span>
-              ) : null}
-            </span>
-          ) : staff && !hasPatronAccount ? (
-            <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
-              Dirigeant à assigner
-            </span>
-          ) : null}
-        </div>
+        {representativeName || (staff && !hasPatronAccount) ? (
+          <div className="text-[10px] text-[var(--scorp-muted)]">
+            {representativeName ? (
+              <span>
+                Dir. : {representativeName}
+                {staff && !hasPatronAccount ? (
+                  <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+                    Compte non rattaché
+                  </span>
+                ) : null}
+              </span>
+            ) : (
+              <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+                Dirigeant à assigner
+              </span>
+            )}
+          </div>
+        ) : null}
         <div className="flex gap-2">
           <CountTile label="CDI" value={counts.cdi} />
           <CountTile label="Mandats" value={counts.conventions} />

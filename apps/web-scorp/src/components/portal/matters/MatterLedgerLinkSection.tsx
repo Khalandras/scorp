@@ -1,43 +1,43 @@
 import Link from "next/link";
 import { linkLedgerVehicleToMatter } from "@/app/actions";
+import { LedgerSubRosaLatch } from "@/components/portal/ledger/LedgerSubRosaLatch";
 
 export function MatterLedgerLinkSection({
   matterId,
+  ledgerAccess,
   ledgerGateOpen,
 }: {
   matterId: string;
+  ledgerAccess: boolean;
   ledgerGateOpen: boolean;
 }) {
-  return (
-    <section className="portal-card portal-card--holo p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg text-[var(--scorp-gold)]">Registre</h2>
-        {ledgerGateOpen ? (
-          <Link
-            href={`/ledger?matterId=${encodeURIComponent(matterId)}`}
-            className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
-          >
-            Ouvrir le registre
-          </Link>
-        ) : (
-          <Link href="/ledger/unlock" className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]">
-            Déverrouiller le registre
-          </Link>
-        )}
+  if (!ledgerAccess) return null;
+
+  if (!ledgerGateOpen) {
+    return (
+      <div className="flex justify-end">
+        <LedgerSubRosaLatch />
       </div>
-      <p className="mt-2 text-sm text-[var(--scorp-muted)]">
-        {ledgerGateOpen
-          ? "Lier un véhicule connu au dossier (plaque)."
-          : "Le registre interne est verrouillé. Déverrouillez-le pour lier un véhicule à ce dossier."}
-      </p>
-      {ledgerGateOpen ? (
-        <form action={linkLedgerVehicleToMatter.bind(null, matterId)} className="mt-3 flex gap-2 text-sm">
-          <input name="plate" placeholder="Plaque" className="font-mono uppercase" required />
-          <button type="submit" className="rounded bg-[var(--scorp-gold)] px-3 py-1 text-xs text-black">
-            Lier
-          </button>
-        </form>
-      ) : null}
-    </section>
+    );
+  }
+
+  return (
+    <div className="mt-4 space-y-2 border border-white/10 rounded px-3 py-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-[11px] text-zinc-500">Liaison véhicule</p>
+        <Link
+          href={`/ledger?matterId=${encodeURIComponent(matterId)}`}
+          className="font-mono text-[11px] text-zinc-600 transition-colors hover:text-amber-400/80"
+        >
+          SR · Dossier
+        </Link>
+      </div>
+      <form action={linkLedgerVehicleToMatter.bind(null, matterId)} className="flex gap-2 text-sm">
+        <input name="plate" placeholder="Plaque" className="font-mono uppercase" required />
+        <button type="submit" className="rounded bg-[var(--scorp-gold)] px-3 py-1 text-xs text-black">
+          Lier
+        </button>
+      </form>
+    </div>
   );
 }

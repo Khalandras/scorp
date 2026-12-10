@@ -89,7 +89,7 @@ export function PortalCommandPalette({ open, onClose, ledgerAccess }: Props) {
     return [
       {
         id: "ledger",
-        label: "> Registre interne",
+        label: "> SR · session",
         href: "/ledger/unlock",
         group: "Commande",
       },

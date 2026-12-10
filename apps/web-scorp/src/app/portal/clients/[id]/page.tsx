@@ -21,10 +21,13 @@ import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPan
 import { ClientUserSuggestField } from "@/components/portal/clients/ClientUserSuggestField";
 import { VaultDrawer } from "@/components/portal/VaultDrawer";
 import { RelationMapPanel } from "@/components/portal/RelationMapPanel";
+import { LedgerSubRosaLatch } from "@/components/portal/ledger/LedgerSubRosaLatch";
+import { hasLedgerGateCookie } from "@/lib/ledger-gate";
 
 export default async function ClientRecordPage({ params }: { params: Promise<{ id: string }> }) {
   const { user } = await requireMinRole(SiteRole.ASSISTANT);
   const staffLedger = user.ledgerAccess && canViewAllMatters(user);
+  const ledgerGateOpen = staffLedger ? await hasLedgerGateCookie() : false;
   const { id } = await params;
   await assertClientRecordAccess(user, id);
 
@@ -95,12 +98,13 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
         >
           Retour aux affaires (filtre « {record.displayName} »)
         </Link>
-        {staffLedger ? (
+        {staffLedger && !ledgerGateOpen ? <LedgerSubRosaLatch /> : null}
+        {staffLedger && ledgerGateOpen ? (
           <Link
             href={`/ledger?q=${encodeURIComponent(record.displayName)}`}
-            className="rounded border border-[var(--portal-cyber-accent-dim)]/40 px-2 py-0.5 font-portal-mono text-[10px] uppercase tracking-wide text-[var(--portal-cyber-accent)]"
+            className="font-mono text-[11px] text-zinc-600 transition-colors hover:text-amber-400/80"
           >
-            Cortex · {record.displayName}
+            SR · {record.displayName}
           </Link>
         ) : null}
       </div>

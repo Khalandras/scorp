@@ -174,9 +174,11 @@ export default async function MatterDetailPage({
           staff ? (
             <div className="space-y-6">
               <MatterTimeSessionPanel matterId={matter.id} />
-              {user.ledgerAccess ? (
-                <MatterLedgerLinkSection matterId={matter.id} ledgerGateOpen={ledgerGateOpen} />
-              ) : null}
+              <MatterLedgerLinkSection
+                matterId={matter.id}
+                ledgerAccess={Boolean(user.ledgerAccess)}
+                ledgerGateOpen={ledgerGateOpen}
+              />
               <PortalInviteStaffPanel kind="MATTER_CLIENT" matterId={matter.id} />
               <MatterOverviewSection
                 matterId={matter.id}
@@ -275,9 +277,11 @@ export default async function MatterDetailPage({
                 staff
                 canPublish={canPublish}
               />
-              {staff && user.ledgerAccess ? (
-                <MatterLedgerLinkSection matterId={matter.id} ledgerGateOpen={ledgerGateOpen} />
-              ) : null}
+              <MatterLedgerLinkSection
+                matterId={matter.id}
+                ledgerAccess={Boolean(user.ledgerAccess)}
+                ledgerGateOpen={ledgerGateOpen}
+              />
             </div>
           ) : (
             <MatterEvaluationsSection evaluations={matter.evaluations} staff={false} canPublish={false} />
