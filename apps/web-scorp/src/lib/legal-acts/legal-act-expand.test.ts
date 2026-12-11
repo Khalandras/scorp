@@ -4,9 +4,23 @@ import { buildLegalBasisBlock, expandProcedureActBody } from "@/lib/legal-acts/l
 
 describe("legal-act-expand", () => {
   it("buildLegalBasisBlock agrège les modules cochés", () => {
-    const html = buildLegalBasisBlock({ const_42: true, proc_191: true });
-    assert.match(html, /Constitution arts\. 41-42/);
-    assert.match(html, /191/);
+    const html = buildLegalBasisBlock("mise_en_demeure_42", {
+      modules: { const_42: true, proc_191: true },
+      legalCorpusKey: "seven-wl-thomas",
+    });
+    assert.match(html, /Visa des textes/);
+    assert.match(html, /legal-ref/);
+  });
+
+  it("mise_en_demeure_civile expose mode et délai", () => {
+    const body = expandProcedureActBody("mise_en_demeure_civile", {
+      civilMode: "paiement",
+      amountDue: "12 500 $",
+      ultimateDeadline: "48h",
+      factsSummary: "Facture impayée depuis mars.",
+    });
+    assert.match(body, /12 500/);
+    assert.match(body, /48h/);
   });
 
   it("chronologie_factuelle génère tableau et certification", () => {

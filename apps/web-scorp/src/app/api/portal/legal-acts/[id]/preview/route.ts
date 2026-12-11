@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
-import { renderProcedureActHtml } from "@/lib/legal-acts/legal-act-render";
+import { enrichParamsWithActContext, renderProcedureActHtml } from "@/lib/legal-acts/legal-act-render";
 import { matterAttorneySignatureSection } from "@/lib/matters/matter-jpeg-export";
 import { scorpDb } from "@khalandras/db-scorp";
 
@@ -12,7 +12,10 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const { user } = authResult;
   const { id } = await ctx.params;
 
-  const act = await scorpDb.procedureAct.findUnique({ where: { id } });
+  const act = await scorpDb.procedureAct.findUnique({
+    where: { id },
+    include: { matter: { select: { number: true, title: true } } },
+  });
   if (!act) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (!(await canAccessProcedureAct(user, act))) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -25,11 +28,12 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     body = {};
   }
 
-  const params = mergeLegalActParams(act.templateKey, {
+  let params = mergeLegalActParams(act.templateKey, {
     ...(act.paramsJson as Record<string, unknown>),
     ...(body.params ?? {}),
     recipientLabel: act.recipientLabel ?? undefined,
   });
+  params = enrichParamsWithActContext(params, act);
 
   const sig = await matterAttorneySignatureSection(user.id);
   const html = renderProcedureActHtml({

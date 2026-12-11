@@ -15,6 +15,11 @@ export async function GET(request: Request) {
   const clientRecordId = url.searchParams.get("clientRecordId")?.trim() || undefined;
   const unassigned = url.searchParams.get("unassigned") === "true";
   const templateKey = url.searchParams.get("templateKey")?.trim() || undefined;
+  const statusRaw = url.searchParams.get("status")?.trim().toLowerCase();
+  const status =
+    statusRaw === "draft" || statusRaw === "final" ? (statusRaw as "draft" | "final") : undefined;
+  const q = url.searchParams.get("q")?.trim() || undefined;
+  const linkedMatter = url.searchParams.get("linkedMatter") === "true";
   const take = Math.min(Math.max(Number(url.searchParams.get("take")) || 100, 1), 200);
 
   if (matterId) {
@@ -29,7 +34,10 @@ export async function GET(request: Request) {
     matterId,
     clientRecordId,
     unassigned,
+    linkedMatter,
     templateKey,
+    status,
+    q,
   });
 
   const rows = await scorpDb.procedureAct.findMany({
@@ -47,6 +55,7 @@ export async function GET(request: Request) {
       sheetPageCount: true,
       updatedAt: true,
       matter: { select: { number: true, title: true } },
+      clientRecord: { select: { displayName: true } },
     },
   });
 
@@ -63,6 +72,7 @@ export async function POST(request: Request) {
     matterId?: string | null;
     clientRecordId?: string | null;
     chronologieActId?: string;
+    copyFromActId?: string;
     title?: string;
     recipientLabel?: string;
   };

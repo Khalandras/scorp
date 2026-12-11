@@ -4,6 +4,7 @@ import { prefillParamsFromMatter, prefillClientRecordIdFromMatter } from "@/lib/
 import { prefillDeclarationFromChronologie } from "@/lib/legal-acts/prefill-from-act";
 import { assertMatterAccess } from "@/lib/matter-access";
 import type { MatterAccessUser } from "@/lib/matter-access";
+import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { scorpDb } from "@khalandras/db-scorp";
 
 export type CreateProcedureActInput = {
@@ -11,12 +12,29 @@ export type CreateProcedureActInput = {
   matterId?: string | null;
   clientRecordId?: string | null;
   chronologieActId?: string;
+  copyFromActId?: string;
   title?: string;
   recipientLabel?: string;
 };
 
 export async function createProcedureAct(user: MatterAccessUser, input: CreateProcedureActInput) {
-  const templateKey = input.templateKey?.trim();
+  const copyFromId = input.copyFromActId?.trim();
+  let templateKey = input.templateKey?.trim();
+  let copyParams: Record<string, unknown> | null = null;
+  let copyTitle: string | null = null;
+  let copyCorpus = "seven-wl-thomas";
+
+  if (copyFromId) {
+    const source = await scorpDb.procedureAct.findUnique({ where: { id: copyFromId } });
+    if (!source || !(await canAccessProcedureAct(user, source))) {
+      throw new Error("forbidden");
+    }
+    templateKey = templateKey || source.templateKey;
+    copyParams = source.paramsJson as Record<string, unknown>;
+    copyTitle = `${source.title} (copie)`;
+    copyCorpus = source.legalCorpusKey;
+  }
+
   if (!templateKey) {
     throw new Error("missing_template");
   }
@@ -41,14 +59,23 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
 
   let params = matterId
     ? await prefillParamsFromMatter(templateKey, matterId)
-    : mergeLegalActParams(templateKey, {});
+    : mergeLegalActParams(templateKey, copyParams ?? {});
+
+  if (copyParams && matterId) {
+    params = mergeLegalActParams(templateKey, { ...params, ...copyParams });
+  }
 
   if (input.chronologieActId && templateKey === "declaration_client") {
     params = await prefillDeclarationFromChronologie(input.chronologieActId, params);
   }
 
+  if (copyFromId) {
+    params.linkedChronologieActId = undefined;
+    legalCorpusKey = copyCorpus;
+  }
+
   const template = getLegalActTemplate(templateKey);
-  const title = input.title?.trim() || template.title;
+  const title = input.title?.trim() || copyTitle || template.title;
   const recipientLabel = input.recipientLabel?.trim() || null;
 
   return scorpDb.procedureAct.create({

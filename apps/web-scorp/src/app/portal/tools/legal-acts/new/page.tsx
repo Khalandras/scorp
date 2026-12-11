@@ -26,6 +26,6 @@ export default async function NewLegalActPage({
     });
     redirect(`/portal/tools/legal-acts/${act.id}`);
   } catch {
-    redirect("/portal/tools/legal-acts");
+    redirect("/portal/tools/legal-acts?error=create_failed");
   }
 }

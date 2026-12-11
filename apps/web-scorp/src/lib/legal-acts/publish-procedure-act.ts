@@ -9,6 +9,7 @@ import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import { rasterProcedureActJpegPages } from "@/lib/legal-acts/legal-act-raster";
 import {
   buildProcedureActDiscordMemo,
+  enrichParamsWithActContext,
   renderProcedureActHtml,
 } from "@/lib/legal-acts/legal-act-render";
 import { procedureActPageStorageKey, parseJpegStorageKeys } from "@/lib/legal-acts/legal-act-storage";
@@ -28,14 +29,17 @@ export async function publishProcedureActJpeg(
     }
   | { error: string }
 > {
-  const act = await scorpDb.procedureAct.findUnique({ where: { id: actId } });
+  const act = await scorpDb.procedureAct.findUnique({
+    where: { id: actId },
+    include: { matter: { select: { number: true, title: true } } },
+  });
   if (!act) return { error: "not_found" };
 
-  const params = mergeLegalActParams(
+  let params = mergeLegalActParams(
     act.templateKey,
     act.paramsJson as Record<string, unknown>,
   ) as ProcedureActParams;
-  params.recipientLabel = act.recipientLabel ?? params.recipientLabel;
+  params = enrichParamsWithActContext(params, act);
 
   const sig = await matterAttorneySignatureSection(user.id);
   const html = renderProcedureActHtml({

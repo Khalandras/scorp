@@ -4,6 +4,7 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadePortalLegalActs } from "@/content/facade";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { loadLegalActCatalog, getLegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
+import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import { requireUser, hasMinRole } from "@/lib/session";
@@ -55,14 +56,21 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
           actId={row.id}
           templateKey={row.templateKey}
           templateTitle={template.title}
+          summary={template.summary}
+          guidanceTip={template.guidanceTip}
+          articleBadges={template.articleBadges}
           initialParams={initialParams}
           initialTitle={row.title}
           initialRecipient={row.recipientLabel}
           initialMatterId={row.matterId}
+          initialMatterLabel={
+            row.matter ? `${row.matter.number} · ${row.matter.title}` : null
+          }
           fieldDefs={catalog.fieldDefs}
           fieldGroups={template.fieldGroups}
           moduleKeys={template.moduleKeys}
           moduleDefs={catalog.moduleDefs ?? {}}
+          signatureFonts={loadSignatureFontCatalog()}
         />
       </div>
     </PortalPageFrame>

@@ -1,4 +1,5 @@
 import { escapeHtml } from "@/lib/contracts/contract-signature-html";
+import { buildLegalBasisHtml } from "@/lib/legal-acts/resolve-legal-articles";
 
 export type ProcedureActParams = Record<string, unknown> & {
   modules?: Record<string, boolean>;
@@ -8,6 +9,8 @@ export type ProcedureActParams = Record<string, unknown> & {
   }[];
   witnesses?: { name?: string; role?: string }[];
   attachmentTodos?: string[];
+  attachmentKinds?: Record<string, boolean>;
+  attachmentFree?: string;
   denials?: string[];
   denyAllFacts?: boolean;
   recognizedFacts?: string;
@@ -17,15 +20,25 @@ export type ProcedureActParams = Record<string, unknown> & {
   grievances?: { enabled?: boolean; text?: string }[];
   incidentRubrics?: { enabled?: boolean; key?: string; detail?: string }[];
   pgMode?: string;
+  agentTarget?: string;
   timeCertification?: string;
   deadlineHours?: string;
+  ultimateDeadline?: string;
+  civilMode?: string;
+  amountDue?: string;
+  initialDueDate?: string;
+  factsSummary?: string;
+  dispositif?: string;
   introNote?: string;
   witnessName?: string;
   witnessLink?: string;
   witnessNarrative?: string;
+  clientSignatoryName?: string;
+  clientSignatureFont?: string;
   linkedChronologieActId?: string;
   matterNumber?: string;
   matterTitle?: string;
+  matterId?: string | null;
   clientDisplayName?: string;
   attorneyName?: string;
   legalCorpusKey?: string;
@@ -35,9 +48,22 @@ function esc(s: unknown): string {
   return escapeHtml(String(s ?? ""));
 }
 
-function listItems(items: string[] | undefined, empty = "—"): string {
-  if (!items?.length) return `<p class="muted">${empty}</p>`;
-  return `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+function section(title: string, inner: string): string {
+  const body = inner.trim();
+  if (!body) return "";
+  return `<h2>${esc(title)}</h2>${body}`;
+}
+
+function sectionH3(title: string, inner: string): string {
+  const body = inner.trim();
+  if (!body) return "";
+  return `<h3>${esc(title)}</h3>${body}`;
+}
+
+function listItems(items: string[] | undefined): string {
+  const rows = (items ?? []).map((i) => i.trim()).filter(Boolean);
+  if (!rows.length) return "";
+  return `<ul>${rows.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 }
 
 function abuseParagraphs(flags: Record<string, boolean> | undefined): string {
@@ -54,120 +80,197 @@ function abuseParagraphs(flags: Record<string, boolean> | undefined): string {
   return on.map(([k]) => `<p>${esc(map[k] ?? k)}</p>`).join("");
 }
 
-export function buildLegalBasisBlock(modules: Record<string, boolean>): string {
-  const refs: string[] = [];
-  if (modules.const_30) refs.push("Constitution art. 30");
-  if (modules.const_35_36) refs.push("Constitution arts. 35-36");
-  if (modules.const_38) refs.push("Constitution art. 38");
-  if (modules.const_41) refs.push("Constitution art. 41");
-  if (modules.const_42) refs.push("Constitution arts. 41-42");
-  if (modules.const_62) refs.push("Constitution art. 62");
-  if (modules.proc_191) refs.push("Code de procédure criminelle art. 191");
-  if (!refs.length) return "Fondements juridiques invoqués au corps de l'acte.";
-  return `Visa : ${refs.join(" ; ")}.`;
+const PG_MODE_LABELS: Record<string, string> = {
+  classement: "Classement sans suite (Proc. 167)",
+  abandon_partiel: "Abandon partiel (Proc. 173)",
+  requalification: "Requalification (Proc. 169-170)",
+  negociation: "Cadre de négociation (Proc. 175-176)",
+  irrecevabilite: "Irrecevabilité des déclarations (Const. 35-36)",
+};
+
+const CIVIL_MODE_LABELS: Record<string, string> = {
+  paiement: "Mise en demeure de payer (créance / facture / dommages)",
+  execution_contrat: "Exécution d'obligation contractuelle",
+  restitution: "Restitution de bien ou matériel",
+  cessation_trouble: "Cessation de trouble ou préjudice",
+};
+
+const ATTACHMENT_LABELS: Record<string, string> = {
+  sms: "SMS",
+  releves: "Relevés d'appels",
+  ems: "Certificat EMS",
+  photos: "Photos",
+  ecrits: "Écrits LSPD/BSAA",
+};
+
+export function buildLegalBasisBlock(
+  templateKey: string,
+  params: ProcedureActParams,
+): string {
+  return buildLegalBasisHtml({
+    corpusKey: params.legalCorpusKey ?? "seven-wl-thomas",
+    actKey: templateKey,
+    activeModules: params.modules ?? {},
+  });
+}
+
+function collectAttachments(params: ProcedureActParams): string[] {
+  const out: string[] = [];
+  const kinds = params.attachmentKinds ?? {};
+  for (const [key, on] of Object.entries(kinds)) {
+    if (on) out.push(ATTACHMENT_LABELS[key] ?? key);
+  }
+  if (params.attachmentFree?.trim()) out.push(params.attachmentFree.trim());
+  for (const t of params.attachmentTodos ?? []) {
+    if (t?.trim()) out.push(t.trim());
+  }
+  return out;
 }
 
 export function expandProcedureActBody(templateKey: string, params: ProcedureActParams): string {
-  const intro = params.introNote?.trim()
-    ? `<p>${esc(params.introNote)}</p>`
-    : "";
+  const intro = params.introNote?.trim() ? `<p>${esc(params.introNote)}</p>` : "";
 
   switch (templateKey) {
     case "chronologie_factuelle": {
       const seqs = params.sequences ?? [];
       const blocks = seqs
         .map((seq) => {
-          const entries = (seq.entries ?? [])
+          const entries = (seq.entries ?? []).filter(
+            (e) => e.time?.trim() || e.place?.trim() || e.fact?.trim() || e.tag?.trim(),
+          );
+          if (!entries.length) return "";
+          const rows = entries
             .map(
               (e) =>
                 `<tr><td>${esc(e.time)}</td><td>${esc(e.place)}</td><td>${esc(e.fact)}</td><td>${esc(e.tag)}</td></tr>`,
             )
             .join("");
-          return `<h3>${esc(seq.label || "Séquence")}</h3><table class="grid"><tr><th>Heure</th><th>Lieu</th><th>Fait</th><th>Tag</th></tr>${entries}</table>`;
+          return `${sectionH3(seq.label || "Séquence", `<table class="grid"><tr><th>Heure</th><th>Lieu</th><th>Fait</th><th>Tag</th></tr>${rows}</table>`)}`;
         })
+        .filter(Boolean)
         .join("");
-      const wit = (params.witnesses ?? [])
-        .map((w) => `<li>${esc(w.name)} — ${esc(w.role)}</li>`)
-        .join("");
+      const witRows = (params.witnesses ?? []).filter((w) => w.name?.trim());
+      const wit =
+        witRows.length > 0
+          ? `<ul>${witRows.map((w) => `<li>${esc(w.name)} · ${esc(w.role)}</li>`).join("")}</ul>`
+          : "";
+      const pieces = listItems(collectAttachments(params));
       const cert =
         params.timeCertification === "approx"
-          ? "Les horaires sont certifiés approximatifs."
-          : "Les horaires sont certifiés exacts.";
-      return `${intro}<h2>Chronologie</h2>${blocks || "<p class='muted'>Aucune séquence.</p>"}<h3>Témoins cités</h3><ul>${wit || "<li>—</li>"}</ul><h3>Pièces à joindre</h3>${listItems(params.attachmentTodos)}<p><em>${cert}</em></p>`;
+          ? "Les horaires sont certifiés approximatifs au mieux de ma mémoire."
+          : params.timeCertification
+            ? "Les horaires sont certifiés exacts."
+            : "";
+      return [
+        intro,
+        section("Chronologie", blocks),
+        sectionH3("Témoins cités", wit),
+        sectionH3("Pièces à joindre", pieces),
+        cert ? `<p><em>${esc(cert)}</em></p>` : "",
+      ]
+        .filter(Boolean)
+        .join("");
     }
     case "declaration_client": {
       const ii = params.denyAllFacts
         ? "<p><strong>Je ne reconnais aucun des faits reprochés.</strong></p>"
-        : `<p>${esc(params.recognizedFacts || "Contexte factuel exposé ci-après.")}</p>`;
-      const denials = (params.denials ?? []).map((d) => `<li>${esc(d)}</li>`).join("");
+        : params.recognizedFacts?.trim()
+          ? `<p>${esc(params.recognizedFacts)}</p>`
+          : "";
+      const denials = (params.denials ?? []).filter((d) => d.trim());
+      const denialBlock =
+        denials.length > 0 ? `<ul>${denials.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
       const abuses = abuseParagraphs(params.abuseFlags);
-      const reqs = (params.numberedRequests ?? [])
-        .map((r, i) => `<li>${esc(r.text || `Demande ${i + 1}`)}</li>`)
+      const reqs = (params.numberedRequests ?? []).filter((r) => r.text?.trim());
+      const reqBlock =
+        reqs.length > 0
+          ? `<ol>${reqs.map((r, i) => `<li>${esc(r.text || `Demande ${i + 1}`)}</li>`).join("")}</ol>`
+          : "<ol><li>Communication intégrale du dossier.</li></ol>";
+      return [
+        intro,
+        section("I. Identité et représentation", "<p>Je suis assisté(e) exclusivement par le cabinet S·CORP. et refuse toute audition sans avocat.</p>"),
+        section("II. Ce que je reconnais / contexte", ii),
+        denialBlock ? section("III. Ce que je dénie", denialBlock) : "",
+        abuses
+          ? section("IV. Déroulement et atteintes", `${abuses}<p>Renvoi à la chronologie jointe le cas échéant.</p>`)
+          : "",
+        section("V. Fondements invoqués", "<p>Voir visa en tête.</p>"),
+        section("VI. Demandes", reqBlock),
+      ]
+        .filter(Boolean)
         .join("");
-      return `${intro}
-<h2>I. Identité et représentation</h2>
-<p>Je suis assisté(e) exclusivement par le cabinet S·CORP. et refuse toute audition sans avocat.</p>
-<h2>II. Ce que je reconnais / contexte</h2>${ii}
-<h2>III. Ce que je dénie</h2><ul>${denials || "<li>—</li>"}</ul>
-<h2>IV. Déroulement et atteintes</h2>${abuses || "<p>Aucune atteinte signalée.</p>"}<p>Renvoi à la chronologie jointe le cas échéant.</p>
-<h2>V. Fondements invoqués</h2><p>Voir visa en tête.</p>
-<h2>VI. Demandes</h2><ol>${reqs || "<li>Communication intégrale du dossier.</li>"}</ol>`;
     }
     case "pg_prise_en_charge_communication": {
       const demands = (params.demands ?? []).slice(0, 8);
       const items = demands
-        .map((d, i) =>
-          d.enabled !== false
-            ? `<li><strong>${i + 1}.</strong> ${esc(d.wording || `Demande n°${i + 1}`)}</li>`
-            : "",
-        )
-        .filter(Boolean)
+        .filter((d) => d.enabled !== false && (d.wording?.trim() || true))
+        .map((d, i) => `<li><strong>${i + 1}.</strong> ${esc(d.wording || `Demande n°${i + 1}`)}</li>`)
         .join("");
       const h = params.deadlineHours ?? "48";
       return `${intro}
-<p>Constitution d'avocat et constat d'information absente ou partielle (Const. 41-42 ; Proc. 105-2, 165-2).</p>
-<h2>Demandes</h2><ol>${items || "<li>Confirmation écrite des chefs retenus.</li>"}</ol>
+<p>Constitution d'avocat et constat d'information absente ou partielle.</p>
+${section("Demandes", items ? `<ol>${items}</ol>` : "<ol><li>Confirmation écrite des chefs retenus.</li></ol>")}
 <p><strong>Délai impératif : ${esc(h)} heures.</strong> À défaut, saisine du juge par requête incidente (Proc. 191).</p>`;
     }
-    case "plainte_reclamation_331":
-      return `${intro}
-<h2>Plainte (art. 331)</h2>${listItems((params.grievances ?? []).filter((g) => g.enabled).map((g) => g.text ?? ""))}
-<h2>Réclamation — recours effectif (arts. 62 et 330)</h2>
-<p>Demande de contrôle des atteindre, conservation des traces et exclusion des preuves irrégulières.</p>`;
+    case "plainte_reclamation_331": {
+      const g = (params.grievances ?? []).filter((x) => x.enabled && x.text?.trim()).map((x) => x.text!);
+      const target = params.agentTarget?.trim()
+        ? `<p><strong>Service / agent :</strong> ${esc(params.agentTarget)}</p>`
+        : "";
+      return `${intro}${target}${section("Plainte (art. 331)", listItems(g))}
+${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation des traces et exclusion des preuves irrégulières (arts. 62 et 330).</p>")}`;
+    }
     case "urgence_defense":
       return `${intro}
-<p>Notification immédiate au détenteur et copie PG (Const. 38 ; Proc. 105-2).</p>
+<p>Notification immédiate au détenteur et copie PG.</p>
 <p>Demande d'assistance immédiate aux interrogatoires (Proc. 130).</p>
 <p>Observations et réserves sur PV (Proc. 133, 819, 823).</p>
 <p>Demande de consultation médicale (Proc. 131).</p>`;
     case "habeas_retention":
-      return `${intro}
-<p>Contestations sur délais (Proc. 125-4, 218) et contrôle immédiat de la légalité (Proc. 219, habeas corpus).</p>`;
+      return `${intro}<p>Contestations sur délais (Proc. 125-4, 218) et contrôle immédiat de la légalité (Proc. 219, habeas corpus).</p>`;
     case "mise_en_demeure_42":
-      return `${intro}
-<p>Mise en demeure de communiquer sous délai strict (Const. 42, 61, 62) avant incident devant le juge.</p>`;
+      return `${intro}<p>Mise en demeure de communiquer sous délai strict avant incident devant le juge.</p>`;
     case "pg_orientation": {
-      const mode = esc(params.pgMode || "classement");
-      return `${intro}<p>Requête au Procureur — mode : <strong>${mode}</strong> (Proc. 167, 173, 169-170, 175-176 ; Const. 35-36 ; Proc. 133).</p>`;
+      const modeKey = params.pgMode || "classement";
+      const label = PG_MODE_LABELS[modeKey] ?? modeKey;
+      return `${intro}<p>Requête au Procureur : <strong>${esc(label)}</strong>.</p>`;
     }
     case "juge_incident": {
       const rub = (params.incidentRubrics ?? [])
         .filter((r) => r.enabled)
         .map((r) => `<li>${esc(r.key)} : ${esc(r.detail)}</li>`)
         .join("");
-      return `${intro}<h2>Incident unique (Proc. 191)</h2><ul>${rub || "<li>Exclusion de preuve</li>"}</ul>`;
+      return `${intro}${section("Incident unique (Proc. 191)", rub ? `<ul>${rub}</ul>` : "<ul><li>Exclusion de preuve</li></ul>")}`;
     }
     case "biens_mesures":
-      return `${intro}
-<p>Restitution biens saisis (Proc. 149, 1357) ; mandat de libération (Proc. 156) ; bracelet/contrôle (Proc. 179, 179-4, 220 ; Const. 50).</p>`;
+      return `${intro}<p>Restitution des biens saisis ; contestation des mesures de contrôle et saisie.</p>`;
     case "memoire_defense":
-      return `${intro}
-<p>Mémoire de défense (Proc. 185, 187-188, 194) : discussion chef par chef, témoins, dispositif.</p>`;
+      return `${intro}<p>Mémoire de défense : discussion chef par chef, témoins, dispositif (Proc. 185, 187-188, 194).</p>`;
     case "attestation_temoin":
       return `${intro}
-<p><strong>Témoin :</strong> ${esc(params.witnessName)} — Lien : ${esc(params.witnessLink)}</p>
+<p><strong>Témoin :</strong> ${esc(params.witnessName)} · Lien : ${esc(params.witnessLink)}</p>
 <p>${esc(params.witnessNarrative)}</p>
 <p class="muted">Tout faux témoignage expose à des sanctions pénales.</p>`;
+    case "mise_en_demeure_civile": {
+      const mode = CIVIL_MODE_LABELS[params.civilMode ?? "paiement"] ?? params.civilMode;
+      const delay = params.ultimateDeadline ?? "48h";
+      const amount = params.amountDue?.trim()
+        ? `<p><strong>Montant réclamé :</strong> ${esc(params.amountDue)}</p>`
+        : "";
+      const due = params.initialDueDate?.trim()
+        ? `<p><strong>Échéance initiale :</strong> ${esc(params.initialDueDate)}</p>`
+        : "";
+      const facts = params.factsSummary?.trim() ? `<p>${esc(params.factsSummary)}</p>` : "";
+      const disp =
+        params.dispositif?.trim() ||
+        `<p>À défaut de régularisation dans le délai de ${esc(delay)}, saisine des juridictions civiles et, le cas échéant, mesure conservatoire.</p>`;
+      return `${intro}
+<p><strong>Objet :</strong> ${esc(mode)}</p>
+${amount}${due}
+${section("Faits et fondement", facts)}
+${section("Dispositif", disp)}
+<p class="muted">Avertissement : voies de saisie civile et saisie conservatoire envisagées à l'issue du délai.</p>`;
+    }
     default:
       return intro || "<p>Contenu de l'acte.</p>";
   }

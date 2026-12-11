@@ -6,6 +6,7 @@ import { facadeAccount, facadeInvitation, facadeOnboarding } from "@/content/fac
 import { resolveAvatarUrl, resolveDisplayName } from "@/lib/scorp-user-presentation";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { PortalAccountSecurityPanel } from "@/components/portal/PortalAccountSecurityPanel";
+import { SignatureFontFaces } from "@/components/portal/SignatureFontFaces";
 import { SignatureOfficiellePanel } from "@/components/portal/SignatureOfficiellePanel";
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import { requireUser } from "@/lib/session";
@@ -50,6 +51,7 @@ export default async function PortalComptePage({
 
   return (
     <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker}>
+      <SignatureFontFaces />
       <div className="flex max-w-3xl flex-col gap-8">
         {inviteToken ? (
           <p className="rounded border border-amber-900/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-100">

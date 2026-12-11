@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
+import { prefillParamsFromMatter } from "@/lib/legal-acts/prefill-from-matter";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { scorpDb } from "@khalandras/db-scorp";
 
@@ -45,6 +46,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
     matterId?: string | null;
     clientRecordId?: string | null;
     params?: Record<string, unknown>;
+    prefillFromMatter?: boolean;
   };
   try {
     body = await request.json();
@@ -73,12 +75,18 @@ export async function PATCH(request: Request, ctx: Ctx) {
     if (m?.legalCorpusKey) legalCorpusKey = m.legalCorpusKey;
   }
 
-  const paramsJson = body.params
-    ? (mergeLegalActParams(act.templateKey, {
-        ...(act.paramsJson as Record<string, unknown>),
-        ...body.params,
-      }) as object)
-    : undefined;
+  let paramsJson: object | undefined;
+  if (body.params || body.prefillFromMatter) {
+    let merged = mergeLegalActParams(act.templateKey, {
+      ...(act.paramsJson as Record<string, unknown>),
+      ...(body.params ?? {}),
+    });
+    if (body.prefillFromMatter && matterId) {
+      const prefilled = await prefillParamsFromMatter(act.templateKey, matterId);
+      merged = mergeLegalActParams(act.templateKey, { ...merged, ...prefilled });
+    }
+    paramsJson = merged as object;
+  }
 
   const updated = await scorpDb.procedureAct.update({
     where: { id },
@@ -93,7 +101,12 @@ export async function PATCH(request: Request, ctx: Ctx) {
     },
   });
 
-  return NextResponse.json({ act: updated });
+  return NextResponse.json({
+    act: {
+      ...updated,
+      params: mergeLegalActParams(updated.templateKey, updated.paramsJson as Record<string, unknown>),
+    },
+  });
 }
 
 export async function DELETE(_request: Request, ctx: Ctx) {

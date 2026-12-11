@@ -1,10 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "phaseLabels": {
     "client_faits": "Client et faits",
     "urgence_parquet": "Urgence et parquet",
     "juge_audience": "Juge et audience",
-    "voies_constitutionnelles": "Voies constitutionnelles"
+    "voies_constitutionnelles": "Voies constitutionnelles",
+    "civil_contentieux": "Contentieux civil & commercial"
   },
   "fieldDefs": {
     "actDate": {
@@ -43,6 +44,69 @@
     "coPresentNote": {
       "type": "textarea",
       "label": "Observations"
+    },
+    "agentTarget": {
+      "type": "text",
+      "label": "Service ou agent mis en cause"
+    },
+    "pgMode": {
+      "type": "select",
+      "label": "Mode requête PG",
+      "options": [
+        "classement",
+        "abandon_partiel",
+        "requalification",
+        "negociation",
+        "irrecevabilite"
+      ]
+    },
+    "witnessName": {
+      "type": "text",
+      "label": "Nom du témoin"
+    },
+    "witnessLink": {
+      "type": "text",
+      "label": "Lien avec les parties"
+    },
+    "witnessNarrative": {
+      "type": "textarea",
+      "label": "Récit du témoin"
+    },
+    "civilMode": {
+      "type": "select",
+      "label": "Objet de la mise en demeure",
+      "options": [
+        "paiement",
+        "execution_contrat",
+        "restitution",
+        "cessation_trouble"
+      ]
+    },
+    "amountDue": {
+      "type": "text",
+      "label": "Montant réclamé"
+    },
+    "initialDueDate": {
+      "type": "date",
+      "label": "Échéance initiale"
+    },
+    "ultimateDeadline": {
+      "type": "select",
+      "label": "Délai ultime",
+      "options": [
+        "24h",
+        "48h",
+        "72h",
+        "7d"
+      ]
+    },
+    "factsSummary": {
+      "type": "textarea",
+      "label": "Faits et fondement de la créance"
+    },
+    "dispositif": {
+      "type": "textarea",
+      "label": "Dispositif (optionnel)"
     }
   },
   "moduleDefs": {
@@ -85,14 +149,19 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "recipientLabel"
+          ]
+        },
+        {
+          "label": "Introduction",
+          "fields": [
             "introNote"
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Certification",
           "fields": [
-            "introNote"
+            "timeCertification"
           ]
         }
       ],
@@ -103,9 +172,19 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "timeCertification": "exact",
+        "sequences": [],
+        "witnesses": [],
+        "attachmentKinds": {},
+        "attachmentFree": ""
       },
-      "sortOrder": 10
+      "sortOrder": 10,
+      "summary": "Tableau chronologique des faits pour la défense et les échanges avec le parquet.",
+      "guidanceTip": "Saisissez les séquences avant les témoins ; cochez la certification horaire adaptée.",
+      "articleBadges": [
+        "Proc. observations"
+      ]
     },
     {
       "id": "declaration_client",
@@ -118,12 +197,11 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
-            "introNote"
+            "recipientLabel"
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Introduction",
           "fields": [
             "introNote"
           ]
@@ -141,7 +219,14 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 20
+      "sortOrder": 20,
+      "summary": "Déclaration écrite du client sur les faits, les dénis et les demandes au parquet.",
+      "guidanceTip": "Activez les modules constitutionnels pertinents avant de publier le JPEG.",
+      "articleBadges": [
+        "Const. arts. 35-36",
+        "Const. art. 38",
+        "Const. art. 30"
+      ]
     },
     {
       "id": "pg_prise_en_charge_communication",
@@ -159,9 +244,9 @@
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Délai",
           "fields": [
-            "introNote"
+            "deadlineHours"
           ]
         }
       ],
@@ -177,7 +262,14 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 30
+      "sortOrder": 30,
+      "summary": "Constitution d'avocat et demandes de communication au procureur.",
+      "guidanceTip": "Les huit demandes sont cochables ; le délai 24h/48h/72h est impératif dans le texte.",
+      "articleBadges": [
+        "Const. arts. 41-42",
+        "Proc. art. 191",
+        "Proc. 105-2"
+      ]
     },
     {
       "id": "plainte_reclamation_331",
@@ -195,9 +287,9 @@
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Cible",
           "fields": [
-            "introNote"
+            "agentTarget"
           ]
         }
       ],
@@ -212,9 +304,16 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "agentTarget": ""
       },
-      "sortOrder": 40
+      "sortOrder": 40,
+      "summary": "Plainte et réclamation constitutionnelle (art. 331) contre des atteintes.",
+      "guidanceTip": "Double signature si plainte conjointe client / formalisation renforcée.",
+      "articleBadges": [
+        "Art. 331",
+        "Const. arts. 62 et 330"
+      ]
     },
     {
       "id": "urgence_defense",
@@ -230,12 +329,6 @@
             "recipientLabel",
             "introNote"
           ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
-            "introNote"
-          ]
         }
       ],
       "moduleKeys": [
@@ -247,7 +340,13 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 50
+      "sortOrder": 50,
+      "summary": "Acte d'urgence garde à vue : assistance, PV, examen médical.",
+      "guidanceTip": "À envoyer immédiatement après notification de la mesure.",
+      "articleBadges": [
+        "Const. art. 38",
+        "Proc. 130-133"
+      ]
     },
     {
       "id": "habeas_retention",
@@ -263,12 +362,6 @@
             "recipientLabel",
             "introNote"
           ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
-            "introNote"
-          ]
         }
       ],
       "moduleKeys": [
@@ -280,7 +373,13 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 60
+      "sortOrder": 60,
+      "summary": "Contestations de rétention et requête de contrôle de légalité.",
+      "guidanceTip": "Précisez les délais contestés dans l'introduction.",
+      "articleBadges": [
+        "Proc. 125-4",
+        "Proc. 218-219"
+      ]
     },
     {
       "id": "mise_en_demeure_42",
@@ -296,12 +395,6 @@
             "recipientLabel",
             "introNote"
           ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
-            "introNote"
-          ]
         }
       ],
       "moduleKeys": [
@@ -313,7 +406,13 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 70
+      "sortOrder": 70,
+      "summary": "Mise en demeure de communiquer le dossier (Const. 42).",
+      "guidanceTip": "À faire précéder ou suivre d'une requête incidente si silence.",
+      "articleBadges": [
+        "Const. art. 42",
+        "Const. arts. 61-62"
+      ]
     },
     {
       "id": "pg_orientation",
@@ -331,9 +430,9 @@
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Orientation",
           "fields": [
-            "introNote"
+            "pgMode"
           ]
         }
       ],
@@ -344,9 +443,17 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "pgMode": "classement"
       },
-      "sortOrder": 80
+      "sortOrder": 80,
+      "summary": "Requête d'orientation au procureur (classement, requalification, etc.).",
+      "guidanceTip": "Choisissez le mode PG avant de générer le JPEG.",
+      "articleBadges": [
+        "Proc. 167",
+        "Proc. 173",
+        "Proc. 169-170"
+      ]
     },
     {
       "id": "juge_incident",
@@ -360,12 +467,6 @@
           "fields": [
             "actDate",
             "recipientLabel",
-            "introNote"
-          ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
             "introNote"
           ]
         }
@@ -382,7 +483,13 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 90
+      "sortOrder": 90,
+      "summary": "Requête incidente unique devant le juge (Proc. 191).",
+      "guidanceTip": "Cochez chaque rubrique contestée avec un détail factuel.",
+      "articleBadges": [
+        "Proc. art. 191",
+        "Const. art. 41"
+      ]
     },
     {
       "id": "biens_mesures",
@@ -398,12 +505,6 @@
             "recipientLabel",
             "introNote"
           ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
-            "introNote"
-          ]
         }
       ],
       "moduleKeys": [
@@ -415,7 +516,14 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 100
+      "sortOrder": 100,
+      "summary": "Restitution de biens saisis et contestation de mesures.",
+      "guidanceTip": "Listez les biens dans l'introduction si besoin.",
+      "articleBadges": [
+        "Proc. 149",
+        "Proc. 1357",
+        "Proc. 179"
+      ]
     },
     {
       "id": "memoire_defense",
@@ -431,12 +539,6 @@
             "recipientLabel",
             "introNote"
           ]
-        },
-        {
-          "label": "Contenu",
-          "fields": [
-            "introNote"
-          ]
         }
       ],
       "moduleKeys": [
@@ -448,7 +550,13 @@
         "introNote": "",
         "modules": {}
       },
-      "sortOrder": 110
+      "sortOrder": 110,
+      "summary": "Mémoire de défense et conclusions pour l'audience.",
+      "guidanceTip": "Structurez chef par chef dans l'introduction ou pièces jointes.",
+      "articleBadges": [
+        "Proc. 185-188",
+        "Proc. 194"
+      ]
     },
     {
       "id": "attestation_temoin",
@@ -461,14 +569,15 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
-            "introNote"
+            "recipientLabel"
           ]
         },
         {
-          "label": "Contenu",
+          "label": "Témoin",
           "fields": [
-            "introNote"
+            "witnessName",
+            "witnessLink",
+            "witnessNarrative"
           ]
         }
       ],
@@ -479,9 +588,68 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
+        "modules": {},
+        "witnessName": "",
+        "witnessLink": "",
+        "witnessNarrative": ""
+      },
+      "sortOrder": 120,
+      "summary": "Attestation écrite d'un témoin des faits.",
+      "guidanceTip": "Rappel pénal sur faux témoignage inclus dans l'acte.",
+      "articleBadges": []
+    },
+    {
+      "id": "mise_en_demeure_civile",
+      "title": "Mise en demeure civile & commerciale",
+      "documentTitle": "MISE EN DEMEURE CIVILE ET COMMERCIALE",
+      "summary": "Mise en demeure de payer, exécuter, restituer ou cesser un trouble avant voie civile.",
+      "guidanceTip": "Indiquez montant et délai ultime ; signez avec le module signature client.",
+      "articleBadges": [
+        "Obligations civiles",
+        "Saisie conservatoire"
+      ],
+      "phase": "civil_contentieux",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel"
+          ]
+        },
+        {
+          "label": "Objet",
+          "fields": [
+            "civilMode",
+            "amountDue",
+            "initialDueDate",
+            "ultimateDeadline"
+          ]
+        },
+        {
+          "label": "Fondement",
+          "fields": [
+            "factsSummary",
+            "dispositif"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "civilMode": "paiement",
+        "amountDue": "",
+        "initialDueDate": "",
+        "ultimateDeadline": "48h",
+        "factsSummary": "",
+        "dispositif": "",
         "modules": {}
       },
-      "sortOrder": 120
+      "sortOrder": 125
     }
   ]
 }
