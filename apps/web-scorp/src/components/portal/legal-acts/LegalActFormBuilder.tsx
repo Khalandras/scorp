@@ -15,8 +15,14 @@ import { facadePortalLegalActs } from "@/content/facade";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
+import { LegalActFormSection } from "@/components/portal/legal-acts/LegalActFormSection";
 import { LegalActPreviewPane } from "@/components/portal/legal-acts/LegalActPreviewPane";
 import { cssFontFamily } from "@/lib/contracts/css-font-family";
+import { renderTypographicSignature } from "@/lib/contracts/signature-script-html";
+import {
+  ATTACHMENT_KIND_LABELS,
+  legalActOptionLabel,
+} from "@/lib/legal-acts/legal-act-field-labels";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import {
   renderProcedureActHtmlFromBlocks,
@@ -126,6 +132,8 @@ export function LegalActFormBuilder(props: Props) {
   const [pageUrls, setPageUrls] = useState<string[]>([]);
   const visaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const visaAbort = useRef<AbortController | null>(null);
+  const prevClientForSignatory = useRef(String(initialParams.clientDisplayName ?? "").trim());
+  const signatoryManual = useRef(false);
 
   const modules = params.modules ?? {};
   const showClientSig = Boolean(modules.client_signature || modules.double_signature);
@@ -183,6 +191,22 @@ export function LegalActFormBuilder(props: Props) {
       if (visaTimer.current) clearTimeout(visaTimer.current);
     };
   }, [JSON.stringify(params.modules ?? {}), refreshVisaFromServer]);
+
+  useEffect(() => {
+    const client = String(params.clientDisplayName ?? "").trim();
+    if (!client) return;
+    const sig = String(params.clientSignatoryName ?? "").trim();
+    const prev = prevClientForSignatory.current;
+    if (!signatoryManual.current && (!sig || sig === prev)) {
+      setParams((p) => (p.clientSignatoryName === client ? p : { ...p, clientSignatoryName: client }));
+    }
+    prevClientForSignatory.current = client;
+  }, [params.clientDisplayName]);
+
+  const jpegPages = useMemo(
+    () => pageUrls.map((src, i) => ({ src, label: `Planche ${i + 1}` })),
+    [pageUrls],
+  );
 
   async function saveDraft(extra?: Record<string, unknown>) {
     setBusy(true);
@@ -307,10 +331,23 @@ export function LegalActFormBuilder(props: Props) {
             <option value="">—</option>
             {(def.options ?? []).map((o) => (
               <option key={o} value={o}>
-                {o}
+                {legalActOptionLabel(key, o)}
               </option>
             ))}
           </select>
+        </label>
+      );
+    }
+    if (def.type === "date") {
+      return (
+        <label key={key} className="block text-sm">
+          <span className="text-[var(--scorp-muted)]">{def.label}</span>
+          <input
+            type="date"
+            className="mt-1 w-full text-sm"
+            value={String(val ?? "")}
+            onChange={(e) => setField(key, e.target.value)}
+          />
         </label>
       );
     }
@@ -322,10 +359,48 @@ export function LegalActFormBuilder(props: Props) {
     );
   }
 
+  const actionBar = (
+    <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-2 border-t border-[var(--scorp-border)] bg-[var(--scorp-panel)]/95 px-4 py-3 backdrop-blur-sm">
+      <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
+        {facadePortalLegalActs.saveDraft}
+      </button>
+      <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void publishJpeg()}>
+        {facadePortalLegalActs.publishJpeg}
+      </button>
+      <button type="button" className="text-xs text-red-400 underline" disabled={busy} onClick={() => void deleteDraft()}>
+        Supprimer
+      </button>
+      {discordMemo ? (
+        <button
+          type="button"
+          className="text-xs scorp-link"
+          onClick={async () => {
+            await navigator.clipboard.writeText(discordMemo);
+            toast.success("Mémo copié.");
+          }}
+        >
+          {facadePortalLegalActs.copyDiscordMemo}
+        </button>
+      ) : null}
+      {pageUrls.map((u, i) => (
+        <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
+          Planche {i + 1}
+        </a>
+      ))}
+    </div>
+  );
+
+  const clientSigPreviewName =
+    String(params.clientSignatoryName ?? "").trim() ||
+    String(params.clientDisplayName ?? "").trim() ||
+    "Nom du client";
+  const clientSigFont = cssFontFamily(String(params.clientSignatureFont ?? "Caveat"));
+
   return (
-    <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+    <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1fr_460px] lg:gap-6 lg:items-start">
       <PortalExportOverlay open={busy} label="Génération de l'acte" />
-      <div className="space-y-4">
+      <div className="flex min-h-0 flex-col">
+        <div className="space-y-4 pb-4">
         <div>
           <p className="text-xs text-[var(--scorp-muted)]">{templateTitle}</p>
           <p className="mt-1 text-sm text-white">{summary}</p>
@@ -367,14 +442,12 @@ export function LegalActFormBuilder(props: Props) {
           }}
         />
         {fieldGroups.map((g) => (
-          <fieldset key={g.label} className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-            <legend className="px-1 text-xs text-[var(--scorp-gold)]">{g.label}</legend>
+          <LegalActFormSection key={g.label} title={g.label}>
             {g.fields.map((f) => renderField(f))}
-          </fieldset>
+          </LegalActFormSection>
         ))}
         {moduleKeys.length > 0 ? (
-          <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-            <legend className="px-1 text-xs text-[var(--scorp-gold)]">Modules juridiques</legend>
+          <LegalActFormSection title="Modules juridiques">
             {moduleKeys.map((k) => (
               <label key={k} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={Boolean(modules[k])} onChange={() => toggleModule(k)} />
@@ -386,17 +459,19 @@ export function LegalActFormBuilder(props: Props) {
                 </span>
               </label>
             ))}
-          </fieldset>
+          </LegalActFormSection>
         ) : null}
         {showClientSig ? (
-          <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-            <legend className="px-1 text-xs text-[var(--scorp-gold)]">Signature client</legend>
+          <LegalActFormSection title="Signature client">
             <label className="block text-sm">
               <span className="text-[var(--scorp-muted)]">Nom signataire</span>
               <input
                 className="mt-1 w-full text-sm"
                 value={String(params.clientSignatoryName ?? "")}
-                onChange={(e) => setField("clientSignatoryName", e.target.value)}
+                onChange={(e) => {
+                  signatoryManual.current = true;
+                  setField("clientSignatoryName", e.target.value);
+                }}
               />
             </label>
             <label className="block text-sm">
@@ -413,13 +488,16 @@ export function LegalActFormBuilder(props: Props) {
                 ))}
               </select>
             </label>
-            <p
-              className="text-xl text-white"
-              style={{ fontFamily: cssFontFamily(String(params.clientSignatureFont ?? "Caveat")) }}
-            >
-              {String(params.clientSignatoryName || params.clientDisplayName || "Aperçu signature")}
-            </p>
-          </fieldset>
+            <div className="rounded-md border border-[var(--scorp-border)] bg-black/30 px-4 py-3">
+              <p className="text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">Rendu de la griffe</p>
+              <div
+                className="mt-2 min-h-[2.5rem] text-2xl text-white"
+                dangerouslySetInnerHTML={{
+                  __html: renderTypographicSignature(clientSigPreviewName, clientSigFont, { role: "employee" }),
+                }}
+              />
+            </div>
+          </LegalActFormSection>
         ) : null}
         {templateKey === "chronologie_factuelle" ? <ChronoEditor params={params} setParams={setParams} /> : null}
         {templateKey === "declaration_client" ? <DeclarationEditor params={params} setParams={setParams} /> : null}
@@ -428,40 +506,14 @@ export function LegalActFormBuilder(props: Props) {
         ) : null}
         {templateKey === "plainte_reclamation_331" ? <PlainteEditor params={params} setParams={setParams} /> : null}
         {templateKey === "juge_incident" ? <IncidentEditor params={params} setParams={setParams} /> : null}
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
-            {facadePortalLegalActs.saveDraft}
-          </button>
-          <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void publishJpeg()}>
-            {facadePortalLegalActs.publishJpeg}
-          </button>
-          <button type="button" className="text-xs text-red-400 underline" disabled={busy} onClick={() => void deleteDraft()}>
-            Supprimer
-          </button>
-          {discordMemo ? (
-            <button
-              type="button"
-              className="text-xs scorp-link"
-              onClick={async () => {
-                await navigator.clipboard.writeText(discordMemo);
-                toast.success("Mémo copié.");
-              }}
-            >
-              {facadePortalLegalActs.copyDiscordMemo}
-            </button>
-          ) : null}
-          {pageUrls.map((u, i) => (
-            <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
-              Planche {i + 1}
-            </a>
-          ))}
-        </div>
         <Link href="/portal/tools/legal-acts" className="text-xs scorp-link">
           Retour à l&apos;atelier
         </Link>
+        </div>
+        {actionBar}
       </div>
-      <div className="sticky top-20 mt-6 max-h-[calc(100vh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30 lg:mt-0">
-        <LegalActPreviewPane html={previewHtml} />
+      <div className="sticky top-20 mt-6 h-auto overflow-visible rounded border border-[var(--scorp-border)] bg-[var(--scorp-panel)]/40 lg:mt-0">
+        <LegalActPreviewPane html={previewHtml} jpegPages={jpegPages} />
       </div>
     </div>
   );
@@ -480,8 +532,7 @@ function ChronoEditor({
 
   return (
     <>
-      <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-        <legend className="px-1 text-xs text-[var(--scorp-gold)]">Séquences chronologiques</legend>
+      <LegalActFormSection title="Séquences chronologiques" count={sequences.length}>
         <button
           type="button"
           className="text-xs scorp-link"
@@ -548,9 +599,8 @@ function ChronoEditor({
             ))}
           </div>
         ))}
-      </fieldset>
-      <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-        <legend className="px-1 text-xs text-[var(--scorp-gold)]">Témoins</legend>
+      </LegalActFormSection>
+      <LegalActFormSection title="Témoins" count={witnesses.filter((w) => w.name?.trim() || w.role?.trim()).length || witnesses.length}>
         {witnesses.map((w, wi) => (
           <div key={wi} className="grid gap-2 sm:grid-cols-2">
             <input
@@ -580,9 +630,8 @@ function ChronoEditor({
         >
           Ajouter un témoin
         </button>
-      </fieldset>
-      <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-        <legend className="px-1 text-xs text-[var(--scorp-gold)]">Pièces</legend>
+      </LegalActFormSection>
+      <LegalActFormSection title="Pièces">
         {ATTACHMENT_KEYS.map((k) => (
           <label key={k} className="flex items-center gap-2 text-sm">
             <input
@@ -595,7 +644,7 @@ function ChronoEditor({
                 }))
               }
             />
-            {k}
+            {ATTACHMENT_KIND_LABELS[k] ?? k}
           </label>
         ))}
         <input
@@ -604,7 +653,7 @@ function ChronoEditor({
           value={String(params.attachmentFree ?? "")}
           onChange={(e) => setParams((p) => ({ ...p, attachmentFree: e.target.value }))}
         />
-      </fieldset>
+      </LegalActFormSection>
     </>
   );
 }
@@ -621,8 +670,7 @@ function DeclarationEditor({
   const requests = params.numberedRequests ?? [{ text: "" }];
 
   return (
-    <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-      <legend className="px-1 text-xs text-[var(--scorp-gold)]">Déclaration client</legend>
+    <LegalActFormSection title="Déclaration client">
       <button
         type="button"
         className="text-xs scorp-link"
@@ -693,7 +741,7 @@ function DeclarationEditor({
       >
         Ajouter une demande
       </button>
-    </fieldset>
+    </LegalActFormSection>
   );
 }
 
@@ -709,8 +757,7 @@ function PgDemandsEditor({
     PG_DEMAND_DEFAULTS.map((wording) => ({ enabled: true, wording }));
 
   return (
-    <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-      <legend className="px-1 text-xs text-[var(--scorp-gold)]">Demandes PG (8)</legend>
+    <LegalActFormSection title="Demandes PG (8)">
       {demands.slice(0, 8).map((d, i) => (
         <div key={i} className="flex gap-2 text-sm">
           <input
@@ -733,7 +780,7 @@ function PgDemandsEditor({
           />
         </div>
       ))}
-    </fieldset>
+    </LegalActFormSection>
   );
 }
 
@@ -749,8 +796,7 @@ function PlainteEditor({
     GRIEVANCE_DEFAULTS.map((text) => ({ enabled: false, text }));
 
   return (
-    <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-      <legend className="px-1 text-xs text-[var(--scorp-gold)]">Griefs 331</legend>
+    <LegalActFormSection title="Griefs 331">
       {grievances.map((g, i) => (
         <div key={i} className="flex gap-2 text-sm">
           <input
@@ -773,7 +819,7 @@ function PlainteEditor({
           />
         </div>
       ))}
-    </fieldset>
+    </LegalActFormSection>
   );
 }
 
@@ -789,8 +835,7 @@ function IncidentEditor({
     INCIDENT_RUBRICS.map((r) => ({ enabled: false, key: r.key, detail: "" }));
 
   return (
-    <fieldset className="space-y-2 rounded border border-[var(--scorp-border)] p-3">
-      <legend className="px-1 text-xs text-[var(--scorp-gold)]">Rubriques incident</legend>
+    <LegalActFormSection title="Rubriques incident">
       {rubrics.map((r, i) => (
         <div key={i} className="space-y-1 text-sm">
           <label className="flex items-center gap-2">
@@ -817,6 +862,6 @@ function IncidentEditor({
           />
         </div>
       ))}
-    </fieldset>
+    </LegalActFormSection>
   );
 }

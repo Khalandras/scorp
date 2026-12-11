@@ -26,7 +26,11 @@ export async function prefillParamsFromMatter(
   params.actDate = today;
   params.matterNumber = matter.number;
   params.matterTitle = matter.title;
-  params.clientDisplayName = matter.clientRecord?.displayName ?? "Client";
+  const clientName = matter.clientRecord?.displayName ?? "Client";
+  params.clientDisplayName = clientName;
+  if (!String(params.clientSignatoryName ?? "").trim()) {
+    params.clientSignatoryName = clientName;
+  }
   params.attorneyName = attorneyName;
   params.legalCorpusKey = resolveCorpusKey({ matterCorpus: matter.legalCorpusKey });
 

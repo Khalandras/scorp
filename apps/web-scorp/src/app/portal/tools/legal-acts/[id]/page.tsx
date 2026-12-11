@@ -45,6 +45,18 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
   initialParams = enrichParamsWithActContext(initialParams, row);
   if (row.recipientLabel) initialParams.recipientLabel = row.recipientLabel;
 
+  const today = new Date().toISOString().slice(0, 10);
+  const attorneyDisplay =
+    user.profile?.displayName?.trim() ||
+    user.discordUsername?.trim() ||
+    "Cabinet S·CORP.";
+  if (!String(initialParams.actDate ?? "").trim()) initialParams.actDate = today;
+  if (!String(initialParams.attorneyName ?? "").trim()) initialParams.attorneyName = attorneyDisplay;
+  const clientName = String(initialParams.clientDisplayName ?? "").trim();
+  if (clientName && !String(initialParams.clientSignatoryName ?? "").trim()) {
+    initialParams.clientSignatoryName = clientName;
+  }
+
   const renderBlocks = loadLegalActRenderBlocks(row.templateKey);
   const attorneySignatureHtml = await matterAttorneySignatureSection(user.id);
   const initialLegalBasisHtml = buildLegalBasisBlock(row.templateKey, initialParams);
