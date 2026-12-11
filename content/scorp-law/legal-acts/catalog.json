@@ -10,15 +10,18 @@
   "fieldDefs": {
     "actDate": {
       "type": "date",
-      "label": "Date de l'acte"
+      "label": "Date de l'acte",
+      "audience": "readonly"
     },
     "recipientLabel": {
       "type": "text",
-      "label": "Destinataire"
+      "label": "Destinataire",
+      "audience": "staff"
     },
     "introNote": {
       "type": "textarea",
-      "label": "Note d'introduction"
+      "label": "Note d'introduction",
+      "audience": "client"
     },
     "denyAllFacts": {
       "type": "boolean",
@@ -30,7 +33,8 @@
       "options": [
         "exact",
         "approx"
-      ]
+      ],
+      "audience": "client"
     },
     "deadlineHours": {
       "type": "select",
@@ -39,15 +43,18 @@
         "24",
         "48",
         "72"
-      ]
+      ],
+      "audience": "staff"
     },
     "coPresentNote": {
       "type": "textarea",
-      "label": "Observations"
+      "label": "Observations",
+      "audience": "client"
     },
     "agentTarget": {
       "type": "text",
-      "label": "Service ou agent mis en cause"
+      "label": "Service ou agent mis en cause",
+      "audience": "staff"
     },
     "pgMode": {
       "type": "select",
@@ -58,19 +65,23 @@
         "requalification",
         "negociation",
         "irrecevabilite"
-      ]
+      ],
+      "audience": "staff"
     },
     "witnessName": {
       "type": "text",
-      "label": "Nom du témoin"
+      "label": "Nom du témoin",
+      "audience": "client"
     },
     "witnessLink": {
       "type": "text",
-      "label": "Lien avec les parties"
+      "label": "Lien avec les parties",
+      "audience": "client"
     },
     "witnessNarrative": {
       "type": "textarea",
-      "label": "Récit du témoin"
+      "label": "Récit du témoin",
+      "audience": "client"
     },
     "civilMode": {
       "type": "select",
@@ -80,15 +91,18 @@
         "execution_contrat",
         "restitution",
         "cessation_trouble"
-      ]
+      ],
+      "audience": "staff"
     },
     "amountDue": {
       "type": "text",
-      "label": "Montant réclamé"
+      "label": "Montant réclamé",
+      "audience": "client"
     },
     "initialDueDate": {
       "type": "date",
-      "label": "Échéance initiale"
+      "label": "Échéance initiale",
+      "audience": "client"
     },
     "ultimateDeadline": {
       "type": "select",
@@ -98,23 +112,28 @@
         "48h",
         "72h",
         "7d"
-      ]
+      ],
+      "audience": "staff"
     },
     "factsSummary": {
       "type": "textarea",
-      "label": "Faits et fondement de la créance"
+      "label": "Faits et fondement de la créance",
+      "audience": "client"
     },
     "dispositif": {
       "type": "textarea",
-      "label": "Dispositif (optionnel)"
+      "label": "Dispositif (optionnel)",
+      "audience": "staff"
     },
     "clientDisplayName": {
       "type": "text",
-      "label": "Client / représenté"
+      "label": "Client / représenté",
+      "audience": "readonly"
     },
     "attorneyName": {
       "type": "text",
-      "label": "Rédacteur (maître)"
+      "label": "Rédacteur (maître)",
+      "audience": "readonly"
     }
   },
   "moduleDefs": {
@@ -195,7 +214,23 @@
       "guidanceTip": "Saisissez les séquences avant les témoins ; cochez la certification horaire adaptée.",
       "articleBadges": [
         "Proc. observations"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": true,
+        "guidance": "Décrivez les faits dans l'ordre, les témoins et les pièces dont vous disposez. Le cabinet finalisera l'acte.",
+        "editors": [
+          "chrono",
+          "clientSignature"
+        ],
+        "editableParams": [
+          "sequences",
+          "witnesses",
+          "attachmentKinds",
+          "attachmentFree",
+          "clientSignatoryName",
+          "clientSignatureFont"
+        ]
+      }
     },
     {
       "id": "declaration_client",
@@ -240,7 +275,24 @@
         "Const. arts. 35-36",
         "Const. art. 38",
         "Const. art. 30"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": true,
+        "guidance": "Indiquez votre version des faits, vos dénis et vos demandes. Le cabinet complétera la formalisation juridique.",
+        "editors": [
+          "declaration",
+          "clientSignature"
+        ],
+        "editableParams": [
+          "denials",
+          "denyAllFacts",
+          "recognizedFacts",
+          "abuseFlags",
+          "numberedRequests",
+          "clientSignatoryName",
+          "clientSignatureFont"
+        ]
+      }
     },
     {
       "id": "pg_prise_en_charge_communication",
@@ -286,7 +338,13 @@
         "Const. arts. 41-42",
         "Proc. art. 191",
         "Proc. 105-2"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "plainte_reclamation_331",
@@ -333,7 +391,20 @@
       "articleBadges": [
         "Art. 331",
         "Const. arts. 62 et 330"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": true,
+        "guidance": "Cochez et précisez les griefs qui vous concernent. Le cabinet rédigera la plainte définitive.",
+        "editors": [
+          "plainte",
+          "clientSignature"
+        ],
+        "editableParams": [
+          "grievances",
+          "clientSignatoryName",
+          "clientSignatureFont"
+        ]
+      }
     },
     {
       "id": "urgence_defense",
@@ -369,7 +440,13 @@
       "articleBadges": [
         "Const. art. 38",
         "Proc. 130-133"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "habeas_retention",
@@ -405,7 +482,13 @@
       "articleBadges": [
         "Proc. 125-4",
         "Proc. 218-219"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "mise_en_demeure_42",
@@ -441,7 +524,13 @@
       "articleBadges": [
         "Const. art. 42",
         "Const. arts. 61-62"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "pg_orientation",
@@ -485,7 +574,13 @@
         "Proc. 167",
         "Proc. 173",
         "Proc. 169-170"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "juge_incident",
@@ -524,7 +619,13 @@
       "articleBadges": [
         "Proc. art. 191",
         "Const. art. 41"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "biens_mesures",
@@ -561,7 +662,13 @@
         "Proc. 149",
         "Proc. 1357",
         "Proc. 179"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "memoire_defense",
@@ -597,7 +704,13 @@
       "articleBadges": [
         "Proc. 185-188",
         "Proc. 194"
-      ]
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
+      }
     },
     {
       "id": "attestation_temoin",
@@ -640,7 +753,18 @@
       "sortOrder": 120,
       "summary": "Attestation écrite d'un témoin des faits.",
       "guidanceTip": "Rappel pénal sur faux témoignage inclus dans l'acte.",
-      "articleBadges": []
+      "articleBadges": [],
+      "clientContribute": {
+        "enabled": true,
+        "guidance": "Renseignez l'identité du témoin et son récit. Le cabinet relira avant diffusion.",
+        "editors": [
+          "clientSignature"
+        ],
+        "editableParams": [
+          "clientSignatoryName",
+          "clientSignatureFont"
+        ]
+      }
     },
     {
       "id": "mise_en_demeure_civile",
@@ -696,7 +820,18 @@
         "clientDisplayName": "",
         "attorneyName": ""
       },
-      "sortOrder": 125
+      "sortOrder": 125,
+      "clientContribute": {
+        "enabled": true,
+        "guidance": "Décrivez la créance et les montants. Les délais et le dispositif seront validés par le cabinet.",
+        "editors": [
+          "clientSignature"
+        ],
+        "editableParams": [
+          "clientSignatoryName",
+          "clientSignatureFont"
+        ]
+      }
     }
   ]
 }

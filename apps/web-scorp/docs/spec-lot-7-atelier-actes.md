@@ -15,6 +15,11 @@
 
 Un acte est **finalisé** si `status === FINAL` **ou** `sheetPageCount > 0`.
 
+## Contribution client (lien public)
+
+- Token sur `ProcedureAct`, page `/a/contribute/[token]`, cartographie `clientContribute` + `audience` dans `catalog.json`.
+- Fermeture manuelle « Contribution client » côté staff ; merge whitelist sur `paramsJson`.
+
 ## Correctifs UX (post-lot 7)
 
 - Création acte : `isRedirectError` sur la redirection succès.

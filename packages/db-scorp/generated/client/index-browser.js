@@ -243,7 +243,11 @@ exports.Prisma.ProcedureActScalarFieldEnum = {
   createdByUserId: 'createdByUserId',
   updatedByUserId: 'updatedByUserId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  clientInviteToken: 'clientInviteToken',
+  clientInviteExpiresAt: 'clientInviteExpiresAt',
+  clientInviteLastAt: 'clientInviteLastAt',
+  clientContributeClosedAt: 'clientContributeClosedAt'
 };
 
 exports.Prisma.ProcedureActRevisionScalarFieldEnum = {

@@ -611,6 +611,10 @@ model ProcedureAct {
   updatedBy        User                @relation("ProcedureActUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: Restrict)
   createdAt        DateTime            @default(now())
   updatedAt        DateTime            @updatedAt
+  clientInviteToken        String?             @unique
+  clientInviteExpiresAt    DateTime?
+  clientInviteLastAt       DateTime?
+  clientContributeClosedAt DateTime?
   revisions        ProcedureActRevision[]
 
   @@index([matterId, updatedAt])

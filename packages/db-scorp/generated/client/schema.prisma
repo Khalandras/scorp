@@ -590,28 +590,32 @@ model Matter {
 }
 
 model ProcedureAct {
-  id              String                 @id @default(cuid())
-  templateKey     String
-  status          ProcedureActStatus     @default(DRAFT)
-  title           String
-  recipientLabel  String?
-  matterId        String?
-  matter          Matter?                @relation(fields: [matterId], references: [id], onDelete: SetNull)
-  clientRecordId  String?
-  clientRecord    ClientRecord?          @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
-  legalCorpusKey  String                 @default("seven-wl-thomas")
-  paramsJson      Json                   @default("{}")
-  lastRasterAt    DateTime?
-  sheetPageCount  Int                    @default(0)
-  jpegStorageKeys Json?
-  matterExportId  String?
-  createdByUserId String
-  createdBy       User                   @relation("ProcedureActCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
-  updatedByUserId String
-  updatedBy       User                   @relation("ProcedureActUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: Restrict)
-  createdAt       DateTime               @default(now())
-  updatedAt       DateTime               @updatedAt
-  revisions       ProcedureActRevision[]
+  id                       String                 @id @default(cuid())
+  templateKey              String
+  status                   ProcedureActStatus     @default(DRAFT)
+  title                    String
+  recipientLabel           String?
+  matterId                 String?
+  matter                   Matter?                @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  clientRecordId           String?
+  clientRecord             ClientRecord?          @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
+  legalCorpusKey           String                 @default("seven-wl-thomas")
+  paramsJson               Json                   @default("{}")
+  lastRasterAt             DateTime?
+  sheetPageCount           Int                    @default(0)
+  jpegStorageKeys          Json?
+  matterExportId           String?
+  createdByUserId          String
+  createdBy                User                   @relation("ProcedureActCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedByUserId          String
+  updatedBy                User                   @relation("ProcedureActUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: Restrict)
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  clientInviteToken        String?                @unique
+  clientInviteExpiresAt    DateTime?
+  clientInviteLastAt       DateTime?
+  clientContributeClosedAt DateTime?
+  revisions                ProcedureActRevision[]
 
   @@index([matterId, updatedAt])
   @@index([clientRecordId, updatedAt])

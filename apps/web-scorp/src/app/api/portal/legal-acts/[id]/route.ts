@@ -4,6 +4,7 @@ import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import { prefillParamsFromMatter } from "@/lib/legal-acts/prefill-from-matter";
 import { assertMatterAccess } from "@/lib/matter-access";
+import { legalActClientContributeMeta } from "@/lib/legal-acts/legal-act-client-contribute-meta";
 import { scorpDb } from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -25,6 +26,7 @@ export async function GET(_request: Request, ctx: Ctx) {
       ...act,
       params: mergeLegalActParams(act.templateKey, act.paramsJson as Record<string, unknown>),
     },
+    clientContribute: legalActClientContributeMeta(act),
   });
 }
 
@@ -106,6 +108,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
       ...updated,
       params: mergeLegalActParams(updated.templateKey, updated.paramsJson as Record<string, unknown>),
     },
+    clientContribute: legalActClientContributeMeta(updated),
   });
 }
 

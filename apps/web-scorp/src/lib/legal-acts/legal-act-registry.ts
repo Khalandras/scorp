@@ -3,11 +3,19 @@ import path from "node:path";
 import { z } from "zod";
 import { legalActsContentRoot } from "@/lib/legal-acts/legal-act-paths";
 
+const clientContributeSchema = z.object({
+  enabled: z.boolean(),
+  guidance: z.string(),
+  editors: z.array(z.string()),
+  editableParams: z.array(z.string()),
+});
+
 const fieldDefSchema = z.object({
   type: z.string(),
   label: z.string(),
   hint: z.string().optional(),
   options: z.array(z.string()).optional(),
+  audience: z.enum(["client", "staff", "readonly"]).optional(),
 });
 
 const templateSchema = z.object({
@@ -29,6 +37,7 @@ const templateSchema = z.object({
   moduleKeys: z.array(z.string()),
   defaultParams: z.record(z.string(), z.unknown()),
   sortOrder: z.number().optional(),
+  clientContribute: clientContributeSchema.optional(),
 });
 
 const catalogSchema = z.object({

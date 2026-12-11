@@ -18813,6 +18813,10 @@ export namespace Prisma {
     updatedByUserId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    clientInviteToken: string | null
+    clientInviteExpiresAt: Date | null
+    clientInviteLastAt: Date | null
+    clientContributeClosedAt: Date | null
   }
 
   export type ProcedureActMaxAggregateOutputType = {
@@ -18831,6 +18835,10 @@ export namespace Prisma {
     updatedByUserId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    clientInviteToken: string | null
+    clientInviteExpiresAt: Date | null
+    clientInviteLastAt: Date | null
+    clientContributeClosedAt: Date | null
   }
 
   export type ProcedureActCountAggregateOutputType = {
@@ -18851,6 +18859,10 @@ export namespace Prisma {
     updatedByUserId: number
     createdAt: number
     updatedAt: number
+    clientInviteToken: number
+    clientInviteExpiresAt: number
+    clientInviteLastAt: number
+    clientContributeClosedAt: number
     _all: number
   }
 
@@ -18879,6 +18891,10 @@ export namespace Prisma {
     updatedByUserId?: true
     createdAt?: true
     updatedAt?: true
+    clientInviteToken?: true
+    clientInviteExpiresAt?: true
+    clientInviteLastAt?: true
+    clientContributeClosedAt?: true
   }
 
   export type ProcedureActMaxAggregateInputType = {
@@ -18897,6 +18913,10 @@ export namespace Prisma {
     updatedByUserId?: true
     createdAt?: true
     updatedAt?: true
+    clientInviteToken?: true
+    clientInviteExpiresAt?: true
+    clientInviteLastAt?: true
+    clientContributeClosedAt?: true
   }
 
   export type ProcedureActCountAggregateInputType = {
@@ -18917,6 +18937,10 @@ export namespace Prisma {
     updatedByUserId?: true
     createdAt?: true
     updatedAt?: true
+    clientInviteToken?: true
+    clientInviteExpiresAt?: true
+    clientInviteLastAt?: true
+    clientContributeClosedAt?: true
     _all?: true
   }
 
@@ -19024,6 +19048,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt: Date
     updatedAt: Date
+    clientInviteToken: string | null
+    clientInviteExpiresAt: Date | null
+    clientInviteLastAt: Date | null
+    clientContributeClosedAt: Date | null
     _count: ProcedureActCountAggregateOutputType | null
     _avg: ProcedureActAvgAggregateOutputType | null
     _sum: ProcedureActSumAggregateOutputType | null
@@ -19063,6 +19091,10 @@ export namespace Prisma {
     updatedByUserId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    clientInviteToken?: boolean
+    clientInviteExpiresAt?: boolean
+    clientInviteLastAt?: boolean
+    clientContributeClosedAt?: boolean
     matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
     clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -19089,6 +19121,10 @@ export namespace Prisma {
     updatedByUserId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    clientInviteToken?: boolean
+    clientInviteExpiresAt?: boolean
+    clientInviteLastAt?: boolean
+    clientContributeClosedAt?: boolean
     matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
     clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -19113,6 +19149,10 @@ export namespace Prisma {
     updatedByUserId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    clientInviteToken?: boolean
+    clientInviteExpiresAt?: boolean
+    clientInviteLastAt?: boolean
+    clientContributeClosedAt?: boolean
     matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
     clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -19137,9 +19177,13 @@ export namespace Prisma {
     updatedByUserId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    clientInviteToken?: boolean
+    clientInviteExpiresAt?: boolean
+    clientInviteLastAt?: boolean
+    clientContributeClosedAt?: boolean
   }
 
-  export type ProcedureActOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "templateKey" | "status" | "title" | "recipientLabel" | "matterId" | "clientRecordId" | "legalCorpusKey" | "paramsJson" | "lastRasterAt" | "sheetPageCount" | "jpegStorageKeys" | "matterExportId" | "createdByUserId" | "updatedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["procedureAct"]>
+  export type ProcedureActOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "templateKey" | "status" | "title" | "recipientLabel" | "matterId" | "clientRecordId" | "legalCorpusKey" | "paramsJson" | "lastRasterAt" | "sheetPageCount" | "jpegStorageKeys" | "matterExportId" | "createdByUserId" | "updatedByUserId" | "createdAt" | "updatedAt" | "clientInviteToken" | "clientInviteExpiresAt" | "clientInviteLastAt" | "clientContributeClosedAt", ExtArgs["result"]["procedureAct"]>
   export type ProcedureActInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
     clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
@@ -19188,6 +19232,10 @@ export namespace Prisma {
       updatedByUserId: string
       createdAt: Date
       updatedAt: Date
+      clientInviteToken: string | null
+      clientInviteExpiresAt: Date | null
+      clientInviteLastAt: Date | null
+      clientContributeClosedAt: Date | null
     }, ExtArgs["result"]["procedureAct"]>
     composites: {}
   }
@@ -19633,6 +19681,10 @@ export namespace Prisma {
     readonly updatedByUserId: FieldRef<"ProcedureAct", 'String'>
     readonly createdAt: FieldRef<"ProcedureAct", 'DateTime'>
     readonly updatedAt: FieldRef<"ProcedureAct", 'DateTime'>
+    readonly clientInviteToken: FieldRef<"ProcedureAct", 'String'>
+    readonly clientInviteExpiresAt: FieldRef<"ProcedureAct", 'DateTime'>
+    readonly clientInviteLastAt: FieldRef<"ProcedureAct", 'DateTime'>
+    readonly clientContributeClosedAt: FieldRef<"ProcedureAct", 'DateTime'>
   }
     
 
@@ -78371,7 +78423,11 @@ export namespace Prisma {
     createdByUserId: 'createdByUserId',
     updatedByUserId: 'updatedByUserId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    clientInviteToken: 'clientInviteToken',
+    clientInviteExpiresAt: 'clientInviteExpiresAt',
+    clientInviteLastAt: 'clientInviteLastAt',
+    clientContributeClosedAt: 'clientContributeClosedAt'
   };
 
   export type ProcedureActScalarFieldEnum = (typeof ProcedureActScalarFieldEnum)[keyof typeof ProcedureActScalarFieldEnum]
@@ -80946,6 +81002,10 @@ export namespace Prisma {
     updatedByUserId?: StringFilter<"ProcedureAct"> | string
     createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
     updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    clientInviteToken?: StringNullableFilter<"ProcedureAct"> | string | null
+    clientInviteExpiresAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientInviteLastAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientContributeClosedAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
     matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -80971,6 +81031,10 @@ export namespace Prisma {
     updatedByUserId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    clientInviteToken?: SortOrderInput | SortOrder
+    clientInviteExpiresAt?: SortOrderInput | SortOrder
+    clientInviteLastAt?: SortOrderInput | SortOrder
+    clientContributeClosedAt?: SortOrderInput | SortOrder
     matter?: MatterOrderByWithRelationInput
     clientRecord?: ClientRecordOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
@@ -80980,6 +81044,7 @@ export namespace Prisma {
 
   export type ProcedureActWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    clientInviteToken?: string
     AND?: ProcedureActWhereInput | ProcedureActWhereInput[]
     OR?: ProcedureActWhereInput[]
     NOT?: ProcedureActWhereInput | ProcedureActWhereInput[]
@@ -80999,12 +81064,15 @@ export namespace Prisma {
     updatedByUserId?: StringFilter<"ProcedureAct"> | string
     createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
     updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    clientInviteExpiresAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientInviteLastAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientContributeClosedAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
     matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     revisions?: ProcedureActRevisionListRelationFilter
-  }, "id">
+  }, "id" | "clientInviteToken">
 
   export type ProcedureActOrderByWithAggregationInput = {
     id?: SortOrder
@@ -81024,6 +81092,10 @@ export namespace Prisma {
     updatedByUserId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    clientInviteToken?: SortOrderInput | SortOrder
+    clientInviteExpiresAt?: SortOrderInput | SortOrder
+    clientInviteLastAt?: SortOrderInput | SortOrder
+    clientContributeClosedAt?: SortOrderInput | SortOrder
     _count?: ProcedureActCountOrderByAggregateInput
     _avg?: ProcedureActAvgOrderByAggregateInput
     _max?: ProcedureActMaxOrderByAggregateInput
@@ -81052,6 +81124,10 @@ export namespace Prisma {
     updatedByUserId?: StringWithAggregatesFilter<"ProcedureAct"> | string
     createdAt?: DateTimeWithAggregatesFilter<"ProcedureAct"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ProcedureAct"> | Date | string
+    clientInviteToken?: StringNullableWithAggregatesFilter<"ProcedureAct"> | string | null
+    clientInviteExpiresAt?: DateTimeNullableWithAggregatesFilter<"ProcedureAct"> | Date | string | null
+    clientInviteLastAt?: DateTimeNullableWithAggregatesFilter<"ProcedureAct"> | Date | string | null
+    clientContributeClosedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureAct"> | Date | string | null
   }
 
   export type ProcedureActRevisionWhereInput = {
@@ -86426,6 +86502,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     matter?: MatterCreateNestedOneWithoutProcedureActsInput
     clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
     createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
@@ -86451,6 +86531,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
   }
 
@@ -86468,6 +86552,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     matter?: MatterUpdateOneWithoutProcedureActsNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
@@ -86493,6 +86581,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
   }
 
@@ -86514,6 +86606,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type ProcedureActUpdateManyMutationInput = {
@@ -86530,6 +86626,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProcedureActUncheckedUpdateManyInput = {
@@ -86550,6 +86650,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProcedureActRevisionCreateInput = {
@@ -92270,6 +92374,10 @@ export namespace Prisma {
     updatedByUserId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    clientInviteToken?: SortOrder
+    clientInviteExpiresAt?: SortOrder
+    clientInviteLastAt?: SortOrder
+    clientContributeClosedAt?: SortOrder
   }
 
   export type ProcedureActAvgOrderByAggregateInput = {
@@ -92292,6 +92400,10 @@ export namespace Prisma {
     updatedByUserId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    clientInviteToken?: SortOrder
+    clientInviteExpiresAt?: SortOrder
+    clientInviteLastAt?: SortOrder
+    clientContributeClosedAt?: SortOrder
   }
 
   export type ProcedureActMinOrderByAggregateInput = {
@@ -92310,6 +92422,10 @@ export namespace Prisma {
     updatedByUserId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    clientInviteToken?: SortOrder
+    clientInviteExpiresAt?: SortOrder
+    clientInviteLastAt?: SortOrder
+    clientContributeClosedAt?: SortOrder
   }
 
   export type ProcedureActSumOrderByAggregateInput = {
@@ -106116,6 +106232,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     matter?: MatterCreateNestedOneWithoutProcedureActsInput
     clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
     updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
@@ -106139,6 +106259,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
   }
 
@@ -106166,6 +106290,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     matter?: MatterCreateNestedOneWithoutProcedureActsInput
     clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
     createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
@@ -106189,6 +106317,10 @@ export namespace Prisma {
     createdByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
   }
 
@@ -107717,6 +107849,10 @@ export namespace Prisma {
     updatedByUserId?: StringFilter<"ProcedureAct"> | string
     createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
     updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    clientInviteToken?: StringNullableFilter<"ProcedureAct"> | string | null
+    clientInviteExpiresAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientInviteLastAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    clientContributeClosedAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
   }
 
   export type ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput = {
@@ -109746,6 +109882,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     matter?: MatterCreateNestedOneWithoutProcedureActsInput
     createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
     updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
@@ -109769,6 +109909,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
   }
 
@@ -111333,6 +111477,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
     createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
     updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
@@ -111356,6 +111504,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
   }
 
@@ -113023,6 +113175,10 @@ export namespace Prisma {
     matterExportId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
     matter?: MatterCreateNestedOneWithoutProcedureActsInput
     clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
     createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
@@ -113047,6 +113203,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type ProcedureActCreateOrConnectWithoutRevisionsInput = {
@@ -113226,6 +113386,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     matter?: MatterUpdateOneWithoutProcedureActsNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
@@ -113250,6 +113414,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUpsertWithoutProcedureActRevisionsInput = {
@@ -138511,6 +138679,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type ProcedureActCreateManyUpdatedByInput = {
@@ -138530,6 +138702,10 @@ export namespace Prisma {
     createdByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type ProcedureActRevisionCreateManyCreatedByInput = {
@@ -141003,6 +141179,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     matter?: MatterUpdateOneWithoutProcedureActsNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
     updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
@@ -141026,6 +141206,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
   }
 
@@ -141046,6 +141230,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProcedureActUpdateWithoutUpdatedByInput = {
@@ -141062,6 +141250,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     matter?: MatterUpdateOneWithoutProcedureActsNestedInput
     clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
@@ -141085,6 +141277,10 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
   }
 
@@ -141105,6 +141301,10 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProcedureActRevisionUpdateWithoutCreatedByInput = {
@@ -141349,6 +141549,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type LedgerNodeProfileCreateManyLinkedClientRecordInput = {
@@ -141813,6 +142017,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     matter?: MatterUpdateOneWithoutProcedureActsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
     updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
@@ -141836,6 +142044,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
   }
 
@@ -141856,6 +142068,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type LedgerNodeProfileUpdateWithoutLinkedClientRecordInput = {
@@ -142172,6 +142388,10 @@ export namespace Prisma {
     updatedByUserId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    clientInviteToken?: string | null
+    clientInviteExpiresAt?: Date | string | null
+    clientInviteLastAt?: Date | string | null
+    clientContributeClosedAt?: Date | string | null
   }
 
   export type LedgerNodeProfileCreateManyLinkedMatterInput = {
@@ -143017,6 +143237,10 @@ export namespace Prisma {
     matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
     updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
@@ -143040,6 +143264,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
   }
 
@@ -143060,6 +143288,10 @@ export namespace Prisma {
     updatedByUserId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    clientInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientInviteLastAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientContributeClosedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type LedgerNodeProfileUpdateWithoutLinkedMatterInput = {
