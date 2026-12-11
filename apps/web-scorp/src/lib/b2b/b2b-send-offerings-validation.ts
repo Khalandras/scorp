@@ -29,8 +29,7 @@ export function validateOfferingsForSend(
       continue;
     }
     const key = line.offeringId ?? line.id;
-    const row = offeringsById.get(key);
-    if (!row || row.approvalStatus !== "APPROVED") {
+    if (!offeringsById.get(key)) {
       badLabels.push(line.label);
     }
   }

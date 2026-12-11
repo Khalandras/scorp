@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { facadePortalB2b } from "@/content/facade";
 import type { OrgServiceOfferingApprovalStatus } from "@khalandras/db-scorp";
@@ -92,6 +93,14 @@ export function OrgB2bServiceCatalogPanel({ organizationId }: { organizationId: 
                 {o.unitPrice} USD · {STATUS_LABEL[o.approvalStatus]}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
+                {o.approvalStatus === "APPROVED" ? (
+                  <Link
+                    href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(organizationId)}`}
+                    className="scorp-btn-secondary text-xs"
+                  >
+                    {facadePortalB2b.offeringApprovedUseInContract}
+                  </Link>
+                ) : null}
                 {(o.approvalStatus === "DRAFT" || o.approvalStatus === "REJECTED") && (
                   <button
                     type="button"

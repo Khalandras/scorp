@@ -14,28 +14,38 @@ export function ClientPartyPicker({
   label = "Structure cliente",
   pickedLabel,
   searchPlaceholder = "Rechercher une structure…",
+  scope = "accessible",
+  initialPicked,
 }: {
   value: string;
   onChange: (orgId: string, org?: ClientPartyOrg) => void;
   allowCreate?: boolean;
-  onQuickCreateOrg?: () => void;
+  onQuickCreateOrg?: (nameSeed?: string) => void;
   label?: string;
   pickedLabel?: string;
   searchPlaceholder?: string;
+  scope?: "accessible" | "registry";
+  initialPicked?: ClientPartyOrg | null;
 }) {
   const pickedTitle = pickedLabel ?? label;
   const [query, setQuery] = useState("");
-  const [picked, setPicked] = useState<ClientPartyOrg | null>(null);
+  const [picked, setPicked] = useState<ClientPartyOrg | null>(initialPicked ?? null);
 
   useEffect(() => {
-    if (!value) setPicked(null);
-  }, [value]);
+    if (!value) {
+      setPicked(null);
+      return;
+    }
+    if (initialPicked && initialPicked.id === value) {
+      setPicked(initialPicked);
+    }
+  }, [value, initialPicked]);
 
   const { items, loading } = usePortalSuggest({
     endpoint: "/api/portal/employer-orgs/suggest",
     query: query,
     enabled: !value,
-    scope: "accessible",
+    scope,
   });
 
   const suggestRows: PortalSearchSuggestRow[] = items.map((o) => ({
@@ -44,7 +54,9 @@ export function ClientPartyPicker({
     secondary: o.legalName,
   }));
 
-  if (value && picked) {
+  const showPicked = value && picked;
+
+  if (showPicked) {
     return (
       <div className="space-y-2">
         <p className="text-xs text-[var(--scorp-muted)]">{pickedTitle}</p>
@@ -90,8 +102,14 @@ export function ClientPartyPicker({
         }}
       />
       {allowCreate && onQuickCreateOrg ? (
-        <button type="button" className="text-xs text-[var(--scorp-gold)] underline" onClick={onQuickCreateOrg}>
-          Créer une structure
+        <button
+          type="button"
+          className="text-xs text-[var(--scorp-gold)] underline"
+          onClick={() => onQuickCreateOrg(query.trim() || undefined)}
+        >
+          {!loading && query.trim().length >= 2 && suggestRows.length === 0
+            ? `Créer « ${query.trim()} »`
+            : "Créer une structure"}
         </button>
       ) : null}
     </div>

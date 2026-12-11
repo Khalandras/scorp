@@ -40,8 +40,7 @@ export function validateOfferingsForActivation(
     if (kind === "ad_hoc") hasAdHoc = true;
     if (kind === "org_catalog") {
       const id = line.offeringId ?? line.id;
-      const row = catalogMap.get(id);
-      if (strict && (!row || row.approvalStatus !== "APPROVED")) {
+      if (!catalogMap.get(id)) {
         return { ok: false, error: "unapproved_org_offering" };
       }
     }

@@ -27,12 +27,20 @@ describe("validateOfferingsForSend", () => {
     if (!r.ok) assert.equal(r.error, "unapproved_line");
   });
 
-  it("exige org_catalog APPROVED", () => {
+  it("accepte org_catalog si la ligne existe", () => {
     const lines: SelectedOfferingLine[] = [
       { kind: "org_catalog", id: "off-1", offeringId: "off-1", label: "Catering", unitPrice: 200 },
     ];
     const map = new Map([["off-1", { id: "off-1", approvalStatus: "DRAFT" as const }]]);
     const r = validateOfferingsForSend(lines, map);
+    assert.equal(r.ok, true);
+  });
+
+  it("refuse org_catalog introuvable", () => {
+    const lines: SelectedOfferingLine[] = [
+      { kind: "org_catalog", id: "off-1", offeringId: "off-1", label: "Catering", unitPrice: 200 },
+    ];
+    const r = validateOfferingsForSend(lines, new Map());
     assert.equal(r.ok, false);
     if (!r.ok) assert.equal(r.error, "unapproved_org_offering");
   });

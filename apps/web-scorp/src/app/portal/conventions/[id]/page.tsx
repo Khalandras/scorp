@@ -4,6 +4,7 @@ import { InviteWelcomeBanner } from "@/components/portal/InviteWelcomeBanner";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { B2bAgreementFormBuilder } from "@/components/portal/b2b/B2bAgreementFormBuilder";
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
+import { isContractsStaff } from "@/lib/contracts/access";
 import { canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
 import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { safeListSectorsForB2b } from "@/lib/b2b/safe-list-sectors-for-b2b";
@@ -13,9 +14,16 @@ import { scorpDb } from "@khalandras/db-scorp";
 import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
 
-export default async function ConventionDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ConventionDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ reselectB?: string }>;
+}) {
   const { user } = await requireContractsPortalUser();
   const { id } = await params;
+  const { reselectB } = await searchParams;
 
   const row = await scorpDb.interOrgAgreement.findUnique({
     where: { id },
@@ -97,6 +105,8 @@ export default async function ConventionDetailPage({ params }: { params: Promise
           authorDefaultSectorId={row.authorOrg.defaultSectorId}
           sectors={sectors}
           initial={initial}
+          reselectPartyB={reselectB === "1"}
+          showStaffPreview={isContractsStaff(user)}
         />
       </div>
     </PortalPageFrame>

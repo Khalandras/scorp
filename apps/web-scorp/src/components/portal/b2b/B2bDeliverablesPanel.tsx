@@ -12,9 +12,15 @@ type Props = {
   agreementId: string;
   status: string;
   sheetPageCount?: number | null;
+  showHtmlPreview?: boolean;
 };
 
-export function B2bDeliverablesPanel({ agreementId, status, sheetPageCount }: Props) {
+export function B2bDeliverablesPanel({
+  agreementId,
+  status,
+  sheetPageCount,
+  showHtmlPreview = false,
+}: Props) {
   const [count, setCount] = useState(sheetPageCount ?? 0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -62,14 +68,16 @@ export function B2bDeliverablesPanel({ agreementId, status, sheetPageCount }: Pr
         </div>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        <a
-          href={`/api/portal/b2b/agreements/${agreementId}/preview`}
-          className="scorp-btn-secondary text-sm"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Aperçu HTML
-        </a>
+        {showHtmlPreview ? (
+          <a
+            href={`/api/portal/b2b/agreements/${agreementId}/preview`}
+            className="scorp-btn-secondary text-sm"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Aperçu HTML
+          </a>
+        ) : null}
         <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void regen()}>
           {busy ? "Génération…" : facadePortalB2b.regenerateJpegButton}
         </button>

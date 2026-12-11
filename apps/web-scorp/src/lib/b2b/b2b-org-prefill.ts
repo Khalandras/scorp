@@ -25,7 +25,8 @@ export function applyOrgsToB2bParams(
     partyARepresentativeName: partyA.representativeName,
     partyARepresentativeTitle: titleA,
     partyBLegalName: partyB.legalName,
-    partyBRepresentativeName: partyB.representativeName,
+    partyBRepresentativeName:
+      String(params.partyBRepresentativeName ?? "").trim() || partyB.representativeName,
     partyBRepresentativeTitle: titleB,
     sectorLabel: sector?.labelFr ?? sectorId,
     billingFrequencyLabel: String(params.billingFrequencyLabel ?? "hebdomadaire"),

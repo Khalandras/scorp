@@ -21,3 +21,12 @@ Types dans `selectedOfferingsJson` : `money`, `in_kind_quota`, `discount`, `cust
 ## Livrables
 
 Post `ACTIVE`, `POST /api/portal/b2b/agreements/:id/regenerate-deliverables` génère JPEG/PDF stockés sous `b2b/{id}/`.
+
+## Self-service patron (2026)
+
+- Partie B : recherche registre (`scope=registry` sur suggest) ou création express `POST /api/portal/b2b/counterparty-orgs` sans rattacher le patron comme CEO de B.
+- Défaut wizard : `CO_PRESENT_ATTEST` + `cabinetVisaPolicy` `NONE` ; certification S·CORP. optionnelle (`OPTIONAL_AFTER`).
+- Catalogue structure : lignes utilisables sans visa `APPROVED` ; clause S·CORP. injectée dans `customArticlesJson`.
+- Activation rapide : `POST .../activate-attest` après enregistrement (patron A, sans compte B).
+- Contrat `ACTIVE` : `PATCH` contenu autorisé pour dirigeant A, audit `b2b_agreement_amended`, regen JPEG automatique.
+- Duplication : `POST .../agreements/:id/duplicate` (contenu copié, partie B à rechoisir, `?reselectB=1`).

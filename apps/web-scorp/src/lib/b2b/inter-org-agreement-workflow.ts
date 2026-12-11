@@ -28,6 +28,8 @@ import {
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
 import { hashPortalInviteToken, newPortalInviteToken, portalInviteExpiry } from "@/lib/portal-invite";
 import { validateOfferingsForSend } from "@/lib/b2b/b2b-send-offerings-validation";
+import { ensureScorpArbitrationArticle } from "@/lib/b2b/b2b-scorp-arbitration-clause";
+import { isContractsStaff } from "@/lib/contracts/access";
 
 const orgSelect = {
   id: true,
@@ -149,7 +151,7 @@ export async function createInterOrgDraft(user: User, input: CreateDraftInput) {
 
   const template = getB2bTemplate(templateId);
   const selected = input.selectedOfferings ?? [];
-  const articles = input.customArticles ?? [];
+  const articles = ensureScorpArbitrationArticle(input.customArticles ?? []);
   if (!input.activationMode) throw new Error("activation_mode_required");
   const activationMode = input.activationMode;
   const cabinetVisaPolicy =
@@ -190,40 +192,66 @@ export async function createInterOrgDraft(user: User, input: CreateDraftInput) {
   });
 }
 
-export async function updateInterOrgDraft(
+export type UpdateInterOrgAgreementPatch = {
+  payerOrgId?: string;
+  sectorId?: string;
+  params?: Record<string, unknown>;
+  selectedOfferings?: SelectedOfferingLine[];
+  customArticles?: B2bCustomArticle[];
+  title?: string;
+  activationMode?: "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
+  cabinetVisaPolicy?: "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
+  matterId?: string | null;
+  counterpartyOrgId?: string;
+};
+
+export async function updateInterOrgAgreement(
   user: User,
   agreementId: string,
-  patch: {
-    payerOrgId?: string;
-    sectorId?: string;
-    params?: Record<string, unknown>;
-    selectedOfferings?: SelectedOfferingLine[];
-    customArticles?: B2bCustomArticle[];
-    title?: string;
-    activationMode?: "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
-    cabinetVisaPolicy?: "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
-    matterId?: string | null;
-  },
+  patch: UpdateInterOrgAgreementPatch,
 ) {
   const row = await scorpDb.interOrgAgreement.findUnique({ where: { id: agreementId } });
-  if (!row || row.status !== InterOrgAgreementStatus.DRAFT) throw new Error("not_editable");
+  if (!row) throw new Error("not_found");
+  const isDraft = row.status === InterOrgAgreementStatus.DRAFT;
+  const isActive = row.status === InterOrgAgreementStatus.ACTIVE;
+  if (!isDraft && !isActive) throw new Error("not_editable");
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  const counterparty = await scorpDb.employerOrganization.findUnique({
-    where: { id: row.counterpartyOrgId },
+  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+
+  let counterpartyOrgId = row.counterpartyOrgId;
+  if (patch.counterpartyOrgId && patch.counterpartyOrgId !== row.counterpartyOrgId) {
+    if (!isDraft) throw new Error("counterparty_locked");
+    counterpartyOrgId = patch.counterpartyOrgId;
+  }
+
+  const counterparty = await scorpDb.employerOrganization.findFirst({
+    where: { id: counterpartyOrgId, status: "ACTIVE" },
     select: orgSelect,
   });
-  if (!author || !counterparty) throw new Error("org_not_found");
-  if (!canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!counterparty) throw new Error("org_not_found");
 
   const payerOrgId = patch.payerOrgId ?? row.payerOrgId;
-  assertPayer(row.authorOrgId, row.counterpartyOrgId, payerOrgId);
+  assertPayer(row.authorOrgId, counterpartyOrgId, payerOrgId);
   const sectorId = patch.sectorId ?? row.sectorId;
   const selected =
     patch.selectedOfferings ?? (row.selectedOfferingsJson as SelectedOfferingLine[] | null) ?? [];
-  const articles = patch.customArticles ?? parseArticles(row.customArticlesJson);
-  const activationMode = patch.activationMode ?? row.activationMode;
-  const cabinetVisaPolicy = patch.cabinetVisaPolicy ?? row.cabinetVisaPolicy;
+  const articles = ensureScorpArbitrationArticle(
+    patch.customArticles ?? parseArticles(row.customArticlesJson),
+  );
+
+  let activationMode = row.activationMode;
+  let cabinetVisaPolicy = row.cabinetVisaPolicy;
+  if (isDraft) {
+    activationMode = patch.activationMode ?? row.activationMode;
+    cabinetVisaPolicy = patch.cabinetVisaPolicy ?? row.cabinetVisaPolicy;
+  } else if ((patch.activationMode || patch.cabinetVisaPolicy) && !isContractsStaff(user)) {
+    throw new Error("not_editable");
+  } else if (isContractsStaff(user)) {
+    if (patch.activationMode) activationMode = patch.activationMode;
+    if (patch.cabinetVisaPolicy) cabinetVisaPolicy = patch.cabinetVisaPolicy;
+  }
+
   const baseParams = { ...(row.paramsJson as Record<string, unknown>), ...(patch.params ?? {}) };
   const params = enrichParams(sectorId, author, counterparty, selected, articles, baseParams, {
     activationMode,
@@ -239,19 +267,67 @@ export async function updateInterOrgDraft(
     if (!matter) throw new Error("matter_not_found");
   }
 
-  return scorpDb.interOrgAgreement.update({
+  const updated = await scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
     data: {
       payerOrgId,
       sectorId,
-      activationMode,
-      cabinetVisaPolicy,
+      counterpartyOrgId,
+      ...(isDraft ? { activationMode, cabinetVisaPolicy } : {}),
       ...(matterId !== undefined ? { matterId } : {}),
       paramsJson: params as Prisma.InputJsonValue,
       selectedOfferingsJson: selected as Prisma.InputJsonValue,
       customArticlesJson: articles as unknown as Prisma.InputJsonValue,
       title: patch.title?.trim() || row.title,
       updatedByUserId: user.id,
+    },
+  });
+
+  if (isActive) {
+    await moderationLogB2b(user.id, agreementId, "b2b_agreement_amended");
+  }
+
+  return updated;
+}
+
+/** @deprecated alias */
+export async function updateInterOrgDraft(
+  user: User,
+  agreementId: string,
+  patch: UpdateInterOrgAgreementPatch,
+) {
+  return updateInterOrgAgreement(user, agreementId, patch);
+}
+
+export async function duplicateInterOrgAgreement(user: User, sourceId: string) {
+  const source = await scorpDb.interOrgAgreement.findUnique({ where: { id: sourceId } });
+  if (!source) throw new Error("not_found");
+
+  const author = await scorpDb.employerOrganization.findUnique({
+    where: { id: source.authorOrgId },
+    select: orgSelect,
+  });
+  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+
+  const articles = ensureScorpArbitrationArticle(parseArticles(source.customArticlesJson));
+  const title = `Copie · ${source.title}`.slice(0, 200);
+
+  return scorpDb.interOrgAgreement.create({
+    data: {
+      reference: newB2bReference(),
+      templateId: source.templateId,
+      title,
+      authorOrgId: source.authorOrgId,
+      counterpartyOrgId: source.authorOrgId,
+      payerOrgId: source.payerOrgId,
+      sectorId: source.sectorId,
+      status: InterOrgAgreementStatus.DRAFT,
+      activationMode: source.activationMode,
+      cabinetVisaPolicy: source.cabinetVisaPolicy,
+      paramsJson: source.paramsJson as Prisma.InputJsonValue,
+      selectedOfferingsJson: source.selectedOfferingsJson as Prisma.InputJsonValue,
+      customArticlesJson: articles as unknown as Prisma.InputJsonValue,
+      createdByUserId: user.id,
     },
   });
 }

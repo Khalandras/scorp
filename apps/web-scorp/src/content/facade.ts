@@ -408,7 +408,10 @@ export const facadePortalB2b = {
   newButton: "Nouveau contrat entre structures",
   detailKicker: "Contrat entre structures",
   backToList: "Liste des contrats",
-  emptyList: "Aucun contrat entre structures pour le moment.",
+  emptyList:
+    "Aucun contrat entre structures pour le moment. Une offre catalogue approuvée par le cabinet ne crée pas encore de contrat : il faut lancer « Nouveau contrat entre structures » et terminer le formulaire.",
+  emptyListApprovedCatalogHint:
+    "Vous avez des offres catalogue validées : elles sont prêtes à être choisies dans un nouveau contrat, pas visibles ici tant que le brouillon n'est pas enregistré.",
   newPageTitle: "Nouveau contrat entre structures",
   linkToAtelier:
     "Besoin d'un mandat avec le cabinet ? Ouvrir l'atelier mandats cabinet",
@@ -481,7 +484,7 @@ export const facadePortalB2b = {
   sectorOfferingsTitle: "Prestations types du domaine",
   sectorOfferingsLead: "Modèles validés par le cabinet pour ce domaine.",
   orgCatalogTitle: "Catalogue de votre structure",
-  orgCatalogLead: "Uniquement les offres approuvées par le cabinet peuvent figurer sur un envoi.",
+  orgCatalogLead: "Vos offres catalogue et lignes ponctuelles, utilisables sans visa préalable.",
   orgCatalogManageLink: "Gérer le catalogue",
   adHocWarning:
     "Ligne ponctuelle : bloquée à l'envoi. Enregistrez-la comme offre du catalogue puis soumettez-la au cabinet.",
@@ -500,7 +503,8 @@ export const facadePortalB2b = {
   offeringSubmitCabinet: "Soumettre au cabinet",
   catalogPageTitle: "Offres commerciales",
   catalogPageLead:
-    "Libellés réutilisables pour vos contrats entre structures. Seules les offres approuvées peuvent figurer sur un envoi.",
+    "Libellés réutilisables dans un contrat entre structures. L'approbation cabinet valide le libellé, pas la création du contrat lui-même.",
+  offeringApprovedUseInContract: "Utiliser dans un nouveau contrat",
   adminOfferingsTab: "Offres à valider",
   listHowItWorksTitle: "Comment ça marche",
   listHowItWorksLead: "Trois façons courantes de conclure un contrat entre employeurs.",
@@ -515,6 +519,25 @@ export const facadePortalB2b = {
     "Le cabinet contrôle la cohérence juridique avant ou après activation, sans être partie au contrat.",
   invitePendingHint:
     "La partie B doit accepter dans le portail. Partagez le lien dirigeant si besoin.",
+  counterpartyQuickCreateTitle: "Créer la structure partenaire",
+  counterpartyQuickCreateLead:
+    "Fiche minimale pour figurer comme partie B sur le contrat. Le dirigeant pourra rejoindre le portail plus tard.",
+  counterpartyCompanyLabel: "Nom de l'entreprise",
+  counterpartyRepLabel: "Nom du dirigeant RP",
+  counterpartySectorLabel: "Secteur",
+  counterpartyQuickCreateSubmit: "Créer et sélectionner",
+  counterpartyCreateFailed: "Création refusée. Vérifiez les champs.",
+  partyBRepresentativeLabel: "Représentant signataire partie B",
+  requestScorpCertCheckbox: "Demander une certification / relecture juridique S·CORP. (après activation)",
+  concludeActivateButton: "Conclure et activer le contrat (En présence des parties)",
+  concludeActivateDone: "Contrat actif. Les visuels JPEG sont en cours de génération.",
+  duplicateButton: "Dupliquer ce contrat",
+  quickStartApplied: "Modèle appliqué. Vérifiez la partie B puis le contenu.",
+  activeAmendEnable: "Modifier ce contrat actif",
+  activeAmendEnableFirst: "Activez le mode modification avant d'enregistrer.",
+  activeAmendBanner: "Les modifications régénèrent automatiquement le JPEG officiel.",
+  activeAmendSave: "Enregistrer les modifications",
+  activeAmendSaved: "Modifications enregistrées et visuel mis à jour.",
 } as const;
 
 export const facadePortalCommisBordereau = {

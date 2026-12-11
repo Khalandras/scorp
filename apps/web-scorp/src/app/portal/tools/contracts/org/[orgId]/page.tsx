@@ -64,7 +64,7 @@ export default async function OrgContractDossierPage({
   const canFinalizeContracts =
     staff || (membership && hasOrgGrant(membership.grants, "contracts:finalize_org"));
 
-  const [contracts, engagements, b2bAgreements, matterWhere] = await Promise.all([
+  const [contracts, engagements, b2bAgreements, approvedOfferingCount, matterWhere] = await Promise.all([
     scorpDb.employmentContract.findMany({
       where: { employerOrganizationId: orgId },
       orderBy: { updatedAt: "desc" },
@@ -98,6 +98,9 @@ export default async function OrgContractDossierPage({
         authorOrg: { select: { displayName: true } },
         counterpartyOrg: { select: { displayName: true } },
       },
+    }),
+    scorpDb.orgServiceOffering.count({
+      where: { employerOrganizationId: orgId, approvalStatus: "APPROVED" },
     }),
     buildMatterListWhere(user, { orgDossier: orgId }, ctx),
   ]);
@@ -209,7 +212,12 @@ export default async function OrgContractDossierPage({
   );
 
   const partenairesPanel = (
-    <OrgB2bPartnersPanel orgId={orgId} orgDisplayName={org.displayName} agreements={b2bAgreements} />
+    <OrgB2bPartnersPanel
+      orgId={orgId}
+      orgDisplayName={org.displayName}
+      agreements={b2bAgreements}
+      approvedOfferingCount={approvedOfferingCount}
+    />
   );
 
   const affairesPanel = (

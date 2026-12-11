@@ -18,10 +18,12 @@ export function OrgB2bPartnersPanel({
   orgId,
   orgDisplayName,
   agreements,
+  approvedOfferingCount = 0,
 }: {
   orgId: string;
   orgDisplayName: string;
   agreements: OrgB2bAgreementRow[];
+  approvedOfferingCount?: number;
 }) {
   return (
     <div className="portal-card space-y-4 p-6">
@@ -42,7 +44,12 @@ export function OrgB2bPartnersPanel({
         </Link>
       </div>
       {agreements.length === 0 ? (
-        <p className="text-sm text-[var(--scorp-muted)]">{facadePortalB2b.emptyList}</p>
+        <div className="space-y-2 text-sm text-[var(--scorp-muted)]">
+          <p>{facadePortalB2b.emptyList}</p>
+          {approvedOfferingCount > 0 ? (
+            <p className="text-xs text-[var(--scorp-gold)]/90">{facadePortalB2b.emptyListApprovedCatalogHint}</p>
+          ) : null}
+        </div>
       ) : (
         <ul className="divide-y divide-[var(--scorp-border)] text-sm">
           {agreements.map((a) => {

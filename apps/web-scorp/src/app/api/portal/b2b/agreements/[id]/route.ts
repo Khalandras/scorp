@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
 import { canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
-import { updateInterOrgDraft } from "@/lib/b2b/inter-org-agreement-workflow";
+import { updateInterOrgAgreement } from "@/lib/b2b/inter-org-agreement-workflow";
+import { regenerateB2bDeliverables } from "@/lib/b2b/regenerate-b2b-deliverables";
 import { scorpDb } from "@khalandras/db-scorp";
 import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
 
@@ -75,6 +76,7 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
     activationMode?: "ASYNC" | "CO_PRESENT_ATTEST" | "CO_PRESENT_DUAL";
     cabinetVisaPolicy?: "NONE" | "OPTIONAL_AFTER" | "REQUIRED_BEFORE_ACTIVE";
     matterId?: string | null;
+    counterpartyOrgId?: string;
   };
   try {
     body = await request.json();
@@ -83,7 +85,10 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   }
 
   try {
-    const row = await updateInterOrgDraft(user, id, body);
+    const row = await updateInterOrgAgreement(user, id, body);
+    if (row.status === "ACTIVE") {
+      await regenerateB2bDeliverables(row).catch(() => undefined);
+    }
     return NextResponse.json({ agreement: row });
   } catch (e) {
     const code = e instanceof Error ? e.message : "error";
