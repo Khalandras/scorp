@@ -62,4 +62,26 @@ describe("org-access", () => {
     assert.equal(canCreateContractOnOrg(copatron, org), false);
     assert.equal(canCreateContractOnOrg(copatron, org, ctx), true);
   });
+
+  it("canCreateContractOnOrg pour co-patron via rôle leadership même sans grant explicite", () => {
+    const org = {
+      id: "org-co",
+      ownerUserId: "patron1",
+      createdByUserId: "patron1",
+      status: "ACTIVE" as const,
+    };
+    const copatron = { id: "co1", siteRole: "CLIENT" as const };
+    const ctx = {
+      clientKind: "MIXED" as const,
+      memberships: [
+        {
+          organizationId: "org-co",
+          orgRole: "CO_OWNER" as const,
+          status: "ACTIVE" as const,
+          grants: {},
+        },
+      ],
+    };
+    assert.equal(canCreateContractOnOrg(copatron, org, ctx), true);
+  });
 });

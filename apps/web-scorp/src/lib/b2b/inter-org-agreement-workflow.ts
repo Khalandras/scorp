@@ -78,6 +78,15 @@ async function loadCatalogMap(lines: SelectedOfferingLine[]) {
   return new Map(offerings.map((o) => [o.id, o]));
 }
 
+async function assertAuthorCanEditB2b(
+  user: User,
+  author: Prisma.EmployerOrganizationGetPayload<{ select: typeof orgSelect }> | null,
+) {
+  if (!author) throw new Error("forbidden");
+  const ctx = await loadClientOrgContext(user.id);
+  if (!canEditInterOrgDraft(user, author, ctx)) throw new Error("forbidden");
+}
+
 function assertPayer(authorOrgId: string, counterpartyOrgId: string, payerOrgId: string) {
   if (payerOrgId !== authorOrgId && payerOrgId !== counterpartyOrgId) {
     throw new Error("payer_invalid");
@@ -147,7 +156,7 @@ export async function createInterOrgDraft(user: User, input: CreateDraftInput) {
     }),
   ]);
   if (!author || !counterparty) throw new Error("org_not_found");
-  if (!canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const template = getB2bTemplate(templateId);
   const selected = input.selectedOfferings ?? [];
@@ -217,7 +226,8 @@ export async function updateInterOrgAgreement(
   if (!isDraft && !isActive) throw new Error("not_editable");
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   let counterpartyOrgId = row.counterpartyOrgId;
   if (patch.counterpartyOrgId && patch.counterpartyOrgId !== row.counterpartyOrgId) {
@@ -307,7 +317,8 @@ export async function duplicateInterOrgAgreement(user: User, sourceId: string) {
     where: { id: source.authorOrgId },
     select: orgSelect,
   });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const articles = ensureScorpArbitrationArticle(parseArticles(source.customArticlesJson));
   const title = `Copie · ${source.title}`.slice(0, 200);
@@ -337,7 +348,8 @@ export async function sendToCounterparty(user: User, agreementId: string) {
   if (!row || row.status !== InterOrgAgreementStatus.DRAFT) throw new Error("invalid_status");
   if (row.activationMode !== "ASYNC") throw new Error("async_only");
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const lines = (row.selectedOfferingsJson as SelectedOfferingLine[] | null) ?? [];
   const articles = parseArticles(row.customArticlesJson);
@@ -485,7 +497,8 @@ export async function activateCoPresentAttest(
   if (row.activationMode !== "CO_PRESENT_ATTEST") throw new Error("wrong_mode");
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const lines = (row.selectedOfferingsJson as SelectedOfferingLine[] | null) ?? [];
   const articles = parseArticles(row.customArticlesJson);
@@ -543,7 +556,8 @@ export async function activateCoPresentDualStart(
   if (row.activationMode !== "CO_PRESENT_DUAL") throw new Error("wrong_mode");
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const lines = (row.selectedOfferingsJson as SelectedOfferingLine[] | null) ?? [];
   const articles = parseArticles(row.customArticlesJson);
@@ -718,7 +732,8 @@ export async function cancelDraft(user: User, agreementId: string) {
   const row = await scorpDb.interOrgAgreement.findUnique({ where: { id: agreementId } });
   if (!row || row.status !== InterOrgAgreementStatus.DRAFT) throw new Error("invalid_status");
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   return scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
@@ -745,7 +760,8 @@ export async function createB2bSignerInvite(
   }
 
   const author = await scorpDb.employerOrganization.findUnique({ where: { id: row.authorOrgId }, select: orgSelect });
-  if (!author || !canEditInterOrgDraft(user, author)) throw new Error("forbidden");
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
 
   const token = newPortalInviteToken();
   const invite = await scorpDb.portalInvite.create({

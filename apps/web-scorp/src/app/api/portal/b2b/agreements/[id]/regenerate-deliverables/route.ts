@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
-import { canEditInterOrgDraft, canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
+import { canEditInterOrgDraftAsync, canViewInterOrgAgreementAsync } from "@/lib/b2b/b2b-access";
 import { isContractsStaff } from "@/lib/contracts/access";
 import { regenerateB2bDeliverables } from "@/lib/b2b/regenerate-b2b-deliverables";
 import { scorpDb } from "@khalandras/db-scorp";
@@ -19,10 +19,10 @@ export async function POST(_request: Request, ctx: { params: Promise<{ id: strin
     },
   });
   if (!row) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (!canViewInterOrgAgreement(user, row, row.authorOrg, row.counterpartyOrg)) {
+  if (!(await canViewInterOrgAgreementAsync(user, row, row.authorOrg, row.counterpartyOrg))) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
-  if (!isContractsStaff(user) && !canEditInterOrgDraft(user, row.authorOrg)) {
+  if (!isContractsStaff(user) && !(await canEditInterOrgDraftAsync(user, row.authorOrg))) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

@@ -1,6 +1,6 @@
 import { canCreateContractOnOrg } from "@/lib/contracts/org-access";
 import { isContractsStaff } from "@/lib/contracts/access";
-import type { ClientOrgContext } from "@/lib/org/client-org-context";
+import { loadClientOrgContext, type ClientOrgContext } from "@/lib/org/client-org-context";
 import { memberHasB2bLeadership } from "@/lib/org/org-leadership";
 import type { EmployerOrganizationStatus, InterOrgAgreement, User } from "@khalandras/db-scorp";
 
@@ -42,7 +42,27 @@ export function canEditInterOrgDraft(
   authorOrg: OrgRef,
   ctx?: ClientOrgContext,
 ): boolean {
-  return canCreateContractOnOrg(user, authorOrg as OrgRef & { status: "ACTIVE" }, ctx);
+  if (canCreateContractOnOrg(user, authorOrg as OrgRef & { status: "ACTIVE" }, ctx)) return true;
+  if (ctx && memberHasB2bLeadership(ctx, authorOrg.id)) return true;
+  return false;
+}
+
+export async function canEditInterOrgDraftAsync(
+  user: Pick<User, "id" | "siteRole">,
+  authorOrg: OrgRef,
+): Promise<boolean> {
+  const ctx = await loadClientOrgContext(user.id);
+  return canEditInterOrgDraft(user, authorOrg, ctx);
+}
+
+export async function canViewInterOrgAgreementAsync(
+  user: Pick<User, "id" | "siteRole">,
+  agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
+  authorOrg: OrgRef,
+  counterpartyOrg: OrgRef,
+): Promise<boolean> {
+  const ctx = await loadClientOrgContext(user.id);
+  return canViewInterOrgAgreement(user, agreement, authorOrg, counterpartyOrg, ctx);
 }
 
 export function canActAsCounterparty(

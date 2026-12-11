@@ -30,3 +30,4 @@ Post `ACTIVE`, `POST /api/portal/b2b/agreements/:id/regenerate-deliverables` gé
 - Activation rapide : `POST .../activate-attest` après enregistrement (patron A, sans compte B).
 - Contrat `ACTIVE` : `PATCH` contenu autorisé pour dirigeant A, audit `b2b_agreement_amended`, regen JPEG automatique.
 - Duplication : `POST .../agreements/:id/duplicate` (contenu copié, partie B à rechoisir, `?reselectB=1`).
+- Co-patron (`CO_OWNER`) : même périmètre B2B que le titulaire sur l’org (liste, création, édition, activation), via membership leadership.

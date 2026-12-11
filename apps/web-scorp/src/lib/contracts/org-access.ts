@@ -49,6 +49,7 @@ export function canCreateContractOnOrg(
   if (ctx && org.id) {
     const m = membershipForOrg(ctx, org.id);
     if (m && hasOrgGrant(m.grants, "contracts:write_org")) return true;
+    if (hasOrgLeadershipForOrg(ctx, org.id)) return true;
   }
   return false;
 }

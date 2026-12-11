@@ -28,6 +28,18 @@ describe("buildB2bAgreementListWhere", () => {
     });
   });
 
+  it("inclut les orgs accessibles via membership co-patron", () => {
+    const where = buildB2bAgreementListWhere(client, { memberOrgIds: ["org-fukaru"] });
+    assert.deepEqual(where, {
+      OR: [
+        { authorOrg: { OR: [{ ownerUserId: client.id }, { createdByUserId: client.id }] } },
+        { counterpartyOrg: { OR: [{ ownerUserId: client.id }, { createdByUserId: client.id }] } },
+        { authorOrgId: { in: ["org-fukaru"] } },
+        { counterpartyOrgId: { in: ["org-fukaru"] } },
+      ],
+    });
+  });
+
   it("staff sans filtre org", () => {
     assert.deepEqual(buildB2bAgreementListWhere(staff), {});
   });

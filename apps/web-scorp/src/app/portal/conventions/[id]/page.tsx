@@ -5,7 +5,7 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { B2bAgreementFormBuilder } from "@/components/portal/b2b/B2bAgreementFormBuilder";
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
 import { isContractsStaff } from "@/lib/contracts/access";
-import { canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
+import { canViewInterOrgAgreementAsync } from "@/lib/b2b/b2b-access";
 import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { safeListSectorsForB2b } from "@/lib/b2b/safe-list-sectors-for-b2b";
 import Link from "next/link";
@@ -53,7 +53,7 @@ export default async function ConventionDetailPage({
     },
   });
   if (!row) notFound();
-  if (!canViewInterOrgAgreement(user, row, row.authorOrg, row.counterpartyOrg)) notFound();
+  if (!(await canViewInterOrgAgreementAsync(user, row, row.authorOrg, row.counterpartyOrg))) notFound();
 
   const paramsResolved = resolveB2bParams(row.templateId, row.paramsJson as Record<string, unknown>);
   const sectors = safeListSectorsForB2b();

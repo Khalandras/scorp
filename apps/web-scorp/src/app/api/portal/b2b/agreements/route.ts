@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { InterOrgAgreementStatus, type Prisma, scorpDb } from "@khalandras/db-scorp";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
 import { createInterOrgDraft } from "@/lib/b2b/inter-org-agreement-workflow";
-import { buildB2bAgreementListWhere } from "@/lib/b2b/b2b-agreement-list-where";
+import { buildB2bAgreementListWhereAsync } from "@/lib/b2b/b2b-agreement-list-where";
 import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
 
 export async function GET(request: Request) {
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const statusParam = url.searchParams.get("status")?.trim() as InterOrgAgreementStatus | undefined;
   const take = Math.min(Math.max(Number(url.searchParams.get("take")) || 100, 1), 200);
 
-  const where: Prisma.InterOrgAgreementWhereInput = buildB2bAgreementListWhere(user, {
+  const where: Prisma.InterOrgAgreementWhereInput = await buildB2bAgreementListWhereAsync(user, {
     organizationId: organizationId || undefined,
     status:
       statusParam && Object.values(InterOrgAgreementStatus).includes(statusParam) ? statusParam : undefined,

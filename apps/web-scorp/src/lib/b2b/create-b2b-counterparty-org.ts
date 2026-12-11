@@ -1,6 +1,6 @@
 import { CompensationPolicy, EmployerLegalForm, scorpDb, type User } from "@khalandras/db-scorp";
 import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
-import { canEditInterOrgDraft } from "@/lib/b2b/b2b-access";
+import { canEditInterOrgDraftAsync } from "@/lib/b2b/b2b-access";
 
 export type CreateB2bCounterpartyOrgInput = {
   displayName: string;
@@ -31,7 +31,7 @@ export async function createB2bCounterpartyOrg(
     },
   });
   if (!author) return { error: "author_not_found" };
-  if (!canEditInterOrgDraft(user, author)) return { error: "forbidden" };
+  if (!(await canEditInterOrgDraftAsync(user, author))) return { error: "forbidden" };
 
   const compensationPolicy = defaultPolicyForSector(sectorId) as CompensationPolicy;
 

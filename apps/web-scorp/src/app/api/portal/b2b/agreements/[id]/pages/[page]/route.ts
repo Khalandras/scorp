@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
-import { canViewInterOrgAgreement } from "@/lib/b2b/b2b-access";
+import { canViewInterOrgAgreementAsync } from "@/lib/b2b/b2b-access";
 import { loadB2bDeliverablePage } from "@/lib/b2b/serve-b2b-deliverable";
 import { scorpDb } from "@khalandras/db-scorp";
 
@@ -19,7 +19,7 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
     },
   });
   if (!row) return new NextResponse("Not found", { status: 404 });
-  if (!canViewInterOrgAgreement(user, row, row.authorOrg, row.counterpartyOrg)) {
+  if (!(await canViewInterOrgAgreementAsync(user, row, row.authorOrg, row.counterpartyOrg))) {
     return new NextResponse("Forbidden", { status: 403 });
   }
 
