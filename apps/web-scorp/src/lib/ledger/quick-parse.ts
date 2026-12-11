@@ -21,8 +21,23 @@ export type QuickParseClause = {
 
 export type QuickParseResult = {
   clauses: QuickParseClause[];
+  entities: ParseEntityDraft[];
   warnings: string[];
 };
+
+function entityKey(e: ParseEntityDraft): string {
+  return `${e.kind}:${e.ref}:${e.id ?? e.draftLabel}`;
+}
+
+export function collectEntitiesFromClauses(clauses: QuickParseClause[]): ParseEntityDraft[] {
+  const map = new Map<string, ParseEntityDraft>();
+  for (const c of clauses) {
+    for (const e of [c.subject, c.object]) {
+      map.set(entityKey(e), e);
+    }
+  }
+  return [...map.values()];
+}
 
 function splitClauses(text: string): string[] {
   return text
@@ -72,7 +87,16 @@ export async function parseQuickParseText(
     const beforeVerb =
       verbIdx > 0 ? clause.slice(0, verbIdx).trim() : clause.split(hit.label)[0]?.trim() ?? clause;
     const subjectLabel = beforeVerb.replace(/\s+$/g, "").trim() || currentSubject?.draftLabel || "Sujet";
-    const objectRaw = plates[0] ?? extractAfterPreposition(clause);
+    let objectRaw = plates[0] ?? extractAfterPreposition(clause);
+    const groupMatch = clause.match(/\b(?:du groupe|de la cellule|de l'organisation)\s+(.+?)(?:\s*$|,)/i);
+    if (groupMatch?.[1] && hit.targetKindHint === "group") {
+      objectRaw = groupMatch[1].trim();
+    }
+    if (hit.label === "avec" && verbIdx >= 0) {
+      const afterAvec = clause.slice(verbIdx + verbMatched.length).trim();
+      const avecTarget = afterAvec.split(/\s+du groupe\s+/i)[0]?.trim();
+      if (avecTarget) objectRaw = avecTarget;
+    }
 
     const subjectMatch = await fuzzyMatchLedgerEntity(subjectLabel, "person");
     const subject: ParseEntityDraft = subjectMatch
@@ -109,5 +133,5 @@ export async function parseQuickParseText(
     });
   }
 
-  return { clauses, warnings };
+  return { clauses, entities: collectEntitiesFromClauses(clauses), warnings };
 }

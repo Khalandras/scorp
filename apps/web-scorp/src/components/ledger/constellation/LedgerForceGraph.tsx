@@ -16,7 +16,8 @@ import { LedgerNodeHologram } from "@/components/ledger/constellation/LedgerNode
 import { useLedgerGraphPalette } from "@/components/ledger/constellation/useLedgerGraphPalette";
 import { useReducedMotion } from "@/components/ledger/constellation/useReducedMotion";
 import { edgePairKey } from "@/lib/ledger/ledger-legacy-cover";
-import type { LedgerGraphLink, LedgerGraphNode } from "@/lib/ledger/ledger-graph";
+import { drawLedgerKindGlyph } from "@/lib/ledger/draw-ledger-kind-glyph";
+import type { LedgerGraphLink, LedgerGraphNode, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 
 const CATEGORY_COLORS: Record<string, string> = {
   FAMILY: "#f472b6",
@@ -32,14 +33,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   RIVALRY: "#ef4444",
   FINANCIAL: "#f59e0b",
   OBSERVATION: "#5ec9a8",
-};
-
-const KIND_ICON: Record<string, string> = {
-  person: "👤",
-  vehicle: "🚗",
-  group: "🏛️",
-  place: "📍",
-  matter: "📁",
 };
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false });
@@ -761,15 +754,26 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         uy /= len;
         const labelX = px + ux * (r + 10);
         const labelY = py + uy * (r + 10);
-        const metrics = ctx.measureText(n.label);
-        const icon = KIND_ICON[n.kind] ?? "";
-        const text = `${icon} ${n.label}`.trim();
+        const glyphSize = Math.max(9, 11 / globalScale);
+        const text = n.label;
+        const metrics = ctx.measureText(text);
+        const blockW = glyphSize + 4 / globalScale + metrics.width;
+        const startX = labelX - blockW / 2;
+        drawLedgerKindGlyph(
+          ctx,
+          n.kind as LedgerNodeKind,
+          startX + glyphSize / 2,
+          labelY + fontSize / 2,
+          glyphSize,
+          kindColor,
+          globalScale,
+        );
         ctx.shadowColor = "rgba(0,0,0,0.85)";
         ctx.shadowBlur = 4 / globalScale;
         ctx.fillStyle = "rgba(240, 235, 227, 0.92)";
-        ctx.textAlign = "center";
+        ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(text, labelX, labelY + fontSize / 2);
+        ctx.fillText(text, startX + glyphSize + 4 / globalScale, labelY + fontSize / 2);
         ctx.shadowBlur = 0;
       }
     },

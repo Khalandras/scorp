@@ -39,6 +39,13 @@ const PHRASE_SAMPLES: { text: string; category: LedgerEdgeCategory }[] = [
 ];
 
 describe("quick-parse", () => {
+  it("expose entities dédupliquées sur phrase composite", async () => {
+    const r = await parseQuickParseText(
+      "K. Vance utilise la 44LS9821, aperçu aux Quais sud avec L. Mercer du groupe Veille sud",
+    );
+    assert.ok(r.entities.length >= 2);
+    assert.ok(r.clauses.length >= 1);
+  });
   for (const sample of PHRASE_SAMPLES) {
     it(`détecte ${sample.category} · ${sample.text.slice(0, 36)}`, async () => {
       const r = await parseQuickParseText(sample.text);

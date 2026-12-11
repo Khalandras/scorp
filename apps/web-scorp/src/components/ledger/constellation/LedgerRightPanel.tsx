@@ -21,6 +21,7 @@ import {
 } from "@/lib/ledger/ledger-graph-labels";
 import type { LedgerGraphLink, LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 import { ledgerEdgeCategoryLabels } from "@/lib/ledger/ledger-graph-labels";
+import { LedgerKindGlyph } from "@/components/ledger/icons/LedgerKindGlyph";
 
 export type PanelMode = "closed" | "inspect" | "createNode" | "createLink" | "createSighting";
 
@@ -76,7 +77,11 @@ export function LedgerRightPanel({
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 text-sm">
-        {canWrite ? <QuickParseBlock onSaved={onSaved} /> : null}
+        {canWrite ? (
+          <p className="mb-4 text-[10px] text-[var(--ledger-muted)]">
+            Saisie libre : bouton « + Nouvelle entrée » sur la carte.
+          </p>
+        ) : null}
         {mode === "inspect" && inspectNode ? (
           <InspectView
             node={inspectNode}
@@ -111,107 +116,6 @@ export function LedgerRightPanel({
   );
 }
 
-function QuickParseBlock({ onSaved }: { onSaved: (focusNodeId?: string) => void }) {
-  const [text, setText] = useState("");
-  const [preview, setPreview] = useState<{
-    clauses: {
-      subject: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
-      object: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
-      category: string;
-      label: string;
-      certainty: string;
-    }[];
-  } | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function parsePreview(t: string) {
-    const res = await fetch("/api/ledger/quick-parse", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: t }),
-    });
-    if (!res.ok) return null;
-    return res.json() as Promise<{
-      clauses: {
-        subject: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
-        object: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
-        category: string;
-        label: string;
-        certainty: string;
-      }[];
-      warnings: string[];
-    }>;
-  }
-
-  return (
-    <div className="mb-6 border-b border-[var(--ledger-border)] pb-4">
-      <p className="text-xs text-[var(--ledger-muted)]">Quick-Parse renseignement</p>
-      <textarea
-        className="mt-2 w-full text-xs"
-        rows={3}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          void parsePreview(e.target.value).then(setPreview);
-        }}
-        placeholder="Ex. Marcus conduit la 82ABC123, vu au Vespucci…"
-      />
-      {preview?.clauses?.length ? (
-        <ul className="mt-2 space-y-1 text-[10px]">
-          {preview.clauses.map((c, i) => (
-            <li key={i} className="rounded border border-[var(--ledger-border)] px-2 py-1">
-              [{c.subject.draftLabel}] {c.label} [{c.object.draftLabel}] · {c.certainty}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <button
-        type="button"
-        disabled={busy || !text.trim()}
-        className="ledger-btn mt-2 text-xs"
-        onClick={async () => {
-          setBusy(true);
-          const p = await parsePreview(text);
-          if (!p?.clauses.length) {
-            setBusy(false);
-            return;
-          }
-          const clauses = p.clauses.map((c) => ({
-            subject: {
-              ref: c.subject.ref as "existing" | "new",
-              kind: c.subject.kind,
-              id: c.subject.id,
-              draftLabel: c.subject.draftLabel,
-            },
-            object: {
-              ref: c.object.ref as "existing" | "new",
-              kind: c.object.kind,
-              id: c.object.id,
-              draftLabel: c.object.draftLabel,
-            },
-            category: c.category,
-            label: c.label,
-            certainty: c.certainty as "CONFIRMED" | "RUMOR",
-          }));
-          const res = await fetch("/api/ledger/quick-parse-commit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clauses }),
-          });
-          setBusy(false);
-          if (!res.ok) return;
-          const data = (await res.json()) as { focusNodeKey?: string };
-          setText("");
-          setPreview(null);
-          onSaved(data.focusNodeKey);
-        }}
-      >
-        Valider le lot
-      </button>
-    </div>
-  );
-}
-
 function InspectView({
   node,
   graphLinks,
@@ -235,7 +139,8 @@ function InspectView({
 
   return (
     <div>
-      <p className="font-portal-mono text-xs text-[var(--ledger-muted)]">
+      <p className="flex items-center gap-2 font-portal-mono text-xs text-[var(--ledger-muted)]">
+        <LedgerKindGlyph kind={node.kind} size={14} style={{ color: `var(--ledger-node-${node.kind})` }} />
         {ledgerNodeKindLabels[node.kind]}
       </p>
       <h2 className="mt-2 font-display text-lg text-[var(--ledger-text)]">{node.label}</h2>

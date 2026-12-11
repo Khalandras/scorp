@@ -8,6 +8,7 @@ import {
   type LedgerForceGraphHandle,
 } from "@/components/ledger/constellation/LedgerForceGraph";
 import { LedgerGraphHud } from "@/components/ledger/constellation/LedgerGraphHud";
+import { LedgerOrganicIngestConsole } from "@/components/ledger/constellation/LedgerOrganicIngestConsole";
 import { LedgerGraphMinimap } from "@/components/ledger/constellation/LedgerGraphMinimap";
 import {
   clusterViewFilter,
@@ -44,6 +45,8 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [intersectionPick, setIntersectionPick] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [ingestOpen, setIngestOpen] = useState(false);
+  const [pulseNodeIds, setPulseNodeIds] = useState<string[]>([]);
   const shiftHeldRef = useRef(false);
   const graphRef = useRef<LedgerForceGraphHandle>(null);
   const reduce = useReducedMotion();
@@ -299,6 +302,18 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     setPanelMode("createLink");
   }, []);
 
+  useEffect(() => {
+    if (!canWrite) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        setIngestOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [canWrite]);
+
   const onAddSighting = useCallback(() => {
     setInspectNode(null);
     setLinkNodeA(null);
@@ -339,9 +354,25 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     [closePanel, load, queryString, router],
   );
 
+  const handleIngested = useCallback(
+    async (result: { focusNodeKey?: string; createdNodeKeys?: string[] }) => {
+      const pulse = result.createdNodeKeys?.length
+        ? result.createdNodeKeys
+        : result.focusNodeKey
+          ? [result.focusNodeKey]
+          : [];
+      setPulseNodeIds(pulse);
+      window.setTimeout(() => setPulseNodeIds([]), 2600);
+      if (result.focusNodeKey) graphRef.current?.flyToNode(result.focusNodeKey);
+      await onSaved(result.focusNodeKey);
+    },
+    [onSaved],
+  );
+
   const highlightIds = [
     ...(linkNodeA ? [linkNodeA.id] : []),
     ...(linkNodeB ? [linkNodeB.id] : []),
+    ...pulseNodeIds,
   ];
 
   const panelOpen = panelMode !== "closed";
@@ -361,6 +392,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         onAddNode={onAddNode}
         onAddLink={onAddLink}
         onAddSighting={onAddSighting}
+        onOpenIngest={() => setIngestOpen(true)}
         nodes={data?.nodes ?? []}
         activeOperators={data?.activeOperators ?? 0}
         impactSimulationNodeId={impactSimulationNodeId}
@@ -401,6 +433,13 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         }}
         onFlyToSearch={(nodeId) => graphRef.current?.flyToNode(nodeId)}
       />
+
+      {ingestOpen && canWrite ? (
+        <LedgerOrganicIngestConsole
+          onClose={() => setIngestOpen(false)}
+          onInjected={(r) => void handleIngested(r)}
+        />
+      ) : null}
 
       <p className="ledger-constellation-mobile-hint shrink-0 px-2 py-0.5 text-center text-[10px] text-[var(--ledger-muted)]">
         Carte optimisée sur bureau.

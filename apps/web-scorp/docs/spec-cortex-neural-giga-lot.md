@@ -15,6 +15,11 @@ Graphe canonique `LedgerEdge` + profils `LedgerNodeProfile`, backfill idempotent
 - `PATCH /api/ledger/nodes/[nodeKey]/profile`
 - `POST /api/ledger/quick-parse`, `POST /api/ledger/quick-parse-commit`
 
+## Ingestion organique (HUD)
+
+- Bouton **+ Nouvelle entrée**, raccourci Ctrl+Shift+N, console `LedgerOrganicIngestConsole`.
+- Glyphes SVG par type de nœud (plus d’emojis Unicode sur la carte).
+
 ## Recette
 
 - Deux edges parallèles même paire visibles avec courbures distinctes.

@@ -37,6 +37,11 @@ export const LEXICON_PATTERNS: { pattern: RegExp; hit: LexiconHit }[] = [
   },
   { pattern: /\b(avocat de|défendu par|représenté par|client de|lié au dossier)\b/i, hit: { category: "CLIENT_DEFENSE", label: "défense", targetKindHint: "matter" } },
   { pattern: /\b(informateur de|indic de|balance de)\b/i, hit: { category: "OBSERVATION", label: "informateur", targetKindHint: "person" } },
+  { pattern: /\bavec\s+/i, hit: { category: "OBSERVATION", label: "avec", targetKindHint: "person" } },
+  {
+    pattern: /\b(du groupe|de la cellule|de l'organisation)\s+/i,
+    hit: { category: "MEMBERSHIP", label: "membre de", targetKindHint: "group" },
+  },
 ];
 
 export const PLATE_REGEX = /\b([0-9]{1,2}\s?[A-Z]{2,4}\s?[0-9]{2,4}|[0-9]{1,2}[A-Z]{3}[0-9]{3})\b/gi;

@@ -55,12 +55,15 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid_body" }, { status: 400 });
 
   const createdEdges: string[] = [];
+  const createdNodeKeys = new Set<string>();
   let focusNodeKey: string | null = null;
 
   try {
     for (const clause of parsed.data.clauses) {
       const subject = await resolveEntity(clause.subject);
       const object = await resolveEntity(clause.object);
+      createdNodeKeys.add(nodeId(subject.kind, subject.id));
+      createdNodeKeys.add(nodeId(object.kind, object.id));
       focusNodeKey = nodeId(subject.kind, subject.id);
 
       const edge = await upsertLedgerEdge({
@@ -83,5 +86,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: msg }, { status: 400 });
   }
 
-  return NextResponse.json({ createdEdges, focusNodeKey });
+  return NextResponse.json({
+    createdEdges,
+    focusNodeKey,
+    createdNodeKeys: [...createdNodeKeys],
+  });
 }

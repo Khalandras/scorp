@@ -11,6 +11,7 @@ import type { LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledg
 import { parseNodeId } from "@/lib/ledger/ledger-graph";
 import type { CortexViewMode } from "@/lib/ledger/ledger-graph-view";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
+import { LedgerKindGlyph } from "@/components/ledger/icons/LedgerKindGlyph";
 
 const legendNodes: LedgerNodeKind[] = ["person", "vehicle", "group", "place", "matter"];
 const legendLinks: LedgerLinkKind[] = ["owns", "member_of", "matter_link", "co_sighting"];
@@ -29,6 +30,7 @@ export function LedgerGraphHud({
   onAddNode,
   onAddLink,
   onAddSighting,
+  onOpenIngest,
   nodes,
   activeOperators,
   impactSimulationNodeId = null,
@@ -52,6 +54,7 @@ export function LedgerGraphHud({
   onAddNode: () => void;
   onAddLink: () => void;
   onAddSighting: () => void;
+  onOpenIngest?: () => void;
   nodes: LedgerGraphNode[];
   activeOperators: number;
   impactSimulationNodeId?: string | null;
@@ -270,31 +273,44 @@ export function LedgerGraphHud({
       </button>
 
       {canWrite ? (
-        <div ref={addRef} className="relative">
+        <>
           <button
             type="button"
-            onClick={() => setAddOpen((v) => !v)}
-            className="ledger-btn text-xs"
+            className="ledger-btn border border-[var(--ledger-accent)]/50 bg-[color-mix(in_srgb,var(--ledger-accent)_18%,transparent)] text-xs font-medium text-[var(--ledger-accent)]"
+            onClick={() => onOpenIngest?.()}
           >
-            Ajouter
+            + Nouvelle entrée
           </button>
-          {addOpen ? (
-            <AddMenu
-              onNode={() => {
-                setAddOpen(false);
-                onAddNode();
-              }}
-              onLink={() => {
-                setAddOpen(false);
-                onAddLink();
-              }}
-              onSighting={() => {
-                setAddOpen(false);
-                onAddSighting();
-              }}
-            />
-          ) : null}
-        </div>
+          <div ref={addRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setAddOpen((v) => !v)}
+              className="ledger-btn text-xs"
+            >
+              Ajouter
+            </button>
+            {addOpen ? (
+              <AddMenu
+                onNode={() => {
+                  setAddOpen(false);
+                  onAddNode();
+                }}
+                onLink={() => {
+                  setAddOpen(false);
+                  onAddLink();
+                }}
+                onSighting={() => {
+                  setAddOpen(false);
+                  onAddSighting();
+                }}
+                onIngest={() => {
+                  setAddOpen(false);
+                  onOpenIngest?.();
+                }}
+              />
+            ) : null}
+          </div>
+        </>
       ) : null}
 
       {truncated ? (
@@ -309,9 +325,10 @@ export function LedgerGraphHud({
             className={`flex items-center gap-1 ${hiddenKinds.has(k) ? "opacity-35 line-through" : ""}`}
             onClick={() => onToggleKind?.(k)}
           >
-            <span
-              className="inline-block h-2 w-2 rounded-full"
-              style={{ background: `var(--ledger-node-${k})` }}
+            <LedgerKindGlyph
+              kind={k}
+              size={12}
+              style={{ color: `var(--ledger-node-${k})` }}
             />
             {ledgerNodeKindLabels[k]}
           </button>
@@ -340,13 +357,22 @@ function AddMenu({
   onNode,
   onLink,
   onSighting,
+  onIngest,
 }: {
   onNode: () => void;
   onLink: () => void;
   onSighting: () => void;
+  onIngest: () => void;
 }) {
   return (
     <div className="absolute right-0 top-full z-30 mt-1 min-w-[9rem] border border-[var(--ledger-border)] bg-[var(--ledger-surface)] py-1 shadow-lg">
+      <button
+        type="button"
+        onClick={onIngest}
+        className="block w-full px-3 py-1.5 text-left text-xs font-medium text-[var(--ledger-accent)] hover:bg-[color-mix(in_srgb,var(--ledger-accent)_12%,transparent)]"
+      >
+        Saisie libre
+      </button>
       <button
         type="button"
         onClick={onNode}
