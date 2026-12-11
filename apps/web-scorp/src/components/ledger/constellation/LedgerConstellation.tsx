@@ -1,10 +1,21 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { exportCortexBriefingPng } from "@/lib/ledger/export-cortex-briefing-png";
 import { useRouter, useSearchParams } from "next/navigation";
-import { LedgerForceGraph } from "@/components/ledger/constellation/LedgerForceGraph";
+import {
+  LedgerForceGraph,
+  type LedgerForceGraphHandle,
+} from "@/components/ledger/constellation/LedgerForceGraph";
 import { LedgerGraphHud } from "@/components/ledger/constellation/LedgerGraphHud";
+import { LedgerGraphMinimap } from "@/components/ledger/constellation/LedgerGraphMinimap";
+import {
+  clusterViewFilter,
+  filterGraphByHiddenKinds,
+  intersectionHighlight,
+  type CortexViewMode,
+} from "@/lib/ledger/ledger-graph-view";
+import type { LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 import {
   LedgerRightPanel,
   type PanelMode,
@@ -28,12 +39,65 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   const [linkNodeB, setLinkNodeB] = useState<LedgerGraphNode | null>(null);
   const [sightingSeedNode, setSightingSeedNode] = useState<LedgerGraphNode | null>(null);
   const [impactSimulationNodeId, setImpactSimulationNodeId] = useState<string | null>(null);
+  const [resonanceCenterId, setResonanceCenterId] = useState<string | null>(null);
+  const [navHistory, setNavHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [intersectionPick, setIntersectionPick] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const shiftHeldRef = useRef(false);
+  const graphRef = useRef<LedgerForceGraphHandle>(null);
   const reduce = useReducedMotion();
   const [reveal, setReveal] = useState(false);
 
   const queryString = searchParams.toString();
+
+  const viewMode = (searchParams.get("view") as CortexViewMode | null) ?? "constellation";
+  const hiddenKinds = useMemo(() => {
+    const raw = searchParams.get("hideTypes");
+    if (!raw) return new Set<LedgerNodeKind>();
+    return new Set(
+      raw
+        .split(",")
+        .map((k) => k.trim())
+        .filter((k): k is LedgerNodeKind =>
+          ["person", "vehicle", "group", "place", "matter"].includes(k),
+        ),
+    );
+  }, [searchParams]);
+
+  const intersectionMode = searchParams.get("intersection") === "1";
+
+  const displayGraph = useMemo(() => {
+    if (!data) return null;
+    let nodes = data.nodes;
+    let links = data.links;
+    if (viewMode === "clusters") {
+      const filtered = clusterViewFilter(nodes, links);
+      nodes = filtered.nodes;
+      links = filtered.links;
+    }
+    if (hiddenKinds.size > 0) {
+      const filtered = filterGraphByHiddenKinds(nodes, links, hiddenKinds);
+      nodes = filtered.nodes;
+      links = filtered.links;
+    }
+    return { nodes, links };
+  }, [data, hiddenKinds, viewMode]);
+
+  const intersectionSet = useMemo(() => {
+    if (!intersectionMode || !intersectionPick || !inspectNode || !displayGraph) return null;
+    if (intersectionPick === inspectNode.id) return null;
+    return intersectionHighlight(intersectionPick, inspectNode.id, displayGraph.links);
+  }, [displayGraph, inspectNode, intersectionMode, intersectionPick]);
+
+  const pushQuery = useCallback(
+    (mutate: (p: URLSearchParams) => void) => {
+      const next = new URLSearchParams(searchParams.toString());
+      mutate(next);
+      router.push(`/ledger?${next.toString()}`);
+    },
+    [router, searchParams],
+  );
 
   useEffect(() => {
     if (reduce) return;
@@ -151,10 +215,72 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         setLinkNodeB(node);
         return;
       }
+      if (intersectionMode) {
+        if (!intersectionPick) {
+          setIntersectionPick(node.id);
+          return;
+        }
+        if (intersectionPick !== node.id) {
+          setResonanceCenterId(null);
+          setInspectNode(node);
+          setPanelMode("inspect");
+        }
+        return;
+      }
+      setResonanceCenterId(node.id);
       setInspectNode(node);
       setPanelMode("inspect");
+      setNavHistory((prev) => {
+        const trimmed = prev.slice(0, historyIndex + 1);
+        const next = [...trimmed, node.id].slice(-20);
+        setHistoryIndex(next.length - 1);
+        return next;
+      });
     },
-    [canWrite, panelMode, linkNodeA, linkNodeB],
+    [canWrite, panelMode, linkNodeA, linkNodeB, historyIndex, intersectionMode, intersectionPick],
+  );
+
+  const navBack = useCallback(() => {
+    if (historyIndex <= 0 || !data) return;
+    const id = navHistory[historyIndex - 1];
+    if (!id) return;
+    const node = data.nodes.find((n) => n.id === id) ?? null;
+    setHistoryIndex((i) => i - 1);
+    setInspectNode(node);
+    setResonanceCenterId(id);
+    setPanelMode(node ? "inspect" : "closed");
+    graphRef.current?.flyToNode(id);
+  }, [data, historyIndex, navHistory]);
+
+  const navForward = useCallback(() => {
+    if (historyIndex >= navHistory.length - 1 || !data) return;
+    const id = navHistory[historyIndex + 1];
+    if (!id) return;
+    const node = data.nodes.find((n) => n.id === id) ?? null;
+    setHistoryIndex((i) => i + 1);
+    setInspectNode(node);
+    setResonanceCenterId(id);
+    setPanelMode(node ? "inspect" : "closed");
+    graphRef.current?.flyToNode(id);
+  }, [data, historyIndex, navHistory]);
+
+  useEffect(() => {
+    if (viewMode === "impact" && inspectNode) {
+      setImpactSimulationNodeId(inspectNode.id);
+    }
+    if (viewMode !== "impact" && !searchParams.get("sim")) {
+      setImpactSimulationNodeId(null);
+    }
+  }, [viewMode, inspectNode, searchParams]);
+
+  const setSince = useCallback(
+    (since: "all" | "7d" | "24h") => {
+      const next = new URLSearchParams(searchParams.toString());
+      if (since === "all") next.delete("since");
+      else next.set("since", since);
+      router.push(`/ledger?${next.toString()}`);
+    },
+    [router, searchParams],
   );
 
   const onAddNode = useCallback(() => {
@@ -238,9 +364,42 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         nodes={data?.nodes ?? []}
         activeOperators={data?.activeOperators ?? 0}
         impactSimulationNodeId={impactSimulationNodeId}
-        onStopSimulation={() => setImpactSimulationNodeId(null)}
+        onStopSimulation={() => {
+          setImpactSimulationNodeId(null);
+          pushQuery((p) => p.delete("view"));
+        }}
         onExportPng={() => exportCortexBriefingPng()}
         linkPickActive={panelMode === "createLink"}
+        canNavBack={historyIndex > 0}
+        canNavForward={historyIndex >= 0 && historyIndex < navHistory.length - 1}
+        onNavBack={navBack}
+        onNavForward={navForward}
+        hiddenKinds={hiddenKinds}
+        onToggleKind={(kind) => {
+          pushQuery((p) => {
+            const next = new Set(hiddenKinds);
+            if (next.has(kind)) next.delete(kind);
+            else next.add(kind);
+            if (next.size === 0) p.delete("hideTypes");
+            else p.set("hideTypes", [...next].join(","));
+          });
+        }}
+        viewMode={viewMode}
+        onViewMode={(view) => {
+          pushQuery((p) => {
+            if (view === "constellation") p.delete("view");
+            else p.set("view", view);
+          });
+        }}
+        intersectionMode={intersectionMode}
+        onToggleIntersection={() => {
+          setIntersectionPick(null);
+          pushQuery((p) => {
+            if (p.get("intersection") === "1") p.delete("intersection");
+            else p.set("intersection", "1");
+          });
+        }}
+        onFlyToSearch={(nodeId) => graphRef.current?.flyToNode(nodeId)}
       />
 
       <p className="ledger-constellation-mobile-hint shrink-0 px-2 py-0.5 text-center text-[10px] text-[var(--ledger-muted)]">
@@ -266,18 +425,55 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 : "Registre vide."}
             </p>
           ) : null}
-          {data && data.nodes.length > 0 ? (
-            <LedgerForceGraph
-              data={{ nodes: data.nodes, links: data.links }}
-              focusId={data.focusId}
-              selectedNodeId={inspectNode?.id ?? null}
-              onNodeClick={onGraphNodeClick}
-              onBackgroundClick={onGraphBackgroundClick}
-              highlightNodeIds={highlightIds}
-              linkPickActive={panelMode === "createLink"}
-              impactSimulationNodeId={impactSimulationNodeId}
-            />
+          {displayGraph && displayGraph.nodes.length > 0 ? (
+            <>
+              <LedgerForceGraph
+                ref={graphRef}
+                data={{ nodes: displayGraph.nodes, links: displayGraph.links }}
+                focusId={data?.focusId ?? null}
+                selectedNodeId={inspectNode?.id ?? null}
+                onNodeClick={onGraphNodeClick}
+                onBackgroundClick={onGraphBackgroundClick}
+                highlightNodeIds={highlightIds}
+                linkPickActive={panelMode === "createLink"}
+                impactSimulationNodeId={impactSimulationNodeId}
+                resonanceCenterId={resonanceCenterId}
+                intersectionHighlightIds={intersectionSet}
+              />
+              <LedgerGraphMinimap
+                nodes={displayGraph.nodes}
+                links={displayGraph.links}
+                focusId={inspectNode?.id ?? data?.focusId}
+              />
+            </>
           ) : null}
+          <div className="pointer-events-auto absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1 rounded-full border border-[var(--ledger-border)] bg-black/45 px-2 py-1 text-[10px] backdrop-blur-md">
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1.2)}>
+              +
+            </button>
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1 / 1.2)}>
+              −
+            </button>
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomToFit()}>
+              Recentrer
+            </button>
+            <button
+              type="button"
+              className="ledger-btn px-2 py-0.5"
+              onClick={() => setImpactSimulationNodeId(inspectNode?.id ?? null)}
+            >
+              Impact
+            </button>
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("all")}>
+              Tout
+            </button>
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("7d")}>
+              7j
+            </button>
+            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("24h")}>
+              24h
+            </button>
+          </div>
         </div>
 
         {panelOpen ? (
@@ -287,6 +483,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             linkNodeA={linkNodeA}
             linkNodeB={linkNodeB}
             graphNodes={data?.nodes ?? []}
+            graphLinks={data?.links ?? []}
             sightingSeedNode={sightingSeedNode}
             onPickLinkNode={onPickLinkNode}
             onClose={closePanel}

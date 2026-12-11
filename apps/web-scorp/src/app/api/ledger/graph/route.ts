@@ -20,6 +20,9 @@ export async function GET(request: Request) {
   const q = url.searchParams.get("q") ?? undefined;
   const matterId = url.searchParams.get("matterId") ?? undefined;
   const organizationId = url.searchParams.get("organizationId") ?? undefined;
+  const sinceRaw = url.searchParams.get("since");
+  const since =
+    sinceRaw === "24h" || sinceRaw === "7d" || sinceRaw === "all" ? sinceRaw : undefined;
 
   const graph = await buildLedgerGraph({
     focusId: focus,
@@ -28,6 +31,7 @@ export async function GET(request: Request) {
     q,
     matterId,
     organizationId,
+    since,
   });
 
   return NextResponse.json(

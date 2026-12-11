@@ -19,7 +19,8 @@ import {
   ledgerLinkKindLabels,
   ledgerNodeKindLabels,
 } from "@/lib/ledger/ledger-graph-labels";
-import type { LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import type { LedgerGraphLink, LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import { ledgerEdgeCategoryLabels } from "@/lib/ledger/ledger-graph-labels";
 
 export type PanelMode = "closed" | "inspect" | "createNode" | "createLink" | "createSighting";
 
@@ -29,6 +30,7 @@ type Props = {
   linkNodeA: LedgerGraphNode | null;
   linkNodeB: LedgerGraphNode | null;
   graphNodes: LedgerGraphNode[];
+  graphLinks: LedgerGraphLink[];
   sightingSeedNode: LedgerGraphNode | null;
   onPickLinkNode: (slot: "A" | "B", node: LedgerGraphNode | null) => void;
   onClose: () => void;
@@ -46,6 +48,7 @@ export function LedgerRightPanel({
   linkNodeA,
   linkNodeB,
   graphNodes,
+  graphLinks,
   sightingSeedNode,
   onPickLinkNode,
   onClose,
@@ -73,9 +76,12 @@ export function LedgerRightPanel({
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 text-sm">
+        {canWrite ? <QuickParseBlock onSaved={onSaved} /> : null}
         {mode === "inspect" && inspectNode ? (
           <InspectView
             node={inspectNode}
+            graphLinks={graphLinks}
+            graphNodes={graphNodes}
             canWrite={canWrite}
             onOpenSighting={() => onOpenSighting(inspectNode)}
             onSaved={onSaved}
@@ -105,14 +111,119 @@ export function LedgerRightPanel({
   );
 }
 
+function QuickParseBlock({ onSaved }: { onSaved: (focusNodeId?: string) => void }) {
+  const [text, setText] = useState("");
+  const [preview, setPreview] = useState<{
+    clauses: {
+      subject: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
+      object: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
+      category: string;
+      label: string;
+      certainty: string;
+    }[];
+  } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function parsePreview(t: string) {
+    const res = await fetch("/api/ledger/quick-parse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: t }),
+    });
+    if (!res.ok) return null;
+    return res.json() as Promise<{
+      clauses: {
+        subject: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
+        object: { draftLabel: string; ref: string; kind: LedgerNodeKind; id?: string };
+        category: string;
+        label: string;
+        certainty: string;
+      }[];
+      warnings: string[];
+    }>;
+  }
+
+  return (
+    <div className="mb-6 border-b border-[var(--ledger-border)] pb-4">
+      <p className="text-xs text-[var(--ledger-muted)]">Quick-Parse renseignement</p>
+      <textarea
+        className="mt-2 w-full text-xs"
+        rows={3}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          void parsePreview(e.target.value).then(setPreview);
+        }}
+        placeholder="Ex. Marcus conduit la 82ABC123, vu au Vespucci…"
+      />
+      {preview?.clauses?.length ? (
+        <ul className="mt-2 space-y-1 text-[10px]">
+          {preview.clauses.map((c, i) => (
+            <li key={i} className="rounded border border-[var(--ledger-border)] px-2 py-1">
+              [{c.subject.draftLabel}] {c.label} [{c.object.draftLabel}] · {c.certainty}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <button
+        type="button"
+        disabled={busy || !text.trim()}
+        className="ledger-btn mt-2 text-xs"
+        onClick={async () => {
+          setBusy(true);
+          const p = await parsePreview(text);
+          if (!p?.clauses.length) {
+            setBusy(false);
+            return;
+          }
+          const clauses = p.clauses.map((c) => ({
+            subject: {
+              ref: c.subject.ref as "existing" | "new",
+              kind: c.subject.kind,
+              id: c.subject.id,
+              draftLabel: c.subject.draftLabel,
+            },
+            object: {
+              ref: c.object.ref as "existing" | "new",
+              kind: c.object.kind,
+              id: c.object.id,
+              draftLabel: c.object.draftLabel,
+            },
+            category: c.category,
+            label: c.label,
+            certainty: c.certainty as "CONFIRMED" | "RUMOR",
+          }));
+          const res = await fetch("/api/ledger/quick-parse-commit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ clauses }),
+          });
+          setBusy(false);
+          if (!res.ok) return;
+          const data = (await res.json()) as { focusNodeKey?: string };
+          setText("");
+          setPreview(null);
+          onSaved(data.focusNodeKey);
+        }}
+      >
+        Valider le lot
+      </button>
+    </div>
+  );
+}
+
 function InspectView({
   node,
+  graphLinks,
+  graphNodes,
   canWrite,
   onOpenSighting,
   onSaved,
   onSimulate,
 }: {
   node: LedgerGraphNode;
+  graphLinks: LedgerGraphLink[];
+  graphNodes: LedgerGraphNode[];
   canWrite: boolean;
   onOpenSighting: () => void;
   onSaved: (focusNodeId?: string) => void;
@@ -131,7 +242,11 @@ function InspectView({
       <p className="mt-2 text-xs text-[var(--ledger-muted)]">
         Activité {Math.round(node.heat * 100)} %
         {node.meta.status ? ` · ${node.meta.status}` : ""}
+        {node.meta.alertLevel && node.meta.alertLevel !== "NONE"
+          ? ` · Alerte ${node.meta.alertLevel}`
+          : ""}
       </p>
+      {canWrite ? <NodeProfileEditor node={node} onSaved={onSaved} /> : null}
       <div className="mt-6 flex flex-col gap-2">
         {node.meta.href ? (
           <Link href={node.meta.href} className="ledger-btn text-center">
@@ -158,6 +273,177 @@ function InspectView({
       {canLinkMatter && parsed && (parsed.kind === "person" || parsed.kind === "vehicle") ? (
         <MatterLinkForm entityKind={parsed.kind} entityId={parsed.id} onSaved={onSaved} />
       ) : null}
+      <ConnectionsByCategory
+        nodeId={node.id}
+        links={graphLinks}
+        nodes={graphNodes}
+        canWrite={canWrite}
+        onSaved={onSaved}
+      />
+    </div>
+  );
+}
+
+function NodeProfileEditor({
+  node,
+  onSaved,
+}: {
+  node: LedgerGraphNode;
+  onSaved: (focusNodeId?: string) => void;
+}) {
+  const [alertLevel, setAlertLevel] = useState(node.meta.alertLevel ?? "NONE");
+  const [territoryEnabled, setTerritoryEnabled] = useState(Boolean(node.meta.territoryEnabled));
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    setBusy(true);
+    const res = await fetch(`/api/ledger/nodes/${encodeURIComponent(node.id)}/profile`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        alertLevel,
+        territoryEnabled,
+        territoryColor: node.meta.territoryColor,
+      }),
+    });
+    setBusy(false);
+    if (!res.ok) return;
+    onSaved(node.id);
+  }
+
+  return (
+    <div className="mt-4 space-y-2 border-t border-[var(--ledger-border)] pt-3 text-xs">
+      <p className="text-[var(--ledger-muted)]">Profil neural</p>
+      <label className="block">
+        Alerte
+        <select
+          className="mt-1 w-full font-mono text-xs"
+          value={alertLevel}
+          onChange={(e) => setAlertLevel(e.target.value as "NONE" | "WATCH" | "CRITICAL")}
+        >
+          <option value="NONE">Aucune</option>
+          <option value="WATCH">Surveillance</option>
+          <option value="CRITICAL">Critique</option>
+        </select>
+      </label>
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={territoryEnabled}
+          onChange={(e) => setTerritoryEnabled(e.target.checked)}
+        />
+        Territoire sur la carte
+      </label>
+      {(node.meta.linkedMatterId || node.meta.linkedOrganizationId) && (
+        <p className="text-[10px] text-[var(--ledger-muted)]">
+          {node.meta.linkedMatterId ? `Matter ${node.meta.linkedMatterId}` : ""}
+          {node.meta.linkedOrganizationId ? ` · Org ${node.meta.linkedOrganizationId}` : ""}
+        </p>
+      )}
+      <button type="button" disabled={busy} className="ledger-btn w-full text-[10px]" onClick={() => void save()}>
+        {busy ? "Enregistrement…" : "Mettre à jour le profil"}
+      </button>
+    </div>
+  );
+}
+
+function ConnectionsByCategory({
+  nodeId,
+  links,
+  nodes,
+  canWrite,
+  onSaved,
+}: {
+  nodeId: string;
+  links: LedgerGraphLink[];
+  nodes: LedgerGraphNode[];
+  canWrite: boolean;
+  onSaved: (focusNodeId?: string) => void;
+}) {
+  const related = links.filter((l) => l.source === nodeId || l.target === nodeId);
+  if (related.length === 0) return null;
+  const byCat = new Map<string, LedgerGraphLink[]>();
+  for (const l of related) {
+    const arr = byCat.get(l.category) ?? [];
+    arr.push(l);
+    byCat.set(l.category, arr);
+  }
+  const labelById = new Map(nodes.map((n) => [n.id, n.label]));
+  return (
+    <div className="mt-8 border-t border-[var(--ledger-border)] pt-4">
+      <p className="text-xs text-[var(--ledger-muted)]">Connexions</p>
+      {[...byCat.entries()].map(([cat, rows]) => (
+        <div key={cat} className="mt-3">
+          <p className="text-[10px] uppercase text-[var(--ledger-accent)]">
+            {ledgerEdgeCategoryLabels[cat as keyof typeof ledgerEdgeCategoryLabels] ?? cat}
+          </p>
+          <ul className="mt-1 space-y-1 text-xs">
+            {rows.map((l) => {
+              const other = l.source === nodeId ? l.target : l.source;
+              return (
+                <li key={l.id} className="flex flex-col gap-1">
+                  <div className="flex justify-between gap-2">
+                    <span>
+                      {labelById.get(other) ?? other}
+                      {l.label ? ` · ${l.label}` : ""}
+                      {l.observationCount > 1 ? ` ×${l.observationCount}` : ""}
+                    </span>
+                    <span className="text-[10px] text-[var(--ledger-muted)]">{l.certainty}</span>
+                  </div>
+                  {canWrite && l.id.startsWith("edge:") ? (
+                    <LinkObservationAppend edgeCompositeId={l.id} onSaved={onSaved} />
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      {canWrite ? (
+        <p className="mt-2 text-[10px] text-[var(--ledger-muted)]">Shift+clic sur la carte pour créer un lien.</p>
+      ) : null}
+    </div>
+  );
+}
+
+function LinkObservationAppend({
+  edgeCompositeId,
+  onSaved,
+}: {
+  edgeCompositeId: string;
+  onSaved: (focusNodeId?: string) => void;
+}) {
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const edgeId = edgeCompositeId.slice("edge:".length);
+
+  async function submit() {
+    if (!note.trim()) return;
+    setBusy(true);
+    const res = await fetch(`/api/ledger/edges/${edgeId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ appendObservation: { note: note.trim() } }),
+    });
+    setBusy(false);
+    if (!res.ok) return;
+    setNote("");
+    onSaved();
+  }
+
+  return (
+    <div className="flex gap-1">
+      <input
+        className="min-w-0 flex-1 font-mono text-[10px]"
+        placeholder="+ observation…"
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+      />
+      <button type="button" disabled={busy || !note.trim()} className="ledger-btn px-1 text-[10px]" onClick={() => void submit()}>
+        +
+      </button>
     </div>
   );
 }

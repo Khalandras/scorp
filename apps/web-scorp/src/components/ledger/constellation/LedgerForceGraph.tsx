@@ -1,16 +1,56 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import type { ForceGraphMethods } from "react-force-graph-2d";
 import { LedgerNodeHologram } from "@/components/ledger/constellation/LedgerNodeHologram";
 import { useLedgerGraphPalette } from "@/components/ledger/constellation/useLedgerGraphPalette";
 import { useReducedMotion } from "@/components/ledger/constellation/useReducedMotion";
+import { edgePairKey } from "@/lib/ledger/ledger-legacy-cover";
 import type { LedgerGraphLink, LedgerGraphNode } from "@/lib/ledger/ledger-graph";
+
+const CATEGORY_COLORS: Record<string, string> = {
+  FAMILY: "#f472b6",
+  ROMANTIC: "#fb7185",
+  FRIENDLY: "#34d399",
+  PARTNER: "#a78bfa",
+  HIERARCHY: "#fbbf24",
+  CLIENT_DEFENSE: "#60a5fa",
+  MEMBERSHIP: "#38bdf8",
+  PROPERTY: "#d4af37",
+  VEHICLE_USE: "#94a3b8",
+  LOCATION: "#10b981",
+  RIVALRY: "#ef4444",
+  FINANCIAL: "#f59e0b",
+  OBSERVATION: "#5ec9a8",
+};
+
+const KIND_ICON: Record<string, string> = {
+  person: "👤",
+  vehicle: "🚗",
+  group: "🏛️",
+  place: "📍",
+  matter: "📁",
+};
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false });
 
 type GraphData = { nodes: LedgerGraphNode[]; links: LedgerGraphLink[] };
+
+export type LedgerForceGraphHandle = {
+  flyToNode: (nodeId: string) => void;
+  zoomToFit: () => void;
+  zoomBy: (factor: number) => void;
+};
 
 type SimNode = LedgerGraphNode & {
   x?: number;
@@ -229,33 +269,42 @@ function strokeQuadratic(
   ctx.stroke();
 }
 
-export function LedgerForceGraph({
-  data,
-  focusId,
-  selectedNodeId,
-  onNodeClick,
-  onBackgroundClick,
-  highlightNodeIds,
-  linkPickActive,
-  impactSimulationNodeId = null,
-}: {
-  data: GraphData;
-  focusId: string | null;
-  selectedNodeId: string | null;
-  onNodeClick: (node: LedgerGraphNode) => void;
-  onBackgroundClick?: () => void;
-  highlightNodeIds: string[];
-  linkPickActive: boolean;
-  impactSimulationNodeId?: string | null;
-}) {
+export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
+  {
+    data,
+    focusId,
+    selectedNodeId,
+    onNodeClick,
+    onBackgroundClick,
+    highlightNodeIds,
+    linkPickActive,
+    impactSimulationNodeId = null,
+    resonanceCenterId = null,
+    intersectionHighlightIds = null,
+  }: {
+    data: GraphData;
+    focusId: string | null;
+    selectedNodeId: string | null;
+    onNodeClick: (node: LedgerGraphNode) => void;
+    onBackgroundClick?: () => void;
+    highlightNodeIds: string[];
+    linkPickActive: boolean;
+    impactSimulationNodeId?: string | null;
+    resonanceCenterId?: string | null;
+    intersectionHighlightIds?: Set<string> | null;
+  },
+  ref,
+) {
   const reduced = useReducedMotion();
   const [hoverNodeId, setHoverNodeId] = useState<string | null>(null);
   const [focusHintConsumed, setFocusHintConsumed] = useState(false);
+  const pointerTargetRef = useRef({ x: 0, y: 0 });
+  const pointerCurrentRef = useRef({ x: 0, y: 0 });
   const [pointerNorm, setPointerNorm] = useState({ x: 0, y: 0 });
   const palette = useLedgerGraphPalette();
   const initialFocusId = focusHintConsumed ? null : focusId;
   const activeNodeId = selectedNodeId ?? hoverNodeId ?? initialFocusId;
-  const rankCenterId = impactSimulationNodeId ?? activeNodeId;
+  const rankCenterId = resonanceCenterId ?? impactSimulationNodeId ?? activeNodeId;
   const fgRef = useRef<ForceGraphMethods | undefined>(undefined);
   const lastFitKey = useRef("");
   const didFitRef = useRef(false);
@@ -269,6 +318,13 @@ export function LedgerForceGraph({
     x: number;
     y: number;
   } | null>(null);
+  const [hoverLink, setHoverLink] = useState<{
+    link: LedgerGraphLink;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  const resonanceMode = Boolean(resonanceCenterId && !impactSimulationNodeId);
 
   const graphData = useMemo(() => {
     const links = data.links.map((l) => ({
@@ -310,7 +366,27 @@ export function LedgerForceGraph({
     return { nodes, links };
   }, [data]);
 
-  const degreeMap = useMemo(() => buildDegreeMap(graphData.links), [graphData.links]);
+  const graphDataWithCurvature = useMemo(() => {
+    const groups = new Map<string, LedgerGraphLink[]>();
+    for (const l of graphData.links) {
+      const pk = edgePairKey(l.source, l.target);
+      const arr = groups.get(pk) ?? [];
+      arr.push(l);
+      groups.set(pk, arr);
+    }
+    const links = graphData.links.map((l) => {
+      const pk = edgePairKey(l.source, l.target);
+      const arr = groups.get(pk) ?? [l];
+      const idx = arr.findIndex((x) => x.id === l.id);
+      if (arr.length <= 1) return { ...l, curvature: LINK_CURVE_MAIN };
+      const sign = idx % 2 === 0 ? 1 : -1;
+      const tier = Math.floor(idx / 2) + 1;
+      return { ...l, curvature: sign * tier * 0.22 };
+    });
+    return { nodes: graphData.nodes, links };
+  }, [graphData]);
+
+  const degreeMap = useMemo(() => buildDegreeMap(graphDataWithCurvature.links), [graphDataWithCurvature.links]);
 
   useEffect(() => {
     assignNodeDepth(graphData.nodes, degreeMap, activeNodeId);
@@ -319,13 +395,13 @@ export function LedgerForceGraph({
   }, [graphData.nodes, degreeMap, activeNodeId]);
 
   const rank1Set = useMemo(
-    () => buildNeighborSet(rankCenterId, graphData.links),
-    [rankCenterId, graphData.links],
+    () => buildNeighborSet(rankCenterId, graphDataWithCurvature.links),
+    [rankCenterId, graphDataWithCurvature.links],
   );
 
   const rank2Set = useMemo(
-    () => buildRank2Set(rankCenterId, graphData.links),
-    [rankCenterId, graphData.links],
+    () => buildRank2Set(rankCenterId, graphDataWithCurvature.links),
+    [rankCenterId, graphDataWithCurvature.links],
   );
 
   const neighborSet = rank1Set;
@@ -368,6 +444,29 @@ export function LedgerForceGraph({
     g.zoomToFit(ms, 48);
   }, [focusId, graphData.nodes, reduced]);
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      flyToNode(nodeId: string) {
+        const g = fgRef.current;
+        const node = graphData.nodes.find((n) => n.id === nodeId);
+        if (!g || !node || typeof node.x !== "number" || typeof node.y !== "number") return;
+        g.centerAt(node.x, node.y, reduced ? 0 : 520);
+        g.zoom(2.1, reduced ? 0 : 520);
+      },
+      zoomToFit() {
+        applyCamera();
+      },
+      zoomBy(factor: number) {
+        const g = fgRef.current;
+        if (!g) return;
+        const cur = (g as ForceGraphMethods & { zoom?: () => number }).zoom?.() ?? 1;
+        g.zoom(cur * factor, reduced ? 0 : 200);
+      },
+    }),
+    [applyCamera, graphData.nodes, reduced],
+  );
+
   useEffect(() => {
     const key = `${graphData.nodes.length}:${focusId ?? ""}`;
     if (key === lastFitKey.current) return;
@@ -403,6 +502,12 @@ export function LedgerForceGraph({
     if (reduced) return;
     let raf = 0;
     const tick = () => {
+      const cur = pointerCurrentRef.current;
+      const tgt = pointerTargetRef.current;
+      const k = 0.055;
+      cur.x += (tgt.x - cur.x) * k;
+      cur.y += (tgt.y - cur.y) * k;
+      setPointerNorm({ x: cur.x, y: cur.y });
       const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
       g?.refresh?.();
       raf = requestAnimationFrame(tick);
@@ -468,8 +573,20 @@ export function LedgerForceGraph({
       const tgtColor = palette.nodes[target.kind] ?? "#b8860b";
       const rank = linkRank(l);
       let baseOpacity = rank === "rank1" ? 0.85 : rank === "rank2" ? 0.45 : 0.16;
+      if (resonanceMode && rankCenterId) {
+        baseOpacity = rank === "rank1" ? 1 : rank === "rank2" ? 0.45 : 0.15;
+      }
       if (impactSimulationNodeId && rank === "rest") baseOpacity *= 0.22;
-      const mainCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_MAIN);
+      if (intersectionHighlightIds && intersectionHighlightIds.size > 0) {
+        const sid = linkEndpointId(l.source as string | { id?: string });
+        const tid = linkEndpointId(l.target as string | { id?: string });
+        if (!intersectionHighlightIds.has(sid) || !intersectionHighlightIds.has(tid)) {
+          baseOpacity *= 0.12;
+        }
+      }
+      const curve = l.curvature ?? LINK_CURVE_MAIN;
+      const mainCp = quadraticControl(srcPt, tgtPt, curve);
+      const catColor = CATEGORY_COLORS[l.category] ?? srcColor;
       const dendCp = quadraticControl(srcPt, tgtPt, LINK_CURVE_DENDRITE);
 
       const simSrc =
@@ -491,7 +608,19 @@ export function LedgerForceGraph({
       const lineW = (0.55 + l.weight * 0.85) / globalScale;
       ctx.strokeStyle = grad;
       ctx.lineWidth = lineW;
+      if (l.certainty === "RUMOR") {
+        ctx.setLineDash([5 / globalScale, 5 / globalScale]);
+      } else {
+        ctx.setLineDash([]);
+      }
       strokeQuadratic(ctx, srcPt, mainCp, tgtPt);
+      ctx.setLineDash([]);
+      if (l.observationCount > 1) {
+        const mid = pointOnQuadratic(srcPt, mainCp, tgtPt, 0.5);
+        ctx.font = `${Math.max(7, 9 / globalScale)}px monospace`;
+        ctx.fillStyle = hexAlpha(catColor, 0.95);
+        ctx.fillText(`×${l.observationCount}`, mid.x + 2, mid.y - 2);
+      }
 
       ctx.strokeStyle = hexAlpha(srcColor, baseOpacity * 0.55);
       ctx.lineWidth = 0.5 / globalScale;
@@ -517,7 +646,7 @@ export function LedgerForceGraph({
         ctx.stroke();
       }
     },
-    [impactSimulationNodeId, linkRank, palette.nodes, reduced],
+    [impactSimulationNodeId, intersectionHighlightIds, linkRank, palette.nodes, reduced, resonanceMode, rankCenterId],
   );
 
   const paintNeuralNode = useCallback(
@@ -541,6 +670,15 @@ export function LedgerForceGraph({
         if (simCenter || simRank1) kindColor = "#ef4444";
         else if (simRank2) kindColor = "#f59e0b";
         else clarity *= 0.22;
+      }
+      if (resonanceMode && rankCenterId) {
+        if (n.id === rankCenterId) clarity = 1;
+        else if (rank1Set.has(n.id)) clarity = 0.45;
+        else if (rank2Set.has(n.id)) clarity = 0.15;
+        else clarity = 0.08;
+      }
+      if (intersectionHighlightIds && intersectionHighlightIds.size > 0 && !intersectionHighlightIds.has(n.id)) {
+        clarity *= 0.1;
       }
       const emphasized = activeNodeId === n.id || highlightSet.has(n.id);
       const phase = nodePhase(n.id);
@@ -580,9 +718,33 @@ export function LedgerForceGraph({
         drawLockReticle(ctx, px, py, r, kindColor);
       }
 
+      if (n.meta.territoryEnabled && n.meta.territoryColor) {
+        const tcol = n.meta.territoryColor;
+        const tr = 36 * scale;
+        const tgrad = ctx.createRadialGradient(px, py, 0, px, py, tr);
+        tgrad.addColorStop(0, hexAlpha(tcol, 0.05));
+        tgrad.addColorStop(1, hexAlpha(tcol, 0));
+        ctx.fillStyle = tgrad;
+        ctx.beginPath();
+        ctx.arc(px, py, tr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const alert = n.meta.alertLevel;
+      if (alert === "WATCH" || alert === "CRITICAL") {
+        const pulse = reduced ? 1 : 0.7 + 0.3 * Math.sin(performance.now() * 0.004);
+        ctx.strokeStyle = alert === "CRITICAL" ? hexAlpha("#ef4444", 0.9 * pulse) : hexAlpha("#f59e0b", 0.85 * pulse);
+        ctx.lineWidth = 1.2 / globalScale;
+        ctx.beginPath();
+        ctx.arc(px, py, r + 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       const showLabel =
-        globalScale > 1.35 ||
-        degree >= 3 ||
+        globalScale > 1.25 ||
+        n.kind === "group" ||
+        n.kind === "matter" ||
+        degree >= 4 ||
         emphasized ||
         neighborSet.has(n.id) ||
         highlightSet.has(n.id);
@@ -600,24 +762,15 @@ export function LedgerForceGraph({
         const labelX = px + ux * (r + 10);
         const labelY = py + uy * (r + 10);
         const metrics = ctx.measureText(n.label);
-        const pad = 4 / globalScale;
-        const boxW = metrics.width + pad * 2;
-        const boxH = fontSize + pad * 2;
-        const boxX = labelX - boxW / 2;
-        const boxY = labelY - pad;
-
-        ctx.fillStyle = "rgba(5, 5, 8, 0.78)";
-        ctx.beginPath();
-        ctx.roundRect(boxX, boxY, boxW, boxH, 3 / globalScale);
-        ctx.fill();
-        ctx.strokeStyle = emphasized ? hexAlpha(kindColor, 0.85) : hexAlpha(kindColor, 0.35);
-        ctx.lineWidth = 1 / globalScale;
-        ctx.stroke();
-
-        ctx.fillStyle = "rgba(240, 235, 227, 0.9)";
+        const icon = KIND_ICON[n.kind] ?? "";
+        const text = `${icon} ${n.label}`.trim();
+        ctx.shadowColor = "rgba(0,0,0,0.85)";
+        ctx.shadowBlur = 4 / globalScale;
+        ctx.fillStyle = "rgba(240, 235, 227, 0.92)";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(n.label, labelX, labelY + fontSize / 2);
+        ctx.fillText(text, labelX, labelY + fontSize / 2);
+        ctx.shadowBlur = 0;
       }
     },
     [
@@ -632,6 +785,9 @@ export function LedgerForceGraph({
       rank1Set,
       rank2Set,
       reduced,
+      resonanceMode,
+      rankCenterId,
+      intersectionHighlightIds,
     ],
   );
 
@@ -653,17 +809,19 @@ export function LedgerForceGraph({
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    setPointerNorm({
+    pointerTargetRef.current = {
       x: Math.max(-1, Math.min(1, nx)),
       y: Math.max(-1, Math.min(1, ny)),
-    });
+    };
   }, []);
 
   return (
     <div
       className="ledger-constellation-canvas relative h-full min-h-0 w-full"
       onMouseMove={handlePointerMove}
-      onMouseLeave={() => setPointerNorm({ x: 0, y: 0 })}
+      onMouseLeave={() => {
+        pointerTargetRef.current = { x: 0, y: 0 };
+      }}
     >
       {hoverScreen && !reduced ? (
         <LedgerNodeHologram
@@ -673,9 +831,19 @@ export function LedgerForceGraph({
           screenY={hoverScreen.y}
         />
       ) : null}
+      {hoverLink ? (
+        <div
+          className="pointer-events-none absolute z-30 max-w-[14rem] rounded border border-[var(--ledger-border)] bg-black/75 px-2 py-1 text-[10px] text-[var(--ledger-text)] backdrop-blur-md"
+          style={{ left: hoverLink.x + 10, top: hoverLink.y + 10 }}
+        >
+          {hoverLink.link.label ?? hoverLink.link.category}
+          {hoverLink.link.certainty === "RUMOR" ? " · rumeur" : ""}
+          {hoverLink.link.observationCount > 1 ? ` · ×${hoverLink.link.observationCount}` : ""}
+        </div>
+      ) : null}
       <ForceGraph2D
         ref={fgRef}
-        graphData={graphData}
+        graphData={graphDataWithCurvature}
         backgroundColor="rgba(5,5,6,0)"
         nodeId="id"
         nodeColor={nodeColor}
@@ -695,6 +863,26 @@ export function LedgerForceGraph({
           if (n?.id) setFocusHintConsumed(true);
           setHoverNodeId(n?.id ?? null);
           if (!n) setHoverScreen(null);
+        }}
+        onLinkHover={(link: object | null) => {
+          const g = fgRef.current;
+          const l = link as (LedgerGraphLink & { source?: SimNode; target?: SimNode }) | null;
+          if (!g || !l) {
+            if (!link) setHoverLink(null);
+            return;
+          }
+          const source = resolveLinkNode(l.source as string | SimNode, nodeByIdRef.current);
+          const target = resolveLinkNode(l.target as string | SimNode, nodeByIdRef.current);
+          if (!source || !target || typeof source.x !== "number" || typeof target.x !== "number") {
+            setHoverLink(null);
+            return;
+          }
+          const mid = {
+            x: (source.x + target.x) / 2,
+            y: ((source.y ?? 0) + (target.y ?? 0)) / 2,
+          };
+          const coords = g.graph2ScreenCoords(mid.x, mid.y);
+          if (coords) setHoverLink({ link: l, x: coords.x, y: coords.y });
         }}
         onEngineTick={onEngineTick}
         warmupTicks={layoutFrozenRef.current || reduced ? 0 : 80}
@@ -736,4 +924,4 @@ export function LedgerForceGraph({
       />
     </div>
   );
-}
+});

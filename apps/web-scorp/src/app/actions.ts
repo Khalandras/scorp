@@ -40,6 +40,7 @@ import {
   orderedForOwns,
   sightingIdsFromPair,
 } from "@/lib/ledger/ledger-link-rules";
+import { upsertLedgerEdge } from "@/lib/ledger/ledger-edge-upsert";
 import { nodeId, parseNodeId, type LedgerLinkKind, type LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 
 export type LedgerActionResult = {
@@ -1121,6 +1122,17 @@ export async function createLedgerSighting(formData: FormData): Promise<LedgerAc
       createdById: user.id,
     },
   });
+  if (personId && relatedPersonId) {
+    await upsertLedgerEdge({
+      fromKind: "person",
+      fromId: personId,
+      toKind: "person",
+      toId: relatedPersonId,
+      category: "OBSERVATION",
+      createdByUserId: user.id,
+      observation: { note: freeText, date: occurredAt.toISOString() },
+    });
+  }
   revalidatePath("/ledger");
 
   const focusKind = (personId ? "person" : vehicleId ? "vehicle" : "place") as LedgerNodeKind;
@@ -1308,6 +1320,15 @@ export async function createLedgerLink(formData: FormData): Promise<LedgerAction
           where: { id: ordered.vehicleId },
           data: { ownerId: ordered.personId },
         });
+        await upsertLedgerEdge({
+          fromKind: "person",
+          fromId: ordered.personId,
+          toKind: "vehicle",
+          toId: ordered.vehicleId,
+          category: "PROPERTY",
+          label: "propriétaire",
+          createdByUserId: user.id,
+        });
         revalidatePath("/ledger");
         return { ok: true, focusNodeId: nodeId("vehicle", ordered.vehicleId) };
       }
@@ -1320,6 +1341,14 @@ export async function createLedgerLink(formData: FormData): Promise<LedgerAction
           },
           create: { personId: ordered.personId, groupId: ordered.groupId },
           update: {},
+        });
+        await upsertLedgerEdge({
+          fromKind: "person",
+          fromId: ordered.personId,
+          toKind: "group",
+          toId: ordered.groupId,
+          category: "MEMBERSHIP",
+          createdByUserId: user.id,
         });
         revalidatePath("/ledger");
         return { ok: true, focusNodeId: nodeId("person", ordered.personId) };
@@ -1338,6 +1367,14 @@ export async function createLedgerLink(formData: FormData): Promise<LedgerAction
             data: { matterId: pair.matterId },
           });
         }
+        await upsertLedgerEdge({
+          fromKind: pair.entityKind,
+          fromId: pair.entityId,
+          toKind: "matter",
+          toId: pair.matterId,
+          category: "CLIENT_DEFENSE",
+          createdByUserId: user.id,
+        });
         revalidatePath("/ledger");
         return { ok: true, focusNodeId: nodeId(pair.entityKind, pair.entityId) };
       }
@@ -1365,6 +1402,38 @@ export async function createLedgerLink(formData: FormData): Promise<LedgerAction
             createdById: user.id,
           },
         });
+        if (ids.personId && ids.relatedPersonId) {
+          await upsertLedgerEdge({
+            fromKind: "person",
+            fromId: ids.personId,
+            toKind: "person",
+            toId: ids.relatedPersonId,
+            category: "OBSERVATION",
+            label: freeText.slice(0, 80),
+            createdByUserId: user.id,
+            observation: { note: freeText },
+          });
+        } else {
+          const fromKind = (ids.personId ? "person" : ids.vehicleId ? "vehicle" : "place") as LedgerNodeKind;
+          const fromId = ids.personId ?? ids.vehicleId ?? ids.placeId!;
+          const toKind = (ids.placeId && fromKind !== "place"
+            ? "place"
+            : ids.vehicleId && fromKind !== "vehicle"
+              ? "vehicle"
+              : null) as LedgerNodeKind | null;
+          const toId = ids.placeId && fromKind !== "place" ? ids.placeId : ids.vehicleId && fromKind !== "vehicle" ? ids.vehicleId : null;
+          if (toKind && toId) {
+            await upsertLedgerEdge({
+              fromKind,
+              fromId,
+              toKind,
+              toId,
+              category: toKind === "place" ? "LOCATION" : "OBSERVATION",
+              createdByUserId: user.id,
+              observation: { note: freeText },
+            });
+          }
+        }
         revalidatePath("/ledger");
         const focusKind = (ids.personId ? "person" : ids.vehicleId ? "vehicle" : "place") as LedgerNodeKind;
         const focusRaw = ids.personId ?? ids.vehicleId ?? ids.placeId ?? a.id;

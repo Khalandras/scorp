@@ -528,6 +528,40 @@ exports.Prisma.SightingScalarFieldEnum = {
   createdById: 'createdById'
 };
 
+exports.Prisma.LedgerEdgeScalarFieldEnum = {
+  id: 'id',
+  fromKind: 'fromKind',
+  fromId: 'fromId',
+  toKind: 'toKind',
+  toId: 'toId',
+  category: 'category',
+  label: 'label',
+  certainty: 'certainty',
+  alertLevel: 'alertLevel',
+  observationsJson: 'observationsJson',
+  observationCount: 'observationCount',
+  backfillKey: 'backfillKey',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LedgerNodeProfileScalarFieldEnum = {
+  nodeKey: 'nodeKey',
+  territoryColor: 'territoryColor',
+  territoryEnabled: 'territoryEnabled',
+  alertLevel: 'alertLevel',
+  linkedClientRecordId: 'linkedClientRecordId',
+  linkedOrganizationId: 'linkedOrganizationId',
+  linkedMatterId: 'linkedMatterId',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LedgerMetaScalarFieldEnum = {
+  id: 'id',
+  backfillVersion: 'backfillVersion'
+};
+
 exports.Prisma.AttachmentScalarFieldEnum = {
   id: 'id',
   storageKey: 'storageKey',
@@ -1021,6 +1055,33 @@ exports.LedgerPersonStatus = exports.$Enums.LedgerPersonStatus = {
   ARCHIVED: 'ARCHIVED'
 };
 
+exports.LedgerEdgeCategory = exports.$Enums.LedgerEdgeCategory = {
+  FAMILY: 'FAMILY',
+  ROMANTIC: 'ROMANTIC',
+  FRIENDLY: 'FRIENDLY',
+  PARTNER: 'PARTNER',
+  HIERARCHY: 'HIERARCHY',
+  CLIENT_DEFENSE: 'CLIENT_DEFENSE',
+  MEMBERSHIP: 'MEMBERSHIP',
+  PROPERTY: 'PROPERTY',
+  VEHICLE_USE: 'VEHICLE_USE',
+  LOCATION: 'LOCATION',
+  RIVALRY: 'RIVALRY',
+  FINANCIAL: 'FINANCIAL',
+  OBSERVATION: 'OBSERVATION'
+};
+
+exports.LedgerCertainty = exports.$Enums.LedgerCertainty = {
+  CONFIRMED: 'CONFIRMED',
+  RUMOR: 'RUMOR'
+};
+
+exports.LedgerAlertLevel = exports.$Enums.LedgerAlertLevel = {
+  NONE: 'NONE',
+  WATCH: 'WATCH',
+  CRITICAL: 'CRITICAL'
+};
+
 exports.EmployerLegalForm = exports.$Enums.EmployerLegalForm = {
   LTD: 'LTD',
   SOLE_PROP: 'SOLE_PROP',
@@ -1244,6 +1305,9 @@ exports.Prisma.ModelName = {
   LedgerGroup: 'LedgerGroup',
   PersonGroupLink: 'PersonGroupLink',
   Sighting: 'Sighting',
+  LedgerEdge: 'LedgerEdge',
+  LedgerNodeProfile: 'LedgerNodeProfile',
+  LedgerMeta: 'LedgerMeta',
   Attachment: 'Attachment',
   EmployerOrganization: 'EmployerOrganization',
   CrmInteractionLog: 'CrmInteractionLog',

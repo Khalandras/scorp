@@ -9,6 +9,7 @@ import {
 } from "@/lib/ledger/ledger-graph-labels";
 import type { LedgerGraphNode, LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 import { parseNodeId } from "@/lib/ledger/ledger-graph";
+import type { CortexViewMode } from "@/lib/ledger/ledger-graph-view";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
 
 const legendNodes: LedgerNodeKind[] = ["person", "vehicle", "group", "place", "matter"];
@@ -34,6 +35,17 @@ export function LedgerGraphHud({
   onStopSimulation,
   onExportPng,
   linkPickActive = false,
+  canNavBack = false,
+  canNavForward = false,
+  onNavBack,
+  onNavForward,
+  hiddenKinds = new Set<LedgerNodeKind>(),
+  onToggleKind,
+  viewMode = "constellation" as CortexViewMode,
+  onViewMode,
+  intersectionMode = false,
+  onToggleIntersection,
+  onFlyToSearch,
 }: {
   canWrite: boolean;
   truncated: boolean;
@@ -46,6 +58,17 @@ export function LedgerGraphHud({
   onStopSimulation?: () => void;
   onExportPng?: () => void;
   linkPickActive?: boolean;
+  canNavBack?: boolean;
+  canNavForward?: boolean;
+  onNavBack?: () => void;
+  onNavForward?: () => void;
+  hiddenKinds?: Set<LedgerNodeKind>;
+  onToggleKind?: (kind: LedgerNodeKind) => void;
+  viewMode?: CortexViewMode;
+  onViewMode?: (view: CortexViewMode) => void;
+  intersectionMode?: boolean;
+  onToggleIntersection?: () => void;
+  onFlyToSearch?: (nodeId: string) => void;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -93,7 +116,8 @@ export function LedgerGraphHud({
     next.set("type", parsed.kind);
     next.delete("q");
     router.push(`/ledger?${next.toString()}`);
-  }, [nodes, q, router, searchParams, visibleNodes]);
+    onFlyToSearch?.(pick.id);
+  }, [nodes, onFlyToSearch, q, router, searchParams, visibleNodes]);
 
   const applyScope = useCallback(
     (nextScope: CortexScope) => {
@@ -136,11 +160,58 @@ export function LedgerGraphHud({
         </p>
       ) : null}
       <div className="flex w-full flex-wrap items-center gap-2">
-      <h1 className="font-display text-sm text-[var(--ledger-accent)]">Constellation</h1>
+      <h1 className="font-display text-sm tracking-wide text-[var(--ledger-accent)]">CORTEX NEURAL</h1>
 
       <span className="rounded border border-[var(--ledger-accent)]/35 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--ledger-accent)]">
         Live sync · {activeOperators} opérateur{activeOperators > 1 ? "s" : ""}
       </span>
+
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          className="ledger-btn px-2 py-0.5 text-[10px]"
+          disabled={!canNavBack}
+          onClick={() => onNavBack?.()}
+          aria-label="Historique arrière"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          className="ledger-btn px-2 py-0.5 text-[10px]"
+          disabled={!canNavForward}
+          onClick={() => onNavForward?.()}
+          aria-label="Historique avant"
+        >
+          →
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1 text-[10px]">
+        {(
+          [
+            ["constellation", "Constellation"],
+            ["clusters", "Grappes"],
+            ["impact", "Impact"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={`ledger-btn px-2 py-0.5 ${viewMode === id ? "text-[var(--ledger-accent)]" : ""}`}
+            onClick={() => onViewMode?.(id)}
+          >
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={`ledger-btn px-2 py-0.5 ${intersectionMode ? "text-[var(--ledger-accent)]" : ""}`}
+          onClick={() => onToggleIntersection?.()}
+        >
+          Intersection
+        </button>
+      </div>
 
       <div className="flex min-w-[12rem] flex-1 flex-col gap-1">
         <LiveSearchInput
@@ -232,13 +303,18 @@ export function LedgerGraphHud({
 
       <div className="hidden flex-wrap items-center gap-3 text-[10px] text-[var(--ledger-muted)] lg:flex">
         {legendNodes.map((k) => (
-          <span key={k} className="flex items-center gap-1">
+          <button
+            key={k}
+            type="button"
+            className={`flex items-center gap-1 ${hiddenKinds.has(k) ? "opacity-35 line-through" : ""}`}
+            onClick={() => onToggleKind?.(k)}
+          >
             <span
               className="inline-block h-2 w-2 rounded-full"
               style={{ background: `var(--ledger-node-${k})` }}
             />
             {ledgerNodeKindLabels[k]}
-          </span>
+          </button>
         ))}
         <span className="mx-1 opacity-30">|</span>
         {legendLinks.map((k) => (

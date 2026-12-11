@@ -1,4 +1,5 @@
 import type { LedgerLinkKind, LedgerNodeKind } from "@/lib/ledger/ledger-graph";
+import type { LedgerEdgeCategory } from "@/lib/ledger/ledger-edge-types";
 
 export type LinkNodeRef = { id: string; kind: LedgerNodeKind };
 
@@ -25,6 +26,47 @@ export function allowedLinkKinds(a: LinkNodeRef, b: LinkNodeRef): LedgerLinkKind
   }
 
   return [...kinds];
+}
+
+const PAIR_CATEGORIES: Partial<Record<string, LedgerEdgeCategory[]>> = {
+  "person|person": [
+    "FAMILY",
+    "ROMANTIC",
+    "FRIENDLY",
+    "PARTNER",
+    "HIERARCHY",
+    "RIVALRY",
+    "FINANCIAL",
+    "OBSERVATION",
+    "LOCATION",
+  ],
+  "person|vehicle": ["PROPERTY", "VEHICLE_USE", "OBSERVATION", "LOCATION"],
+  "person|group": ["MEMBERSHIP", "HIERARCHY", "OBSERVATION"],
+  "person|place": ["LOCATION", "OBSERVATION"],
+  "person|matter": ["CLIENT_DEFENSE"],
+  "vehicle|place": ["LOCATION", "OBSERVATION"],
+  "vehicle|matter": ["CLIENT_DEFENSE", "OBSERVATION"],
+  "group|place": ["LOCATION"],
+  "group|group": ["RIVALRY", "PARTNER", "FINANCIAL"],
+  "matter|place": ["LOCATION"],
+};
+
+const KIND_ORDER: LedgerNodeKind[] = ["person", "vehicle", "group", "place", "matter"];
+
+function pairKey(a: LedgerNodeKind, b: LedgerNodeKind): string {
+  const ia = KIND_ORDER.indexOf(a);
+  const ib = KIND_ORDER.indexOf(b);
+  const [first, second] = ia <= ib ? [a, b] : [b, a];
+  return `${first}|${second}`;
+}
+
+export function allowedEdgeCategories(
+  a: LinkNodeRef,
+  b: LinkNodeRef,
+): LedgerEdgeCategory[] {
+  if (a.id === b.id) return [];
+  const key = pairKey(a.kind, b.kind);
+  return PAIR_CATEGORIES[key] ?? ["OBSERVATION"];
 }
 
 export function orderedForOwns(

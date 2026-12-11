@@ -1,3 +1,13 @@
+import type {
+  LedgerAlertLevel,
+  LedgerCertainty,
+  LedgerEdgeCategory,
+  LedgerObservation,
+  LedgerSinceFilter,
+} from "@/lib/ledger/ledger-edge-types";
+
+export type { LedgerSinceFilter };
+
 export type LedgerNodeKind = "person" | "vehicle" | "group" | "place" | "matter";
 
 export type LedgerGraphNode = {
@@ -9,6 +19,12 @@ export type LedgerGraphNode = {
     href?: string;
     status?: string;
     matterId?: string | null;
+    alertLevel?: LedgerAlertLevel;
+    territoryColor?: string | null;
+    territoryEnabled?: boolean;
+    linkedClientRecordId?: string | null;
+    linkedOrganizationId?: string | null;
+    linkedMatterId?: string | null;
   };
 };
 
@@ -16,10 +32,17 @@ export type LedgerLinkKind = "owns" | "member_of" | "matter_link" | "co_sighting
 
 export type LedgerGraphLink = {
   id: string;
-  kind: LedgerLinkKind;
+  kind?: LedgerLinkKind;
   source: string;
   target: string;
   weight: number;
+  category: LedgerEdgeCategory;
+  label?: string | null;
+  certainty: LedgerCertainty;
+  alertLevel: LedgerAlertLevel;
+  observationCount: number;
+  observations?: LedgerObservation[];
+  curvature?: number;
 };
 
 export type LedgerGraphPayload = {
@@ -37,6 +60,7 @@ export type BuildLedgerGraphInput = {
   q?: string;
   matterId?: string;
   organizationId?: string;
+  since?: LedgerSinceFilter;
 };
 
 const MAX_NODES = 500;
@@ -55,6 +79,10 @@ export function parseNodeId(composite: string): { kind: LedgerNodeKind; id: stri
 
 export function linkId(kind: LedgerLinkKind, source: string, target: string) {
   return `${kind}:${source}:${target}`;
+}
+
+export function canonicalLinkId(edgeId: string) {
+  return `edge:${edgeId}`;
 }
 
 export { MAX_NODES };

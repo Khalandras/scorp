@@ -216,6 +216,33 @@ enum LedgerPersonStatus {
   ARCHIVED
 }
 
+enum LedgerEdgeCategory {
+  FAMILY
+  ROMANTIC
+  FRIENDLY
+  PARTNER
+  HIERARCHY
+  CLIENT_DEFENSE
+  MEMBERSHIP
+  PROPERTY
+  VEHICLE_USE
+  LOCATION
+  RIVALRY
+  FINANCIAL
+  OBSERVATION
+}
+
+enum LedgerCertainty {
+  CONFIRMED
+  RUMOR
+}
+
+enum LedgerAlertLevel {
+  NONE
+  WATCH
+  CRITICAL
+}
+
 enum ClientEngagementStatus {
   DRAFT
   NEGOTIATING
@@ -404,6 +431,7 @@ model User {
   procedureActsCreated        ProcedureAct[]           @relation("ProcedureActCreatedBy")
   procedureActsUpdated        ProcedureAct[]           @relation("ProcedureActUpdatedBy")
   procedureActRevisions       ProcedureActRevision[]   @relation("ProcedureActRevisionAuthor")
+  ledgerEdgesCreated          LedgerEdge[]             @relation("LedgerEdgeCreatedBy")
 
   @@index([discordId])
   @@index([loginUsername])
@@ -499,6 +527,7 @@ model ClientRecord {
   matterParticipants   MatterParticipant[]
   crmInteractionLogs   CrmInteractionLog[]
   procedureActs        ProcedureAct[]
+  ledgerNodeProfiles   LedgerNodeProfile[]
 
   @@index([displayName])
   @@index([linkedUserId])
@@ -550,6 +579,7 @@ model Matter {
   exports           MatterExport[]
   crmInteractionLogs CrmInteractionLog[]
   procedureActs     ProcedureAct[]
+  ledgerNodeProfiles LedgerNodeProfile[]
 
   @@index([clientUserId])
   @@index([clientRecordId])
@@ -992,6 +1022,52 @@ model Sighting {
   @@index([occurredAt])
 }
 
+model LedgerEdge {
+  id                String             @id @default(cuid())
+  fromKind          String
+  fromId            String
+  toKind            String
+  toId              String
+  category          LedgerEdgeCategory @default(OBSERVATION)
+  label             String?
+  certainty         LedgerCertainty    @default(CONFIRMED)
+  alertLevel        LedgerAlertLevel   @default(NONE)
+  observationsJson  Json?
+  observationCount  Int                @default(1)
+  backfillKey       String?            @unique
+  createdByUserId   String?
+  createdBy         User?              @relation("LedgerEdgeCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([fromKind, fromId])
+  @@index([toKind, toId])
+  @@index([category])
+  @@index([updatedAt])
+}
+
+model LedgerNodeProfile {
+  nodeKey                String           @id
+  territoryColor         String?
+  territoryEnabled       Boolean          @default(false)
+  alertLevel             LedgerAlertLevel @default(NONE)
+  linkedClientRecordId   String?
+  linkedClientRecord     ClientRecord?    @relation(fields: [linkedClientRecordId], references: [id], onDelete: SetNull)
+  linkedOrganizationId   String?
+  linkedOrganization     EmployerOrganization? @relation(fields: [linkedOrganizationId], references: [id], onDelete: SetNull)
+  linkedMatterId         String?
+  linkedMatter           Matter?          @relation(fields: [linkedMatterId], references: [id], onDelete: SetNull)
+  updatedAt              DateTime         @updatedAt
+
+  @@index([linkedClientRecordId])
+  @@index([linkedMatterId])
+}
+
+model LedgerMeta {
+  id              String @id @default("singleton")
+  backfillVersion Int    @default(0)
+}
+
 model Attachment {
   id           String   @id @default(cuid())
   storageKey   String
@@ -1041,6 +1117,7 @@ model EmployerOrganization {
   patronAttachmentRequests PatronAttachmentRequest[]
   accountClaimRequests   AccountClaimRequest[]
   serviceOfferings        OrgServiceOffering[]
+  ledgerNodeProfiles     LedgerNodeProfile[]
   agreementsAsAuthor      InterOrgAgreement[] @relation("InterOrgAgreementAuthor")
   agreementsAsCounterparty InterOrgAgreement[] @relation("InterOrgAgreementCounterparty")
   agreementsAsPayer       InterOrgAgreement[] @relation("InterOrgAgreementPayer")

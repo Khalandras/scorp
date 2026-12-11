@@ -1,3 +1,7 @@
+import { ensureLedgerBackfillIfNeeded } from "@/lib/ledger/backfill-edges";
+import { parseObservationsJson } from "@/lib/ledger/ledger-edge-merge";
+import { sinceToDate, territoryColorForNodeKey, type LedgerSinceFilter } from "@/lib/ledger/ledger-edge-types";
+import { edgePairKey, legacyKindToCategory } from "@/lib/ledger/ledger-legacy-cover";
 import { scorpDb } from "@khalandras/db-scorp";
 import {
   type BuildLedgerGraphInput,
@@ -7,6 +11,7 @@ import {
   type LedgerLinkKind,
   type LedgerNodeKind,
   MAX_NODES,
+  canonicalLinkId,
   linkId,
   nodeId,
   parseNodeId,
@@ -92,13 +97,32 @@ async function resolveFocus(input: BuildLedgerGraphInput): Promise<Ref | null> {
 type GraphAcc = {
   nodes: Map<string, LedgerGraphNode>;
   links: Map<string, LedgerGraphLink>;
+  canonicalPairs: Set<string>;
 };
+
+function newGraphAcc(): GraphAcc {
+  return { nodes: new Map(), links: new Map(), canonicalPairs: new Set() };
+}
 
 function addLink(acc: GraphAcc, kind: LedgerLinkKind, source: string, target: string, weight = 1) {
   if (acc.nodes.size >= MAX_NODES) return;
+  const cat = legacyKindToCategory(kind);
+  const coverKey = `${edgePairKey(source, target)}|${cat}`;
+  if (acc.canonicalPairs.has(coverKey)) return;
   const id = linkId(kind, source, target);
   if (!acc.links.has(id)) {
-    acc.links.set(id, { id, kind, source, target, weight });
+    acc.links.set(id, {
+      id,
+      kind,
+      source,
+      target,
+      weight,
+      category: cat,
+      label: null,
+      certainty: "CONFIRMED",
+      alertLevel: "NONE",
+      observationCount: 1,
+    });
   }
 }
 
@@ -302,8 +326,95 @@ async function resolveCameraFocusId(
   return acc.nodes.has(composite) ? composite : null;
 }
 
+function buildDegreeMap(links: Iterable<LedgerGraphLink>): Map<string, number> {
+  const degree = new Map<string, number>();
+  const bump = (id: string) => degree.set(id, (degree.get(id) ?? 0) + 1);
+  for (const l of links) {
+    bump(l.source);
+    bump(l.target);
+  }
+  return degree;
+}
+
+async function mergeCanonicalEdges(acc: GraphAcc, since: LedgerSinceFilter) {
+  const sinceDate = sinceToDate(since);
+  const edges = await scorpDb.ledgerEdge.findMany({
+    where: sinceDate ? { updatedAt: { gte: sinceDate } } : undefined,
+    take: 2500,
+    orderBy: { updatedAt: "desc" },
+  });
+  for (const e of edges) {
+    if (!parseNodeId(nodeId(e.fromKind as LedgerNodeKind, e.fromId))) continue;
+    if (!parseNodeId(nodeId(e.toKind as LedgerNodeKind, e.toId))) continue;
+    const source = nodeId(e.fromKind as LedgerNodeKind, e.fromId);
+    const target = nodeId(e.toKind as LedgerNodeKind, e.toId);
+    acc.canonicalPairs.add(`${edgePairKey(source, target)}|${e.category}`);
+    acc.links.set(canonicalLinkId(e.id), {
+      id: canonicalLinkId(e.id),
+      source,
+      target,
+      weight: Math.min(3, 1 + (e.observationCount - 1) * 0.12),
+      category: e.category,
+      label: e.label,
+      certainty: e.certainty,
+      alertLevel: e.alertLevel,
+      observationCount: e.observationCount,
+      observations: parseObservationsJson(e.observationsJson),
+    });
+  }
+  await hydrateMissingEndpoints(acc);
+}
+
+async function applyNodeProfiles(acc: GraphAcc) {
+  const keys = [...acc.nodes.keys()];
+  if (keys.length === 0) return;
+  const profiles = await scorpDb.ledgerNodeProfile.findMany({
+    where: { nodeKey: { in: keys } },
+  });
+  const byKey = new Map(profiles.map((p) => [p.nodeKey, p]));
+  const degree = buildDegreeMap(acc.links.values());
+  for (const [id, node] of acc.nodes) {
+    const p = byKey.get(id);
+    if (p) {
+      node.meta = {
+        ...node.meta,
+        alertLevel: p.alertLevel,
+        territoryColor: p.territoryColor,
+        territoryEnabled: p.territoryEnabled,
+        linkedClientRecordId: p.linkedClientRecordId,
+        linkedOrganizationId: p.linkedOrganizationId,
+        linkedMatterId: p.linkedMatterId,
+      };
+    }
+    if (node.kind === "group") {
+      const deg = degree.get(id) ?? 0;
+      if (deg >= 3 && !node.meta.territoryEnabled) {
+        node.meta.territoryEnabled = true;
+        node.meta.territoryColor = node.meta.territoryColor ?? territoryColorForNodeKey(id);
+      }
+    }
+  }
+}
+
+async function finalizeGraphPayload(
+  acc: GraphAcc,
+  input: BuildLedgerGraphInput,
+  truncated: boolean,
+  focusId: string | null,
+): Promise<LedgerGraphPayload> {
+  const since = input.since ?? "all";
+  await mergeCanonicalEdges(acc, since);
+  await applyNodeProfiles(acc);
+  return {
+    nodes: [...acc.nodes.values()],
+    links: [...acc.links.values()],
+    truncated,
+    focusId,
+  };
+}
+
 async function buildFullLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
-  const acc: GraphAcc = { nodes: new Map(), links: new Map() };
+  const acc = newGraphAcc();
   const perKind = Math.floor(MAX_NODES / 4);
 
   const [persons, vehicles, groups, places] = await Promise.all([
@@ -357,12 +468,7 @@ async function buildFullLedgerGraph(input: BuildLedgerGraphInput): Promise<Ledge
 
   const focusId = await resolveCameraFocusId(input, acc);
 
-  return {
-    nodes: [...acc.nodes.values()],
-    links: [...acc.links.values()],
-    truncated,
-    focusId,
-  };
+  return finalizeGraphPayload(acc, input, truncated, focusId);
 }
 
 async function buildOrganizationLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
@@ -378,7 +484,7 @@ async function buildOrganizationLedgerGraph(input: BuildLedgerGraphInput): Promi
     select: { id: true },
   });
 
-  const acc: GraphAcc = { nodes: new Map(), links: new Map() };
+  const acc = newGraphAcc();
   for (const m of matters) {
     if (acc.nodes.size >= MAX_NODES) break;
     await expandMatter(acc, m.id);
@@ -392,18 +498,13 @@ async function buildOrganizationLedgerGraph(input: BuildLedgerGraphInput): Promi
     acc,
   );
 
-  return {
-    nodes: [...acc.nodes.values()],
-    links: [...acc.links.values()],
-    truncated,
-    focusId,
-  };
+  return finalizeGraphPayload(acc, input, truncated, focusId);
 }
 
 async function buildBfsLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
   const depth = Math.min(3, Math.max(1, input.depth ?? 2));
   const focus = await resolveFocus(input);
-  const acc: GraphAcc = { nodes: new Map(), links: new Map() };
+  const acc = newGraphAcc();
 
   if (!focus) {
     return { nodes: [], links: [], truncated: false, focusId: null };
@@ -434,15 +535,11 @@ async function buildBfsLedgerGraph(input: BuildLedgerGraphInput): Promise<Ledger
 
   const truncated = acc.nodes.size >= MAX_NODES || queue.length > 0;
 
-  return {
-    nodes: [...acc.nodes.values()],
-    links: [...acc.links.values()],
-    truncated,
-    focusId: nodeId(focus.kind, focus.id),
-  };
+  return finalizeGraphPayload(acc, input, truncated, nodeId(focus.kind, focus.id));
 }
 
 export async function buildLedgerGraph(input: BuildLedgerGraphInput): Promise<LedgerGraphPayload> {
+  await ensureLedgerBackfillIfNeeded();
   if (input.organizationId?.trim()) return buildOrganizationLedgerGraph(input);
   const useBfs = Boolean(input.matterId?.trim() || input.q?.trim());
   if (useBfs) return buildBfsLedgerGraph(input);

@@ -179,6 +179,21 @@ export type PersonGroupLink = $Result.DefaultSelection<Prisma.$PersonGroupLinkPa
  */
 export type Sighting = $Result.DefaultSelection<Prisma.$SightingPayload>
 /**
+ * Model LedgerEdge
+ * 
+ */
+export type LedgerEdge = $Result.DefaultSelection<Prisma.$LedgerEdgePayload>
+/**
+ * Model LedgerNodeProfile
+ * 
+ */
+export type LedgerNodeProfile = $Result.DefaultSelection<Prisma.$LedgerNodeProfilePayload>
+/**
+ * Model LedgerMeta
+ * 
+ */
+export type LedgerMeta = $Result.DefaultSelection<Prisma.$LedgerMetaPayload>
+/**
  * Model Attachment
  * 
  */
@@ -586,6 +601,42 @@ export const LedgerPersonStatus: {
 export type LedgerPersonStatus = (typeof LedgerPersonStatus)[keyof typeof LedgerPersonStatus]
 
 
+export const LedgerEdgeCategory: {
+  FAMILY: 'FAMILY',
+  ROMANTIC: 'ROMANTIC',
+  FRIENDLY: 'FRIENDLY',
+  PARTNER: 'PARTNER',
+  HIERARCHY: 'HIERARCHY',
+  CLIENT_DEFENSE: 'CLIENT_DEFENSE',
+  MEMBERSHIP: 'MEMBERSHIP',
+  PROPERTY: 'PROPERTY',
+  VEHICLE_USE: 'VEHICLE_USE',
+  LOCATION: 'LOCATION',
+  RIVALRY: 'RIVALRY',
+  FINANCIAL: 'FINANCIAL',
+  OBSERVATION: 'OBSERVATION'
+};
+
+export type LedgerEdgeCategory = (typeof LedgerEdgeCategory)[keyof typeof LedgerEdgeCategory]
+
+
+export const LedgerCertainty: {
+  CONFIRMED: 'CONFIRMED',
+  RUMOR: 'RUMOR'
+};
+
+export type LedgerCertainty = (typeof LedgerCertainty)[keyof typeof LedgerCertainty]
+
+
+export const LedgerAlertLevel: {
+  NONE: 'NONE',
+  WATCH: 'WATCH',
+  CRITICAL: 'CRITICAL'
+};
+
+export type LedgerAlertLevel = (typeof LedgerAlertLevel)[keyof typeof LedgerAlertLevel]
+
+
 export const ClientEngagementStatus: {
   DRAFT: 'DRAFT',
   NEGOTIATING: 'NEGOTIATING',
@@ -878,6 +929,18 @@ export const AssignmentRole: typeof $Enums.AssignmentRole
 export type LedgerPersonStatus = $Enums.LedgerPersonStatus
 
 export const LedgerPersonStatus: typeof $Enums.LedgerPersonStatus
+
+export type LedgerEdgeCategory = $Enums.LedgerEdgeCategory
+
+export const LedgerEdgeCategory: typeof $Enums.LedgerEdgeCategory
+
+export type LedgerCertainty = $Enums.LedgerCertainty
+
+export const LedgerCertainty: typeof $Enums.LedgerCertainty
+
+export type LedgerAlertLevel = $Enums.LedgerAlertLevel
+
+export const LedgerAlertLevel: typeof $Enums.LedgerAlertLevel
 
 export type ClientEngagementStatus = $Enums.ClientEngagementStatus
 
@@ -1398,6 +1461,36 @@ export class PrismaClient<
     * ```
     */
   get sighting(): Prisma.SightingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ledgerEdge`: Exposes CRUD operations for the **LedgerEdge** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LedgerEdges
+    * const ledgerEdges = await prisma.ledgerEdge.findMany()
+    * ```
+    */
+  get ledgerEdge(): Prisma.LedgerEdgeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ledgerNodeProfile`: Exposes CRUD operations for the **LedgerNodeProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LedgerNodeProfiles
+    * const ledgerNodeProfiles = await prisma.ledgerNodeProfile.findMany()
+    * ```
+    */
+  get ledgerNodeProfile(): Prisma.LedgerNodeProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ledgerMeta`: Exposes CRUD operations for the **LedgerMeta** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LedgerMetas
+    * const ledgerMetas = await prisma.ledgerMeta.findMany()
+    * ```
+    */
+  get ledgerMeta(): Prisma.LedgerMetaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.attachment`: Exposes CRUD operations for the **Attachment** model.
@@ -2082,6 +2175,9 @@ export namespace Prisma {
     LedgerGroup: 'LedgerGroup',
     PersonGroupLink: 'PersonGroupLink',
     Sighting: 'Sighting',
+    LedgerEdge: 'LedgerEdge',
+    LedgerNodeProfile: 'LedgerNodeProfile',
+    LedgerMeta: 'LedgerMeta',
     Attachment: 'Attachment',
     EmployerOrganization: 'EmployerOrganization',
     CrmInteractionLog: 'CrmInteractionLog',
@@ -2121,7 +2217,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "ledgerEdge" | "ledgerNodeProfile" | "ledgerMeta" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4567,6 +4663,228 @@ export namespace Prisma {
           }
         }
       }
+      LedgerEdge: {
+        payload: Prisma.$LedgerEdgePayload<ExtArgs>
+        fields: Prisma.LedgerEdgeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LedgerEdgeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LedgerEdgeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          findFirst: {
+            args: Prisma.LedgerEdgeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LedgerEdgeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          findMany: {
+            args: Prisma.LedgerEdgeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>[]
+          }
+          create: {
+            args: Prisma.LedgerEdgeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          createMany: {
+            args: Prisma.LedgerEdgeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LedgerEdgeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>[]
+          }
+          delete: {
+            args: Prisma.LedgerEdgeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          update: {
+            args: Prisma.LedgerEdgeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          deleteMany: {
+            args: Prisma.LedgerEdgeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LedgerEdgeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LedgerEdgeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>[]
+          }
+          upsert: {
+            args: Prisma.LedgerEdgeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEdgePayload>
+          }
+          aggregate: {
+            args: Prisma.LedgerEdgeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLedgerEdge>
+          }
+          groupBy: {
+            args: Prisma.LedgerEdgeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LedgerEdgeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LedgerEdgeCountArgs<ExtArgs>
+            result: $Utils.Optional<LedgerEdgeCountAggregateOutputType> | number
+          }
+        }
+      }
+      LedgerNodeProfile: {
+        payload: Prisma.$LedgerNodeProfilePayload<ExtArgs>
+        fields: Prisma.LedgerNodeProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LedgerNodeProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LedgerNodeProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.LedgerNodeProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LedgerNodeProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          findMany: {
+            args: Prisma.LedgerNodeProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>[]
+          }
+          create: {
+            args: Prisma.LedgerNodeProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          createMany: {
+            args: Prisma.LedgerNodeProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LedgerNodeProfileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>[]
+          }
+          delete: {
+            args: Prisma.LedgerNodeProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          update: {
+            args: Prisma.LedgerNodeProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.LedgerNodeProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LedgerNodeProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LedgerNodeProfileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>[]
+          }
+          upsert: {
+            args: Prisma.LedgerNodeProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerNodeProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.LedgerNodeProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLedgerNodeProfile>
+          }
+          groupBy: {
+            args: Prisma.LedgerNodeProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LedgerNodeProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LedgerNodeProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<LedgerNodeProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      LedgerMeta: {
+        payload: Prisma.$LedgerMetaPayload<ExtArgs>
+        fields: Prisma.LedgerMetaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LedgerMetaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LedgerMetaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          findFirst: {
+            args: Prisma.LedgerMetaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LedgerMetaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          findMany: {
+            args: Prisma.LedgerMetaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>[]
+          }
+          create: {
+            args: Prisma.LedgerMetaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          createMany: {
+            args: Prisma.LedgerMetaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LedgerMetaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>[]
+          }
+          delete: {
+            args: Prisma.LedgerMetaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          update: {
+            args: Prisma.LedgerMetaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          deleteMany: {
+            args: Prisma.LedgerMetaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LedgerMetaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LedgerMetaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>[]
+          }
+          upsert: {
+            args: Prisma.LedgerMetaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerMetaPayload>
+          }
+          aggregate: {
+            args: Prisma.LedgerMetaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLedgerMeta>
+          }
+          groupBy: {
+            args: Prisma.LedgerMetaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LedgerMetaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LedgerMetaCountArgs<ExtArgs>
+            result: $Utils.Optional<LedgerMetaCountAggregateOutputType> | number
+          }
+        }
+      }
       Attachment: {
         payload: Prisma.$AttachmentPayload<ExtArgs>
         fields: Prisma.AttachmentFieldRefs
@@ -6250,6 +6568,9 @@ export namespace Prisma {
     ledgerGroup?: LedgerGroupOmit
     personGroupLink?: PersonGroupLinkOmit
     sighting?: SightingOmit
+    ledgerEdge?: LedgerEdgeOmit
+    ledgerNodeProfile?: LedgerNodeProfileOmit
+    ledgerMeta?: LedgerMetaOmit
     attachment?: AttachmentOmit
     employerOrganization?: EmployerOrganizationOmit
     crmInteractionLog?: CrmInteractionLogOmit
@@ -6403,6 +6724,7 @@ export namespace Prisma {
     procedureActsCreated: number
     procedureActsUpdated: number
     procedureActRevisions: number
+    ledgerEdgesCreated: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6458,6 +6780,7 @@ export namespace Prisma {
     procedureActsCreated?: boolean | UserCountOutputTypeCountProcedureActsCreatedArgs
     procedureActsUpdated?: boolean | UserCountOutputTypeCountProcedureActsUpdatedArgs
     procedureActRevisions?: boolean | UserCountOutputTypeCountProcedureActRevisionsArgs
+    ledgerEdgesCreated?: boolean | UserCountOutputTypeCountLedgerEdgesCreatedArgs
   }
 
   // Custom InputTypes
@@ -6835,6 +7158,13 @@ export namespace Prisma {
     where?: ProcedureActRevisionWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLedgerEdgesCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerEdgeWhereInput
+  }
+
 
   /**
    * Count Type LegalArticleCountOutputType
@@ -6880,6 +7210,7 @@ export namespace Prisma {
     matterParticipants: number
     crmInteractionLogs: number
     procedureActs: number
+    ledgerNodeProfiles: number
   }
 
   export type ClientRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6891,6 +7222,7 @@ export namespace Prisma {
     matterParticipants?: boolean | ClientRecordCountOutputTypeCountMatterParticipantsArgs
     crmInteractionLogs?: boolean | ClientRecordCountOutputTypeCountCrmInteractionLogsArgs
     procedureActs?: boolean | ClientRecordCountOutputTypeCountProcedureActsArgs
+    ledgerNodeProfiles?: boolean | ClientRecordCountOutputTypeCountLedgerNodeProfilesArgs
   }
 
   // Custom InputTypes
@@ -6960,6 +7292,13 @@ export namespace Prisma {
     where?: ProcedureActWhereInput
   }
 
+  /**
+   * ClientRecordCountOutputType without action
+   */
+  export type ClientRecordCountOutputTypeCountLedgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerNodeProfileWhereInput
+  }
+
 
   /**
    * Count Type MatterCountOutputType
@@ -6987,6 +7326,7 @@ export namespace Prisma {
     exports: number
     crmInteractionLogs: number
     procedureActs: number
+    ledgerNodeProfiles: number
   }
 
   export type MatterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7011,6 +7351,7 @@ export namespace Prisma {
     exports?: boolean | MatterCountOutputTypeCountExportsArgs
     crmInteractionLogs?: boolean | MatterCountOutputTypeCountCrmInteractionLogsArgs
     procedureActs?: boolean | MatterCountOutputTypeCountProcedureActsArgs
+    ledgerNodeProfiles?: boolean | MatterCountOutputTypeCountLedgerNodeProfilesArgs
   }
 
   // Custom InputTypes
@@ -7169,6 +7510,13 @@ export namespace Prisma {
    */
   export type MatterCountOutputTypeCountProcedureActsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProcedureActWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountLedgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerNodeProfileWhereInput
   }
 
 
@@ -7462,6 +7810,7 @@ export namespace Prisma {
     patronAttachmentRequests: number
     accountClaimRequests: number
     serviceOfferings: number
+    ledgerNodeProfiles: number
     agreementsAsAuthor: number
     agreementsAsCounterparty: number
     agreementsAsPayer: number
@@ -7479,6 +7828,7 @@ export namespace Prisma {
     patronAttachmentRequests?: boolean | EmployerOrganizationCountOutputTypeCountPatronAttachmentRequestsArgs
     accountClaimRequests?: boolean | EmployerOrganizationCountOutputTypeCountAccountClaimRequestsArgs
     serviceOfferings?: boolean | EmployerOrganizationCountOutputTypeCountServiceOfferingsArgs
+    ledgerNodeProfiles?: boolean | EmployerOrganizationCountOutputTypeCountLedgerNodeProfilesArgs
     agreementsAsAuthor?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsAuthorArgs
     agreementsAsCounterparty?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsCounterpartyArgs
     agreementsAsPayer?: boolean | EmployerOrganizationCountOutputTypeCountAgreementsAsPayerArgs
@@ -7564,6 +7914,13 @@ export namespace Prisma {
    */
   export type EmployerOrganizationCountOutputTypeCountServiceOfferingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrgServiceOfferingWhereInput
+  }
+
+  /**
+   * EmployerOrganizationCountOutputType without action
+   */
+  export type EmployerOrganizationCountOutputTypeCountLedgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerNodeProfileWhereInput
   }
 
   /**
@@ -8131,6 +8488,7 @@ export namespace Prisma {
     procedureActsCreated?: boolean | User$procedureActsCreatedArgs<ExtArgs>
     procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
     procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
+    ledgerEdgesCreated?: boolean | User$ledgerEdgesCreatedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -8243,6 +8601,7 @@ export namespace Prisma {
     procedureActsCreated?: boolean | User$procedureActsCreatedArgs<ExtArgs>
     procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
     procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
+    ledgerEdgesCreated?: boolean | User$ledgerEdgesCreatedArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8304,6 +8663,7 @@ export namespace Prisma {
       procedureActsCreated: Prisma.$ProcedureActPayload<ExtArgs>[]
       procedureActsUpdated: Prisma.$ProcedureActPayload<ExtArgs>[]
       procedureActRevisions: Prisma.$ProcedureActRevisionPayload<ExtArgs>[]
+      ledgerEdgesCreated: Prisma.$LedgerEdgePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8768,6 +9128,7 @@ export namespace Prisma {
     procedureActsCreated<T extends User$procedureActsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     procedureActsUpdated<T extends User$procedureActsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     procedureActRevisions<T extends User$procedureActRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ledgerEdgesCreated<T extends User$ledgerEdgesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$ledgerEdgesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10464,6 +10825,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * User.ledgerEdgesCreated
+   */
+  export type User$ledgerEdgesCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    where?: LedgerEdgeWhereInput
+    orderBy?: LedgerEdgeOrderByWithRelationInput | LedgerEdgeOrderByWithRelationInput[]
+    cursor?: LedgerEdgeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LedgerEdgeScalarFieldEnum | LedgerEdgeScalarFieldEnum[]
   }
 
   /**
@@ -15243,6 +15628,7 @@ export namespace Prisma {
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
     procedureActs?: boolean | ClientRecord$procedureActsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | ClientRecord$ledgerNodeProfilesArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientRecord"]>
 
@@ -15301,6 +15687,7 @@ export namespace Prisma {
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
     procedureActs?: boolean | ClientRecord$procedureActsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | ClientRecord$ledgerNodeProfilesArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15325,6 +15712,7 @@ export namespace Prisma {
       matterParticipants: Prisma.$MatterParticipantPayload<ExtArgs>[]
       crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
       procedureActs: Prisma.$ProcedureActPayload<ExtArgs>[]
+      ledgerNodeProfiles: Prisma.$LedgerNodeProfilePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15741,6 +16129,7 @@ export namespace Prisma {
     matterParticipants<T extends ClientRecord$matterParticipantsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$matterParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     crmInteractionLogs<T extends ClientRecord$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     procedureActs<T extends ClientRecord$procedureActsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$procedureActsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ledgerNodeProfiles<T extends ClientRecord$ledgerNodeProfilesArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$ledgerNodeProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16406,6 +16795,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClientRecord.ledgerNodeProfiles
+   */
+  export type ClientRecord$ledgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    where?: LedgerNodeProfileWhereInput
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
+  }
+
+  /**
    * ClientRecord without action
    */
   export type ClientRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16728,6 +17141,7 @@ export namespace Prisma {
     exports?: boolean | Matter$exportsArgs<ExtArgs>
     crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
     procedureActs?: boolean | Matter$procedureActsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | Matter$ledgerNodeProfilesArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matter"]>
 
@@ -16832,6 +17246,7 @@ export namespace Prisma {
     exports?: boolean | Matter$exportsArgs<ExtArgs>
     crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
     procedureActs?: boolean | Matter$procedureActsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | Matter$ledgerNodeProfilesArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16872,6 +17287,7 @@ export namespace Prisma {
       exports: Prisma.$MatterExportPayload<ExtArgs>[]
       crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
       procedureActs: Prisma.$ProcedureActPayload<ExtArgs>[]
+      ledgerNodeProfiles: Prisma.$LedgerNodeProfilePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -17312,6 +17728,7 @@ export namespace Prisma {
     exports<T extends Matter$exportsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$exportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterExportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     crmInteractionLogs<T extends Matter$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     procedureActs<T extends Matter$procedureActsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$procedureActsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ledgerNodeProfiles<T extends Matter$ledgerNodeProfilesArgs<ExtArgs> = {}>(args?: Subset<T, Matter$ledgerNodeProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18315,6 +18732,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * Matter.ledgerNodeProfiles
+   */
+  export type Matter$ledgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    where?: LedgerNodeProfileWhereInput
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
   }
 
   /**
@@ -48253,6 +48694,3403 @@ export namespace Prisma {
 
 
   /**
+   * Model LedgerEdge
+   */
+
+  export type AggregateLedgerEdge = {
+    _count: LedgerEdgeCountAggregateOutputType | null
+    _avg: LedgerEdgeAvgAggregateOutputType | null
+    _sum: LedgerEdgeSumAggregateOutputType | null
+    _min: LedgerEdgeMinAggregateOutputType | null
+    _max: LedgerEdgeMaxAggregateOutputType | null
+  }
+
+  export type LedgerEdgeAvgAggregateOutputType = {
+    observationCount: number | null
+  }
+
+  export type LedgerEdgeSumAggregateOutputType = {
+    observationCount: number | null
+  }
+
+  export type LedgerEdgeMinAggregateOutputType = {
+    id: string | null
+    fromKind: string | null
+    fromId: string | null
+    toKind: string | null
+    toId: string | null
+    category: $Enums.LedgerEdgeCategory | null
+    label: string | null
+    certainty: $Enums.LedgerCertainty | null
+    alertLevel: $Enums.LedgerAlertLevel | null
+    observationCount: number | null
+    backfillKey: string | null
+    createdByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LedgerEdgeMaxAggregateOutputType = {
+    id: string | null
+    fromKind: string | null
+    fromId: string | null
+    toKind: string | null
+    toId: string | null
+    category: $Enums.LedgerEdgeCategory | null
+    label: string | null
+    certainty: $Enums.LedgerCertainty | null
+    alertLevel: $Enums.LedgerAlertLevel | null
+    observationCount: number | null
+    backfillKey: string | null
+    createdByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LedgerEdgeCountAggregateOutputType = {
+    id: number
+    fromKind: number
+    fromId: number
+    toKind: number
+    toId: number
+    category: number
+    label: number
+    certainty: number
+    alertLevel: number
+    observationsJson: number
+    observationCount: number
+    backfillKey: number
+    createdByUserId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LedgerEdgeAvgAggregateInputType = {
+    observationCount?: true
+  }
+
+  export type LedgerEdgeSumAggregateInputType = {
+    observationCount?: true
+  }
+
+  export type LedgerEdgeMinAggregateInputType = {
+    id?: true
+    fromKind?: true
+    fromId?: true
+    toKind?: true
+    toId?: true
+    category?: true
+    label?: true
+    certainty?: true
+    alertLevel?: true
+    observationCount?: true
+    backfillKey?: true
+    createdByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LedgerEdgeMaxAggregateInputType = {
+    id?: true
+    fromKind?: true
+    fromId?: true
+    toKind?: true
+    toId?: true
+    category?: true
+    label?: true
+    certainty?: true
+    alertLevel?: true
+    observationCount?: true
+    backfillKey?: true
+    createdByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LedgerEdgeCountAggregateInputType = {
+    id?: true
+    fromKind?: true
+    fromId?: true
+    toKind?: true
+    toId?: true
+    category?: true
+    label?: true
+    certainty?: true
+    alertLevel?: true
+    observationsJson?: true
+    observationCount?: true
+    backfillKey?: true
+    createdByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LedgerEdgeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerEdge to aggregate.
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEdges to fetch.
+     */
+    orderBy?: LedgerEdgeOrderByWithRelationInput | LedgerEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LedgerEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LedgerEdges
+    **/
+    _count?: true | LedgerEdgeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LedgerEdgeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LedgerEdgeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LedgerEdgeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LedgerEdgeMaxAggregateInputType
+  }
+
+  export type GetLedgerEdgeAggregateType<T extends LedgerEdgeAggregateArgs> = {
+        [P in keyof T & keyof AggregateLedgerEdge]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLedgerEdge[P]>
+      : GetScalarType<T[P], AggregateLedgerEdge[P]>
+  }
+
+
+
+
+  export type LedgerEdgeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerEdgeWhereInput
+    orderBy?: LedgerEdgeOrderByWithAggregationInput | LedgerEdgeOrderByWithAggregationInput[]
+    by: LedgerEdgeScalarFieldEnum[] | LedgerEdgeScalarFieldEnum
+    having?: LedgerEdgeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LedgerEdgeCountAggregateInputType | true
+    _avg?: LedgerEdgeAvgAggregateInputType
+    _sum?: LedgerEdgeSumAggregateInputType
+    _min?: LedgerEdgeMinAggregateInputType
+    _max?: LedgerEdgeMaxAggregateInputType
+  }
+
+  export type LedgerEdgeGroupByOutputType = {
+    id: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category: $Enums.LedgerEdgeCategory
+    label: string | null
+    certainty: $Enums.LedgerCertainty
+    alertLevel: $Enums.LedgerAlertLevel
+    observationsJson: JsonValue | null
+    observationCount: number
+    backfillKey: string | null
+    createdByUserId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LedgerEdgeCountAggregateOutputType | null
+    _avg: LedgerEdgeAvgAggregateOutputType | null
+    _sum: LedgerEdgeSumAggregateOutputType | null
+    _min: LedgerEdgeMinAggregateOutputType | null
+    _max: LedgerEdgeMaxAggregateOutputType | null
+  }
+
+  type GetLedgerEdgeGroupByPayload<T extends LedgerEdgeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LedgerEdgeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LedgerEdgeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LedgerEdgeGroupByOutputType[P]>
+            : GetScalarType<T[P], LedgerEdgeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LedgerEdgeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    fromKind?: boolean
+    fromId?: boolean
+    toKind?: boolean
+    toId?: boolean
+    category?: boolean
+    label?: boolean
+    certainty?: boolean
+    alertLevel?: boolean
+    observationsJson?: boolean
+    observationCount?: boolean
+    backfillKey?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerEdge"]>
+
+  export type LedgerEdgeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    fromKind?: boolean
+    fromId?: boolean
+    toKind?: boolean
+    toId?: boolean
+    category?: boolean
+    label?: boolean
+    certainty?: boolean
+    alertLevel?: boolean
+    observationsJson?: boolean
+    observationCount?: boolean
+    backfillKey?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerEdge"]>
+
+  export type LedgerEdgeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    fromKind?: boolean
+    fromId?: boolean
+    toKind?: boolean
+    toId?: boolean
+    category?: boolean
+    label?: boolean
+    certainty?: boolean
+    alertLevel?: boolean
+    observationsJson?: boolean
+    observationCount?: boolean
+    backfillKey?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerEdge"]>
+
+  export type LedgerEdgeSelectScalar = {
+    id?: boolean
+    fromKind?: boolean
+    fromId?: boolean
+    toKind?: boolean
+    toId?: boolean
+    category?: boolean
+    label?: boolean
+    certainty?: boolean
+    alertLevel?: boolean
+    observationsJson?: boolean
+    observationCount?: boolean
+    backfillKey?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LedgerEdgeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fromKind" | "fromId" | "toKind" | "toId" | "category" | "label" | "certainty" | "alertLevel" | "observationsJson" | "observationCount" | "backfillKey" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["ledgerEdge"]>
+  export type LedgerEdgeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }
+  export type LedgerEdgeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }
+  export type LedgerEdgeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | LedgerEdge$createdByArgs<ExtArgs>
+  }
+
+  export type $LedgerEdgePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LedgerEdge"
+    objects: {
+      createdBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      fromKind: string
+      fromId: string
+      toKind: string
+      toId: string
+      category: $Enums.LedgerEdgeCategory
+      label: string | null
+      certainty: $Enums.LedgerCertainty
+      alertLevel: $Enums.LedgerAlertLevel
+      observationsJson: Prisma.JsonValue | null
+      observationCount: number
+      backfillKey: string | null
+      createdByUserId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["ledgerEdge"]>
+    composites: {}
+  }
+
+  type LedgerEdgeGetPayload<S extends boolean | null | undefined | LedgerEdgeDefaultArgs> = $Result.GetResult<Prisma.$LedgerEdgePayload, S>
+
+  type LedgerEdgeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LedgerEdgeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LedgerEdgeCountAggregateInputType | true
+    }
+
+  export interface LedgerEdgeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LedgerEdge'], meta: { name: 'LedgerEdge' } }
+    /**
+     * Find zero or one LedgerEdge that matches the filter.
+     * @param {LedgerEdgeFindUniqueArgs} args - Arguments to find a LedgerEdge
+     * @example
+     * // Get one LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LedgerEdgeFindUniqueArgs>(args: SelectSubset<T, LedgerEdgeFindUniqueArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LedgerEdge that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LedgerEdgeFindUniqueOrThrowArgs} args - Arguments to find a LedgerEdge
+     * @example
+     * // Get one LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LedgerEdgeFindUniqueOrThrowArgs>(args: SelectSubset<T, LedgerEdgeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerEdge that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeFindFirstArgs} args - Arguments to find a LedgerEdge
+     * @example
+     * // Get one LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LedgerEdgeFindFirstArgs>(args?: SelectSubset<T, LedgerEdgeFindFirstArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerEdge that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeFindFirstOrThrowArgs} args - Arguments to find a LedgerEdge
+     * @example
+     * // Get one LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LedgerEdgeFindFirstOrThrowArgs>(args?: SelectSubset<T, LedgerEdgeFindFirstOrThrowArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LedgerEdges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LedgerEdges
+     * const ledgerEdges = await prisma.ledgerEdge.findMany()
+     * 
+     * // Get first 10 LedgerEdges
+     * const ledgerEdges = await prisma.ledgerEdge.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ledgerEdgeWithIdOnly = await prisma.ledgerEdge.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LedgerEdgeFindManyArgs>(args?: SelectSubset<T, LedgerEdgeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LedgerEdge.
+     * @param {LedgerEdgeCreateArgs} args - Arguments to create a LedgerEdge.
+     * @example
+     * // Create one LedgerEdge
+     * const LedgerEdge = await prisma.ledgerEdge.create({
+     *   data: {
+     *     // ... data to create a LedgerEdge
+     *   }
+     * })
+     * 
+     */
+    create<T extends LedgerEdgeCreateArgs>(args: SelectSubset<T, LedgerEdgeCreateArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LedgerEdges.
+     * @param {LedgerEdgeCreateManyArgs} args - Arguments to create many LedgerEdges.
+     * @example
+     * // Create many LedgerEdges
+     * const ledgerEdge = await prisma.ledgerEdge.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LedgerEdgeCreateManyArgs>(args?: SelectSubset<T, LedgerEdgeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LedgerEdges and returns the data saved in the database.
+     * @param {LedgerEdgeCreateManyAndReturnArgs} args - Arguments to create many LedgerEdges.
+     * @example
+     * // Create many LedgerEdges
+     * const ledgerEdge = await prisma.ledgerEdge.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LedgerEdges and only return the `id`
+     * const ledgerEdgeWithIdOnly = await prisma.ledgerEdge.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LedgerEdgeCreateManyAndReturnArgs>(args?: SelectSubset<T, LedgerEdgeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LedgerEdge.
+     * @param {LedgerEdgeDeleteArgs} args - Arguments to delete one LedgerEdge.
+     * @example
+     * // Delete one LedgerEdge
+     * const LedgerEdge = await prisma.ledgerEdge.delete({
+     *   where: {
+     *     // ... filter to delete one LedgerEdge
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LedgerEdgeDeleteArgs>(args: SelectSubset<T, LedgerEdgeDeleteArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LedgerEdge.
+     * @param {LedgerEdgeUpdateArgs} args - Arguments to update one LedgerEdge.
+     * @example
+     * // Update one LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LedgerEdgeUpdateArgs>(args: SelectSubset<T, LedgerEdgeUpdateArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LedgerEdges.
+     * @param {LedgerEdgeDeleteManyArgs} args - Arguments to filter LedgerEdges to delete.
+     * @example
+     * // Delete a few LedgerEdges
+     * const { count } = await prisma.ledgerEdge.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LedgerEdgeDeleteManyArgs>(args?: SelectSubset<T, LedgerEdgeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerEdges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LedgerEdges
+     * const ledgerEdge = await prisma.ledgerEdge.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LedgerEdgeUpdateManyArgs>(args: SelectSubset<T, LedgerEdgeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerEdges and returns the data updated in the database.
+     * @param {LedgerEdgeUpdateManyAndReturnArgs} args - Arguments to update many LedgerEdges.
+     * @example
+     * // Update many LedgerEdges
+     * const ledgerEdge = await prisma.ledgerEdge.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LedgerEdges and only return the `id`
+     * const ledgerEdgeWithIdOnly = await prisma.ledgerEdge.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LedgerEdgeUpdateManyAndReturnArgs>(args: SelectSubset<T, LedgerEdgeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LedgerEdge.
+     * @param {LedgerEdgeUpsertArgs} args - Arguments to update or create a LedgerEdge.
+     * @example
+     * // Update or create a LedgerEdge
+     * const ledgerEdge = await prisma.ledgerEdge.upsert({
+     *   create: {
+     *     // ... data to create a LedgerEdge
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LedgerEdge we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LedgerEdgeUpsertArgs>(args: SelectSubset<T, LedgerEdgeUpsertArgs<ExtArgs>>): Prisma__LedgerEdgeClient<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LedgerEdges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeCountArgs} args - Arguments to filter LedgerEdges to count.
+     * @example
+     * // Count the number of LedgerEdges
+     * const count = await prisma.ledgerEdge.count({
+     *   where: {
+     *     // ... the filter for the LedgerEdges we want to count
+     *   }
+     * })
+    **/
+    count<T extends LedgerEdgeCountArgs>(
+      args?: Subset<T, LedgerEdgeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LedgerEdgeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LedgerEdge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LedgerEdgeAggregateArgs>(args: Subset<T, LedgerEdgeAggregateArgs>): Prisma.PrismaPromise<GetLedgerEdgeAggregateType<T>>
+
+    /**
+     * Group by LedgerEdge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEdgeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LedgerEdgeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LedgerEdgeGroupByArgs['orderBy'] }
+        : { orderBy?: LedgerEdgeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LedgerEdgeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLedgerEdgeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LedgerEdge model
+   */
+  readonly fields: LedgerEdgeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LedgerEdge.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LedgerEdgeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdBy<T extends LedgerEdge$createdByArgs<ExtArgs> = {}>(args?: Subset<T, LedgerEdge$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LedgerEdge model
+   */
+  interface LedgerEdgeFieldRefs {
+    readonly id: FieldRef<"LedgerEdge", 'String'>
+    readonly fromKind: FieldRef<"LedgerEdge", 'String'>
+    readonly fromId: FieldRef<"LedgerEdge", 'String'>
+    readonly toKind: FieldRef<"LedgerEdge", 'String'>
+    readonly toId: FieldRef<"LedgerEdge", 'String'>
+    readonly category: FieldRef<"LedgerEdge", 'LedgerEdgeCategory'>
+    readonly label: FieldRef<"LedgerEdge", 'String'>
+    readonly certainty: FieldRef<"LedgerEdge", 'LedgerCertainty'>
+    readonly alertLevel: FieldRef<"LedgerEdge", 'LedgerAlertLevel'>
+    readonly observationsJson: FieldRef<"LedgerEdge", 'Json'>
+    readonly observationCount: FieldRef<"LedgerEdge", 'Int'>
+    readonly backfillKey: FieldRef<"LedgerEdge", 'String'>
+    readonly createdByUserId: FieldRef<"LedgerEdge", 'String'>
+    readonly createdAt: FieldRef<"LedgerEdge", 'DateTime'>
+    readonly updatedAt: FieldRef<"LedgerEdge", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LedgerEdge findUnique
+   */
+  export type LedgerEdgeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEdge to fetch.
+     */
+    where: LedgerEdgeWhereUniqueInput
+  }
+
+  /**
+   * LedgerEdge findUniqueOrThrow
+   */
+  export type LedgerEdgeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEdge to fetch.
+     */
+    where: LedgerEdgeWhereUniqueInput
+  }
+
+  /**
+   * LedgerEdge findFirst
+   */
+  export type LedgerEdgeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEdge to fetch.
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEdges to fetch.
+     */
+    orderBy?: LedgerEdgeOrderByWithRelationInput | LedgerEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerEdges.
+     */
+    cursor?: LedgerEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerEdges.
+     */
+    distinct?: LedgerEdgeScalarFieldEnum | LedgerEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEdge findFirstOrThrow
+   */
+  export type LedgerEdgeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEdge to fetch.
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEdges to fetch.
+     */
+    orderBy?: LedgerEdgeOrderByWithRelationInput | LedgerEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerEdges.
+     */
+    cursor?: LedgerEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEdges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerEdges.
+     */
+    distinct?: LedgerEdgeScalarFieldEnum | LedgerEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEdge findMany
+   */
+  export type LedgerEdgeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEdges to fetch.
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEdges to fetch.
+     */
+    orderBy?: LedgerEdgeOrderByWithRelationInput | LedgerEdgeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LedgerEdges.
+     */
+    cursor?: LedgerEdgeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEdges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEdges.
+     */
+    skip?: number
+    distinct?: LedgerEdgeScalarFieldEnum | LedgerEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEdge create
+   */
+  export type LedgerEdgeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LedgerEdge.
+     */
+    data: XOR<LedgerEdgeCreateInput, LedgerEdgeUncheckedCreateInput>
+  }
+
+  /**
+   * LedgerEdge createMany
+   */
+  export type LedgerEdgeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LedgerEdges.
+     */
+    data: LedgerEdgeCreateManyInput | LedgerEdgeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LedgerEdge createManyAndReturn
+   */
+  export type LedgerEdgeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * The data used to create many LedgerEdges.
+     */
+    data: LedgerEdgeCreateManyInput | LedgerEdgeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LedgerEdge update
+   */
+  export type LedgerEdgeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LedgerEdge.
+     */
+    data: XOR<LedgerEdgeUpdateInput, LedgerEdgeUncheckedUpdateInput>
+    /**
+     * Choose, which LedgerEdge to update.
+     */
+    where: LedgerEdgeWhereUniqueInput
+  }
+
+  /**
+   * LedgerEdge updateMany
+   */
+  export type LedgerEdgeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LedgerEdges.
+     */
+    data: XOR<LedgerEdgeUpdateManyMutationInput, LedgerEdgeUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerEdges to update
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * Limit how many LedgerEdges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerEdge updateManyAndReturn
+   */
+  export type LedgerEdgeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * The data used to update LedgerEdges.
+     */
+    data: XOR<LedgerEdgeUpdateManyMutationInput, LedgerEdgeUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerEdges to update
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * Limit how many LedgerEdges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LedgerEdge upsert
+   */
+  export type LedgerEdgeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LedgerEdge to update in case it exists.
+     */
+    where: LedgerEdgeWhereUniqueInput
+    /**
+     * In case the LedgerEdge found by the `where` argument doesn't exist, create a new LedgerEdge with this data.
+     */
+    create: XOR<LedgerEdgeCreateInput, LedgerEdgeUncheckedCreateInput>
+    /**
+     * In case the LedgerEdge was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LedgerEdgeUpdateInput, LedgerEdgeUncheckedUpdateInput>
+  }
+
+  /**
+   * LedgerEdge delete
+   */
+  export type LedgerEdgeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+    /**
+     * Filter which LedgerEdge to delete.
+     */
+    where: LedgerEdgeWhereUniqueInput
+  }
+
+  /**
+   * LedgerEdge deleteMany
+   */
+  export type LedgerEdgeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerEdges to delete
+     */
+    where?: LedgerEdgeWhereInput
+    /**
+     * Limit how many LedgerEdges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerEdge.createdBy
+   */
+  export type LedgerEdge$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * LedgerEdge without action
+   */
+  export type LedgerEdgeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEdge
+     */
+    select?: LedgerEdgeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerEdge
+     */
+    omit?: LedgerEdgeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEdgeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LedgerNodeProfile
+   */
+
+  export type AggregateLedgerNodeProfile = {
+    _count: LedgerNodeProfileCountAggregateOutputType | null
+    _min: LedgerNodeProfileMinAggregateOutputType | null
+    _max: LedgerNodeProfileMaxAggregateOutputType | null
+  }
+
+  export type LedgerNodeProfileMinAggregateOutputType = {
+    nodeKey: string | null
+    territoryColor: string | null
+    territoryEnabled: boolean | null
+    alertLevel: $Enums.LedgerAlertLevel | null
+    linkedClientRecordId: string | null
+    linkedOrganizationId: string | null
+    linkedMatterId: string | null
+    updatedAt: Date | null
+  }
+
+  export type LedgerNodeProfileMaxAggregateOutputType = {
+    nodeKey: string | null
+    territoryColor: string | null
+    territoryEnabled: boolean | null
+    alertLevel: $Enums.LedgerAlertLevel | null
+    linkedClientRecordId: string | null
+    linkedOrganizationId: string | null
+    linkedMatterId: string | null
+    updatedAt: Date | null
+  }
+
+  export type LedgerNodeProfileCountAggregateOutputType = {
+    nodeKey: number
+    territoryColor: number
+    territoryEnabled: number
+    alertLevel: number
+    linkedClientRecordId: number
+    linkedOrganizationId: number
+    linkedMatterId: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LedgerNodeProfileMinAggregateInputType = {
+    nodeKey?: true
+    territoryColor?: true
+    territoryEnabled?: true
+    alertLevel?: true
+    linkedClientRecordId?: true
+    linkedOrganizationId?: true
+    linkedMatterId?: true
+    updatedAt?: true
+  }
+
+  export type LedgerNodeProfileMaxAggregateInputType = {
+    nodeKey?: true
+    territoryColor?: true
+    territoryEnabled?: true
+    alertLevel?: true
+    linkedClientRecordId?: true
+    linkedOrganizationId?: true
+    linkedMatterId?: true
+    updatedAt?: true
+  }
+
+  export type LedgerNodeProfileCountAggregateInputType = {
+    nodeKey?: true
+    territoryColor?: true
+    territoryEnabled?: true
+    alertLevel?: true
+    linkedClientRecordId?: true
+    linkedOrganizationId?: true
+    linkedMatterId?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LedgerNodeProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerNodeProfile to aggregate.
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerNodeProfiles to fetch.
+     */
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerNodeProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerNodeProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LedgerNodeProfiles
+    **/
+    _count?: true | LedgerNodeProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LedgerNodeProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LedgerNodeProfileMaxAggregateInputType
+  }
+
+  export type GetLedgerNodeProfileAggregateType<T extends LedgerNodeProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateLedgerNodeProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLedgerNodeProfile[P]>
+      : GetScalarType<T[P], AggregateLedgerNodeProfile[P]>
+  }
+
+
+
+
+  export type LedgerNodeProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerNodeProfileWhereInput
+    orderBy?: LedgerNodeProfileOrderByWithAggregationInput | LedgerNodeProfileOrderByWithAggregationInput[]
+    by: LedgerNodeProfileScalarFieldEnum[] | LedgerNodeProfileScalarFieldEnum
+    having?: LedgerNodeProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LedgerNodeProfileCountAggregateInputType | true
+    _min?: LedgerNodeProfileMinAggregateInputType
+    _max?: LedgerNodeProfileMaxAggregateInputType
+  }
+
+  export type LedgerNodeProfileGroupByOutputType = {
+    nodeKey: string
+    territoryColor: string | null
+    territoryEnabled: boolean
+    alertLevel: $Enums.LedgerAlertLevel
+    linkedClientRecordId: string | null
+    linkedOrganizationId: string | null
+    linkedMatterId: string | null
+    updatedAt: Date
+    _count: LedgerNodeProfileCountAggregateOutputType | null
+    _min: LedgerNodeProfileMinAggregateOutputType | null
+    _max: LedgerNodeProfileMaxAggregateOutputType | null
+  }
+
+  type GetLedgerNodeProfileGroupByPayload<T extends LedgerNodeProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LedgerNodeProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LedgerNodeProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LedgerNodeProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], LedgerNodeProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LedgerNodeProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    nodeKey?: boolean
+    territoryColor?: boolean
+    territoryEnabled?: boolean
+    alertLevel?: boolean
+    linkedClientRecordId?: boolean
+    linkedOrganizationId?: boolean
+    linkedMatterId?: boolean
+    updatedAt?: boolean
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerNodeProfile"]>
+
+  export type LedgerNodeProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    nodeKey?: boolean
+    territoryColor?: boolean
+    territoryEnabled?: boolean
+    alertLevel?: boolean
+    linkedClientRecordId?: boolean
+    linkedOrganizationId?: boolean
+    linkedMatterId?: boolean
+    updatedAt?: boolean
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerNodeProfile"]>
+
+  export type LedgerNodeProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    nodeKey?: boolean
+    territoryColor?: boolean
+    territoryEnabled?: boolean
+    alertLevel?: boolean
+    linkedClientRecordId?: boolean
+    linkedOrganizationId?: boolean
+    linkedMatterId?: boolean
+    updatedAt?: boolean
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerNodeProfile"]>
+
+  export type LedgerNodeProfileSelectScalar = {
+    nodeKey?: boolean
+    territoryColor?: boolean
+    territoryEnabled?: boolean
+    alertLevel?: boolean
+    linkedClientRecordId?: boolean
+    linkedOrganizationId?: boolean
+    linkedMatterId?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LedgerNodeProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"nodeKey" | "territoryColor" | "territoryEnabled" | "alertLevel" | "linkedClientRecordId" | "linkedOrganizationId" | "linkedMatterId" | "updatedAt", ExtArgs["result"]["ledgerNodeProfile"]>
+  export type LedgerNodeProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }
+  export type LedgerNodeProfileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }
+  export type LedgerNodeProfileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    linkedClientRecord?: boolean | LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>
+    linkedOrganization?: boolean | LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>
+    linkedMatter?: boolean | LedgerNodeProfile$linkedMatterArgs<ExtArgs>
+  }
+
+  export type $LedgerNodeProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LedgerNodeProfile"
+    objects: {
+      linkedClientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
+      linkedOrganization: Prisma.$EmployerOrganizationPayload<ExtArgs> | null
+      linkedMatter: Prisma.$MatterPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      nodeKey: string
+      territoryColor: string | null
+      territoryEnabled: boolean
+      alertLevel: $Enums.LedgerAlertLevel
+      linkedClientRecordId: string | null
+      linkedOrganizationId: string | null
+      linkedMatterId: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["ledgerNodeProfile"]>
+    composites: {}
+  }
+
+  type LedgerNodeProfileGetPayload<S extends boolean | null | undefined | LedgerNodeProfileDefaultArgs> = $Result.GetResult<Prisma.$LedgerNodeProfilePayload, S>
+
+  type LedgerNodeProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LedgerNodeProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LedgerNodeProfileCountAggregateInputType | true
+    }
+
+  export interface LedgerNodeProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LedgerNodeProfile'], meta: { name: 'LedgerNodeProfile' } }
+    /**
+     * Find zero or one LedgerNodeProfile that matches the filter.
+     * @param {LedgerNodeProfileFindUniqueArgs} args - Arguments to find a LedgerNodeProfile
+     * @example
+     * // Get one LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LedgerNodeProfileFindUniqueArgs>(args: SelectSubset<T, LedgerNodeProfileFindUniqueArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LedgerNodeProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LedgerNodeProfileFindUniqueOrThrowArgs} args - Arguments to find a LedgerNodeProfile
+     * @example
+     * // Get one LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LedgerNodeProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, LedgerNodeProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerNodeProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileFindFirstArgs} args - Arguments to find a LedgerNodeProfile
+     * @example
+     * // Get one LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LedgerNodeProfileFindFirstArgs>(args?: SelectSubset<T, LedgerNodeProfileFindFirstArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerNodeProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileFindFirstOrThrowArgs} args - Arguments to find a LedgerNodeProfile
+     * @example
+     * // Get one LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LedgerNodeProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, LedgerNodeProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LedgerNodeProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LedgerNodeProfiles
+     * const ledgerNodeProfiles = await prisma.ledgerNodeProfile.findMany()
+     * 
+     * // Get first 10 LedgerNodeProfiles
+     * const ledgerNodeProfiles = await prisma.ledgerNodeProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `nodeKey`
+     * const ledgerNodeProfileWithNodeKeyOnly = await prisma.ledgerNodeProfile.findMany({ select: { nodeKey: true } })
+     * 
+     */
+    findMany<T extends LedgerNodeProfileFindManyArgs>(args?: SelectSubset<T, LedgerNodeProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LedgerNodeProfile.
+     * @param {LedgerNodeProfileCreateArgs} args - Arguments to create a LedgerNodeProfile.
+     * @example
+     * // Create one LedgerNodeProfile
+     * const LedgerNodeProfile = await prisma.ledgerNodeProfile.create({
+     *   data: {
+     *     // ... data to create a LedgerNodeProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends LedgerNodeProfileCreateArgs>(args: SelectSubset<T, LedgerNodeProfileCreateArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LedgerNodeProfiles.
+     * @param {LedgerNodeProfileCreateManyArgs} args - Arguments to create many LedgerNodeProfiles.
+     * @example
+     * // Create many LedgerNodeProfiles
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LedgerNodeProfileCreateManyArgs>(args?: SelectSubset<T, LedgerNodeProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LedgerNodeProfiles and returns the data saved in the database.
+     * @param {LedgerNodeProfileCreateManyAndReturnArgs} args - Arguments to create many LedgerNodeProfiles.
+     * @example
+     * // Create many LedgerNodeProfiles
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LedgerNodeProfiles and only return the `nodeKey`
+     * const ledgerNodeProfileWithNodeKeyOnly = await prisma.ledgerNodeProfile.createManyAndReturn({
+     *   select: { nodeKey: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LedgerNodeProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, LedgerNodeProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LedgerNodeProfile.
+     * @param {LedgerNodeProfileDeleteArgs} args - Arguments to delete one LedgerNodeProfile.
+     * @example
+     * // Delete one LedgerNodeProfile
+     * const LedgerNodeProfile = await prisma.ledgerNodeProfile.delete({
+     *   where: {
+     *     // ... filter to delete one LedgerNodeProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LedgerNodeProfileDeleteArgs>(args: SelectSubset<T, LedgerNodeProfileDeleteArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LedgerNodeProfile.
+     * @param {LedgerNodeProfileUpdateArgs} args - Arguments to update one LedgerNodeProfile.
+     * @example
+     * // Update one LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LedgerNodeProfileUpdateArgs>(args: SelectSubset<T, LedgerNodeProfileUpdateArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LedgerNodeProfiles.
+     * @param {LedgerNodeProfileDeleteManyArgs} args - Arguments to filter LedgerNodeProfiles to delete.
+     * @example
+     * // Delete a few LedgerNodeProfiles
+     * const { count } = await prisma.ledgerNodeProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LedgerNodeProfileDeleteManyArgs>(args?: SelectSubset<T, LedgerNodeProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerNodeProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LedgerNodeProfiles
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LedgerNodeProfileUpdateManyArgs>(args: SelectSubset<T, LedgerNodeProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerNodeProfiles and returns the data updated in the database.
+     * @param {LedgerNodeProfileUpdateManyAndReturnArgs} args - Arguments to update many LedgerNodeProfiles.
+     * @example
+     * // Update many LedgerNodeProfiles
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LedgerNodeProfiles and only return the `nodeKey`
+     * const ledgerNodeProfileWithNodeKeyOnly = await prisma.ledgerNodeProfile.updateManyAndReturn({
+     *   select: { nodeKey: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LedgerNodeProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, LedgerNodeProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LedgerNodeProfile.
+     * @param {LedgerNodeProfileUpsertArgs} args - Arguments to update or create a LedgerNodeProfile.
+     * @example
+     * // Update or create a LedgerNodeProfile
+     * const ledgerNodeProfile = await prisma.ledgerNodeProfile.upsert({
+     *   create: {
+     *     // ... data to create a LedgerNodeProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LedgerNodeProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LedgerNodeProfileUpsertArgs>(args: SelectSubset<T, LedgerNodeProfileUpsertArgs<ExtArgs>>): Prisma__LedgerNodeProfileClient<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LedgerNodeProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileCountArgs} args - Arguments to filter LedgerNodeProfiles to count.
+     * @example
+     * // Count the number of LedgerNodeProfiles
+     * const count = await prisma.ledgerNodeProfile.count({
+     *   where: {
+     *     // ... the filter for the LedgerNodeProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends LedgerNodeProfileCountArgs>(
+      args?: Subset<T, LedgerNodeProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LedgerNodeProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LedgerNodeProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LedgerNodeProfileAggregateArgs>(args: Subset<T, LedgerNodeProfileAggregateArgs>): Prisma.PrismaPromise<GetLedgerNodeProfileAggregateType<T>>
+
+    /**
+     * Group by LedgerNodeProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerNodeProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LedgerNodeProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LedgerNodeProfileGroupByArgs['orderBy'] }
+        : { orderBy?: LedgerNodeProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LedgerNodeProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLedgerNodeProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LedgerNodeProfile model
+   */
+  readonly fields: LedgerNodeProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LedgerNodeProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LedgerNodeProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    linkedClientRecord<T extends LedgerNodeProfile$linkedClientRecordArgs<ExtArgs> = {}>(args?: Subset<T, LedgerNodeProfile$linkedClientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    linkedOrganization<T extends LedgerNodeProfile$linkedOrganizationArgs<ExtArgs> = {}>(args?: Subset<T, LedgerNodeProfile$linkedOrganizationArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    linkedMatter<T extends LedgerNodeProfile$linkedMatterArgs<ExtArgs> = {}>(args?: Subset<T, LedgerNodeProfile$linkedMatterArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LedgerNodeProfile model
+   */
+  interface LedgerNodeProfileFieldRefs {
+    readonly nodeKey: FieldRef<"LedgerNodeProfile", 'String'>
+    readonly territoryColor: FieldRef<"LedgerNodeProfile", 'String'>
+    readonly territoryEnabled: FieldRef<"LedgerNodeProfile", 'Boolean'>
+    readonly alertLevel: FieldRef<"LedgerNodeProfile", 'LedgerAlertLevel'>
+    readonly linkedClientRecordId: FieldRef<"LedgerNodeProfile", 'String'>
+    readonly linkedOrganizationId: FieldRef<"LedgerNodeProfile", 'String'>
+    readonly linkedMatterId: FieldRef<"LedgerNodeProfile", 'String'>
+    readonly updatedAt: FieldRef<"LedgerNodeProfile", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LedgerNodeProfile findUnique
+   */
+  export type LedgerNodeProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerNodeProfile to fetch.
+     */
+    where: LedgerNodeProfileWhereUniqueInput
+  }
+
+  /**
+   * LedgerNodeProfile findUniqueOrThrow
+   */
+  export type LedgerNodeProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerNodeProfile to fetch.
+     */
+    where: LedgerNodeProfileWhereUniqueInput
+  }
+
+  /**
+   * LedgerNodeProfile findFirst
+   */
+  export type LedgerNodeProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerNodeProfile to fetch.
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerNodeProfiles to fetch.
+     */
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerNodeProfiles.
+     */
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerNodeProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerNodeProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerNodeProfiles.
+     */
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerNodeProfile findFirstOrThrow
+   */
+  export type LedgerNodeProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerNodeProfile to fetch.
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerNodeProfiles to fetch.
+     */
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerNodeProfiles.
+     */
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerNodeProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerNodeProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerNodeProfiles.
+     */
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerNodeProfile findMany
+   */
+  export type LedgerNodeProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerNodeProfiles to fetch.
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerNodeProfiles to fetch.
+     */
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LedgerNodeProfiles.
+     */
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerNodeProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerNodeProfiles.
+     */
+    skip?: number
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerNodeProfile create
+   */
+  export type LedgerNodeProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LedgerNodeProfile.
+     */
+    data: XOR<LedgerNodeProfileCreateInput, LedgerNodeProfileUncheckedCreateInput>
+  }
+
+  /**
+   * LedgerNodeProfile createMany
+   */
+  export type LedgerNodeProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LedgerNodeProfiles.
+     */
+    data: LedgerNodeProfileCreateManyInput | LedgerNodeProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LedgerNodeProfile createManyAndReturn
+   */
+  export type LedgerNodeProfileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * The data used to create many LedgerNodeProfiles.
+     */
+    data: LedgerNodeProfileCreateManyInput | LedgerNodeProfileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LedgerNodeProfile update
+   */
+  export type LedgerNodeProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LedgerNodeProfile.
+     */
+    data: XOR<LedgerNodeProfileUpdateInput, LedgerNodeProfileUncheckedUpdateInput>
+    /**
+     * Choose, which LedgerNodeProfile to update.
+     */
+    where: LedgerNodeProfileWhereUniqueInput
+  }
+
+  /**
+   * LedgerNodeProfile updateMany
+   */
+  export type LedgerNodeProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LedgerNodeProfiles.
+     */
+    data: XOR<LedgerNodeProfileUpdateManyMutationInput, LedgerNodeProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerNodeProfiles to update
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * Limit how many LedgerNodeProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerNodeProfile updateManyAndReturn
+   */
+  export type LedgerNodeProfileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * The data used to update LedgerNodeProfiles.
+     */
+    data: XOR<LedgerNodeProfileUpdateManyMutationInput, LedgerNodeProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerNodeProfiles to update
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * Limit how many LedgerNodeProfiles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LedgerNodeProfile upsert
+   */
+  export type LedgerNodeProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LedgerNodeProfile to update in case it exists.
+     */
+    where: LedgerNodeProfileWhereUniqueInput
+    /**
+     * In case the LedgerNodeProfile found by the `where` argument doesn't exist, create a new LedgerNodeProfile with this data.
+     */
+    create: XOR<LedgerNodeProfileCreateInput, LedgerNodeProfileUncheckedCreateInput>
+    /**
+     * In case the LedgerNodeProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LedgerNodeProfileUpdateInput, LedgerNodeProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * LedgerNodeProfile delete
+   */
+  export type LedgerNodeProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    /**
+     * Filter which LedgerNodeProfile to delete.
+     */
+    where: LedgerNodeProfileWhereUniqueInput
+  }
+
+  /**
+   * LedgerNodeProfile deleteMany
+   */
+  export type LedgerNodeProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerNodeProfiles to delete
+     */
+    where?: LedgerNodeProfileWhereInput
+    /**
+     * Limit how many LedgerNodeProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerNodeProfile.linkedClientRecord
+   */
+  export type LedgerNodeProfile$linkedClientRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientRecord
+     */
+    select?: ClientRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientRecord
+     */
+    omit?: ClientRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientRecordInclude<ExtArgs> | null
+    where?: ClientRecordWhereInput
+  }
+
+  /**
+   * LedgerNodeProfile.linkedOrganization
+   */
+  export type LedgerNodeProfile$linkedOrganizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerOrganization
+     */
+    select?: EmployerOrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerOrganization
+     */
+    omit?: EmployerOrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerOrganizationInclude<ExtArgs> | null
+    where?: EmployerOrganizationWhereInput
+  }
+
+  /**
+   * LedgerNodeProfile.linkedMatter
+   */
+  export type LedgerNodeProfile$linkedMatterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Matter
+     */
+    select?: MatterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Matter
+     */
+    omit?: MatterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterInclude<ExtArgs> | null
+    where?: MatterWhereInput
+  }
+
+  /**
+   * LedgerNodeProfile without action
+   */
+  export type LedgerNodeProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LedgerMeta
+   */
+
+  export type AggregateLedgerMeta = {
+    _count: LedgerMetaCountAggregateOutputType | null
+    _avg: LedgerMetaAvgAggregateOutputType | null
+    _sum: LedgerMetaSumAggregateOutputType | null
+    _min: LedgerMetaMinAggregateOutputType | null
+    _max: LedgerMetaMaxAggregateOutputType | null
+  }
+
+  export type LedgerMetaAvgAggregateOutputType = {
+    backfillVersion: number | null
+  }
+
+  export type LedgerMetaSumAggregateOutputType = {
+    backfillVersion: number | null
+  }
+
+  export type LedgerMetaMinAggregateOutputType = {
+    id: string | null
+    backfillVersion: number | null
+  }
+
+  export type LedgerMetaMaxAggregateOutputType = {
+    id: string | null
+    backfillVersion: number | null
+  }
+
+  export type LedgerMetaCountAggregateOutputType = {
+    id: number
+    backfillVersion: number
+    _all: number
+  }
+
+
+  export type LedgerMetaAvgAggregateInputType = {
+    backfillVersion?: true
+  }
+
+  export type LedgerMetaSumAggregateInputType = {
+    backfillVersion?: true
+  }
+
+  export type LedgerMetaMinAggregateInputType = {
+    id?: true
+    backfillVersion?: true
+  }
+
+  export type LedgerMetaMaxAggregateInputType = {
+    id?: true
+    backfillVersion?: true
+  }
+
+  export type LedgerMetaCountAggregateInputType = {
+    id?: true
+    backfillVersion?: true
+    _all?: true
+  }
+
+  export type LedgerMetaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerMeta to aggregate.
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerMetas to fetch.
+     */
+    orderBy?: LedgerMetaOrderByWithRelationInput | LedgerMetaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LedgerMetaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerMetas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerMetas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LedgerMetas
+    **/
+    _count?: true | LedgerMetaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LedgerMetaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LedgerMetaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LedgerMetaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LedgerMetaMaxAggregateInputType
+  }
+
+  export type GetLedgerMetaAggregateType<T extends LedgerMetaAggregateArgs> = {
+        [P in keyof T & keyof AggregateLedgerMeta]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLedgerMeta[P]>
+      : GetScalarType<T[P], AggregateLedgerMeta[P]>
+  }
+
+
+
+
+  export type LedgerMetaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerMetaWhereInput
+    orderBy?: LedgerMetaOrderByWithAggregationInput | LedgerMetaOrderByWithAggregationInput[]
+    by: LedgerMetaScalarFieldEnum[] | LedgerMetaScalarFieldEnum
+    having?: LedgerMetaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LedgerMetaCountAggregateInputType | true
+    _avg?: LedgerMetaAvgAggregateInputType
+    _sum?: LedgerMetaSumAggregateInputType
+    _min?: LedgerMetaMinAggregateInputType
+    _max?: LedgerMetaMaxAggregateInputType
+  }
+
+  export type LedgerMetaGroupByOutputType = {
+    id: string
+    backfillVersion: number
+    _count: LedgerMetaCountAggregateOutputType | null
+    _avg: LedgerMetaAvgAggregateOutputType | null
+    _sum: LedgerMetaSumAggregateOutputType | null
+    _min: LedgerMetaMinAggregateOutputType | null
+    _max: LedgerMetaMaxAggregateOutputType | null
+  }
+
+  type GetLedgerMetaGroupByPayload<T extends LedgerMetaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LedgerMetaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LedgerMetaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LedgerMetaGroupByOutputType[P]>
+            : GetScalarType<T[P], LedgerMetaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LedgerMetaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    backfillVersion?: boolean
+  }, ExtArgs["result"]["ledgerMeta"]>
+
+  export type LedgerMetaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    backfillVersion?: boolean
+  }, ExtArgs["result"]["ledgerMeta"]>
+
+  export type LedgerMetaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    backfillVersion?: boolean
+  }, ExtArgs["result"]["ledgerMeta"]>
+
+  export type LedgerMetaSelectScalar = {
+    id?: boolean
+    backfillVersion?: boolean
+  }
+
+  export type LedgerMetaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "backfillVersion", ExtArgs["result"]["ledgerMeta"]>
+
+  export type $LedgerMetaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LedgerMeta"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      backfillVersion: number
+    }, ExtArgs["result"]["ledgerMeta"]>
+    composites: {}
+  }
+
+  type LedgerMetaGetPayload<S extends boolean | null | undefined | LedgerMetaDefaultArgs> = $Result.GetResult<Prisma.$LedgerMetaPayload, S>
+
+  type LedgerMetaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LedgerMetaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LedgerMetaCountAggregateInputType | true
+    }
+
+  export interface LedgerMetaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LedgerMeta'], meta: { name: 'LedgerMeta' } }
+    /**
+     * Find zero or one LedgerMeta that matches the filter.
+     * @param {LedgerMetaFindUniqueArgs} args - Arguments to find a LedgerMeta
+     * @example
+     * // Get one LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LedgerMetaFindUniqueArgs>(args: SelectSubset<T, LedgerMetaFindUniqueArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LedgerMeta that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LedgerMetaFindUniqueOrThrowArgs} args - Arguments to find a LedgerMeta
+     * @example
+     * // Get one LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LedgerMetaFindUniqueOrThrowArgs>(args: SelectSubset<T, LedgerMetaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerMeta that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaFindFirstArgs} args - Arguments to find a LedgerMeta
+     * @example
+     * // Get one LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LedgerMetaFindFirstArgs>(args?: SelectSubset<T, LedgerMetaFindFirstArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LedgerMeta that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaFindFirstOrThrowArgs} args - Arguments to find a LedgerMeta
+     * @example
+     * // Get one LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LedgerMetaFindFirstOrThrowArgs>(args?: SelectSubset<T, LedgerMetaFindFirstOrThrowArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LedgerMetas that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LedgerMetas
+     * const ledgerMetas = await prisma.ledgerMeta.findMany()
+     * 
+     * // Get first 10 LedgerMetas
+     * const ledgerMetas = await prisma.ledgerMeta.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ledgerMetaWithIdOnly = await prisma.ledgerMeta.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LedgerMetaFindManyArgs>(args?: SelectSubset<T, LedgerMetaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LedgerMeta.
+     * @param {LedgerMetaCreateArgs} args - Arguments to create a LedgerMeta.
+     * @example
+     * // Create one LedgerMeta
+     * const LedgerMeta = await prisma.ledgerMeta.create({
+     *   data: {
+     *     // ... data to create a LedgerMeta
+     *   }
+     * })
+     * 
+     */
+    create<T extends LedgerMetaCreateArgs>(args: SelectSubset<T, LedgerMetaCreateArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LedgerMetas.
+     * @param {LedgerMetaCreateManyArgs} args - Arguments to create many LedgerMetas.
+     * @example
+     * // Create many LedgerMetas
+     * const ledgerMeta = await prisma.ledgerMeta.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LedgerMetaCreateManyArgs>(args?: SelectSubset<T, LedgerMetaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LedgerMetas and returns the data saved in the database.
+     * @param {LedgerMetaCreateManyAndReturnArgs} args - Arguments to create many LedgerMetas.
+     * @example
+     * // Create many LedgerMetas
+     * const ledgerMeta = await prisma.ledgerMeta.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LedgerMetas and only return the `id`
+     * const ledgerMetaWithIdOnly = await prisma.ledgerMeta.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LedgerMetaCreateManyAndReturnArgs>(args?: SelectSubset<T, LedgerMetaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LedgerMeta.
+     * @param {LedgerMetaDeleteArgs} args - Arguments to delete one LedgerMeta.
+     * @example
+     * // Delete one LedgerMeta
+     * const LedgerMeta = await prisma.ledgerMeta.delete({
+     *   where: {
+     *     // ... filter to delete one LedgerMeta
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LedgerMetaDeleteArgs>(args: SelectSubset<T, LedgerMetaDeleteArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LedgerMeta.
+     * @param {LedgerMetaUpdateArgs} args - Arguments to update one LedgerMeta.
+     * @example
+     * // Update one LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LedgerMetaUpdateArgs>(args: SelectSubset<T, LedgerMetaUpdateArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LedgerMetas.
+     * @param {LedgerMetaDeleteManyArgs} args - Arguments to filter LedgerMetas to delete.
+     * @example
+     * // Delete a few LedgerMetas
+     * const { count } = await prisma.ledgerMeta.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LedgerMetaDeleteManyArgs>(args?: SelectSubset<T, LedgerMetaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerMetas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LedgerMetas
+     * const ledgerMeta = await prisma.ledgerMeta.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LedgerMetaUpdateManyArgs>(args: SelectSubset<T, LedgerMetaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerMetas and returns the data updated in the database.
+     * @param {LedgerMetaUpdateManyAndReturnArgs} args - Arguments to update many LedgerMetas.
+     * @example
+     * // Update many LedgerMetas
+     * const ledgerMeta = await prisma.ledgerMeta.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LedgerMetas and only return the `id`
+     * const ledgerMetaWithIdOnly = await prisma.ledgerMeta.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LedgerMetaUpdateManyAndReturnArgs>(args: SelectSubset<T, LedgerMetaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LedgerMeta.
+     * @param {LedgerMetaUpsertArgs} args - Arguments to update or create a LedgerMeta.
+     * @example
+     * // Update or create a LedgerMeta
+     * const ledgerMeta = await prisma.ledgerMeta.upsert({
+     *   create: {
+     *     // ... data to create a LedgerMeta
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LedgerMeta we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LedgerMetaUpsertArgs>(args: SelectSubset<T, LedgerMetaUpsertArgs<ExtArgs>>): Prisma__LedgerMetaClient<$Result.GetResult<Prisma.$LedgerMetaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LedgerMetas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaCountArgs} args - Arguments to filter LedgerMetas to count.
+     * @example
+     * // Count the number of LedgerMetas
+     * const count = await prisma.ledgerMeta.count({
+     *   where: {
+     *     // ... the filter for the LedgerMetas we want to count
+     *   }
+     * })
+    **/
+    count<T extends LedgerMetaCountArgs>(
+      args?: Subset<T, LedgerMetaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LedgerMetaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LedgerMeta.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LedgerMetaAggregateArgs>(args: Subset<T, LedgerMetaAggregateArgs>): Prisma.PrismaPromise<GetLedgerMetaAggregateType<T>>
+
+    /**
+     * Group by LedgerMeta.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerMetaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LedgerMetaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LedgerMetaGroupByArgs['orderBy'] }
+        : { orderBy?: LedgerMetaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LedgerMetaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLedgerMetaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LedgerMeta model
+   */
+  readonly fields: LedgerMetaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LedgerMeta.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LedgerMetaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LedgerMeta model
+   */
+  interface LedgerMetaFieldRefs {
+    readonly id: FieldRef<"LedgerMeta", 'String'>
+    readonly backfillVersion: FieldRef<"LedgerMeta", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LedgerMeta findUnique
+   */
+  export type LedgerMetaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter, which LedgerMeta to fetch.
+     */
+    where: LedgerMetaWhereUniqueInput
+  }
+
+  /**
+   * LedgerMeta findUniqueOrThrow
+   */
+  export type LedgerMetaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter, which LedgerMeta to fetch.
+     */
+    where: LedgerMetaWhereUniqueInput
+  }
+
+  /**
+   * LedgerMeta findFirst
+   */
+  export type LedgerMetaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter, which LedgerMeta to fetch.
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerMetas to fetch.
+     */
+    orderBy?: LedgerMetaOrderByWithRelationInput | LedgerMetaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerMetas.
+     */
+    cursor?: LedgerMetaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerMetas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerMetas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerMetas.
+     */
+    distinct?: LedgerMetaScalarFieldEnum | LedgerMetaScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerMeta findFirstOrThrow
+   */
+  export type LedgerMetaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter, which LedgerMeta to fetch.
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerMetas to fetch.
+     */
+    orderBy?: LedgerMetaOrderByWithRelationInput | LedgerMetaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerMetas.
+     */
+    cursor?: LedgerMetaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerMetas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerMetas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerMetas.
+     */
+    distinct?: LedgerMetaScalarFieldEnum | LedgerMetaScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerMeta findMany
+   */
+  export type LedgerMetaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter, which LedgerMetas to fetch.
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerMetas to fetch.
+     */
+    orderBy?: LedgerMetaOrderByWithRelationInput | LedgerMetaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LedgerMetas.
+     */
+    cursor?: LedgerMetaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerMetas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerMetas.
+     */
+    skip?: number
+    distinct?: LedgerMetaScalarFieldEnum | LedgerMetaScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerMeta create
+   */
+  export type LedgerMetaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LedgerMeta.
+     */
+    data?: XOR<LedgerMetaCreateInput, LedgerMetaUncheckedCreateInput>
+  }
+
+  /**
+   * LedgerMeta createMany
+   */
+  export type LedgerMetaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LedgerMetas.
+     */
+    data: LedgerMetaCreateManyInput | LedgerMetaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LedgerMeta createManyAndReturn
+   */
+  export type LedgerMetaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * The data used to create many LedgerMetas.
+     */
+    data: LedgerMetaCreateManyInput | LedgerMetaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LedgerMeta update
+   */
+  export type LedgerMetaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LedgerMeta.
+     */
+    data: XOR<LedgerMetaUpdateInput, LedgerMetaUncheckedUpdateInput>
+    /**
+     * Choose, which LedgerMeta to update.
+     */
+    where: LedgerMetaWhereUniqueInput
+  }
+
+  /**
+   * LedgerMeta updateMany
+   */
+  export type LedgerMetaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LedgerMetas.
+     */
+    data: XOR<LedgerMetaUpdateManyMutationInput, LedgerMetaUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerMetas to update
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * Limit how many LedgerMetas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerMeta updateManyAndReturn
+   */
+  export type LedgerMetaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * The data used to update LedgerMetas.
+     */
+    data: XOR<LedgerMetaUpdateManyMutationInput, LedgerMetaUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerMetas to update
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * Limit how many LedgerMetas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerMeta upsert
+   */
+  export type LedgerMetaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LedgerMeta to update in case it exists.
+     */
+    where: LedgerMetaWhereUniqueInput
+    /**
+     * In case the LedgerMeta found by the `where` argument doesn't exist, create a new LedgerMeta with this data.
+     */
+    create: XOR<LedgerMetaCreateInput, LedgerMetaUncheckedCreateInput>
+    /**
+     * In case the LedgerMeta was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LedgerMetaUpdateInput, LedgerMetaUncheckedUpdateInput>
+  }
+
+  /**
+   * LedgerMeta delete
+   */
+  export type LedgerMetaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+    /**
+     * Filter which LedgerMeta to delete.
+     */
+    where: LedgerMetaWhereUniqueInput
+  }
+
+  /**
+   * LedgerMeta deleteMany
+   */
+  export type LedgerMetaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerMetas to delete
+     */
+    where?: LedgerMetaWhereInput
+    /**
+     * Limit how many LedgerMetas to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LedgerMeta without action
+   */
+  export type LedgerMetaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerMeta
+     */
+    select?: LedgerMetaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerMeta
+     */
+    omit?: LedgerMetaOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Attachment
    */
 
@@ -49656,6 +53494,7 @@ export namespace Prisma {
     patronAttachmentRequests?: boolean | EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>
     accountClaimRequests?: boolean | EmployerOrganization$accountClaimRequestsArgs<ExtArgs>
     serviceOfferings?: boolean | EmployerOrganization$serviceOfferingsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | EmployerOrganization$ledgerNodeProfilesArgs<ExtArgs>
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
     agreementsAsPayer?: boolean | EmployerOrganization$agreementsAsPayerArgs<ExtArgs>
@@ -49756,6 +53595,7 @@ export namespace Prisma {
     patronAttachmentRequests?: boolean | EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>
     accountClaimRequests?: boolean | EmployerOrganization$accountClaimRequestsArgs<ExtArgs>
     serviceOfferings?: boolean | EmployerOrganization$serviceOfferingsArgs<ExtArgs>
+    ledgerNodeProfiles?: boolean | EmployerOrganization$ledgerNodeProfilesArgs<ExtArgs>
     agreementsAsAuthor?: boolean | EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>
     agreementsAsCounterparty?: boolean | EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>
     agreementsAsPayer?: boolean | EmployerOrganization$agreementsAsPayerArgs<ExtArgs>
@@ -49789,6 +53629,7 @@ export namespace Prisma {
       patronAttachmentRequests: Prisma.$PatronAttachmentRequestPayload<ExtArgs>[]
       accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       serviceOfferings: Prisma.$OrgServiceOfferingPayload<ExtArgs>[]
+      ledgerNodeProfiles: Prisma.$LedgerNodeProfilePayload<ExtArgs>[]
       agreementsAsAuthor: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       agreementsAsCounterparty: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       agreementsAsPayer: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
@@ -50223,6 +54064,7 @@ export namespace Prisma {
     patronAttachmentRequests<T extends EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$patronAttachmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatronAttachmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimRequests<T extends EmployerOrganization$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     serviceOfferings<T extends EmployerOrganization$serviceOfferingsArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$serviceOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ledgerNodeProfiles<T extends EmployerOrganization$ledgerNodeProfilesArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$ledgerNodeProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerNodeProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsAuthor<T extends EmployerOrganization$agreementsAsAuthorArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsAuthorArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsCounterparty<T extends EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsCounterpartyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agreementsAsPayer<T extends EmployerOrganization$agreementsAsPayerArgs<ExtArgs> = {}>(args?: Subset<T, EmployerOrganization$agreementsAsPayerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -50948,6 +54790,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrgServiceOfferingScalarFieldEnum | OrgServiceOfferingScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerOrganization.ledgerNodeProfiles
+   */
+  export type EmployerOrganization$ledgerNodeProfilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerNodeProfile
+     */
+    select?: LedgerNodeProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LedgerNodeProfile
+     */
+    omit?: LedgerNodeProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerNodeProfileInclude<ExtArgs> | null
+    where?: LedgerNodeProfileWhereInput
+    orderBy?: LedgerNodeProfileOrderByWithRelationInput | LedgerNodeProfileOrderByWithRelationInput[]
+    cursor?: LedgerNodeProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LedgerNodeProfileScalarFieldEnum | LedgerNodeProfileScalarFieldEnum[]
   }
 
   /**
@@ -74868,6 +78734,49 @@ export namespace Prisma {
   export type SightingScalarFieldEnum = (typeof SightingScalarFieldEnum)[keyof typeof SightingScalarFieldEnum]
 
 
+  export const LedgerEdgeScalarFieldEnum: {
+    id: 'id',
+    fromKind: 'fromKind',
+    fromId: 'fromId',
+    toKind: 'toKind',
+    toId: 'toId',
+    category: 'category',
+    label: 'label',
+    certainty: 'certainty',
+    alertLevel: 'alertLevel',
+    observationsJson: 'observationsJson',
+    observationCount: 'observationCount',
+    backfillKey: 'backfillKey',
+    createdByUserId: 'createdByUserId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LedgerEdgeScalarFieldEnum = (typeof LedgerEdgeScalarFieldEnum)[keyof typeof LedgerEdgeScalarFieldEnum]
+
+
+  export const LedgerNodeProfileScalarFieldEnum: {
+    nodeKey: 'nodeKey',
+    territoryColor: 'territoryColor',
+    territoryEnabled: 'territoryEnabled',
+    alertLevel: 'alertLevel',
+    linkedClientRecordId: 'linkedClientRecordId',
+    linkedOrganizationId: 'linkedOrganizationId',
+    linkedMatterId: 'linkedMatterId',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LedgerNodeProfileScalarFieldEnum = (typeof LedgerNodeProfileScalarFieldEnum)[keyof typeof LedgerNodeProfileScalarFieldEnum]
+
+
+  export const LedgerMetaScalarFieldEnum: {
+    id: 'id',
+    backfillVersion: 'backfillVersion'
+  };
+
+  export type LedgerMetaScalarFieldEnum = (typeof LedgerMetaScalarFieldEnum)[keyof typeof LedgerMetaScalarFieldEnum]
+
+
   export const AttachmentScalarFieldEnum: {
     id: 'id',
     storageKey: 'storageKey',
@@ -75669,6 +79578,48 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'LedgerEdgeCategory'
+   */
+  export type EnumLedgerEdgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEdgeCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'LedgerEdgeCategory[]'
+   */
+  export type ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEdgeCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LedgerCertainty'
+   */
+  export type EnumLedgerCertaintyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerCertainty'>
+    
+
+
+  /**
+   * Reference to a field of type 'LedgerCertainty[]'
+   */
+  export type ListEnumLedgerCertaintyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerCertainty[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LedgerAlertLevel'
+   */
+  export type EnumLedgerAlertLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerAlertLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'LedgerAlertLevel[]'
+   */
+  export type ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerAlertLevel[]'>
+    
+
+
+  /**
    * Reference to a field of type 'EmployerLegalForm'
    */
   export type EnumEmployerLegalFormFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmployerLegalForm'>
@@ -76149,6 +80100,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActListRelationFilter
     procedureActsUpdated?: ProcedureActListRelationFilter
     procedureActRevisions?: ProcedureActRevisionListRelationFilter
+    ledgerEdgesCreated?: LedgerEdgeListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -76220,6 +80172,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActOrderByRelationAggregateInput
     procedureActsUpdated?: ProcedureActOrderByRelationAggregateInput
     procedureActRevisions?: ProcedureActRevisionOrderByRelationAggregateInput
+    ledgerEdgesCreated?: LedgerEdgeOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -76294,6 +80247,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActListRelationFilter
     procedureActsUpdated?: ProcedureActListRelationFilter
     procedureActRevisions?: ProcedureActRevisionListRelationFilter
+    ledgerEdgesCreated?: LedgerEdgeListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -76683,6 +80637,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
     procedureActs?: ProcedureActListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
   }
 
   export type ClientRecordOrderByWithRelationInput = {
@@ -76706,6 +80661,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantOrderByRelationAggregateInput
     crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
     procedureActs?: ProcedureActOrderByRelationAggregateInput
+    ledgerNodeProfiles?: LedgerNodeProfileOrderByRelationAggregateInput
   }
 
   export type ClientRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -76732,6 +80688,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
     procedureActs?: ProcedureActListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
   }, "id" | "portalDiscordId">
 
   export type ClientRecordOrderByWithAggregationInput = {
@@ -76814,6 +80771,7 @@ export namespace Prisma {
     exports?: MatterExportListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
     procedureActs?: ProcedureActListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
   }
 
   export type MatterOrderByWithRelationInput = {
@@ -76861,6 +80819,7 @@ export namespace Prisma {
     exports?: MatterExportOrderByRelationAggregateInput
     crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
     procedureActs?: ProcedureActOrderByRelationAggregateInput
+    ledgerNodeProfiles?: LedgerNodeProfileOrderByRelationAggregateInput
   }
 
   export type MatterWhereUniqueInput = Prisma.AtLeast<{
@@ -76911,6 +80870,7 @@ export namespace Prisma {
     exports?: MatterExportListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
     procedureActs?: ProcedureActListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
   }, "id" | "number">
 
   export type MatterOrderByWithAggregationInput = {
@@ -79006,6 +82966,228 @@ export namespace Prisma {
     createdById?: StringNullableWithAggregatesFilter<"Sighting"> | string | null
   }
 
+  export type LedgerEdgeWhereInput = {
+    AND?: LedgerEdgeWhereInput | LedgerEdgeWhereInput[]
+    OR?: LedgerEdgeWhereInput[]
+    NOT?: LedgerEdgeWhereInput | LedgerEdgeWhereInput[]
+    id?: StringFilter<"LedgerEdge"> | string
+    fromKind?: StringFilter<"LedgerEdge"> | string
+    fromId?: StringFilter<"LedgerEdge"> | string
+    toKind?: StringFilter<"LedgerEdge"> | string
+    toId?: StringFilter<"LedgerEdge"> | string
+    category?: EnumLedgerEdgeCategoryFilter<"LedgerEdge"> | $Enums.LedgerEdgeCategory
+    label?: StringNullableFilter<"LedgerEdge"> | string | null
+    certainty?: EnumLedgerCertaintyFilter<"LedgerEdge"> | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerEdge"> | $Enums.LedgerAlertLevel
+    observationsJson?: JsonNullableFilter<"LedgerEdge">
+    observationCount?: IntFilter<"LedgerEdge"> | number
+    backfillKey?: StringNullableFilter<"LedgerEdge"> | string | null
+    createdByUserId?: StringNullableFilter<"LedgerEdge"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type LedgerEdgeOrderByWithRelationInput = {
+    id?: SortOrder
+    fromKind?: SortOrder
+    fromId?: SortOrder
+    toKind?: SortOrder
+    toId?: SortOrder
+    category?: SortOrder
+    label?: SortOrderInput | SortOrder
+    certainty?: SortOrder
+    alertLevel?: SortOrder
+    observationsJson?: SortOrderInput | SortOrder
+    observationCount?: SortOrder
+    backfillKey?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type LedgerEdgeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    backfillKey?: string
+    AND?: LedgerEdgeWhereInput | LedgerEdgeWhereInput[]
+    OR?: LedgerEdgeWhereInput[]
+    NOT?: LedgerEdgeWhereInput | LedgerEdgeWhereInput[]
+    fromKind?: StringFilter<"LedgerEdge"> | string
+    fromId?: StringFilter<"LedgerEdge"> | string
+    toKind?: StringFilter<"LedgerEdge"> | string
+    toId?: StringFilter<"LedgerEdge"> | string
+    category?: EnumLedgerEdgeCategoryFilter<"LedgerEdge"> | $Enums.LedgerEdgeCategory
+    label?: StringNullableFilter<"LedgerEdge"> | string | null
+    certainty?: EnumLedgerCertaintyFilter<"LedgerEdge"> | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerEdge"> | $Enums.LedgerAlertLevel
+    observationsJson?: JsonNullableFilter<"LedgerEdge">
+    observationCount?: IntFilter<"LedgerEdge"> | number
+    createdByUserId?: StringNullableFilter<"LedgerEdge"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "backfillKey">
+
+  export type LedgerEdgeOrderByWithAggregationInput = {
+    id?: SortOrder
+    fromKind?: SortOrder
+    fromId?: SortOrder
+    toKind?: SortOrder
+    toId?: SortOrder
+    category?: SortOrder
+    label?: SortOrderInput | SortOrder
+    certainty?: SortOrder
+    alertLevel?: SortOrder
+    observationsJson?: SortOrderInput | SortOrder
+    observationCount?: SortOrder
+    backfillKey?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LedgerEdgeCountOrderByAggregateInput
+    _avg?: LedgerEdgeAvgOrderByAggregateInput
+    _max?: LedgerEdgeMaxOrderByAggregateInput
+    _min?: LedgerEdgeMinOrderByAggregateInput
+    _sum?: LedgerEdgeSumOrderByAggregateInput
+  }
+
+  export type LedgerEdgeScalarWhereWithAggregatesInput = {
+    AND?: LedgerEdgeScalarWhereWithAggregatesInput | LedgerEdgeScalarWhereWithAggregatesInput[]
+    OR?: LedgerEdgeScalarWhereWithAggregatesInput[]
+    NOT?: LedgerEdgeScalarWhereWithAggregatesInput | LedgerEdgeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LedgerEdge"> | string
+    fromKind?: StringWithAggregatesFilter<"LedgerEdge"> | string
+    fromId?: StringWithAggregatesFilter<"LedgerEdge"> | string
+    toKind?: StringWithAggregatesFilter<"LedgerEdge"> | string
+    toId?: StringWithAggregatesFilter<"LedgerEdge"> | string
+    category?: EnumLedgerEdgeCategoryWithAggregatesFilter<"LedgerEdge"> | $Enums.LedgerEdgeCategory
+    label?: StringNullableWithAggregatesFilter<"LedgerEdge"> | string | null
+    certainty?: EnumLedgerCertaintyWithAggregatesFilter<"LedgerEdge"> | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelWithAggregatesFilter<"LedgerEdge"> | $Enums.LedgerAlertLevel
+    observationsJson?: JsonNullableWithAggregatesFilter<"LedgerEdge">
+    observationCount?: IntWithAggregatesFilter<"LedgerEdge"> | number
+    backfillKey?: StringNullableWithAggregatesFilter<"LedgerEdge"> | string | null
+    createdByUserId?: StringNullableWithAggregatesFilter<"LedgerEdge"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LedgerEdge"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LedgerEdge"> | Date | string
+  }
+
+  export type LedgerNodeProfileWhereInput = {
+    AND?: LedgerNodeProfileWhereInput | LedgerNodeProfileWhereInput[]
+    OR?: LedgerNodeProfileWhereInput[]
+    NOT?: LedgerNodeProfileWhereInput | LedgerNodeProfileWhereInput[]
+    nodeKey?: StringFilter<"LedgerNodeProfile"> | string
+    territoryColor?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    territoryEnabled?: BoolFilter<"LedgerNodeProfile"> | boolean
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerNodeProfile"> | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedOrganizationId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedMatterId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    updatedAt?: DateTimeFilter<"LedgerNodeProfile"> | Date | string
+    linkedClientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    linkedOrganization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    linkedMatter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+  }
+
+  export type LedgerNodeProfileOrderByWithRelationInput = {
+    nodeKey?: SortOrder
+    territoryColor?: SortOrderInput | SortOrder
+    territoryEnabled?: SortOrder
+    alertLevel?: SortOrder
+    linkedClientRecordId?: SortOrderInput | SortOrder
+    linkedOrganizationId?: SortOrderInput | SortOrder
+    linkedMatterId?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    linkedClientRecord?: ClientRecordOrderByWithRelationInput
+    linkedOrganization?: EmployerOrganizationOrderByWithRelationInput
+    linkedMatter?: MatterOrderByWithRelationInput
+  }
+
+  export type LedgerNodeProfileWhereUniqueInput = Prisma.AtLeast<{
+    nodeKey?: string
+    AND?: LedgerNodeProfileWhereInput | LedgerNodeProfileWhereInput[]
+    OR?: LedgerNodeProfileWhereInput[]
+    NOT?: LedgerNodeProfileWhereInput | LedgerNodeProfileWhereInput[]
+    territoryColor?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    territoryEnabled?: BoolFilter<"LedgerNodeProfile"> | boolean
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerNodeProfile"> | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedOrganizationId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedMatterId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    updatedAt?: DateTimeFilter<"LedgerNodeProfile"> | Date | string
+    linkedClientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    linkedOrganization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
+    linkedMatter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+  }, "nodeKey">
+
+  export type LedgerNodeProfileOrderByWithAggregationInput = {
+    nodeKey?: SortOrder
+    territoryColor?: SortOrderInput | SortOrder
+    territoryEnabled?: SortOrder
+    alertLevel?: SortOrder
+    linkedClientRecordId?: SortOrderInput | SortOrder
+    linkedOrganizationId?: SortOrderInput | SortOrder
+    linkedMatterId?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: LedgerNodeProfileCountOrderByAggregateInput
+    _max?: LedgerNodeProfileMaxOrderByAggregateInput
+    _min?: LedgerNodeProfileMinOrderByAggregateInput
+  }
+
+  export type LedgerNodeProfileScalarWhereWithAggregatesInput = {
+    AND?: LedgerNodeProfileScalarWhereWithAggregatesInput | LedgerNodeProfileScalarWhereWithAggregatesInput[]
+    OR?: LedgerNodeProfileScalarWhereWithAggregatesInput[]
+    NOT?: LedgerNodeProfileScalarWhereWithAggregatesInput | LedgerNodeProfileScalarWhereWithAggregatesInput[]
+    nodeKey?: StringWithAggregatesFilter<"LedgerNodeProfile"> | string
+    territoryColor?: StringNullableWithAggregatesFilter<"LedgerNodeProfile"> | string | null
+    territoryEnabled?: BoolWithAggregatesFilter<"LedgerNodeProfile"> | boolean
+    alertLevel?: EnumLedgerAlertLevelWithAggregatesFilter<"LedgerNodeProfile"> | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: StringNullableWithAggregatesFilter<"LedgerNodeProfile"> | string | null
+    linkedOrganizationId?: StringNullableWithAggregatesFilter<"LedgerNodeProfile"> | string | null
+    linkedMatterId?: StringNullableWithAggregatesFilter<"LedgerNodeProfile"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"LedgerNodeProfile"> | Date | string
+  }
+
+  export type LedgerMetaWhereInput = {
+    AND?: LedgerMetaWhereInput | LedgerMetaWhereInput[]
+    OR?: LedgerMetaWhereInput[]
+    NOT?: LedgerMetaWhereInput | LedgerMetaWhereInput[]
+    id?: StringFilter<"LedgerMeta"> | string
+    backfillVersion?: IntFilter<"LedgerMeta"> | number
+  }
+
+  export type LedgerMetaOrderByWithRelationInput = {
+    id?: SortOrder
+    backfillVersion?: SortOrder
+  }
+
+  export type LedgerMetaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LedgerMetaWhereInput | LedgerMetaWhereInput[]
+    OR?: LedgerMetaWhereInput[]
+    NOT?: LedgerMetaWhereInput | LedgerMetaWhereInput[]
+    backfillVersion?: IntFilter<"LedgerMeta"> | number
+  }, "id">
+
+  export type LedgerMetaOrderByWithAggregationInput = {
+    id?: SortOrder
+    backfillVersion?: SortOrder
+    _count?: LedgerMetaCountOrderByAggregateInput
+    _avg?: LedgerMetaAvgOrderByAggregateInput
+    _max?: LedgerMetaMaxOrderByAggregateInput
+    _min?: LedgerMetaMinOrderByAggregateInput
+    _sum?: LedgerMetaSumOrderByAggregateInput
+  }
+
+  export type LedgerMetaScalarWhereWithAggregatesInput = {
+    AND?: LedgerMetaScalarWhereWithAggregatesInput | LedgerMetaScalarWhereWithAggregatesInput[]
+    OR?: LedgerMetaScalarWhereWithAggregatesInput[]
+    NOT?: LedgerMetaScalarWhereWithAggregatesInput | LedgerMetaScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LedgerMeta"> | string
+    backfillVersion?: IntWithAggregatesFilter<"LedgerMeta"> | number
+  }
+
   export type AttachmentWhereInput = {
     AND?: AttachmentWhereInput | AttachmentWhereInput[]
     OR?: AttachmentWhereInput[]
@@ -79109,6 +83291,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     serviceOfferings?: OrgServiceOfferingListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
     agreementsAsPayer?: InterOrgAgreementListRelationFilter
@@ -79150,6 +83333,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestOrderByRelationAggregateInput
     accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
     serviceOfferings?: OrgServiceOfferingOrderByRelationAggregateInput
+    ledgerNodeProfiles?: LedgerNodeProfileOrderByRelationAggregateInput
     agreementsAsAuthor?: InterOrgAgreementOrderByRelationAggregateInput
     agreementsAsCounterparty?: InterOrgAgreementOrderByRelationAggregateInput
     agreementsAsPayer?: InterOrgAgreementOrderByRelationAggregateInput
@@ -79194,6 +83378,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestListRelationFilter
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     serviceOfferings?: OrgServiceOfferingListRelationFilter
+    ledgerNodeProfiles?: LedgerNodeProfileListRelationFilter
     agreementsAsAuthor?: InterOrgAgreementListRelationFilter
     agreementsAsCounterparty?: InterOrgAgreementListRelationFilter
     agreementsAsPayer?: InterOrgAgreementListRelationFilter
@@ -81226,6 +85411,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -81297,6 +85483,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUpdateInput = {
@@ -81368,6 +85555,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -81439,6 +85627,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -81871,6 +86060,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateInput = {
@@ -81892,6 +86082,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUpdateInput = {
@@ -81913,6 +86104,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateInput = {
@@ -81934,6 +86126,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordCreateManyInput = {
@@ -82015,6 +86208,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateInput = {
@@ -82059,6 +86253,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUpdateInput = {
@@ -82103,6 +86298,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateInput = {
@@ -82147,6 +86343,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterCreateManyInput = {
@@ -84328,6 +88525,240 @@ export namespace Prisma {
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type LedgerEdgeCreateInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutLedgerEdgesCreatedInput
+  }
+
+  export type LedgerEdgeUncheckedCreateInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LedgerEdgeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutLedgerEdgesCreatedNestedInput
+  }
+
+  export type LedgerEdgeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEdgeCreateManyInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LedgerEdgeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEdgeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileCreateInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    updatedAt?: Date | string
+    linkedClientRecord?: ClientRecordCreateNestedOneWithoutLedgerNodeProfilesInput
+    linkedOrganization?: EmployerOrganizationCreateNestedOneWithoutLedgerNodeProfilesInput
+    linkedMatter?: MatterCreateNestedOneWithoutLedgerNodeProfilesInput
+  }
+
+  export type LedgerNodeProfileUncheckedCreateInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedOrganizationId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileUpdateInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedClientRecord?: ClientRecordUpdateOneWithoutLedgerNodeProfilesNestedInput
+    linkedOrganization?: EmployerOrganizationUpdateOneWithoutLedgerNodeProfilesNestedInput
+    linkedMatter?: MatterUpdateOneWithoutLedgerNodeProfilesNestedInput
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileCreateManyInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedOrganizationId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileUpdateManyMutationInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerMetaCreateInput = {
+    id?: string
+    backfillVersion?: number
+  }
+
+  export type LedgerMetaUncheckedCreateInput = {
+    id?: string
+    backfillVersion?: number
+  }
+
+  export type LedgerMetaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    backfillVersion?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LedgerMetaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    backfillVersion?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LedgerMetaCreateManyInput = {
+    id?: string
+    backfillVersion?: number
+  }
+
+  export type LedgerMetaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    backfillVersion?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LedgerMetaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    backfillVersion?: IntFieldUpdateOperationsInput | number
+  }
+
   export type AttachmentCreateInput = {
     id?: string
     storageKey: string
@@ -84429,6 +88860,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -84467,6 +88899,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -84505,6 +88938,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -84543,6 +88977,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -86934,6 +91369,12 @@ export namespace Prisma {
     none?: ProcedureActRevisionWhereInput
   }
 
+  export type LedgerEdgeListRelationFilter = {
+    every?: LedgerEdgeWhereInput
+    some?: LedgerEdgeWhereInput
+    none?: LedgerEdgeWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -87076,6 +91517,10 @@ export namespace Prisma {
   }
 
   export type ProcedureActRevisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LedgerEdgeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -87540,7 +91985,17 @@ export namespace Prisma {
     none?: MatterParticipantWhereInput
   }
 
+  export type LedgerNodeProfileListRelationFilter = {
+    every?: LedgerNodeProfileWhereInput
+    some?: LedgerNodeProfileWhereInput
+    none?: LedgerNodeProfileWhereInput
+  }
+
   export type MatterParticipantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LedgerNodeProfileOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -89135,6 +93590,173 @@ export namespace Prisma {
     vehicleId?: SortOrder
     placeId?: SortOrder
     createdById?: SortOrder
+  }
+
+  export type EnumLedgerEdgeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerEdgeCategory | EnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel> | $Enums.LedgerEdgeCategory
+  }
+
+  export type EnumLedgerCertaintyFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerCertainty | EnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerCertaintyFilter<$PrismaModel> | $Enums.LedgerCertainty
+  }
+
+  export type EnumLedgerAlertLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerAlertLevel | EnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerAlertLevelFilter<$PrismaModel> | $Enums.LedgerAlertLevel
+  }
+
+  export type LedgerEdgeCountOrderByAggregateInput = {
+    id?: SortOrder
+    fromKind?: SortOrder
+    fromId?: SortOrder
+    toKind?: SortOrder
+    toId?: SortOrder
+    category?: SortOrder
+    label?: SortOrder
+    certainty?: SortOrder
+    alertLevel?: SortOrder
+    observationsJson?: SortOrder
+    observationCount?: SortOrder
+    backfillKey?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerEdgeAvgOrderByAggregateInput = {
+    observationCount?: SortOrder
+  }
+
+  export type LedgerEdgeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    fromKind?: SortOrder
+    fromId?: SortOrder
+    toKind?: SortOrder
+    toId?: SortOrder
+    category?: SortOrder
+    label?: SortOrder
+    certainty?: SortOrder
+    alertLevel?: SortOrder
+    observationCount?: SortOrder
+    backfillKey?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerEdgeMinOrderByAggregateInput = {
+    id?: SortOrder
+    fromKind?: SortOrder
+    fromId?: SortOrder
+    toKind?: SortOrder
+    toId?: SortOrder
+    category?: SortOrder
+    label?: SortOrder
+    certainty?: SortOrder
+    alertLevel?: SortOrder
+    observationCount?: SortOrder
+    backfillKey?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerEdgeSumOrderByAggregateInput = {
+    observationCount?: SortOrder
+  }
+
+  export type EnumLedgerEdgeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerEdgeCategory | EnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerEdgeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.LedgerEdgeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumLedgerCertaintyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerCertainty | EnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerCertaintyWithAggregatesFilter<$PrismaModel> | $Enums.LedgerCertainty
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerCertaintyFilter<$PrismaModel>
+    _max?: NestedEnumLedgerCertaintyFilter<$PrismaModel>
+  }
+
+  export type EnumLedgerAlertLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerAlertLevel | EnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerAlertLevelWithAggregatesFilter<$PrismaModel> | $Enums.LedgerAlertLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerAlertLevelFilter<$PrismaModel>
+    _max?: NestedEnumLedgerAlertLevelFilter<$PrismaModel>
+  }
+
+  export type LedgerNodeProfileCountOrderByAggregateInput = {
+    nodeKey?: SortOrder
+    territoryColor?: SortOrder
+    territoryEnabled?: SortOrder
+    alertLevel?: SortOrder
+    linkedClientRecordId?: SortOrder
+    linkedOrganizationId?: SortOrder
+    linkedMatterId?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerNodeProfileMaxOrderByAggregateInput = {
+    nodeKey?: SortOrder
+    territoryColor?: SortOrder
+    territoryEnabled?: SortOrder
+    alertLevel?: SortOrder
+    linkedClientRecordId?: SortOrder
+    linkedOrganizationId?: SortOrder
+    linkedMatterId?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerNodeProfileMinOrderByAggregateInput = {
+    nodeKey?: SortOrder
+    territoryColor?: SortOrder
+    territoryEnabled?: SortOrder
+    alertLevel?: SortOrder
+    linkedClientRecordId?: SortOrder
+    linkedOrganizationId?: SortOrder
+    linkedMatterId?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LedgerMetaCountOrderByAggregateInput = {
+    id?: SortOrder
+    backfillVersion?: SortOrder
+  }
+
+  export type LedgerMetaAvgOrderByAggregateInput = {
+    backfillVersion?: SortOrder
+  }
+
+  export type LedgerMetaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    backfillVersion?: SortOrder
+  }
+
+  export type LedgerMetaMinOrderByAggregateInput = {
+    id?: SortOrder
+    backfillVersion?: SortOrder
+  }
+
+  export type LedgerMetaSumOrderByAggregateInput = {
+    backfillVersion?: SortOrder
   }
 
   export type AttachmentCountOrderByAggregateInput = {
@@ -91156,6 +95778,13 @@ export namespace Prisma {
     connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
   }
 
+  export type LedgerEdgeCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput> | LedgerEdgeCreateWithoutCreatedByInput[] | LedgerEdgeUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LedgerEdgeCreateOrConnectWithoutCreatedByInput | LedgerEdgeCreateOrConnectWithoutCreatedByInput[]
+    createMany?: LedgerEdgeCreateManyCreatedByInputEnvelope
+    connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -91524,6 +96153,13 @@ export namespace Prisma {
     connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutCreatedByInput | ProcedureActRevisionCreateOrConnectWithoutCreatedByInput[]
     createMany?: ProcedureActRevisionCreateManyCreatedByInputEnvelope
     connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+  }
+
+  export type LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput> | LedgerEdgeCreateWithoutCreatedByInput[] | LedgerEdgeUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LedgerEdgeCreateOrConnectWithoutCreatedByInput | LedgerEdgeCreateOrConnectWithoutCreatedByInput[]
+    createMany?: LedgerEdgeCreateManyCreatedByInputEnvelope
+    connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -92288,6 +96924,20 @@ export namespace Prisma {
     deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
   }
 
+  export type LedgerEdgeUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput> | LedgerEdgeCreateWithoutCreatedByInput[] | LedgerEdgeUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LedgerEdgeCreateOrConnectWithoutCreatedByInput | LedgerEdgeCreateOrConnectWithoutCreatedByInput[]
+    upsert?: LedgerEdgeUpsertWithWhereUniqueWithoutCreatedByInput | LedgerEdgeUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: LedgerEdgeCreateManyCreatedByInputEnvelope
+    set?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    disconnect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    delete?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    update?: LedgerEdgeUpdateWithWhereUniqueWithoutCreatedByInput | LedgerEdgeUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: LedgerEdgeUpdateManyWithWhereWithoutCreatedByInput | LedgerEdgeUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -93026,6 +97676,20 @@ export namespace Prisma {
     deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
   }
 
+  export type LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput> | LedgerEdgeCreateWithoutCreatedByInput[] | LedgerEdgeUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LedgerEdgeCreateOrConnectWithoutCreatedByInput | LedgerEdgeCreateOrConnectWithoutCreatedByInput[]
+    upsert?: LedgerEdgeUpsertWithWhereUniqueWithoutCreatedByInput | LedgerEdgeUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: LedgerEdgeCreateManyCreatedByInputEnvelope
+    set?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    disconnect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    delete?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+    update?: LedgerEdgeUpdateWithWhereUniqueWithoutCreatedByInput | LedgerEdgeUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: LedgerEdgeUpdateManyWithWhereWithoutCreatedByInput | LedgerEdgeUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutProfileInput = {
     create?: XOR<UserCreateWithoutProfileInput, UserUncheckedCreateWithoutProfileInput>
     connectOrCreate?: UserCreateOrConnectWithoutProfileInput
@@ -93218,6 +97882,13 @@ export namespace Prisma {
     connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
   }
 
+  export type LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput> | LedgerNodeProfileCreateWithoutLinkedClientRecordInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput | LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedClientRecordInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+  }
+
   export type MatterUncheckedCreateNestedManyWithoutClientRecordInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -93272,6 +97943,13 @@ export namespace Prisma {
     connectOrCreate?: ProcedureActCreateOrConnectWithoutClientRecordInput | ProcedureActCreateOrConnectWithoutClientRecordInput[]
     createMany?: ProcedureActCreateManyClientRecordInputEnvelope
     connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput> | LedgerNodeProfileCreateWithoutLinkedClientRecordInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput | LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedClientRecordInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
   }
 
   export type ClientRecordUpdatealiasesInput = {
@@ -93411,6 +98089,20 @@ export namespace Prisma {
     deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
   }
 
+  export type LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput> | LedgerNodeProfileCreateWithoutLinkedClientRecordInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput | LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedClientRecordInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedClientRecordInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedClientRecordInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedClientRecordInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedClientRecordInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedClientRecordInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedClientRecordInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutClientRecordNestedInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -93521,6 +98213,20 @@ export namespace Prisma {
     update?: ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput | ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput[]
     updateMany?: ProcedureActUpdateManyWithWhereWithoutClientRecordInput | ProcedureActUpdateManyWithWhereWithoutClientRecordInput[]
     deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput> | LedgerNodeProfileCreateWithoutLinkedClientRecordInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput | LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedClientRecordInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedClientRecordInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedClientRecordInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedClientRecordInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedClientRecordInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedClientRecordInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedClientRecordInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
   }
 
   export type ClientRecordCreateNestedOneWithoutMattersInput = {
@@ -93688,6 +98394,13 @@ export namespace Prisma {
     connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
   }
 
+  export type LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput> | LedgerNodeProfileCreateWithoutLinkedMatterInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput | LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedMatterInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+  }
+
   export type MatterEventUncheckedCreateNestedManyWithoutMatterInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -93833,6 +98546,13 @@ export namespace Prisma {
     connectOrCreate?: ProcedureActCreateOrConnectWithoutMatterInput | ProcedureActCreateOrConnectWithoutMatterInput[]
     createMany?: ProcedureActCreateManyMatterInputEnvelope
     connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput> | LedgerNodeProfileCreateWithoutLinkedMatterInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput | LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedMatterInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
   }
 
   export type EnumMatterTypeFieldUpdateOperationsInput = {
@@ -94175,6 +98895,20 @@ export namespace Prisma {
     deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
   }
 
+  export type LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput> | LedgerNodeProfileCreateWithoutLinkedMatterInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput | LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedMatterInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedMatterInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedMatterInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedMatterInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedMatterInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedMatterInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedMatterInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
+  }
+
   export type MatterEventUncheckedUpdateManyWithoutMatterNestedInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -94467,6 +99201,20 @@ export namespace Prisma {
     update?: ProcedureActUpdateWithWhereUniqueWithoutMatterInput | ProcedureActUpdateWithWhereUniqueWithoutMatterInput[]
     updateMany?: ProcedureActUpdateManyWithWhereWithoutMatterInput | ProcedureActUpdateManyWithWhereWithoutMatterInput[]
     deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput> | LedgerNodeProfileCreateWithoutLinkedMatterInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput | LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedMatterInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedMatterInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedMatterInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedMatterInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedMatterInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedMatterInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedMatterInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
   }
 
   export type MatterCreateNestedOneWithoutProcedureActsInput = {
@@ -95859,6 +100607,82 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSightingAuthorInput, UserUpdateWithoutSightingAuthorInput>, UserUncheckedUpdateWithoutSightingAuthorInput>
   }
 
+  export type UserCreateNestedOneWithoutLedgerEdgesCreatedInput = {
+    create?: XOR<UserCreateWithoutLedgerEdgesCreatedInput, UserUncheckedCreateWithoutLedgerEdgesCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLedgerEdgesCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumLedgerEdgeCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.LedgerEdgeCategory
+  }
+
+  export type EnumLedgerCertaintyFieldUpdateOperationsInput = {
+    set?: $Enums.LedgerCertainty
+  }
+
+  export type EnumLedgerAlertLevelFieldUpdateOperationsInput = {
+    set?: $Enums.LedgerAlertLevel
+  }
+
+  export type UserUpdateOneWithoutLedgerEdgesCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutLedgerEdgesCreatedInput, UserUncheckedCreateWithoutLedgerEdgesCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLedgerEdgesCreatedInput
+    upsert?: UserUpsertWithoutLedgerEdgesCreatedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLedgerEdgesCreatedInput, UserUpdateWithoutLedgerEdgesCreatedInput>, UserUncheckedUpdateWithoutLedgerEdgesCreatedInput>
+  }
+
+  export type ClientRecordCreateNestedOneWithoutLedgerNodeProfilesInput = {
+    create?: XOR<ClientRecordCreateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutLedgerNodeProfilesInput
+    connect?: ClientRecordWhereUniqueInput
+  }
+
+  export type EmployerOrganizationCreateNestedOneWithoutLedgerNodeProfilesInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutLedgerNodeProfilesInput
+    connect?: EmployerOrganizationWhereUniqueInput
+  }
+
+  export type MatterCreateNestedOneWithoutLedgerNodeProfilesInput = {
+    create?: XOR<MatterCreateWithoutLedgerNodeProfilesInput, MatterUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutLedgerNodeProfilesInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type ClientRecordUpdateOneWithoutLedgerNodeProfilesNestedInput = {
+    create?: XOR<ClientRecordCreateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutLedgerNodeProfilesInput
+    upsert?: ClientRecordUpsertWithoutLedgerNodeProfilesInput
+    disconnect?: ClientRecordWhereInput | boolean
+    delete?: ClientRecordWhereInput | boolean
+    connect?: ClientRecordWhereUniqueInput
+    update?: XOR<XOR<ClientRecordUpdateToOneWithWhereWithoutLedgerNodeProfilesInput, ClientRecordUpdateWithoutLedgerNodeProfilesInput>, ClientRecordUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type EmployerOrganizationUpdateOneWithoutLedgerNodeProfilesNestedInput = {
+    create?: XOR<EmployerOrganizationCreateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: EmployerOrganizationCreateOrConnectWithoutLedgerNodeProfilesInput
+    upsert?: EmployerOrganizationUpsertWithoutLedgerNodeProfilesInput
+    disconnect?: EmployerOrganizationWhereInput | boolean
+    delete?: EmployerOrganizationWhereInput | boolean
+    connect?: EmployerOrganizationWhereUniqueInput
+    update?: XOR<XOR<EmployerOrganizationUpdateToOneWithWhereWithoutLedgerNodeProfilesInput, EmployerOrganizationUpdateWithoutLedgerNodeProfilesInput>, EmployerOrganizationUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type MatterUpdateOneWithoutLedgerNodeProfilesNestedInput = {
+    create?: XOR<MatterCreateWithoutLedgerNodeProfilesInput, MatterUncheckedCreateWithoutLedgerNodeProfilesInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutLedgerNodeProfilesInput
+    upsert?: MatterUpsertWithoutLedgerNodeProfilesInput
+    disconnect?: MatterWhereInput | boolean
+    delete?: MatterWhereInput | boolean
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutLedgerNodeProfilesInput, MatterUpdateWithoutLedgerNodeProfilesInput>, MatterUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
   export type UserCreateNestedOneWithoutAttachmentsInput = {
     create?: XOR<UserCreateWithoutAttachmentsInput, UserUncheckedCreateWithoutAttachmentsInput>
     connectOrCreate?: UserCreateOrConnectWithoutAttachmentsInput
@@ -95963,6 +100787,13 @@ export namespace Prisma {
     connect?: OrgServiceOfferingWhereUniqueInput | OrgServiceOfferingWhereUniqueInput[]
   }
 
+  export type LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput> | LedgerNodeProfileCreateWithoutLinkedOrganizationInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput | LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedOrganizationInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+  }
+
   export type InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput = {
     create?: XOR<InterOrgAgreementCreateWithoutAuthorOrgInput, InterOrgAgreementUncheckedCreateWithoutAuthorOrgInput> | InterOrgAgreementCreateWithoutAuthorOrgInput[] | InterOrgAgreementUncheckedCreateWithoutAuthorOrgInput[]
     connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutAuthorOrgInput | InterOrgAgreementCreateOrConnectWithoutAuthorOrgInput[]
@@ -96059,6 +100890,13 @@ export namespace Prisma {
     connectOrCreate?: OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput | OrgServiceOfferingCreateOrConnectWithoutEmployerOrganizationInput[]
     createMany?: OrgServiceOfferingCreateManyEmployerOrganizationInputEnvelope
     connect?: OrgServiceOfferingWhereUniqueInput | OrgServiceOfferingWhereUniqueInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput> | LedgerNodeProfileCreateWithoutLinkedOrganizationInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput | LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedOrganizationInputEnvelope
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
   }
 
   export type InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput = {
@@ -96277,6 +101115,20 @@ export namespace Prisma {
     deleteMany?: OrgServiceOfferingScalarWhereInput | OrgServiceOfferingScalarWhereInput[]
   }
 
+  export type LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput> | LedgerNodeProfileCreateWithoutLinkedOrganizationInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput | LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedOrganizationInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedOrganizationInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedOrganizationInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedOrganizationInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedOrganizationInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedOrganizationInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedOrganizationInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
+  }
+
   export type InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput = {
     create?: XOR<InterOrgAgreementCreateWithoutAuthorOrgInput, InterOrgAgreementUncheckedCreateWithoutAuthorOrgInput> | InterOrgAgreementCreateWithoutAuthorOrgInput[] | InterOrgAgreementUncheckedCreateWithoutAuthorOrgInput[]
     connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutAuthorOrgInput | InterOrgAgreementCreateOrConnectWithoutAuthorOrgInput[]
@@ -96471,6 +101323,20 @@ export namespace Prisma {
     update?: OrgServiceOfferingUpdateWithWhereUniqueWithoutEmployerOrganizationInput | OrgServiceOfferingUpdateWithWhereUniqueWithoutEmployerOrganizationInput[]
     updateMany?: OrgServiceOfferingUpdateManyWithWhereWithoutEmployerOrganizationInput | OrgServiceOfferingUpdateManyWithWhereWithoutEmployerOrganizationInput[]
     deleteMany?: OrgServiceOfferingScalarWhereInput | OrgServiceOfferingScalarWhereInput[]
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput = {
+    create?: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput> | LedgerNodeProfileCreateWithoutLinkedOrganizationInput[] | LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput[]
+    connectOrCreate?: LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput | LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput[]
+    upsert?: LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedOrganizationInput | LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedOrganizationInput[]
+    createMany?: LedgerNodeProfileCreateManyLinkedOrganizationInputEnvelope
+    set?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    disconnect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    delete?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    connect?: LedgerNodeProfileWhereUniqueInput | LedgerNodeProfileWhereUniqueInput[]
+    update?: LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedOrganizationInput | LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedOrganizationInput[]
+    updateMany?: LedgerNodeProfileUpdateManyWithWhereWithoutLinkedOrganizationInput | LedgerNodeProfileUpdateManyWithWhereWithoutLinkedOrganizationInput[]
+    deleteMany?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
   }
 
   export type InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput = {
@@ -98462,6 +103328,57 @@ export namespace Prisma {
     _max?: NestedEnumLedgerPersonStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumLedgerEdgeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerEdgeCategory | EnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel> | $Enums.LedgerEdgeCategory
+  }
+
+  export type NestedEnumLedgerCertaintyFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerCertainty | EnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerCertaintyFilter<$PrismaModel> | $Enums.LedgerCertainty
+  }
+
+  export type NestedEnumLedgerAlertLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerAlertLevel | EnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerAlertLevelFilter<$PrismaModel> | $Enums.LedgerAlertLevel
+  }
+
+  export type NestedEnumLedgerEdgeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerEdgeCategory | EnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerEdgeCategory[] | ListEnumLedgerEdgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerEdgeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.LedgerEdgeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumLedgerEdgeCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLedgerCertaintyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerCertainty | EnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerCertainty[] | ListEnumLedgerCertaintyFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerCertaintyWithAggregatesFilter<$PrismaModel> | $Enums.LedgerCertainty
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerCertaintyFilter<$PrismaModel>
+    _max?: NestedEnumLedgerCertaintyFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLedgerAlertLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LedgerAlertLevel | EnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LedgerAlertLevel[] | ListEnumLedgerAlertLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumLedgerAlertLevelWithAggregatesFilter<$PrismaModel> | $Enums.LedgerAlertLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLedgerAlertLevelFilter<$PrismaModel>
+    _max?: NestedEnumLedgerAlertLevelFilter<$PrismaModel>
+  }
+
   export type NestedEnumEmployerLegalFormFilter<$PrismaModel = never> = {
     equals?: $Enums.EmployerLegalForm | EnumEmployerLegalFormFieldRefInput<$PrismaModel>
     in?: $Enums.EmployerLegalForm[] | ListEnumEmployerLegalFormFieldRefInput<$PrismaModel>
@@ -99148,6 +104065,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientInput = {
@@ -99191,6 +104109,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientInput = {
@@ -99221,6 +104140,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutLinkedUserInput = {
@@ -99241,6 +104161,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutLinkedUserInput = {
@@ -99271,6 +104192,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCreatedByInput = {
@@ -99291,6 +104213,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCreatedByInput = {
@@ -99952,6 +104875,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -99989,6 +104913,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -100036,6 +104961,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -100073,6 +104999,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -101302,6 +106229,50 @@ export namespace Prisma {
 
   export type ProcedureActRevisionCreateManyCreatedByInputEnvelope = {
     data: ProcedureActRevisionCreateManyCreatedByInput | ProcedureActRevisionCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LedgerEdgeCreateWithoutCreatedByInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LedgerEdgeUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LedgerEdgeCreateOrConnectWithoutCreatedByInput = {
+    where: LedgerEdgeWhereUniqueInput
+    create: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type LedgerEdgeCreateManyCreatedByInputEnvelope = {
+    data: LedgerEdgeCreateManyCreatedByInput | LedgerEdgeCreateManyCreatedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -102794,6 +107765,43 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ProcedureActRevision"> | Date | string
   }
 
+  export type LedgerEdgeUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: LedgerEdgeWhereUniqueInput
+    update: XOR<LedgerEdgeUpdateWithoutCreatedByInput, LedgerEdgeUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<LedgerEdgeCreateWithoutCreatedByInput, LedgerEdgeUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type LedgerEdgeUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: LedgerEdgeWhereUniqueInput
+    data: XOR<LedgerEdgeUpdateWithoutCreatedByInput, LedgerEdgeUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type LedgerEdgeUpdateManyWithWhereWithoutCreatedByInput = {
+    where: LedgerEdgeScalarWhereInput
+    data: XOR<LedgerEdgeUpdateManyMutationInput, LedgerEdgeUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type LedgerEdgeScalarWhereInput = {
+    AND?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
+    OR?: LedgerEdgeScalarWhereInput[]
+    NOT?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
+    id?: StringFilter<"LedgerEdge"> | string
+    fromKind?: StringFilter<"LedgerEdge"> | string
+    fromId?: StringFilter<"LedgerEdge"> | string
+    toKind?: StringFilter<"LedgerEdge"> | string
+    toId?: StringFilter<"LedgerEdge"> | string
+    category?: EnumLedgerEdgeCategoryFilter<"LedgerEdge"> | $Enums.LedgerEdgeCategory
+    label?: StringNullableFilter<"LedgerEdge"> | string | null
+    certainty?: EnumLedgerCertaintyFilter<"LedgerEdge"> | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerEdge"> | $Enums.LedgerAlertLevel
+    observationsJson?: JsonNullableFilter<"LedgerEdge">
+    observationCount?: IntFilter<"LedgerEdge"> | number
+    backfillKey?: StringNullableFilter<"LedgerEdge"> | string | null
+    createdByUserId?: StringNullableFilter<"LedgerEdge"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+    updatedAt?: DateTimeFilter<"LedgerEdge"> | Date | string
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -102862,6 +107870,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -102932,6 +107941,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -103018,6 +108028,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -103088,6 +108099,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -103158,6 +108170,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -103228,6 +108241,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -103314,6 +108328,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -103384,6 +108399,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -103454,6 +108470,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -103524,6 +108541,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -103599,6 +108617,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsAcknowledgedInput = {
@@ -103669,6 +108688,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsAcknowledgedInput = {
@@ -103755,6 +108775,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -103825,6 +108846,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutModerationLogsAcknowledgedInput = {
@@ -103906,6 +108928,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsAcknowledgedInput = {
@@ -103976,6 +108999,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -104094,6 +109118,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -104164,6 +109189,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -104239,6 +109265,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -104309,6 +109336,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -104357,6 +109385,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientRecordInput = {
@@ -104400,6 +109429,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientRecordInput = {
@@ -104443,6 +109473,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -104480,6 +109511,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -104750,6 +109782,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LedgerNodeProfileCreateWithoutLinkedClientRecordInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    updatedAt?: Date | string
+    linkedOrganization?: EmployerOrganizationCreateNestedOneWithoutLedgerNodeProfilesInput
+    linkedMatter?: MatterCreateNestedOneWithoutLedgerNodeProfilesInput
+  }
+
+  export type LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedOrganizationId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileCreateOrConnectWithoutLinkedClientRecordInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput>
+  }
+
+  export type LedgerNodeProfileCreateManyLinkedClientRecordInputEnvelope = {
+    data: LedgerNodeProfileCreateManyLinkedClientRecordInput | LedgerNodeProfileCreateManyLinkedClientRecordInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutClientRecordsLinkedInput = {
     update: XOR<UserUpdateWithoutClientRecordsLinkedInput, UserUncheckedUpdateWithoutClientRecordsLinkedInput>
     create: XOR<UserCreateWithoutClientRecordsLinkedInput, UserUncheckedCreateWithoutClientRecordsLinkedInput>
@@ -104829,6 +109891,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -104899,6 +109962,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -104980,6 +110044,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -105050,6 +110115,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -105196,6 +110262,36 @@ export namespace Prisma {
     data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutClientRecordInput>
   }
 
+  export type LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedClientRecordInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    update: XOR<LedgerNodeProfileUpdateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedClientRecordInput>
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedCreateWithoutLinkedClientRecordInput>
+  }
+
+  export type LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedClientRecordInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    data: XOR<LedgerNodeProfileUpdateWithoutLinkedClientRecordInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedClientRecordInput>
+  }
+
+  export type LedgerNodeProfileUpdateManyWithWhereWithoutLinkedClientRecordInput = {
+    where: LedgerNodeProfileScalarWhereInput
+    data: XOR<LedgerNodeProfileUpdateManyMutationInput, LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordInput>
+  }
+
+  export type LedgerNodeProfileScalarWhereInput = {
+    AND?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
+    OR?: LedgerNodeProfileScalarWhereInput[]
+    NOT?: LedgerNodeProfileScalarWhereInput | LedgerNodeProfileScalarWhereInput[]
+    nodeKey?: StringFilter<"LedgerNodeProfile"> | string
+    territoryColor?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    territoryEnabled?: BoolFilter<"LedgerNodeProfile"> | boolean
+    alertLevel?: EnumLedgerAlertLevelFilter<"LedgerNodeProfile"> | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedOrganizationId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    linkedMatterId?: StringNullableFilter<"LedgerNodeProfile"> | string | null
+    updatedAt?: DateTimeFilter<"LedgerNodeProfile"> | Date | string
+  }
+
   export type ClientRecordCreateWithoutMattersInput = {
     id?: string
     displayName: string
@@ -105214,6 +110310,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMattersInput = {
@@ -105234,6 +110331,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMattersInput = {
@@ -105309,6 +110407,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -105379,6 +110478,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -105417,6 +110517,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -105454,6 +110555,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -106267,6 +111369,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LedgerNodeProfileCreateWithoutLinkedMatterInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    updatedAt?: Date | string
+    linkedClientRecord?: ClientRecordCreateNestedOneWithoutLedgerNodeProfilesInput
+    linkedOrganization?: EmployerOrganizationCreateNestedOneWithoutLedgerNodeProfilesInput
+  }
+
+  export type LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedOrganizationId?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileCreateOrConnectWithoutLinkedMatterInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput>
+  }
+
+  export type LedgerNodeProfileCreateManyLinkedMatterInputEnvelope = {
+    data: LedgerNodeProfileCreateManyLinkedMatterInput | LedgerNodeProfileCreateManyLinkedMatterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClientRecordUpsertWithoutMattersInput = {
     update: XOR<ClientRecordUpdateWithoutMattersInput, ClientRecordUncheckedUpdateWithoutMattersInput>
     create: XOR<ClientRecordCreateWithoutMattersInput, ClientRecordUncheckedCreateWithoutMattersInput>
@@ -106296,6 +111428,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMattersInput = {
@@ -106316,6 +111449,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type UserUpsertWithoutMattersAsClientInput = {
@@ -106397,6 +111531,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -106467,6 +111602,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -106511,6 +111647,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -106548,6 +111685,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -106917,6 +112055,22 @@ export namespace Prisma {
     data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutMatterInput>
   }
 
+  export type LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedMatterInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    update: XOR<LedgerNodeProfileUpdateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedMatterInput>
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedCreateWithoutLinkedMatterInput>
+  }
+
+  export type LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedMatterInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    data: XOR<LedgerNodeProfileUpdateWithoutLinkedMatterInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedMatterInput>
+  }
+
+  export type LedgerNodeProfileUpdateManyWithWhereWithoutLinkedMatterInput = {
+    where: LedgerNodeProfileScalarWhereInput
+    data: XOR<LedgerNodeProfileUpdateManyMutationInput, LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterInput>
+  }
+
   export type MatterCreateWithoutProcedureActsInput = {
     id?: string
     number: string
@@ -106958,6 +112112,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutProcedureActsInput = {
@@ -107001,6 +112156,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutProcedureActsInput = {
@@ -107026,6 +112182,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutProcedureActsInput = {
@@ -107046,6 +112203,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutProcedureActsInput = {
@@ -107121,6 +112279,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActsCreatedInput = {
@@ -107191,6 +112350,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActsCreatedInput = {
@@ -107266,6 +112426,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActsUpdatedInput = {
@@ -107336,6 +112497,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActsUpdatedInput = {
@@ -107425,6 +112587,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutProcedureActsInput = {
@@ -107468,6 +112631,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type ClientRecordUpsertWithoutProcedureActsInput = {
@@ -107499,6 +112663,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutProcedureActsInput = {
@@ -107519,6 +112684,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type UserUpsertWithoutProcedureActsCreatedInput = {
@@ -107600,6 +112766,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActsCreatedInput = {
@@ -107670,6 +112837,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutProcedureActsUpdatedInput = {
@@ -107751,6 +112919,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActsUpdatedInput = {
@@ -107821,6 +112990,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput = {
@@ -107952,6 +113122,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActRevisionsInput = {
@@ -108022,6 +113193,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActRevisionsInput = {
@@ -108159,6 +113331,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActRevisionsInput = {
@@ -108229,6 +113402,7 @@ export namespace Prisma {
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutMatterFavoritesInput = {
@@ -108299,6 +113473,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -108369,6 +113544,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -108417,6 +113593,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutFavoritesInput = {
@@ -108460,6 +113637,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutFavoritesInput = {
@@ -108546,6 +113724,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -108616,6 +113795,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -108670,6 +113850,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutFavoritesInput = {
@@ -108713,6 +113894,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterCreateWithoutAssignmentsInput = {
@@ -108756,6 +113938,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAssignmentsInput = {
@@ -108799,6 +113982,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAssignmentsInput = {
@@ -108874,6 +114058,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -108944,6 +114129,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -109019,6 +114205,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -109089,6 +114276,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -109148,6 +114336,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAssignmentsInput = {
@@ -109191,6 +114380,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsInput = {
@@ -109272,6 +114462,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -109342,6 +114533,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -109423,6 +114615,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -109493,6 +114686,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -109536,6 +114730,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEventsInput = {
@@ -109579,6 +114774,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEventsInput = {
@@ -109654,6 +114850,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -109724,6 +114921,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -109816,6 +115014,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEventsInput = {
@@ -109859,6 +115058,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterEventsInput = {
@@ -109940,6 +115140,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -110010,6 +115211,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterTimeSessionUpsertWithoutMatterEventInput = {
@@ -110092,6 +115294,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutChargesInput = {
@@ -110135,6 +115338,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutChargesInput = {
@@ -110194,6 +115398,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutChargesInput = {
@@ -110237,6 +115442,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterCreateWithoutParticipantsInput = {
@@ -110280,6 +115486,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutParticipantsInput = {
@@ -110323,6 +115530,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutParticipantsInput = {
@@ -110348,6 +115556,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMatterParticipantsInput = {
@@ -110368,6 +115577,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMatterParticipantsInput = {
@@ -110407,6 +115617,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -110444,6 +115655,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -110506,6 +115718,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutParticipantsInput = {
@@ -110549,6 +115762,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type ClientRecordUpsertWithoutMatterParticipantsInput = {
@@ -110580,6 +115794,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMatterParticipantsInput = {
@@ -110600,6 +115815,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMatterParticipantsInput = {
@@ -110645,6 +115861,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -110682,6 +115899,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -110728,6 +115946,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTimeSessionsInput = {
@@ -110771,6 +115990,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTimeSessionsInput = {
@@ -110846,6 +116066,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTimeSessionsInput = {
@@ -110916,6 +116137,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTimeSessionsInput = {
@@ -111000,6 +116222,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTimeSessionsInput = {
@@ -111043,6 +116266,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTimeSessionsInput = {
@@ -111124,6 +116348,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTimeSessionsInput = {
@@ -111194,6 +116419,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterEventUpsertWithoutTimeSessionInput = {
@@ -111268,6 +116494,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCommisPresencesInput = {
@@ -111311,6 +116538,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCommisPresencesInput = {
@@ -111481,6 +116709,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -111551,6 +116780,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -111626,6 +116856,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -111696,6 +116927,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -111755,6 +116987,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCommisPresencesInput = {
@@ -111798,6 +117031,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type CommisPresenceUpsertWithoutCoCounselPresencesInput = {
@@ -111946,6 +117180,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -112016,6 +117251,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -112097,6 +117333,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -112167,6 +117404,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -112210,6 +117448,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPinsInput = {
@@ -112253,6 +117492,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPinsInput = {
@@ -112343,6 +117583,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPinsInput = {
@@ -112386,6 +117627,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type LegalArticleUpsertWithoutPinsInput = {
@@ -112466,6 +117708,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportsInput = {
@@ -112509,6 +117752,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportsInput = {
@@ -112584,6 +117828,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -112654,6 +117899,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -112778,6 +118024,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportsInput = {
@@ -112821,6 +118068,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutReportsInput = {
@@ -112902,6 +118150,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -112972,6 +118221,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -113095,6 +118345,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportAttachmentsInput = {
@@ -113138,6 +118389,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportAttachmentsInput = {
@@ -113213,6 +118465,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEvidenceVerifiedInput = {
@@ -113283,6 +118536,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEvidenceVerifiedInput = {
@@ -113358,6 +118612,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -113428,6 +118683,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -113526,6 +118782,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportAttachmentsInput = {
@@ -113569,6 +118826,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutEvidenceVerifiedInput = {
@@ -113650,6 +118908,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvidenceVerifiedInput = {
@@ -113720,6 +118979,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPoliceReportAttachmentsCreatedInput = {
@@ -113801,6 +119061,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -113871,6 +119132,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutTasksInput = {
@@ -113914,6 +119176,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTasksInput = {
@@ -113957,6 +119220,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTasksInput = {
@@ -114032,6 +119296,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksAssignedInput = {
@@ -114102,6 +119367,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksAssignedInput = {
@@ -114177,6 +119443,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksCreatedInput = {
@@ -114247,6 +119514,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksCreatedInput = {
@@ -114306,6 +119574,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTasksInput = {
@@ -114349,6 +119618,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksAssignedInput = {
@@ -114430,6 +119700,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksAssignedInput = {
@@ -114500,6 +119771,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksCreatedInput = {
@@ -114581,6 +119853,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksCreatedInput = {
@@ -114651,6 +119924,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutInternalNotesInput = {
@@ -114694,6 +119968,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInternalNotesInput = {
@@ -114737,6 +120012,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInternalNotesInput = {
@@ -114812,6 +120088,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterInternalNotesInput = {
@@ -114882,6 +120159,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterInternalNotesInput = {
@@ -114941,6 +120219,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInternalNotesInput = {
@@ -114984,6 +120263,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterInternalNotesInput = {
@@ -115065,6 +120345,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterInternalNotesInput = {
@@ -115135,6 +120416,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutAuditLogsInput = {
@@ -115178,6 +120460,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAuditLogsInput = {
@@ -115221,6 +120504,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAuditLogsInput = {
@@ -115296,6 +120580,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAuditLogsInput = {
@@ -115366,6 +120651,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAuditLogsInput = {
@@ -115425,6 +120711,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAuditLogsInput = {
@@ -115468,6 +120755,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAuditLogsInput = {
@@ -115549,6 +120837,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAuditLogsInput = {
@@ -115619,6 +120908,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutExportsInput = {
@@ -115662,6 +120952,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutExportsInput = {
@@ -115705,6 +120996,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutExportsInput = {
@@ -115780,6 +121072,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterExportsCreatedInput = {
@@ -115850,6 +121143,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterExportsCreatedInput = {
@@ -115909,6 +121203,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutExportsInput = {
@@ -115952,6 +121247,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterExportsCreatedInput = {
@@ -116033,6 +121329,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterExportsCreatedInput = {
@@ -116103,6 +121400,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -116330,6 +121628,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEvaluationsInput = {
@@ -116373,6 +121672,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEvaluationsInput = {
@@ -116448,6 +121748,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -116518,6 +121819,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -116577,6 +121879,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEvaluationsInput = {
@@ -116620,6 +121923,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutEvaluationsInput = {
@@ -116701,6 +122005,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -116771,6 +122076,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -117494,6 +122800,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -117564,6 +122871,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -117794,6 +123102,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -117864,6 +123173,767 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserCreateWithoutLedgerEdgesCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutLedgerEdgesCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutLedgerEdgesCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLedgerEdgesCreatedInput, UserUncheckedCreateWithoutLedgerEdgesCreatedInput>
+  }
+
+  export type UserUpsertWithoutLedgerEdgesCreatedInput = {
+    update: XOR<UserUpdateWithoutLedgerEdgesCreatedInput, UserUncheckedUpdateWithoutLedgerEdgesCreatedInput>
+    create: XOR<UserCreateWithoutLedgerEdgesCreatedInput, UserUncheckedCreateWithoutLedgerEdgesCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLedgerEdgesCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLedgerEdgesCreatedInput, UserUncheckedUpdateWithoutLedgerEdgesCreatedInput>
+  }
+
+  export type UserUpdateWithoutLedgerEdgesCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLedgerEdgesCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type ClientRecordCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
+    createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
+    matters?: MatterCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordUncheckedCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    linkedUserId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordCreateOrConnectWithoutLedgerNodeProfilesInput = {
+    where: ClientRecordWhereUniqueInput
+    create: XOR<ClientRecordCreateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedCreateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type EmployerOrganizationCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    patronAssignedAt?: Date | string | null
+    status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutEmployerOrganizationsInput
+    contracts?: EmploymentContractCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutOrganizationInput
+    matters?: MatterCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type EmployerOrganizationUncheckedCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    displayName: string
+    legalName: string
+    addressRp: string
+    defaultSectorId: string
+    legalForm?: $Enums.EmployerLegalForm
+    compensationPolicy?: $Enums.CompensationPolicy
+    representativeName: string
+    ownerUserId?: string | null
+    createdByUserId: string
+    patronAssignedAt?: Date | string | null
+    clientRecordId?: string | null
+    status?: $Enums.EmployerOrganizationStatus
+    crmStage?: $Enums.OrgCrmStage
+    accountTier?: $Enums.OrgAccountTier
+    lastInteractionAt?: Date | string | null
+    logoStorageKey?: string | null
+    representativeSignatureStorageKey?: string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
+    matters?: MatterUncheckedCreateNestedManyWithoutOrganizationInput
+    members?: OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutOrganizationInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutOrganizationInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type EmployerOrganizationCreateOrConnectWithoutLedgerNodeProfilesInput = {
+    where: EmployerOrganizationWhereUniqueInput
+    create: XOR<EmployerOrganizationCreateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedCreateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type MatterCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
+    exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutLedgerNodeProfilesInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
+    exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutLedgerNodeProfilesInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutLedgerNodeProfilesInput, MatterUncheckedCreateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type ClientRecordUpsertWithoutLedgerNodeProfilesInput = {
+    update: XOR<ClientRecordUpdateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedUpdateWithoutLedgerNodeProfilesInput>
+    create: XOR<ClientRecordCreateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedCreateWithoutLedgerNodeProfilesInput>
+    where?: ClientRecordWhereInput
+  }
+
+  export type ClientRecordUpdateToOneWithWhereWithoutLedgerNodeProfilesInput = {
+    where?: ClientRecordWhereInput
+    data: XOR<ClientRecordUpdateWithoutLedgerNodeProfilesInput, ClientRecordUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type ClientRecordUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
+    createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
+    matters?: MatterUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type ClientRecordUncheckedUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type EmployerOrganizationUpsertWithoutLedgerNodeProfilesInput = {
+    update: XOR<EmployerOrganizationUpdateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedUpdateWithoutLedgerNodeProfilesInput>
+    create: XOR<EmployerOrganizationCreateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedCreateWithoutLedgerNodeProfilesInput>
+    where?: EmployerOrganizationWhereInput
+  }
+
+  export type EmployerOrganizationUpdateToOneWithWhereWithoutLedgerNodeProfilesInput = {
+    where?: EmployerOrganizationWhereInput
+    data: XOR<EmployerOrganizationUpdateWithoutLedgerNodeProfilesInput, EmployerOrganizationUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type EmployerOrganizationUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutEmployerOrganizationsNestedInput
+    contracts?: EmploymentContractUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutOrganizationNestedInput
+    matters?: MatterUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type EmployerOrganizationUncheckedUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    legalName?: StringFieldUpdateOperationsInput | string
+    addressRp?: StringFieldUpdateOperationsInput | string
+    defaultSectorId?: StringFieldUpdateOperationsInput | string
+    legalForm?: EnumEmployerLegalFormFieldUpdateOperationsInput | $Enums.EmployerLegalForm
+    compensationPolicy?: EnumCompensationPolicyFieldUpdateOperationsInput | $Enums.CompensationPolicy
+    representativeName?: StringFieldUpdateOperationsInput | string
+    ownerUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    patronAssignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmployerOrganizationStatusFieldUpdateOperationsInput | $Enums.EmployerOrganizationStatus
+    crmStage?: EnumOrgCrmStageFieldUpdateOperationsInput | $Enums.OrgCrmStage
+    accountTier?: EnumOrgAccountTierFieldUpdateOperationsInput | $Enums.OrgAccountTier
+    lastInteractionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    matters?: MatterUncheckedUpdateManyWithoutOrganizationNestedInput
+    members?: OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutOrganizationNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutOrganizationNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
+    agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
+    agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type MatterUpsertWithoutLedgerNodeProfilesInput = {
+    update: XOR<MatterUpdateWithoutLedgerNodeProfilesInput, MatterUncheckedUpdateWithoutLedgerNodeProfilesInput>
+    create: XOR<MatterCreateWithoutLedgerNodeProfilesInput, MatterUncheckedCreateWithoutLedgerNodeProfilesInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutLedgerNodeProfilesInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutLedgerNodeProfilesInput, MatterUncheckedUpdateWithoutLedgerNodeProfilesInput>
+  }
+
+  export type MatterUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutLedgerNodeProfilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserCreateWithoutAttachmentsInput = {
@@ -117934,6 +124004,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -118004,6 +124075,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -118090,6 +124162,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -118160,6 +124233,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -118230,6 +124304,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -118300,6 +124375,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -118375,6 +124451,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -118445,6 +124522,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -118470,6 +124548,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutEmployerOrganizationsInput = {
@@ -118490,6 +124569,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutEmployerOrganizationsInput = {
@@ -118638,6 +124718,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutOrganizationInput = {
@@ -118681,6 +124762,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutOrganizationInput = {
@@ -118982,6 +125064,36 @@ export namespace Prisma {
 
   export type OrgServiceOfferingCreateManyEmployerOrganizationInputEnvelope = {
     data: OrgServiceOfferingCreateManyEmployerOrganizationInput | OrgServiceOfferingCreateManyEmployerOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LedgerNodeProfileCreateWithoutLinkedOrganizationInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    updatedAt?: Date | string
+    linkedClientRecord?: ClientRecordCreateNestedOneWithoutLedgerNodeProfilesInput
+    linkedMatter?: MatterCreateNestedOneWithoutLedgerNodeProfilesInput
+  }
+
+  export type LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileCreateOrConnectWithoutLinkedOrganizationInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput>
+  }
+
+  export type LedgerNodeProfileCreateManyLinkedOrganizationInputEnvelope = {
+    data: LedgerNodeProfileCreateManyLinkedOrganizationInput | LedgerNodeProfileCreateManyLinkedOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -119362,6 +125474,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -119432,6 +125545,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -119513,6 +125627,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -119583,6 +125698,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -119614,6 +125730,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutEmployerOrganizationsInput = {
@@ -119634,6 +125751,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type EmploymentContractUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -119796,6 +125914,22 @@ export namespace Prisma {
     data: XOR<OrgServiceOfferingUpdateManyMutationInput, OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationInput>
   }
 
+  export type LedgerNodeProfileUpsertWithWhereUniqueWithoutLinkedOrganizationInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    update: XOR<LedgerNodeProfileUpdateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedOrganizationInput>
+    create: XOR<LedgerNodeProfileCreateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedCreateWithoutLinkedOrganizationInput>
+  }
+
+  export type LedgerNodeProfileUpdateWithWhereUniqueWithoutLinkedOrganizationInput = {
+    where: LedgerNodeProfileWhereUniqueInput
+    data: XOR<LedgerNodeProfileUpdateWithoutLinkedOrganizationInput, LedgerNodeProfileUncheckedUpdateWithoutLinkedOrganizationInput>
+  }
+
+  export type LedgerNodeProfileUpdateManyWithWhereWithoutLinkedOrganizationInput = {
+    where: LedgerNodeProfileScalarWhereInput
+    data: XOR<LedgerNodeProfileUpdateManyMutationInput, LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationInput>
+  }
+
   export type InterOrgAgreementUpsertWithWhereUniqueWithoutAuthorOrgInput = {
     where: InterOrgAgreementWhereUniqueInput
     update: XOR<InterOrgAgreementUpdateWithoutAuthorOrgInput, InterOrgAgreementUncheckedUpdateWithoutAuthorOrgInput>
@@ -119891,6 +126025,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -119928,6 +126063,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -119957,6 +126093,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput = {
@@ -119977,6 +126114,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCrmInteractionLogsInput = {
@@ -120025,6 +126163,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCrmInteractionLogsInput = {
@@ -120068,6 +126207,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCrmInteractionLogsInput = {
@@ -120143,6 +126283,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput = {
@@ -120213,6 +126354,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput = {
@@ -120262,6 +126404,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -120299,6 +126442,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -120334,6 +126478,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput = {
@@ -120354,6 +126499,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutCrmInteractionLogsInput = {
@@ -120408,6 +126554,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCrmInteractionLogsInput = {
@@ -120451,6 +126598,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutCrmInteractionLogsAuthoredInput = {
@@ -120532,6 +126680,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput = {
@@ -120602,6 +126751,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutClientEngagementsInput = {
@@ -120645,6 +126795,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientEngagementsInput = {
@@ -120688,6 +126839,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientEngagementsInput = {
@@ -120726,6 +126878,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -120763,6 +126916,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -120842,6 +126996,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -120912,6 +127067,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -120987,6 +127143,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -121057,6 +127214,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -121190,6 +127348,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientEngagementsInput = {
@@ -121233,6 +127392,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutClientEngagementsInput = {
@@ -121277,6 +127437,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -121314,6 +127475,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -121399,6 +127561,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -121469,6 +127632,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -121550,6 +127714,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -121620,6 +127785,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -121782,6 +127948,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -121852,6 +128019,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -121985,6 +128153,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -122055,6 +128224,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -122088,6 +128258,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -122125,6 +128296,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -122204,6 +128376,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -122274,6 +128447,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -122323,6 +128497,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -122360,6 +128535,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -122445,6 +128621,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -122515,6 +128692,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -122548,6 +128726,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -122585,6 +128764,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -122664,6 +128844,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -122734,6 +128915,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -122809,6 +128991,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -122879,6 +129062,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -123063,6 +129247,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -123100,6 +129285,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -123185,6 +129371,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -123255,6 +129442,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -123336,6 +129524,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -123406,6 +129595,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -123563,6 +129753,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -123633,6 +129824,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -123658,6 +129850,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutInboxThreadsInput = {
@@ -123678,6 +129871,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutInboxThreadsInput = {
@@ -123716,6 +129910,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -123753,6 +129948,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -123805,6 +130001,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInboxThreadsInput = {
@@ -123848,6 +130045,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInboxThreadsInput = {
@@ -123923,6 +130121,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -123993,6 +130192,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -124107,6 +130307,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -124177,6 +130378,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -124208,6 +130410,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutInboxThreadsInput = {
@@ -124228,6 +130431,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutInboxThreadsInput = {
@@ -124272,6 +130476,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -124309,6 +130514,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -124367,6 +130573,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInboxThreadsInput = {
@@ -124410,6 +130617,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutInboxThreadsAssignedInput = {
@@ -124491,6 +130699,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -124561,6 +130770,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -124688,6 +130898,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -124758,6 +130969,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -124917,6 +131129,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -124987,6 +131200,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -125100,6 +131314,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -125137,6 +131352,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -125216,6 +131432,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -125286,6 +131503,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -125335,6 +131553,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -125372,6 +131591,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -125457,6 +131677,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -125527,6 +131748,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -125561,6 +131783,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
@@ -125598,6 +131821,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -125640,6 +131864,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
@@ -125677,6 +131902,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -125719,6 +131945,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutOrganizationInput
@@ -125756,6 +131983,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -125807,6 +132035,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInterOrgAgreementsInput = {
@@ -125850,6 +132079,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInterOrgAgreementsInput = {
@@ -125925,6 +132155,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -125995,6 +132226,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -126070,6 +132302,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -126140,6 +132373,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -126215,6 +132449,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -126285,6 +132520,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -126383,6 +132619,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
@@ -126420,6 +132657,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -126468,6 +132706,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
@@ -126505,6 +132744,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -126553,6 +132793,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutOrganizationNestedInput
@@ -126590,6 +132831,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -126647,6 +132889,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInterOrgAgreementsInput = {
@@ -126690,6 +132933,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsCreatedInput = {
@@ -126771,6 +133015,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -126841,6 +133086,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -126922,6 +133168,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -126992,6 +133239,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -127073,6 +133321,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -127143,6 +133392,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
@@ -127192,6 +133442,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -127229,6 +133480,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -127341,6 +133593,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutPortalInvitesInput = {
@@ -127361,6 +133614,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutPortalInvitesInput = {
@@ -127409,6 +133663,7 @@ export namespace Prisma {
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPortalInvitesInput = {
@@ -127452,6 +133707,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPortalInvitesInput = {
@@ -127527,6 +133783,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -127597,6 +133854,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -127672,6 +133930,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -127742,6 +134001,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -127817,6 +134077,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -127887,6 +134148,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -127968,6 +134230,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -128005,6 +134268,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -128129,6 +134393,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutPortalInvitesInput = {
@@ -128149,6 +134414,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutPortalInvitesInput = {
@@ -128203,6 +134469,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPortalInvitesInput = {
@@ -128246,6 +134513,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesConsumedInput = {
@@ -128327,6 +134595,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -128397,6 +134666,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -128478,6 +134748,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -128548,6 +134819,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -128629,6 +134901,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -128699,6 +134972,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -128791,6 +135065,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -128828,6 +135103,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -128907,6 +135183,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -128977,6 +135254,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -129052,6 +135330,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -129122,6 +135401,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -129220,6 +135500,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -129257,6 +135538,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -129342,6 +135624,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -129412,6 +135695,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -129493,6 +135777,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -129563,6 +135848,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAccountClaimsSubmittedInput = {
@@ -129633,6 +135919,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsSubmittedInput = {
@@ -129703,6 +135990,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsSubmittedInput = {
@@ -129728,6 +136016,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput = {
@@ -129748,6 +136037,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
     procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput = {
@@ -129786,6 +136076,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementCreateNestedManyWithoutPayerOrgInput
@@ -129823,6 +136114,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutEmployerOrgInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutEmployerOrgInput
     serviceOfferings?: OrgServiceOfferingUncheckedCreateNestedManyWithoutEmployerOrganizationInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedCreateNestedManyWithoutLinkedOrganizationInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedCreateNestedManyWithoutAuthorOrgInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartyOrgInput
     agreementsAsPayer?: InterOrgAgreementUncheckedCreateNestedManyWithoutPayerOrgInput
@@ -129902,6 +136194,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsReviewedInput = {
@@ -129972,6 +136265,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsReviewedInput = {
@@ -130058,6 +136352,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsSubmittedInput = {
@@ -130128,6 +136423,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutAccountClaimRequestsInput = {
@@ -130159,6 +136455,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput = {
@@ -130179,6 +136476,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAccountClaimRequestsInput = {
@@ -130223,6 +136521,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -130260,6 +136559,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutEmployerOrgNestedInput
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -130345,6 +136645,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsReviewedInput = {
@@ -130415,6 +136716,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type HostedFolderCreateWithoutChildrenInput = {
@@ -130665,6 +136967,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
@@ -130735,6 +137038,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
@@ -130850,6 +137154,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
@@ -130920,6 +137225,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientEngagementCreateWithoutInstallmentsInput = {
@@ -131206,6 +137512,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalNotificationsInput = {
@@ -131276,6 +137583,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalNotificationsInput = {
@@ -131362,6 +137670,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalNotificationsInput = {
@@ -131432,6 +137741,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type AccessRequestCreateManyUserInput = {
@@ -132232,6 +138542,23 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type LedgerEdgeCreateManyCreatedByInput = {
+    id?: string
+    fromKind: string
+    fromId: string
+    toKind: string
+    toId: string
+    category?: $Enums.LedgerEdgeCategory
+    label?: string | null
+    certainty?: $Enums.LedgerCertainty
+    alertLevel?: $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: number
+    backfillKey?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type AccessRequestUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleRequested?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
@@ -132366,6 +138693,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientInput = {
@@ -132409,6 +138737,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientInput = {
@@ -132451,6 +138780,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutLinkedUserInput = {
@@ -132471,6 +138801,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutLinkedUserInput = {
@@ -132503,6 +138834,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -132523,6 +138855,7 @@ export namespace Prisma {
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -133205,6 +139538,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -133242,6 +139576,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -133302,6 +139637,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -133339,6 +139675,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -134800,6 +141137,57 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LedgerEdgeUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEdgeUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEdgeUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromKind?: StringFieldUpdateOperationsInput | string
+    fromId?: StringFieldUpdateOperationsInput | string
+    toKind?: StringFieldUpdateOperationsInput | string
+    toId?: StringFieldUpdateOperationsInput | string
+    category?: EnumLedgerEdgeCategoryFieldUpdateOperationsInput | $Enums.LedgerEdgeCategory
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    certainty?: EnumLedgerCertaintyFieldUpdateOperationsInput | $Enums.LedgerCertainty
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    observationsJson?: NullableJsonNullValueInput | InputJsonValue
+    observationCount?: IntFieldUpdateOperationsInput | number
+    backfillKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterArticlePinCreateManyLegalArticleInput = {
     id?: string
     matterId: string
@@ -134963,6 +141351,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type LedgerNodeProfileCreateManyLinkedClientRecordInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedOrganizationId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
   export type MatterUpdateWithoutClientRecordInput = {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
@@ -135004,6 +141402,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientRecordInput = {
@@ -135047,6 +141446,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientRecordInput = {
@@ -135102,6 +141502,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUpdateManyWithoutPayerOrgNestedInput
@@ -135139,6 +141540,7 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutEmployerOrgNestedInput
     serviceOfferings?: OrgServiceOfferingUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationNestedInput
     agreementsAsAuthor?: InterOrgAgreementUncheckedUpdateManyWithoutAuthorOrgNestedInput
     agreementsAsCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartyOrgNestedInput
     agreementsAsPayer?: InterOrgAgreementUncheckedUpdateManyWithoutPayerOrgNestedInput
@@ -135456,6 +141858,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LedgerNodeProfileUpdateWithoutLinkedClientRecordInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedOrganization?: EmployerOrganizationUpdateOneWithoutLedgerNodeProfilesNestedInput
+    linkedMatter?: MatterUpdateOneWithoutLedgerNodeProfilesNestedInput
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateWithoutLinkedClientRecordInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedClientRecordInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterEventCreateManyMatterInput = {
     id?: string
     occurredAt: Date | string
@@ -135739,6 +142171,16 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId: string
     createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LedgerNodeProfileCreateManyLinkedMatterInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedOrganizationId?: string | null
     updatedAt?: Date | string
   }
 
@@ -136620,6 +143062,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LedgerNodeProfileUpdateWithoutLinkedMatterInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedClientRecord?: ClientRecordUpdateOneWithoutLedgerNodeProfilesNestedInput
+    linkedOrganization?: EmployerOrganizationUpdateOneWithoutLedgerNodeProfilesNestedInput
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateWithoutLinkedMatterInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProcedureActRevisionCreateManyActInput = {
     id?: string
     revisionNumber: number
@@ -137256,6 +143728,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type LedgerNodeProfileCreateManyLinkedOrganizationInput = {
+    nodeKey: string
+    territoryColor?: string | null
+    territoryEnabled?: boolean
+    alertLevel?: $Enums.LedgerAlertLevel
+    linkedClientRecordId?: string | null
+    linkedMatterId?: string | null
+    updatedAt?: Date | string
+  }
+
   export type InterOrgAgreementCreateManyAuthorOrgInput = {
     id?: string
     reference: string
@@ -137542,6 +144024,7 @@ export namespace Prisma {
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutOrganizationInput = {
@@ -137585,6 +144068,7 @@ export namespace Prisma {
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
     procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
+    ledgerNodeProfiles?: LedgerNodeProfileUncheckedUpdateManyWithoutLinkedMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutOrganizationInput = {
@@ -137935,6 +144419,36 @@ export namespace Prisma {
     approvedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     rejectionNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileUpdateWithoutLinkedOrganizationInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedClientRecord?: ClientRecordUpdateOneWithoutLedgerNodeProfilesNestedInput
+    linkedMatter?: MatterUpdateOneWithoutLedgerNodeProfilesNestedInput
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateWithoutLinkedOrganizationInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerNodeProfileUncheckedUpdateManyWithoutLinkedOrganizationInput = {
+    nodeKey?: StringFieldUpdateOperationsInput | string
+    territoryColor?: NullableStringFieldUpdateOperationsInput | string | null
+    territoryEnabled?: BoolFieldUpdateOperationsInput | boolean
+    alertLevel?: EnumLedgerAlertLevelFieldUpdateOperationsInput | $Enums.LedgerAlertLevel
+    linkedClientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedMatterId?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
