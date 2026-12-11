@@ -1,6 +1,7 @@
 import { createProcedureAct } from "@/lib/legal-acts/create-procedure-act";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { notFound, redirect } from "next/navigation";
 
 export default async function NewLegalActPage({
@@ -25,7 +26,8 @@ export default async function NewLegalActPage({
       chronologieActId: sp.chronologieActId?.trim(),
     });
     redirect(`/portal/tools/legal-acts/${act.id}`);
-  } catch {
+  } catch (err) {
+    if (isRedirectError(err)) throw err;
     redirect("/portal/tools/legal-acts?error=create_failed");
   }
 }

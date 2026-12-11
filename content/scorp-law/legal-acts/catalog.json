@@ -107,6 +107,14 @@
     "dispositif": {
       "type": "textarea",
       "label": "Dispositif (optionnel)"
+    },
+    "clientDisplayName": {
+      "type": "text",
+      "label": "Client / représenté"
+    },
+    "attorneyName": {
+      "type": "text",
+      "label": "Rédacteur (maître)"
     }
   },
   "moduleDefs": {
@@ -149,7 +157,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel"
+            "clientDisplayName",
+            "attorneyName"
           ]
         },
         {
@@ -177,7 +186,9 @@
         "sequences": [],
         "witnesses": [],
         "attachmentKinds": {},
-        "attachmentFree": ""
+        "attachmentFree": "",
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 10,
       "summary": "Tableau chronologique des faits pour la défense et les échanges avec le parquet.",
@@ -197,7 +208,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel"
+            "clientDisplayName",
+            "attorneyName"
           ]
         },
         {
@@ -217,7 +229,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 20,
       "summary": "Déclaration écrite du client sur les faits, les dénis et les demandes au parquet.",
@@ -239,7 +253,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         },
@@ -260,7 +275,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 30,
       "summary": "Constitution d'avocat et demandes de communication au procureur.",
@@ -282,7 +299,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         },
@@ -305,7 +323,9 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
-        "agentTarget": ""
+        "agentTarget": "",
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 40,
       "summary": "Plainte et réclamation constitutionnelle (art. 331) contre des atteintes.",
@@ -326,7 +346,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -338,7 +359,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 50,
       "summary": "Acte d'urgence garde à vue : assistance, PV, examen médical.",
@@ -359,7 +382,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -371,7 +395,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 60,
       "summary": "Contestations de rétention et requête de contrôle de légalité.",
@@ -392,7 +418,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -404,7 +431,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 70,
       "summary": "Mise en demeure de communiquer le dossier (Const. 42).",
@@ -425,7 +454,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         },
@@ -444,7 +474,9 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
-        "pgMode": "classement"
+        "pgMode": "classement",
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 80,
       "summary": "Requête d'orientation au procureur (classement, requalification, etc.).",
@@ -466,7 +498,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -481,7 +514,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 90,
       "summary": "Requête incidente unique devant le juge (Proc. 191).",
@@ -502,7 +537,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -514,7 +550,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 100,
       "summary": "Restitution de biens saisis et contestation de mesures.",
@@ -536,7 +574,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel",
+            "clientDisplayName",
+            "attorneyName",
             "introNote"
           ]
         }
@@ -548,7 +587,9 @@
         "actDate": "",
         "recipientLabel": "",
         "introNote": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 110,
       "summary": "Mémoire de défense et conclusions pour l'audience.",
@@ -569,7 +610,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel"
+            "clientDisplayName",
+            "attorneyName"
           ]
         },
         {
@@ -591,7 +633,9 @@
         "modules": {},
         "witnessName": "",
         "witnessLink": "",
-        "witnessNarrative": ""
+        "witnessNarrative": "",
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 120,
       "summary": "Attestation écrite d'un témoin des faits.",
@@ -615,7 +659,8 @@
           "label": "En-tête",
           "fields": [
             "actDate",
-            "recipientLabel"
+            "clientDisplayName",
+            "attorneyName"
           ]
         },
         {
@@ -647,7 +692,9 @@
         "ultimateDeadline": "48h",
         "factsSummary": "",
         "dispositif": "",
-        "modules": {}
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
       },
       "sortOrder": 125
     }

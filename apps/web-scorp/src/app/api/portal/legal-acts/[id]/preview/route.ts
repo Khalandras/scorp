@@ -28,12 +28,17 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     body = {};
   }
 
+  const bodyRecipient = body.params?.recipientLabel;
   let params = mergeLegalActParams(act.templateKey, {
     ...(act.paramsJson as Record<string, unknown>),
     ...(body.params ?? {}),
-    recipientLabel: act.recipientLabel ?? undefined,
   });
   params = enrichParamsWithActContext(params, act);
+  if (bodyRecipient !== undefined && bodyRecipient !== null) {
+    params.recipientLabel = String(bodyRecipient);
+  } else if (!params.recipientLabel && act.recipientLabel) {
+    params.recipientLabel = act.recipientLabel;
+  }
 
   const sig = await matterAttorneySignatureSection(user.id);
   const html = renderProcedureActHtml({
