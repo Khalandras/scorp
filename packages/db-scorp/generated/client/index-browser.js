@@ -226,6 +226,37 @@ exports.Prisma.MatterScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ProcedureActScalarFieldEnum = {
+  id: 'id',
+  templateKey: 'templateKey',
+  status: 'status',
+  title: 'title',
+  recipientLabel: 'recipientLabel',
+  matterId: 'matterId',
+  clientRecordId: 'clientRecordId',
+  legalCorpusKey: 'legalCorpusKey',
+  paramsJson: 'paramsJson',
+  lastRasterAt: 'lastRasterAt',
+  sheetPageCount: 'sheetPageCount',
+  jpegStorageKeys: 'jpegStorageKeys',
+  matterExportId: 'matterExportId',
+  createdByUserId: 'createdByUserId',
+  updatedByUserId: 'updatedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProcedureActRevisionScalarFieldEnum = {
+  id: 'id',
+  actId: 'actId',
+  revisionNumber: 'revisionNumber',
+  paramsSnapshotJson: 'paramsSnapshotJson',
+  sheetPageCount: 'sheetPageCount',
+  jpegStorageKeys: 'jpegStorageKeys',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.MatterUserFavoriteScalarFieldEnum = {
   userId: 'userId',
   matterId: 'matterId',
@@ -906,6 +937,11 @@ exports.MatterVisibility = exports.$Enums.MatterVisibility = {
   STAFF_ONLY: 'STAFF_ONLY'
 };
 
+exports.ProcedureActStatus = exports.$Enums.ProcedureActStatus = {
+  DRAFT: 'DRAFT',
+  FINAL: 'FINAL'
+};
+
 exports.AssignmentRole = exports.$Enums.AssignmentRole = {
   LEAD: 'LEAD',
   ASSOCIATE: 'ASSOCIATE',
@@ -975,7 +1011,8 @@ exports.MatterExportKind = exports.$Enums.MatterExportKind = {
   AUDIENCE_KIT: 'AUDIENCE_KIT',
   PLEA_OFFER: 'PLEA_OFFER',
   SUMMONS: 'SUMMONS',
-  EVIDENCE_ROLL: 'EVIDENCE_ROLL'
+  EVIDENCE_ROLL: 'EVIDENCE_ROLL',
+  PROCEDURE_ACT: 'PROCEDURE_ACT'
 };
 
 exports.LedgerPersonStatus = exports.$Enums.LedgerPersonStatus = {
@@ -1181,6 +1218,8 @@ exports.Prisma.ModelName = {
   LegalArticle: 'LegalArticle',
   ClientRecord: 'ClientRecord',
   Matter: 'Matter',
+  ProcedureAct: 'ProcedureAct',
+  ProcedureActRevision: 'ProcedureActRevision',
   MatterUserFavorite: 'MatterUserFavorite',
   MatterAssignment: 'MatterAssignment',
   MatterEvent: 'MatterEvent',

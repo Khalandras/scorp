@@ -18,6 +18,11 @@ export type ContractRasterFn = (html: string) => Promise<ContractRasterResult | 
 async function rasterHtmlOnPage(page: Page, html: string): Promise<ContractRasterResult | null> {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "scorp-contract-"));
   try {
+    const rasterProfileEarly =
+      html.match(/name="scorp-raster-profile"\s+content="([^"]+)"/)?.[1] ?? "full";
+    if (rasterProfileEarly === "discord-act") {
+      await page.setViewportSize({ width: 900, height: 1400 });
+    }
     await page.setContent(html, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(async () => {
@@ -50,12 +55,21 @@ async function rasterHtmlOnPage(page: Page, html: string): Promise<ContractRaste
     const margin =
       rasterProfile === "fiche"
         ? { top: "0", right: "0", bottom: "8mm", left: "0" }
-        : { top: "12mm", right: "12mm", bottom: "14mm", left: "12mm" };
-    const pdf = await page.pdf({
-      format: "A4",
-      printBackground: true,
-      margin,
-    });
+        : rasterProfile === "discord-act"
+          ? { top: "6mm", right: "6mm", bottom: "6mm", left: "6mm" }
+          : { top: "12mm", right: "12mm", bottom: "14mm", left: "12mm" };
+    const pdf =
+      rasterProfile === "discord-act"
+        ? await page.pdf({
+            width: "900px",
+            printBackground: true,
+            margin,
+          })
+        : await page.pdf({
+            format: "A4",
+            printBackground: true,
+            margin,
+          });
 
     const pdfPath = path.join(tmpDir, "contract.pdf");
     await fs.writeFile(pdfPath, pdf);

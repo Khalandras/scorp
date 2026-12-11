@@ -26,6 +26,7 @@ import { MatterStatusStepper } from "@/components/portal/matters/MatterStatusSte
 import { MatterPresenceHeartbeat } from "@/components/portal/matters/MatterPresenceHeartbeat";
 import { CommisPresencesSection } from "@/components/portal/matters/CommisPresencesSection";
 import { MatterEngagementsSection } from "@/components/portal/matters/MatterEngagementsSection";
+import { MatterProcedureActsPanel } from "@/components/portal/matters/MatterProcedureActsPanel";
 import {
   assertMatterAccess,
   canManageAssignments,
@@ -165,6 +166,7 @@ export default async function MatterDetailPage({
               <MatterTimeSessionPanel matterId={matter.id} />
               <MatterParticipantsPanel matterId={matter.id} clientRecordId={matter.clientRecordId} />
               <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
+              <MatterProcedureActsPanel matterId={matter.id} user={user} compact />
               <MatterTaskPanel matterId={matter.id} />
               <MatterInternalNotePanel matterId={matter.id} />
             </div>
@@ -190,6 +192,7 @@ export default async function MatterDetailPage({
                 canDeleteTimeline={hasMinRole(user.siteRole, SiteRole.MANAGER)}
               />
               <MatterEngagementsSection matterId={matter.id} user={user} />
+              <MatterProcedureActsPanel matterId={matter.id} user={user} />
               <MatterMetaForm
                 matterId={matter.id}
                 title={matter.title}

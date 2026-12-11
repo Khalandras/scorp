@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LedgerSubRosaLatch } from "@/components/portal/ledger/LedgerSubRosaLatch";
+import { facadePortalLegalActs } from "@/content/facade";
 import { codePortalHref } from "@/lib/legal/legal-corpus";
 import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import { MatterIdentityEdit } from "@/components/portal/matters/MatterIdentityEdit";
@@ -136,6 +137,12 @@ export function MatterIdentityBannerSticky(props: MatterIdentityBannerProps) {
           </Link>
           <Link href="/portal/matters" className="text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]">
             Liste des dossiers
+          </Link>
+          <Link
+            href={`/portal/tools/legal-acts/new?matterId=${encodeURIComponent(matterId)}`}
+            className="font-portal-mono rounded border border-[var(--scorp-border)] px-2 py-1 text-[10px] uppercase tracking-wider text-[var(--scorp-gold)] hover:border-[var(--scorp-gold)]"
+          >
+            + {facadePortalLegalActs.matterWriteAct}
           </Link>
           {ledgerAccess && !ledgerGateOpen ? <LedgerSubRosaLatch /> : null}
           {ledgerAccess && ledgerGateOpen ? (

@@ -32,6 +32,7 @@ describe("buildPortalNav", () => {
     const labels = items.map((i) => i.label);
     assert.ok(labels.includes("Affaires"));
     assert.ok(labels.includes("Mandats clients"));
+    assert.ok(labels.includes("Atelier d'actes"));
     assert.ok(!labels.includes("Conventions cabinet"));
   });
 });

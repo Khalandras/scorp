@@ -162,6 +162,12 @@ enum MatterExportKind {
   PLEA_OFFER
   SUMMONS
   EVIDENCE_ROLL
+  PROCEDURE_ACT
+}
+
+enum ProcedureActStatus {
+  DRAFT
+  FINAL
 }
 
 enum EngagementInstallmentStatus {
@@ -395,6 +401,9 @@ model User {
   accountClaimsSubmitted         AccountClaimRequest[]      @relation("AccountClaimRequester")
   accountClaimsReviewed          AccountClaimRequest[]      @relation("AccountClaimReviewer")
   crmInteractionLogsAuthored     CrmInteractionLog[]
+  procedureActsCreated           ProcedureAct[]             @relation("ProcedureActCreatedBy")
+  procedureActsUpdated           ProcedureAct[]             @relation("ProcedureActUpdatedBy")
+  procedureActRevisions          ProcedureActRevision[]     @relation("ProcedureActRevisionAuthor")
 
   @@index([discordId])
   @@index([loginUsername])
@@ -489,6 +498,7 @@ model ClientRecord {
   accountClaimRequests  AccountClaimRequest[]
   matterParticipants    MatterParticipant[]
   crmInteractionLogs    CrmInteractionLog[]
+  procedureActs         ProcedureAct[]
 
   @@index([displayName])
   @@index([linkedUserId])
@@ -539,6 +549,7 @@ model Matter {
   auditLogs          MatterAuditLog[]
   exports            MatterExport[]
   crmInteractionLogs CrmInteractionLog[]
+  procedureActs      ProcedureAct[]
 
   @@index([clientUserId])
   @@index([clientRecordId])
@@ -546,6 +557,52 @@ model Matter {
   @@index([origin])
   @@index([status])
   @@index([openedAt])
+}
+
+model ProcedureAct {
+  id              String                 @id @default(cuid())
+  templateKey     String
+  status          ProcedureActStatus     @default(DRAFT)
+  title           String
+  recipientLabel  String?
+  matterId        String?
+  matter          Matter?                @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  clientRecordId  String?
+  clientRecord    ClientRecord?          @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
+  legalCorpusKey  String                 @default("seven-wl-thomas")
+  paramsJson      Json                   @default("{}")
+  lastRasterAt    DateTime?
+  sheetPageCount  Int                    @default(0)
+  jpegStorageKeys Json?
+  matterExportId  String?
+  createdByUserId String
+  createdBy       User                   @relation("ProcedureActCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedByUserId String
+  updatedBy       User                   @relation("ProcedureActUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  revisions       ProcedureActRevision[]
+
+  @@index([matterId, updatedAt])
+  @@index([clientRecordId, updatedAt])
+  @@index([createdByUserId, status])
+  @@index([templateKey])
+}
+
+model ProcedureActRevision {
+  id                 String       @id @default(cuid())
+  actId              String
+  act                ProcedureAct @relation(fields: [actId], references: [id], onDelete: Cascade)
+  revisionNumber     Int
+  paramsSnapshotJson Json
+  sheetPageCount     Int
+  jpegStorageKeys    Json
+  createdByUserId    String
+  createdBy          User         @relation("ProcedureActRevisionAuthor", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt          DateTime     @default(now())
+
+  @@unique([actId, revisionNumber])
+  @@index([actId])
 }
 
 model MatterUserFavorite {

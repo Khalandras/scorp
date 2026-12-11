@@ -1,4 +1,5 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
+import { facadePortalLegalActs } from "@/content/facade";
 import { hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
 
@@ -59,6 +60,11 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
     items.push({ href: "/portal/clients", label: "Clients", tool: "matters" });
     items.push({ href: "/portal/inbox", label: "Boîte de réception", tool: "matters" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
+    items.push({
+      href: "/portal/tools/legal-acts",
+      label: facadePortalLegalActs.navLabel,
+      tool: "matters",
+    });
   }
 
   if (hasMinRole(user.siteRole, SiteRole.MANAGER)) {

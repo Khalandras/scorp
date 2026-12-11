@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "phaseLabels": {
+    "client_faits": "Client et faits",
+    "urgence_parquet": "Urgence et parquet",
+    "juge_audience": "Juge et audience",
+    "voies_constitutionnelles": "Voies constitutionnelles"
+  },
+  "fieldDefs": {
+    "actDate": {
+      "type": "date",
+      "label": "Date de l'acte"
+    },
+    "recipientLabel": {
+      "type": "text",
+      "label": "Destinataire"
+    },
+    "introNote": {
+      "type": "textarea",
+      "label": "Note d'introduction"
+    },
+    "denyAllFacts": {
+      "type": "boolean",
+      "label": "Je ne reconnais aucun des faits reprochés"
+    },
+    "timeCertification": {
+      "type": "select",
+      "label": "Certification des horaires",
+      "options": [
+        "exact",
+        "approx"
+      ]
+    },
+    "deadlineHours": {
+      "type": "select",
+      "label": "Délai impératif (h)",
+      "options": [
+        "24",
+        "48",
+        "72"
+      ]
+    },
+    "coPresentNote": {
+      "type": "textarea",
+      "label": "Observations"
+    }
+  },
+  "moduleDefs": {
+    "client_signature": {
+      "label": "Signature client",
+      "hint": "Bloc signature client"
+    },
+    "double_signature": {
+      "label": "Double signature",
+      "hint": "Client et maître"
+    },
+    "const_30": {
+      "label": "Const. art. 30"
+    },
+    "const_35_36": {
+      "label": "Const. arts. 35-36"
+    },
+    "const_38": {
+      "label": "Const. art. 38"
+    },
+    "const_41": {
+      "label": "Const. art. 41"
+    },
+    "const_42": {
+      "label": "Const. art. 42"
+    },
+    "proc_191": {
+      "label": "Proc. art. 191"
+    }
+  },
+  "templates": [
+    {
+      "id": "chronologie_factuelle",
+      "title": "Chronologie factuelle structurée",
+      "documentTitle": "CHRONOLOGIE FACTUELLE STRUCTURÉE",
+      "phase": "client_faits",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 10
+    },
+    {
+      "id": "declaration_client",
+      "title": "Déclaration officielle de client",
+      "documentTitle": "DÉCLARATION OFFICIELLE DE CLIENT",
+      "phase": "client_faits",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature",
+        "const_35_36",
+        "const_38",
+        "const_30"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 20
+    },
+    {
+      "id": "pg_prise_en_charge_communication",
+      "title": "Prise en charge et demande de communication au PG",
+      "documentTitle": "PRISE EN CHARGE ET DEMANDE DE COMMUNICATION AU PG",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature",
+        "const_42",
+        "proc_191",
+        "const_41"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 30
+    },
+    {
+      "id": "plainte_reclamation_331",
+      "title": "Plainte et réclamation constitutionnelle",
+      "documentTitle": "PLAINTE ET RÉCLAMATION CONSTITUTIONNELLE",
+      "phase": "voies_constitutionnelles",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "double_signature",
+        "const_35_36",
+        "const_30",
+        "client_signature",
+        "const_38"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 40
+    },
+    {
+      "id": "urgence_defense",
+      "title": "Acte d'urgence et garde à vue",
+      "documentTitle": "ACTE D'URGENCE ET GARDE À VUE",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 50
+    },
+    {
+      "id": "habeas_retention",
+      "title": "Requête habeas corpus et contestation de rétention",
+      "documentTitle": "REQUÊTE HABEAS CORPUS ET CONTESTATION DE RÉTENTION",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 60
+    },
+    {
+      "id": "mise_en_demeure_42",
+      "title": "Mise en demeure de communiquer",
+      "documentTitle": "MISE EN DEMEURE DE COMMUNIQUER",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 70
+    },
+    {
+      "id": "pg_orientation",
+      "title": "Requête au PG (orientation)",
+      "documentTitle": "REQUÊTE AU PG (ORIENTATION)",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 80
+    },
+    {
+      "id": "juge_incident",
+      "title": "Requête en incident unique (Proc. 191)",
+      "documentTitle": "REQUÊTE EN INCIDENT UNIQUE (PROC. 191)",
+      "phase": "juge_audience",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature",
+        "const_41",
+        "const_30",
+        "proc_191"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 90
+    },
+    {
+      "id": "biens_mesures",
+      "title": "Requête sur biens saisis et mesures",
+      "documentTitle": "REQUÊTE SUR BIENS SAISIS ET MESURES",
+      "phase": "juge_audience",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 100
+    },
+    {
+      "id": "memoire_defense",
+      "title": "Mémoire de défense et conclusions",
+      "documentTitle": "MÉMOIRE DE DÉFENSE ET CONCLUSIONS",
+      "phase": "juge_audience",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 110
+    },
+    {
+      "id": "attestation_temoin",
+      "title": "Attestation de témoin",
+      "documentTitle": "ATTESTATION DE TÉMOIN",
+      "phase": "client_faits",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "recipientLabel",
+            "introNote"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "modules": {}
+      },
+      "sortOrder": 120
+    }
+  ]
+}

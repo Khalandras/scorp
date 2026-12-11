@@ -400,6 +400,24 @@ export const facadePortalEngagements = {
   linkToB2bHub: "Voir tous les contrats entre structures",
 } as const;
 
+export const facadePortalLegalActs = {
+  hubTitle: "Atelier d'actes",
+  hubKicker: "Procédure pénale",
+  hubLead:
+    "Rédaction d'écrits de procédure, chronologie, déclarations client et requêtes. Export JPEG court pour Discord et MDT.",
+  newAct: "Nouveau acte",
+  underElbow: "Sous le coude",
+  recentActs: "Actes récents",
+  attachMatter: "Rattacher à une affaire",
+  publishJpeg: "Générer JPEG court (Discord)",
+  copyDiscordMemo: "Copier le mémo Discord",
+  saveDraft: "Enregistrer le brouillon",
+  matterPanelTitle: "Actes et écrits de procédure",
+  matterWriteAct: "Rédiger un acte",
+  openAtelier: "Ouvrir l'atelier d'actes",
+  navLabel: "Atelier d'actes",
+} as const;
+
 export const facadePortalB2b = {
   listTitle: "Contrats entre structures",
   listKicker: "Portail",

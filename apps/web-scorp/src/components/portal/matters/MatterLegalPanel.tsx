@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
+import { facadePortalLegalActs } from "@/content/facade";
 import { pinMatterArticle } from "@/app/actions";
 import { codeArticleHref, codePortalHref } from "@/lib/legal/legal-corpus-shared";
 
@@ -52,8 +53,15 @@ export function MatterLegalPanel({
     return () => window.clearTimeout(t);
   }, [q, search]);
 
+  const atelierHref = `/portal/tools/legal-acts?matterId=${encodeURIComponent(matterId)}`;
+
   return (
     <div className="space-y-6">
+      <p className="text-xs text-[var(--scorp-muted)]">
+        <Link href={atelierHref} className="scorp-link">
+          {facadePortalLegalActs.openAtelier}
+        </Link>
+      </p>
       <section className="portal-card portal-card--holo p-6">
         <h2 className="text-lg text-[var(--scorp-gold)]">Articles épinglés</h2>
         <ul className="mt-4 space-y-2 text-sm">

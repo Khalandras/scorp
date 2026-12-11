@@ -49,6 +49,16 @@ export type ClientRecord = $Result.DefaultSelection<Prisma.$ClientRecordPayload>
  */
 export type Matter = $Result.DefaultSelection<Prisma.$MatterPayload>
 /**
+ * Model ProcedureAct
+ * 
+ */
+export type ProcedureAct = $Result.DefaultSelection<Prisma.$ProcedureActPayload>
+/**
+ * Model ProcedureActRevision
+ * 
+ */
+export type ProcedureActRevision = $Result.DefaultSelection<Prisma.$ProcedureActRevisionPayload>
+/**
  * Model MatterUserFavorite
  * 
  */
@@ -494,10 +504,19 @@ export const MatterExportKind: {
   AUDIENCE_KIT: 'AUDIENCE_KIT',
   PLEA_OFFER: 'PLEA_OFFER',
   SUMMONS: 'SUMMONS',
-  EVIDENCE_ROLL: 'EVIDENCE_ROLL'
+  EVIDENCE_ROLL: 'EVIDENCE_ROLL',
+  PROCEDURE_ACT: 'PROCEDURE_ACT'
 };
 
 export type MatterExportKind = (typeof MatterExportKind)[keyof typeof MatterExportKind]
+
+
+export const ProcedureActStatus: {
+  DRAFT: 'DRAFT',
+  FINAL: 'FINAL'
+};
+
+export type ProcedureActStatus = (typeof ProcedureActStatus)[keyof typeof ProcedureActStatus]
 
 
 export const EngagementInstallmentStatus: {
@@ -828,6 +847,10 @@ export type MatterExportKind = $Enums.MatterExportKind
 
 export const MatterExportKind: typeof $Enums.MatterExportKind
 
+export type ProcedureActStatus = $Enums.ProcedureActStatus
+
+export const ProcedureActStatus: typeof $Enums.ProcedureActStatus
+
 export type EngagementInstallmentStatus = $Enums.EngagementInstallmentStatus
 
 export const EngagementInstallmentStatus: typeof $Enums.EngagementInstallmentStatus
@@ -1115,6 +1138,26 @@ export class PrismaClient<
     * ```
     */
   get matter(): Prisma.MatterDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.procedureAct`: Exposes CRUD operations for the **ProcedureAct** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProcedureActs
+    * const procedureActs = await prisma.procedureAct.findMany()
+    * ```
+    */
+  get procedureAct(): Prisma.ProcedureActDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.procedureActRevision`: Exposes CRUD operations for the **ProcedureActRevision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProcedureActRevisions
+    * const procedureActRevisions = await prisma.procedureActRevision.findMany()
+    * ```
+    */
+  get procedureActRevision(): Prisma.ProcedureActRevisionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.matterUserFavorite`: Exposes CRUD operations for the **MatterUserFavorite** model.
@@ -2013,6 +2056,8 @@ export namespace Prisma {
     LegalArticle: 'LegalArticle',
     ClientRecord: 'ClientRecord',
     Matter: 'Matter',
+    ProcedureAct: 'ProcedureAct',
+    ProcedureActRevision: 'ProcedureActRevision',
     MatterUserFavorite: 'MatterUserFavorite',
     MatterAssignment: 'MatterAssignment',
     MatterEvent: 'MatterEvent',
@@ -2076,7 +2121,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2595,6 +2640,154 @@ export namespace Prisma {
           count: {
             args: Prisma.MatterCountArgs<ExtArgs>
             result: $Utils.Optional<MatterCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProcedureAct: {
+        payload: Prisma.$ProcedureActPayload<ExtArgs>
+        fields: Prisma.ProcedureActFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProcedureActFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProcedureActFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          findFirst: {
+            args: Prisma.ProcedureActFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProcedureActFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          findMany: {
+            args: Prisma.ProcedureActFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>[]
+          }
+          create: {
+            args: Prisma.ProcedureActCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          createMany: {
+            args: Prisma.ProcedureActCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProcedureActCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>[]
+          }
+          delete: {
+            args: Prisma.ProcedureActDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          update: {
+            args: Prisma.ProcedureActUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProcedureActDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProcedureActUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProcedureActUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProcedureActUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActPayload>
+          }
+          aggregate: {
+            args: Prisma.ProcedureActAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProcedureAct>
+          }
+          groupBy: {
+            args: Prisma.ProcedureActGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProcedureActGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProcedureActCountArgs<ExtArgs>
+            result: $Utils.Optional<ProcedureActCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProcedureActRevision: {
+        payload: Prisma.$ProcedureActRevisionPayload<ExtArgs>
+        fields: Prisma.ProcedureActRevisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProcedureActRevisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProcedureActRevisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          findFirst: {
+            args: Prisma.ProcedureActRevisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProcedureActRevisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          findMany: {
+            args: Prisma.ProcedureActRevisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>[]
+          }
+          create: {
+            args: Prisma.ProcedureActRevisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          createMany: {
+            args: Prisma.ProcedureActRevisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProcedureActRevisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>[]
+          }
+          delete: {
+            args: Prisma.ProcedureActRevisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          update: {
+            args: Prisma.ProcedureActRevisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProcedureActRevisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProcedureActRevisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProcedureActRevisionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProcedureActRevisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProcedureActRevisionPayload>
+          }
+          aggregate: {
+            args: Prisma.ProcedureActRevisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProcedureActRevision>
+          }
+          groupBy: {
+            args: Prisma.ProcedureActRevisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProcedureActRevisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProcedureActRevisionCountArgs<ExtArgs>
+            result: $Utils.Optional<ProcedureActRevisionCountAggregateOutputType> | number
           }
         }
       }
@@ -6031,6 +6224,8 @@ export namespace Prisma {
     legalArticle?: LegalArticleOmit
     clientRecord?: ClientRecordOmit
     matter?: MatterOmit
+    procedureAct?: ProcedureActOmit
+    procedureActRevision?: ProcedureActRevisionOmit
     matterUserFavorite?: MatterUserFavoriteOmit
     matterAssignment?: MatterAssignmentOmit
     matterEvent?: MatterEventOmit
@@ -6205,6 +6400,9 @@ export namespace Prisma {
     accountClaimsSubmitted: number
     accountClaimsReviewed: number
     crmInteractionLogsAuthored: number
+    procedureActsCreated: number
+    procedureActsUpdated: number
+    procedureActRevisions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6257,6 +6455,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: boolean | UserCountOutputTypeCountAccountClaimsSubmittedArgs
     accountClaimsReviewed?: boolean | UserCountOutputTypeCountAccountClaimsReviewedArgs
     crmInteractionLogsAuthored?: boolean | UserCountOutputTypeCountCrmInteractionLogsAuthoredArgs
+    procedureActsCreated?: boolean | UserCountOutputTypeCountProcedureActsCreatedArgs
+    procedureActsUpdated?: boolean | UserCountOutputTypeCountProcedureActsUpdatedArgs
+    procedureActRevisions?: boolean | UserCountOutputTypeCountProcedureActRevisionsArgs
   }
 
   // Custom InputTypes
@@ -6613,6 +6814,27 @@ export namespace Prisma {
     where?: CrmInteractionLogWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountProcedureActsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountProcedureActsUpdatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountProcedureActRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActRevisionWhereInput
+  }
+
 
   /**
    * Count Type LegalArticleCountOutputType
@@ -6657,6 +6879,7 @@ export namespace Prisma {
     accountClaimRequests: number
     matterParticipants: number
     crmInteractionLogs: number
+    procedureActs: number
   }
 
   export type ClientRecordCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6667,6 +6890,7 @@ export namespace Prisma {
     accountClaimRequests?: boolean | ClientRecordCountOutputTypeCountAccountClaimRequestsArgs
     matterParticipants?: boolean | ClientRecordCountOutputTypeCountMatterParticipantsArgs
     crmInteractionLogs?: boolean | ClientRecordCountOutputTypeCountCrmInteractionLogsArgs
+    procedureActs?: boolean | ClientRecordCountOutputTypeCountProcedureActsArgs
   }
 
   // Custom InputTypes
@@ -6729,6 +6953,13 @@ export namespace Prisma {
     where?: CrmInteractionLogWhereInput
   }
 
+  /**
+   * ClientRecordCountOutputType without action
+   */
+  export type ClientRecordCountOutputTypeCountProcedureActsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActWhereInput
+  }
+
 
   /**
    * Count Type MatterCountOutputType
@@ -6755,6 +6986,7 @@ export namespace Prisma {
     auditLogs: number
     exports: number
     crmInteractionLogs: number
+    procedureActs: number
   }
 
   export type MatterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6778,6 +7010,7 @@ export namespace Prisma {
     auditLogs?: boolean | MatterCountOutputTypeCountAuditLogsArgs
     exports?: boolean | MatterCountOutputTypeCountExportsArgs
     crmInteractionLogs?: boolean | MatterCountOutputTypeCountCrmInteractionLogsArgs
+    procedureActs?: boolean | MatterCountOutputTypeCountProcedureActsArgs
   }
 
   // Custom InputTypes
@@ -6929,6 +7162,44 @@ export namespace Prisma {
    */
   export type MatterCountOutputTypeCountCrmInteractionLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CrmInteractionLogWhereInput
+  }
+
+  /**
+   * MatterCountOutputType without action
+   */
+  export type MatterCountOutputTypeCountProcedureActsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActWhereInput
+  }
+
+
+  /**
+   * Count Type ProcedureActCountOutputType
+   */
+
+  export type ProcedureActCountOutputType = {
+    revisions: number
+  }
+
+  export type ProcedureActCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    revisions?: boolean | ProcedureActCountOutputTypeCountRevisionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProcedureActCountOutputType without action
+   */
+  export type ProcedureActCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActCountOutputType
+     */
+    select?: ProcedureActCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProcedureActCountOutputType without action
+   */
+  export type ProcedureActCountOutputTypeCountRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActRevisionWhereInput
   }
 
 
@@ -7857,6 +8128,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
     accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
     crmInteractionLogsAuthored?: boolean | User$crmInteractionLogsAuthoredArgs<ExtArgs>
+    procedureActsCreated?: boolean | User$procedureActsCreatedArgs<ExtArgs>
+    procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
+    procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -7966,6 +8240,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
     accountClaimsReviewed?: boolean | User$accountClaimsReviewedArgs<ExtArgs>
     crmInteractionLogsAuthored?: boolean | User$crmInteractionLogsAuthoredArgs<ExtArgs>
+    procedureActsCreated?: boolean | User$procedureActsCreatedArgs<ExtArgs>
+    procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
+    procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8024,6 +8301,9 @@ export namespace Prisma {
       accountClaimsSubmitted: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       accountClaimsReviewed: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       crmInteractionLogsAuthored: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
+      procedureActsCreated: Prisma.$ProcedureActPayload<ExtArgs>[]
+      procedureActsUpdated: Prisma.$ProcedureActPayload<ExtArgs>[]
+      procedureActRevisions: Prisma.$ProcedureActRevisionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8485,6 +8765,9 @@ export namespace Prisma {
     accountClaimsSubmitted<T extends User$accountClaimsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimsReviewed<T extends User$accountClaimsReviewedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     crmInteractionLogsAuthored<T extends User$crmInteractionLogsAuthoredArgs<ExtArgs> = {}>(args?: Subset<T, User$crmInteractionLogsAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    procedureActsCreated<T extends User$procedureActsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    procedureActsUpdated<T extends User$procedureActsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    procedureActRevisions<T extends User$procedureActRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10109,6 +10392,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CrmInteractionLogScalarFieldEnum | CrmInteractionLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.procedureActsCreated
+   */
+  export type User$procedureActsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    where?: ProcedureActWhereInput
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    cursor?: ProcedureActWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * User.procedureActsUpdated
+   */
+  export type User$procedureActsUpdatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    where?: ProcedureActWhereInput
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    cursor?: ProcedureActWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * User.procedureActRevisions
+   */
+  export type User$procedureActRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    where?: ProcedureActRevisionWhereInput
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
   }
 
   /**
@@ -14887,6 +15242,7 @@ export namespace Prisma {
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
+    procedureActs?: boolean | ClientRecord$procedureActsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientRecord"]>
 
@@ -14944,6 +15300,7 @@ export namespace Prisma {
     accountClaimRequests?: boolean | ClientRecord$accountClaimRequestsArgs<ExtArgs>
     matterParticipants?: boolean | ClientRecord$matterParticipantsArgs<ExtArgs>
     crmInteractionLogs?: boolean | ClientRecord$crmInteractionLogsArgs<ExtArgs>
+    procedureActs?: boolean | ClientRecord$procedureActsArgs<ExtArgs>
     _count?: boolean | ClientRecordCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14967,6 +15324,7 @@ export namespace Prisma {
       accountClaimRequests: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
       matterParticipants: Prisma.$MatterParticipantPayload<ExtArgs>[]
       crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
+      procedureActs: Prisma.$ProcedureActPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15382,6 +15740,7 @@ export namespace Prisma {
     accountClaimRequests<T extends ClientRecord$accountClaimRequestsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$accountClaimRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matterParticipants<T extends ClientRecord$matterParticipantsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$matterParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     crmInteractionLogs<T extends ClientRecord$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    procedureActs<T extends ClientRecord$procedureActsArgs<ExtArgs> = {}>(args?: Subset<T, ClientRecord$procedureActsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16023,6 +16382,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClientRecord.procedureActs
+   */
+  export type ClientRecord$procedureActsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    where?: ProcedureActWhereInput
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    cursor?: ProcedureActWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
    * ClientRecord without action
    */
   export type ClientRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16344,6 +16727,7 @@ export namespace Prisma {
     auditLogs?: boolean | Matter$auditLogsArgs<ExtArgs>
     exports?: boolean | Matter$exportsArgs<ExtArgs>
     crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
+    procedureActs?: boolean | Matter$procedureActsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["matter"]>
 
@@ -16447,6 +16831,7 @@ export namespace Prisma {
     auditLogs?: boolean | Matter$auditLogsArgs<ExtArgs>
     exports?: boolean | Matter$exportsArgs<ExtArgs>
     crmInteractionLogs?: boolean | Matter$crmInteractionLogsArgs<ExtArgs>
+    procedureActs?: boolean | Matter$procedureActsArgs<ExtArgs>
     _count?: boolean | MatterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16486,6 +16871,7 @@ export namespace Prisma {
       auditLogs: Prisma.$MatterAuditLogPayload<ExtArgs>[]
       exports: Prisma.$MatterExportPayload<ExtArgs>[]
       crmInteractionLogs: Prisma.$CrmInteractionLogPayload<ExtArgs>[]
+      procedureActs: Prisma.$ProcedureActPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16925,6 +17311,7 @@ export namespace Prisma {
     auditLogs<T extends Matter$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     exports<T extends Matter$exportsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$exportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterExportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     crmInteractionLogs<T extends Matter$crmInteractionLogsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$crmInteractionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrmInteractionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    procedureActs<T extends Matter$procedureActsArgs<ExtArgs> = {}>(args?: Subset<T, Matter$procedureActsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17907,6 +18294,30 @@ export namespace Prisma {
   }
 
   /**
+   * Matter.procedureActs
+   */
+  export type Matter$procedureActsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    where?: ProcedureActWhereInput
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    cursor?: ProcedureActWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
    * Matter without action
    */
   export type MatterDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17922,6 +18333,2473 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MatterInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProcedureAct
+   */
+
+  export type AggregateProcedureAct = {
+    _count: ProcedureActCountAggregateOutputType | null
+    _avg: ProcedureActAvgAggregateOutputType | null
+    _sum: ProcedureActSumAggregateOutputType | null
+    _min: ProcedureActMinAggregateOutputType | null
+    _max: ProcedureActMaxAggregateOutputType | null
+  }
+
+  export type ProcedureActAvgAggregateOutputType = {
+    sheetPageCount: number | null
+  }
+
+  export type ProcedureActSumAggregateOutputType = {
+    sheetPageCount: number | null
+  }
+
+  export type ProcedureActMinAggregateOutputType = {
+    id: string | null
+    templateKey: string | null
+    status: $Enums.ProcedureActStatus | null
+    title: string | null
+    recipientLabel: string | null
+    matterId: string | null
+    clientRecordId: string | null
+    legalCorpusKey: string | null
+    lastRasterAt: Date | null
+    sheetPageCount: number | null
+    matterExportId: string | null
+    createdByUserId: string | null
+    updatedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProcedureActMaxAggregateOutputType = {
+    id: string | null
+    templateKey: string | null
+    status: $Enums.ProcedureActStatus | null
+    title: string | null
+    recipientLabel: string | null
+    matterId: string | null
+    clientRecordId: string | null
+    legalCorpusKey: string | null
+    lastRasterAt: Date | null
+    sheetPageCount: number | null
+    matterExportId: string | null
+    createdByUserId: string | null
+    updatedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProcedureActCountAggregateOutputType = {
+    id: number
+    templateKey: number
+    status: number
+    title: number
+    recipientLabel: number
+    matterId: number
+    clientRecordId: number
+    legalCorpusKey: number
+    paramsJson: number
+    lastRasterAt: number
+    sheetPageCount: number
+    jpegStorageKeys: number
+    matterExportId: number
+    createdByUserId: number
+    updatedByUserId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProcedureActAvgAggregateInputType = {
+    sheetPageCount?: true
+  }
+
+  export type ProcedureActSumAggregateInputType = {
+    sheetPageCount?: true
+  }
+
+  export type ProcedureActMinAggregateInputType = {
+    id?: true
+    templateKey?: true
+    status?: true
+    title?: true
+    recipientLabel?: true
+    matterId?: true
+    clientRecordId?: true
+    legalCorpusKey?: true
+    lastRasterAt?: true
+    sheetPageCount?: true
+    matterExportId?: true
+    createdByUserId?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProcedureActMaxAggregateInputType = {
+    id?: true
+    templateKey?: true
+    status?: true
+    title?: true
+    recipientLabel?: true
+    matterId?: true
+    clientRecordId?: true
+    legalCorpusKey?: true
+    lastRasterAt?: true
+    sheetPageCount?: true
+    matterExportId?: true
+    createdByUserId?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProcedureActCountAggregateInputType = {
+    id?: true
+    templateKey?: true
+    status?: true
+    title?: true
+    recipientLabel?: true
+    matterId?: true
+    clientRecordId?: true
+    legalCorpusKey?: true
+    paramsJson?: true
+    lastRasterAt?: true
+    sheetPageCount?: true
+    jpegStorageKeys?: true
+    matterExportId?: true
+    createdByUserId?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProcedureActAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProcedureAct to aggregate.
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActs to fetch.
+     */
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProcedureActWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProcedureActs
+    **/
+    _count?: true | ProcedureActCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProcedureActAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProcedureActSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProcedureActMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProcedureActMaxAggregateInputType
+  }
+
+  export type GetProcedureActAggregateType<T extends ProcedureActAggregateArgs> = {
+        [P in keyof T & keyof AggregateProcedureAct]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProcedureAct[P]>
+      : GetScalarType<T[P], AggregateProcedureAct[P]>
+  }
+
+
+
+
+  export type ProcedureActGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActWhereInput
+    orderBy?: ProcedureActOrderByWithAggregationInput | ProcedureActOrderByWithAggregationInput[]
+    by: ProcedureActScalarFieldEnum[] | ProcedureActScalarFieldEnum
+    having?: ProcedureActScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProcedureActCountAggregateInputType | true
+    _avg?: ProcedureActAvgAggregateInputType
+    _sum?: ProcedureActSumAggregateInputType
+    _min?: ProcedureActMinAggregateInputType
+    _max?: ProcedureActMaxAggregateInputType
+  }
+
+  export type ProcedureActGroupByOutputType = {
+    id: string
+    templateKey: string
+    status: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel: string | null
+    matterId: string | null
+    clientRecordId: string | null
+    legalCorpusKey: string
+    paramsJson: JsonValue
+    lastRasterAt: Date | null
+    sheetPageCount: number
+    jpegStorageKeys: JsonValue | null
+    matterExportId: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProcedureActCountAggregateOutputType | null
+    _avg: ProcedureActAvgAggregateOutputType | null
+    _sum: ProcedureActSumAggregateOutputType | null
+    _min: ProcedureActMinAggregateOutputType | null
+    _max: ProcedureActMaxAggregateOutputType | null
+  }
+
+  type GetProcedureActGroupByPayload<T extends ProcedureActGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProcedureActGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProcedureActGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProcedureActGroupByOutputType[P]>
+            : GetScalarType<T[P], ProcedureActGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProcedureActSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    templateKey?: boolean
+    status?: boolean
+    title?: boolean
+    recipientLabel?: boolean
+    matterId?: boolean
+    clientRecordId?: boolean
+    legalCorpusKey?: boolean
+    paramsJson?: boolean
+    lastRasterAt?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    matterExportId?: boolean
+    createdByUserId?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+    revisions?: boolean | ProcedureAct$revisionsArgs<ExtArgs>
+    _count?: boolean | ProcedureActCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureAct"]>
+
+  export type ProcedureActSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    templateKey?: boolean
+    status?: boolean
+    title?: boolean
+    recipientLabel?: boolean
+    matterId?: boolean
+    clientRecordId?: boolean
+    legalCorpusKey?: boolean
+    paramsJson?: boolean
+    lastRasterAt?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    matterExportId?: boolean
+    createdByUserId?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureAct"]>
+
+  export type ProcedureActSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    templateKey?: boolean
+    status?: boolean
+    title?: boolean
+    recipientLabel?: boolean
+    matterId?: boolean
+    clientRecordId?: boolean
+    legalCorpusKey?: boolean
+    paramsJson?: boolean
+    lastRasterAt?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    matterExportId?: boolean
+    createdByUserId?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureAct"]>
+
+  export type ProcedureActSelectScalar = {
+    id?: boolean
+    templateKey?: boolean
+    status?: boolean
+    title?: boolean
+    recipientLabel?: boolean
+    matterId?: boolean
+    clientRecordId?: boolean
+    legalCorpusKey?: boolean
+    paramsJson?: boolean
+    lastRasterAt?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    matterExportId?: boolean
+    createdByUserId?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProcedureActOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "templateKey" | "status" | "title" | "recipientLabel" | "matterId" | "clientRecordId" | "legalCorpusKey" | "paramsJson" | "lastRasterAt" | "sheetPageCount" | "jpegStorageKeys" | "matterExportId" | "createdByUserId" | "updatedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["procedureAct"]>
+  export type ProcedureActInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+    revisions?: boolean | ProcedureAct$revisionsArgs<ExtArgs>
+    _count?: boolean | ProcedureActCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProcedureActIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ProcedureActIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    matter?: boolean | ProcedureAct$matterArgs<ExtArgs>
+    clientRecord?: boolean | ProcedureAct$clientRecordArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    updatedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ProcedureActPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProcedureAct"
+    objects: {
+      matter: Prisma.$MatterPayload<ExtArgs> | null
+      clientRecord: Prisma.$ClientRecordPayload<ExtArgs> | null
+      createdBy: Prisma.$UserPayload<ExtArgs>
+      updatedBy: Prisma.$UserPayload<ExtArgs>
+      revisions: Prisma.$ProcedureActRevisionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      templateKey: string
+      status: $Enums.ProcedureActStatus
+      title: string
+      recipientLabel: string | null
+      matterId: string | null
+      clientRecordId: string | null
+      legalCorpusKey: string
+      paramsJson: Prisma.JsonValue
+      lastRasterAt: Date | null
+      sheetPageCount: number
+      jpegStorageKeys: Prisma.JsonValue | null
+      matterExportId: string | null
+      createdByUserId: string
+      updatedByUserId: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["procedureAct"]>
+    composites: {}
+  }
+
+  type ProcedureActGetPayload<S extends boolean | null | undefined | ProcedureActDefaultArgs> = $Result.GetResult<Prisma.$ProcedureActPayload, S>
+
+  type ProcedureActCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProcedureActFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProcedureActCountAggregateInputType | true
+    }
+
+  export interface ProcedureActDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProcedureAct'], meta: { name: 'ProcedureAct' } }
+    /**
+     * Find zero or one ProcedureAct that matches the filter.
+     * @param {ProcedureActFindUniqueArgs} args - Arguments to find a ProcedureAct
+     * @example
+     * // Get one ProcedureAct
+     * const procedureAct = await prisma.procedureAct.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProcedureActFindUniqueArgs>(args: SelectSubset<T, ProcedureActFindUniqueArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProcedureAct that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProcedureActFindUniqueOrThrowArgs} args - Arguments to find a ProcedureAct
+     * @example
+     * // Get one ProcedureAct
+     * const procedureAct = await prisma.procedureAct.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProcedureActFindUniqueOrThrowArgs>(args: SelectSubset<T, ProcedureActFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProcedureAct that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActFindFirstArgs} args - Arguments to find a ProcedureAct
+     * @example
+     * // Get one ProcedureAct
+     * const procedureAct = await prisma.procedureAct.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProcedureActFindFirstArgs>(args?: SelectSubset<T, ProcedureActFindFirstArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProcedureAct that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActFindFirstOrThrowArgs} args - Arguments to find a ProcedureAct
+     * @example
+     * // Get one ProcedureAct
+     * const procedureAct = await prisma.procedureAct.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProcedureActFindFirstOrThrowArgs>(args?: SelectSubset<T, ProcedureActFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProcedureActs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProcedureActs
+     * const procedureActs = await prisma.procedureAct.findMany()
+     * 
+     * // Get first 10 ProcedureActs
+     * const procedureActs = await prisma.procedureAct.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const procedureActWithIdOnly = await prisma.procedureAct.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProcedureActFindManyArgs>(args?: SelectSubset<T, ProcedureActFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProcedureAct.
+     * @param {ProcedureActCreateArgs} args - Arguments to create a ProcedureAct.
+     * @example
+     * // Create one ProcedureAct
+     * const ProcedureAct = await prisma.procedureAct.create({
+     *   data: {
+     *     // ... data to create a ProcedureAct
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProcedureActCreateArgs>(args: SelectSubset<T, ProcedureActCreateArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProcedureActs.
+     * @param {ProcedureActCreateManyArgs} args - Arguments to create many ProcedureActs.
+     * @example
+     * // Create many ProcedureActs
+     * const procedureAct = await prisma.procedureAct.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProcedureActCreateManyArgs>(args?: SelectSubset<T, ProcedureActCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProcedureActs and returns the data saved in the database.
+     * @param {ProcedureActCreateManyAndReturnArgs} args - Arguments to create many ProcedureActs.
+     * @example
+     * // Create many ProcedureActs
+     * const procedureAct = await prisma.procedureAct.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProcedureActs and only return the `id`
+     * const procedureActWithIdOnly = await prisma.procedureAct.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProcedureActCreateManyAndReturnArgs>(args?: SelectSubset<T, ProcedureActCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProcedureAct.
+     * @param {ProcedureActDeleteArgs} args - Arguments to delete one ProcedureAct.
+     * @example
+     * // Delete one ProcedureAct
+     * const ProcedureAct = await prisma.procedureAct.delete({
+     *   where: {
+     *     // ... filter to delete one ProcedureAct
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProcedureActDeleteArgs>(args: SelectSubset<T, ProcedureActDeleteArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProcedureAct.
+     * @param {ProcedureActUpdateArgs} args - Arguments to update one ProcedureAct.
+     * @example
+     * // Update one ProcedureAct
+     * const procedureAct = await prisma.procedureAct.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProcedureActUpdateArgs>(args: SelectSubset<T, ProcedureActUpdateArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProcedureActs.
+     * @param {ProcedureActDeleteManyArgs} args - Arguments to filter ProcedureActs to delete.
+     * @example
+     * // Delete a few ProcedureActs
+     * const { count } = await prisma.procedureAct.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProcedureActDeleteManyArgs>(args?: SelectSubset<T, ProcedureActDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProcedureActs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProcedureActs
+     * const procedureAct = await prisma.procedureAct.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProcedureActUpdateManyArgs>(args: SelectSubset<T, ProcedureActUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProcedureActs and returns the data updated in the database.
+     * @param {ProcedureActUpdateManyAndReturnArgs} args - Arguments to update many ProcedureActs.
+     * @example
+     * // Update many ProcedureActs
+     * const procedureAct = await prisma.procedureAct.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProcedureActs and only return the `id`
+     * const procedureActWithIdOnly = await prisma.procedureAct.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProcedureActUpdateManyAndReturnArgs>(args: SelectSubset<T, ProcedureActUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProcedureAct.
+     * @param {ProcedureActUpsertArgs} args - Arguments to update or create a ProcedureAct.
+     * @example
+     * // Update or create a ProcedureAct
+     * const procedureAct = await prisma.procedureAct.upsert({
+     *   create: {
+     *     // ... data to create a ProcedureAct
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProcedureAct we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProcedureActUpsertArgs>(args: SelectSubset<T, ProcedureActUpsertArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProcedureActs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActCountArgs} args - Arguments to filter ProcedureActs to count.
+     * @example
+     * // Count the number of ProcedureActs
+     * const count = await prisma.procedureAct.count({
+     *   where: {
+     *     // ... the filter for the ProcedureActs we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProcedureActCountArgs>(
+      args?: Subset<T, ProcedureActCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProcedureActCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProcedureAct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProcedureActAggregateArgs>(args: Subset<T, ProcedureActAggregateArgs>): Prisma.PrismaPromise<GetProcedureActAggregateType<T>>
+
+    /**
+     * Group by ProcedureAct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProcedureActGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProcedureActGroupByArgs['orderBy'] }
+        : { orderBy?: ProcedureActGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProcedureActGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProcedureActGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProcedureAct model
+   */
+  readonly fields: ProcedureActFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProcedureAct.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProcedureActClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    matter<T extends ProcedureAct$matterArgs<ExtArgs> = {}>(args?: Subset<T, ProcedureAct$matterArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    clientRecord<T extends ProcedureAct$clientRecordArgs<ExtArgs> = {}>(args?: Subset<T, ProcedureAct$clientRecordArgs<ExtArgs>>): Prisma__ClientRecordClient<$Result.GetResult<Prisma.$ClientRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    updatedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    revisions<T extends ProcedureAct$revisionsArgs<ExtArgs> = {}>(args?: Subset<T, ProcedureAct$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProcedureAct model
+   */
+  interface ProcedureActFieldRefs {
+    readonly id: FieldRef<"ProcedureAct", 'String'>
+    readonly templateKey: FieldRef<"ProcedureAct", 'String'>
+    readonly status: FieldRef<"ProcedureAct", 'ProcedureActStatus'>
+    readonly title: FieldRef<"ProcedureAct", 'String'>
+    readonly recipientLabel: FieldRef<"ProcedureAct", 'String'>
+    readonly matterId: FieldRef<"ProcedureAct", 'String'>
+    readonly clientRecordId: FieldRef<"ProcedureAct", 'String'>
+    readonly legalCorpusKey: FieldRef<"ProcedureAct", 'String'>
+    readonly paramsJson: FieldRef<"ProcedureAct", 'Json'>
+    readonly lastRasterAt: FieldRef<"ProcedureAct", 'DateTime'>
+    readonly sheetPageCount: FieldRef<"ProcedureAct", 'Int'>
+    readonly jpegStorageKeys: FieldRef<"ProcedureAct", 'Json'>
+    readonly matterExportId: FieldRef<"ProcedureAct", 'String'>
+    readonly createdByUserId: FieldRef<"ProcedureAct", 'String'>
+    readonly updatedByUserId: FieldRef<"ProcedureAct", 'String'>
+    readonly createdAt: FieldRef<"ProcedureAct", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProcedureAct", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProcedureAct findUnique
+   */
+  export type ProcedureActFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureAct to fetch.
+     */
+    where: ProcedureActWhereUniqueInput
+  }
+
+  /**
+   * ProcedureAct findUniqueOrThrow
+   */
+  export type ProcedureActFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureAct to fetch.
+     */
+    where: ProcedureActWhereUniqueInput
+  }
+
+  /**
+   * ProcedureAct findFirst
+   */
+  export type ProcedureActFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureAct to fetch.
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActs to fetch.
+     */
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProcedureActs.
+     */
+    cursor?: ProcedureActWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProcedureActs.
+     */
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureAct findFirstOrThrow
+   */
+  export type ProcedureActFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureAct to fetch.
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActs to fetch.
+     */
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProcedureActs.
+     */
+    cursor?: ProcedureActWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProcedureActs.
+     */
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureAct findMany
+   */
+  export type ProcedureActFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActs to fetch.
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActs to fetch.
+     */
+    orderBy?: ProcedureActOrderByWithRelationInput | ProcedureActOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProcedureActs.
+     */
+    cursor?: ProcedureActWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActs.
+     */
+    skip?: number
+    distinct?: ProcedureActScalarFieldEnum | ProcedureActScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureAct create
+   */
+  export type ProcedureActCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProcedureAct.
+     */
+    data: XOR<ProcedureActCreateInput, ProcedureActUncheckedCreateInput>
+  }
+
+  /**
+   * ProcedureAct createMany
+   */
+  export type ProcedureActCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProcedureActs.
+     */
+    data: ProcedureActCreateManyInput | ProcedureActCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProcedureAct createManyAndReturn
+   */
+  export type ProcedureActCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProcedureActs.
+     */
+    data: ProcedureActCreateManyInput | ProcedureActCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProcedureAct update
+   */
+  export type ProcedureActUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProcedureAct.
+     */
+    data: XOR<ProcedureActUpdateInput, ProcedureActUncheckedUpdateInput>
+    /**
+     * Choose, which ProcedureAct to update.
+     */
+    where: ProcedureActWhereUniqueInput
+  }
+
+  /**
+   * ProcedureAct updateMany
+   */
+  export type ProcedureActUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProcedureActs.
+     */
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyInput>
+    /**
+     * Filter which ProcedureActs to update
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * Limit how many ProcedureActs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProcedureAct updateManyAndReturn
+   */
+  export type ProcedureActUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * The data used to update ProcedureActs.
+     */
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyInput>
+    /**
+     * Filter which ProcedureActs to update
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * Limit how many ProcedureActs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProcedureAct upsert
+   */
+  export type ProcedureActUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProcedureAct to update in case it exists.
+     */
+    where: ProcedureActWhereUniqueInput
+    /**
+     * In case the ProcedureAct found by the `where` argument doesn't exist, create a new ProcedureAct with this data.
+     */
+    create: XOR<ProcedureActCreateInput, ProcedureActUncheckedCreateInput>
+    /**
+     * In case the ProcedureAct was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProcedureActUpdateInput, ProcedureActUncheckedUpdateInput>
+  }
+
+  /**
+   * ProcedureAct delete
+   */
+  export type ProcedureActDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+    /**
+     * Filter which ProcedureAct to delete.
+     */
+    where: ProcedureActWhereUniqueInput
+  }
+
+  /**
+   * ProcedureAct deleteMany
+   */
+  export type ProcedureActDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProcedureActs to delete
+     */
+    where?: ProcedureActWhereInput
+    /**
+     * Limit how many ProcedureActs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProcedureAct.matter
+   */
+  export type ProcedureAct$matterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Matter
+     */
+    select?: MatterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Matter
+     */
+    omit?: MatterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MatterInclude<ExtArgs> | null
+    where?: MatterWhereInput
+  }
+
+  /**
+   * ProcedureAct.clientRecord
+   */
+  export type ProcedureAct$clientRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientRecord
+     */
+    select?: ClientRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientRecord
+     */
+    omit?: ClientRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientRecordInclude<ExtArgs> | null
+    where?: ClientRecordWhereInput
+  }
+
+  /**
+   * ProcedureAct.revisions
+   */
+  export type ProcedureAct$revisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    where?: ProcedureActRevisionWhereInput
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureAct without action
+   */
+  export type ProcedureActDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureAct
+     */
+    select?: ProcedureActSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureAct
+     */
+    omit?: ProcedureActOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProcedureActRevision
+   */
+
+  export type AggregateProcedureActRevision = {
+    _count: ProcedureActRevisionCountAggregateOutputType | null
+    _avg: ProcedureActRevisionAvgAggregateOutputType | null
+    _sum: ProcedureActRevisionSumAggregateOutputType | null
+    _min: ProcedureActRevisionMinAggregateOutputType | null
+    _max: ProcedureActRevisionMaxAggregateOutputType | null
+  }
+
+  export type ProcedureActRevisionAvgAggregateOutputType = {
+    revisionNumber: number | null
+    sheetPageCount: number | null
+  }
+
+  export type ProcedureActRevisionSumAggregateOutputType = {
+    revisionNumber: number | null
+    sheetPageCount: number | null
+  }
+
+  export type ProcedureActRevisionMinAggregateOutputType = {
+    id: string | null
+    actId: string | null
+    revisionNumber: number | null
+    sheetPageCount: number | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type ProcedureActRevisionMaxAggregateOutputType = {
+    id: string | null
+    actId: string | null
+    revisionNumber: number | null
+    sheetPageCount: number | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type ProcedureActRevisionCountAggregateOutputType = {
+    id: number
+    actId: number
+    revisionNumber: number
+    paramsSnapshotJson: number
+    sheetPageCount: number
+    jpegStorageKeys: number
+    createdByUserId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ProcedureActRevisionAvgAggregateInputType = {
+    revisionNumber?: true
+    sheetPageCount?: true
+  }
+
+  export type ProcedureActRevisionSumAggregateInputType = {
+    revisionNumber?: true
+    sheetPageCount?: true
+  }
+
+  export type ProcedureActRevisionMinAggregateInputType = {
+    id?: true
+    actId?: true
+    revisionNumber?: true
+    sheetPageCount?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type ProcedureActRevisionMaxAggregateInputType = {
+    id?: true
+    actId?: true
+    revisionNumber?: true
+    sheetPageCount?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type ProcedureActRevisionCountAggregateInputType = {
+    id?: true
+    actId?: true
+    revisionNumber?: true
+    paramsSnapshotJson?: true
+    sheetPageCount?: true
+    jpegStorageKeys?: true
+    createdByUserId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ProcedureActRevisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProcedureActRevision to aggregate.
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActRevisions to fetch.
+     */
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProcedureActRevisions
+    **/
+    _count?: true | ProcedureActRevisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProcedureActRevisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProcedureActRevisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProcedureActRevisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProcedureActRevisionMaxAggregateInputType
+  }
+
+  export type GetProcedureActRevisionAggregateType<T extends ProcedureActRevisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateProcedureActRevision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProcedureActRevision[P]>
+      : GetScalarType<T[P], AggregateProcedureActRevision[P]>
+  }
+
+
+
+
+  export type ProcedureActRevisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProcedureActRevisionWhereInput
+    orderBy?: ProcedureActRevisionOrderByWithAggregationInput | ProcedureActRevisionOrderByWithAggregationInput[]
+    by: ProcedureActRevisionScalarFieldEnum[] | ProcedureActRevisionScalarFieldEnum
+    having?: ProcedureActRevisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProcedureActRevisionCountAggregateInputType | true
+    _avg?: ProcedureActRevisionAvgAggregateInputType
+    _sum?: ProcedureActRevisionSumAggregateInputType
+    _min?: ProcedureActRevisionMinAggregateInputType
+    _max?: ProcedureActRevisionMaxAggregateInputType
+  }
+
+  export type ProcedureActRevisionGroupByOutputType = {
+    id: string
+    actId: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonValue
+    createdByUserId: string
+    createdAt: Date
+    _count: ProcedureActRevisionCountAggregateOutputType | null
+    _avg: ProcedureActRevisionAvgAggregateOutputType | null
+    _sum: ProcedureActRevisionSumAggregateOutputType | null
+    _min: ProcedureActRevisionMinAggregateOutputType | null
+    _max: ProcedureActRevisionMaxAggregateOutputType | null
+  }
+
+  type GetProcedureActRevisionGroupByPayload<T extends ProcedureActRevisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProcedureActRevisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProcedureActRevisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProcedureActRevisionGroupByOutputType[P]>
+            : GetScalarType<T[P], ProcedureActRevisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProcedureActRevisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actId?: boolean
+    revisionNumber?: boolean
+    paramsSnapshotJson?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureActRevision"]>
+
+  export type ProcedureActRevisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actId?: boolean
+    revisionNumber?: boolean
+    paramsSnapshotJson?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureActRevision"]>
+
+  export type ProcedureActRevisionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actId?: boolean
+    revisionNumber?: boolean
+    paramsSnapshotJson?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["procedureActRevision"]>
+
+  export type ProcedureActRevisionSelectScalar = {
+    id?: boolean
+    actId?: boolean
+    revisionNumber?: boolean
+    paramsSnapshotJson?: boolean
+    sheetPageCount?: boolean
+    jpegStorageKeys?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+  }
+
+  export type ProcedureActRevisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "actId" | "revisionNumber" | "paramsSnapshotJson" | "sheetPageCount" | "jpegStorageKeys" | "createdByUserId" | "createdAt", ExtArgs["result"]["procedureActRevision"]>
+  export type ProcedureActRevisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ProcedureActRevisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ProcedureActRevisionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    act?: boolean | ProcedureActDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ProcedureActRevisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProcedureActRevision"
+    objects: {
+      act: Prisma.$ProcedureActPayload<ExtArgs>
+      createdBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      actId: string
+      revisionNumber: number
+      paramsSnapshotJson: Prisma.JsonValue
+      sheetPageCount: number
+      jpegStorageKeys: Prisma.JsonValue
+      createdByUserId: string
+      createdAt: Date
+    }, ExtArgs["result"]["procedureActRevision"]>
+    composites: {}
+  }
+
+  type ProcedureActRevisionGetPayload<S extends boolean | null | undefined | ProcedureActRevisionDefaultArgs> = $Result.GetResult<Prisma.$ProcedureActRevisionPayload, S>
+
+  type ProcedureActRevisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProcedureActRevisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProcedureActRevisionCountAggregateInputType | true
+    }
+
+  export interface ProcedureActRevisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProcedureActRevision'], meta: { name: 'ProcedureActRevision' } }
+    /**
+     * Find zero or one ProcedureActRevision that matches the filter.
+     * @param {ProcedureActRevisionFindUniqueArgs} args - Arguments to find a ProcedureActRevision
+     * @example
+     * // Get one ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProcedureActRevisionFindUniqueArgs>(args: SelectSubset<T, ProcedureActRevisionFindUniqueArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProcedureActRevision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProcedureActRevisionFindUniqueOrThrowArgs} args - Arguments to find a ProcedureActRevision
+     * @example
+     * // Get one ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProcedureActRevisionFindUniqueOrThrowArgs>(args: SelectSubset<T, ProcedureActRevisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProcedureActRevision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionFindFirstArgs} args - Arguments to find a ProcedureActRevision
+     * @example
+     * // Get one ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProcedureActRevisionFindFirstArgs>(args?: SelectSubset<T, ProcedureActRevisionFindFirstArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProcedureActRevision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionFindFirstOrThrowArgs} args - Arguments to find a ProcedureActRevision
+     * @example
+     * // Get one ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProcedureActRevisionFindFirstOrThrowArgs>(args?: SelectSubset<T, ProcedureActRevisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProcedureActRevisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProcedureActRevisions
+     * const procedureActRevisions = await prisma.procedureActRevision.findMany()
+     * 
+     * // Get first 10 ProcedureActRevisions
+     * const procedureActRevisions = await prisma.procedureActRevision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const procedureActRevisionWithIdOnly = await prisma.procedureActRevision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProcedureActRevisionFindManyArgs>(args?: SelectSubset<T, ProcedureActRevisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProcedureActRevision.
+     * @param {ProcedureActRevisionCreateArgs} args - Arguments to create a ProcedureActRevision.
+     * @example
+     * // Create one ProcedureActRevision
+     * const ProcedureActRevision = await prisma.procedureActRevision.create({
+     *   data: {
+     *     // ... data to create a ProcedureActRevision
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProcedureActRevisionCreateArgs>(args: SelectSubset<T, ProcedureActRevisionCreateArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProcedureActRevisions.
+     * @param {ProcedureActRevisionCreateManyArgs} args - Arguments to create many ProcedureActRevisions.
+     * @example
+     * // Create many ProcedureActRevisions
+     * const procedureActRevision = await prisma.procedureActRevision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProcedureActRevisionCreateManyArgs>(args?: SelectSubset<T, ProcedureActRevisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProcedureActRevisions and returns the data saved in the database.
+     * @param {ProcedureActRevisionCreateManyAndReturnArgs} args - Arguments to create many ProcedureActRevisions.
+     * @example
+     * // Create many ProcedureActRevisions
+     * const procedureActRevision = await prisma.procedureActRevision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProcedureActRevisions and only return the `id`
+     * const procedureActRevisionWithIdOnly = await prisma.procedureActRevision.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProcedureActRevisionCreateManyAndReturnArgs>(args?: SelectSubset<T, ProcedureActRevisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProcedureActRevision.
+     * @param {ProcedureActRevisionDeleteArgs} args - Arguments to delete one ProcedureActRevision.
+     * @example
+     * // Delete one ProcedureActRevision
+     * const ProcedureActRevision = await prisma.procedureActRevision.delete({
+     *   where: {
+     *     // ... filter to delete one ProcedureActRevision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProcedureActRevisionDeleteArgs>(args: SelectSubset<T, ProcedureActRevisionDeleteArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProcedureActRevision.
+     * @param {ProcedureActRevisionUpdateArgs} args - Arguments to update one ProcedureActRevision.
+     * @example
+     * // Update one ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProcedureActRevisionUpdateArgs>(args: SelectSubset<T, ProcedureActRevisionUpdateArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProcedureActRevisions.
+     * @param {ProcedureActRevisionDeleteManyArgs} args - Arguments to filter ProcedureActRevisions to delete.
+     * @example
+     * // Delete a few ProcedureActRevisions
+     * const { count } = await prisma.procedureActRevision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProcedureActRevisionDeleteManyArgs>(args?: SelectSubset<T, ProcedureActRevisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProcedureActRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProcedureActRevisions
+     * const procedureActRevision = await prisma.procedureActRevision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProcedureActRevisionUpdateManyArgs>(args: SelectSubset<T, ProcedureActRevisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProcedureActRevisions and returns the data updated in the database.
+     * @param {ProcedureActRevisionUpdateManyAndReturnArgs} args - Arguments to update many ProcedureActRevisions.
+     * @example
+     * // Update many ProcedureActRevisions
+     * const procedureActRevision = await prisma.procedureActRevision.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProcedureActRevisions and only return the `id`
+     * const procedureActRevisionWithIdOnly = await prisma.procedureActRevision.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProcedureActRevisionUpdateManyAndReturnArgs>(args: SelectSubset<T, ProcedureActRevisionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProcedureActRevision.
+     * @param {ProcedureActRevisionUpsertArgs} args - Arguments to update or create a ProcedureActRevision.
+     * @example
+     * // Update or create a ProcedureActRevision
+     * const procedureActRevision = await prisma.procedureActRevision.upsert({
+     *   create: {
+     *     // ... data to create a ProcedureActRevision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProcedureActRevision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProcedureActRevisionUpsertArgs>(args: SelectSubset<T, ProcedureActRevisionUpsertArgs<ExtArgs>>): Prisma__ProcedureActRevisionClient<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProcedureActRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionCountArgs} args - Arguments to filter ProcedureActRevisions to count.
+     * @example
+     * // Count the number of ProcedureActRevisions
+     * const count = await prisma.procedureActRevision.count({
+     *   where: {
+     *     // ... the filter for the ProcedureActRevisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProcedureActRevisionCountArgs>(
+      args?: Subset<T, ProcedureActRevisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProcedureActRevisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProcedureActRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProcedureActRevisionAggregateArgs>(args: Subset<T, ProcedureActRevisionAggregateArgs>): Prisma.PrismaPromise<GetProcedureActRevisionAggregateType<T>>
+
+    /**
+     * Group by ProcedureActRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProcedureActRevisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProcedureActRevisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProcedureActRevisionGroupByArgs['orderBy'] }
+        : { orderBy?: ProcedureActRevisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProcedureActRevisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProcedureActRevisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProcedureActRevision model
+   */
+  readonly fields: ProcedureActRevisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProcedureActRevision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProcedureActRevisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    act<T extends ProcedureActDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcedureActDefaultArgs<ExtArgs>>): Prisma__ProcedureActClient<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProcedureActRevision model
+   */
+  interface ProcedureActRevisionFieldRefs {
+    readonly id: FieldRef<"ProcedureActRevision", 'String'>
+    readonly actId: FieldRef<"ProcedureActRevision", 'String'>
+    readonly revisionNumber: FieldRef<"ProcedureActRevision", 'Int'>
+    readonly paramsSnapshotJson: FieldRef<"ProcedureActRevision", 'Json'>
+    readonly sheetPageCount: FieldRef<"ProcedureActRevision", 'Int'>
+    readonly jpegStorageKeys: FieldRef<"ProcedureActRevision", 'Json'>
+    readonly createdByUserId: FieldRef<"ProcedureActRevision", 'String'>
+    readonly createdAt: FieldRef<"ProcedureActRevision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProcedureActRevision findUnique
+   */
+  export type ProcedureActRevisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActRevision to fetch.
+     */
+    where: ProcedureActRevisionWhereUniqueInput
+  }
+
+  /**
+   * ProcedureActRevision findUniqueOrThrow
+   */
+  export type ProcedureActRevisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActRevision to fetch.
+     */
+    where: ProcedureActRevisionWhereUniqueInput
+  }
+
+  /**
+   * ProcedureActRevision findFirst
+   */
+  export type ProcedureActRevisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActRevision to fetch.
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActRevisions to fetch.
+     */
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProcedureActRevisions.
+     */
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProcedureActRevisions.
+     */
+    distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureActRevision findFirstOrThrow
+   */
+  export type ProcedureActRevisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActRevision to fetch.
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActRevisions to fetch.
+     */
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProcedureActRevisions.
+     */
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProcedureActRevisions.
+     */
+    distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureActRevision findMany
+   */
+  export type ProcedureActRevisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProcedureActRevisions to fetch.
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProcedureActRevisions to fetch.
+     */
+    orderBy?: ProcedureActRevisionOrderByWithRelationInput | ProcedureActRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProcedureActRevisions.
+     */
+    cursor?: ProcedureActRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProcedureActRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProcedureActRevisions.
+     */
+    skip?: number
+    distinct?: ProcedureActRevisionScalarFieldEnum | ProcedureActRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ProcedureActRevision create
+   */
+  export type ProcedureActRevisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProcedureActRevision.
+     */
+    data: XOR<ProcedureActRevisionCreateInput, ProcedureActRevisionUncheckedCreateInput>
+  }
+
+  /**
+   * ProcedureActRevision createMany
+   */
+  export type ProcedureActRevisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProcedureActRevisions.
+     */
+    data: ProcedureActRevisionCreateManyInput | ProcedureActRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProcedureActRevision createManyAndReturn
+   */
+  export type ProcedureActRevisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProcedureActRevisions.
+     */
+    data: ProcedureActRevisionCreateManyInput | ProcedureActRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProcedureActRevision update
+   */
+  export type ProcedureActRevisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProcedureActRevision.
+     */
+    data: XOR<ProcedureActRevisionUpdateInput, ProcedureActRevisionUncheckedUpdateInput>
+    /**
+     * Choose, which ProcedureActRevision to update.
+     */
+    where: ProcedureActRevisionWhereUniqueInput
+  }
+
+  /**
+   * ProcedureActRevision updateMany
+   */
+  export type ProcedureActRevisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProcedureActRevisions.
+     */
+    data: XOR<ProcedureActRevisionUpdateManyMutationInput, ProcedureActRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProcedureActRevisions to update
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * Limit how many ProcedureActRevisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProcedureActRevision updateManyAndReturn
+   */
+  export type ProcedureActRevisionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to update ProcedureActRevisions.
+     */
+    data: XOR<ProcedureActRevisionUpdateManyMutationInput, ProcedureActRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProcedureActRevisions to update
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * Limit how many ProcedureActRevisions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProcedureActRevision upsert
+   */
+  export type ProcedureActRevisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProcedureActRevision to update in case it exists.
+     */
+    where: ProcedureActRevisionWhereUniqueInput
+    /**
+     * In case the ProcedureActRevision found by the `where` argument doesn't exist, create a new ProcedureActRevision with this data.
+     */
+    create: XOR<ProcedureActRevisionCreateInput, ProcedureActRevisionUncheckedCreateInput>
+    /**
+     * In case the ProcedureActRevision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProcedureActRevisionUpdateInput, ProcedureActRevisionUncheckedUpdateInput>
+  }
+
+  /**
+   * ProcedureActRevision delete
+   */
+  export type ProcedureActRevisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
+    /**
+     * Filter which ProcedureActRevision to delete.
+     */
+    where: ProcedureActRevisionWhereUniqueInput
+  }
+
+  /**
+   * ProcedureActRevision deleteMany
+   */
+  export type ProcedureActRevisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProcedureActRevisions to delete
+     */
+    where?: ProcedureActRevisionWhereInput
+    /**
+     * Limit how many ProcedureActRevisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProcedureActRevision without action
+   */
+  export type ProcedureActRevisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProcedureActRevision
+     */
+    select?: ProcedureActRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProcedureActRevision
+     */
+    omit?: ProcedureActRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcedureActRevisionInclude<ExtArgs> | null
   }
 
 
@@ -71610,6 +74488,43 @@ export namespace Prisma {
   export type MatterScalarFieldEnum = (typeof MatterScalarFieldEnum)[keyof typeof MatterScalarFieldEnum]
 
 
+  export const ProcedureActScalarFieldEnum: {
+    id: 'id',
+    templateKey: 'templateKey',
+    status: 'status',
+    title: 'title',
+    recipientLabel: 'recipientLabel',
+    matterId: 'matterId',
+    clientRecordId: 'clientRecordId',
+    legalCorpusKey: 'legalCorpusKey',
+    paramsJson: 'paramsJson',
+    lastRasterAt: 'lastRasterAt',
+    sheetPageCount: 'sheetPageCount',
+    jpegStorageKeys: 'jpegStorageKeys',
+    matterExportId: 'matterExportId',
+    createdByUserId: 'createdByUserId',
+    updatedByUserId: 'updatedByUserId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProcedureActScalarFieldEnum = (typeof ProcedureActScalarFieldEnum)[keyof typeof ProcedureActScalarFieldEnum]
+
+
+  export const ProcedureActRevisionScalarFieldEnum: {
+    id: 'id',
+    actId: 'actId',
+    revisionNumber: 'revisionNumber',
+    paramsSnapshotJson: 'paramsSnapshotJson',
+    sheetPageCount: 'sheetPageCount',
+    jpegStorageKeys: 'jpegStorageKeys',
+    createdByUserId: 'createdByUserId',
+    createdAt: 'createdAt'
+  };
+
+  export type ProcedureActRevisionScalarFieldEnum = (typeof ProcedureActRevisionScalarFieldEnum)[keyof typeof ProcedureActRevisionScalarFieldEnum]
+
+
   export const MatterUserFavoriteScalarFieldEnum: {
     userId: 'userId',
     matterId: 'matterId',
@@ -72572,6 +75487,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ProcedureActStatus'
+   */
+  export type EnumProcedureActStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProcedureActStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProcedureActStatus[]'
+   */
+  export type ListEnumProcedureActStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProcedureActStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'AssignmentRole'
    */
   export type EnumAssignmentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssignmentRole'>
@@ -73217,6 +76146,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
     accountClaimsReviewed?: AccountClaimRequestListRelationFilter
     crmInteractionLogsAuthored?: CrmInteractionLogListRelationFilter
+    procedureActsCreated?: ProcedureActListRelationFilter
+    procedureActsUpdated?: ProcedureActListRelationFilter
+    procedureActRevisions?: ProcedureActRevisionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -73285,6 +76217,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestOrderByRelationAggregateInput
     accountClaimsReviewed?: AccountClaimRequestOrderByRelationAggregateInput
     crmInteractionLogsAuthored?: CrmInteractionLogOrderByRelationAggregateInput
+    procedureActsCreated?: ProcedureActOrderByRelationAggregateInput
+    procedureActsUpdated?: ProcedureActOrderByRelationAggregateInput
+    procedureActRevisions?: ProcedureActRevisionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -73356,6 +76291,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
     accountClaimsReviewed?: AccountClaimRequestListRelationFilter
     crmInteractionLogsAuthored?: CrmInteractionLogListRelationFilter
+    procedureActsCreated?: ProcedureActListRelationFilter
+    procedureActsUpdated?: ProcedureActListRelationFilter
+    procedureActRevisions?: ProcedureActRevisionListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -73744,6 +76682,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     matterParticipants?: MatterParticipantListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
+    procedureActs?: ProcedureActListRelationFilter
   }
 
   export type ClientRecordOrderByWithRelationInput = {
@@ -73766,6 +76705,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestOrderByRelationAggregateInput
     matterParticipants?: MatterParticipantOrderByRelationAggregateInput
     crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
+    procedureActs?: ProcedureActOrderByRelationAggregateInput
   }
 
   export type ClientRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -73791,6 +76731,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestListRelationFilter
     matterParticipants?: MatterParticipantListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
+    procedureActs?: ProcedureActListRelationFilter
   }, "id" | "portalDiscordId">
 
   export type ClientRecordOrderByWithAggregationInput = {
@@ -73872,6 +76813,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogListRelationFilter
     exports?: MatterExportListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
+    procedureActs?: ProcedureActListRelationFilter
   }
 
   export type MatterOrderByWithRelationInput = {
@@ -73918,6 +76860,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogOrderByRelationAggregateInput
     exports?: MatterExportOrderByRelationAggregateInput
     crmInteractionLogs?: CrmInteractionLogOrderByRelationAggregateInput
+    procedureActs?: ProcedureActOrderByRelationAggregateInput
   }
 
   export type MatterWhereUniqueInput = Prisma.AtLeast<{
@@ -73967,6 +76910,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogListRelationFilter
     exports?: MatterExportListRelationFilter
     crmInteractionLogs?: CrmInteractionLogListRelationFilter
+    procedureActs?: ProcedureActListRelationFilter
   }, "id" | "number">
 
   export type MatterOrderByWithAggregationInput = {
@@ -74019,6 +76963,211 @@ export namespace Prisma {
     openedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
+  }
+
+  export type ProcedureActWhereInput = {
+    AND?: ProcedureActWhereInput | ProcedureActWhereInput[]
+    OR?: ProcedureActWhereInput[]
+    NOT?: ProcedureActWhereInput | ProcedureActWhereInput[]
+    id?: StringFilter<"ProcedureAct"> | string
+    templateKey?: StringFilter<"ProcedureAct"> | string
+    status?: EnumProcedureActStatusFilter<"ProcedureAct"> | $Enums.ProcedureActStatus
+    title?: StringFilter<"ProcedureAct"> | string
+    recipientLabel?: StringNullableFilter<"ProcedureAct"> | string | null
+    matterId?: StringNullableFilter<"ProcedureAct"> | string | null
+    clientRecordId?: StringNullableFilter<"ProcedureAct"> | string | null
+    legalCorpusKey?: StringFilter<"ProcedureAct"> | string
+    paramsJson?: JsonFilter<"ProcedureAct">
+    lastRasterAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    sheetPageCount?: IntFilter<"ProcedureAct"> | number
+    jpegStorageKeys?: JsonNullableFilter<"ProcedureAct">
+    matterExportId?: StringNullableFilter<"ProcedureAct"> | string | null
+    createdByUserId?: StringFilter<"ProcedureAct"> | string
+    updatedByUserId?: StringFilter<"ProcedureAct"> | string
+    createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    updatedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    revisions?: ProcedureActRevisionListRelationFilter
+  }
+
+  export type ProcedureActOrderByWithRelationInput = {
+    id?: SortOrder
+    templateKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    recipientLabel?: SortOrderInput | SortOrder
+    matterId?: SortOrderInput | SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    legalCorpusKey?: SortOrder
+    paramsJson?: SortOrder
+    lastRasterAt?: SortOrderInput | SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrderInput | SortOrder
+    matterExportId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    matter?: MatterOrderByWithRelationInput
+    clientRecord?: ClientRecordOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+    updatedBy?: UserOrderByWithRelationInput
+    revisions?: ProcedureActRevisionOrderByRelationAggregateInput
+  }
+
+  export type ProcedureActWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProcedureActWhereInput | ProcedureActWhereInput[]
+    OR?: ProcedureActWhereInput[]
+    NOT?: ProcedureActWhereInput | ProcedureActWhereInput[]
+    templateKey?: StringFilter<"ProcedureAct"> | string
+    status?: EnumProcedureActStatusFilter<"ProcedureAct"> | $Enums.ProcedureActStatus
+    title?: StringFilter<"ProcedureAct"> | string
+    recipientLabel?: StringNullableFilter<"ProcedureAct"> | string | null
+    matterId?: StringNullableFilter<"ProcedureAct"> | string | null
+    clientRecordId?: StringNullableFilter<"ProcedureAct"> | string | null
+    legalCorpusKey?: StringFilter<"ProcedureAct"> | string
+    paramsJson?: JsonFilter<"ProcedureAct">
+    lastRasterAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    sheetPageCount?: IntFilter<"ProcedureAct"> | number
+    jpegStorageKeys?: JsonNullableFilter<"ProcedureAct">
+    matterExportId?: StringNullableFilter<"ProcedureAct"> | string | null
+    createdByUserId?: StringFilter<"ProcedureAct"> | string
+    updatedByUserId?: StringFilter<"ProcedureAct"> | string
+    createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
+    clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    updatedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    revisions?: ProcedureActRevisionListRelationFilter
+  }, "id">
+
+  export type ProcedureActOrderByWithAggregationInput = {
+    id?: SortOrder
+    templateKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    recipientLabel?: SortOrderInput | SortOrder
+    matterId?: SortOrderInput | SortOrder
+    clientRecordId?: SortOrderInput | SortOrder
+    legalCorpusKey?: SortOrder
+    paramsJson?: SortOrder
+    lastRasterAt?: SortOrderInput | SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrderInput | SortOrder
+    matterExportId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProcedureActCountOrderByAggregateInput
+    _avg?: ProcedureActAvgOrderByAggregateInput
+    _max?: ProcedureActMaxOrderByAggregateInput
+    _min?: ProcedureActMinOrderByAggregateInput
+    _sum?: ProcedureActSumOrderByAggregateInput
+  }
+
+  export type ProcedureActScalarWhereWithAggregatesInput = {
+    AND?: ProcedureActScalarWhereWithAggregatesInput | ProcedureActScalarWhereWithAggregatesInput[]
+    OR?: ProcedureActScalarWhereWithAggregatesInput[]
+    NOT?: ProcedureActScalarWhereWithAggregatesInput | ProcedureActScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    templateKey?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    status?: EnumProcedureActStatusWithAggregatesFilter<"ProcedureAct"> | $Enums.ProcedureActStatus
+    title?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    recipientLabel?: StringNullableWithAggregatesFilter<"ProcedureAct"> | string | null
+    matterId?: StringNullableWithAggregatesFilter<"ProcedureAct"> | string | null
+    clientRecordId?: StringNullableWithAggregatesFilter<"ProcedureAct"> | string | null
+    legalCorpusKey?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    paramsJson?: JsonWithAggregatesFilter<"ProcedureAct">
+    lastRasterAt?: DateTimeNullableWithAggregatesFilter<"ProcedureAct"> | Date | string | null
+    sheetPageCount?: IntWithAggregatesFilter<"ProcedureAct"> | number
+    jpegStorageKeys?: JsonNullableWithAggregatesFilter<"ProcedureAct">
+    matterExportId?: StringNullableWithAggregatesFilter<"ProcedureAct"> | string | null
+    createdByUserId?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    updatedByUserId?: StringWithAggregatesFilter<"ProcedureAct"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProcedureAct"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProcedureAct"> | Date | string
+  }
+
+  export type ProcedureActRevisionWhereInput = {
+    AND?: ProcedureActRevisionWhereInput | ProcedureActRevisionWhereInput[]
+    OR?: ProcedureActRevisionWhereInput[]
+    NOT?: ProcedureActRevisionWhereInput | ProcedureActRevisionWhereInput[]
+    id?: StringFilter<"ProcedureActRevision"> | string
+    actId?: StringFilter<"ProcedureActRevision"> | string
+    revisionNumber?: IntFilter<"ProcedureActRevision"> | number
+    paramsSnapshotJson?: JsonFilter<"ProcedureActRevision">
+    sheetPageCount?: IntFilter<"ProcedureActRevision"> | number
+    jpegStorageKeys?: JsonFilter<"ProcedureActRevision">
+    createdByUserId?: StringFilter<"ProcedureActRevision"> | string
+    createdAt?: DateTimeFilter<"ProcedureActRevision"> | Date | string
+    act?: XOR<ProcedureActScalarRelationFilter, ProcedureActWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ProcedureActRevisionOrderByWithRelationInput = {
+    id?: SortOrder
+    actId?: SortOrder
+    revisionNumber?: SortOrder
+    paramsSnapshotJson?: SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    act?: ProcedureActOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type ProcedureActRevisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    actId_revisionNumber?: ProcedureActRevisionActIdRevisionNumberCompoundUniqueInput
+    AND?: ProcedureActRevisionWhereInput | ProcedureActRevisionWhereInput[]
+    OR?: ProcedureActRevisionWhereInput[]
+    NOT?: ProcedureActRevisionWhereInput | ProcedureActRevisionWhereInput[]
+    actId?: StringFilter<"ProcedureActRevision"> | string
+    revisionNumber?: IntFilter<"ProcedureActRevision"> | number
+    paramsSnapshotJson?: JsonFilter<"ProcedureActRevision">
+    sheetPageCount?: IntFilter<"ProcedureActRevision"> | number
+    jpegStorageKeys?: JsonFilter<"ProcedureActRevision">
+    createdByUserId?: StringFilter<"ProcedureActRevision"> | string
+    createdAt?: DateTimeFilter<"ProcedureActRevision"> | Date | string
+    act?: XOR<ProcedureActScalarRelationFilter, ProcedureActWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "actId_revisionNumber">
+
+  export type ProcedureActRevisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    actId?: SortOrder
+    revisionNumber?: SortOrder
+    paramsSnapshotJson?: SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    _count?: ProcedureActRevisionCountOrderByAggregateInput
+    _avg?: ProcedureActRevisionAvgOrderByAggregateInput
+    _max?: ProcedureActRevisionMaxOrderByAggregateInput
+    _min?: ProcedureActRevisionMinOrderByAggregateInput
+    _sum?: ProcedureActRevisionSumOrderByAggregateInput
+  }
+
+  export type ProcedureActRevisionScalarWhereWithAggregatesInput = {
+    AND?: ProcedureActRevisionScalarWhereWithAggregatesInput | ProcedureActRevisionScalarWhereWithAggregatesInput[]
+    OR?: ProcedureActRevisionScalarWhereWithAggregatesInput[]
+    NOT?: ProcedureActRevisionScalarWhereWithAggregatesInput | ProcedureActRevisionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProcedureActRevision"> | string
+    actId?: StringWithAggregatesFilter<"ProcedureActRevision"> | string
+    revisionNumber?: IntWithAggregatesFilter<"ProcedureActRevision"> | number
+    paramsSnapshotJson?: JsonWithAggregatesFilter<"ProcedureActRevision">
+    sheetPageCount?: IntWithAggregatesFilter<"ProcedureActRevision"> | number
+    jpegStorageKeys?: JsonWithAggregatesFilter<"ProcedureActRevision">
+    createdByUserId?: StringWithAggregatesFilter<"ProcedureActRevision"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProcedureActRevision"> | Date | string
   }
 
   export type MatterUserFavoriteWhereInput = {
@@ -78074,6 +81223,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -78142,6 +81294,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUpdateInput = {
@@ -78210,6 +81365,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -78278,6 +81436,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -78709,6 +81870,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateInput = {
@@ -78729,6 +81891,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUpdateInput = {
@@ -78749,6 +81912,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateInput = {
@@ -78769,6 +81933,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordCreateManyInput = {
@@ -78849,6 +82014,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateInput = {
@@ -78892,6 +82058,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUpdateInput = {
@@ -78935,6 +82102,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateInput = {
@@ -78978,6 +82146,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateManyInput = {
@@ -79044,6 +82213,221 @@ export namespace Prisma {
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActCreateInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutProcedureActsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
+    updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
+    revisions?: ProcedureActRevisionCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUncheckedCreateInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutProcedureActsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
+    updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
+    revisions?: ProcedureActRevisionUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActCreateManyInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProcedureActUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionCreateInput = {
+    id?: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    act: ProcedureActCreateNestedOneWithoutRevisionsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActRevisionsInput
+  }
+
+  export type ProcedureActRevisionUncheckedCreateInput = {
+    id?: string
+    actId: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ProcedureActRevisionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    act?: ProcedureActUpdateOneRequiredWithoutRevisionsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActRevisionsNestedInput
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actId?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionCreateManyInput = {
+    id?: string
+    actId: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ProcedureActRevisionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actId?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MatterUserFavoriteCreateInput = {
@@ -83538,6 +86922,18 @@ export namespace Prisma {
     none?: CrmInteractionLogWhereInput
   }
 
+  export type ProcedureActListRelationFilter = {
+    every?: ProcedureActWhereInput
+    some?: ProcedureActWhereInput
+    none?: ProcedureActWhereInput
+  }
+
+  export type ProcedureActRevisionListRelationFilter = {
+    every?: ProcedureActRevisionWhereInput
+    some?: ProcedureActRevisionWhereInput
+    none?: ProcedureActRevisionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -83672,6 +87068,14 @@ export namespace Prisma {
   }
 
   export type CrmInteractionLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProcedureActOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProcedureActRevisionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -84379,6 +87783,141 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMatterVisibilityFilter<$PrismaModel>
     _max?: NestedEnumMatterVisibilityFilter<$PrismaModel>
+  }
+
+  export type EnumProcedureActStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProcedureActStatus | EnumProcedureActStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProcedureActStatusFilter<$PrismaModel> | $Enums.ProcedureActStatus
+  }
+
+  export type MatterNullableScalarRelationFilter = {
+    is?: MatterWhereInput | null
+    isNot?: MatterWhereInput | null
+  }
+
+  export type ProcedureActCountOrderByAggregateInput = {
+    id?: SortOrder
+    templateKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    recipientLabel?: SortOrder
+    matterId?: SortOrder
+    clientRecordId?: SortOrder
+    legalCorpusKey?: SortOrder
+    paramsJson?: SortOrder
+    lastRasterAt?: SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrder
+    matterExportId?: SortOrder
+    createdByUserId?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProcedureActAvgOrderByAggregateInput = {
+    sheetPageCount?: SortOrder
+  }
+
+  export type ProcedureActMaxOrderByAggregateInput = {
+    id?: SortOrder
+    templateKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    recipientLabel?: SortOrder
+    matterId?: SortOrder
+    clientRecordId?: SortOrder
+    legalCorpusKey?: SortOrder
+    lastRasterAt?: SortOrder
+    sheetPageCount?: SortOrder
+    matterExportId?: SortOrder
+    createdByUserId?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProcedureActMinOrderByAggregateInput = {
+    id?: SortOrder
+    templateKey?: SortOrder
+    status?: SortOrder
+    title?: SortOrder
+    recipientLabel?: SortOrder
+    matterId?: SortOrder
+    clientRecordId?: SortOrder
+    legalCorpusKey?: SortOrder
+    lastRasterAt?: SortOrder
+    sheetPageCount?: SortOrder
+    matterExportId?: SortOrder
+    createdByUserId?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProcedureActSumOrderByAggregateInput = {
+    sheetPageCount?: SortOrder
+  }
+
+  export type EnumProcedureActStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProcedureActStatus | EnumProcedureActStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProcedureActStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProcedureActStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProcedureActStatusFilter<$PrismaModel>
+    _max?: NestedEnumProcedureActStatusFilter<$PrismaModel>
+  }
+
+  export type ProcedureActScalarRelationFilter = {
+    is?: ProcedureActWhereInput
+    isNot?: ProcedureActWhereInput
+  }
+
+  export type ProcedureActRevisionActIdRevisionNumberCompoundUniqueInput = {
+    actId: string
+    revisionNumber: number
+  }
+
+  export type ProcedureActRevisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    actId?: SortOrder
+    revisionNumber?: SortOrder
+    paramsSnapshotJson?: SortOrder
+    sheetPageCount?: SortOrder
+    jpegStorageKeys?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProcedureActRevisionAvgOrderByAggregateInput = {
+    revisionNumber?: SortOrder
+    sheetPageCount?: SortOrder
+  }
+
+  export type ProcedureActRevisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    actId?: SortOrder
+    revisionNumber?: SortOrder
+    sheetPageCount?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProcedureActRevisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    actId?: SortOrder
+    revisionNumber?: SortOrder
+    sheetPageCount?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProcedureActRevisionSumOrderByAggregateInput = {
+    revisionNumber?: SortOrder
+    sheetPageCount?: SortOrder
   }
 
   export type MatterScalarRelationFilter = {
@@ -85788,11 +89327,6 @@ export namespace Prisma {
     in?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
     notIn?: $Enums.CrmInteractionKind[] | ListEnumCrmInteractionKindFieldRefInput<$PrismaModel>
     not?: NestedEnumCrmInteractionKindFilter<$PrismaModel> | $Enums.CrmInteractionKind
-  }
-
-  export type MatterNullableScalarRelationFilter = {
-    is?: MatterWhereInput | null
-    isNot?: MatterWhereInput | null
   }
 
   export type CrmInteractionLogCountOrderByAggregateInput = {
@@ -87601,6 +91135,27 @@ export namespace Prisma {
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
+  export type ProcedureActCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput> | ProcedureActCreateWithoutCreatedByInput[] | ProcedureActUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutCreatedByInput | ProcedureActCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ProcedureActCreateManyCreatedByInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type ProcedureActCreateNestedManyWithoutUpdatedByInput = {
+    create?: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput> | ProcedureActCreateWithoutUpdatedByInput[] | ProcedureActUncheckedCreateWithoutUpdatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutUpdatedByInput | ProcedureActCreateOrConnectWithoutUpdatedByInput[]
+    createMany?: ProcedureActCreateManyUpdatedByInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type ProcedureActRevisionCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput> | ProcedureActRevisionCreateWithoutCreatedByInput[] | ProcedureActRevisionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutCreatedByInput | ProcedureActRevisionCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ProcedureActRevisionCreateManyCreatedByInputEnvelope
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -87948,6 +91503,27 @@ export namespace Prisma {
     connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutAuthorInput | CrmInteractionLogCreateOrConnectWithoutAuthorInput[]
     createMany?: CrmInteractionLogCreateManyAuthorInputEnvelope
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
+  export type ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput> | ProcedureActCreateWithoutCreatedByInput[] | ProcedureActUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutCreatedByInput | ProcedureActCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ProcedureActCreateManyCreatedByInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput = {
+    create?: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput> | ProcedureActCreateWithoutUpdatedByInput[] | ProcedureActUncheckedCreateWithoutUpdatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutUpdatedByInput | ProcedureActCreateOrConnectWithoutUpdatedByInput[]
+    createMany?: ProcedureActCreateManyUpdatedByInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
+  export type ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput> | ProcedureActRevisionCreateWithoutCreatedByInput[] | ProcedureActRevisionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutCreatedByInput | ProcedureActRevisionCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ProcedureActRevisionCreateManyCreatedByInputEnvelope
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -88670,6 +92246,48 @@ export namespace Prisma {
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
+  export type ProcedureActUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput> | ProcedureActCreateWithoutCreatedByInput[] | ProcedureActUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutCreatedByInput | ProcedureActCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutCreatedByInput | ProcedureActUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ProcedureActCreateManyCreatedByInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutCreatedByInput | ProcedureActUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutCreatedByInput | ProcedureActUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type ProcedureActUpdateManyWithoutUpdatedByNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput> | ProcedureActCreateWithoutUpdatedByInput[] | ProcedureActUncheckedCreateWithoutUpdatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutUpdatedByInput | ProcedureActCreateOrConnectWithoutUpdatedByInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput | ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput[]
+    createMany?: ProcedureActCreateManyUpdatedByInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutUpdatedByInput | ProcedureActUpdateWithWhereUniqueWithoutUpdatedByInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutUpdatedByInput | ProcedureActUpdateManyWithWhereWithoutUpdatedByInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput> | ProcedureActRevisionCreateWithoutCreatedByInput[] | ProcedureActRevisionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutCreatedByInput | ProcedureActRevisionCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ProcedureActRevisionUpsertWithWhereUniqueWithoutCreatedByInput | ProcedureActRevisionUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ProcedureActRevisionCreateManyCreatedByInputEnvelope
+    set?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    disconnect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    delete?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    update?: ProcedureActRevisionUpdateWithWhereUniqueWithoutCreatedByInput | ProcedureActRevisionUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ProcedureActRevisionUpdateManyWithWhereWithoutCreatedByInput | ProcedureActRevisionUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -89366,6 +92984,48 @@ export namespace Prisma {
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
+  export type ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput> | ProcedureActCreateWithoutCreatedByInput[] | ProcedureActUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutCreatedByInput | ProcedureActCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutCreatedByInput | ProcedureActUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ProcedureActCreateManyCreatedByInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutCreatedByInput | ProcedureActUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutCreatedByInput | ProcedureActUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput> | ProcedureActCreateWithoutUpdatedByInput[] | ProcedureActUncheckedCreateWithoutUpdatedByInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutUpdatedByInput | ProcedureActCreateOrConnectWithoutUpdatedByInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput | ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput[]
+    createMany?: ProcedureActCreateManyUpdatedByInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutUpdatedByInput | ProcedureActUpdateWithWhereUniqueWithoutUpdatedByInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutUpdatedByInput | ProcedureActUpdateManyWithWhereWithoutUpdatedByInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput> | ProcedureActRevisionCreateWithoutCreatedByInput[] | ProcedureActRevisionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutCreatedByInput | ProcedureActRevisionCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ProcedureActRevisionUpsertWithWhereUniqueWithoutCreatedByInput | ProcedureActRevisionUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ProcedureActRevisionCreateManyCreatedByInputEnvelope
+    set?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    disconnect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    delete?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    update?: ProcedureActRevisionUpdateWithWhereUniqueWithoutCreatedByInput | ProcedureActRevisionUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ProcedureActRevisionUpdateManyWithWhereWithoutCreatedByInput | ProcedureActRevisionUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutProfileInput = {
     create?: XOR<UserCreateWithoutProfileInput, UserUncheckedCreateWithoutProfileInput>
     connectOrCreate?: UserCreateOrConnectWithoutProfileInput
@@ -89551,6 +93211,13 @@ export namespace Prisma {
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
+  export type ProcedureActCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput> | ProcedureActCreateWithoutClientRecordInput[] | ProcedureActUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutClientRecordInput | ProcedureActCreateOrConnectWithoutClientRecordInput[]
+    createMany?: ProcedureActCreateManyClientRecordInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
   export type MatterUncheckedCreateNestedManyWithoutClientRecordInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -89598,6 +93265,13 @@ export namespace Prisma {
     connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutClientRecordInput | CrmInteractionLogCreateOrConnectWithoutClientRecordInput[]
     createMany?: CrmInteractionLogCreateManyClientRecordInputEnvelope
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
+  export type ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput = {
+    create?: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput> | ProcedureActCreateWithoutClientRecordInput[] | ProcedureActUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutClientRecordInput | ProcedureActCreateOrConnectWithoutClientRecordInput[]
+    createMany?: ProcedureActCreateManyClientRecordInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
   }
 
   export type ClientRecordUpdatealiasesInput = {
@@ -89723,6 +93397,20 @@ export namespace Prisma {
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
+  export type ProcedureActUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput> | ProcedureActCreateWithoutClientRecordInput[] | ProcedureActUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutClientRecordInput | ProcedureActCreateOrConnectWithoutClientRecordInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutClientRecordInput | ProcedureActUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: ProcedureActCreateManyClientRecordInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput | ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutClientRecordInput | ProcedureActUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
   export type MatterUncheckedUpdateManyWithoutClientRecordNestedInput = {
     create?: XOR<MatterCreateWithoutClientRecordInput, MatterUncheckedCreateWithoutClientRecordInput> | MatterCreateWithoutClientRecordInput[] | MatterUncheckedCreateWithoutClientRecordInput[]
     connectOrCreate?: MatterCreateOrConnectWithoutClientRecordInput | MatterCreateOrConnectWithoutClientRecordInput[]
@@ -89819,6 +93507,20 @@ export namespace Prisma {
     update?: CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput | CrmInteractionLogUpdateWithWhereUniqueWithoutClientRecordInput[]
     updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput | CrmInteractionLogUpdateManyWithWhereWithoutClientRecordInput[]
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput> | ProcedureActCreateWithoutClientRecordInput[] | ProcedureActUncheckedCreateWithoutClientRecordInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutClientRecordInput | ProcedureActCreateOrConnectWithoutClientRecordInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutClientRecordInput | ProcedureActUpsertWithWhereUniqueWithoutClientRecordInput[]
+    createMany?: ProcedureActCreateManyClientRecordInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput | ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutClientRecordInput | ProcedureActUpdateManyWithWhereWithoutClientRecordInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
   }
 
   export type ClientRecordCreateNestedOneWithoutMattersInput = {
@@ -89979,6 +93681,13 @@ export namespace Prisma {
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
   }
 
+  export type ProcedureActCreateNestedManyWithoutMatterInput = {
+    create?: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput> | ProcedureActCreateWithoutMatterInput[] | ProcedureActUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutMatterInput | ProcedureActCreateOrConnectWithoutMatterInput[]
+    createMany?: ProcedureActCreateManyMatterInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+  }
+
   export type MatterEventUncheckedCreateNestedManyWithoutMatterInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -90117,6 +93826,13 @@ export namespace Prisma {
     connectOrCreate?: CrmInteractionLogCreateOrConnectWithoutMatterInput | CrmInteractionLogCreateOrConnectWithoutMatterInput[]
     createMany?: CrmInteractionLogCreateManyMatterInputEnvelope
     connect?: CrmInteractionLogWhereUniqueInput | CrmInteractionLogWhereUniqueInput[]
+  }
+
+  export type ProcedureActUncheckedCreateNestedManyWithoutMatterInput = {
+    create?: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput> | ProcedureActCreateWithoutMatterInput[] | ProcedureActUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutMatterInput | ProcedureActCreateOrConnectWithoutMatterInput[]
+    createMany?: ProcedureActCreateManyMatterInputEnvelope
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
   }
 
   export type EnumMatterTypeFieldUpdateOperationsInput = {
@@ -90445,6 +94161,20 @@ export namespace Prisma {
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
   }
 
+  export type ProcedureActUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput> | ProcedureActCreateWithoutMatterInput[] | ProcedureActUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutMatterInput | ProcedureActCreateOrConnectWithoutMatterInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutMatterInput | ProcedureActUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: ProcedureActCreateManyMatterInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutMatterInput | ProcedureActUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutMatterInput | ProcedureActUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
   export type MatterEventUncheckedUpdateManyWithoutMatterNestedInput = {
     create?: XOR<MatterEventCreateWithoutMatterInput, MatterEventUncheckedCreateWithoutMatterInput> | MatterEventCreateWithoutMatterInput[] | MatterEventUncheckedCreateWithoutMatterInput[]
     connectOrCreate?: MatterEventCreateOrConnectWithoutMatterInput | MatterEventCreateOrConnectWithoutMatterInput[]
@@ -90723,6 +94453,154 @@ export namespace Prisma {
     update?: CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput | CrmInteractionLogUpdateWithWhereUniqueWithoutMatterInput[]
     updateMany?: CrmInteractionLogUpdateManyWithWhereWithoutMatterInput | CrmInteractionLogUpdateManyWithWhereWithoutMatterInput[]
     deleteMany?: CrmInteractionLogScalarWhereInput | CrmInteractionLogScalarWhereInput[]
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutMatterNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput> | ProcedureActCreateWithoutMatterInput[] | ProcedureActUncheckedCreateWithoutMatterInput[]
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutMatterInput | ProcedureActCreateOrConnectWithoutMatterInput[]
+    upsert?: ProcedureActUpsertWithWhereUniqueWithoutMatterInput | ProcedureActUpsertWithWhereUniqueWithoutMatterInput[]
+    createMany?: ProcedureActCreateManyMatterInputEnvelope
+    set?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    disconnect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    delete?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    connect?: ProcedureActWhereUniqueInput | ProcedureActWhereUniqueInput[]
+    update?: ProcedureActUpdateWithWhereUniqueWithoutMatterInput | ProcedureActUpdateWithWhereUniqueWithoutMatterInput[]
+    updateMany?: ProcedureActUpdateManyWithWhereWithoutMatterInput | ProcedureActUpdateManyWithWhereWithoutMatterInput[]
+    deleteMany?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+  }
+
+  export type MatterCreateNestedOneWithoutProcedureActsInput = {
+    create?: XOR<MatterCreateWithoutProcedureActsInput, MatterUncheckedCreateWithoutProcedureActsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutProcedureActsInput
+    connect?: MatterWhereUniqueInput
+  }
+
+  export type ClientRecordCreateNestedOneWithoutProcedureActsInput = {
+    create?: XOR<ClientRecordCreateWithoutProcedureActsInput, ClientRecordUncheckedCreateWithoutProcedureActsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutProcedureActsInput
+    connect?: ClientRecordWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutProcedureActsCreatedInput = {
+    create?: XOR<UserCreateWithoutProcedureActsCreatedInput, UserUncheckedCreateWithoutProcedureActsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActsCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutProcedureActsUpdatedInput = {
+    create?: XOR<UserCreateWithoutProcedureActsUpdatedInput, UserUncheckedCreateWithoutProcedureActsUpdatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActsUpdatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProcedureActRevisionCreateNestedManyWithoutActInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput> | ProcedureActRevisionCreateWithoutActInput[] | ProcedureActRevisionUncheckedCreateWithoutActInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutActInput | ProcedureActRevisionCreateOrConnectWithoutActInput[]
+    createMany?: ProcedureActRevisionCreateManyActInputEnvelope
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+  }
+
+  export type ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput> | ProcedureActRevisionCreateWithoutActInput[] | ProcedureActRevisionUncheckedCreateWithoutActInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutActInput | ProcedureActRevisionCreateOrConnectWithoutActInput[]
+    createMany?: ProcedureActRevisionCreateManyActInputEnvelope
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+  }
+
+  export type EnumProcedureActStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ProcedureActStatus
+  }
+
+  export type MatterUpdateOneWithoutProcedureActsNestedInput = {
+    create?: XOR<MatterCreateWithoutProcedureActsInput, MatterUncheckedCreateWithoutProcedureActsInput>
+    connectOrCreate?: MatterCreateOrConnectWithoutProcedureActsInput
+    upsert?: MatterUpsertWithoutProcedureActsInput
+    disconnect?: MatterWhereInput | boolean
+    delete?: MatterWhereInput | boolean
+    connect?: MatterWhereUniqueInput
+    update?: XOR<XOR<MatterUpdateToOneWithWhereWithoutProcedureActsInput, MatterUpdateWithoutProcedureActsInput>, MatterUncheckedUpdateWithoutProcedureActsInput>
+  }
+
+  export type ClientRecordUpdateOneWithoutProcedureActsNestedInput = {
+    create?: XOR<ClientRecordCreateWithoutProcedureActsInput, ClientRecordUncheckedCreateWithoutProcedureActsInput>
+    connectOrCreate?: ClientRecordCreateOrConnectWithoutProcedureActsInput
+    upsert?: ClientRecordUpsertWithoutProcedureActsInput
+    disconnect?: ClientRecordWhereInput | boolean
+    delete?: ClientRecordWhereInput | boolean
+    connect?: ClientRecordWhereUniqueInput
+    update?: XOR<XOR<ClientRecordUpdateToOneWithWhereWithoutProcedureActsInput, ClientRecordUpdateWithoutProcedureActsInput>, ClientRecordUncheckedUpdateWithoutProcedureActsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutProcedureActsCreatedInput, UserUncheckedCreateWithoutProcedureActsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActsCreatedInput
+    upsert?: UserUpsertWithoutProcedureActsCreatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProcedureActsCreatedInput, UserUpdateWithoutProcedureActsCreatedInput>, UserUncheckedUpdateWithoutProcedureActsCreatedInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput = {
+    create?: XOR<UserCreateWithoutProcedureActsUpdatedInput, UserUncheckedCreateWithoutProcedureActsUpdatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActsUpdatedInput
+    upsert?: UserUpsertWithoutProcedureActsUpdatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProcedureActsUpdatedInput, UserUpdateWithoutProcedureActsUpdatedInput>, UserUncheckedUpdateWithoutProcedureActsUpdatedInput>
+  }
+
+  export type ProcedureActRevisionUpdateManyWithoutActNestedInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput> | ProcedureActRevisionCreateWithoutActInput[] | ProcedureActRevisionUncheckedCreateWithoutActInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutActInput | ProcedureActRevisionCreateOrConnectWithoutActInput[]
+    upsert?: ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput | ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput[]
+    createMany?: ProcedureActRevisionCreateManyActInputEnvelope
+    set?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    disconnect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    delete?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    update?: ProcedureActRevisionUpdateWithWhereUniqueWithoutActInput | ProcedureActRevisionUpdateWithWhereUniqueWithoutActInput[]
+    updateMany?: ProcedureActRevisionUpdateManyWithWhereWithoutActInput | ProcedureActRevisionUpdateManyWithWhereWithoutActInput[]
+    deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput = {
+    create?: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput> | ProcedureActRevisionCreateWithoutActInput[] | ProcedureActRevisionUncheckedCreateWithoutActInput[]
+    connectOrCreate?: ProcedureActRevisionCreateOrConnectWithoutActInput | ProcedureActRevisionCreateOrConnectWithoutActInput[]
+    upsert?: ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput | ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput[]
+    createMany?: ProcedureActRevisionCreateManyActInputEnvelope
+    set?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    disconnect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    delete?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    connect?: ProcedureActRevisionWhereUniqueInput | ProcedureActRevisionWhereUniqueInput[]
+    update?: ProcedureActRevisionUpdateWithWhereUniqueWithoutActInput | ProcedureActRevisionUpdateWithWhereUniqueWithoutActInput[]
+    updateMany?: ProcedureActRevisionUpdateManyWithWhereWithoutActInput | ProcedureActRevisionUpdateManyWithWhereWithoutActInput[]
+    deleteMany?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+  }
+
+  export type ProcedureActCreateNestedOneWithoutRevisionsInput = {
+    create?: XOR<ProcedureActCreateWithoutRevisionsInput, ProcedureActUncheckedCreateWithoutRevisionsInput>
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutRevisionsInput
+    connect?: ProcedureActWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutProcedureActRevisionsInput = {
+    create?: XOR<UserCreateWithoutProcedureActRevisionsInput, UserUncheckedCreateWithoutProcedureActRevisionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActRevisionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProcedureActUpdateOneRequiredWithoutRevisionsNestedInput = {
+    create?: XOR<ProcedureActCreateWithoutRevisionsInput, ProcedureActUncheckedCreateWithoutRevisionsInput>
+    connectOrCreate?: ProcedureActCreateOrConnectWithoutRevisionsInput
+    upsert?: ProcedureActUpsertWithoutRevisionsInput
+    connect?: ProcedureActWhereUniqueInput
+    update?: XOR<XOR<ProcedureActUpdateToOneWithWhereWithoutRevisionsInput, ProcedureActUpdateWithoutRevisionsInput>, ProcedureActUncheckedUpdateWithoutRevisionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutProcedureActRevisionsNestedInput = {
+    create?: XOR<UserCreateWithoutProcedureActRevisionsInput, UserUncheckedCreateWithoutProcedureActRevisionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProcedureActRevisionsInput
+    upsert?: UserUpsertWithoutProcedureActRevisionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProcedureActRevisionsInput, UserUpdateWithoutProcedureActRevisionsInput>, UserUncheckedUpdateWithoutProcedureActRevisionsInput>
   }
 
   export type UserCreateNestedOneWithoutMatterFavoritesInput = {
@@ -94337,6 +98215,23 @@ export namespace Prisma {
     _max?: NestedEnumMatterVisibilityFilter<$PrismaModel>
   }
 
+  export type NestedEnumProcedureActStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProcedureActStatus | EnumProcedureActStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProcedureActStatusFilter<$PrismaModel> | $Enums.ProcedureActStatus
+  }
+
+  export type NestedEnumProcedureActStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProcedureActStatus | EnumProcedureActStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProcedureActStatus[] | ListEnumProcedureActStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProcedureActStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProcedureActStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProcedureActStatusFilter<$PrismaModel>
+    _max?: NestedEnumProcedureActStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumAssignmentRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.AssignmentRole | EnumAssignmentRoleFieldRefInput<$PrismaModel>
     in?: $Enums.AssignmentRole[] | ListEnumAssignmentRoleFieldRefInput<$PrismaModel>
@@ -95252,6 +99147,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientInput = {
@@ -95294,6 +99190,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientInput = {
@@ -95323,6 +99220,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutLinkedUserInput = {
@@ -95342,6 +99240,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutLinkedUserInput = {
@@ -95371,6 +99270,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCreatedByInput = {
@@ -95390,6 +99290,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCreatedByInput = {
@@ -97274,6 +101175,136 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProcedureActCreateWithoutCreatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutProcedureActsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
+    updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
+    revisions?: ProcedureActRevisionCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActCreateOrConnectWithoutCreatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    create: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActCreateManyCreatedByInputEnvelope = {
+    data: ProcedureActCreateManyCreatedByInput | ProcedureActCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProcedureActCreateWithoutUpdatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutProcedureActsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
+    revisions?: ProcedureActRevisionCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUncheckedCreateWithoutUpdatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActCreateOrConnectWithoutUpdatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    create: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput>
+  }
+
+  export type ProcedureActCreateManyUpdatedByInputEnvelope = {
+    data: ProcedureActCreateManyUpdatedByInput | ProcedureActCreateManyUpdatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProcedureActRevisionCreateWithoutCreatedByInput = {
+    id?: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    act: ProcedureActCreateNestedOneWithoutRevisionsInput
+  }
+
+  export type ProcedureActRevisionUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    actId: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ProcedureActRevisionCreateOrConnectWithoutCreatedByInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    create: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActRevisionCreateManyCreatedByInputEnvelope = {
+    data: ProcedureActRevisionCreateManyCreatedByInput | ProcedureActRevisionCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserProfileUpsertWithoutUserInput = {
     update: XOR<UserProfileUpdateWithoutUserInput, UserProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
@@ -98678,6 +102709,91 @@ export namespace Prisma {
     summary?: StringFilter<"CrmInteractionLog"> | string
   }
 
+  export type ProcedureActUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    update: XOR<ProcedureActUpdateWithoutCreatedByInput, ProcedureActUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<ProcedureActCreateWithoutCreatedByInput, ProcedureActUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    data: XOR<ProcedureActUpdateWithoutCreatedByInput, ProcedureActUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActUpdateManyWithWhereWithoutCreatedByInput = {
+    where: ProcedureActScalarWhereInput
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type ProcedureActScalarWhereInput = {
+    AND?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+    OR?: ProcedureActScalarWhereInput[]
+    NOT?: ProcedureActScalarWhereInput | ProcedureActScalarWhereInput[]
+    id?: StringFilter<"ProcedureAct"> | string
+    templateKey?: StringFilter<"ProcedureAct"> | string
+    status?: EnumProcedureActStatusFilter<"ProcedureAct"> | $Enums.ProcedureActStatus
+    title?: StringFilter<"ProcedureAct"> | string
+    recipientLabel?: StringNullableFilter<"ProcedureAct"> | string | null
+    matterId?: StringNullableFilter<"ProcedureAct"> | string | null
+    clientRecordId?: StringNullableFilter<"ProcedureAct"> | string | null
+    legalCorpusKey?: StringFilter<"ProcedureAct"> | string
+    paramsJson?: JsonFilter<"ProcedureAct">
+    lastRasterAt?: DateTimeNullableFilter<"ProcedureAct"> | Date | string | null
+    sheetPageCount?: IntFilter<"ProcedureAct"> | number
+    jpegStorageKeys?: JsonNullableFilter<"ProcedureAct">
+    matterExportId?: StringNullableFilter<"ProcedureAct"> | string | null
+    createdByUserId?: StringFilter<"ProcedureAct"> | string
+    updatedByUserId?: StringFilter<"ProcedureAct"> | string
+    createdAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+    updatedAt?: DateTimeFilter<"ProcedureAct"> | Date | string
+  }
+
+  export type ProcedureActUpsertWithWhereUniqueWithoutUpdatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    update: XOR<ProcedureActUpdateWithoutUpdatedByInput, ProcedureActUncheckedUpdateWithoutUpdatedByInput>
+    create: XOR<ProcedureActCreateWithoutUpdatedByInput, ProcedureActUncheckedCreateWithoutUpdatedByInput>
+  }
+
+  export type ProcedureActUpdateWithWhereUniqueWithoutUpdatedByInput = {
+    where: ProcedureActWhereUniqueInput
+    data: XOR<ProcedureActUpdateWithoutUpdatedByInput, ProcedureActUncheckedUpdateWithoutUpdatedByInput>
+  }
+
+  export type ProcedureActUpdateManyWithWhereWithoutUpdatedByInput = {
+    where: ProcedureActScalarWhereInput
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutUpdatedByInput>
+  }
+
+  export type ProcedureActRevisionUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    update: XOR<ProcedureActRevisionUpdateWithoutCreatedByInput, ProcedureActRevisionUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<ProcedureActRevisionCreateWithoutCreatedByInput, ProcedureActRevisionUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActRevisionUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    data: XOR<ProcedureActRevisionUpdateWithoutCreatedByInput, ProcedureActRevisionUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type ProcedureActRevisionUpdateManyWithWhereWithoutCreatedByInput = {
+    where: ProcedureActRevisionScalarWhereInput
+    data: XOR<ProcedureActRevisionUpdateManyMutationInput, ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type ProcedureActRevisionScalarWhereInput = {
+    AND?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+    OR?: ProcedureActRevisionScalarWhereInput[]
+    NOT?: ProcedureActRevisionScalarWhereInput | ProcedureActRevisionScalarWhereInput[]
+    id?: StringFilter<"ProcedureActRevision"> | string
+    actId?: StringFilter<"ProcedureActRevision"> | string
+    revisionNumber?: IntFilter<"ProcedureActRevision"> | number
+    paramsSnapshotJson?: JsonFilter<"ProcedureActRevision">
+    sheetPageCount?: IntFilter<"ProcedureActRevision"> | number
+    jpegStorageKeys?: JsonFilter<"ProcedureActRevision">
+    createdByUserId?: StringFilter<"ProcedureActRevision"> | string
+    createdAt?: DateTimeFilter<"ProcedureActRevision"> | Date | string
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -98743,6 +102859,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -98810,6 +102929,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -98893,6 +103015,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -98960,6 +103085,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -99027,6 +103155,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -99094,6 +103225,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -99177,6 +103311,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -99244,6 +103381,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -99311,6 +103451,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -99378,6 +103521,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -99450,6 +103596,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsAcknowledgedInput = {
@@ -99517,6 +103666,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsAcknowledgedInput = {
@@ -99600,6 +103752,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -99667,6 +103822,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutModerationLogsAcknowledgedInput = {
@@ -99745,6 +103903,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsAcknowledgedInput = {
@@ -99812,6 +103973,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -99927,6 +104091,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -99994,6 +104161,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -100066,6 +104236,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -100133,6 +104306,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -100180,6 +104356,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientRecordInput = {
@@ -100222,6 +104399,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientRecordInput = {
@@ -100522,6 +104700,56 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProcedureActCreateWithoutClientRecordInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutProcedureActsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
+    updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
+    revisions?: ProcedureActRevisionCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUncheckedCreateWithoutClientRecordInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActCreateOrConnectWithoutClientRecordInput = {
+    where: ProcedureActWhereUniqueInput
+    create: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type ProcedureActCreateManyClientRecordInputEnvelope = {
+    data: ProcedureActCreateManyClientRecordInput | ProcedureActCreateManyClientRecordInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutClientRecordsLinkedInput = {
     update: XOR<UserUpdateWithoutClientRecordsLinkedInput, UserUncheckedUpdateWithoutClientRecordsLinkedInput>
     create: XOR<UserCreateWithoutClientRecordsLinkedInput, UserUncheckedCreateWithoutClientRecordsLinkedInput>
@@ -100598,6 +104826,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -100665,6 +104896,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -100743,6 +104977,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -100810,6 +105047,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -100940,6 +105180,22 @@ export namespace Prisma {
     data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutClientRecordInput>
   }
 
+  export type ProcedureActUpsertWithWhereUniqueWithoutClientRecordInput = {
+    where: ProcedureActWhereUniqueInput
+    update: XOR<ProcedureActUpdateWithoutClientRecordInput, ProcedureActUncheckedUpdateWithoutClientRecordInput>
+    create: XOR<ProcedureActCreateWithoutClientRecordInput, ProcedureActUncheckedCreateWithoutClientRecordInput>
+  }
+
+  export type ProcedureActUpdateWithWhereUniqueWithoutClientRecordInput = {
+    where: ProcedureActWhereUniqueInput
+    data: XOR<ProcedureActUpdateWithoutClientRecordInput, ProcedureActUncheckedUpdateWithoutClientRecordInput>
+  }
+
+  export type ProcedureActUpdateManyWithWhereWithoutClientRecordInput = {
+    where: ProcedureActScalarWhereInput
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutClientRecordInput>
+  }
+
   export type ClientRecordCreateWithoutMattersInput = {
     id?: string
     displayName: string
@@ -100957,6 +105213,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMattersInput = {
@@ -100976,6 +105233,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMattersInput = {
@@ -101048,6 +105306,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -101115,6 +105376,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -101953,6 +106217,56 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProcedureActCreateWithoutMatterInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
+    updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
+    revisions?: ProcedureActRevisionCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActUncheckedCreateWithoutMatterInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutActInput
+  }
+
+  export type ProcedureActCreateOrConnectWithoutMatterInput = {
+    where: ProcedureActWhereUniqueInput
+    create: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput>
+  }
+
+  export type ProcedureActCreateManyMatterInputEnvelope = {
+    data: ProcedureActCreateManyMatterInput | ProcedureActCreateManyMatterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClientRecordUpsertWithoutMattersInput = {
     update: XOR<ClientRecordUpdateWithoutMattersInput, ClientRecordUncheckedUpdateWithoutMattersInput>
     create: XOR<ClientRecordCreateWithoutMattersInput, ClientRecordUncheckedCreateWithoutMattersInput>
@@ -101981,6 +106295,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMattersInput = {
@@ -102000,6 +106315,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type UserUpsertWithoutMattersAsClientInput = {
@@ -102078,6 +106394,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -102145,6 +106464,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -102579,6 +106901,1336 @@ export namespace Prisma {
     data: XOR<CrmInteractionLogUpdateManyMutationInput, CrmInteractionLogUncheckedUpdateManyWithoutMatterInput>
   }
 
+  export type ProcedureActUpsertWithWhereUniqueWithoutMatterInput = {
+    where: ProcedureActWhereUniqueInput
+    update: XOR<ProcedureActUpdateWithoutMatterInput, ProcedureActUncheckedUpdateWithoutMatterInput>
+    create: XOR<ProcedureActCreateWithoutMatterInput, ProcedureActUncheckedCreateWithoutMatterInput>
+  }
+
+  export type ProcedureActUpdateWithWhereUniqueWithoutMatterInput = {
+    where: ProcedureActWhereUniqueInput
+    data: XOR<ProcedureActUpdateWithoutMatterInput, ProcedureActUncheckedUpdateWithoutMatterInput>
+  }
+
+  export type ProcedureActUpdateManyWithWhereWithoutMatterInput = {
+    where: ProcedureActScalarWhereInput
+    data: XOR<ProcedureActUpdateManyMutationInput, ProcedureActUncheckedUpdateManyWithoutMatterInput>
+  }
+
+  export type MatterCreateWithoutProcedureActsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
+    client?: UserCreateNestedOneWithoutMattersAsClientInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutMattersInput
+    events?: MatterEventCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
+    exports?: MatterExportCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterUncheckedCreateWithoutProcedureActsInput = {
+    id?: string
+    number: string
+    title: string
+    type?: $Enums.MatterType
+    clientRecordId?: string | null
+    clientUserId?: string | null
+    origin?: $Enums.MatterOrigin
+    status?: $Enums.MatterStatus
+    procedureHint?: string | null
+    nextDeadlineAt?: Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    organizationId?: string | null
+    visibility?: $Enums.MatterVisibility
+    titleLocked?: boolean
+    factsAt?: Date | string | null
+    legalCorpusKey?: string | null
+    openedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
+    favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
+    assignments?: MatterAssignmentUncheckedCreateNestedManyWithoutMatterInput
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutMatterInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutMatterInput
+    reportAttachments?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutMatterInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutMatterInput
+    commisPresences?: CommisPresenceUncheckedCreateNestedManyWithoutMatterInput
+    clientEngagements?: ClientEngagementUncheckedCreateNestedManyWithoutMatterInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutMatterInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutMatterInput
+    charges?: MatterChargeUncheckedCreateNestedManyWithoutMatterInput
+    participants?: MatterParticipantUncheckedCreateNestedManyWithoutMatterInput
+    timeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutMatterInput
+    interOrgAgreements?: InterOrgAgreementUncheckedCreateNestedManyWithoutMatterInput
+    tasks?: MatterTaskUncheckedCreateNestedManyWithoutMatterInput
+    internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
+    auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
+    exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+  }
+
+  export type MatterCreateOrConnectWithoutProcedureActsInput = {
+    where: MatterWhereUniqueInput
+    create: XOR<MatterCreateWithoutProcedureActsInput, MatterUncheckedCreateWithoutProcedureActsInput>
+  }
+
+  export type ClientRecordCreateWithoutProcedureActsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    linkedUser?: UserCreateNestedOneWithoutClientRecordsLinkedInput
+    createdBy?: UserCreateNestedOneWithoutClientRecordsCreatedInput
+    matters?: MatterCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordUncheckedCreateWithoutProcedureActsInput = {
+    id?: string
+    displayName: string
+    aliases?: ClientRecordCreatealiasesInput | string[]
+    phoneRp?: string | null
+    notes?: string | null
+    portalDiscordId?: string | null
+    linkedUserId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matters?: MatterUncheckedCreateNestedManyWithoutClientRecordInput
+    employerOrganizations?: EmployerOrganizationUncheckedCreateNestedManyWithoutClientRecordInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientRecordInput
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
+    accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
+    matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+  }
+
+  export type ClientRecordCreateOrConnectWithoutProcedureActsInput = {
+    where: ClientRecordWhereUniqueInput
+    create: XOR<ClientRecordCreateWithoutProcedureActsInput, ClientRecordUncheckedCreateWithoutProcedureActsInput>
+  }
+
+  export type UserCreateWithoutProcedureActsCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutProcedureActsCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutProcedureActsCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutProcedureActsCreatedInput, UserUncheckedCreateWithoutProcedureActsCreatedInput>
+  }
+
+  export type UserCreateWithoutProcedureActsUpdatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutProcedureActsUpdatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutProcedureActsUpdatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutProcedureActsUpdatedInput, UserUncheckedCreateWithoutProcedureActsUpdatedInput>
+  }
+
+  export type ProcedureActRevisionCreateWithoutActInput = {
+    id?: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutProcedureActRevisionsInput
+  }
+
+  export type ProcedureActRevisionUncheckedCreateWithoutActInput = {
+    id?: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ProcedureActRevisionCreateOrConnectWithoutActInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    create: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput>
+  }
+
+  export type ProcedureActRevisionCreateManyActInputEnvelope = {
+    data: ProcedureActRevisionCreateManyActInput | ProcedureActRevisionCreateManyActInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MatterUpsertWithoutProcedureActsInput = {
+    update: XOR<MatterUpdateWithoutProcedureActsInput, MatterUncheckedUpdateWithoutProcedureActsInput>
+    create: XOR<MatterCreateWithoutProcedureActsInput, MatterUncheckedCreateWithoutProcedureActsInput>
+    where?: MatterWhereInput
+  }
+
+  export type MatterUpdateToOneWithWhereWithoutProcedureActsInput = {
+    where?: MatterWhereInput
+    data: XOR<MatterUpdateWithoutProcedureActsInput, MatterUncheckedUpdateWithoutProcedureActsInput>
+  }
+
+  export type MatterUpdateWithoutProcedureActsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
+    client?: UserUpdateOneWithoutMattersAsClientNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutMattersNestedInput
+    events?: MatterEventUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+  }
+
+  export type MatterUncheckedUpdateWithoutProcedureActsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    type?: EnumMatterTypeFieldUpdateOperationsInput | $Enums.MatterType
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: EnumMatterOriginFieldUpdateOperationsInput | $Enums.MatterOrigin
+    status?: EnumMatterStatusFieldUpdateOperationsInput | $Enums.MatterStatus
+    procedureHint?: NullableStringFieldUpdateOperationsInput | string | null
+    nextDeadlineAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parties?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    visibility?: EnumMatterVisibilityFieldUpdateOperationsInput | $Enums.MatterVisibility
+    titleLocked?: BoolFieldUpdateOperationsInput | boolean
+    factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
+    favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
+    assignments?: MatterAssignmentUncheckedUpdateManyWithoutMatterNestedInput
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutMatterNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutMatterNestedInput
+    reportAttachments?: PoliceReportAttachmentUncheckedUpdateManyWithoutMatterNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutMatterNestedInput
+    commisPresences?: CommisPresenceUncheckedUpdateManyWithoutMatterNestedInput
+    clientEngagements?: ClientEngagementUncheckedUpdateManyWithoutMatterNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutMatterNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutMatterNestedInput
+    charges?: MatterChargeUncheckedUpdateManyWithoutMatterNestedInput
+    participants?: MatterParticipantUncheckedUpdateManyWithoutMatterNestedInput
+    timeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutMatterNestedInput
+    interOrgAgreements?: InterOrgAgreementUncheckedUpdateManyWithoutMatterNestedInput
+    tasks?: MatterTaskUncheckedUpdateManyWithoutMatterNestedInput
+    internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
+    auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
+    exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+  }
+
+  export type ClientRecordUpsertWithoutProcedureActsInput = {
+    update: XOR<ClientRecordUpdateWithoutProcedureActsInput, ClientRecordUncheckedUpdateWithoutProcedureActsInput>
+    create: XOR<ClientRecordCreateWithoutProcedureActsInput, ClientRecordUncheckedCreateWithoutProcedureActsInput>
+    where?: ClientRecordWhereInput
+  }
+
+  export type ClientRecordUpdateToOneWithWhereWithoutProcedureActsInput = {
+    where?: ClientRecordWhereInput
+    data: XOR<ClientRecordUpdateWithoutProcedureActsInput, ClientRecordUncheckedUpdateWithoutProcedureActsInput>
+  }
+
+  export type ClientRecordUpdateWithoutProcedureActsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedUser?: UserUpdateOneWithoutClientRecordsLinkedNestedInput
+    createdBy?: UserUpdateOneWithoutClientRecordsCreatedNestedInput
+    matters?: MatterUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type ClientRecordUncheckedUpdateWithoutProcedureActsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    aliases?: ClientRecordUpdatealiasesInput | string[]
+    phoneRp?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    portalDiscordId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matters?: MatterUncheckedUpdateManyWithoutClientRecordNestedInput
+    employerOrganizations?: EmployerOrganizationUncheckedUpdateManyWithoutClientRecordNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientRecordNestedInput
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
+    accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
+    matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+  }
+
+  export type UserUpsertWithoutProcedureActsCreatedInput = {
+    update: XOR<UserUpdateWithoutProcedureActsCreatedInput, UserUncheckedUpdateWithoutProcedureActsCreatedInput>
+    create: XOR<UserCreateWithoutProcedureActsCreatedInput, UserUncheckedCreateWithoutProcedureActsCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutProcedureActsCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutProcedureActsCreatedInput, UserUncheckedUpdateWithoutProcedureActsCreatedInput>
+  }
+
+  export type UserUpdateWithoutProcedureActsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutProcedureActsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUpsertWithoutProcedureActsUpdatedInput = {
+    update: XOR<UserUpdateWithoutProcedureActsUpdatedInput, UserUncheckedUpdateWithoutProcedureActsUpdatedInput>
+    create: XOR<UserCreateWithoutProcedureActsUpdatedInput, UserUncheckedCreateWithoutProcedureActsUpdatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutProcedureActsUpdatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutProcedureActsUpdatedInput, UserUncheckedUpdateWithoutProcedureActsUpdatedInput>
+  }
+
+  export type UserUpdateWithoutProcedureActsUpdatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutProcedureActsUpdatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    update: XOR<ProcedureActRevisionUpdateWithoutActInput, ProcedureActRevisionUncheckedUpdateWithoutActInput>
+    create: XOR<ProcedureActRevisionCreateWithoutActInput, ProcedureActRevisionUncheckedCreateWithoutActInput>
+  }
+
+  export type ProcedureActRevisionUpdateWithWhereUniqueWithoutActInput = {
+    where: ProcedureActRevisionWhereUniqueInput
+    data: XOR<ProcedureActRevisionUpdateWithoutActInput, ProcedureActRevisionUncheckedUpdateWithoutActInput>
+  }
+
+  export type ProcedureActRevisionUpdateManyWithWhereWithoutActInput = {
+    where: ProcedureActRevisionScalarWhereInput
+    data: XOR<ProcedureActRevisionUpdateManyMutationInput, ProcedureActRevisionUncheckedUpdateManyWithoutActInput>
+  }
+
+  export type ProcedureActCreateWithoutRevisionsInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutProcedureActsInput
+    clientRecord?: ClientRecordCreateNestedOneWithoutProcedureActsInput
+    createdBy: UserCreateNestedOneWithoutProcedureActsCreatedInput
+    updatedBy: UserCreateNestedOneWithoutProcedureActsUpdatedInput
+  }
+
+  export type ProcedureActUncheckedCreateWithoutRevisionsInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProcedureActCreateOrConnectWithoutRevisionsInput = {
+    where: ProcedureActWhereUniqueInput
+    create: XOR<ProcedureActCreateWithoutRevisionsInput, ProcedureActUncheckedCreateWithoutRevisionsInput>
+  }
+
+  export type UserCreateWithoutProcedureActRevisionsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutProcedureActRevisionsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutProcedureActRevisionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutProcedureActRevisionsInput, UserUncheckedCreateWithoutProcedureActRevisionsInput>
+  }
+
+  export type ProcedureActUpsertWithoutRevisionsInput = {
+    update: XOR<ProcedureActUpdateWithoutRevisionsInput, ProcedureActUncheckedUpdateWithoutRevisionsInput>
+    create: XOR<ProcedureActCreateWithoutRevisionsInput, ProcedureActUncheckedCreateWithoutRevisionsInput>
+    where?: ProcedureActWhereInput
+  }
+
+  export type ProcedureActUpdateToOneWithWhereWithoutRevisionsInput = {
+    where?: ProcedureActWhereInput
+    data: XOR<ProcedureActUpdateWithoutRevisionsInput, ProcedureActUncheckedUpdateWithoutRevisionsInput>
+  }
+
+  export type ProcedureActUpdateWithoutRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutProcedureActsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
+    updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateWithoutRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutProcedureActRevisionsInput = {
+    update: XOR<UserUpdateWithoutProcedureActRevisionsInput, UserUncheckedUpdateWithoutProcedureActRevisionsInput>
+    create: XOR<UserCreateWithoutProcedureActRevisionsInput, UserUncheckedCreateWithoutProcedureActRevisionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutProcedureActRevisionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutProcedureActRevisionsInput, UserUncheckedUpdateWithoutProcedureActRevisionsInput>
+  }
+
+  export type UserUpdateWithoutProcedureActRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutProcedureActRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+  }
+
   export type UserCreateWithoutMatterFavoritesInput = {
     id?: string
     loginUsername?: string | null
@@ -102644,6 +108296,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -102711,6 +108366,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -102758,6 +108416,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutFavoritesInput = {
@@ -102800,6 +108459,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutFavoritesInput = {
@@ -102883,6 +108543,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -102950,6 +108613,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -103003,6 +108669,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutFavoritesInput = {
@@ -103045,6 +108712,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateWithoutAssignmentsInput = {
@@ -103087,6 +108755,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAssignmentsInput = {
@@ -103129,6 +108798,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAssignmentsInput = {
@@ -103201,6 +108871,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -103268,6 +108941,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -103340,6 +109016,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -103407,6 +109086,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -103465,6 +109147,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAssignmentsInput = {
@@ -103507,6 +109190,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsInput = {
@@ -103585,6 +109269,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -103652,6 +109339,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -103730,6 +109420,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -103797,6 +109490,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -103839,6 +109535,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEventsInput = {
@@ -103881,6 +109578,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEventsInput = {
@@ -103953,6 +109651,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -104020,6 +109721,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -104111,6 +109815,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEventsInput = {
@@ -104153,6 +109858,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterEventsInput = {
@@ -104231,6 +109937,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -104298,6 +110007,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterTimeSessionUpsertWithoutMatterEventInput = {
@@ -104379,6 +110091,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutChargesInput = {
@@ -104421,6 +110134,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutChargesInput = {
@@ -104479,6 +110193,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutChargesInput = {
@@ -104521,6 +110236,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterCreateWithoutParticipantsInput = {
@@ -104563,6 +110279,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutParticipantsInput = {
@@ -104605,6 +110322,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutParticipantsInput = {
@@ -104629,6 +110347,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutMatterParticipantsInput = {
@@ -104648,6 +110367,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutMatterParticipantsInput = {
@@ -104785,6 +110505,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutParticipantsInput = {
@@ -104827,6 +110548,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type ClientRecordUpsertWithoutMatterParticipantsInput = {
@@ -104857,6 +110579,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutMatterParticipantsInput = {
@@ -104876,6 +110599,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMatterParticipantsInput = {
@@ -105003,6 +110727,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTimeSessionsInput = {
@@ -105045,6 +110770,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTimeSessionsInput = {
@@ -105117,6 +110843,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTimeSessionsInput = {
@@ -105184,6 +110913,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTimeSessionsInput = {
@@ -105267,6 +110999,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTimeSessionsInput = {
@@ -105309,6 +111042,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTimeSessionsInput = {
@@ -105387,6 +111121,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTimeSessionsInput = {
@@ -105454,6 +111191,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterEventUpsertWithoutTimeSessionInput = {
@@ -105527,6 +111267,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCommisPresencesInput = {
@@ -105569,6 +111310,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCommisPresencesInput = {
@@ -105736,6 +111478,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -105803,6 +111548,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -105875,6 +111623,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -105942,6 +111693,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -106000,6 +111754,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCommisPresencesInput = {
@@ -106042,6 +111797,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type CommisPresenceUpsertWithoutCoCounselPresencesInput = {
@@ -106187,6 +111943,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -106254,6 +112013,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -106332,6 +112094,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -106399,6 +112164,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -106441,6 +112209,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPinsInput = {
@@ -106483,6 +112252,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPinsInput = {
@@ -106572,6 +112342,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPinsInput = {
@@ -106614,6 +112385,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type LegalArticleUpsertWithoutPinsInput = {
@@ -106693,6 +112465,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportsInput = {
@@ -106735,6 +112508,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportsInput = {
@@ -106807,6 +112581,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -106874,6 +112651,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -106997,6 +112777,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportsInput = {
@@ -107039,6 +112820,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutReportsInput = {
@@ -107117,6 +112899,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -107184,6 +112969,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -107306,6 +113094,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutReportAttachmentsInput = {
@@ -107348,6 +113137,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutReportAttachmentsInput = {
@@ -107420,6 +113210,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEvidenceVerifiedInput = {
@@ -107487,6 +113280,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEvidenceVerifiedInput = {
@@ -107559,6 +113355,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -107626,6 +113425,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -107723,6 +113525,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutReportAttachmentsInput = {
@@ -107765,6 +113568,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutEvidenceVerifiedInput = {
@@ -107843,6 +113647,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvidenceVerifiedInput = {
@@ -107910,6 +113717,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPoliceReportAttachmentsCreatedInput = {
@@ -107988,6 +113798,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -108055,6 +113868,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutTasksInput = {
@@ -108097,6 +113913,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutTasksInput = {
@@ -108139,6 +113956,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutTasksInput = {
@@ -108211,6 +114029,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksAssignedInput = {
@@ -108278,6 +114099,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksAssignedInput = {
@@ -108350,6 +114174,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksCreatedInput = {
@@ -108417,6 +114244,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksCreatedInput = {
@@ -108475,6 +114305,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutTasksInput = {
@@ -108517,6 +114348,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksAssignedInput = {
@@ -108595,6 +114427,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksAssignedInput = {
@@ -108662,6 +114497,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksCreatedInput = {
@@ -108740,6 +114578,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksCreatedInput = {
@@ -108807,6 +114648,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutInternalNotesInput = {
@@ -108849,6 +114693,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInternalNotesInput = {
@@ -108891,6 +114736,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInternalNotesInput = {
@@ -108963,6 +114809,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterInternalNotesInput = {
@@ -109030,6 +114879,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterInternalNotesInput = {
@@ -109088,6 +114940,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInternalNotesInput = {
@@ -109130,6 +114983,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterInternalNotesInput = {
@@ -109208,6 +115062,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterInternalNotesInput = {
@@ -109275,6 +115132,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutAuditLogsInput = {
@@ -109317,6 +115177,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutAuditLogsInput = {
@@ -109359,6 +115220,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutAuditLogsInput = {
@@ -109431,6 +115293,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterAuditLogsInput = {
@@ -109498,6 +115363,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterAuditLogsInput = {
@@ -109556,6 +115424,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutAuditLogsInput = {
@@ -109598,6 +115467,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterAuditLogsInput = {
@@ -109676,6 +115546,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAuditLogsInput = {
@@ -109743,6 +115616,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutExportsInput = {
@@ -109785,6 +115661,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutExportsInput = {
@@ -109827,6 +115704,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutExportsInput = {
@@ -109899,6 +115777,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutMatterExportsCreatedInput = {
@@ -109966,6 +115847,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutMatterExportsCreatedInput = {
@@ -110024,6 +115908,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutExportsInput = {
@@ -110066,6 +115951,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutMatterExportsCreatedInput = {
@@ -110144,6 +116030,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterExportsCreatedInput = {
@@ -110211,6 +116100,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -110437,6 +116329,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutEvaluationsInput = {
@@ -110479,6 +116372,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutEvaluationsInput = {
@@ -110551,6 +116445,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -110618,6 +116515,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -110676,6 +116576,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutEvaluationsInput = {
@@ -110718,6 +116619,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutEvaluationsInput = {
@@ -110796,6 +116698,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -110863,6 +116768,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -111583,6 +117491,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -111650,6 +117561,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -111877,6 +117791,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -111944,6 +117861,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAttachmentsInput = {
@@ -112011,6 +117931,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -112078,6 +118001,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -112161,6 +118087,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -112228,6 +118157,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -112295,6 +118227,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -112362,6 +118297,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -112434,6 +118372,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -112501,6 +118442,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -112525,6 +118469,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutEmployerOrganizationsInput = {
@@ -112544,6 +118489,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutEmployerOrganizationsInput = {
@@ -112691,6 +118637,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutOrganizationInput = {
@@ -112733,6 +118680,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutOrganizationInput = {
@@ -113411,6 +119359,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -113478,6 +119429,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -113556,6 +119510,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -113623,6 +119580,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -113653,6 +119613,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutEmployerOrganizationsInput = {
@@ -113672,6 +119633,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmploymentContractUpsertWithWhereUniqueWithoutEmployerOrganizationInput = {
@@ -113994,6 +119956,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutCrmInteractionLogsInput = {
@@ -114013,6 +119976,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutCrmInteractionLogsInput = {
@@ -114060,6 +120024,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutCrmInteractionLogsInput = {
@@ -114102,6 +120067,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutMatterInput
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutCrmInteractionLogsInput = {
@@ -114174,6 +120140,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput = {
@@ -114241,6 +120210,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput = {
@@ -114361,6 +120333,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCrmInteractionLogsInput = {
@@ -114380,6 +120353,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutCrmInteractionLogsInput = {
@@ -114433,6 +120407,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutCrmInteractionLogsInput = {
@@ -114475,6 +120450,7 @@ export namespace Prisma {
     internalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutMatterNestedInput
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutCrmInteractionLogsAuthoredInput = {
@@ -114553,6 +120529,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput = {
@@ -114620,6 +120599,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type MatterCreateWithoutClientEngagementsInput = {
@@ -114662,6 +120644,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutClientEngagementsInput = {
@@ -114704,6 +120687,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutClientEngagementsInput = {
@@ -114855,6 +120839,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -114922,6 +120909,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -114994,6 +120984,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -115061,6 +121054,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -115193,6 +121189,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientEngagementsInput = {
@@ -115235,6 +121232,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutClientEngagementsInput = {
@@ -115398,6 +121396,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -115465,6 +121466,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -115543,6 +121547,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -115610,6 +121617,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -115769,6 +121779,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -115836,6 +121849,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -115966,6 +121982,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -116033,6 +122052,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -116179,6 +122201,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -116246,6 +122271,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -116414,6 +122442,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -116481,6 +122512,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -116627,6 +122661,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -116694,6 +122731,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -116766,6 +122806,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -116833,6 +122876,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -117136,6 +123182,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -117203,6 +123252,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -117281,6 +123333,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -117348,6 +123403,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -117502,6 +123560,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -117569,6 +123630,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -117593,6 +123657,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutInboxThreadsInput = {
@@ -117612,6 +123677,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutInboxThreadsInput = {
@@ -117738,6 +123804,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInboxThreadsInput = {
@@ -117780,6 +123847,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInboxThreadsInput = {
@@ -117852,6 +123920,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -117919,6 +123990,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -118030,6 +124104,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -118097,6 +124174,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -118127,6 +124207,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutInboxThreadsInput = {
@@ -118146,6 +124227,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutInboxThreadsInput = {
@@ -118284,6 +124366,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInboxThreadsInput = {
@@ -118326,6 +124409,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInboxThreadsAssignedInput = {
@@ -118404,6 +124488,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -118471,6 +124558,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -118595,6 +124685,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -118662,6 +124755,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -118818,6 +124914,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -118885,6 +124984,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -119111,6 +125213,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -119178,6 +125283,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -119346,6 +125454,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -119413,6 +125524,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -119692,6 +125806,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutInterOrgAgreementsInput = {
@@ -119734,6 +125849,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutInterOrgAgreementsInput = {
@@ -119806,6 +125922,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -119873,6 +125992,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -119945,6 +126067,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -120012,6 +126137,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -120084,6 +126212,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -120151,6 +126282,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -120512,6 +126646,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutInterOrgAgreementsInput = {
@@ -120554,6 +126689,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsCreatedInput = {
@@ -120632,6 +126768,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -120699,6 +126838,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -120777,6 +126919,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -120844,6 +126989,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -120922,6 +127070,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -120989,6 +127140,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
@@ -121186,6 +127340,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutPortalInvitesInput = {
@@ -121205,6 +127360,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutPortalInvitesInput = {
@@ -121252,6 +127408,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogCreateNestedManyWithoutMatterInput
     exports?: MatterExportCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutMatterInput
   }
 
   export type MatterUncheckedCreateWithoutPortalInvitesInput = {
@@ -121294,6 +127451,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutMatterInput
     exports?: MatterExportUncheckedCreateNestedManyWithoutMatterInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutMatterInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutMatterInput
   }
 
   export type MatterCreateOrConnectWithoutPortalInvitesInput = {
@@ -121366,6 +127524,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -121433,6 +127594,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -121505,6 +127669,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -121572,6 +127739,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -121644,6 +127814,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -121711,6 +127884,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -121952,6 +128128,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutPortalInvitesInput = {
@@ -121971,6 +128148,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type MatterUpsertWithoutPortalInvitesInput = {
@@ -122024,6 +128202,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutPortalInvitesInput = {
@@ -122066,6 +128245,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesConsumedInput = {
@@ -122144,6 +128324,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -122211,6 +128394,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -122289,6 +128475,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -122356,6 +128545,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -122434,6 +128626,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -122501,6 +128696,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -122706,6 +128904,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -122773,6 +128974,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -122845,6 +129049,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -122912,6 +129119,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -123129,6 +129339,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -123196,6 +129409,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -123274,6 +129490,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -123341,6 +129560,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAccountClaimsSubmittedInput = {
@@ -123408,6 +129630,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsSubmittedInput = {
@@ -123475,6 +129700,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsSubmittedInput = {
@@ -123499,6 +129727,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordUncheckedCreateWithoutAccountClaimRequestsInput = {
@@ -123518,6 +129747,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutClientRecordInput
     matterParticipants?: MatterParticipantUncheckedCreateNestedManyWithoutClientRecordInput
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutClientRecordInput
+    procedureActs?: ProcedureActUncheckedCreateNestedManyWithoutClientRecordInput
   }
 
   export type ClientRecordCreateOrConnectWithoutAccountClaimRequestsInput = {
@@ -123669,6 +129899,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsReviewedInput = {
@@ -123736,6 +129969,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsReviewedInput = {
@@ -123819,6 +130055,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsSubmittedInput = {
@@ -123886,6 +130125,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientRecordUpsertWithoutAccountClaimRequestsInput = {
@@ -123916,6 +130158,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutAccountClaimRequestsInput = {
@@ -123935,6 +130178,7 @@ export namespace Prisma {
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutAccountClaimRequestsInput = {
@@ -124098,6 +130342,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsReviewedInput = {
@@ -124165,6 +130412,9 @@ export namespace Prisma {
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type HostedFolderCreateWithoutChildrenInput = {
@@ -124412,6 +130662,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
@@ -124479,6 +130732,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
@@ -124591,6 +130847,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
@@ -124658,6 +130917,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ClientEngagementCreateWithoutInstallmentsInput = {
@@ -124941,6 +131203,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPortalNotificationsInput = {
@@ -125008,6 +131273,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPortalNotificationsInput = {
@@ -125091,6 +131359,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalNotificationsInput = {
@@ -125158,6 +131429,9 @@ export namespace Prisma {
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
     crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type AccessRequestCreateManyUserInput = {
@@ -125910,6 +132184,54 @@ export namespace Prisma {
     summary: string
   }
 
+  export type ProcedureActCreateManyCreatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProcedureActCreateManyUpdatedByInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProcedureActRevisionCreateManyCreatedByInput = {
+    id?: string
+    actId: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
   export type AccessRequestUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleRequested?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
@@ -126043,6 +132365,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientInput = {
@@ -126085,6 +132408,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientInput = {
@@ -126126,6 +132450,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutLinkedUserInput = {
@@ -126145,6 +132470,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutLinkedUserInput = {
@@ -126176,6 +132502,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -126195,6 +132522,7 @@ export namespace Prisma {
     accountClaimRequests?: AccountClaimRequestUncheckedUpdateManyWithoutClientRecordNestedInput
     matterParticipants?: MatterParticipantUncheckedUpdateManyWithoutClientRecordNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutClientRecordNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutClientRecordNestedInput
   }
 
   export type ClientRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -128324,6 +134652,154 @@ export namespace Prisma {
     summary?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ProcedureActUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutProcedureActsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
+    updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
+    revisions?: ProcedureActRevisionUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActUpdateWithoutUpdatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutProcedureActsNestedInput
+    clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
+    revisions?: ProcedureActRevisionUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateWithoutUpdatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutUpdatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    act?: ProcedureActUpdateOneRequiredWithoutRevisionsNestedInput
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actId?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actId?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterArticlePinCreateManyLegalArticleInput = {
     id?: string
     matterId: string
@@ -128468,6 +134944,25 @@ export namespace Prisma {
     summary: string
   }
 
+  export type ProcedureActCreateManyClientRecordInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    matterId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type MatterUpdateWithoutClientRecordInput = {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
@@ -128508,6 +135003,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutClientRecordInput = {
@@ -128550,6 +135046,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutClientRecordInput = {
@@ -128900,6 +135397,65 @@ export namespace Prisma {
     summary?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ProcedureActUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutProcedureActsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
+    updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
+    revisions?: ProcedureActRevisionUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutClientRecordInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterEventCreateManyMatterInput = {
     id?: string
     occurredAt: Date | string
@@ -129165,6 +135721,25 @@ export namespace Prisma {
     authorUserId: string
     kind?: $Enums.CrmInteractionKind
     summary: string
+  }
+
+  export type ProcedureActCreateManyMatterInput = {
+    id?: string
+    templateKey: string
+    status?: $Enums.ProcedureActStatus
+    title: string
+    recipientLabel?: string | null
+    clientRecordId?: string | null
+    legalCorpusKey?: string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: Date | string | null
+    sheetPageCount?: number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: string | null
+    createdByUserId: string
+    updatedByUserId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type MatterEventUpdateWithoutMatterInput = {
@@ -129984,6 +136559,105 @@ export namespace Prisma {
     authorUserId?: StringFieldUpdateOperationsInput | string
     kind?: EnumCrmInteractionKindFieldUpdateOperationsInput | $Enums.CrmInteractionKind
     summary?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ProcedureActUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientRecord?: ClientRecordUpdateOneWithoutProcedureActsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActsCreatedNestedInput
+    updatedBy?: UserUpdateOneRequiredWithoutProcedureActsUpdatedNestedInput
+    revisions?: ProcedureActRevisionUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ProcedureActRevisionUncheckedUpdateManyWithoutActNestedInput
+  }
+
+  export type ProcedureActUncheckedUpdateManyWithoutMatterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateKey?: StringFieldUpdateOperationsInput | string
+    status?: EnumProcedureActStatusFieldUpdateOperationsInput | $Enums.ProcedureActStatus
+    title?: StringFieldUpdateOperationsInput | string
+    recipientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    clientRecordId?: NullableStringFieldUpdateOperationsInput | string | null
+    legalCorpusKey?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    lastRasterAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: NullableJsonNullValueInput | InputJsonValue
+    matterExportId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionCreateManyActInput = {
+    id?: string
+    revisionNumber: number
+    paramsSnapshotJson: JsonNullValueInput | InputJsonValue
+    sheetPageCount: number
+    jpegStorageKeys: JsonNullValueInput | InputJsonValue
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ProcedureActRevisionUpdateWithoutActInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutProcedureActRevisionsNestedInput
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateWithoutActInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProcedureActRevisionUncheckedUpdateManyWithoutActInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    revisionNumber?: IntFieldUpdateOperationsInput | number
+    paramsSnapshotJson?: JsonNullValueInput | InputJsonValue
+    sheetPageCount?: IntFieldUpdateOperationsInput | number
+    jpegStorageKeys?: JsonNullValueInput | InputJsonValue
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CommisPresenceCreateManyPrimaryPresenceInput = {
@@ -130867,6 +137541,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateWithoutOrganizationInput = {
@@ -130909,6 +137584,7 @@ export namespace Prisma {
     auditLogs?: MatterAuditLogUncheckedUpdateManyWithoutMatterNestedInput
     exports?: MatterExportUncheckedUpdateManyWithoutMatterNestedInput
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutMatterNestedInput
+    procedureActs?: ProcedureActUncheckedUpdateManyWithoutMatterNestedInput
   }
 
   export type MatterUncheckedUpdateManyWithoutOrganizationInput = {
