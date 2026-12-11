@@ -1,5 +1,4 @@
-import { escapeHtml } from "@/lib/contracts/contract-signature-html";
-import { buildLegalBasisHtml } from "@/lib/legal-acts/resolve-legal-articles";
+import { escapeHtml } from "@/lib/html-escape";
 
 export type ProcedureActParams = Record<string, unknown> & {
   modules?: Record<string, boolean>;
@@ -102,17 +101,6 @@ const ATTACHMENT_LABELS: Record<string, string> = {
   photos: "Photos",
   ecrits: "Écrits LSPD/BSAA",
 };
-
-export function buildLegalBasisBlock(
-  templateKey: string,
-  params: ProcedureActParams,
-): string {
-  return buildLegalBasisHtml({
-    corpusKey: params.legalCorpusKey ?? "seven-wl-thomas",
-    actKey: templateKey,
-    activeModules: params.modules ?? {},
-  });
-}
 
 function collectAttachments(params: ProcedureActParams): string[] {
   const out: string[] = [];

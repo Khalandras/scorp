@@ -15,6 +15,12 @@
 
 Un acte est **finalisé** si `status === FINAL` **ou** `sheetPageCount > 0`.
 
+## Correctifs UX (post-lot 7)
+
+- Création acte : `isRedirectError` sur la redirection succès.
+- Aperçu client synchrone via `legal-act-render-core`, visa rafraîchi côté serveur si modules changent.
+- Champs `clientDisplayName` / `attorneyName`, destinataire unique, cadrage preview `top left`.
+
 ## Livraison Git / deploy
 
 Hors exécution automatique : commit Lot 7 séparé du commit Cortex local `544c183`, puis push et `product.sh scorp` sur validation titulaire.

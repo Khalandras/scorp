@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { facadePortalLegalActs } from "@/content/facade";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
@@ -10,6 +18,11 @@ import { EngagementMatterPicker } from "@/components/portal/engagements/Engageme
 import { LegalActPreviewPane } from "@/components/portal/legal-acts/LegalActPreviewPane";
 import { cssFontFamily } from "@/lib/contracts/css-font-family";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
+import {
+  renderProcedureActHtmlFromBlocks,
+  type LegalActRenderBlocks,
+} from "@/lib/legal-acts/legal-act-render-core";
+import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 
 type FieldDef = { type: string; label: string; hint?: string; options?: string[] };
 type FieldGroup = { label: string; fields: string[] };
@@ -18,6 +31,11 @@ type ModuleDef = { label: string; hint?: string };
 type Props = {
   actId: string;
   templateKey: string;
+  actTemplate: Pick<LegalActTemplate, "id" | "documentTitle">;
+  renderBlocks: LegalActRenderBlocks;
+  attorneySignatureHtml: string;
+  initialLegalBasisHtml: string;
+  fontFaceCss: string;
   templateTitle: string;
   summary: string;
   guidanceTip: string;
@@ -74,6 +92,11 @@ export function LegalActFormBuilder(props: Props) {
   const {
     actId,
     templateKey,
+    actTemplate,
+    renderBlocks,
+    attorneySignatureHtml,
+    initialLegalBasisHtml,
+    fontFaceCss,
     templateTitle,
     summary,
     guidanceTip,
@@ -97,32 +120,69 @@ export function LegalActFormBuilder(props: Props) {
   const [matterId, setMatterId] = useState(initialMatterId ?? "");
   const [matterLabel, setMatterLabel] = useState(initialMatterLabel);
   const [params, setParams] = useState<ProcedureActParams>(initialParams);
-  const [previewHtml, setPreviewHtml] = useState("");
+  const [legalBasisHtml, setLegalBasisHtml] = useState(initialLegalBasisHtml);
   const [busy, setBusy] = useState(false);
   const [discordMemo, setDiscordMemo] = useState<string | null>(null);
   const [pageUrls, setPageUrls] = useState<string[]>([]);
-  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const visaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const visaAbort = useRef<AbortController | null>(null);
 
   const modules = params.modules ?? {};
   const showClientSig = Boolean(modules.client_signature || modules.double_signature);
 
-  const refreshPreview = useCallback(async () => {
+  const previewParams = useMemo(
+    () => ({ ...params, recipientLabel }),
+    [params, recipientLabel],
+  );
+
+  const previewHtml = useMemo(
+    () =>
+      renderProcedureActHtmlFromBlocks({
+        template: actTemplate as LegalActTemplate,
+        templateKey,
+        params: previewParams,
+        blocks: renderBlocks,
+        attorneySignatureHtml,
+        fontFaceCss,
+        legalBasisOverride: legalBasisHtml,
+      }),
+    [
+      actTemplate,
+      attorneySignatureHtml,
+      fontFaceCss,
+      legalBasisHtml,
+      previewParams,
+      renderBlocks,
+      templateKey,
+    ],
+  );
+
+  const refreshVisaFromServer = useCallback(async () => {
+    visaAbort.current?.abort();
+    const ac = new AbortController();
+    visaAbort.current = ac;
     const res = await fetch(`/api/portal/legal-acts/${actId}/preview`, {
       method: "POST",
+      signal: ac.signal,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ params: { ...params, recipientLabel } }),
+      body: JSON.stringify({ params: previewParams }),
     });
-    if (!res.ok) return;
-    setPreviewHtml(await res.text());
-  }, [actId, params, recipientLabel]);
+    if (!res.ok) {
+      if (!ac.signal.aborted) toast.error("Visa des textes : aperçu serveur indisponible.");
+      return;
+    }
+    const html = await res.text();
+    const m = html.match(/<div class="visa-block">[\s\S]*?<\/div>/);
+    if (m) setLegalBasisHtml(m[0]!);
+  }, [actId, previewParams, toast]);
 
   useEffect(() => {
-    if (previewTimer.current) clearTimeout(previewTimer.current);
-    previewTimer.current = setTimeout(() => void refreshPreview(), 550);
+    if (visaTimer.current) clearTimeout(visaTimer.current);
+    visaTimer.current = setTimeout(() => void refreshVisaFromServer(), 200);
     return () => {
-      if (previewTimer.current) clearTimeout(previewTimer.current);
+      if (visaTimer.current) clearTimeout(visaTimer.current);
     };
-  }, [refreshPreview]);
+  }, [JSON.stringify(params.modules ?? {}), refreshVisaFromServer]);
 
   async function saveDraft(extra?: Record<string, unknown>) {
     setBusy(true);
@@ -193,6 +253,7 @@ export function LegalActFormBuilder(props: Props) {
     const merged = data.act?.params;
     if (merged && typeof merged === "object") {
       setParams(merged);
+      if (merged.recipientLabel) setRecipientLabel(String(merged.recipientLabel));
     }
     toast.success("Affaire rattachée, champs pré-remplis.");
   }
@@ -209,6 +270,7 @@ export function LegalActFormBuilder(props: Props) {
   }
 
   function renderField(key: string) {
+    if (key === "recipientLabel") return null;
     const def = fieldDefs[key];
     if (!def) return null;
     const val = params[key];
@@ -284,7 +346,15 @@ export function LegalActFormBuilder(props: Props) {
         </label>
         <label className="block text-sm">
           <span className="text-[var(--scorp-muted)]">Destinataire</span>
-          <input className="mt-1 w-full text-sm" value={recipientLabel} onChange={(e) => setRecipientLabel(e.target.value)} />
+          <input
+            className="mt-1 w-full text-sm"
+            value={recipientLabel}
+            onChange={(e) => {
+              const v = e.target.value;
+              setRecipientLabel(v);
+              setParams((p) => ({ ...p, recipientLabel: v }));
+            }}
+          />
         </label>
         <EngagementMatterPicker
           matterId={matterId || null}

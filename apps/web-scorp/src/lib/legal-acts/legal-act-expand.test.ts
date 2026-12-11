@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildLegalBasisBlock, expandProcedureActBody } from "@/lib/legal-acts/legal-act-expand";
+import { expandProcedureActBody } from "@/lib/legal-acts/legal-act-expand";
+import { buildLegalBasisBlock } from "@/lib/legal-acts/legal-act-legal-basis";
 
 describe("legal-act-expand", () => {
   it("buildLegalBasisBlock agrège les modules cochés", () => {

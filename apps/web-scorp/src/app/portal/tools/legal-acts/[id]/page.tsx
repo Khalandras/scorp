@@ -5,8 +5,12 @@ import { facadePortalLegalActs } from "@/content/facade";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { loadLegalActCatalog, getLegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
+import { buildFontFaceCss } from "@/lib/contracts/contract-signature-html";
+import { buildLegalBasisBlock } from "@/lib/legal-acts/legal-act-legal-basis";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
+import { enrichParamsWithActContext, loadLegalActRenderBlocks } from "@/lib/legal-acts/legal-act-render";
+import { matterAttorneySignatureSection } from "@/lib/matters/matter-jpeg-export";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 import { notFound } from "next/navigation";
@@ -34,10 +38,22 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
   }
 
   const catalog = loadLegalActCatalog();
-  const initialParams = mergeLegalActParams(
+  let initialParams = mergeLegalActParams(
     row.templateKey,
     row.paramsJson as Record<string, unknown>,
   ) as ProcedureActParams;
+  initialParams = enrichParamsWithActContext(initialParams, row);
+  if (row.recipientLabel) initialParams.recipientLabel = row.recipientLabel;
+
+  const renderBlocks = loadLegalActRenderBlocks(row.templateKey);
+  const attorneySignatureHtml = await matterAttorneySignatureSection(user.id);
+  const initialLegalBasisHtml = buildLegalBasisBlock(row.templateKey, initialParams);
+  const modules = initialParams.modules ?? {};
+  const fontFamilies: string[] = [];
+  if (modules.client_signature || modules.double_signature) {
+    fontFamilies.push(String(initialParams.clientSignatureFont ?? "Caveat"));
+  }
+  const fontFaceCss = buildFontFaceCss({ signatureFamilies: fontFamilies.length ? fontFamilies : undefined });
 
   return (
     <PortalPageFrame title={row.title} kicker={facadePortalLegalActs.hubKicker}>
@@ -55,6 +71,11 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
         <LegalActFormBuilder
           actId={row.id}
           templateKey={row.templateKey}
+          actTemplate={{ id: template.id, documentTitle: template.documentTitle }}
+          renderBlocks={renderBlocks}
+          attorneySignatureHtml={attorneySignatureHtml}
+          initialLegalBasisHtml={initialLegalBasisHtml}
+          fontFaceCss={fontFaceCss}
           templateTitle={template.title}
           summary={template.summary}
           guidanceTip={template.guidanceTip}
