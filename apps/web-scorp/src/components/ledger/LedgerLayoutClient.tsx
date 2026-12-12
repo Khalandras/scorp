@@ -24,12 +24,14 @@ function LedgerLayoutInner({
   const transitionActive = phase !== "idle";
   const showGateShell = onUnlock || phase === "unsealing";
   const viewportLock = pathname === "/ledger" && !transitionActive;
+  const mapChrome = pathname === "/ledger" && !transitionActive;
 
   return (
     <LedgerGateEffectsProvider>
       <LedgerUnsealOverlay />
       <OrderShell
         viewportLock={viewportLock}
+        mapChrome={mapChrome}
         gateMode={showGateShell}
         meltShell={phase !== "idle"}
         transitionActive={transitionActive}

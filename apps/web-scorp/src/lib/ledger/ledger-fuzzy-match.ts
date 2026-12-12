@@ -89,5 +89,41 @@ export async function fuzzyMatchLedgerEntity(
     }
   }
 
+  if (kindHint === "vehicle") {
+    const vehicles = await scorpDb.ledgerVehicle.findMany({
+      where: { plateDisplay: { contains: q, mode: "insensitive" } },
+      take: 5,
+      select: { id: true, plateDisplay: true },
+    });
+    let best: FuzzyMatch | null = null;
+    for (const v of vehicles) {
+      const s = scoreName(v.plateDisplay, q);
+      if (s >= 0.85 && (!best || s > best.score)) {
+        best = {
+          nodeKey: nodeId("vehicle", v.id),
+          kind: "vehicle",
+          label: v.plateDisplay,
+          score: s,
+        };
+      }
+    }
+    if (best) return best;
+  }
+
   return null;
+}
+
+export async function listVehicleCandidatesByLabel(
+  label: string,
+): Promise<{ nodeKey: string; label: string }[]> {
+  const q = label.trim();
+  if (!q) return [];
+  const rows = await scorpDb.ledgerVehicle.findMany({
+    where: { plateDisplay: { contains: q.split(/\s+/)[0] ?? q, mode: "insensitive" } },
+    take: 8,
+    select: { id: true, plateDisplay: true },
+  });
+  return rows
+    .filter((v) => scoreName(v.plateDisplay, q) >= 0.72)
+    .map((v) => ({ nodeKey: nodeId("vehicle", v.id), label: v.plateDisplay }));
 }

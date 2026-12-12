@@ -8,12 +8,15 @@ export function OrderShell({
   gateMode = false,
   meltShell = false,
   transitionActive = false,
+  mapChrome = false,
 }: {
   children: React.ReactNode;
   viewportLock?: boolean;
   gateMode?: boolean;
   meltShell?: boolean;
   transitionActive?: boolean;
+  /** Carte /ledger : en-tête intégré au poste de commandement */
+  mapChrome?: boolean;
 }) {
   return (
     <OrderShellScan
@@ -22,7 +25,7 @@ export function OrderShell({
       meltShell={meltShell}
       transitionActive={transitionActive}
     >
-      {!gateMode ? (
+      {!gateMode && !mapChrome ? (
       <header className="border-b border-[var(--ledger-border)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/portal" className="font-display text-lg text-[var(--ledger-text)]">

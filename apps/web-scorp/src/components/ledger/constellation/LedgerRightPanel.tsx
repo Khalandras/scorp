@@ -61,7 +61,7 @@ export function LedgerRightPanel({
   if (mode === "closed") return null;
 
   return (
-    <aside className="ledger-constellation-drawer pointer-events-auto z-20 flex h-full w-full max-w-[22rem] shrink-0 flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_94%,black)] shadow-2xl">
+    <aside className="ledger-constellation-drawer-overlay ledger-constellation-drawer flex h-full w-full max-w-[22rem] flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_90%,black)] shadow-2xl backdrop-blur-md">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--ledger-border)] px-4 py-3">
         <p className="font-portal-mono text-xs text-[var(--ledger-accent)]">
           {mode === "inspect"

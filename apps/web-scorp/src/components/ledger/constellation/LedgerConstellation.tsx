@@ -7,8 +7,8 @@ import {
   LedgerForceGraph,
   type LedgerForceGraphHandle,
 } from "@/components/ledger/constellation/LedgerForceGraph";
-import { LedgerGraphHud } from "@/components/ledger/constellation/LedgerGraphHud";
-import { LedgerOrganicIngestConsole } from "@/components/ledger/constellation/LedgerOrganicIngestConsole";
+import { LedgerCommandChrome } from "@/components/ledger/constellation/LedgerCommandChrome";
+import { LedgerIngestDrawer } from "@/components/ledger/constellation/LedgerIngestDrawer";
 import { LedgerGraphMinimap } from "@/components/ledger/constellation/LedgerGraphMinimap";
 import {
   clusterViewFilter,
@@ -230,6 +230,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         }
         return;
       }
+      setIngestOpen(false);
       setResonanceCenterId(node.id);
       setInspectNode(node);
       setPanelMode("inspect");
@@ -386,15 +387,15 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         .filter(Boolean)
         .join(" ")}
     >
-      <LedgerGraphHud
+      <LedgerCommandChrome
         canWrite={canWrite}
         truncated={Boolean(data?.truncated)}
-        onAddNode={onAddNode}
-        onAddLink={onAddLink}
-        onAddSighting={onAddSighting}
-        onOpenIngest={() => setIngestOpen(true)}
+        onOpenIngest={() => {
+          closePanel();
+          setIngestOpen(true);
+        }}
         nodes={data?.nodes ?? []}
-        activeOperators={data?.activeOperators ?? 0}
+        linkCount={data?.links?.length ?? displayGraph?.links.length ?? 0}
         impactSimulationNodeId={impactSimulationNodeId}
         onStopSimulation={() => {
           setImpactSimulationNodeId(null);
@@ -434,19 +435,8 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         onFlyToSearch={(nodeId) => graphRef.current?.flyToNode(nodeId)}
       />
 
-      {ingestOpen && canWrite ? (
-        <LedgerOrganicIngestConsole
-          onClose={() => setIngestOpen(false)}
-          onInjected={(r) => void handleIngested(r)}
-        />
-      ) : null}
-
-      <p className="ledger-constellation-mobile-hint shrink-0 px-2 py-0.5 text-center text-[10px] text-[var(--ledger-muted)]">
-        Carte optimisée sur bureau.
-      </p>
-
-      <nav className="relative flex min-h-0 flex-1 overflow-hidden" aria-label="Carte constellation">
-        <div className="relative min-h-0 min-w-0 flex-1">
+      <div className="relative min-h-0 flex-1 overflow-hidden" aria-label="Carte constellation">
+        <div className="ledger-constellation-map-layer">
           {loading ? (
             <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-[var(--ledger-muted)]">
               Connexion au registre…
@@ -460,7 +450,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
           {data && data.nodes.length === 0 && !loading ? (
             <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-[var(--ledger-muted)]">
               {canWrite
-                ? "Registre vide. Utilise Ajouter pour créer un nœud."
+                ? "Registre vide. + Nouvelle entrée pour commencer."
                 : "Registre vide."}
             </p>
           ) : null}
@@ -515,6 +505,19 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
           </div>
         </div>
 
+        {ingestOpen && canWrite ? (
+          <LedgerIngestDrawer
+            onClose={() => setIngestOpen(false)}
+            onInjected={(r) => {
+              setIngestOpen(false);
+              void handleIngested(r);
+            }}
+            onManualNode={onAddNode}
+            onManualLink={onAddLink}
+            onManualSighting={onAddSighting}
+          />
+        ) : null}
+
         {panelOpen ? (
           <LedgerRightPanel
             mode={panelMode}
@@ -532,7 +535,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             canWrite={canWrite}
           />
         ) : null}
-      </nav>
+      </div>
     </div>
   );
 }

@@ -299,6 +299,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const activeNodeId = selectedNodeId ?? hoverNodeId ?? initialFocusId;
   const rankCenterId = resonanceCenterId ?? impactSimulationNodeId ?? activeNodeId;
   const fgRef = useRef<ForceGraphMethods | undefined>(undefined);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 800, height: 600 });
   const lastFitKey = useRef("");
   const didFitRef = useRef(false);
   const lastPannedId = useRef<string | null>(null);
@@ -318,6 +320,20 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   } | null>(null);
 
   const resonanceMode = Boolean(resonanceCenterId && !impactSimulationNodeId);
+
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect) return;
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+      setCanvasSize({ width, height });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const graphData = useMemo(() => {
     const links = data.links.map((l) => ({
@@ -821,7 +837,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
 
   return (
     <div
-      className="ledger-constellation-canvas relative h-full min-h-0 w-full"
+      ref={shellRef}
+      className="ledger-constellation-canvas relative h-full min-h-0 w-full flex-1"
       onMouseMove={handlePointerMove}
       onMouseLeave={() => {
         pointerTargetRef.current = { x: 0, y: 0 };
@@ -847,6 +864,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       ) : null}
       <ForceGraph2D
         ref={fgRef}
+        width={canvasSize.width}
+        height={canvasSize.height}
         graphData={graphDataWithCurvature}
         backgroundColor="rgba(5,5,6,0)"
         nodeId="id"
