@@ -12,8 +12,9 @@ export type MatterTitleContext = {
   firstPresenceAt: Date | null;
 };
 
+/** Date courte en titre d'affaire : JJ/MM (sans année). */
 function fmtDayFr(d: Date): string {
-  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
 }
 
 function referenceDate(ctx: MatterTitleContext): Date {
@@ -32,6 +33,10 @@ export function buildMatterTitle(ctx: MatterTitleContext): string {
   const pins = ctx.pinLabels.map((l) => l.trim()).filter(Boolean);
 
   if (ctx.origin === MatterOrigin.COMMIS_OFFICE && pins.length === 0) {
+    const hint = ctx.procedureHint?.trim();
+    if (hint) {
+      return `${shortHint(hint)} · ${name} · ${date}`;
+    }
     return `Commis · ${name} · ${date}`;
   }
 

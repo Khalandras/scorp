@@ -22,6 +22,7 @@ type RowMatter = {
     role: AssignmentRole;
     user: { profile: { displayName: string } | null; discordUsername: string };
   }[];
+  bordereauLine?: string | null;
 };
 
 export function MatterListRow({
@@ -75,6 +76,11 @@ export function MatterListRow({
         <Badge>{matterOriginLabel[matter.origin]}</Badge>
         <Badge muted>{matterStatusLabel[matter.status]}</Badge>
         {commis ? <Badge>Commis</Badge> : null}
+      </div>
+      {matter.bordereauLine ? (
+        <p className="mt-1.5 text-xs text-[var(--scorp-gold)]/90">{matter.bordereauLine}</p>
+      ) : null}
+      <div className="mt-1.5 flex flex-wrap gap-2 text-xs">
         <span className="text-[var(--scorp-muted)]">En charge : {leadName}</span>
       </div>
     </PortalTransitionLink>

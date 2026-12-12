@@ -20,7 +20,8 @@ import { requireUser } from "@/lib/session";
 import Link from "next/link";
 import { publicContractSharePageUrl } from "@/lib/contracts/contract-render-storage";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
-import { scorpDb } from "@khalandras/db-scorp";
+import { MatterOrigin, scorpDb } from "@khalandras/db-scorp";
+import { formatMatterListBordereauLine } from "@/lib/commis/matter-bordereau-summary";
 
 export default async function MattersPage({
   searchParams,
@@ -61,7 +62,19 @@ export default async function MattersPage({
         },
       },
       ...(staff
-        ? { favorites: { where: { userId: user.id }, select: { userId: true as const } } }
+        ? {
+            favorites: { where: { userId: user.id }, select: { userId: true as const } },
+            commisPresences: {
+              select: {
+                lawyerUser: {
+                  select: {
+                    profile: { select: { displayName: true } },
+                    discordUsername: true,
+                  },
+                },
+              },
+            },
+          }
         : {}),
     },
   }),
@@ -133,6 +146,14 @@ export default async function MattersPage({
         <MattersListWorkspace
           matters={matters.map((m): SerializedMatterRow => {
             const favs = "favorites" in m && Array.isArray(m.favorites) ? m.favorites : [];
+            const commisPresences =
+              "commisPresences" in m && Array.isArray(m.commisPresences)
+                ? m.commisPresences
+                : undefined;
+            const isCommis = m.origin === MatterOrigin.COMMIS_OFFICE;
+            const bordereauLine = staff
+              ? formatMatterListBordereauLine(isCommis, commisPresences)
+              : null;
             return {
               id: m.id,
               number: m.number,
@@ -156,6 +177,7 @@ export default async function MattersPage({
                 },
               })),
               isFavorite: favs.length > 0,
+              bordereauLine,
             };
           })}
           staffMode={staff}

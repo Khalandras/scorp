@@ -38,6 +38,8 @@ export type SerializedMatterRow = {
     user: { profile: { displayName: string } | null; discordUsername: string };
   }[];
   isFavorite?: boolean;
+  /** Staff : avocats bordereau (présences commis), pas le LEAD. */
+  bordereauLine?: string | null;
 };
 
 type TacticalFilter = "all" | "open" | "commis" | "org" | "mine";
@@ -63,6 +65,18 @@ function parseSortQuick(v: string | null): SortQuick {
 function referenceMs(m: SerializedMatterRow): number {
   const raw = m.origin === MatterOrigin.COMMIS_OFFICE ? (m.factsAt ?? m.openedAt) : m.openedAt;
   return new Date(raw).getTime();
+}
+
+/** Chrono dossier : date de référence, pas la dernière édition métadonnées. */
+function compareReferenceChrono(
+  a: SerializedMatterRow,
+  b: SerializedMatterRow,
+  direction: "desc" | "asc",
+): number {
+  const da = referenceMs(a);
+  const db = referenceMs(b);
+  if (da !== db) return direction === "desc" ? db - da : da - db;
+  return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
 }
 
 export function MattersListWorkspace({
@@ -131,11 +145,9 @@ export function MattersListWorkspace({
     }
 
     if (sortQuick === "ref_near") {
-      rows.sort((a, b) => referenceMs(a) - referenceMs(b));
+      rows.sort((a, b) => compareReferenceChrono(a, b, "asc"));
     } else {
-      rows.sort(
-        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-      );
+      rows.sort((a, b) => compareReferenceChrono(a, b, "desc"));
     }
     return rows;
   }, [matters, tactical, q, sortQuick, userId]);
@@ -192,7 +204,7 @@ export function MattersListWorkspace({
               : "border-transparent text-[var(--scorp-muted)]"
           }`}
         >
-          Plus récents
+          Plus récents (date faits)
         </button>
         {staffMode ? (
           <span className="ml-auto">

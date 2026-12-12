@@ -23,6 +23,7 @@ type RowMatter = {
     user: { profile: { displayName: string } | null; discordUsername: string };
   }[];
   isFavorite?: boolean;
+  bordereauLine?: string | null;
 };
 
 function Badge({
@@ -119,13 +120,19 @@ export function MatterListCard({
           )}
           <Badge>{matterOriginLabel[matter.origin]}</Badge>
           <Badge muted>{matterStatusLabel[matter.status]}</Badge>
+          {commis ? <Badge>Commis</Badge> : null}
           {matter.nextDeadlineAt ? (
             <span className={`${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
               Éch. {new Date(matter.nextDeadlineAt).toLocaleDateString("fr-FR")}
             </span>
           ) : null}
         </div>
-        <p className="mt-1.5 text-xs text-[var(--scorp-muted)]">En charge : {leadName}</p>
+        {matter.bordereauLine ? (
+          <p className="mt-1.5 text-xs text-[var(--scorp-gold)]/90">{matter.bordereauLine}</p>
+        ) : null}
+        <p className={`text-xs text-[var(--scorp-muted)] ${matter.bordereauLine ? "mt-0.5" : "mt-1.5"}`}>
+          En charge : {leadName}
+        </p>
       </div>
     </article>
   );
