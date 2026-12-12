@@ -89,7 +89,10 @@ describe("buildMatterListWhere orgId", () => {
 describe("matter list sort and age", () => {
   it("staff par défaut ouverture desc", () => {
     assert.equal(resolveMatterListSort({}, true), "opened");
-    assert.deepEqual(matterListOrderBy("opened"), [{ openedAt: "desc" }]);
+    assert.deepEqual(matterListOrderBy("opened"), [
+      { factsAt: { sort: "desc", nulls: "last" } },
+      { openedAt: "desc" },
+    ]);
   });
 
   it("filtre favoris", () => {

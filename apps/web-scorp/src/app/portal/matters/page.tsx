@@ -22,7 +22,10 @@ import { publicContractSharePageUrl } from "@/lib/contracts/contract-render-stor
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { MatterOrigin, scorpDb } from "@khalandras/db-scorp";
 import { formatMatterListBordereauLine } from "@/lib/commis/matter-bordereau-summary";
-import { matterReferenceDate } from "@/lib/matter/matter-reference-date";
+import {
+  compareMatterReferenceDesc,
+  matterReferenceDate,
+} from "@/lib/matter/matter-reference-date";
 
 export default async function MattersPage({
   searchParams,
@@ -147,7 +150,8 @@ export default async function MattersPage({
         </p>
       ) : (
         <MattersListWorkspace
-          matters={matters.map((m): SerializedMatterRow => {
+          matters={(() => {
+            const rows = matters.map((m): SerializedMatterRow => {
             const favs = "favorites" in m && Array.isArray(m.favorites) ? m.favorites : [];
             const commisPresences =
               "commisPresences" in m && Array.isArray(m.commisPresences)
@@ -190,7 +194,10 @@ export default async function MattersPage({
               isFavorite: favs.length > 0,
               bordereauLine,
             };
-          })}
+            });
+            rows.sort(compareMatterReferenceDesc);
+            return rows;
+          })()}
           staffMode={staff}
           userId={user.id}
           showMineFilter={staff}

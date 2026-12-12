@@ -13,3 +13,17 @@ export function matterReferenceDate(input: {
   }
   return input.openedAt;
 }
+
+export type MatterReferenceSortRow = {
+  referenceAt: string;
+};
+
+export function compareMatterReferenceDesc(
+  a: MatterReferenceSortRow,
+  b: MatterReferenceSortRow,
+): number {
+  const da = new Date(a.referenceAt).getTime();
+  const db = new Date(b.referenceAt).getTime();
+  if (db !== da) return db - da;
+  return 0;
+}

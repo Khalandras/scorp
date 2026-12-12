@@ -65,7 +65,8 @@ function parseSortQuick(v: string | null): SortQuick {
 }
 
 function referenceMs(m: SerializedMatterRow): number {
-  return new Date(m.referenceAt).getTime();
+  const raw = m.referenceAt ?? m.factsAt ?? m.openedAt;
+  return new Date(raw).getTime();
 }
 
 /** Chrono dossier : date de référence, pas la dernière édition métadonnées. */
