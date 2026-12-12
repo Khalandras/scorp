@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scorpPublicBaseUrl } from "@/lib/scorp-public-url";
+import { scorpPublicBaseUrl, scorpRequestPublicBaseUrl } from "@/lib/scorp-public-url";
 
 test("scorpPublicBaseUrl utilise base explicite", () => {
   assert.equal(scorpPublicBaseUrl("https://scorp.khalandras.eu/"), "https://scorp.khalandras.eu");
@@ -18,4 +18,19 @@ test("scorpPublicBaseUrl fallback marque", () => {
     if (prev !== undefined) process.env.SCORP_PUBLIC_URL = prev;
     if (prevPub !== undefined) process.env.PUBLIC_SITE_URL = prevPub;
   }
+});
+
+test("scorpRequestPublicBaseUrl lit x-forwarded-host", () => {
+  const req = new Request("http://localhost:3017/api/x", {
+    headers: {
+      "x-forwarded-host": "scorp.khalandras.eu",
+      "x-forwarded-proto": "https",
+    },
+  });
+  assert.equal(scorpRequestPublicBaseUrl(req), "https://scorp.khalandras.eu");
+});
+
+test("scorpRequestPublicBaseUrl localhost retombe sur scorpPublicBaseUrl", () => {
+  const req = new Request("http://localhost:3017/api/x");
+  assert.equal(scorpRequestPublicBaseUrl(req), scorpPublicBaseUrl());
 });

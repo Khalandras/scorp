@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { publishProcedureActJpeg } from "@/lib/legal-acts/publish-procedure-act";
+import { scorpRequestPublicBaseUrl } from "@/lib/scorp-public-url";
 import { scorpDb } from "@khalandras/db-scorp";
 
 export async function POST(request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -16,8 +17,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
-  const url = new URL(request.url);
-  const baseUrl = `${url.protocol}//${url.host}`;
+  const baseUrl = scorpRequestPublicBaseUrl(request);
 
   const result = await publishProcedureActJpeg(user, id, baseUrl);
   if ("error" in result) {

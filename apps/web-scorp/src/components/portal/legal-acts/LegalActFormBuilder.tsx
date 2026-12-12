@@ -26,6 +26,7 @@ import {
   type LegalActRenderBlocks,
 } from "@/lib/legal-acts/legal-act-render-core";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
+import { normalizeLegalActPageUrl } from "@/lib/legal-acts/legal-act-page-url";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
   LegalActChronoEditor,
@@ -209,9 +210,10 @@ export function LegalActFormBuilder(props: Props) {
       return;
     }
     const data = (await res.json()) as { pageUrls: string[]; discordMemo: string };
-    setPageUrls(data.pageUrls);
+    const normalized = data.pageUrls.map((u) => normalizeLegalActPageUrl(u));
+    setPageUrls(normalized);
     setDiscordMemo(data.discordMemo);
-    if (data.pageUrls[0]) window.open(data.pageUrls[0], "_blank");
+    if (normalized[0]) window.open(normalized[0], "_blank");
     toast.success("JPEG court généré.");
   }
 

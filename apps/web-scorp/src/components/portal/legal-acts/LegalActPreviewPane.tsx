@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { JpegLightboxModal } from "@/components/portal/JpegLightboxModal";
+import { isLegalActJpegUrlSameOrigin } from "@/lib/legal-acts/legal-act-page-url";
 
 const DOC_WIDTH = 900;
 
@@ -45,8 +46,12 @@ export function LegalActPreviewPane({
     return () => window.clearTimeout(t);
   }, [html, measureIframe]);
 
+  const jpegUrlsLoadable =
+    jpegPages?.length &&
+    jpegPages.every((p) => isLegalActJpegUrlSameOrigin(p.src));
+
   const openViewer = () => {
-    if (jpegPages?.length) {
+    if (jpegUrlsLoadable) {
       setLightboxOpen(true);
     } else if (html) {
       setHtmlLightbox(true);
@@ -87,9 +92,9 @@ export function LegalActPreviewPane({
         <p className="mt-2 text-center text-[10px] text-[var(--scorp-muted)]">Cliquer pour agrandir</p>
       </div>
 
-      {jpegPages?.length ? (
+      {jpegUrlsLoadable ? (
         <JpegLightboxModal
-          pages={jpegPages}
+          pages={jpegPages!}
           open={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
         />
