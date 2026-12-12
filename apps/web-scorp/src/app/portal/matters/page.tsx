@@ -21,7 +21,10 @@ import Link from "next/link";
 import { publicContractSharePageUrl } from "@/lib/contracts/contract-render-storage";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { MatterOrigin, scorpDb } from "@khalandras/db-scorp";
-import { formatMatterListBordereauLine } from "@/lib/commis/matter-bordereau-summary";
+import {
+  formatMatterListBordereauLine,
+  type MatterBordereauPresenceSlice,
+} from "@/lib/commis/matter-bordereau-summary";
 import {
   compareMatterReferenceDesc,
   matterReferenceDate,
@@ -153,15 +156,19 @@ export default async function MattersPage({
           matters={(() => {
             const rows = matters.map((m): SerializedMatterRow => {
             const favs = "favorites" in m && Array.isArray(m.favorites) ? m.favorites : [];
-            const commisPresences =
+            const commisPresencesRaw =
               "commisPresences" in m && Array.isArray(m.commisPresences)
-                ? m.commisPresences
+                ? (m.commisPresences as unknown as MatterBordereauPresenceSlice[])
+                : undefined;
+            const commisPresencesWithStart =
+              "commisPresences" in m && Array.isArray(m.commisPresences)
+                ? (m.commisPresences as unknown as { startedAt: Date }[])
                 : undefined;
             const isCommis = m.origin === MatterOrigin.COMMIS_OFFICE;
             const bordereauLine = staff
-              ? formatMatterListBordereauLine(isCommis, commisPresences)
+              ? formatMatterListBordereauLine(isCommis, commisPresencesRaw)
               : null;
-            const firstCommisPresenceAt = commisPresences?.[0]?.startedAt ?? null;
+            const firstCommisPresenceAt = commisPresencesWithStart?.[0]?.startedAt ?? null;
             const referenceAt = matterReferenceDate({
               origin: m.origin,
               factsAt: m.factsAt,
