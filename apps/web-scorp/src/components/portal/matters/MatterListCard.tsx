@@ -15,6 +15,7 @@ type RowMatter = {
   status: MatterStatus;
   openedAt: string;
   factsAt?: string | null;
+  referenceAt?: string;
   nextDeadlineAt: string | null;
   organizationId?: string | null;
   clientRecord: { id: string; displayName: string } | null;
@@ -59,9 +60,7 @@ export function MatterListCard({
   const leadName =
     lead?.user.profile?.displayName ?? lead?.user.discordUsername ?? "Non assigné";
   const commis = matter.origin === MatterOrigin.COMMIS_OFFICE;
-  const referenceDate = commis
-    ? new Date(matter.factsAt ?? matter.openedAt)
-    : new Date(matter.openedAt);
+  const referenceDate = new Date(matter.referenceAt ?? matter.factsAt ?? matter.openedAt);
   const dateLabel = commis ? "Date réf." : "Ouverture";
   const urgent =
     matter.nextDeadlineAt &&

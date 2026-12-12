@@ -22,6 +22,7 @@ import { publicContractSharePageUrl } from "@/lib/contracts/contract-render-stor
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { MatterOrigin, scorpDb } from "@khalandras/db-scorp";
 import { formatMatterListBordereauLine } from "@/lib/commis/matter-bordereau-summary";
+import { matterReferenceDate } from "@/lib/matter/matter-reference-date";
 
 export default async function MattersPage({
   searchParams,
@@ -65,7 +66,9 @@ export default async function MattersPage({
         ? {
             favorites: { where: { userId: user.id }, select: { userId: true as const } },
             commisPresences: {
+              orderBy: { startedAt: "asc" },
               select: {
+                startedAt: true,
                 lawyerUser: {
                   select: {
                     profile: { select: { displayName: true } },
@@ -154,6 +157,13 @@ export default async function MattersPage({
             const bordereauLine = staff
               ? formatMatterListBordereauLine(isCommis, commisPresences)
               : null;
+            const firstCommisPresenceAt = commisPresences?.[0]?.startedAt ?? null;
+            const referenceAt = matterReferenceDate({
+              origin: m.origin,
+              factsAt: m.factsAt,
+              openedAt: m.openedAt,
+              firstCommisPresenceAt,
+            });
             return {
               id: m.id,
               number: m.number,
@@ -164,6 +174,7 @@ export default async function MattersPage({
               openedAt: m.openedAt.toISOString(),
               updatedAt: m.updatedAt.toISOString(),
               factsAt: m.factsAt?.toISOString() ?? null,
+              referenceAt: referenceAt.toISOString(),
               nextDeadlineAt: m.nextDeadlineAt?.toISOString() ?? null,
               organizationId: m.organizationId,
               organizationDisplayName: m.organization?.displayName ?? null,

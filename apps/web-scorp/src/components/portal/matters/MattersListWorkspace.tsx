@@ -28,6 +28,8 @@ export type SerializedMatterRow = {
   openedAt: string;
   updatedAt: string;
   factsAt?: string | null;
+  /** Tri / affichage : faits ou première présence commis */
+  referenceAt: string;
   nextDeadlineAt: string | null;
   organizationId?: string | null;
   organizationDisplayName?: string | null;
@@ -63,8 +65,7 @@ function parseSortQuick(v: string | null): SortQuick {
 }
 
 function referenceMs(m: SerializedMatterRow): number {
-  const raw = m.origin === MatterOrigin.COMMIS_OFFICE ? (m.factsAt ?? m.openedAt) : m.openedAt;
-  return new Date(raw).getTime();
+  return new Date(m.referenceAt).getTime();
 }
 
 /** Chrono dossier : date de référence, pas la dernière édition métadonnées. */

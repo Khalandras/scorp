@@ -32,7 +32,10 @@ export function resolveMatterListSort(params: MatterListSearchParams, staffDefau
 
 export function matterListOrderBy(sort: MatterListSort) {
   if (sort === "opened") {
-    return [{ openedAt: "desc" as const }];
+    return [
+      { factsAt: { sort: "desc" as const, nulls: "last" as const } },
+      { openedAt: "desc" as const },
+    ];
   }
   if (sort === "deadline") {
     return [
