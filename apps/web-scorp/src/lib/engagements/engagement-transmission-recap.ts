@@ -5,15 +5,19 @@ export function buildEngagementTransmissionRecap(input: {
   clientLabel: string | null;
   version: number;
   siteHost: string;
+  sharePageUrl?: string | null;
 }): string {
   const client = input.clientLabel?.trim() || "Structure mandante";
-  return [
+  const lines = [
     `${brand.legalName}`,
     `Mandat : ${input.title}`,
     `Mandant : ${client}`,
     `Révision officielle n°${input.version} (image certifiée)`,
     `Document transmis via l'espace interne ${input.siteHost}.`,
-    "",
-    "Sinclair Corporation · Cabinet juridique & stratégique",
-  ].join("\n");
+  ];
+  if (input.sharePageUrl?.trim()) {
+    lines.push(`Lien : ${input.sharePageUrl.trim()}`);
+  }
+  lines.push("", "Sinclair Corporation · Cabinet juridique & stratégique");
+  return lines.join("\n");
 }

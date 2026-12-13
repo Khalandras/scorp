@@ -70,7 +70,7 @@ export async function listVaultItems(anchorType: VaultAnchorType, anchorId: stri
         kind: "mandat",
         title: e.title,
         createdAt: (e.finalizedAt ?? new Date()).toISOString(),
-        jpegUrl: `/api/portal/engagements/${e.id}/jpeg`,
+        jpegUrl: `/api/portal/engagements/${e.id}/mandat.jpg`,
         sourceType: "engagement",
         sourceId: e.id,
       });

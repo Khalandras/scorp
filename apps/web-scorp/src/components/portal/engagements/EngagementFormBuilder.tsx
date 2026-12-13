@@ -20,6 +20,7 @@ import {
 import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementAttachOrg";
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
+import { portalEngagementMandatJpegUrl } from "@/lib/contracts/engagements/engagement-render-storage";
 import { balancePaymentSchedulePercents } from "@/lib/engagements/engagement-publish-validation";
 import { cssFontFamily, renderTypographicSignature } from "@/lib/contracts/signature-script-html";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
@@ -67,6 +68,7 @@ type Props = {
   deleteRedirectHref?: string;
   initialStatus?: string;
   initialHostedPublicUrl?: string | null;
+  initialSharePageUrl?: string | null;
   signatureFonts?: { family: string }[];
   cabinetOfficialSignature?: {
     text: string;
@@ -117,6 +119,7 @@ export function EngagementFormBuilder({
   deleteRedirectHref,
   initialStatus = "DRAFT",
   initialHostedPublicUrl = null,
+  initialSharePageUrl = null,
   signatureFonts = [],
   cabinetOfficialSignature = null,
 }: Props) {
@@ -127,6 +130,7 @@ export function EngagementFormBuilder({
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "stale">("idle");
   const [status, setStatus] = useState(initialStatus);
   const [hostedPublicUrl, setHostedPublicUrl] = useState<string | null>(initialHostedPublicUrl);
+  const [sharePageUrl, setSharePageUrl] = useState<string | null>(initialSharePageUrl);
   const [patronPreviewUrl, setPatronPreviewUrl] = useState<string | null>(null);
   const [copyHint, setCopyHint] = useState<string | null>(null);
   const [busy, setBusy] = useState<"save" | "jpeg" | "finalize" | null>(null);
@@ -317,6 +321,11 @@ export function EngagementFormBuilder({
         setStatus(data.engagement.status);
         if (data.engagement.updatedAt) setUpdatedAt(data.engagement.updatedAt);
         if (data.engagement.hostedPublicUrl) setHostedPublicUrl(data.engagement.hostedPublicUrl);
+        setSharePageUrl(
+          data.engagement.status === "FINAL"
+            ? `${window.location.origin}/m/${encodeURIComponent(engagementId)}`
+            : null,
+        );
       }
     } finally {
       setBusy(null);
@@ -366,13 +375,13 @@ export function EngagementFormBuilder({
         version?: number;
         unchanged?: boolean;
         transmissionRecap?: string;
+        sharePageUrl?: string | null;
+        hostedPublicUrl?: string | null;
       };
       if (data.transmissionRecap) setTransmissionRecap(data.transmissionRecap);
-      const url =
-        data.jpegUrl ??
-        (data.version
-          ? `/api/portal/engagements/${engagementId}/revisions/${data.version}/jpeg`
-          : null);
+      if (data.sharePageUrl) setSharePageUrl(data.sharePageUrl);
+      if (data.hostedPublicUrl) setHostedPublicUrl(data.hostedPublicUrl);
+      const url = data.jpegUrl ?? portalEngagementMandatJpegUrl(engagementId);
       if (url) setLastJpegUrl(url);
       if (download && url) {
         const a = document.createElement("a");
@@ -1234,33 +1243,43 @@ export function EngagementFormBuilder({
         </p>
       ) : null}
 
-      {(lastJpegUrl || hostedPublicUrl) && (
+      {(sharePageUrl || hostedPublicUrl || lastJpegUrl || revisions.length > 0) && (
         <section className="space-y-2 rounded border border-[var(--scorp-gold)]/35 p-3">
           <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">Livrable JPEG</h3>
+          {sharePageUrl ? (
+            <div className="space-y-2 text-xs">
+              <p className="text-white">Page partage (lien court, mandat validé) :</p>
+              <JpegLinkRow
+                href={sharePageUrl}
+                raw={sharePageUrl}
+                onCopied={() => setCopyHint("Lien partage copié.")}
+              />
+            </div>
+          ) : null}
           {hostedPublicUrl ? (
             <div className="space-y-2 text-xs">
-              <p className="text-white">Lien public (réseaux / IG) après validation :</p>
+              <p className="text-[var(--scorp-muted)]">JPEG direct (hébergement public) :</p>
               <JpegLinkRow
                 href={hostedPublicUrl}
                 raw={hostedPublicUrl}
-                onCopied={() => setCopyHint("Lien public copié.")}
+                onCopied={() => setCopyHint("Lien JPEG public copié.")}
               />
             </div>
           ) : null}
-          {lastJpegUrl ? (
+          {(lastJpegUrl || revisions.length > 0) && (
             <div className="space-y-2 text-xs">
-              <p className="text-[var(--scorp-muted)]">Révision portail (staff) :</p>
+              <p className="text-[var(--scorp-muted)]">Dernière révision (staff, session) :</p>
               <JpegLinkRow
-                href={lastJpegUrl}
+                href={lastJpegUrl ?? portalEngagementMandatJpegUrl(engagementId)}
                 raw={
-                  typeof window !== "undefined" && lastJpegUrl.startsWith("/")
-                    ? `${window.location.origin}${lastJpegUrl}`
-                    : lastJpegUrl
+                  typeof window !== "undefined"
+                    ? `${window.location.origin}${lastJpegUrl ?? portalEngagementMandatJpegUrl(engagementId)}`
+                    : lastJpegUrl ?? portalEngagementMandatJpegUrl(engagementId)
                 }
-                onCopied={() => setCopyHint("Lien JPEG copié.")}
+                onCopied={() => setCopyHint("Lien staff copié.")}
               />
             </div>
-          ) : null}
+          )}
         </section>
       )}
 

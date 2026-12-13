@@ -5,8 +5,9 @@ import { canDeleteEngagement, canEditEngagement } from "@/lib/engagements/engage
 import { requireUser, hasMinRole } from "@/lib/session";
 import { SignatureFontFaces } from "@/components/portal/SignatureFontFaces";
 import { loadSignatureFontCatalog, pickSignatureFonts } from "@/lib/contracts/signature-fonts";
+import { publicEngagementSharePageUrl } from "@/lib/contracts/engagements/engagement-render-storage";
 import { publicHostedEngagementJpegUrl } from "@/lib/engagements/engagement-hosted-jpeg";
-import { scorpDb, SiteRole } from "@khalandras/db-scorp";
+import { ClientEngagementStatus, scorpDb, SiteRole } from "@khalandras/db-scorp";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -81,6 +82,9 @@ export default async function EngagementEditorPage({ params }: { params: Promise
           initialStatus={row.status}
           initialHostedPublicUrl={
             row.hostedAssetId ? publicHostedEngagementJpegUrl(row.hostedAssetId) : null
+          }
+          initialSharePageUrl={
+            row.status === ClientEngagementStatus.FINAL ? publicEngagementSharePageUrl(row.id) : null
           }
           initialUpdatedAt={row.updatedAt.toISOString()}
           initialMatterId={row.matterId}

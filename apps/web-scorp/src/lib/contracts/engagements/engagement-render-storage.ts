@@ -1,3 +1,5 @@
+import { scorpPublicBaseUrl } from "@/lib/scorp-public-url";
+
 export function engagementRevisionPageRelativePath(
   engagementId: string,
   version: number,
@@ -19,4 +21,18 @@ export function portalEngagementRevisionJpegUrl(
   version: number,
 ): string {
   return `/api/portal/engagements/${encodeURIComponent(engagementId)}/revisions/${version}/jpeg`;
+}
+
+/** Dernière révision (staff, session requise). */
+export function portalEngagementMandatJpegUrl(engagementId: string): string {
+  return `/api/portal/engagements/${encodeURIComponent(engagementId)}/mandat.jpg`;
+}
+
+/** Dernière révision mandat validé (FINAL), sans auth. */
+export function publicEngagementMandatJpegUrl(engagementId: string, baseUrl?: string): string {
+  return `${scorpPublicBaseUrl(baseUrl)}/api/public/engagements/${encodeURIComponent(engagementId)}/mandat.jpg`;
+}
+
+export function publicEngagementSharePageUrl(engagementId: string, baseUrl?: string): string {
+  return `${scorpPublicBaseUrl(baseUrl)}/m/${encodeURIComponent(engagementId)}`;
 }

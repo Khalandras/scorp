@@ -5,7 +5,7 @@ import {
 import {
   engagementRevisionPageRelativePath,
   engagementRevisionStackedRelativePath,
-  portalEngagementRevisionJpegUrl,
+  portalEngagementMandatJpegUrl,
 } from "@/lib/contracts/engagements/engagement-render-storage";
 import { hashEngagementParams, hashPdfBuffer } from "@/lib/contracts/engagements/engagement-params-hash";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
@@ -221,7 +221,7 @@ export async function generateEngagementRevision(input: {
   return {
     kind: "jpeg",
     revision: { version: revision.version, pdfSha256: revision.pdfSha256 },
-    jpegUrl: portalEngagementRevisionJpegUrl(input.engagement.id, revision.version),
+    jpegUrl: portalEngagementMandatJpegUrl(input.engagement.id),
     stackedBuffer: stacked,
   };
 }

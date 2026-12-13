@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { brand } from "@/content/brand";
+import {
+  portalEngagementMandatJpegUrl,
+  publicEngagementSharePageUrl,
+} from "@/lib/contracts/engagements/engagement-render-storage";
 import { EngagementPublishError, generateEngagementRevision } from "@/lib/engagements/engagement-db";
+import { syncEngagementHostedJpegAsset } from "@/lib/engagements/engagement-hosted-jpeg";
 import { buildEngagementTransmissionRecap } from "@/lib/engagements/engagement-transmission-recap";
-import type { ClientEngagement } from "@khalandras/db-scorp";
-import { scorpDb } from "@khalandras/db-scorp";
+import { ClientEngagementStatus, type ClientEngagement, scorpDb } from "@khalandras/db-scorp";
 
 export async function postEngagementRevisionResponse(
   row: ClientEngagement,
@@ -32,12 +36,26 @@ export async function postEngagementRevisionResponse(
       });
     }
 
+    async function publicLinksForRow() {
+      const isFinal = row.status === ClientEngagementStatus.FINAL;
+      let hostedPublicUrl: string | null = null;
+      if (isFinal) {
+        const synced = await syncEngagementHostedJpegAsset(row.id, userId);
+        hostedPublicUrl = synced?.publicUrl ?? null;
+      }
+      return {
+        sharePageUrl: isFinal ? publicEngagementSharePageUrl(row.id) : null,
+        hostedPublicUrl,
+      };
+    }
+
     if (result.kind === "unchanged") {
       const last = await scorpDb.clientEngagementRevision.findFirst({
         where: { engagementId: row.id },
         orderBy: { version: "desc" },
       });
       const version = result.lastVersion;
+      const publicLinks = await publicLinksForRow();
       const transmissionRecap =
         last && version
           ? buildEngagementTransmissionRecap({
@@ -45,28 +63,33 @@ export async function postEngagementRevisionResponse(
               clientLabel: row.clientLabel,
               version,
               siteHost: brand.siteHost,
+              sharePageUrl: publicLinks.sharePageUrl,
             })
           : undefined;
       return NextResponse.json({
         unchanged: true,
         version,
-        jpegUrl: last
-          ? `/api/portal/engagements/${encodeURIComponent(row.id)}/revisions/${last.version}/jpeg`
-          : null,
+        jpegUrl: last ? portalEngagementMandatJpegUrl(row.id) : null,
+        sharePageUrl: publicLinks.sharePageUrl,
+        hostedPublicUrl: publicLinks.hostedPublicUrl,
         transmissionRecap,
       });
     }
 
+    const publicLinks = await publicLinksForRow();
     const transmissionRecap = buildEngagementTransmissionRecap({
       title: row.title,
       clientLabel: row.clientLabel,
       version: result.revision.version,
       siteHost: brand.siteHost,
+      sharePageUrl: publicLinks.sharePageUrl,
     });
 
     return NextResponse.json({
       version: result.revision.version,
       jpegUrl: result.jpegUrl,
+      sharePageUrl: publicLinks.sharePageUrl,
+      hostedPublicUrl: publicLinks.hostedPublicUrl,
       transmissionRecap,
     });
   } catch (e) {
