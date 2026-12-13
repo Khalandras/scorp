@@ -68,6 +68,11 @@ type Props = {
   initialStatus?: string;
   initialHostedPublicUrl?: string | null;
   signatureFonts?: { family: string }[];
+  cabinetOfficialSignature?: {
+    text: string;
+    font: string;
+    title: string;
+  } | null;
 };
 
 function FieldHint({ text }: { text?: string }) {
@@ -113,6 +118,7 @@ export function EngagementFormBuilder({
   initialStatus = "DRAFT",
   initialHostedPublicUrl = null,
   signatureFonts = [],
+  cabinetOfficialSignature = null,
 }: Props) {
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
   const [matterId, setMatterId] = useState<string | null>(initialMatterId ?? null);
@@ -452,13 +458,41 @@ export function EngagementFormBuilder({
               }}
             />
           </div>
-          <p className="text-xs text-[var(--scorp-muted)]">
-            Cabinet : réglage dans{" "}
-            <Link href="/portal/compte" className="text-[var(--scorp-gold)] underline">
-              Compte, Signature officielle
-            </Link>
-            .
-          </p>
+          {cabinetOfficialSignature?.text ? (
+            <div className="rounded border border-[var(--scorp-gold)]/25 bg-black/20 px-4 py-3">
+              <p className="text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">
+                Aperçu cabinet (compte)
+              </p>
+              <div
+                className="mt-2 min-h-[2.5rem] text-2xl text-white"
+                dangerouslySetInnerHTML={{
+                  __html: renderTypographicSignature(
+                    cabinetOfficialSignature.text,
+                    cssFontFamily(cabinetOfficialSignature.font),
+                    { contractId: engagementId, role: "employer" },
+                  ),
+                }}
+              />
+              {cabinetOfficialSignature.title ? (
+                <p className="mt-1 text-xs text-[var(--scorp-muted)]">{cabinetOfficialSignature.title}</p>
+              ) : null}
+              <p className="mt-2 text-xs text-[var(--scorp-muted)]">
+                Police : {cabinetOfficialSignature.font}. Modifier dans{" "}
+                <Link href="/portal/compte" className="text-[var(--scorp-gold)] underline">
+                  Compte, Signature officielle
+                </Link>
+                , puis rafraîchir cette page.
+              </p>
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--scorp-muted)]">
+              Cabinet : configurez la griffe dans{" "}
+              <Link href="/portal/compte" className="text-[var(--scorp-gold)] underline">
+                Compte, Signature officielle
+              </Link>
+              .
+            </p>
+          )}
         </div>
       );
     }

@@ -30,16 +30,16 @@ export async function resolveEngagementParamsForRender(
   const out: EngagementParams = { ...params };
 
   if (opts?.userId) {
-    const cabinetHtml = await resolveUserSignatureBlock(opts.userId);
+    const user = await scorpDb.user.findUnique({
+      where: { id: opts.userId },
+      include: { profile: true },
+    });
+    const cabinetFont = user?.profile?.signatureFont?.trim() || "Caveat";
+    out.cabinetSignatureFont = cabinetFont;
+
+    const cabinetHtml = await resolveUserSignatureBlock(opts.userId, { role: "employer" });
     if (cabinetHtml.trim()) {
       out.cabinetSignatureHtml = cabinetHtml;
-    } else {
-      const user = await scorpDb.user.findUnique({
-        where: { id: opts.userId },
-        include: { profile: true },
-      });
-      const font = user?.profile?.signatureFont?.trim();
-      if (font) out.cabinetSignatureFont = font;
     }
   }
 

@@ -99,7 +99,10 @@ export function signatureTiltDeg(contractId: string | undefined, role: "employer
   return -5 - n;
 }
 
-export async function resolveUserSignatureBlock(userId: string): Promise<string> {
+export async function resolveUserSignatureBlock(
+  userId: string,
+  opts?: { role?: "employer" | "employee" },
+): Promise<string> {
   const { scorpDb } = await import("@khalandras/db-scorp");
   const user = await scorpDb.user.findUnique({
     where: { id: userId },
@@ -109,7 +112,9 @@ export async function resolveUserSignatureBlock(userId: string): Promise<string>
   const text = user.profile.signatureText?.trim() || user.profile.displayName;
   const font = cssFontFamily(user.profile.signatureFont || "Caveat");
   const title = user.profile.signatureTitle?.trim();
-  const sig = renderTypographicSignature(text, font, { role: "employee" });
+  const sig = renderTypographicSignature(text, font, {
+    role: opts?.role ?? "employee",
+  });
   if (!sig) return "";
   return `${sig}${title ? `<div class="muted" style="font-size:10px;margin-top:4px">${escapeHtml(title)}</div>` : ""}`;
 }

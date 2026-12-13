@@ -43,7 +43,11 @@ export function renderEngagementSignaturesBlock(
       <div class="signature-label">${escapeHtml(brand.shortName)}</div>
       <div class="signature-role">${escapeHtml(String(params.cabinetRepresentativeTitle))}</div>
       ${cabinetSig}
-      <div class="signature-caption">${escapeHtml(String(params.cabinetRepresentativeName))}</div>
+      ${
+        cabinetOverride
+          ? ""
+          : `<div class="signature-caption">${escapeHtml(String(params.cabinetRepresentativeName))}</div>`
+      }
       <div class="signature-line"></div>
     </div>
   </div>

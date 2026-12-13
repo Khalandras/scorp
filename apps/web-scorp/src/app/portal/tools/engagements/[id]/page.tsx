@@ -12,6 +12,17 @@ import { notFound } from "next/navigation";
 
 export default async function EngagementEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { user } = await requireUser();
+  const cabinetOfficialSignature = user.profile
+    ? {
+        text:
+          user.profile.signatureText?.trim() ||
+          user.profile.displayName?.trim() ||
+          user.name?.trim() ||
+          "",
+        font: user.profile.signatureFont?.trim() || "Caveat",
+        title: user.profile.signatureTitle?.trim() || "",
+      }
+    : null;
   if (!hasMinRole(user.siteRole, SiteRole.ASSISTANT) && !user.khandralasModerator && !user.isCeo) {
     notFound();
   }
@@ -79,6 +90,7 @@ export default async function EngagementEditorPage({ params }: { params: Promise
           }
           initialParams={paramsResolved}
           signatureFonts={signatureFonts}
+          cabinetOfficialSignature={cabinetOfficialSignature}
           catalogPacks={catalog.packs}
           templateMeta={template}
           fieldDefs={catalog.fieldDefs}
