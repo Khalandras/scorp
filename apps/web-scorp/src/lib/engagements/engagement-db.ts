@@ -20,6 +20,10 @@ import {
   scorpDb,
 } from "@khalandras/db-scorp";
 import { assertEngagementPublishable, EngagementPublishError } from "@/lib/engagements/engagement-publish-validation";
+import {
+  engagementParamsForHash,
+  resolveEngagementParamsForRender,
+} from "@/lib/engagements/engagement-render-params";
 
 export { EngagementPublishError };
 
@@ -99,12 +103,13 @@ export async function updateEngagementDraft(
   return updated;
 }
 
-export function renderEngagementHtmlForParams(
+export async function renderEngagementHtmlForParams(
   templateId: string,
   paramsInput: Record<string, unknown>,
-): string {
-  const params = resolveEngagementParams(templateId, paramsInput) as EngagementParams;
-  return renderEngagementDocument(templateId, params);
+  opts?: { userId?: string; engagementId?: string },
+): Promise<string> {
+  const params = await resolveEngagementParamsForRender(templateId, paramsInput, opts);
+  return renderEngagementDocument(templateId, params, { engagementId: opts?.engagementId });
 }
 
 export async function generateEngagementRevision(input: {
@@ -126,17 +131,21 @@ export async function generateEngagementRevision(input: {
     input.engagement.templateId,
     input.engagement.paramsJson as Record<string, unknown>,
   ) as EngagementParams;
-  const { resolveUserSignatureBlock } = await import("@/lib/contracts/contract-signature-html");
-  const cabinetSignatureHtml = await resolveUserSignatureBlock(input.userId);
-  const params = { ...baseParams, cabinetSignatureHtml } as EngagementParams;
-  const paramsHash = hashEngagementParams(baseParams);
-  const html = renderEngagementDocument(input.engagement.templateId, params);
+  const params = await resolveEngagementParamsForRender(
+    input.engagement.templateId,
+    input.engagement.paramsJson as Record<string, unknown>,
+    { userId: input.userId, engagementId: input.engagement.id },
+  );
+  const paramsHash = hashEngagementParams(engagementParamsForHash(baseParams));
+  const html = renderEngagementDocument(input.engagement.templateId, params, {
+    engagementId: input.engagement.id,
+  });
 
   if (input.format === "html") {
     return { kind: "html", html };
   }
 
-  assertEngagementPublishable(params);
+  assertEngagementPublishable(baseParams);
 
   const last = await scorpDb.clientEngagementRevision.findFirst({
     where: { engagementId: input.engagement.id },

@@ -3,6 +3,8 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { catalogForApi, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
 import { canDeleteEngagement, canEditEngagement } from "@/lib/engagements/engagement-access";
 import { requireUser, hasMinRole } from "@/lib/session";
+import { SignatureFontFaces } from "@/components/portal/SignatureFontFaces";
+import { loadSignatureFontCatalog, pickSignatureFonts } from "@/lib/contracts/signature-fonts";
 import { publicHostedEngagementJpegUrl } from "@/lib/engagements/engagement-hosted-jpeg";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 import Link from "next/link";
@@ -39,7 +41,11 @@ export default async function EngagementEditorPage({ params }: { params: Promise
   const paramsResolved = resolveEngagementParams(
     row.templateId,
     row.paramsJson as Record<string, unknown>,
-  );
+  ) as Record<string, unknown>;
+  if (!paramsResolved.clientSignatureFont) {
+    paramsResolved.clientSignatureFont = pickSignatureFonts(row.id).employee;
+  }
+  const signatureFonts = loadSignatureFontCatalog();
 
   const showStaffOrgLink =
     hasMinRole(user.siteRole, SiteRole.ASSISTANT) || user.khandralasModerator || user.isCeo;
@@ -57,6 +63,7 @@ export default async function EngagementEditorPage({ params }: { params: Promise
       >
         {dossierMandatsHref ? "Retour au dossier · Mandats cabinet" : "Mandats clients"}
       </Link>
+      <SignatureFontFaces />
       <div className="mt-4">
         <EngagementFormBuilder
           engagementId={row.id}
@@ -70,7 +77,8 @@ export default async function EngagementEditorPage({ params }: { params: Promise
           initialMatterLabel={
             row.matter ? `${row.matter.number} · ${row.matter.title}` : null
           }
-          initialParams={paramsResolved as Record<string, unknown>}
+          initialParams={paramsResolved}
+          signatureFonts={signatureFonts}
           catalogPacks={catalog.packs}
           templateMeta={template}
           fieldDefs={catalog.fieldDefs}

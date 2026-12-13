@@ -108,6 +108,7 @@ export const engagementParamsInputSchema = z
     heuresInclusesMois: z.number().int().min(0).max(1000).optional(),
     billingCadence: billingCadenceSchema.optional(),
     paymentSchedule: z.array(paymentScheduleInstallmentSchema).max(24).optional(),
+    clientSignatureFont: z.string().max(80).optional(),
     inKindBenefits: z.array(inKindBenefitSchema).max(20).optional(),
     lineItems: z.array(engagementLineItemSchema).max(40).optional(),
     modules: z.record(z.string(), z.boolean()).optional(),
@@ -131,7 +132,19 @@ export type EngagementParams = Record<string, unknown> & {
   inKindBenefits: InKindBenefit[];
   /** HTML griffe cabinet (génération raster, non persisté). */
   cabinetSignatureHtml?: string;
+  clientSignatureFont?: string;
+  /** Police cabinet typographique (profil, non persisté). */
+  cabinetSignatureFont?: string;
 };
+
+export function engagementSignatureFontFamilies(params: EngagementParams): {
+  client: string;
+  cabinet: string;
+} {
+  const client = String(params.clientSignatureFont ?? "Caveat").trim() || "Caveat";
+  const cabinet = String(params.cabinetSignatureFont ?? client).trim() || client;
+  return { client, cabinet };
+}
 
 export function todayIsoParis(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
@@ -291,7 +304,7 @@ export function buildPaymentScheduleBlock(
       row.kind === "percent"
         ? `${row.value} % (${formatUsd(Math.round((grossTotal * row.value) / 100))})`
         : formatUsd(Math.round(row.value));
-    return `<tr><td>${escapeHtml(row.label)}</td><td>${escapeHtml(amountLabel)}</td><td>${escapeHtml(dueRuleLabel(row))}</td></tr>`;
+    return `<tr><td>${escapeHtmlText(row.label)}</td><td>${escapeHtmlText(amountLabel)}</td><td>${escapeHtmlText(dueRuleLabel(row))}</td></tr>`;
   });
   return `<table class="pay-schedule"><thead><tr><th>Tranche</th><th>Montant</th><th>Échéance</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
 }

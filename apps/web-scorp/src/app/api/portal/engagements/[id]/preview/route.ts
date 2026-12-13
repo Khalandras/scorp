@@ -28,7 +28,10 @@ export async function POST(request: Request, ctx: RouteCtx) {
     ...(row.paramsJson as Record<string, unknown>),
     ...(body.params ?? {}),
   };
-  const html = renderEngagementHtmlForParams(row.templateId, merged);
+  const html = await renderEngagementHtmlForParams(row.templateId, merged, {
+    userId: user.id,
+    engagementId: row.id,
+  });
 
   return new NextResponse(html, {
     status: 200,

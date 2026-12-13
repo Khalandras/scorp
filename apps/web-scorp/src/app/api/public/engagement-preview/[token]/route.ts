@@ -29,9 +29,10 @@ export async function GET(_request: Request, ctx: RouteCtx) {
     return new NextResponse(null, { status: 404 });
   }
 
-  const html = renderEngagementHtmlForParams(
+  const html = await renderEngagementHtmlForParams(
     invite.engagement.templateId,
     invite.engagement.paramsJson as Record<string, unknown>,
+    { engagementId: invite.engagementId },
   );
 
   return new NextResponse(html, {

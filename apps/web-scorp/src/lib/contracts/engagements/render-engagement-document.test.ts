@@ -79,4 +79,17 @@ describe("renderEngagementDocument", () => {
     assert.doesNotMatch(html, /<table class="pay-schedule"/);
     assert.match(html, /Retard de paiement/i);
   });
+
+  it("embarque la police de signature client choisie", () => {
+    const params = resolveEngagementParams("enterprise_mandate", {
+      clientLegalName: "Test SA",
+      clientRepresentativeName: "Jean Dupont",
+      clientSignatureFont: "Dancing Script",
+    });
+    const html = renderEngagementDocument("enterprise_mandate", params, {
+      engagementId: "eng_test_sig",
+    });
+    assert.match(html, /scorp-signature-fonts/);
+    assert.match(html, /Dancing Script/);
+  });
 });

@@ -58,6 +58,11 @@
       "hint": "Représentant de la fiche employeur par défaut."
     },
     "clientRepresentativeTitle": { "type": "text", "label": "Qualité signataire client" },
+    "clientSignatureFont": {
+      "type": "signature_font",
+      "label": "Police signature client",
+      "hint": "Griffe manuscrite du signataire client. La signature cabinet se règle dans Compte, Signature officielle."
+    },
     "cabinetLegalName": { "type": "text", "label": "Raison sociale cabinet" },
     "cabinetRepresentativeName": { "type": "text", "label": "Signataire cabinet" },
     "cabinetRepresentativeTitle": { "type": "text", "label": "Qualité signataire cabinet" },
@@ -436,6 +441,10 @@
             "missionObject",
             "matterRef"
           ]
+        },
+        {
+          "label": "Signatures",
+          "fields": ["clientSignatureFont"]
         },
         {
           "label": "Honoraires",

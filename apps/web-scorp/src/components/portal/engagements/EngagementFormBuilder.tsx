@@ -21,6 +21,7 @@ import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementA
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
 import { balancePaymentSchedulePercents } from "@/lib/engagements/engagement-publish-validation";
+import { cssFontFamily, renderTypographicSignature } from "@/lib/contracts/signature-script-html";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 import { RevisionCompareDrawer } from "@/components/portal/RevisionCompareDrawer";
 import { ClausePlaybookDrawer } from "@/components/portal/ClausePlaybookDrawer";
@@ -66,6 +67,7 @@ type Props = {
   deleteRedirectHref?: string;
   initialStatus?: string;
   initialHostedPublicUrl?: string | null;
+  signatureFonts?: { family: string }[];
 };
 
 function FieldHint({ text }: { text?: string }) {
@@ -110,6 +112,7 @@ export function EngagementFormBuilder({
   deleteRedirectHref,
   initialStatus = "DRAFT",
   initialHostedPublicUrl = null,
+  signatureFonts = [],
 }: Props) {
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
   const [matterId, setMatterId] = useState<string | null>(initialMatterId ?? null);
@@ -413,6 +416,50 @@ export function EngagementFormBuilder({
             onChange={(e) => setField(key, e.target.value)}
           />
         </label>
+      );
+    }
+    if (def.type === "signature_font" && signatureFonts.length > 0) {
+      const fontFamily = String(params[key] ?? "Caveat");
+      const sigFont = cssFontFamily(fontFamily);
+      const previewName = String(params.clientRepresentativeName ?? "").trim() || "Signataire";
+      return (
+        <div key={key} className="flex flex-col gap-2 text-sm sm:col-span-2">
+          <div>
+            <span className="text-xs text-[var(--scorp-muted)]">{label}</span>
+            <FieldHint text={def.hint} />
+          </div>
+          <select
+            className="rounded border border-[var(--scorp-border)] bg-transparent px-2 py-2 text-white"
+            disabled={isFinal}
+            value={fontFamily}
+            onChange={(e) => setField(key, e.target.value)}
+          >
+            {signatureFonts.map((f) => (
+              <option key={f.family} value={f.family}>
+                {f.family}
+              </option>
+            ))}
+          </select>
+          <div className="rounded border border-[var(--scorp-border)] bg-black/30 px-4 py-3">
+            <p className="text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">Aperçu client</p>
+            <div
+              className="mt-2 min-h-[2.5rem] text-2xl text-white"
+              dangerouslySetInnerHTML={{
+                __html: renderTypographicSignature(previewName, sigFont, {
+                  contractId: engagementId,
+                  role: "employee",
+                }),
+              }}
+            />
+          </div>
+          <p className="text-xs text-[var(--scorp-muted)]">
+            Cabinet : réglage dans{" "}
+            <Link href="/portal/compte" className="text-[var(--scorp-gold)] underline">
+              Compte, Signature officielle
+            </Link>
+            .
+          </p>
+        </div>
       );
     }
     if (def.type === "usd" || def.type === "number" || def.type === "percent") {

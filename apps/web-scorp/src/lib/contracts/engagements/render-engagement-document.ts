@@ -1,5 +1,6 @@
 import { loadContractTheme } from "@/lib/contracts/content-loader";
-import { escapeHtml } from "@/lib/contracts/contract-signature-html";
+import { escapeHtml, signatureFontMetaTags } from "@/lib/contracts/contract-signature-html";
+import { engagementSignatureFontFamilies } from "@/lib/contracts/engagements/engagement-params-base";
 import { interpolateEngagementTemplate } from "@/lib/contracts/engagements/engagement-interpolate";
 import { markdownSectionsToHtml } from "@/lib/contracts/engagements/engagement-markdown-html";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
@@ -9,7 +10,15 @@ import { engagementTemplateVars } from "@/lib/contracts/engagements/engagement-t
 import { buildThemeCss } from "@/lib/contracts/render-document";
 import { readContractAssetDataUrl } from "@/lib/contracts/content-loader";
 
-export function renderEngagementDocument(templateId: string, params: EngagementParams): string {
+export type EngagementDocumentRenderOptions = {
+  engagementId?: string;
+};
+
+export function renderEngagementDocument(
+  templateId: string,
+  params: EngagementParams,
+  opts?: EngagementDocumentRenderOptions,
+): string {
   const template = getTemplate(templateId);
   const md = readEngagementMarkdown(templateId);
   const { vars, modules } = engagementTemplateVars(params, template.documentTitle);
@@ -35,7 +44,16 @@ export function renderEngagementDocument(templateId: string, params: EngagementP
   </dl>
 </div>`;
 
-  const css = buildThemeCss(theme, true, false, { engagementBody: true });
+  const sigFonts = engagementSignatureFontFamilies(params);
+  const css = buildThemeCss(theme, true, false, {
+    engagementBody: true,
+    signatureFamilies: [sigFonts.client, sigFonts.cabinet],
+  });
+  const sigMeta = signatureFontMetaTags(
+    { employer: sigFonts.cabinet, employee: sigFonts.client },
+    false,
+    escapeHtml,
+  );
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -43,6 +61,7 @@ export function renderEngagementDocument(templateId: string, params: EngagementP
   <meta charset="utf-8" />
   <title>${escapeHtml(template.documentTitle)} · ${escapeHtml(String(params.clientLegalName))}</title>
   <meta name="robots" content="noindex"/>
+  ${sigMeta}
   <style>${css}</style>
 </head>
 <body>
@@ -51,7 +70,7 @@ ${hud}
 <h1 class="doc-title">${escapeHtml(template.documentTitle)}</h1>
 <p class="lead">Los Santos, ${escapeHtml(dateLabel)} · San Andreas</p>
 <main>${articles}</main>
-${renderEngagementSignaturesBlock(params)}
+${renderEngagementSignaturesBlock(params, { engagementId: opts?.engagementId })}
 </div>
 </body>
 </html>`;
