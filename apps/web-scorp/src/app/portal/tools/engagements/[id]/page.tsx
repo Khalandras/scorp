@@ -17,7 +17,6 @@ export default async function EngagementEditorPage({ params }: { params: Promise
         text:
           user.profile.signatureText?.trim() ||
           user.profile.displayName?.trim() ||
-          user.name?.trim() ||
           "",
         font: user.profile.signatureFont?.trim() || "Caveat",
         title: user.profile.signatureTitle?.trim() || "",
