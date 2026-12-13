@@ -64,7 +64,9 @@
     "amountMandatStrategique": { "type": "usd", "label": "Forfait mandat stratégique" },
     "amountMediaTraining": { "type": "usd", "label": "Module média" },
     "amountCelluleCrise": { "type": "usd", "label": "Cellule crise" },
-    "amountDepassementHoraire": { "type": "usd", "label": "Dépassement horaire" },
+    "amountDepassementHoraire": { "type": "usd", "label": "Dépassement horaire", "hint": "Laisser à 0 si seul le retard de paiement (% / jour) s'applique." },
+    "latePaymentPercentPerDay": { "type": "number", "label": "Majoration retard (% / jour)", "hint": "0 pour désactiver la clause au contrat." },
+    "latePaymentGraceDays": { "type": "number", "label": "Jours de grâce (retard)" },
     "heuresInclusesCellule": { "type": "number", "label": "Heures incluses cellule" },
     "echeancierAcomptePct": { "type": "percent", "label": "Acompte à la signature (%)" },
     "echeancierSoldeLabel": { "type": "text", "label": "Libellé solde" },
@@ -203,18 +205,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Conseil, orientation et suivi dossier sans comparution incluse.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Accès dossier", "amountUsd": 3500 }
@@ -230,18 +223,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Défense pénale avec coordination DOJ et comparution hebdomadaire incluse.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Défense", "amountUsd": 9000 }
@@ -257,18 +241,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Défense intégrale, stratégie complète et volume tribunal raisonnable.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Intégral", "amountUsd": 20000 }
@@ -285,18 +260,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Accès portail contrats, modèles CDI et conventions, hotline conseil plafonnée.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Portail cabinet", "amountUsd": 8000 }
@@ -318,18 +284,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Revue contrats et montages, veille affaires, interface DOJ selon besoin.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Accompagnement", "amountUsd": 25000 }
@@ -351,18 +308,9 @@
       "defaultParams": {
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "missionObject": "Représentation juridique prioritaire, associé référent et cellule crise selon mandat.",
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Partenariat stratégique", "amountUsd": 70000 }
@@ -506,6 +454,8 @@
           "fields": [
             "dureeSemaines",
             "amountDepassementHoraire",
+            "latePaymentPercentPerDay",
+            "latePaymentGraceDays",
             "confidentialiteSurvieAnnees"
           ]
         }
@@ -519,21 +469,14 @@
         "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
         "matterRef": "",
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "inKindBenefits": [],
         "dureeSemaines": 4,
-        "amountDepassementHoraire": 1500,
+        "amountDepassementHoraire": 0,
+        "latePaymentPercentPerDay": 2,
+        "latePaymentGraceDays": 7,
         "confidentialiteSurvieAnnees": 10,
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Portail cabinet", "amountUsd": 8000 }
@@ -736,18 +679,9 @@
         "palierId": 2,
         "dureeSemaines": 4,
         "billingCadence": "WEEKLY",
-        "paymentSchedule": [
-          {
-            "id": "w1",
-            "label": "Facturation hebdomadaire",
-            "kind": "percent",
-            "value": 100,
-            "dueRule": "weekly",
-            "dueWeekday": 1
-          }
-        ],
+        "paymentSchedule": [],
         "echeancierAcomptePct": 0,
-        "echeancierSoldeLabel": "chaque semaine selon échéancier",
+        "echeancierSoldeLabel": "chaque lundi, montant du forfait hebdomadaire",
         "confidentialiteSurvieAnnees": 10,
         "lineItems": [
           { "id": "forfait_hebdo", "label": "Forfait hebdomadaire · Défense", "amountUsd": 9000 }

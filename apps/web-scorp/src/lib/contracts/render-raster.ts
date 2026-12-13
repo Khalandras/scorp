@@ -7,6 +7,9 @@ import type { Page } from "playwright";
 
 const execFileAsync = promisify(execFile);
 
+/** Résolution pdftoppm (dpi). Alignée sur FICHE_JPEG_GAME_WIDTH_PX (~A4). */
+export const CONTRACT_RASTER_DPI = 240;
+
 export type ContractRasterResult = {
   pages: Buffer[];
   pageCount: number;
@@ -18,11 +21,8 @@ export type ContractRasterFn = (html: string) => Promise<ContractRasterResult | 
 async function rasterHtmlOnPage(page: Page, html: string): Promise<ContractRasterResult | null> {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "scorp-contract-"));
   try {
-    const rasterProfileEarly =
-      html.match(/name="scorp-raster-profile"\s+content="([^"]+)"/)?.[1] ?? "full";
-    if (rasterProfileEarly === "discord-act") {
-      await page.setViewportSize({ width: 900, height: 1400 });
-    }
+    await page.setViewportSize({ width: 794, height: 1123 });
+    await page.emulateMedia({ media: "print" });
     await page.setContent(html, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(async () => {
@@ -55,28 +55,27 @@ async function rasterHtmlOnPage(page: Page, html: string): Promise<ContractRaste
     const margin =
       rasterProfile === "fiche"
         ? { top: "0", right: "0", bottom: "8mm", left: "0" }
-        : rasterProfile === "discord-act"
-          ? { top: "6mm", right: "6mm", bottom: "6mm", left: "6mm" }
-          : { top: "12mm", right: "12mm", bottom: "14mm", left: "12mm" };
-    const pdf =
-      rasterProfile === "discord-act"
-        ? await page.pdf({
-            width: "900px",
-            printBackground: true,
-            margin,
-          })
-        : await page.pdf({
-            format: "A4",
-            printBackground: true,
-            margin,
-          });
+        : { top: "12mm", right: "12mm", bottom: "14mm", left: "12mm" };
+    const pdf = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      margin,
+    });
 
     const pdfPath = path.join(tmpDir, "contract.pdf");
     await fs.writeFile(pdfPath, pdf);
 
     try {
       const outPrefix = path.join(tmpDir, "page");
-      await execFileAsync("pdftoppm", ["-jpeg", "-jpegopt", "quality=92", "-r", "200", pdfPath, outPrefix]);
+      await execFileAsync("pdftoppm", [
+        "-jpeg",
+        "-jpegopt",
+        "quality=94",
+        "-r",
+        String(CONTRACT_RASTER_DPI),
+        pdfPath,
+        outPrefix,
+      ]);
       const names = (await fs.readdir(tmpDir))
         .filter((n) => /^page-\d+\.jpg$/i.test(n))
         .sort((a, b) => {
@@ -91,7 +90,7 @@ async function rasterHtmlOnPage(page: Page, html: string): Promise<ContractRaste
       }
       return { pages, pageCount: pages.length };
     } catch {
-      const shot = await page.screenshot({ type: "jpeg", quality: 92, fullPage: true });
+      const shot = await page.screenshot({ type: "jpeg", quality: 94, fullPage: true });
       return { pages: [Buffer.from(shot)], pageCount: 1, skippedMultiPage: true };
     }
   } finally {

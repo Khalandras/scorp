@@ -12,7 +12,9 @@ export function markdownSectionsToHtml(md: string): string {
       .map((p) => p.trim())
       .filter(Boolean)
       .map((p) => {
-        const withBold = p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        const trimmed = p.trim();
+        if (trimmed.startsWith("<table")) return trimmed;
+        const withBold = trimmed.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
         const withList = withBold.replace(/\n- /g, "<br/>• ");
         return `<p>${withList.replace(/\n/g, " ")}</p>`;
       });

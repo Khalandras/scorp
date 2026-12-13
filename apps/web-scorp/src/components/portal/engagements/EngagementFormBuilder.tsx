@@ -64,11 +64,30 @@ type Props = {
   canDelete?: boolean;
   deleteConfirmLabel?: string;
   deleteRedirectHref?: string;
+  initialStatus?: string;
+  initialHostedPublicUrl?: string | null;
 };
 
 function FieldHint({ text }: { text?: string }) {
   if (!text) return null;
   return <p className="text-xs leading-relaxed text-[var(--scorp-muted)]">{text}</p>;
+}
+
+function JpegLinkRow({ href, raw, onCopied }: { href: string; raw: string; onCopied: () => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <button
+        type="button"
+        className="rounded border border-[var(--scorp-gold)]/40 px-2 py-1 text-white hover:bg-white/5"
+        onClick={() => void navigator.clipboard.writeText(raw).then(onCopied)}
+      >
+        Copier le lien
+      </button>
+      <a className="scorp-link self-center" href={href} target="_blank" rel="noreferrer">
+        Ouvrir JPEG
+      </a>
+    </div>
+  );
 }
 
 export function EngagementFormBuilder({
@@ -89,13 +108,19 @@ export function EngagementFormBuilder({
   canDelete,
   deleteConfirmLabel,
   deleteRedirectHref,
+  initialStatus = "DRAFT",
+  initialHostedPublicUrl = null,
 }: Props) {
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
   const [matterId, setMatterId] = useState<string | null>(initialMatterId ?? null);
   const [matterLabel, setMatterLabel] = useState<string | null>(initialMatterLabel);
   const [updatedAt, setUpdatedAt] = useState(initialUpdatedAt ?? "");
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "stale">("idle");
-  const [busy, setBusy] = useState<"save" | "jpeg" | null>(null);
+  const [status, setStatus] = useState(initialStatus);
+  const [hostedPublicUrl, setHostedPublicUrl] = useState<string | null>(initialHostedPublicUrl);
+  const [patronPreviewUrl, setPatronPreviewUrl] = useState<string | null>(null);
+  const [copyHint, setCopyHint] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"save" | "jpeg" | "finalize" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [previewHtml, setPreviewHtml] = useState<string>("");
   const [lastJpegUrl, setLastJpegUrl] = useState<string | null>(null);
@@ -134,6 +159,8 @@ export function EngagementFormBuilder({
   const computedGross = useMemo(() => grossPackageTotalFromParams(paramsForTotals), [paramsForTotals]);
   const computedNet = useMemo(() => netFinancialTotalFromParams(paramsForTotals), [paramsForTotals]);
   const computedTotal = computedGross;
+
+  const isFinal = status === "FINAL";
 
   const paymentPercentWarn = useMemo(() => {
     const sum = paymentSchedulePercentSum(paramsForTotals);
@@ -245,6 +272,62 @@ export function EngagementFormBuilder({
     setParams(data.engagement.params);
     if (data.engagement.updatedAt) setUpdatedAt(data.engagement.updatedAt);
     setPackConfirm(null);
+  }
+
+  async function finalizeMandat() {
+    if (isOrphan || isFinal) return;
+    if (revisions.length < 1) {
+      setError("Générez au moins une révision JPEG avant de valider le mandat.");
+      return;
+    }
+    if (paymentPercentWarn) {
+      setError("Corrigez l'échéancier à 100 % avant la validation.");
+      return;
+    }
+    if (!window.confirm("Valider le mandat en statut FINAL ? Les paramètres seront figés.")) return;
+    setBusy("finalize");
+    setError(null);
+    try {
+      const ok = await persistDraft({ silent: true });
+      if (!ok) return;
+      const res = await fetch(`/api/portal/engagements/${engagementId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "FINAL", clientUpdatedAt: updatedAtRef.current || undefined }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        message?: string;
+        engagement?: { status: string; updatedAt: string; hostedPublicUrl?: string | null };
+      };
+      if (!res.ok) {
+        setError(data.message ?? data.error ?? "Validation impossible.");
+        return;
+      }
+      if (data.engagement) {
+        setStatus(data.engagement.status);
+        if (data.engagement.updatedAt) setUpdatedAt(data.engagement.updatedAt);
+        if (data.engagement.hostedPublicUrl) setHostedPublicUrl(data.engagement.hostedPublicUrl);
+      }
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function createPatronPreviewLink() {
+    if (isOrphan || isFinal) return;
+    setError(null);
+    const res = await fetch(`/api/portal/engagements/${engagementId}/preview-invite`, {
+      method: "POST",
+    });
+    const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+    if (!res.ok || !data.url) {
+      setError(data.error === "organization_required" ? "Rattachez une entreprise." : "Lien patron impossible.");
+      return;
+    }
+    setPatronPreviewUrl(data.url);
+    await navigator.clipboard.writeText(data.url);
+    setCopyHint("Lien patron copié.");
   }
 
   async function generateJpeg(download: boolean) {
@@ -659,7 +742,7 @@ export function EngagementFormBuilder({
               setField("paymentSchedule", [
                 ...schedule,
                 {
-                  id: `pay_${schedule.length + 1}`,
+                  id: crypto.randomUUID(),
                   label: "",
                   kind: "percent",
                   value: 0,
@@ -710,7 +793,7 @@ export function EngagementFormBuilder({
             </button>
           </div>
           {benefits.map((row, i) => (
-            <div key={row.id || i} className="grid gap-2 rounded border border-[var(--scorp-border)] p-3">
+            <div key={row.id} className="grid gap-2 rounded border border-[var(--scorp-border)] p-3">
               <select
                 value={row.category}
                 onChange={(e) => {
@@ -766,6 +849,9 @@ export function EngagementFormBuilder({
                   setField("inKindBenefits", next);
                 }}
               />
+              <p className="text-[11px] text-[var(--scorp-muted)]">
+                Montant dû en substitution si la prestation en nature n&apos;est pas exécutée. Laisser 0 pour omettre au contrat.
+              </p>
               <input
                 value={row.beneficiariesScope}
                 placeholder="Bénéficiaires accrédités"
@@ -803,12 +889,12 @@ export function EngagementFormBuilder({
               setField("inKindBenefits", [
                 ...benefits,
                 {
-                  id: `inkind_${benefits.length + 1}`,
+                  id: crypto.randomUUID(),
                   category: "custom_barter",
                   title: "",
                   quotaLabel: "",
                   estimatedValueUsd: 0,
-                  deductFromTotal: true,
+                  deductFromTotal: false,
                   fallbackPenaltyUsd: 0,
                   beneficiariesScope: "Équipe mandat S·CORP désignée",
                 },
@@ -1006,11 +1092,17 @@ export function EngagementFormBuilder({
         </section>
       ))}
 
+      {isFinal ? (
+        <p className="rounded border border-emerald-400/35 bg-emerald-950/20 px-3 py-2 text-sm text-emerald-50">
+          Mandat validé (FINAL). Les paramètres ne sont plus modifiables.
+        </p>
+      ) : null}
+
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           className="rounded border border-[var(--scorp-border)] px-4 py-2 text-sm text-white"
-          disabled={busy !== null}
+          disabled={busy !== null || isFinal}
           onClick={() => void save()}
         >
           {busy === "save" ? "…" : "Sauvegarder le brouillon"}
@@ -1018,7 +1110,7 @@ export function EngagementFormBuilder({
         <button
           type="button"
           className="scorp-btn-primary px-4 py-2 text-sm"
-          disabled={busy !== null || isOrphan || Boolean(paymentPercentWarn)}
+          disabled={busy !== null || isOrphan || isFinal || Boolean(paymentPercentWarn)}
           onClick={() => void generateJpeg(false)}
         >
           {busy === "jpeg" ? "JPEG…" : "Générer la révision officielle (JPEG)"}
@@ -1026,22 +1118,70 @@ export function EngagementFormBuilder({
         <button
           type="button"
           className="rounded border border-[var(--scorp-border)] px-4 py-2 text-sm text-white"
-          disabled={busy !== null || isOrphan}
+          disabled={busy !== null || isOrphan || isFinal}
           onClick={() => void generateJpeg(true)}
         >
           Télécharger en JPEG
         </button>
-        {lastJpegUrl ? (
-          <a
-            className="self-center text-xs text-[var(--scorp-gold)] underline"
-            href={lastJpegUrl}
-            target="_blank"
-            rel="noreferrer"
+        <button
+          type="button"
+          className="rounded border border-white/20 px-4 py-2 text-sm text-white"
+          disabled={busy !== null || isOrphan || isFinal}
+          onClick={() => void createPatronPreviewLink()}
+        >
+          Lien lecture patron
+        </button>
+        {!isFinal ? (
+          <button
+            type="button"
+            className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm font-medium text-black"
+            disabled={busy !== null || isOrphan || revisions.length < 1}
+            onClick={() => void finalizeMandat()}
           >
-            Dernière révision
-          </a>
+            {busy === "finalize" ? "Validation…" : "Valider le mandat"}
+          </button>
         ) : null}
       </div>
+
+      {copyHint ? <p className="text-xs text-[var(--scorp-muted)]">{copyHint}</p> : null}
+      {patronPreviewUrl ? (
+        <p className="text-xs text-[var(--scorp-muted)] break-all">
+          Lien patron :{" "}
+          <a className="text-[var(--scorp-gold)] underline" href={patronPreviewUrl} target="_blank" rel="noreferrer">
+            {patronPreviewUrl}
+          </a>
+        </p>
+      ) : null}
+
+      {(lastJpegUrl || hostedPublicUrl) && (
+        <section className="space-y-2 rounded border border-[var(--scorp-gold)]/35 p-3">
+          <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">Livrable JPEG</h3>
+          {hostedPublicUrl ? (
+            <div className="space-y-2 text-xs">
+              <p className="text-white">Lien public (réseaux / IG) après validation :</p>
+              <JpegLinkRow
+                href={hostedPublicUrl}
+                raw={hostedPublicUrl}
+                onCopied={() => setCopyHint("Lien public copié.")}
+              />
+            </div>
+          ) : null}
+          {lastJpegUrl ? (
+            <div className="space-y-2 text-xs">
+              <p className="text-[var(--scorp-muted)]">Révision portail (staff) :</p>
+              <JpegLinkRow
+                href={lastJpegUrl}
+                raw={
+                  typeof window !== "undefined" && lastJpegUrl.startsWith("/")
+                    ? `${window.location.origin}${lastJpegUrl}`
+                    : lastJpegUrl
+                }
+                onCopied={() => setCopyHint("Lien JPEG copié.")}
+              />
+            </div>
+          ) : null}
+        </section>
+      )}
 
       {transmissionRecap ? (
         <section className="space-y-2">
@@ -1110,7 +1250,11 @@ export function EngagementFormBuilder({
 
   return (
     <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
-      <PortalExportOverlay open={busy === "jpeg"} label="Génération JPEG du mandat" />
+      <PortalExportOverlay
+        open={busy === "jpeg" || busy === "finalize"}
+        label={busy === "finalize" ? "Validation du mandat" : "Génération JPEG du mandat"}
+        fullViewport
+      />
       {formColumn}
       <aside className="mt-6 lg:mt-0">
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">

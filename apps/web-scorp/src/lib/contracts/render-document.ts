@@ -156,7 +156,12 @@ export function buildThemeCss(
   theme: ReturnType<typeof loadContractTheme>,
   showHud: boolean,
   showFicheHero: boolean,
-  themeOpts?: { signatureFamilies?: string[]; sheetLayout?: boolean; employeeFiche?: boolean },
+  themeOpts?: {
+    signatureFamilies?: string[];
+    sheetLayout?: boolean;
+    employeeFiche?: boolean;
+    engagementBody?: boolean;
+  },
 ): string {
   const c = theme.colors;
   const f = theme.fonts;
@@ -172,13 +177,15 @@ export function buildThemeCss(
   const sheetLayout = themeOpts?.sheetLayout === true;
   const employeeFiche = themeOpts?.employeeFiche === true;
   const pageMargin = employeeFiche ? "0 0 8mm 0" : "12mm";
+  const engagementBody = themeOpts?.engagementBody === true;
+  const bodyFont = engagementBody ? serif : f.sans;
   return `
   ${buildFontFaceCss({ signatureFamilies: themeOpts?.signatureFamilies })}
   @page { margin: ${pageMargin}; size: A4; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: ${f.sans};
+    font-family: ${bodyFont};
     font-size: 10.5pt;
     font-variant-numeric: lining-nums tabular-nums;
     color: ${c.ink};
@@ -288,6 +295,29 @@ export function buildThemeCss(
     padding-bottom: 4px;
   }
   p { margin: 0 0 8px; text-align: justify; }
+  .article { margin-bottom: 14px; break-inside: avoid-page; }
+  table.pay-schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px;
+    font-size: 9.5pt;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  table.pay-schedule th,
+  table.pay-schedule td {
+    border: 1px solid color-mix(in srgb, ${c.ink} 18%, transparent);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.pay-schedule th {
+    font-family: ${f.mono};
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: ${c.inkMuted};
+    background: color-mix(in srgb, ${c.gold} 8%, ${c.paper});
+  }
   strong { font-weight: 600; }
   footer, .footer-with-seal {
     margin-top: 22px;

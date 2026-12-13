@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  buildInKindBenefitsBlock,
   mergeEngagementParams,
   netFinancialTotalFromParams,
   paymentSchedulePercentSum,
@@ -41,5 +42,28 @@ describe("inKind et paymentSchedule", () => {
       {},
     ) as EngagementParams;
     assert.equal(paymentSchedulePercentSum(params), 100);
+  });
+
+  it("n'affiche pas valorisation ni pénalité à 0 dans le bloc nature", () => {
+    const params = mergeEngagementParams(
+      {
+        inKindBenefits: [
+          {
+            id: "1",
+            category: "custom_barter",
+            title: "Repas équipe",
+            quotaLabel: "1 / semaine",
+            estimatedValueUsd: 0,
+            deductFromTotal: false,
+            fallbackPenaltyUsd: 0,
+            beneficiariesScope: "Cabinet",
+          },
+        ],
+      },
+      {},
+    ) as EngagementParams;
+    const block = buildInKindBenefitsBlock(params);
+    assert.doesNotMatch(block, /\$0/);
+    assert.match(block, /Repas équipe/);
   });
 });

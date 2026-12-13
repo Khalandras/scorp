@@ -35,7 +35,7 @@ export function renderEngagementDocument(templateId: string, params: EngagementP
   </dl>
 </div>`;
 
-  const css = buildThemeCss(theme, true, false);
+  const css = buildThemeCss(theme, true, false, { engagementBody: true });
 
   return `<!DOCTYPE html>
 <html lang="fr">

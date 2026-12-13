@@ -93,6 +93,8 @@ export async function updateEngagementDraft(
   if (patch.status === ClientEngagementStatus.FINAL) {
     const { syncEngagementInstallmentsFromParams } = await import("@/lib/engagements/installment-sync");
     await syncEngagementInstallmentsFromParams(updated.id);
+    const { syncEngagementHostedJpegAsset } = await import("@/lib/engagements/engagement-hosted-jpeg");
+    await syncEngagementHostedJpegAsset(updated.id, patch.updatedByUserId);
   }
   return updated;
 }
@@ -140,11 +142,14 @@ export async function generateEngagementRevision(input: {
     where: { engagementId: input.engagement.id },
     orderBy: { version: "desc" },
   });
+  const rewriteSameVersion =
+    Boolean(input.force) && last !== null && last.paramsHash === paramsHash;
+
   if (!input.force && last && last.paramsHash === paramsHash) {
     return { kind: "unchanged", lastVersion: last.version };
   }
 
-  const version = (last?.version ?? 0) + 1;
+  const version = rewriteSameVersion ? last!.version : (last?.version ?? 0) + 1;
   let stacked: Buffer = Buffer.alloc(0);
   let pdfStorageKey = "";
 
@@ -175,17 +180,34 @@ export async function generateEngagementRevision(input: {
 
   const pdfSha256 = hashPdfBuffer(stacked);
 
-  const revision = await scorpDb.clientEngagementRevision.create({
-    data: {
-      engagementId: input.engagement.id,
-      version,
-      paramsSnapshotJson: baseParams as object,
-      paramsHash,
-      pdfStorageKey,
-      pdfSha256,
-      generatedByUserId: input.userId,
-    },
-  });
+  const revision = rewriteSameVersion
+    ? await scorpDb.clientEngagementRevision.update({
+        where: {
+          engagementId_version: {
+            engagementId: input.engagement.id,
+            version,
+          },
+        },
+        data: {
+          paramsSnapshotJson: baseParams as object,
+          paramsHash,
+          pdfStorageKey,
+          pdfSha256,
+          generatedByUserId: input.userId,
+          generatedAt: new Date(),
+        },
+      })
+    : await scorpDb.clientEngagementRevision.create({
+        data: {
+          engagementId: input.engagement.id,
+          version,
+          paramsSnapshotJson: baseParams as object,
+          paramsHash,
+          pdfStorageKey,
+          pdfSha256,
+          generatedByUserId: input.userId,
+        },
+      });
 
   return {
     kind: "jpeg",

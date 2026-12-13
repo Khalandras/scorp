@@ -114,6 +114,10 @@ Acompte à la signature : **{{echeancierAcomptePct}} %** du total. Solde : **{{e
 Tout dépassement horaire convenu est facturé **{{amountDepassementHoraire}}** USD par heure sur justification.
 {{/module_depassement}}
 
+{{#module_latePayment}}
+Retard de paiement : après **{{latePaymentGraceDays}}** jours de grâce, majoration de **{{latePaymentPercentPerDay}} %** du montant dû par jour de retard.
+{{/module_latePayment}}
+
 {{#module_retainer}}
 Retainer mensuel : **{{retainerMensuelUsd}}** pour **{{heuresInclusesMois}}** heures incluses par mois.
 {{/module_retainer}}
@@ -125,7 +129,7 @@ En contrepartie partielle ou complémentaire des honoraires, le Client met à di
 
 {{inKindCompensationBlock}}
 
-Toute indisponibilité injustifiée ou refus d'exécution d'une prestation en nature ouvre droit au Cabinet à une **créance de substitution** au montant de la pénalité de conversion indiquée pour chaque poste, sans préjudice du solde d'honoraires restant dû.
+Toute indisponibilité injustifiée ou refus d'exécution d'une prestation en nature ouvre droit au Cabinet à une **créance de substitution** au montant de la pénalité de substitution indiquée pour chaque poste, sans préjudice du solde d'honoraires restant dû.
 {{/module_inKind}}
 {{^module_inKind}}
 Aucune compensation en nature n'est convenue aux présentes.

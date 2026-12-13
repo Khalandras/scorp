@@ -3,6 +3,7 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { catalogForApi, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
 import { canDeleteEngagement, canEditEngagement } from "@/lib/engagements/engagement-access";
 import { requireUser, hasMinRole } from "@/lib/session";
+import { publicHostedEngagementJpegUrl } from "@/lib/engagements/engagement-hosted-jpeg";
 import { scorpDb, SiteRole } from "@khalandras/db-scorp";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +61,10 @@ export default async function EngagementEditorPage({ params }: { params: Promise
         <EngagementFormBuilder
           engagementId={row.id}
           templateId={row.templateId}
+          initialStatus={row.status}
+          initialHostedPublicUrl={
+            row.hostedAssetId ? publicHostedEngagementJpegUrl(row.hostedAssetId) : null
+          }
           initialUpdatedAt={row.updatedAt.toISOString()}
           initialMatterId={row.matterId}
           initialMatterLabel={

@@ -10,6 +10,8 @@ import {
   loadEngagementMatterForUser,
   mergeParamsWithMatter,
 } from "@/lib/engagements/engagement-matter-access";
+import { assertEngagementPublishable, EngagementPublishError } from "@/lib/engagements/engagement-publish-validation";
+import { publicHostedEngagementJpegUrl } from "@/lib/engagements/engagement-hosted-jpeg";
 import { ClientEngagementStatus, scorpDb } from "@khalandras/db-scorp";
 
 type RouteCtx = { params: Promise<{ id: string }> };
@@ -31,7 +33,8 @@ export async function GET(_request: Request, ctx: RouteCtx) {
   }
 
   const params = resolveEngagementParams(row.templateId, row.paramsJson as Record<string, unknown>);
-  return NextResponse.json({ engagement: { ...row, params } });
+  const hostedPublicUrl = row.hostedAssetId ? publicHostedEngagementJpegUrl(row.hostedAssetId) : null;
+  return NextResponse.json({ engagement: { ...row, params, hostedPublicUrl } });
 }
 
 export async function PATCH(request: Request, ctx: RouteCtx) {
@@ -119,6 +122,27 @@ export async function PATCH(request: Request, ctx: RouteCtx) {
     matterIdPatch = matterLoad.matter.id;
   }
 
+  if (body.status === ClientEngagementStatus.FINAL) {
+    const revisionCount = await scorpDb.clientEngagementRevision.count({
+      where: { engagementId: id },
+    });
+    if (revisionCount < 1) {
+      return NextResponse.json({ error: "revision_required" }, { status: 400 });
+    }
+    const publishParams = resolveEngagementParams(
+      row.templateId,
+      (paramsJson ?? row.paramsJson) as Record<string, unknown>,
+    );
+    try {
+      assertEngagementPublishable(publishParams);
+    } catch (e) {
+      if (e instanceof EngagementPublishError) {
+        return NextResponse.json({ error: e.code, message: e.message }, { status: 400 });
+      }
+      throw e;
+    }
+  }
+
   const updated = await updateEngagementDraft(row, {
     ...(paramsJson ? { paramsJson } : {}),
     ...(body.status !== undefined ? { status: body.status } : {}),
@@ -128,7 +152,10 @@ export async function PATCH(request: Request, ctx: RouteCtx) {
   });
 
   const params = resolveEngagementParams(updated.templateId, updated.paramsJson as Record<string, unknown>);
-  return NextResponse.json({ engagement: { ...updated, params } });
+  const hostedPublicUrl = updated.hostedAssetId
+    ? publicHostedEngagementJpegUrl(updated.hostedAssetId)
+  : null;
+  return NextResponse.json({ engagement: { ...updated, params, hostedPublicUrl } });
 }
 
 export async function DELETE(request: Request, ctx: RouteCtx) {

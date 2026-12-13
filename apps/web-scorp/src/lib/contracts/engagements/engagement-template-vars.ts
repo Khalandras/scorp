@@ -5,6 +5,7 @@ import {
   buildInKindBenefitsBlock,
   buildLineItemsBlock,
   buildPaymentScheduleBlock,
+  isRedundantWeeklyPaymentSchedule,
   grossPackageTotalFromParams,
   inKindDeductedTotal,
   netFinancialTotalFromParams,
@@ -37,9 +38,12 @@ export function engagementTemplateVars(
   modules.echeancier =
     !hasPaymentSchedule &&
     (typeof params.echeancierAcomptePct === "number" || Boolean(params.echeancierSoldeLabel));
-  modules.paymentSchedule = hasPaymentSchedule;
+  modules.paymentSchedule =
+    hasPaymentSchedule &&
+    !isRedundantWeeklyPaymentSchedule(params.paymentSchedule, billingCadence);
   modules.billingCadence = Boolean(billingCadence && billingCadence !== "ONE_TIME") || hasPaymentSchedule;
   modules.depassement = Number(params.amountDepassementHoraire ?? 0) > 0;
+  modules.latePayment = Number(params.latePaymentPercentPerDay ?? 0) > 0;
   modules.retainer = Number(params.retainerMensuelUsd ?? 0) > 0;
   modules.remiseBlock = remise > 0;
   modules.packageTotalBreakdown = Boolean(packageTotalBreakdown);
@@ -77,6 +81,8 @@ export function engagementTemplateVars(
     matterRef: String(params.matterRef ?? ""),
     retainerMensuelUsd: formatUsd(Number(params.retainerMensuelUsd ?? 0)),
     heuresInclusesMois: String(params.heuresInclusesMois ?? 0),
+    latePaymentPercentPerDay: String(params.latePaymentPercentPerDay ?? 0),
+    latePaymentGraceDays: String(params.latePaymentGraceDays ?? 0),
   };
 
   return { vars, modules };

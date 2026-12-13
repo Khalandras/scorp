@@ -3,6 +3,21 @@ import { canEditEngagement } from "@/lib/engagements/engagement-access";
 import type { MatterAccessUser } from "@/lib/matter-access";
 import { scorpDb } from "@khalandras/db-scorp";
 
+function engagementStatusLabel(status: string): string {
+  switch (status) {
+    case "DRAFT":
+      return "Brouillon";
+    case "NEGOTIATING":
+      return "Négociation";
+    case "FINAL":
+      return "Validé";
+    case "VOID":
+      return "Annulé";
+    default:
+      return status;
+  }
+}
+
 export async function OrgEngagementsSection({
   organizationId,
   user,
@@ -56,7 +71,7 @@ export async function OrgEngagementsSection({
               >
                 <span>{e.title}</span>
                 <span className="text-xs text-[var(--scorp-muted)]">
-                  {e.status} · {new Date(e.updatedAt).toLocaleDateString("fr-FR")}
+                  {engagementStatusLabel(e.status)} · {new Date(e.updatedAt).toLocaleDateString("fr-FR")}
                 </span>
               </Link>
             </li>

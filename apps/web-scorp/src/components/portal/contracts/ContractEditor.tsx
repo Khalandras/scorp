@@ -11,13 +11,11 @@ import {
   type RegenDeliverablesApiBody,
 } from "@/lib/contracts/regen-deliverables-ui";
 import type { CompensationModel } from "@/lib/contracts/compensation-policies";
-import { gradeRequiresManagerFinalization } from "@/lib/contracts/cabinet-executive-grade";
-import { facadePortalContracts } from "@/content/facade";
 import { ContractClauseOptions } from "@/components/portal/contracts/ContractClauseOptions";
 import { ParticipationClauseParams } from "@/components/portal/contracts/ParticipationClauseParams";
 import { ContractEmployeeInvite } from "@/components/portal/contracts/ContractEmployeeInvite";
 import { ContractDeletePanel } from "@/components/portal/contracts/ContractDeletePanel";
-import { ContractEmployerBanner } from "@/components/portal/contracts/ContractEmployerBanner";
+import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 
 type GradeOption = {
   gradeId: string;
@@ -67,13 +65,6 @@ type Props = {
   employeeInviteUrl: string | null;
   employeeInviteExpiresAt: string | null;
   employeeInviteSubmittedAt: string | null;
-  employerOrg?: {
-    id: string;
-    displayName: string;
-    legalName: string;
-    legalForm: string;
-    representativeName: string;
-  } | null;
 };
 
 function validationErrorLabel(err: { field: string; message: string }): string {
@@ -165,7 +156,6 @@ export function ContractEditor({
   employeeInviteUrl,
   employeeInviteExpiresAt,
   employeeInviteSubmittedAt,
-  employerOrg,
 }: Props) {
   const router = useRouter();
   const [status, setStatus] = useState<"DRAFT" | "FINAL">(initialStatus);
@@ -215,7 +205,7 @@ export function ContractEditor({
     [publicFullUrl, deliverablesCacheVersion],
   );
 
-  const executiveGrade = gradeRequiresManagerFinalization(sectorId, grade);
+  const executiveGrade = grade === "ceo" || grade === "named_partner" || grade === "patron" || grade === "co_patron";
   const cabinetPreset = employerKind === "PRESET";
 
   const selectedGrade = useMemo(() => grades.find((g) => g.gradeId === grade), [grades, grade]);
@@ -309,33 +299,31 @@ export function ContractEditor({
       return;
     }
     setFinalizeBusy(true);
-    setRegenFeedbackTone(null);
-    setMessage("Finalisation et génération des images… 1 à 2 minutes. Ne fermez pas la page.");
     try {
-      await saveDraft();
-      const res = await fetch(`/api/portal/contracts/${contractId}/finalize`, { method: "POST" });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        if (data.details) setErrors(data.details);
-        setMessage("Finalisation impossible.");
-        return;
-      }
+    await saveDraft();
+    const res = await fetch(`/api/portal/contracts/${contractId}/finalize`, { method: "POST" });
+    if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      setStatus("FINAL");
-      if (data.sheet?.updatedAt) setSheetUpdatedAt(data.sheet.updatedAt);
-      if (data.sheet?.pageCount) setSheetPageCount(data.sheet.pageCount);
-      if (data.sheet?.publicPageUrls?.length) setPublicPageUrls(data.sheet.publicPageUrls);
-      if (data.sheet?.sheetRasterStatus) setSheetRasterStatus(data.sheet.sheetRasterStatus);
-      if (data.sheet?.fichePageCount) setFichePageCount(data.sheet.fichePageCount);
-      const msgParts = ["Contrat finalisé."];
-      if (data.rasterWarning) msgParts.push(data.rasterWarning);
-      if (data.sheet?.skippedRaster || data.sheet?.ok === false) {
-        msgParts.push("Images non générées (Chromium indisponible, voir admin).");
-      } else if (data.sheet?.skippedMultiPage) msgParts.push("Une seule image (pdftoppm absent).");
-      else if (data.sheet?.pageCount) msgParts.push(`Contrat complet : ${data.sheet.pageCount} page(s).`);
-      setMessage(msgParts.join(" "));
-      setPreviewTick((t) => t + 1);
-      router.refresh();
+      if (data.details) setErrors(data.details);
+      setMessage("Finalisation impossible.");
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    setStatus("FINAL");
+    if (data.sheet?.updatedAt) setSheetUpdatedAt(data.sheet.updatedAt);
+    if (data.sheet?.pageCount) setSheetPageCount(data.sheet.pageCount);
+    if (data.sheet?.publicPageUrls?.length) setPublicPageUrls(data.sheet.publicPageUrls);
+    if (data.sheet?.sheetRasterStatus) setSheetRasterStatus(data.sheet.sheetRasterStatus);
+    if (data.sheet?.fichePageCount) setFichePageCount(data.sheet.fichePageCount);
+    const msgParts = ["Contrat finalisé."];
+    if (data.rasterWarning) msgParts.push(data.rasterWarning);
+    if (data.sheet?.skippedRaster || data.sheet?.ok === false) {
+      msgParts.push("Images non générées (Chromium indisponible, voir admin).");
+    } else if (data.sheet?.skippedMultiPage) msgParts.push("Une seule image (pdftoppm absent).");
+    else if (data.sheet?.pageCount) msgParts.push(`Contrat complet : ${data.sheet.pageCount} page(s).`);
+    setMessage(msgParts.join(" "));
+    setPreviewTick((t) => t + 1);
+    router.refresh();
     } finally {
       setFinalizeBusy(false);
     }
@@ -553,8 +541,7 @@ export function ContractEditor({
 
   if (status === "FINAL") {
     return (
-      <div className="space-y-6 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-6">
-        <div className="space-y-6">
+      <div className="space-y-6">
         <div className="portal-card p-6 space-y-4">
           {regenBusy && (
             <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
@@ -592,7 +579,7 @@ export function ContractEditor({
           <div className="grid gap-3 sm:grid-cols-2">
             <DeliverableCard
               title="Fiche · à partager en jeu"
-              subtitle="JPEG 1200 px, résumé embauche"
+              subtitle="JPEG ~1984 px, résumé embauche"
               emphasized
               jpegUrl={publicFicheUrlCached}
               jpegRaw={publicFicheUrl}
@@ -648,25 +635,17 @@ export function ContractEditor({
             </button>
           </div>
         </div>
-        </div>
-        <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          {documentPreviewPanel()}
-        </div>
+        {documentPreviewPanel()}
+        <PortalExportOverlay open={regenBusy} label="Régénération des livrables" fullViewport />
       </div>
     );
   }
 
-  const formColumn = (
-    <div className="space-y-6">
-      {employerKind === "ORGANIZATION" && employerOrg ? (
-        <ContractEmployerBanner
-          organizationId={employerOrg.id}
-          displayName={employerOrg.displayName}
-          legalName={employerOrg.legalName}
-          legalForm={employerOrg.legalForm}
-          representativeName={employerOrg.representativeName}
-        />
-      ) : null}
+  return (
+    <div className="relative space-y-6">
+      <p className="text-xs text-[var(--scorp-muted)]">
+        Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
+      </p>
 
       <section className="portal-card p-6 space-y-4">
         <h2 className="text-sm font-medium text-white">Salarié</h2>
@@ -706,9 +685,9 @@ export function ContractEditor({
         />
       </section>
 
-      <section className="portal-card grid gap-4 p-6 sm:grid-cols-2">
-        <h2 className="text-sm font-medium text-white sm:col-span-2">Poste</h2>
-        <label className="block text-xs text-[var(--scorp-muted)] sm:col-span-2">
+      <section className="portal-card p-6 space-y-4">
+        <h2 className="text-sm font-medium text-white">Poste</h2>
+        <label className="block text-xs text-[var(--scorp-muted)]">
           Grade
           <select
             className="portal-field"
@@ -723,7 +702,9 @@ export function ContractEditor({
           </select>
         </label>
         <p className="text-xs text-[var(--scorp-muted)]">
-          Secteur <span className="text-white">{sectorLabelFr}</span> · plafonds grille en $ / semaine.
+          Secteur : <span className="text-white">{sectorLabelFr}</span> · montants en{" "}
+          <strong className="font-normal text-white">$ par semaine</strong> (plafond grille, pas le salaire réel
+          obligatoire).
         </p>
         <details className="text-xs text-[var(--scorp-muted)]">
           <summary className="cursor-pointer text-[var(--scorp-gold)]">Voir la grille de ce secteur</summary>
@@ -789,33 +770,6 @@ export function ContractEditor({
             </select>
           </label>
         )}
-        <details className="portal-card border border-white/10 p-3 text-xs text-[var(--scorp-muted)]">
-          <summary className="cursor-pointer text-[var(--scorp-gold)]">Comprendre la rémunération</summary>
-          <p className="mt-2">{facadePortalContracts.payModelIntro}</p>
-          {!cabinetPreset ? (
-            <ul className="mt-3 list-disc space-y-2 pl-4">
-              {PAY_MODELS.map((m) => {
-                const hint =
-                  m.value === "FIXED"
-                    ? facadePortalContracts.payModelFixed
-                    : m.value === "BASE_PLUS_PARTICIPATION"
-                      ? facadePortalContracts.payModelBaseParticipation
-                      : facadePortalContracts.payModelParticipationOnly;
-                return (
-                  <li key={m.value}>
-                    <span className="text-white">{m.label}</span>
-                    <span className="text-[var(--scorp-muted)]"> · {hint}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : null}
-          <ul className="mt-3 list-disc space-y-1 pl-4">
-            {facadePortalContracts.payModelBarèmeReminders.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </details>
         {compensationModel === "BASE_PLUS_PARTICIPATION" && (
           <label className="block text-xs text-[var(--scorp-muted)]">
             Base forfaitaire ($ / semaine)
@@ -986,48 +940,39 @@ export function ContractEditor({
       )}
       {message && <p className="text-sm text-[var(--scorp-muted)]">{message}</p>}
 
-      <p className="text-xs text-[var(--scorp-muted)]">
-        Les fiches JPEG officielles apparaissent après finalisation et génération des livrables.
-      </p>
+      {documentPreviewPanel()}
 
-      {finalizeBusy ? (
-        <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
-          Finalisation et génération des images en cours… Ne fermez pas cette page.
-        </p>
-      ) : null}
+      <p className="text-xs text-[var(--scorp-muted)]">
+        Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
+      </p>
 
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           className="rounded border border-[var(--scorp-gold)]/40 px-4 py-2 text-sm text-white hover:bg-white/5"
-          disabled={saving || finalizeBusy}
+          disabled={saving}
           onClick={() => void saveDraft()}
         >
           Enregistrer
         </button>
+        <a
+          className="rounded border border-white/20 px-4 py-2 text-sm text-white hover:bg-white/5"
+          href={`/api/portal/contracts/${contractId}/pdf?format=html&preset=full-legal`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Version longue
+        </a>
         <button
           type="button"
-          className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm text-black font-medium disabled:opacity-50"
+          className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm text-black font-medium"
           disabled={finalizeBusy}
           onClick={() => void finalize()}
         >
-          {finalizeBusy ? "Finalisation en cours…" : "Finaliser"}
+          Finaliser
         </button>
       </div>
-    </div>
-  );
-
-  return (
-    <div className="space-y-6">
-      <p className="text-xs text-[var(--scorp-muted)] lg:col-span-2">
-        Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
-      </p>
-      <div className="lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-6">
-        <div className="space-y-6">{formColumn}</div>
-        <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          {documentPreviewPanel()}
-        </div>
-      </div>
+      <PortalExportOverlay open={finalizeBusy} label="Finalisation du contrat" fullViewport />
     </div>
   );
 }

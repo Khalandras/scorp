@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 
 type BatchResult = {
   total: number;
@@ -46,7 +47,13 @@ export function ContractsRegenAllDeliverables() {
   }
 
   return (
-    <div className="portal-card p-4 space-y-3">
+    <div className="portal-card relative p-4 space-y-3">
+      <PortalExportOverlay
+        open={busy}
+        label="Régénération batch des CDI FINAL"
+        subtitle="Chaque contrat peut prendre 15 à 45 secondes. Ne fermez pas la page."
+        fullViewport
+      />
       <p className="text-sm text-white">Livrables (staff)</p>
       <p className="text-xs text-[var(--scorp-muted)]">
         Régénère les images JPEG pour tous les contrats finalisés, utile après une mise à jour du modèle visuel.

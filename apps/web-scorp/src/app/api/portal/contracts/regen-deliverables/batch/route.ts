@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
-  let body: { dryRun?: boolean; limit?: number } = {};
+  let body: { dryRun?: boolean; limit?: number; updatedAfter?: string } = {};
   try {
     const raw = await request.text();
     if (raw.trim()) body = JSON.parse(raw) as typeof body;
@@ -22,7 +22,19 @@ export async function POST(request: Request) {
   }
 
   const limit = body.limit && body.limit > 0 ? Math.min(Math.floor(body.limit), 200) : undefined;
-  const result = await regenAllFinalContracts({ dryRun: body.dryRun === true, limit });
+  let updatedAfter: Date | undefined;
+  if (body.updatedAfter?.trim()) {
+    const parsed = new Date(body.updatedAfter);
+    if (Number.isNaN(parsed.getTime())) {
+      return NextResponse.json({ error: "invalid_updatedAfter" }, { status: 400 });
+    }
+    updatedAfter = parsed;
+  }
+  const result = await regenAllFinalContracts({
+    dryRun: body.dryRun === true,
+    limit,
+    updatedAfter,
+  });
   const status = result.failed > 0 ? 207 : 200;
   return NextResponse.json(result, { status });
 }

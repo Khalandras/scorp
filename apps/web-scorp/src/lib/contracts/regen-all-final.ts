@@ -5,6 +5,8 @@ import { regenerateContractDeliverables } from "@/lib/contracts/regenerate-deliv
 export type RegenAllFinalOptions = {
   dryRun?: boolean;
   limit?: number;
+  /** Ne regénère que les contrats mis à jour à partir de cette date (inclus). */
+  updatedAfter?: Date;
 };
 
 export type RegenAllFinalResult = {
@@ -18,7 +20,10 @@ export type RegenAllFinalResult = {
 export async function regenAllFinalContracts(opts: RegenAllFinalOptions = {}): Promise<RegenAllFinalResult> {
   const limit = opts.limit && opts.limit > 0 ? Math.floor(opts.limit) : undefined;
   const contracts = await scorpDb.employmentContract.findMany({
-    where: { status: "FINAL" },
+    where: {
+      status: "FINAL",
+      ...(opts.updatedAfter ? { updatedAt: { gte: opts.updatedAfter } } : {}),
+    },
     orderBy: { updatedAt: "desc" },
     take: limit,
   });

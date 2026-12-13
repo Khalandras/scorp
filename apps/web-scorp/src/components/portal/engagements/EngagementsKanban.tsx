@@ -4,9 +4,9 @@ import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLi
 
 const COLUMNS = [
   { id: "DRAFT", label: "Brouillon" },
-  { id: "SENT", label: "Envoyé" },
+  { id: "NEGOTIATING", label: "Négociation" },
   { id: "FINAL", label: "Final" },
-  { id: "ARCHIVED", label: "Archivé" },
+  { id: "VOID", label: "Annulé" },
 ] as const;
 
 type Row = {

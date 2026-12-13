@@ -63,5 +63,20 @@ describe("renderEngagementDocument", () => {
     const html = renderEngagementDocument("enterprise_mandate", params);
     assert.match(html, /Échéancier structuré/i);
     assert.match(html, /Acompte/);
+    assert.match(html, /<table class="pay-schedule"/);
+  });
+
+  it("omiet la table hebdo 100 % redondante et affiche la majoration retard", () => {
+    const params = resolveEngagementParams("enterprise_mandate", {
+      clientLegalName: "Hebdo SA",
+      billingCadence: "WEEKLY",
+      paymentSchedule: [],
+      latePaymentPercentPerDay: 2,
+      latePaymentGraceDays: 7,
+      amountDepassementHoraire: 0,
+    });
+    const html = renderEngagementDocument("enterprise_mandate", params);
+    assert.doesNotMatch(html, /<table class="pay-schedule"/);
+    assert.match(html, /Retard de paiement/i);
   });
 });

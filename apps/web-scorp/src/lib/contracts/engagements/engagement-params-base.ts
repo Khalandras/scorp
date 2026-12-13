@@ -1,5 +1,6 @@
 import { brand } from "@/content/brand";
 import { formatUsd } from "@/content/honoraires";
+import { escapeHtml } from "@/lib/contracts/contract-signature-html";
 import { z } from "zod";
 
 export const engagementLineItemSchema = z.object({
@@ -83,6 +84,8 @@ export const engagementParamsInputSchema = z
     amountMediaTraining: z.number().int().min(0).max(10_000_000).optional(),
     amountCelluleCrise: z.number().int().min(0).max(10_000_000).optional(),
     amountDepassementHoraire: z.number().int().min(0).max(100_000).optional(),
+    latePaymentPercentPerDay: z.number().min(0).max(100).optional(),
+    latePaymentGraceDays: z.number().int().min(0).max(365).optional(),
     heuresInclusesCellule: z.number().int().min(0).max(10_000).optional(),
     echeancierAcomptePct: z.number().int().min(0).max(100).optional(),
     echeancierSoldeLabel: z.string().max(500).optional(),
@@ -258,19 +261,32 @@ function dueRuleLabel(row: PaymentScheduleInstallment): string {
   }
 }
 
+export function isRedundantWeeklyPaymentSchedule(
+  schedule: PaymentScheduleInstallment[],
+  billingCadence: string | undefined,
+): boolean {
+  if (billingCadence !== "WEEKLY" || schedule.length !== 1) return false;
+  const row = schedule[0];
+  return (
+    row.kind === "percent" &&
+    row.value === 100 &&
+    row.dueRule === "weekly"
+  );
+}
+
 export function buildPaymentScheduleBlock(
   params: EngagementParams,
   grossTotal: number,
 ): string {
   if (!params.paymentSchedule.length) return "";
-  const lines = params.paymentSchedule.map((row) => {
+  const rows = params.paymentSchedule.map((row) => {
     const amountLabel =
       row.kind === "percent"
         ? `${row.value} % (${formatUsd(Math.round((grossTotal * row.value) / 100))})`
         : formatUsd(Math.round(row.value));
-    return `| ${row.label} | ${amountLabel} | ${dueRuleLabel(row)} |`;
+    return `<tr><td>${escapeHtml(row.label)}</td><td>${escapeHtml(amountLabel)}</td><td>${escapeHtml(dueRuleLabel(row))}</td></tr>`;
   });
-  return `| Tranche | Montant | Échéance |\n| --- | --- | --- |\n${lines.join("\n")}`;
+  return `<table class="pay-schedule"><thead><tr><th>Tranche</th><th>Montant</th><th>Échéance</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
 }
 
 const IN_KIND_CATEGORY_LABELS: Record<InKindBenefitCategory, string> = {
@@ -296,7 +312,17 @@ export function buildInKindBenefitsBlock(params: EngagementParams): string {
     .map((row) => {
       const cat = inKindCategoryLabelFr(row.category);
       const deduct = row.deductFromTotal ? " (déduit du solde financier)" : "";
-      return `- **${row.title}** (${cat}) : ${row.quotaLabel}. Valorisation **${formatUsd(row.estimatedValueUsd)}**${deduct}. Bénéficiaires : ${row.beneficiariesScope}. Pénalité de substitution : **${formatUsd(row.fallbackPenaltyUsd)}**.`;
+      const valPart =
+        row.estimatedValueUsd > 0
+          ? ` Valorisation **${formatUsd(row.estimatedValueUsd)}**${deduct}.`
+          : deduct
+            ? ` (déduit du solde financier, sans valorisation comptable).`
+            : "";
+      const penPart =
+        row.fallbackPenaltyUsd > 0
+          ? ` Pénalité de substitution : **${formatUsd(row.fallbackPenaltyUsd)}**.`
+          : "";
+      return `- **${row.title}** (${cat}) : ${row.quotaLabel}.${valPart}${penPart} Bénéficiaires : ${row.beneficiariesScope}.`;
     })
     .join("\n\n");
 }

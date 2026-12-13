@@ -624,6 +624,7 @@ exports.Prisma.ClientEngagementScalarFieldEnum = {
   createdByUserId: 'createdByUserId',
   updatedByUserId: 'updatedByUserId',
   finalizedAt: 'finalizedAt',
+  hostedAssetId: 'hostedAssetId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -638,6 +639,16 @@ exports.Prisma.ClientEngagementRevisionScalarFieldEnum = {
   pdfSha256: 'pdfSha256',
   generatedAt: 'generatedAt',
   generatedByUserId: 'generatedByUserId'
+};
+
+exports.Prisma.ClientEngagementPreviewInviteScalarFieldEnum = {
+  id: 'id',
+  engagementId: 'engagementId',
+  token: 'token',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.OrganizationMemberScalarFieldEnum = {
@@ -1317,6 +1328,7 @@ exports.Prisma.ModelName = {
   CrmInteractionLog: 'CrmInteractionLog',
   ClientEngagement: 'ClientEngagement',
   ClientEngagementRevision: 'ClientEngagementRevision',
+  ClientEngagementPreviewInvite: 'ClientEngagementPreviewInvite',
   OrganizationMember: 'OrganizationMember',
   EmploymentContract: 'EmploymentContract',
   InboxThread: 'InboxThread',

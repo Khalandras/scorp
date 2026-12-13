@@ -219,6 +219,11 @@ export type ClientEngagement = $Result.DefaultSelection<Prisma.$ClientEngagement
  */
 export type ClientEngagementRevision = $Result.DefaultSelection<Prisma.$ClientEngagementRevisionPayload>
 /**
+ * Model ClientEngagementPreviewInvite
+ * 
+ */
+export type ClientEngagementPreviewInvite = $Result.DefaultSelection<Prisma.$ClientEngagementPreviewInvitePayload>
+/**
  * Model OrganizationMember
  * 
  */
@@ -1543,6 +1548,16 @@ export class PrismaClient<
   get clientEngagementRevision(): Prisma.ClientEngagementRevisionDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.clientEngagementPreviewInvite`: Exposes CRUD operations for the **ClientEngagementPreviewInvite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ClientEngagementPreviewInvites
+    * const clientEngagementPreviewInvites = await prisma.clientEngagementPreviewInvite.findMany()
+    * ```
+    */
+  get clientEngagementPreviewInvite(): Prisma.ClientEngagementPreviewInviteDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.organizationMember`: Exposes CRUD operations for the **OrganizationMember** model.
     * Example usage:
     * ```ts
@@ -2183,6 +2198,7 @@ export namespace Prisma {
     CrmInteractionLog: 'CrmInteractionLog',
     ClientEngagement: 'ClientEngagement',
     ClientEngagementRevision: 'ClientEngagementRevision',
+    ClientEngagementPreviewInvite: 'ClientEngagementPreviewInvite',
     OrganizationMember: 'OrganizationMember',
     EmploymentContract: 'EmploymentContract',
     InboxThread: 'InboxThread',
@@ -2217,7 +2233,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "ledgerEdge" | "ledgerNodeProfile" | "ledgerMeta" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "ledgerEdge" | "ledgerNodeProfile" | "ledgerMeta" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "clientEngagementPreviewInvite" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5255,6 +5271,80 @@ export namespace Prisma {
           }
         }
       }
+      ClientEngagementPreviewInvite: {
+        payload: Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>
+        fields: Prisma.ClientEngagementPreviewInviteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ClientEngagementPreviewInviteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ClientEngagementPreviewInviteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          findFirst: {
+            args: Prisma.ClientEngagementPreviewInviteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ClientEngagementPreviewInviteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          findMany: {
+            args: Prisma.ClientEngagementPreviewInviteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>[]
+          }
+          create: {
+            args: Prisma.ClientEngagementPreviewInviteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          createMany: {
+            args: Prisma.ClientEngagementPreviewInviteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ClientEngagementPreviewInviteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>[]
+          }
+          delete: {
+            args: Prisma.ClientEngagementPreviewInviteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          update: {
+            args: Prisma.ClientEngagementPreviewInviteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          deleteMany: {
+            args: Prisma.ClientEngagementPreviewInviteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ClientEngagementPreviewInviteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ClientEngagementPreviewInviteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>[]
+          }
+          upsert: {
+            args: Prisma.ClientEngagementPreviewInviteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClientEngagementPreviewInvitePayload>
+          }
+          aggregate: {
+            args: Prisma.ClientEngagementPreviewInviteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateClientEngagementPreviewInvite>
+          }
+          groupBy: {
+            args: Prisma.ClientEngagementPreviewInviteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ClientEngagementPreviewInviteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ClientEngagementPreviewInviteCountArgs<ExtArgs>
+            result: $Utils.Optional<ClientEngagementPreviewInviteCountAggregateOutputType> | number
+          }
+        }
+      }
       OrganizationMember: {
         payload: Prisma.$OrganizationMemberPayload<ExtArgs>
         fields: Prisma.OrganizationMemberFieldRefs
@@ -6576,6 +6666,7 @@ export namespace Prisma {
     crmInteractionLog?: CrmInteractionLogOmit
     clientEngagement?: ClientEngagementOmit
     clientEngagementRevision?: ClientEngagementRevisionOmit
+    clientEngagementPreviewInvite?: ClientEngagementPreviewInviteOmit
     organizationMember?: OrganizationMemberOmit
     employmentContract?: EmploymentContractOmit
     inboxThread?: InboxThreadOmit
@@ -6704,6 +6795,7 @@ export namespace Prisma {
     clientEngagementsCreated: number
     clientEngagementsUpdated: number
     clientEngagementRevisions: number
+    clientEngagementPreviewInvitesCreated: number
     organizationMembers: number
     inboxThreadsAsClient: number
     inboxThreadsAssigned: number
@@ -6760,6 +6852,7 @@ export namespace Prisma {
     clientEngagementsCreated?: boolean | UserCountOutputTypeCountClientEngagementsCreatedArgs
     clientEngagementsUpdated?: boolean | UserCountOutputTypeCountClientEngagementsUpdatedArgs
     clientEngagementRevisions?: boolean | UserCountOutputTypeCountClientEngagementRevisionsArgs
+    clientEngagementPreviewInvitesCreated?: boolean | UserCountOutputTypeCountClientEngagementPreviewInvitesCreatedArgs
     organizationMembers?: boolean | UserCountOutputTypeCountOrganizationMembersArgs
     inboxThreadsAsClient?: boolean | UserCountOutputTypeCountInboxThreadsAsClientArgs
     inboxThreadsAssigned?: boolean | UserCountOutputTypeCountInboxThreadsAssignedArgs
@@ -7016,6 +7109,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountClientEngagementRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClientEngagementRevisionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountClientEngagementPreviewInvitesCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientEngagementPreviewInviteWhereInput
   }
 
   /**
@@ -7959,11 +8059,13 @@ export namespace Prisma {
   export type ClientEngagementCountOutputType = {
     revisions: number
     installments: number
+    previewInvites: number
   }
 
   export type ClientEngagementCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     revisions?: boolean | ClientEngagementCountOutputTypeCountRevisionsArgs
     installments?: boolean | ClientEngagementCountOutputTypeCountInstallmentsArgs
+    previewInvites?: boolean | ClientEngagementCountOutputTypeCountPreviewInvitesArgs
   }
 
   // Custom InputTypes
@@ -7989,6 +8091,13 @@ export namespace Prisma {
    */
   export type ClientEngagementCountOutputTypeCountInstallmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EngagementInstallmentWhereInput
+  }
+
+  /**
+   * ClientEngagementCountOutputType without action
+   */
+  export type ClientEngagementCountOutputTypeCountPreviewInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientEngagementPreviewInviteWhereInput
   }
 
 
@@ -8468,6 +8577,7 @@ export namespace Prisma {
     clientEngagementsCreated?: boolean | User$clientEngagementsCreatedArgs<ExtArgs>
     clientEngagementsUpdated?: boolean | User$clientEngagementsUpdatedArgs<ExtArgs>
     clientEngagementRevisions?: boolean | User$clientEngagementRevisionsArgs<ExtArgs>
+    clientEngagementPreviewInvitesCreated?: boolean | User$clientEngagementPreviewInvitesCreatedArgs<ExtArgs>
     organizationMembers?: boolean | User$organizationMembersArgs<ExtArgs>
     inboxThreadsAsClient?: boolean | User$inboxThreadsAsClientArgs<ExtArgs>
     inboxThreadsAssigned?: boolean | User$inboxThreadsAssignedArgs<ExtArgs>
@@ -8581,6 +8691,7 @@ export namespace Prisma {
     clientEngagementsCreated?: boolean | User$clientEngagementsCreatedArgs<ExtArgs>
     clientEngagementsUpdated?: boolean | User$clientEngagementsUpdatedArgs<ExtArgs>
     clientEngagementRevisions?: boolean | User$clientEngagementRevisionsArgs<ExtArgs>
+    clientEngagementPreviewInvitesCreated?: boolean | User$clientEngagementPreviewInvitesCreatedArgs<ExtArgs>
     organizationMembers?: boolean | User$organizationMembersArgs<ExtArgs>
     inboxThreadsAsClient?: boolean | User$inboxThreadsAsClientArgs<ExtArgs>
     inboxThreadsAssigned?: boolean | User$inboxThreadsAssignedArgs<ExtArgs>
@@ -8643,6 +8754,7 @@ export namespace Prisma {
       clientEngagementsCreated: Prisma.$ClientEngagementPayload<ExtArgs>[]
       clientEngagementsUpdated: Prisma.$ClientEngagementPayload<ExtArgs>[]
       clientEngagementRevisions: Prisma.$ClientEngagementRevisionPayload<ExtArgs>[]
+      clientEngagementPreviewInvitesCreated: Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>[]
       organizationMembers: Prisma.$OrganizationMemberPayload<ExtArgs>[]
       inboxThreadsAsClient: Prisma.$InboxThreadPayload<ExtArgs>[]
       inboxThreadsAssigned: Prisma.$InboxThreadPayload<ExtArgs>[]
@@ -9108,6 +9220,7 @@ export namespace Prisma {
     clientEngagementsCreated<T extends User$clientEngagementsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$clientEngagementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clientEngagementsUpdated<T extends User$clientEngagementsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$clientEngagementsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clientEngagementRevisions<T extends User$clientEngagementRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$clientEngagementRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    clientEngagementPreviewInvitesCreated<T extends User$clientEngagementPreviewInvitesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$clientEngagementPreviewInvitesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     organizationMembers<T extends User$organizationMembersArgs<ExtArgs> = {}>(args?: Subset<T, User$organizationMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inboxThreadsAsClient<T extends User$inboxThreadsAsClientArgs<ExtArgs> = {}>(args?: Subset<T, User$inboxThreadsAsClientArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     inboxThreadsAssigned<T extends User$inboxThreadsAssignedArgs<ExtArgs> = {}>(args?: Subset<T, User$inboxThreadsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10345,6 +10458,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClientEngagementRevisionScalarFieldEnum | ClientEngagementRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * User.clientEngagementPreviewInvitesCreated
+   */
+  export type User$clientEngagementPreviewInvitesCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    where?: ClientEngagementPreviewInviteWhereInput
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClientEngagementPreviewInviteScalarFieldEnum | ClientEngagementPreviewInviteScalarFieldEnum[]
   }
 
   /**
@@ -56183,6 +56320,7 @@ export namespace Prisma {
     createdByUserId: string | null
     updatedByUserId: string | null
     finalizedAt: Date | null
+    hostedAssetId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -56199,6 +56337,7 @@ export namespace Prisma {
     createdByUserId: string | null
     updatedByUserId: string | null
     finalizedAt: Date | null
+    hostedAssetId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -56216,6 +56355,7 @@ export namespace Prisma {
     createdByUserId: number
     updatedByUserId: number
     finalizedAt: number
+    hostedAssetId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -56234,6 +56374,7 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     finalizedAt?: true
+    hostedAssetId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -56250,6 +56391,7 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     finalizedAt?: true
+    hostedAssetId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -56267,6 +56409,7 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     finalizedAt?: true
+    hostedAssetId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -56357,6 +56500,7 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId: string | null
     finalizedAt: Date | null
+    hostedAssetId: string | null
     createdAt: Date
     updatedAt: Date
     _count: ClientEngagementCountAggregateOutputType | null
@@ -56391,14 +56535,17 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     finalizedAt?: boolean
+    hostedAssetId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     matter?: boolean | ClientEngagement$matterArgs<ExtArgs>
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
     revisions?: boolean | ClientEngagement$revisionsArgs<ExtArgs>
     installments?: boolean | ClientEngagement$installmentsArgs<ExtArgs>
+    previewInvites?: boolean | ClientEngagement$previewInvitesArgs<ExtArgs>
     _count?: boolean | ClientEngagementCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientEngagement"]>
 
@@ -56415,12 +56562,14 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     finalizedAt?: boolean
+    hostedAssetId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     matter?: boolean | ClientEngagement$matterArgs<ExtArgs>
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
   }, ExtArgs["result"]["clientEngagement"]>
 
   export type ClientEngagementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -56436,12 +56585,14 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     finalizedAt?: boolean
+    hostedAssetId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     matter?: boolean | ClientEngagement$matterArgs<ExtArgs>
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
   }, ExtArgs["result"]["clientEngagement"]>
 
   export type ClientEngagementSelectScalar = {
@@ -56457,18 +56608,21 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     finalizedAt?: boolean
+    hostedAssetId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ClientEngagementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "templateId" | "status" | "title" | "paramsJson" | "paramsHash" | "matterId" | "organizationId" | "clientLabel" | "createdByUserId" | "updatedByUserId" | "finalizedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["clientEngagement"]>
+  export type ClientEngagementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "templateId" | "status" | "title" | "paramsJson" | "paramsHash" | "matterId" | "organizationId" | "clientLabel" | "createdByUserId" | "updatedByUserId" | "finalizedAt" | "hostedAssetId" | "createdAt" | "updatedAt", ExtArgs["result"]["clientEngagement"]>
   export type ClientEngagementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matter?: boolean | ClientEngagement$matterArgs<ExtArgs>
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
     revisions?: boolean | ClientEngagement$revisionsArgs<ExtArgs>
     installments?: boolean | ClientEngagement$installmentsArgs<ExtArgs>
+    previewInvites?: boolean | ClientEngagement$previewInvitesArgs<ExtArgs>
     _count?: boolean | ClientEngagementCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientEngagementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -56476,12 +56630,14 @@ export namespace Prisma {
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
   }
   export type ClientEngagementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matter?: boolean | ClientEngagement$matterArgs<ExtArgs>
     organization?: boolean | ClientEngagement$organizationArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | ClientEngagement$updatedByArgs<ExtArgs>
+    hostedAsset?: boolean | ClientEngagement$hostedAssetArgs<ExtArgs>
   }
 
   export type $ClientEngagementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -56491,8 +56647,10 @@ export namespace Prisma {
       organization: Prisma.$EmployerOrganizationPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs>
       updatedBy: Prisma.$UserPayload<ExtArgs> | null
+      hostedAsset: Prisma.$HostedAssetPayload<ExtArgs> | null
       revisions: Prisma.$ClientEngagementRevisionPayload<ExtArgs>[]
       installments: Prisma.$EngagementInstallmentPayload<ExtArgs>[]
+      previewInvites: Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -56507,6 +56665,7 @@ export namespace Prisma {
       createdByUserId: string
       updatedByUserId: string | null
       finalizedAt: Date | null
+      hostedAssetId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["clientEngagement"]>
@@ -56907,8 +57066,10 @@ export namespace Prisma {
     organization<T extends ClientEngagement$organizationArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$organizationArgs<ExtArgs>>): Prisma__EmployerOrganizationClient<$Result.GetResult<Prisma.$EmployerOrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     updatedBy<T extends ClientEngagement$updatedByArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$updatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    hostedAsset<T extends ClientEngagement$hostedAssetArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$hostedAssetArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     revisions<T extends ClientEngagement$revisionsArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     installments<T extends ClientEngagement$installmentsArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$installmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EngagementInstallmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    previewInvites<T extends ClientEngagement$previewInvitesArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagement$previewInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -56950,6 +57111,7 @@ export namespace Prisma {
     readonly createdByUserId: FieldRef<"ClientEngagement", 'String'>
     readonly updatedByUserId: FieldRef<"ClientEngagement", 'String'>
     readonly finalizedAt: FieldRef<"ClientEngagement", 'DateTime'>
+    readonly hostedAssetId: FieldRef<"ClientEngagement", 'String'>
     readonly createdAt: FieldRef<"ClientEngagement", 'DateTime'>
     readonly updatedAt: FieldRef<"ClientEngagement", 'DateTime'>
   }
@@ -57405,6 +57567,25 @@ export namespace Prisma {
   }
 
   /**
+   * ClientEngagement.hostedAsset
+   */
+  export type ClientEngagement$hostedAssetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
+  }
+
+  /**
    * ClientEngagement.revisions
    */
   export type ClientEngagement$revisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -57450,6 +57631,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EngagementInstallmentScalarFieldEnum | EngagementInstallmentScalarFieldEnum[]
+  }
+
+  /**
+   * ClientEngagement.previewInvites
+   */
+  export type ClientEngagement$previewInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    where?: ClientEngagementPreviewInviteWhereInput
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClientEngagementPreviewInviteScalarFieldEnum | ClientEngagementPreviewInviteScalarFieldEnum[]
   }
 
   /**
@@ -58616,6 +58821,1098 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ClientEngagementRevisionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ClientEngagementPreviewInvite
+   */
+
+  export type AggregateClientEngagementPreviewInvite = {
+    _count: ClientEngagementPreviewInviteCountAggregateOutputType | null
+    _min: ClientEngagementPreviewInviteMinAggregateOutputType | null
+    _max: ClientEngagementPreviewInviteMaxAggregateOutputType | null
+  }
+
+  export type ClientEngagementPreviewInviteMinAggregateOutputType = {
+    id: string | null
+    engagementId: string | null
+    token: string | null
+    expiresAt: Date | null
+    revokedAt: Date | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type ClientEngagementPreviewInviteMaxAggregateOutputType = {
+    id: string | null
+    engagementId: string | null
+    token: string | null
+    expiresAt: Date | null
+    revokedAt: Date | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type ClientEngagementPreviewInviteCountAggregateOutputType = {
+    id: number
+    engagementId: number
+    token: number
+    expiresAt: number
+    revokedAt: number
+    createdByUserId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ClientEngagementPreviewInviteMinAggregateInputType = {
+    id?: true
+    engagementId?: true
+    token?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type ClientEngagementPreviewInviteMaxAggregateInputType = {
+    id?: true
+    engagementId?: true
+    token?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type ClientEngagementPreviewInviteCountAggregateInputType = {
+    id?: true
+    engagementId?: true
+    token?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdByUserId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ClientEngagementPreviewInviteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClientEngagementPreviewInvite to aggregate.
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientEngagementPreviewInvites to fetch.
+     */
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientEngagementPreviewInvites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientEngagementPreviewInvites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ClientEngagementPreviewInvites
+    **/
+    _count?: true | ClientEngagementPreviewInviteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ClientEngagementPreviewInviteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ClientEngagementPreviewInviteMaxAggregateInputType
+  }
+
+  export type GetClientEngagementPreviewInviteAggregateType<T extends ClientEngagementPreviewInviteAggregateArgs> = {
+        [P in keyof T & keyof AggregateClientEngagementPreviewInvite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateClientEngagementPreviewInvite[P]>
+      : GetScalarType<T[P], AggregateClientEngagementPreviewInvite[P]>
+  }
+
+
+
+
+  export type ClientEngagementPreviewInviteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClientEngagementPreviewInviteWhereInput
+    orderBy?: ClientEngagementPreviewInviteOrderByWithAggregationInput | ClientEngagementPreviewInviteOrderByWithAggregationInput[]
+    by: ClientEngagementPreviewInviteScalarFieldEnum[] | ClientEngagementPreviewInviteScalarFieldEnum
+    having?: ClientEngagementPreviewInviteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ClientEngagementPreviewInviteCountAggregateInputType | true
+    _min?: ClientEngagementPreviewInviteMinAggregateInputType
+    _max?: ClientEngagementPreviewInviteMaxAggregateInputType
+  }
+
+  export type ClientEngagementPreviewInviteGroupByOutputType = {
+    id: string
+    engagementId: string
+    token: string
+    expiresAt: Date
+    revokedAt: Date | null
+    createdByUserId: string
+    createdAt: Date
+    _count: ClientEngagementPreviewInviteCountAggregateOutputType | null
+    _min: ClientEngagementPreviewInviteMinAggregateOutputType | null
+    _max: ClientEngagementPreviewInviteMaxAggregateOutputType | null
+  }
+
+  type GetClientEngagementPreviewInviteGroupByPayload<T extends ClientEngagementPreviewInviteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ClientEngagementPreviewInviteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ClientEngagementPreviewInviteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ClientEngagementPreviewInviteGroupByOutputType[P]>
+            : GetScalarType<T[P], ClientEngagementPreviewInviteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ClientEngagementPreviewInviteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    engagementId?: boolean
+    token?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clientEngagementPreviewInvite"]>
+
+  export type ClientEngagementPreviewInviteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    engagementId?: boolean
+    token?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clientEngagementPreviewInvite"]>
+
+  export type ClientEngagementPreviewInviteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    engagementId?: boolean
+    token?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clientEngagementPreviewInvite"]>
+
+  export type ClientEngagementPreviewInviteSelectScalar = {
+    id?: boolean
+    engagementId?: boolean
+    token?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+  }
+
+  export type ClientEngagementPreviewInviteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "engagementId" | "token" | "expiresAt" | "revokedAt" | "createdByUserId" | "createdAt", ExtArgs["result"]["clientEngagementPreviewInvite"]>
+  export type ClientEngagementPreviewInviteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ClientEngagementPreviewInviteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ClientEngagementPreviewInviteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    engagement?: boolean | ClientEngagementDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ClientEngagementPreviewInvitePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ClientEngagementPreviewInvite"
+    objects: {
+      engagement: Prisma.$ClientEngagementPayload<ExtArgs>
+      createdBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      engagementId: string
+      token: string
+      expiresAt: Date
+      revokedAt: Date | null
+      createdByUserId: string
+      createdAt: Date
+    }, ExtArgs["result"]["clientEngagementPreviewInvite"]>
+    composites: {}
+  }
+
+  type ClientEngagementPreviewInviteGetPayload<S extends boolean | null | undefined | ClientEngagementPreviewInviteDefaultArgs> = $Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload, S>
+
+  type ClientEngagementPreviewInviteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ClientEngagementPreviewInviteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ClientEngagementPreviewInviteCountAggregateInputType | true
+    }
+
+  export interface ClientEngagementPreviewInviteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClientEngagementPreviewInvite'], meta: { name: 'ClientEngagementPreviewInvite' } }
+    /**
+     * Find zero or one ClientEngagementPreviewInvite that matches the filter.
+     * @param {ClientEngagementPreviewInviteFindUniqueArgs} args - Arguments to find a ClientEngagementPreviewInvite
+     * @example
+     * // Get one ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ClientEngagementPreviewInviteFindUniqueArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteFindUniqueArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ClientEngagementPreviewInvite that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ClientEngagementPreviewInviteFindUniqueOrThrowArgs} args - Arguments to find a ClientEngagementPreviewInvite
+     * @example
+     * // Get one ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ClientEngagementPreviewInviteFindUniqueOrThrowArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClientEngagementPreviewInvite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteFindFirstArgs} args - Arguments to find a ClientEngagementPreviewInvite
+     * @example
+     * // Get one ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ClientEngagementPreviewInviteFindFirstArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteFindFirstArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClientEngagementPreviewInvite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteFindFirstOrThrowArgs} args - Arguments to find a ClientEngagementPreviewInvite
+     * @example
+     * // Get one ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ClientEngagementPreviewInviteFindFirstOrThrowArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ClientEngagementPreviewInvites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvites = await prisma.clientEngagementPreviewInvite.findMany()
+     * 
+     * // Get first 10 ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvites = await prisma.clientEngagementPreviewInvite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const clientEngagementPreviewInviteWithIdOnly = await prisma.clientEngagementPreviewInvite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ClientEngagementPreviewInviteFindManyArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ClientEngagementPreviewInvite.
+     * @param {ClientEngagementPreviewInviteCreateArgs} args - Arguments to create a ClientEngagementPreviewInvite.
+     * @example
+     * // Create one ClientEngagementPreviewInvite
+     * const ClientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.create({
+     *   data: {
+     *     // ... data to create a ClientEngagementPreviewInvite
+     *   }
+     * })
+     * 
+     */
+    create<T extends ClientEngagementPreviewInviteCreateArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteCreateArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ClientEngagementPreviewInvites.
+     * @param {ClientEngagementPreviewInviteCreateManyArgs} args - Arguments to create many ClientEngagementPreviewInvites.
+     * @example
+     * // Create many ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ClientEngagementPreviewInviteCreateManyArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ClientEngagementPreviewInvites and returns the data saved in the database.
+     * @param {ClientEngagementPreviewInviteCreateManyAndReturnArgs} args - Arguments to create many ClientEngagementPreviewInvites.
+     * @example
+     * // Create many ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ClientEngagementPreviewInvites and only return the `id`
+     * const clientEngagementPreviewInviteWithIdOnly = await prisma.clientEngagementPreviewInvite.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ClientEngagementPreviewInviteCreateManyAndReturnArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ClientEngagementPreviewInvite.
+     * @param {ClientEngagementPreviewInviteDeleteArgs} args - Arguments to delete one ClientEngagementPreviewInvite.
+     * @example
+     * // Delete one ClientEngagementPreviewInvite
+     * const ClientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.delete({
+     *   where: {
+     *     // ... filter to delete one ClientEngagementPreviewInvite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ClientEngagementPreviewInviteDeleteArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteDeleteArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ClientEngagementPreviewInvite.
+     * @param {ClientEngagementPreviewInviteUpdateArgs} args - Arguments to update one ClientEngagementPreviewInvite.
+     * @example
+     * // Update one ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ClientEngagementPreviewInviteUpdateArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteUpdateArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ClientEngagementPreviewInvites.
+     * @param {ClientEngagementPreviewInviteDeleteManyArgs} args - Arguments to filter ClientEngagementPreviewInvites to delete.
+     * @example
+     * // Delete a few ClientEngagementPreviewInvites
+     * const { count } = await prisma.clientEngagementPreviewInvite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ClientEngagementPreviewInviteDeleteManyArgs>(args?: SelectSubset<T, ClientEngagementPreviewInviteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClientEngagementPreviewInvites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ClientEngagementPreviewInviteUpdateManyArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClientEngagementPreviewInvites and returns the data updated in the database.
+     * @param {ClientEngagementPreviewInviteUpdateManyAndReturnArgs} args - Arguments to update many ClientEngagementPreviewInvites.
+     * @example
+     * // Update many ClientEngagementPreviewInvites
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ClientEngagementPreviewInvites and only return the `id`
+     * const clientEngagementPreviewInviteWithIdOnly = await prisma.clientEngagementPreviewInvite.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ClientEngagementPreviewInviteUpdateManyAndReturnArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ClientEngagementPreviewInvite.
+     * @param {ClientEngagementPreviewInviteUpsertArgs} args - Arguments to update or create a ClientEngagementPreviewInvite.
+     * @example
+     * // Update or create a ClientEngagementPreviewInvite
+     * const clientEngagementPreviewInvite = await prisma.clientEngagementPreviewInvite.upsert({
+     *   create: {
+     *     // ... data to create a ClientEngagementPreviewInvite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ClientEngagementPreviewInvite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ClientEngagementPreviewInviteUpsertArgs>(args: SelectSubset<T, ClientEngagementPreviewInviteUpsertArgs<ExtArgs>>): Prisma__ClientEngagementPreviewInviteClient<$Result.GetResult<Prisma.$ClientEngagementPreviewInvitePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ClientEngagementPreviewInvites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteCountArgs} args - Arguments to filter ClientEngagementPreviewInvites to count.
+     * @example
+     * // Count the number of ClientEngagementPreviewInvites
+     * const count = await prisma.clientEngagementPreviewInvite.count({
+     *   where: {
+     *     // ... the filter for the ClientEngagementPreviewInvites we want to count
+     *   }
+     * })
+    **/
+    count<T extends ClientEngagementPreviewInviteCountArgs>(
+      args?: Subset<T, ClientEngagementPreviewInviteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ClientEngagementPreviewInviteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ClientEngagementPreviewInvite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ClientEngagementPreviewInviteAggregateArgs>(args: Subset<T, ClientEngagementPreviewInviteAggregateArgs>): Prisma.PrismaPromise<GetClientEngagementPreviewInviteAggregateType<T>>
+
+    /**
+     * Group by ClientEngagementPreviewInvite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClientEngagementPreviewInviteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ClientEngagementPreviewInviteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ClientEngagementPreviewInviteGroupByArgs['orderBy'] }
+        : { orderBy?: ClientEngagementPreviewInviteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ClientEngagementPreviewInviteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetClientEngagementPreviewInviteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ClientEngagementPreviewInvite model
+   */
+  readonly fields: ClientEngagementPreviewInviteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ClientEngagementPreviewInvite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ClientEngagementPreviewInviteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    engagement<T extends ClientEngagementDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientEngagementDefaultArgs<ExtArgs>>): Prisma__ClientEngagementClient<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ClientEngagementPreviewInvite model
+   */
+  interface ClientEngagementPreviewInviteFieldRefs {
+    readonly id: FieldRef<"ClientEngagementPreviewInvite", 'String'>
+    readonly engagementId: FieldRef<"ClientEngagementPreviewInvite", 'String'>
+    readonly token: FieldRef<"ClientEngagementPreviewInvite", 'String'>
+    readonly expiresAt: FieldRef<"ClientEngagementPreviewInvite", 'DateTime'>
+    readonly revokedAt: FieldRef<"ClientEngagementPreviewInvite", 'DateTime'>
+    readonly createdByUserId: FieldRef<"ClientEngagementPreviewInvite", 'String'>
+    readonly createdAt: FieldRef<"ClientEngagementPreviewInvite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ClientEngagementPreviewInvite findUnique
+   */
+  export type ClientEngagementPreviewInviteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientEngagementPreviewInvite to fetch.
+     */
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+  }
+
+  /**
+   * ClientEngagementPreviewInvite findUniqueOrThrow
+   */
+  export type ClientEngagementPreviewInviteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientEngagementPreviewInvite to fetch.
+     */
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+  }
+
+  /**
+   * ClientEngagementPreviewInvite findFirst
+   */
+  export type ClientEngagementPreviewInviteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientEngagementPreviewInvite to fetch.
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientEngagementPreviewInvites to fetch.
+     */
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClientEngagementPreviewInvites.
+     */
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientEngagementPreviewInvites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientEngagementPreviewInvites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClientEngagementPreviewInvites.
+     */
+    distinct?: ClientEngagementPreviewInviteScalarFieldEnum | ClientEngagementPreviewInviteScalarFieldEnum[]
+  }
+
+  /**
+   * ClientEngagementPreviewInvite findFirstOrThrow
+   */
+  export type ClientEngagementPreviewInviteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientEngagementPreviewInvite to fetch.
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientEngagementPreviewInvites to fetch.
+     */
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClientEngagementPreviewInvites.
+     */
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientEngagementPreviewInvites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientEngagementPreviewInvites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClientEngagementPreviewInvites.
+     */
+    distinct?: ClientEngagementPreviewInviteScalarFieldEnum | ClientEngagementPreviewInviteScalarFieldEnum[]
+  }
+
+  /**
+   * ClientEngagementPreviewInvite findMany
+   */
+  export type ClientEngagementPreviewInviteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter, which ClientEngagementPreviewInvites to fetch.
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClientEngagementPreviewInvites to fetch.
+     */
+    orderBy?: ClientEngagementPreviewInviteOrderByWithRelationInput | ClientEngagementPreviewInviteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ClientEngagementPreviewInvites.
+     */
+    cursor?: ClientEngagementPreviewInviteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClientEngagementPreviewInvites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClientEngagementPreviewInvites.
+     */
+    skip?: number
+    distinct?: ClientEngagementPreviewInviteScalarFieldEnum | ClientEngagementPreviewInviteScalarFieldEnum[]
+  }
+
+  /**
+   * ClientEngagementPreviewInvite create
+   */
+  export type ClientEngagementPreviewInviteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ClientEngagementPreviewInvite.
+     */
+    data: XOR<ClientEngagementPreviewInviteCreateInput, ClientEngagementPreviewInviteUncheckedCreateInput>
+  }
+
+  /**
+   * ClientEngagementPreviewInvite createMany
+   */
+  export type ClientEngagementPreviewInviteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ClientEngagementPreviewInvites.
+     */
+    data: ClientEngagementPreviewInviteCreateManyInput | ClientEngagementPreviewInviteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClientEngagementPreviewInvite createManyAndReturn
+   */
+  export type ClientEngagementPreviewInviteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * The data used to create many ClientEngagementPreviewInvites.
+     */
+    data: ClientEngagementPreviewInviteCreateManyInput | ClientEngagementPreviewInviteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClientEngagementPreviewInvite update
+   */
+  export type ClientEngagementPreviewInviteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ClientEngagementPreviewInvite.
+     */
+    data: XOR<ClientEngagementPreviewInviteUpdateInput, ClientEngagementPreviewInviteUncheckedUpdateInput>
+    /**
+     * Choose, which ClientEngagementPreviewInvite to update.
+     */
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+  }
+
+  /**
+   * ClientEngagementPreviewInvite updateMany
+   */
+  export type ClientEngagementPreviewInviteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ClientEngagementPreviewInvites.
+     */
+    data: XOR<ClientEngagementPreviewInviteUpdateManyMutationInput, ClientEngagementPreviewInviteUncheckedUpdateManyInput>
+    /**
+     * Filter which ClientEngagementPreviewInvites to update
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * Limit how many ClientEngagementPreviewInvites to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClientEngagementPreviewInvite updateManyAndReturn
+   */
+  export type ClientEngagementPreviewInviteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * The data used to update ClientEngagementPreviewInvites.
+     */
+    data: XOR<ClientEngagementPreviewInviteUpdateManyMutationInput, ClientEngagementPreviewInviteUncheckedUpdateManyInput>
+    /**
+     * Filter which ClientEngagementPreviewInvites to update
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * Limit how many ClientEngagementPreviewInvites to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClientEngagementPreviewInvite upsert
+   */
+  export type ClientEngagementPreviewInviteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ClientEngagementPreviewInvite to update in case it exists.
+     */
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    /**
+     * In case the ClientEngagementPreviewInvite found by the `where` argument doesn't exist, create a new ClientEngagementPreviewInvite with this data.
+     */
+    create: XOR<ClientEngagementPreviewInviteCreateInput, ClientEngagementPreviewInviteUncheckedCreateInput>
+    /**
+     * In case the ClientEngagementPreviewInvite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ClientEngagementPreviewInviteUpdateInput, ClientEngagementPreviewInviteUncheckedUpdateInput>
+  }
+
+  /**
+   * ClientEngagementPreviewInvite delete
+   */
+  export type ClientEngagementPreviewInviteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
+    /**
+     * Filter which ClientEngagementPreviewInvite to delete.
+     */
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+  }
+
+  /**
+   * ClientEngagementPreviewInvite deleteMany
+   */
+  export type ClientEngagementPreviewInviteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClientEngagementPreviewInvites to delete
+     */
+    where?: ClientEngagementPreviewInviteWhereInput
+    /**
+     * Limit how many ClientEngagementPreviewInvites to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClientEngagementPreviewInvite without action
+   */
+  export type ClientEngagementPreviewInviteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagementPreviewInvite
+     */
+    select?: ClientEngagementPreviewInviteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagementPreviewInvite
+     */
+    omit?: ClientEngagementPreviewInviteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementPreviewInviteInclude<ExtArgs> | null
   }
 
 
@@ -72880,6 +74177,7 @@ export namespace Prisma {
     createdAt?: boolean
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+    clientEngagementHosted?: boolean | HostedAsset$clientEngagementHostedArgs<ExtArgs>
   }, ExtArgs["result"]["hostedAsset"]>
 
   export type HostedAssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -72929,6 +74227,7 @@ export namespace Prisma {
   export type HostedAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+    clientEngagementHosted?: boolean | HostedAsset$clientEngagementHostedArgs<ExtArgs>
   }
   export type HostedAssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
@@ -72944,6 +74243,7 @@ export namespace Prisma {
     objects: {
       folder: Prisma.$HostedFolderPayload<ExtArgs> | null
       uploadedBy: Prisma.$UserPayload<ExtArgs>
+      clientEngagementHosted: Prisma.$ClientEngagementPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -73352,6 +74652,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     folder<T extends HostedAsset$folderArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$folderArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     uploadedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    clientEngagementHosted<T extends HostedAsset$clientEngagementHostedArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$clientEngagementHostedArgs<ExtArgs>>): Prisma__ClientEngagementClient<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -73803,6 +75104,25 @@ export namespace Prisma {
      */
     include?: HostedFolderInclude<ExtArgs> | null
     where?: HostedFolderWhereInput
+  }
+
+  /**
+   * HostedAsset.clientEngagementHosted
+   */
+  export type HostedAsset$clientEngagementHostedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientEngagement
+     */
+    select?: ClientEngagementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientEngagement
+     */
+    omit?: ClientEngagementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientEngagementInclude<ExtArgs> | null
+    where?: ClientEngagementWhereInput
   }
 
   /**
@@ -78900,6 +80220,7 @@ export namespace Prisma {
     createdByUserId: 'createdByUserId',
     updatedByUserId: 'updatedByUserId',
     finalizedAt: 'finalizedAt',
+    hostedAssetId: 'hostedAssetId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -78920,6 +80241,19 @@ export namespace Prisma {
   };
 
   export type ClientEngagementRevisionScalarFieldEnum = (typeof ClientEngagementRevisionScalarFieldEnum)[keyof typeof ClientEngagementRevisionScalarFieldEnum]
+
+
+  export const ClientEngagementPreviewInviteScalarFieldEnum: {
+    id: 'id',
+    engagementId: 'engagementId',
+    token: 'token',
+    expiresAt: 'expiresAt',
+    revokedAt: 'revokedAt',
+    createdByUserId: 'createdByUserId',
+    createdAt: 'createdAt'
+  };
+
+  export type ClientEngagementPreviewInviteScalarFieldEnum = (typeof ClientEngagementPreviewInviteScalarFieldEnum)[keyof typeof ClientEngagementPreviewInviteScalarFieldEnum]
 
 
   export const OrganizationMemberScalarFieldEnum: {
@@ -80136,6 +81470,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementListRelationFilter
     clientEngagementsUpdated?: ClientEngagementListRelationFilter
     clientEngagementRevisions?: ClientEngagementRevisionListRelationFilter
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteListRelationFilter
     organizationMembers?: OrganizationMemberListRelationFilter
     inboxThreadsAsClient?: InboxThreadListRelationFilter
     inboxThreadsAssigned?: InboxThreadListRelationFilter
@@ -80208,6 +81543,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementOrderByRelationAggregateInput
     clientEngagementsUpdated?: ClientEngagementOrderByRelationAggregateInput
     clientEngagementRevisions?: ClientEngagementRevisionOrderByRelationAggregateInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteOrderByRelationAggregateInput
     organizationMembers?: OrganizationMemberOrderByRelationAggregateInput
     inboxThreadsAsClient?: InboxThreadOrderByRelationAggregateInput
     inboxThreadsAssigned?: InboxThreadOrderByRelationAggregateInput
@@ -80283,6 +81619,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementListRelationFilter
     clientEngagementsUpdated?: ClientEngagementListRelationFilter
     clientEngagementRevisions?: ClientEngagementRevisionListRelationFilter
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteListRelationFilter
     organizationMembers?: OrganizationMemberListRelationFilter
     inboxThreadsAsClient?: InboxThreadListRelationFilter
     inboxThreadsAssigned?: InboxThreadListRelationFilter
@@ -83610,14 +84947,17 @@ export namespace Prisma {
     createdByUserId?: StringFilter<"ClientEngagement"> | string
     updatedByUserId?: StringNullableFilter<"ClientEngagement"> | string | null
     finalizedAt?: DateTimeNullableFilter<"ClientEngagement"> | Date | string | null
+    hostedAssetId?: StringNullableFilter<"ClientEngagement"> | string | null
     createdAt?: DateTimeFilter<"ClientEngagement"> | Date | string
     updatedAt?: DateTimeFilter<"ClientEngagement"> | Date | string
     matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    hostedAsset?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     revisions?: ClientEngagementRevisionListRelationFilter
     installments?: EngagementInstallmentListRelationFilter
+    previewInvites?: ClientEngagementPreviewInviteListRelationFilter
   }
 
   export type ClientEngagementOrderByWithRelationInput = {
@@ -83633,18 +84973,22 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrderInput | SortOrder
     finalizedAt?: SortOrderInput | SortOrder
+    hostedAssetId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     matter?: MatterOrderByWithRelationInput
     organization?: EmployerOrganizationOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     updatedBy?: UserOrderByWithRelationInput
+    hostedAsset?: HostedAssetOrderByWithRelationInput
     revisions?: ClientEngagementRevisionOrderByRelationAggregateInput
     installments?: EngagementInstallmentOrderByRelationAggregateInput
+    previewInvites?: ClientEngagementPreviewInviteOrderByRelationAggregateInput
   }
 
   export type ClientEngagementWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    hostedAssetId?: string
     AND?: ClientEngagementWhereInput | ClientEngagementWhereInput[]
     OR?: ClientEngagementWhereInput[]
     NOT?: ClientEngagementWhereInput | ClientEngagementWhereInput[]
@@ -83665,9 +85009,11 @@ export namespace Prisma {
     organization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    hostedAsset?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     revisions?: ClientEngagementRevisionListRelationFilter
     installments?: EngagementInstallmentListRelationFilter
-  }, "id">
+    previewInvites?: ClientEngagementPreviewInviteListRelationFilter
+  }, "id" | "hostedAssetId">
 
   export type ClientEngagementOrderByWithAggregationInput = {
     id?: SortOrder
@@ -83682,6 +85028,7 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrderInput | SortOrder
     finalizedAt?: SortOrderInput | SortOrder
+    hostedAssetId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ClientEngagementCountOrderByAggregateInput
@@ -83705,6 +85052,7 @@ export namespace Prisma {
     createdByUserId?: StringWithAggregatesFilter<"ClientEngagement"> | string
     updatedByUserId?: StringNullableWithAggregatesFilter<"ClientEngagement"> | string | null
     finalizedAt?: DateTimeNullableWithAggregatesFilter<"ClientEngagement"> | Date | string | null
+    hostedAssetId?: StringNullableWithAggregatesFilter<"ClientEngagement"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ClientEngagement"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClientEngagement"> | Date | string
   }
@@ -83788,6 +85136,74 @@ export namespace Prisma {
     pdfSha256?: StringWithAggregatesFilter<"ClientEngagementRevision"> | string
     generatedAt?: DateTimeWithAggregatesFilter<"ClientEngagementRevision"> | Date | string
     generatedByUserId?: StringWithAggregatesFilter<"ClientEngagementRevision"> | string
+  }
+
+  export type ClientEngagementPreviewInviteWhereInput = {
+    AND?: ClientEngagementPreviewInviteWhereInput | ClientEngagementPreviewInviteWhereInput[]
+    OR?: ClientEngagementPreviewInviteWhereInput[]
+    NOT?: ClientEngagementPreviewInviteWhereInput | ClientEngagementPreviewInviteWhereInput[]
+    id?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    engagementId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    token?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    expiresAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"ClientEngagementPreviewInvite"> | Date | string | null
+    createdByUserId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    createdAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
+    engagement?: XOR<ClientEngagementScalarRelationFilter, ClientEngagementWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ClientEngagementPreviewInviteOrderByWithRelationInput = {
+    id?: SortOrder
+    engagementId?: SortOrder
+    token?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    engagement?: ClientEngagementOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type ClientEngagementPreviewInviteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    token?: string
+    AND?: ClientEngagementPreviewInviteWhereInput | ClientEngagementPreviewInviteWhereInput[]
+    OR?: ClientEngagementPreviewInviteWhereInput[]
+    NOT?: ClientEngagementPreviewInviteWhereInput | ClientEngagementPreviewInviteWhereInput[]
+    engagementId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    expiresAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"ClientEngagementPreviewInvite"> | Date | string | null
+    createdByUserId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    createdAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
+    engagement?: XOR<ClientEngagementScalarRelationFilter, ClientEngagementWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "token">
+
+  export type ClientEngagementPreviewInviteOrderByWithAggregationInput = {
+    id?: SortOrder
+    engagementId?: SortOrder
+    token?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+    _count?: ClientEngagementPreviewInviteCountOrderByAggregateInput
+    _max?: ClientEngagementPreviewInviteMaxOrderByAggregateInput
+    _min?: ClientEngagementPreviewInviteMinOrderByAggregateInput
+  }
+
+  export type ClientEngagementPreviewInviteScalarWhereWithAggregatesInput = {
+    AND?: ClientEngagementPreviewInviteScalarWhereWithAggregatesInput | ClientEngagementPreviewInviteScalarWhereWithAggregatesInput[]
+    OR?: ClientEngagementPreviewInviteScalarWhereWithAggregatesInput[]
+    NOT?: ClientEngagementPreviewInviteScalarWhereWithAggregatesInput | ClientEngagementPreviewInviteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ClientEngagementPreviewInvite"> | string
+    engagementId?: StringWithAggregatesFilter<"ClientEngagementPreviewInvite"> | string
+    token?: StringWithAggregatesFilter<"ClientEngagementPreviewInvite"> | string
+    expiresAt?: DateTimeWithAggregatesFilter<"ClientEngagementPreviewInvite"> | Date | string
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"ClientEngagementPreviewInvite"> | Date | string | null
+    createdByUserId?: StringWithAggregatesFilter<"ClientEngagementPreviewInvite"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ClientEngagementPreviewInvite"> | Date | string
   }
 
   export type OrganizationMemberWhereInput = {
@@ -85047,6 +86463,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
     folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    clientEngagementHosted?: XOR<ClientEngagementNullableScalarRelationFilter, ClientEngagementWhereInput> | null
   }
 
   export type HostedAssetOrderByWithRelationInput = {
@@ -85062,6 +86479,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     folder?: HostedFolderOrderByWithRelationInput
     uploadedBy?: UserOrderByWithRelationInput
+    clientEngagementHosted?: ClientEngagementOrderByWithRelationInput
   }
 
   export type HostedAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -85080,6 +86498,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"HostedAsset"> | Date | string
     folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    clientEngagementHosted?: XOR<ClientEngagementNullableScalarRelationFilter, ClientEngagementWhereInput> | null
   }, "id">
 
   export type HostedAssetOrderByWithAggregationInput = {
@@ -85467,6 +86886,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -85539,6 +86959,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -85611,6 +87032,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -85683,6 +87105,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -89245,8 +90668,10 @@ export namespace Prisma {
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateInput = {
@@ -89262,10 +90687,12 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUpdateInput = {
@@ -89283,8 +90710,10 @@ export namespace Prisma {
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateInput = {
@@ -89300,10 +90729,12 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementCreateManyInput = {
@@ -89319,6 +90750,7 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -89349,6 +90781,7 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89433,6 +90866,74 @@ export namespace Prisma {
     pdfSha256?: StringFieldUpdateOperationsInput | string
     generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     generatedByUserId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ClientEngagementPreviewInviteCreateInput = {
+    id?: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    engagement: ClientEngagementCreateNestedOneWithoutPreviewInvitesInput
+    createdBy: UserCreateNestedOneWithoutClientEngagementPreviewInvitesCreatedInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedCreateInput = {
+    id?: string
+    engagementId: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    engagement?: ClientEngagementUpdateOneRequiredWithoutPreviewInvitesNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutClientEngagementPreviewInvitesCreatedNestedInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    engagementId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteCreateManyInput = {
+    id?: string
+    engagementId: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    engagementId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrganizationMemberCreateInput = {
@@ -90779,6 +92280,7 @@ export namespace Prisma {
     createdAt?: Date | string
     folder?: HostedFolderCreateNestedOneWithoutAssetsInput
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetUncheckedCreateInput = {
@@ -90792,6 +92294,7 @@ export namespace Prisma {
     folderId?: string | null
     uploadedById: string
     createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetUpdateInput = {
@@ -90805,6 +92308,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetUncheckedUpdateInput = {
@@ -90818,6 +92322,7 @@ export namespace Prisma {
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetCreateManyInput = {
@@ -91401,6 +92906,12 @@ export namespace Prisma {
     none?: ClientEngagementRevisionWhereInput
   }
 
+  export type ClientEngagementPreviewInviteListRelationFilter = {
+    every?: ClientEngagementPreviewInviteWhereInput
+    some?: ClientEngagementPreviewInviteWhereInput
+    none?: ClientEngagementPreviewInviteWhereInput
+  }
+
   export type OrganizationMemberListRelationFilter = {
     every?: OrganizationMemberWhereInput
     some?: OrganizationMemberWhereInput
@@ -91573,6 +93084,10 @@ export namespace Prisma {
   }
 
   export type ClientEngagementRevisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ClientEngagementPreviewInviteOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -94117,6 +95632,11 @@ export namespace Prisma {
     not?: NestedEnumClientEngagementStatusFilter<$PrismaModel> | $Enums.ClientEngagementStatus
   }
 
+  export type HostedAssetNullableScalarRelationFilter = {
+    is?: HostedAssetWhereInput | null
+    isNot?: HostedAssetWhereInput | null
+  }
+
   export type EngagementInstallmentListRelationFilter = {
     every?: EngagementInstallmentWhereInput
     some?: EngagementInstallmentWhereInput
@@ -94140,6 +95660,7 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     finalizedAt?: SortOrder
+    hostedAssetId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -94156,6 +95677,7 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     finalizedAt?: SortOrder
+    hostedAssetId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -94172,6 +95694,7 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     finalizedAt?: SortOrder
+    hostedAssetId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -94236,6 +95759,36 @@ export namespace Prisma {
 
   export type ClientEngagementRevisionSumOrderByAggregateInput = {
     version?: SortOrder
+  }
+
+  export type ClientEngagementPreviewInviteCountOrderByAggregateInput = {
+    id?: SortOrder
+    engagementId?: SortOrder
+    token?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClientEngagementPreviewInviteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    engagementId?: SortOrder
+    token?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClientEngagementPreviewInviteMinOrderByAggregateInput = {
+    id?: SortOrder
+    engagementId?: SortOrder
+    token?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type EnumOrgRoleFilter<$PrismaModel = never> = {
@@ -95240,6 +96793,11 @@ export namespace Prisma {
     not?: NestedEnumHostedAssetSourceFilter<$PrismaModel> | $Enums.HostedAssetSource
   }
 
+  export type ClientEngagementNullableScalarRelationFilter = {
+    is?: ClientEngagementWhereInput | null
+    isNot?: ClientEngagementWhereInput | null
+  }
+
   export type HostedAssetCountOrderByAggregateInput = {
     id?: SortOrder
     storageKey?: SortOrder
@@ -95754,6 +97312,13 @@ export namespace Prisma {
     connect?: ClientEngagementRevisionWhereUniqueInput | ClientEngagementRevisionWhereUniqueInput[]
   }
 
+  export type ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput> | ClientEngagementPreviewInviteCreateWithoutCreatedByInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput | ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyCreatedByInputEnvelope
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+  }
+
   export type OrganizationMemberCreateNestedManyWithoutUserInput = {
     create?: XOR<OrganizationMemberCreateWithoutUserInput, OrganizationMemberUncheckedCreateWithoutUserInput> | OrganizationMemberCreateWithoutUserInput[] | OrganizationMemberUncheckedCreateWithoutUserInput[]
     connectOrCreate?: OrganizationMemberCreateOrConnectWithoutUserInput | OrganizationMemberCreateOrConnectWithoutUserInput[]
@@ -96129,6 +97694,13 @@ export namespace Prisma {
     connectOrCreate?: ClientEngagementRevisionCreateOrConnectWithoutGeneratedByInput | ClientEngagementRevisionCreateOrConnectWithoutGeneratedByInput[]
     createMany?: ClientEngagementRevisionCreateManyGeneratedByInputEnvelope
     connect?: ClientEngagementRevisionWhereUniqueInput | ClientEngagementRevisionWhereUniqueInput[]
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput> | ClientEngagementPreviewInviteCreateWithoutCreatedByInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput | ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyCreatedByInputEnvelope
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
   }
 
   export type OrganizationMemberUncheckedCreateNestedManyWithoutUserInput = {
@@ -96758,6 +98330,20 @@ export namespace Prisma {
     update?: ClientEngagementRevisionUpdateWithWhereUniqueWithoutGeneratedByInput | ClientEngagementRevisionUpdateWithWhereUniqueWithoutGeneratedByInput[]
     updateMany?: ClientEngagementRevisionUpdateManyWithWhereWithoutGeneratedByInput | ClientEngagementRevisionUpdateManyWithWhereWithoutGeneratedByInput[]
     deleteMany?: ClientEngagementRevisionScalarWhereInput | ClientEngagementRevisionScalarWhereInput[]
+  }
+
+  export type ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput> | ClientEngagementPreviewInviteCreateWithoutCreatedByInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput | ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutCreatedByInput | ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyCreatedByInputEnvelope
+    set?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    disconnect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    delete?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    update?: ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutCreatedByInput | ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ClientEngagementPreviewInviteUpdateManyWithWhereWithoutCreatedByInput | ClientEngagementPreviewInviteUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
   }
 
   export type OrganizationMemberUpdateManyWithoutUserNestedInput = {
@@ -97510,6 +99096,20 @@ export namespace Prisma {
     update?: ClientEngagementRevisionUpdateWithWhereUniqueWithoutGeneratedByInput | ClientEngagementRevisionUpdateWithWhereUniqueWithoutGeneratedByInput[]
     updateMany?: ClientEngagementRevisionUpdateManyWithWhereWithoutGeneratedByInput | ClientEngagementRevisionUpdateManyWithWhereWithoutGeneratedByInput[]
     deleteMany?: ClientEngagementRevisionScalarWhereInput | ClientEngagementRevisionScalarWhereInput[]
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput> | ClientEngagementPreviewInviteCreateWithoutCreatedByInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput | ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput[]
+    upsert?: ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutCreatedByInput | ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyCreatedByInputEnvelope
+    set?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    disconnect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    delete?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    update?: ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutCreatedByInput | ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: ClientEngagementPreviewInviteUpdateManyWithWhereWithoutCreatedByInput | ClientEngagementPreviewInviteUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
   }
 
   export type OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput = {
@@ -101601,6 +103201,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type HostedAssetCreateNestedOneWithoutClientEngagementHostedInput = {
+    create?: XOR<HostedAssetCreateWithoutClientEngagementHostedInput, HostedAssetUncheckedCreateWithoutClientEngagementHostedInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutClientEngagementHostedInput
+    connect?: HostedAssetWhereUniqueInput
+  }
+
   export type ClientEngagementRevisionCreateNestedManyWithoutEngagementInput = {
     create?: XOR<ClientEngagementRevisionCreateWithoutEngagementInput, ClientEngagementRevisionUncheckedCreateWithoutEngagementInput> | ClientEngagementRevisionCreateWithoutEngagementInput[] | ClientEngagementRevisionUncheckedCreateWithoutEngagementInput[]
     connectOrCreate?: ClientEngagementRevisionCreateOrConnectWithoutEngagementInput | ClientEngagementRevisionCreateOrConnectWithoutEngagementInput[]
@@ -101615,6 +103221,13 @@ export namespace Prisma {
     connect?: EngagementInstallmentWhereUniqueInput | EngagementInstallmentWhereUniqueInput[]
   }
 
+  export type ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput> | ClientEngagementPreviewInviteCreateWithoutEngagementInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput | ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyEngagementInputEnvelope
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+  }
+
   export type ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput = {
     create?: XOR<ClientEngagementRevisionCreateWithoutEngagementInput, ClientEngagementRevisionUncheckedCreateWithoutEngagementInput> | ClientEngagementRevisionCreateWithoutEngagementInput[] | ClientEngagementRevisionUncheckedCreateWithoutEngagementInput[]
     connectOrCreate?: ClientEngagementRevisionCreateOrConnectWithoutEngagementInput | ClientEngagementRevisionCreateOrConnectWithoutEngagementInput[]
@@ -101627,6 +103240,13 @@ export namespace Prisma {
     connectOrCreate?: EngagementInstallmentCreateOrConnectWithoutEngagementInput | EngagementInstallmentCreateOrConnectWithoutEngagementInput[]
     createMany?: EngagementInstallmentCreateManyEngagementInputEnvelope
     connect?: EngagementInstallmentWhereUniqueInput | EngagementInstallmentWhereUniqueInput[]
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput> | ClientEngagementPreviewInviteCreateWithoutEngagementInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput | ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyEngagementInputEnvelope
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
   }
 
   export type EnumClientEngagementStatusFieldUpdateOperationsInput = {
@@ -101671,6 +103291,16 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutClientEngagementsUpdatedInput, UserUpdateWithoutClientEngagementsUpdatedInput>, UserUncheckedUpdateWithoutClientEngagementsUpdatedInput>
   }
 
+  export type HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutClientEngagementHostedInput, HostedAssetUncheckedCreateWithoutClientEngagementHostedInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutClientEngagementHostedInput
+    upsert?: HostedAssetUpsertWithoutClientEngagementHostedInput
+    disconnect?: HostedAssetWhereInput | boolean
+    delete?: HostedAssetWhereInput | boolean
+    connect?: HostedAssetWhereUniqueInput
+    update?: XOR<XOR<HostedAssetUpdateToOneWithWhereWithoutClientEngagementHostedInput, HostedAssetUpdateWithoutClientEngagementHostedInput>, HostedAssetUncheckedUpdateWithoutClientEngagementHostedInput>
+  }
+
   export type ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput = {
     create?: XOR<ClientEngagementRevisionCreateWithoutEngagementInput, ClientEngagementRevisionUncheckedCreateWithoutEngagementInput> | ClientEngagementRevisionCreateWithoutEngagementInput[] | ClientEngagementRevisionUncheckedCreateWithoutEngagementInput[]
     connectOrCreate?: ClientEngagementRevisionCreateOrConnectWithoutEngagementInput | ClientEngagementRevisionCreateOrConnectWithoutEngagementInput[]
@@ -101697,6 +103327,20 @@ export namespace Prisma {
     update?: EngagementInstallmentUpdateWithWhereUniqueWithoutEngagementInput | EngagementInstallmentUpdateWithWhereUniqueWithoutEngagementInput[]
     updateMany?: EngagementInstallmentUpdateManyWithWhereWithoutEngagementInput | EngagementInstallmentUpdateManyWithWhereWithoutEngagementInput[]
     deleteMany?: EngagementInstallmentScalarWhereInput | EngagementInstallmentScalarWhereInput[]
+  }
+
+  export type ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput> | ClientEngagementPreviewInviteCreateWithoutEngagementInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput | ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput[]
+    upsert?: ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutEngagementInput | ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutEngagementInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyEngagementInputEnvelope
+    set?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    disconnect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    delete?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    update?: ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutEngagementInput | ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutEngagementInput[]
+    updateMany?: ClientEngagementPreviewInviteUpdateManyWithWhereWithoutEngagementInput | ClientEngagementPreviewInviteUpdateManyWithWhereWithoutEngagementInput[]
+    deleteMany?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
   }
 
   export type ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput = {
@@ -101727,6 +103371,20 @@ export namespace Prisma {
     deleteMany?: EngagementInstallmentScalarWhereInput | EngagementInstallmentScalarWhereInput[]
   }
 
+  export type ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput = {
+    create?: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput> | ClientEngagementPreviewInviteCreateWithoutEngagementInput[] | ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput[]
+    connectOrCreate?: ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput | ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput[]
+    upsert?: ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutEngagementInput | ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutEngagementInput[]
+    createMany?: ClientEngagementPreviewInviteCreateManyEngagementInputEnvelope
+    set?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    disconnect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    delete?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    connect?: ClientEngagementPreviewInviteWhereUniqueInput | ClientEngagementPreviewInviteWhereUniqueInput[]
+    update?: ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutEngagementInput | ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutEngagementInput[]
+    updateMany?: ClientEngagementPreviewInviteUpdateManyWithWhereWithoutEngagementInput | ClientEngagementPreviewInviteUpdateManyWithWhereWithoutEngagementInput[]
+    deleteMany?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
+  }
+
   export type ClientEngagementCreateNestedOneWithoutRevisionsInput = {
     create?: XOR<ClientEngagementCreateWithoutRevisionsInput, ClientEngagementUncheckedCreateWithoutRevisionsInput>
     connectOrCreate?: ClientEngagementCreateOrConnectWithoutRevisionsInput
@@ -101753,6 +103411,34 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutClientEngagementRevisionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutClientEngagementRevisionsInput, UserUpdateWithoutClientEngagementRevisionsInput>, UserUncheckedUpdateWithoutClientEngagementRevisionsInput>
+  }
+
+  export type ClientEngagementCreateNestedOneWithoutPreviewInvitesInput = {
+    create?: XOR<ClientEngagementCreateWithoutPreviewInvitesInput, ClientEngagementUncheckedCreateWithoutPreviewInvitesInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutPreviewInvitesInput
+    connect?: ClientEngagementWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutClientEngagementPreviewInvitesCreatedInput = {
+    create?: XOR<UserCreateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutClientEngagementPreviewInvitesCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ClientEngagementUpdateOneRequiredWithoutPreviewInvitesNestedInput = {
+    create?: XOR<ClientEngagementCreateWithoutPreviewInvitesInput, ClientEngagementUncheckedCreateWithoutPreviewInvitesInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutPreviewInvitesInput
+    upsert?: ClientEngagementUpsertWithoutPreviewInvitesInput
+    connect?: ClientEngagementWhereUniqueInput
+    update?: XOR<XOR<ClientEngagementUpdateToOneWithWhereWithoutPreviewInvitesInput, ClientEngagementUpdateWithoutPreviewInvitesInput>, ClientEngagementUncheckedUpdateWithoutPreviewInvitesInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutClientEngagementPreviewInvitesCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutClientEngagementPreviewInvitesCreatedInput
+    upsert?: UserUpsertWithoutClientEngagementPreviewInvitesCreatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutClientEngagementPreviewInvitesCreatedInput, UserUpdateWithoutClientEngagementPreviewInvitesCreatedInput>, UserUncheckedUpdateWithoutClientEngagementPreviewInvitesCreatedInput>
   }
 
   export type EmployerOrganizationCreateNestedOneWithoutMembersInput = {
@@ -102729,6 +104415,18 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type ClientEngagementCreateNestedOneWithoutHostedAssetInput = {
+    create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
+    connect?: ClientEngagementWhereUniqueInput
+  }
+
+  export type ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput = {
+    create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
+    connect?: ClientEngagementWhereUniqueInput
+  }
+
   export type EnumHostedAssetSourceFieldUpdateOperationsInput = {
     set?: $Enums.HostedAssetSource
   }
@@ -102749,6 +104447,26 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutHostedAssetsUploadedInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHostedAssetsUploadedInput, UserUpdateWithoutHostedAssetsUploadedInput>, UserUncheckedUpdateWithoutHostedAssetsUploadedInput>
+  }
+
+  export type ClientEngagementUpdateOneWithoutHostedAssetNestedInput = {
+    create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
+    upsert?: ClientEngagementUpsertWithoutHostedAssetInput
+    disconnect?: ClientEngagementWhereInput | boolean
+    delete?: ClientEngagementWhereInput | boolean
+    connect?: ClientEngagementWhereUniqueInput
+    update?: XOR<XOR<ClientEngagementUpdateToOneWithWhereWithoutHostedAssetInput, ClientEngagementUpdateWithoutHostedAssetInput>, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
+  }
+
+  export type ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput = {
+    create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
+    connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
+    upsert?: ClientEngagementUpsertWithoutHostedAssetInput
+    disconnect?: ClientEngagementWhereInput | boolean
+    delete?: ClientEngagementWhereInput | boolean
+    connect?: ClientEngagementWhereUniqueInput
+    update?: XOR<XOR<ClientEngagementUpdateToOneWithWhereWithoutHostedAssetInput, ClientEngagementUpdateWithoutHostedAssetInput>, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
   }
 
   export type ClientEngagementCreateNestedOneWithoutInstallmentsInput = {
@@ -105286,8 +107004,10 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutClientEngagementsInput
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutCreatedByInput = {
@@ -105302,10 +107022,12 @@ export namespace Prisma {
     clientLabel?: string | null
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutCreatedByInput = {
@@ -105332,8 +107054,10 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutClientEngagementsInput
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutUpdatedByInput = {
@@ -105348,10 +107072,12 @@ export namespace Prisma {
     clientLabel?: string | null
     createdByUserId: string
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutUpdatedByInput = {
@@ -105393,6 +107119,34 @@ export namespace Prisma {
 
   export type ClientEngagementRevisionCreateManyGeneratedByInputEnvelope = {
     data: ClientEngagementRevisionCreateManyGeneratedByInput | ClientEngagementRevisionCreateManyGeneratedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ClientEngagementPreviewInviteCreateWithoutCreatedByInput = {
+    id?: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    engagement: ClientEngagementCreateNestedOneWithoutPreviewInvitesInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    engagementId: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ClientEngagementPreviewInviteCreateOrConnectWithoutCreatedByInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    create: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ClientEngagementPreviewInviteCreateManyCreatedByInputEnvelope = {
+    data: ClientEngagementPreviewInviteCreateManyCreatedByInput | ClientEngagementPreviewInviteCreateManyCreatedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -106072,6 +107826,7 @@ export namespace Prisma {
     source: $Enums.HostedAssetSource
     createdAt?: Date | string
     folder?: HostedFolderCreateNestedOneWithoutAssetsInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetUncheckedCreateWithoutUploadedByInput = {
@@ -106084,6 +107839,7 @@ export namespace Prisma {
     source: $Enums.HostedAssetSource
     folderId?: string | null
     createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetCreateOrConnectWithoutUploadedByInput = {
@@ -107290,6 +109046,7 @@ export namespace Prisma {
     createdByUserId?: StringFilter<"ClientEngagement"> | string
     updatedByUserId?: StringNullableFilter<"ClientEngagement"> | string | null
     finalizedAt?: DateTimeNullableFilter<"ClientEngagement"> | Date | string | null
+    hostedAssetId?: StringNullableFilter<"ClientEngagement"> | string | null
     createdAt?: DateTimeFilter<"ClientEngagement"> | Date | string
     updatedAt?: DateTimeFilter<"ClientEngagement"> | Date | string
   }
@@ -107339,6 +109096,35 @@ export namespace Prisma {
     pdfSha256?: StringFilter<"ClientEngagementRevision"> | string
     generatedAt?: DateTimeFilter<"ClientEngagementRevision"> | Date | string
     generatedByUserId?: StringFilter<"ClientEngagementRevision"> | string
+  }
+
+  export type ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    update: XOR<ClientEngagementPreviewInviteUpdateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<ClientEngagementPreviewInviteCreateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    data: XOR<ClientEngagementPreviewInviteUpdateWithoutCreatedByInput, ClientEngagementPreviewInviteUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type ClientEngagementPreviewInviteUpdateManyWithWhereWithoutCreatedByInput = {
+    where: ClientEngagementPreviewInviteScalarWhereInput
+    data: XOR<ClientEngagementPreviewInviteUpdateManyMutationInput, ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type ClientEngagementPreviewInviteScalarWhereInput = {
+    AND?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
+    OR?: ClientEngagementPreviewInviteScalarWhereInput[]
+    NOT?: ClientEngagementPreviewInviteScalarWhereInput | ClientEngagementPreviewInviteScalarWhereInput[]
+    id?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    engagementId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    token?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    expiresAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"ClientEngagementPreviewInvite"> | Date | string | null
+    createdByUserId?: StringFilter<"ClientEngagementPreviewInvite"> | string
+    createdAt?: DateTimeFilter<"ClientEngagementPreviewInvite"> | Date | string
   }
 
   export type OrganizationMemberUpsertWithWhereUniqueWithoutUserInput = {
@@ -107986,6 +109772,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -108057,6 +109844,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -108144,6 +109932,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -108215,6 +110004,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -108286,6 +110076,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -108357,6 +110148,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -108444,6 +110236,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -108515,6 +110308,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -108586,6 +110380,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -108657,6 +110452,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -108733,6 +110529,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -108804,6 +110601,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -108891,6 +110689,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -108962,6 +110761,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -109044,6 +110844,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -109115,6 +110916,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -109234,6 +111036,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -109305,6 +111108,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -109381,6 +111185,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -109452,6 +111257,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -110015,6 +111821,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -110086,6 +111893,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -110168,6 +111976,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -110239,6 +112048,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -110531,6 +112341,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -110602,6 +112413,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -110981,8 +112793,10 @@ export namespace Prisma {
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutMatterInput = {
@@ -110997,10 +112811,12 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutMatterInput = {
@@ -111663,6 +113479,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -111734,6 +113551,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -112412,6 +114230,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -112483,6 +114302,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -112559,6 +114379,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -112630,6 +114451,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -112899,6 +114721,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -112970,6 +114793,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -113052,6 +114876,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -113123,6 +114948,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -113263,6 +115089,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -113334,6 +115161,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -113480,6 +115308,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -113551,6 +115380,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -113621,6 +115451,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -113692,6 +115523,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -113872,6 +115704,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -113943,6 +115776,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -114206,6 +116040,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -114277,6 +116112,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -114353,6 +116189,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -114424,6 +116261,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -114610,6 +116448,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -114681,6 +116520,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -114763,6 +116603,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -114834,6 +116675,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -114998,6 +116840,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -115069,6 +116912,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -115288,6 +117132,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -115359,6 +117204,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -116214,6 +118060,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -116285,6 +118132,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -116496,6 +118344,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -116567,6 +118416,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -116857,6 +118707,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -116928,6 +118779,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -117004,6 +118856,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -117075,6 +118928,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -117328,6 +119182,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -117399,6 +119254,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -117481,6 +119337,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -117552,6 +119409,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -117976,6 +119834,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -118047,6 +119906,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -118298,6 +120158,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -118369,6 +120230,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -118613,6 +120475,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -118684,6 +120547,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -118760,6 +120624,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -118831,6 +120696,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -119056,6 +120922,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -119127,6 +120994,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -119209,6 +121077,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -119280,6 +121149,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -119444,6 +121314,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -119515,6 +121386,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -119591,6 +121463,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -119662,6 +121535,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -119848,6 +121722,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -119919,6 +121794,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -120001,6 +121877,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -120072,6 +121949,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -120236,6 +122114,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -120307,6 +122186,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -120493,6 +122373,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -120564,6 +122445,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -120728,6 +122610,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -120799,6 +122682,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -120985,6 +122869,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -121056,6 +122941,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -121220,6 +123106,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -121291,6 +123178,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -121477,6 +123365,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -121548,6 +123437,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -121896,6 +123786,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -121967,6 +123858,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -122153,6 +124045,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -122224,6 +124117,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -122948,6 +124842,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -123019,6 +124914,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -123250,6 +125146,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -123321,6 +125218,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -123393,6 +125291,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -123464,6 +125363,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -123551,6 +125451,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -123622,6 +125523,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -124152,6 +126054,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -124223,6 +126126,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -124310,6 +126214,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -124381,6 +126286,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -124452,6 +126358,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -124523,6 +126430,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -124599,6 +126507,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -124670,6 +126579,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -124987,8 +126897,10 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutOrganizationInput = {
@@ -125003,10 +126915,12 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutOrganizationInput = {
@@ -125622,6 +127536,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -125693,6 +127608,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -125775,6 +127691,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -125846,6 +127763,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -126432,6 +128350,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -126503,6 +128422,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -126829,6 +128749,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -126900,6 +128821,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -127144,6 +129066,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -127215,6 +129138,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -127291,6 +129215,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -127362,6 +129287,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -127388,6 +129314,37 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutClientEngagementsUpdatedInput, UserUncheckedCreateWithoutClientEngagementsUpdatedInput>
+  }
+
+  export type HostedAssetCreateWithoutClientEngagementHostedInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+  }
+
+  export type HostedAssetUncheckedCreateWithoutClientEngagementHostedInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    folderId?: string | null
+    uploadedById: string
+    createdAt?: Date | string
+  }
+
+  export type HostedAssetCreateOrConnectWithoutClientEngagementHostedInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutClientEngagementHostedInput, HostedAssetUncheckedCreateWithoutClientEngagementHostedInput>
   }
 
   export type ClientEngagementRevisionCreateWithoutEngagementInput = {
@@ -127461,6 +129418,34 @@ export namespace Prisma {
 
   export type EngagementInstallmentCreateManyEngagementInputEnvelope = {
     data: EngagementInstallmentCreateManyEngagementInput | EngagementInstallmentCreateManyEngagementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ClientEngagementPreviewInviteCreateWithoutEngagementInput = {
+    id?: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutClientEngagementPreviewInvitesCreatedInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput = {
+    id?: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
+  export type ClientEngagementPreviewInviteCreateOrConnectWithoutEngagementInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    create: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput>
+  }
+
+  export type ClientEngagementPreviewInviteCreateManyEngagementInputEnvelope = {
+    data: ClientEngagementPreviewInviteCreateManyEngagementInput | ClientEngagementPreviewInviteCreateManyEngagementInput[]
     skipDuplicates?: boolean
   }
 
@@ -127709,6 +129694,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -127780,6 +129766,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -127862,6 +129849,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -127933,6 +129921,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -127954,6 +129943,43 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type HostedAssetUpsertWithoutClientEngagementHostedInput = {
+    update: XOR<HostedAssetUpdateWithoutClientEngagementHostedInput, HostedAssetUncheckedUpdateWithoutClientEngagementHostedInput>
+    create: XOR<HostedAssetCreateWithoutClientEngagementHostedInput, HostedAssetUncheckedCreateWithoutClientEngagementHostedInput>
+    where?: HostedAssetWhereInput
+  }
+
+  export type HostedAssetUpdateToOneWithWhereWithoutClientEngagementHostedInput = {
+    where?: HostedAssetWhereInput
+    data: XOR<HostedAssetUpdateWithoutClientEngagementHostedInput, HostedAssetUncheckedUpdateWithoutClientEngagementHostedInput>
+  }
+
+  export type HostedAssetUpdateWithoutClientEngagementHostedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutClientEngagementHostedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -128007,6 +130033,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"EngagementInstallment"> | Date | string
   }
 
+  export type ClientEngagementPreviewInviteUpsertWithWhereUniqueWithoutEngagementInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    update: XOR<ClientEngagementPreviewInviteUpdateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedUpdateWithoutEngagementInput>
+    create: XOR<ClientEngagementPreviewInviteCreateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedCreateWithoutEngagementInput>
+  }
+
+  export type ClientEngagementPreviewInviteUpdateWithWhereUniqueWithoutEngagementInput = {
+    where: ClientEngagementPreviewInviteWhereUniqueInput
+    data: XOR<ClientEngagementPreviewInviteUpdateWithoutEngagementInput, ClientEngagementPreviewInviteUncheckedUpdateWithoutEngagementInput>
+  }
+
+  export type ClientEngagementPreviewInviteUpdateManyWithWhereWithoutEngagementInput = {
+    where: ClientEngagementPreviewInviteScalarWhereInput
+    data: XOR<ClientEngagementPreviewInviteUpdateManyMutationInput, ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementInput>
+  }
+
   export type ClientEngagementCreateWithoutRevisionsInput = {
     id?: string
     templateId: string
@@ -128022,7 +130064,9 @@ export namespace Prisma {
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutRevisionsInput = {
@@ -128038,9 +130082,11 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutRevisionsInput = {
@@ -128096,6 +130142,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -128167,6 +130214,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -128221,7 +130269,9 @@ export namespace Prisma {
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutRevisionsInput = {
@@ -128237,9 +130287,11 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementRevisionsInput = {
@@ -128301,6 +130353,7 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -128372,6 +130425,407 @@ export namespace Prisma {
     employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type ClientEngagementCreateWithoutPreviewInvitesInput = {
+    id?: string
+    templateId: string
+    status?: $Enums.ClientEngagementStatus
+    title: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    paramsHash: string
+    clientLabel?: string | null
+    finalizedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutClientEngagementsInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
+    createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
+    updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
+    revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
+    installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+  }
+
+  export type ClientEngagementUncheckedCreateWithoutPreviewInvitesInput = {
+    id?: string
+    templateId: string
+    status?: $Enums.ClientEngagementStatus
+    title: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    paramsHash: string
+    matterId?: string | null
+    organizationId?: string | null
+    clientLabel?: string | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
+    installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+  }
+
+  export type ClientEngagementCreateOrConnectWithoutPreviewInvitesInput = {
+    where: ClientEngagementWhereUniqueInput
+    create: XOR<ClientEngagementCreateWithoutPreviewInvitesInput, ClientEngagementUncheckedCreateWithoutPreviewInvitesInput>
+  }
+
+  export type UserCreateWithoutClientEngagementPreviewInvitesCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutClientEngagementPreviewInvitesCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput>
+  }
+
+  export type ClientEngagementUpsertWithoutPreviewInvitesInput = {
+    update: XOR<ClientEngagementUpdateWithoutPreviewInvitesInput, ClientEngagementUncheckedUpdateWithoutPreviewInvitesInput>
+    create: XOR<ClientEngagementCreateWithoutPreviewInvitesInput, ClientEngagementUncheckedCreateWithoutPreviewInvitesInput>
+    where?: ClientEngagementWhereInput
+  }
+
+  export type ClientEngagementUpdateToOneWithWhereWithoutPreviewInvitesInput = {
+    where?: ClientEngagementWhereInput
+    data: XOR<ClientEngagementUpdateWithoutPreviewInvitesInput, ClientEngagementUncheckedUpdateWithoutPreviewInvitesInput>
+  }
+
+  export type ClientEngagementUpdateWithoutPreviewInvitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumClientEngagementStatusFieldUpdateOperationsInput | $Enums.ClientEngagementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    paramsHash?: StringFieldUpdateOperationsInput | string
+    clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutClientEngagementsNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
+    updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
+    revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
+    installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+  }
+
+  export type ClientEngagementUncheckedUpdateWithoutPreviewInvitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumClientEngagementStatusFieldUpdateOperationsInput | $Enums.ClientEngagementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    paramsHash?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
+    installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+  }
+
+  export type UserUpsertWithoutClientEngagementPreviewInvitesCreatedInput = {
+    update: XOR<UserUpdateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedUpdateWithoutClientEngagementPreviewInvitesCreatedInput>
+    create: XOR<UserCreateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutClientEngagementPreviewInvitesCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutClientEngagementPreviewInvitesCreatedInput, UserUncheckedUpdateWithoutClientEngagementPreviewInvitesCreatedInput>
+  }
+
+  export type UserUpdateWithoutClientEngagementPreviewInvitesCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutClientEngagementPreviewInvitesCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -128525,6 +130979,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
     inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
@@ -128596,6 +131051,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
     inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -128770,6 +131226,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
     inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
@@ -128841,6 +131298,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
     inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -128992,6 +131450,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -129063,6 +131522,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -129139,6 +131599,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -129210,6 +131671,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -129519,6 +131981,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -129590,6 +132053,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -129672,6 +132136,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -129743,6 +132208,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -129902,6 +132368,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
     inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
@@ -129973,6 +132440,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
     inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -130270,6 +132738,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
@@ -130341,6 +132810,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -130456,6 +132926,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
     inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
@@ -130527,6 +132998,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
     inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -130848,6 +133320,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
@@ -130919,6 +133392,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -131047,6 +133521,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -131118,6 +133593,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -131278,6 +133754,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -131349,6 +133826,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -131581,6 +134059,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -131652,6 +134131,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -131826,6 +134306,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -131897,6 +134378,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -132304,6 +134786,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -132375,6 +134858,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -132451,6 +134935,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -132522,6 +135007,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -132598,6 +135084,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -132669,6 +135156,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -133164,6 +135652,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -133235,6 +135724,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -133317,6 +135807,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -133388,6 +135879,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -133470,6 +135962,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -133541,6 +136034,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -133932,6 +136426,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -134003,6 +136498,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -134079,6 +136575,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -134150,6 +136647,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -134226,6 +136724,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -134297,6 +136796,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -134744,6 +137244,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -134815,6 +137316,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -134897,6 +137399,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -134968,6 +137471,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -135050,6 +137554,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -135121,6 +137626,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -135332,6 +137838,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -135403,6 +137910,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -135479,6 +137987,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -135550,6 +138059,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -135773,6 +138283,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -135844,6 +138355,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -135926,6 +138438,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -135997,6 +138510,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -136068,6 +138582,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -136139,6 +138654,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -136343,6 +138859,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -136414,6 +138931,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -136501,6 +139019,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -136572,6 +139091,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -136794,6 +139314,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -136865,6 +139386,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -136948,6 +139470,7 @@ export namespace Prisma {
     source: $Enums.HostedAssetSource
     createdAt?: Date | string
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetUncheckedCreateWithoutFolderInput = {
@@ -136960,6 +139483,7 @@ export namespace Prisma {
     source: $Enums.HostedAssetSource
     uploadedById: string
     createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
   }
 
   export type HostedAssetCreateOrConnectWithoutFolderInput = {
@@ -137116,6 +139640,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -137187,6 +139712,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -137212,6 +139738,51 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutHostedAssetsUploadedInput, UserUncheckedCreateWithoutHostedAssetsUploadedInput>
+  }
+
+  export type ClientEngagementCreateWithoutHostedAssetInput = {
+    id?: string
+    templateId: string
+    status?: $Enums.ClientEngagementStatus
+    title: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    paramsHash: string
+    clientLabel?: string | null
+    finalizedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matter?: MatterCreateNestedOneWithoutClientEngagementsInput
+    organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
+    createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
+    updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
+    installments?: EngagementInstallmentCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
+  }
+
+  export type ClientEngagementUncheckedCreateWithoutHostedAssetInput = {
+    id?: string
+    templateId: string
+    status?: $Enums.ClientEngagementStatus
+    title: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    paramsHash: string
+    matterId?: string | null
+    organizationId?: string | null
+    clientLabel?: string | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    finalizedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
+    installments?: EngagementInstallmentUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
+  }
+
+  export type ClientEngagementCreateOrConnectWithoutHostedAssetInput = {
+    where: ClientEngagementWhereUniqueInput
+    create: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
   }
 
   export type HostedFolderUpsertWithoutAssetsInput = {
@@ -137303,6 +139874,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -137374,6 +139946,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -137396,6 +139969,57 @@ export namespace Prisma {
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
+  export type ClientEngagementUpsertWithoutHostedAssetInput = {
+    update: XOR<ClientEngagementUpdateWithoutHostedAssetInput, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
+    create: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
+    where?: ClientEngagementWhereInput
+  }
+
+  export type ClientEngagementUpdateToOneWithWhereWithoutHostedAssetInput = {
+    where?: ClientEngagementWhereInput
+    data: XOR<ClientEngagementUpdateWithoutHostedAssetInput, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
+  }
+
+  export type ClientEngagementUpdateWithoutHostedAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumClientEngagementStatusFieldUpdateOperationsInput | $Enums.ClientEngagementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    paramsHash?: StringFieldUpdateOperationsInput | string
+    clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matter?: MatterUpdateOneWithoutClientEngagementsNestedInput
+    organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
+    updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
+    installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
+  }
+
+  export type ClientEngagementUncheckedUpdateWithoutHostedAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumClientEngagementStatusFieldUpdateOperationsInput | $Enums.ClientEngagementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    paramsHash?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
+    installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
+  }
+
   export type ClientEngagementCreateWithoutInstallmentsInput = {
     id?: string
     templateId: string
@@ -137411,7 +140035,9 @@ export namespace Prisma {
     organization?: EmployerOrganizationCreateNestedOneWithoutClientEngagementsInput
     createdBy: UserCreateNestedOneWithoutClientEngagementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutClientEngagementsUpdatedInput
+    hostedAsset?: HostedAssetCreateNestedOneWithoutClientEngagementHostedInput
     revisions?: ClientEngagementRevisionCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementUncheckedCreateWithoutInstallmentsInput = {
@@ -137427,9 +140053,11 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     revisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutEngagementInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutEngagementInput
   }
 
   export type ClientEngagementCreateOrConnectWithoutInstallmentsInput = {
@@ -137484,7 +140112,9 @@ export namespace Prisma {
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutInstallmentsInput = {
@@ -137500,9 +140130,11 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type PaymentReceiptUpsertWithoutInstallmentInput = {
@@ -137660,6 +140292,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
@@ -137731,6 +140364,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
     clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
     organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
     inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
     inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
@@ -137818,6 +140452,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
@@ -137889,6 +140524,7 @@ export namespace Prisma {
     clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
     clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
     clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
     organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
     inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
     inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -138314,6 +140950,7 @@ export namespace Prisma {
     clientLabel?: string | null
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -138330,6 +140967,7 @@ export namespace Prisma {
     clientLabel?: string | null
     createdByUserId: string
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -138343,6 +140981,15 @@ export namespace Prisma {
     pdfStorageKey: string
     pdfSha256: string
     generatedAt?: Date | string
+  }
+
+  export type ClientEngagementPreviewInviteCreateManyCreatedByInput = {
+    id?: string
+    engagementId: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
   }
 
   export type OrganizationMemberCreateManyUserInput = {
@@ -140073,8 +142720,10 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutClientEngagementsNestedInput
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutCreatedByInput = {
@@ -140089,10 +142738,12 @@ export namespace Prisma {
     clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateManyWithoutCreatedByInput = {
@@ -140107,6 +142758,7 @@ export namespace Prisma {
     clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -140125,8 +142777,10 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutClientEngagementsNestedInput
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutUpdatedByInput = {
@@ -140141,10 +142795,12 @@ export namespace Prisma {
     clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: StringFieldUpdateOperationsInput | string
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateManyWithoutUpdatedByInput = {
@@ -140159,6 +142815,7 @@ export namespace Prisma {
     clientLabel?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: StringFieldUpdateOperationsInput | string
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -140194,6 +142851,33 @@ export namespace Prisma {
     pdfStorageKey?: StringFieldUpdateOperationsInput | string
     pdfSha256?: StringFieldUpdateOperationsInput | string
     generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    engagement?: ClientEngagementUpdateOneRequiredWithoutPreviewInvitesNestedInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    engagementId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    engagementId?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrganizationMemberUpdateWithoutUserInput = {
@@ -141001,6 +143685,7 @@ export namespace Prisma {
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutUploadedByInput = {
@@ -141013,6 +143698,7 @@ export namespace Prisma {
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetUncheckedUpdateManyWithoutUploadedByInput = {
@@ -142200,6 +144886,7 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -142678,8 +145365,10 @@ export namespace Prisma {
     organization?: EmployerOrganizationUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutMatterInput = {
@@ -142694,10 +145383,12 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateManyWithoutMatterInput = {
@@ -142712,6 +145403,7 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143875,6 +146567,7 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     finalizedAt?: Date | string | null
+    hostedAssetId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -144369,8 +147062,10 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutClientEngagementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutClientEngagementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutClientEngagementsUpdatedNestedInput
+    hostedAsset?: HostedAssetUpdateOneWithoutClientEngagementHostedNestedInput
     revisions?: ClientEngagementRevisionUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateWithoutOrganizationInput = {
@@ -144385,10 +147080,12 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
+    previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
   }
 
   export type ClientEngagementUncheckedUpdateManyWithoutOrganizationInput = {
@@ -144403,6 +147100,7 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -145094,6 +147792,15 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ClientEngagementPreviewInviteCreateManyEngagementInput = {
+    id?: string
+    token: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdByUserId: string
+    createdAt?: Date | string
+  }
+
   export type ClientEngagementRevisionUpdateWithoutEngagementInput = {
     id?: StringFieldUpdateOperationsInput | string
     version?: IntFieldUpdateOperationsInput | number
@@ -145172,6 +147879,33 @@ export namespace Prisma {
     markedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUpdateWithoutEngagementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutClientEngagementPreviewInvitesCreatedNestedInput
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateWithoutEngagementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmploymentContractCreateManyParentContractInput = {
@@ -145530,6 +148264,7 @@ export namespace Prisma {
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutFolderInput = {
@@ -145542,6 +148277,7 @@ export namespace Prisma {
     source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
   }
 
   export type HostedAssetUncheckedUpdateManyWithoutFolderInput = {

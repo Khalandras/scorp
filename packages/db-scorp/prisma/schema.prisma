@@ -411,6 +411,7 @@ model User {
   clientEngagementsCreated   ClientEngagement[]     @relation("ClientEngagementCreatedBy")
   clientEngagementsUpdated   ClientEngagement[]     @relation("ClientEngagementUpdatedBy")
   clientEngagementRevisions  ClientEngagementRevision[] @relation("ClientEngagementRevisionAuthor")
+  clientEngagementPreviewInvitesCreated ClientEngagementPreviewInvite[] @relation("ClientEngagementPreviewInviteAuthor")
   organizationMembers        OrganizationMember[]
   inboxThreadsAsClient       InboxThread[]        @relation("InboxClientUser")
   inboxThreadsAssigned       InboxThread[]        @relation("InboxAssignedTo")
@@ -1170,10 +1171,13 @@ model ClientEngagement {
   updatedByUserId    String?
   updatedBy          User?                    @relation("ClientEngagementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
   finalizedAt        DateTime?
+  hostedAssetId      String?                  @unique
+  hostedAsset        HostedAsset?             @relation("ClientEngagementHostedJpeg", fields: [hostedAssetId], references: [id], onDelete: SetNull)
   createdAt          DateTime                 @default(now())
   updatedAt          DateTime                 @updatedAt
   revisions          ClientEngagementRevision[]
   installments       EngagementInstallment[]
+  previewInvites     ClientEngagementPreviewInvite[]
 
   @@index([templateId, status])
   @@index([matterId])
@@ -1195,6 +1199,20 @@ model ClientEngagementRevision {
   generatedBy        User              @relation("ClientEngagementRevisionAuthor", fields: [generatedByUserId], references: [id], onDelete: Restrict)
 
   @@unique([engagementId, version])
+  @@index([engagementId])
+}
+
+model ClientEngagementPreviewInvite {
+  id              String           @id @default(cuid())
+  engagementId    String
+  engagement      ClientEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  token           String           @unique
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  createdByUserId String
+  createdBy       User             @relation("ClientEngagementPreviewInviteAuthor", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime         @default(now())
+
   @@index([engagementId])
 }
 
@@ -1508,6 +1526,7 @@ model HostedAsset {
   uploadedById   String
   uploadedBy     User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
   createdAt      DateTime          @default(now())
+  clientEngagementHosted ClientEngagement? @relation("ClientEngagementHostedJpeg")
 
   @@index([uploadedById])
   @@index([createdAt])

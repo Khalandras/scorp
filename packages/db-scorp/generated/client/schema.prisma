@@ -378,60 +378,61 @@ model User {
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 
-  profile                        UserProfile?
-  accessRequests                 AccessRequest[]
-  moderationLogs                 ModerationLog[]            @relation("ModerationActor")
-  moderationLogsAcknowledged     ModerationLog[]            @relation("ModerationAcknowledgedBy")
-  mattersAsClient                Matter[]                   @relation("MatterClient")
-  clientRecordsLinked            ClientRecord[]             @relation("ClientRecordPortalUser")
-  clientRecordsCreated           ClientRecord[]             @relation("ClientRecordCreatedBy")
-  matterAssignments              MatterAssignment[]         @relation("MatterAssignmentUser")
-  matterAssignmentsMade          MatterAssignment[]         @relation("MatterAssignmentAssignedBy")
-  matterEvents                   MatterEvent[]
-  commisPresencesAsLawyer        CommisPresence[]           @relation("CommisPresenceLawyer")
-  commisPresencesCreated         CommisPresence[]           @relation("CommisPresenceCreatedBy")
-  matterTimeSessions             MatterTimeSession[]
-  matterTasksAssigned            MatterTask[]               @relation("MatterTaskAssignee")
-  matterTasksCreated             MatterTask[]               @relation("MatterTaskCreator")
-  matterInternalNotes            MatterInternalNote[]
-  matterAuditLogs                MatterAuditLog[]
-  matterExportsCreated           MatterExport[]
-  portalNotifications            PortalNotification[]
-  evidenceVerified               PoliceReportAttachment[]   @relation("EvidenceVerifiedBy")
-  matterFavorites                MatterUserFavorite[]
-  reports                        PoliceReport[]
-  policeReportAttachmentsCreated PoliceReportAttachment[]   @relation("PoliceReportAttachmentCreatedBy")
-  evaluations                    SentenceEvaluation[]
-  attachments                    Attachment[]               @relation("AttachmentUploader")
-  sightingAuthor                 Sighting[]
-  employerOrganizationsOwned     EmployerOrganization[]     @relation("EmployerOrgOwner")
-  employerOrganizationsCreated   EmployerOrganization[]     @relation("EmployerOrgCreatedBy")
-  employmentContractsOwned       EmploymentContract[]       @relation("EmploymentContractOwner")
-  employmentContractsCreated     EmploymentContract[]       @relation("EmploymentContractCreatedBy")
-  clientEngagementsCreated       ClientEngagement[]         @relation("ClientEngagementCreatedBy")
-  clientEngagementsUpdated       ClientEngagement[]         @relation("ClientEngagementUpdatedBy")
-  clientEngagementRevisions      ClientEngagementRevision[] @relation("ClientEngagementRevisionAuthor")
-  organizationMembers            OrganizationMember[]
-  inboxThreadsAsClient           InboxThread[]              @relation("InboxClientUser")
-  inboxThreadsAssigned           InboxThread[]              @relation("InboxAssignedTo")
-  inboxMessagesAuthored          InboxMessage[]             @relation("InboxMessageAuthor")
-  portalInvitesCreated           PortalInvite[]             @relation("PortalInviteCreatedBy")
-  portalInvitesConsumed          PortalInvite[]             @relation("PortalInviteConsumedBy")
-  portalInvitesReserved          PortalInvite[]             @relation("PortalInviteReservedFor")
-  patronAttachmentRequests       PatronAttachmentRequest[]  @relation("PatronAttachmentRequester")
-  patronAttachmentResolved       PatronAttachmentRequest[]  @relation("PatronAttachmentResolver")
-  interOrgAgreementsCreated      InterOrgAgreement[]        @relation("InterOrgAgreementCreatedBy")
-  interOrgAgreementsUpdated      InterOrgAgreement[]        @relation("InterOrgAgreementUpdatedBy")
-  interOrgCabinetDecisions       InterOrgAgreement[]        @relation("InterOrgAgreementCabinetBy")
-  orgServiceOfferingsApproved    OrgServiceOffering[]       @relation("OrgServiceOfferingApprovedBy")
-  hostedAssetsUploaded           HostedAsset[]              @relation("HostedAssetUploader")
-  accountClaimsSubmitted         AccountClaimRequest[]      @relation("AccountClaimRequester")
-  accountClaimsReviewed          AccountClaimRequest[]      @relation("AccountClaimReviewer")
-  crmInteractionLogsAuthored     CrmInteractionLog[]
-  procedureActsCreated           ProcedureAct[]             @relation("ProcedureActCreatedBy")
-  procedureActsUpdated           ProcedureAct[]             @relation("ProcedureActUpdatedBy")
-  procedureActRevisions          ProcedureActRevision[]     @relation("ProcedureActRevisionAuthor")
-  ledgerEdgesCreated             LedgerEdge[]               @relation("LedgerEdgeCreatedBy")
+  profile                               UserProfile?
+  accessRequests                        AccessRequest[]
+  moderationLogs                        ModerationLog[]                 @relation("ModerationActor")
+  moderationLogsAcknowledged            ModerationLog[]                 @relation("ModerationAcknowledgedBy")
+  mattersAsClient                       Matter[]                        @relation("MatterClient")
+  clientRecordsLinked                   ClientRecord[]                  @relation("ClientRecordPortalUser")
+  clientRecordsCreated                  ClientRecord[]                  @relation("ClientRecordCreatedBy")
+  matterAssignments                     MatterAssignment[]              @relation("MatterAssignmentUser")
+  matterAssignmentsMade                 MatterAssignment[]              @relation("MatterAssignmentAssignedBy")
+  matterEvents                          MatterEvent[]
+  commisPresencesAsLawyer               CommisPresence[]                @relation("CommisPresenceLawyer")
+  commisPresencesCreated                CommisPresence[]                @relation("CommisPresenceCreatedBy")
+  matterTimeSessions                    MatterTimeSession[]
+  matterTasksAssigned                   MatterTask[]                    @relation("MatterTaskAssignee")
+  matterTasksCreated                    MatterTask[]                    @relation("MatterTaskCreator")
+  matterInternalNotes                   MatterInternalNote[]
+  matterAuditLogs                       MatterAuditLog[]
+  matterExportsCreated                  MatterExport[]
+  portalNotifications                   PortalNotification[]
+  evidenceVerified                      PoliceReportAttachment[]        @relation("EvidenceVerifiedBy")
+  matterFavorites                       MatterUserFavorite[]
+  reports                               PoliceReport[]
+  policeReportAttachmentsCreated        PoliceReportAttachment[]        @relation("PoliceReportAttachmentCreatedBy")
+  evaluations                           SentenceEvaluation[]
+  attachments                           Attachment[]                    @relation("AttachmentUploader")
+  sightingAuthor                        Sighting[]
+  employerOrganizationsOwned            EmployerOrganization[]          @relation("EmployerOrgOwner")
+  employerOrganizationsCreated          EmployerOrganization[]          @relation("EmployerOrgCreatedBy")
+  employmentContractsOwned              EmploymentContract[]            @relation("EmploymentContractOwner")
+  employmentContractsCreated            EmploymentContract[]            @relation("EmploymentContractCreatedBy")
+  clientEngagementsCreated              ClientEngagement[]              @relation("ClientEngagementCreatedBy")
+  clientEngagementsUpdated              ClientEngagement[]              @relation("ClientEngagementUpdatedBy")
+  clientEngagementRevisions             ClientEngagementRevision[]      @relation("ClientEngagementRevisionAuthor")
+  clientEngagementPreviewInvitesCreated ClientEngagementPreviewInvite[] @relation("ClientEngagementPreviewInviteAuthor")
+  organizationMembers                   OrganizationMember[]
+  inboxThreadsAsClient                  InboxThread[]                   @relation("InboxClientUser")
+  inboxThreadsAssigned                  InboxThread[]                   @relation("InboxAssignedTo")
+  inboxMessagesAuthored                 InboxMessage[]                  @relation("InboxMessageAuthor")
+  portalInvitesCreated                  PortalInvite[]                  @relation("PortalInviteCreatedBy")
+  portalInvitesConsumed                 PortalInvite[]                  @relation("PortalInviteConsumedBy")
+  portalInvitesReserved                 PortalInvite[]                  @relation("PortalInviteReservedFor")
+  patronAttachmentRequests              PatronAttachmentRequest[]       @relation("PatronAttachmentRequester")
+  patronAttachmentResolved              PatronAttachmentRequest[]       @relation("PatronAttachmentResolver")
+  interOrgAgreementsCreated             InterOrgAgreement[]             @relation("InterOrgAgreementCreatedBy")
+  interOrgAgreementsUpdated             InterOrgAgreement[]             @relation("InterOrgAgreementUpdatedBy")
+  interOrgCabinetDecisions              InterOrgAgreement[]             @relation("InterOrgAgreementCabinetBy")
+  orgServiceOfferingsApproved           OrgServiceOffering[]            @relation("OrgServiceOfferingApprovedBy")
+  hostedAssetsUploaded                  HostedAsset[]                   @relation("HostedAssetUploader")
+  accountClaimsSubmitted                AccountClaimRequest[]           @relation("AccountClaimRequester")
+  accountClaimsReviewed                 AccountClaimRequest[]           @relation("AccountClaimReviewer")
+  crmInteractionLogsAuthored            CrmInteractionLog[]
+  procedureActsCreated                  ProcedureAct[]                  @relation("ProcedureActCreatedBy")
+  procedureActsUpdated                  ProcedureAct[]                  @relation("ProcedureActUpdatedBy")
+  procedureActRevisions                 ProcedureActRevision[]          @relation("ProcedureActRevisionAuthor")
+  ledgerEdgesCreated                    LedgerEdge[]                    @relation("LedgerEdgeCreatedBy")
 
   @@index([discordId])
   @@index([loginUsername])
@@ -1154,26 +1155,29 @@ model CrmInteractionLog {
 }
 
 model ClientEngagement {
-  id              String                     @id @default(cuid())
+  id              String                          @id @default(cuid())
   templateId      String
-  status          ClientEngagementStatus     @default(DRAFT)
+  status          ClientEngagementStatus          @default(DRAFT)
   title           String
   paramsJson      Json
   paramsHash      String
   matterId        String?
-  matter          Matter?                    @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  matter          Matter?                         @relation(fields: [matterId], references: [id], onDelete: SetNull)
   organizationId  String?
-  organization    EmployerOrganization?      @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  organization    EmployerOrganization?           @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   clientLabel     String?
   createdByUserId String
-  createdBy       User                       @relation("ClientEngagementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdBy       User                            @relation("ClientEngagementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
   updatedByUserId String?
-  updatedBy       User?                      @relation("ClientEngagementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+  updatedBy       User?                           @relation("ClientEngagementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
   finalizedAt     DateTime?
-  createdAt       DateTime                   @default(now())
-  updatedAt       DateTime                   @updatedAt
+  hostedAssetId   String?                         @unique
+  hostedAsset     HostedAsset?                    @relation("ClientEngagementHostedJpeg", fields: [hostedAssetId], references: [id], onDelete: SetNull)
+  createdAt       DateTime                        @default(now())
+  updatedAt       DateTime                        @updatedAt
   revisions       ClientEngagementRevision[]
   installments    EngagementInstallment[]
+  previewInvites  ClientEngagementPreviewInvite[]
 
   @@index([templateId, status])
   @@index([matterId])
@@ -1195,6 +1199,20 @@ model ClientEngagementRevision {
   generatedBy        User             @relation("ClientEngagementRevisionAuthor", fields: [generatedByUserId], references: [id], onDelete: Restrict)
 
   @@unique([engagementId, version])
+  @@index([engagementId])
+}
+
+model ClientEngagementPreviewInvite {
+  id              String           @id @default(cuid())
+  engagementId    String
+  engagement      ClientEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  token           String           @unique
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  createdByUserId String
+  createdBy       User             @relation("ClientEngagementPreviewInviteAuthor", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime         @default(now())
+
   @@index([engagementId])
 }
 
@@ -1496,18 +1514,19 @@ model HostedFolder {
 }
 
 model HostedAsset {
-  id           String            @id @default(cuid())
-  storageKey   String
-  mimeType     String
-  byteSize     Int
-  label        String?
-  originalName String?
-  source       HostedAssetSource
-  folderId     String?
-  folder       HostedFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
-  uploadedById String
-  uploadedBy   User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
-  createdAt    DateTime          @default(now())
+  id                     String            @id @default(cuid())
+  storageKey             String
+  mimeType               String
+  byteSize               Int
+  label                  String?
+  originalName           String?
+  source                 HostedAssetSource
+  folderId               String?
+  folder                 HostedFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  uploadedById           String
+  uploadedBy             User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
+  createdAt              DateTime          @default(now())
+  clientEngagementHosted ClientEngagement? @relation("ClientEngagementHostedJpeg")
 
   @@index([uploadedById])
   @@index([createdAt])
