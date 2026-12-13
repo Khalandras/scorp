@@ -1,7 +1,14 @@
 import { brand } from "@/content/brand";
 import { formatUsd } from "@/content/honoraires";
-import { escapeHtml } from "@/lib/contracts/contract-signature-html";
 import { z } from "zod";
+
+function escapeHtmlText(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 export const engagementLineItemSchema = z.object({
   id: z.string().min(1).max(80),
