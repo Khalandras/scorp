@@ -110,6 +110,7 @@ export const engagementParamsInputSchema = z
     paymentSchedule: z.array(paymentScheduleInstallmentSchema).max(24).optional(),
     clientSignatureFont: z.string().max(80).optional(),
     inKindBenefits: z.array(inKindBenefitSchema).max(20).optional(),
+    proBono: z.boolean().optional(),
     lineItems: z.array(engagementLineItemSchema).max(40).optional(),
     modules: z.record(z.string(), z.boolean()).optional(),
     templateExtras: z.record(z.string(), z.unknown()).optional(),
@@ -148,6 +149,34 @@ export function engagementSignatureFontFamilies(params: EngagementParams): {
 
 export function todayIsoParis(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+}
+
+export const PRO_BONO_LINE_ITEMS: EngagementLineItem[] = [
+  { id: "pro_bono", label: "Mission pro bono · sans honoraires", amountUsd: 0 },
+];
+
+export function isEngagementProBono(params: EngagementParams | Record<string, unknown>): boolean {
+  return params.proBono === true;
+}
+
+/** Zéro à la facturation ; garde modules et durée pour un mandat « Intégral » gracieux. */
+export function applyProBonoFinancialDefaults(
+  params: Record<string, unknown>,
+): Record<string, unknown> {
+  return {
+    ...params,
+    proBono: true,
+    lineItems: PRO_BONO_LINE_ITEMS,
+    packageTotalOverride: null,
+    remiseUsd: 0,
+    paymentSchedule: [],
+    billingCadence: "ONE_TIME",
+    echeancierAcomptePct: 0,
+    echeancierSoldeLabel: "",
+    latePaymentPercentPerDay: 0,
+    latePaymentGraceDays: 0,
+    inKindBenefits: [],
+  };
 }
 
 /** Durée affichée au contrat ; fallback lecture seule depuis dureeMois legacy. */
@@ -191,6 +220,7 @@ export function mergeEngagementParams(
       raw.modules && typeof raw.modules === "object" && !Array.isArray(raw.modules)
         ? (raw.modules as Record<string, boolean>)
         : {},
+    proBono: raw.proBono === true,
   };
 }
 
@@ -210,6 +240,7 @@ export function grossPackageTotalFromParams(params: EngagementParams): number {
 }
 
 export function packageTotalFromParams(params: EngagementParams): number {
+  if (isEngagementProBono(params)) return 0;
   const override = params.packageTotalOverride;
   if (typeof override === "number") return override;
 
@@ -234,6 +265,13 @@ export function netFinancialTotalFromParams(params: EngagementParams): number {
 }
 
 export function buildLineItemsBlock(params: EngagementParams): string {
+  if (isEngagementProBono(params)) {
+    return (
+      "Le Cabinet assure les prestations décrites aux présentes **sans rémunération financière** " +
+      "(mission **pro bono**). Aucun honoraire, forfait ni échéancier pécuniaire n'est dû au titre " +
+      "de ce mandat, sauf acte hors périmètre expressément accepté par écrit entre les parties."
+    );
+  }
   if (!params.lineItems.length) return "";
   return params.lineItems
     .map((row) => `- ${row.label} : **${formatUsd(row.amountUsd)}**`)

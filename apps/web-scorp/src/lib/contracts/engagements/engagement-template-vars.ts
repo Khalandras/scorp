@@ -8,6 +8,7 @@ import {
   isRedundantWeeklyPaymentSchedule,
   grossPackageTotalFromParams,
   inKindDeductedTotal,
+  isEngagementProBono,
   netFinancialTotalFromParams,
   packageTotalFromParams,
   resolveEngagementDureeSemaines,
@@ -33,6 +34,8 @@ export function engagementTemplateVars(
   const billingCadence = params.billingCadence as string | undefined;
 
   const modules: Record<string, boolean> = { ...params.modules };
+  const proBono = isEngagementProBono(params);
+  modules.proBono = proBono;
   modules.missionObject = Boolean(params.missionObject && String(params.missionObject).trim());
   modules.matterRef = Boolean(params.matterRef && String(params.matterRef).trim());
   modules.echeancier =
@@ -47,8 +50,19 @@ export function engagementTemplateVars(
   modules.retainer = Number(params.retainerMensuelUsd ?? 0) > 0;
   modules.remiseBlock = remise > 0;
   modules.packageTotalBreakdown = Boolean(packageTotalBreakdown);
-  modules.inKind = params.inKindBenefits.length > 0;
-  modules.inKindNet = inKindDed > 0;
+  modules.inKind = !proBono && params.inKindBenefits.length > 0;
+  modules.inKindNet = !proBono && inKindDed > 0;
+
+  if (proBono) {
+    modules.billingCadence = false;
+    modules.paymentSchedule = false;
+    modules.echeancier = false;
+    modules.depassement = false;
+    modules.latePayment = false;
+    modules.retainer = false;
+    modules.remiseBlock = false;
+    modules.packageTotalBreakdown = false;
+  }
 
   const paymentScheduleBlock = buildPaymentScheduleBlock(params, gross);
   const inKindCompensationBlock = buildInKindBenefitsBlock(params);

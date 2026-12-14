@@ -85,6 +85,13 @@ Le Client reconnaît le secret professionnel de l'avocat. Les obligations de con
 
 ## 3. Honoraires
 
+{{#module_proBono}}
+{{lineItemsBlock}}
+
+**Total financier convenu : 0 $** (USD, Los Santos). Le Client n'est redevable d'aucune contrepartie pécuniaire au titre du présent mandat.
+{{/module_proBono}}
+
+{{^module_proBono}}
 {{lineItemsBlock}}
 
 **Total brut convenu : {{grossPackageTotal}}** (USD, Los Santos).
@@ -121,6 +128,7 @@ Retard de paiement : après **{{latePaymentGraceDays}}** jours de grâce, majora
 {{#module_retainer}}
 Retainer mensuel : **{{retainerMensuelUsd}}** pour **{{heuresInclusesMois}}** heures incluses par mois.
 {{/module_retainer}}
+{{/module_proBono}}
 
 ## 4. Compensation croisée et avantages en nature
 

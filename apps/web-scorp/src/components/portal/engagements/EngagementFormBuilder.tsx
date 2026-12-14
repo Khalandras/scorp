@@ -11,6 +11,7 @@ import type {
   PaymentScheduleInstallment,
 } from "@/lib/contracts/engagements/engagement-params-base";
 import {
+  applyProBonoFinancialDefaults,
   grossPackageTotalFromParams,
   inKindCategoryLabelFr,
   netFinancialTotalFromParams,
@@ -48,6 +49,20 @@ type OrgLink = {
 };
 
 type PackRow = { id: string; title: string; description?: string };
+
+const FINANCIAL_FIELDS_HIDDEN_FOR_PRO_BONO = new Set([
+  "palierId",
+  "lineItems",
+  "packageTotalOverride",
+  "remiseUsd",
+  "billingCadence",
+  "paymentSchedule",
+  "echeancierAcomptePct",
+  "echeancierSoldeLabel",
+  "latePaymentPercentPerDay",
+  "latePaymentGraceDays",
+  "inKindBenefits",
+]);
 
 type Props = {
   engagementId: string;
@@ -215,6 +230,7 @@ export function EngagementFormBuilder({
   }, [refreshPreview]);
 
   const useTotalOverride = params.packageTotalOverride != null;
+  const proBonoActive = params.proBono === true;
 
   const persistDraft = useCallback(
     async (opts?: { silent?: boolean }) => {
@@ -424,7 +440,36 @@ export function EngagementFormBuilder({
   function renderField(key: string) {
     const def = fieldDefs[key];
     if (!def) return null;
+    if (proBonoActive && FINANCIAL_FIELDS_HIDDEN_FOR_PRO_BONO.has(key)) return null;
     const label = def.label;
+
+    if (def.type === "boolean") {
+      const checked = params[key] === true;
+      return (
+        <label
+          key={key}
+          className="flex cursor-pointer items-start gap-2 text-sm sm:col-span-2"
+        >
+          <input
+            type="checkbox"
+            className="mt-1"
+            disabled={isFinal}
+            checked={checked}
+            onChange={(e) => {
+              if (e.target.checked) {
+                setParams((p) => applyProBonoFinancialDefaults({ ...p }));
+              } else {
+                setField("proBono", false);
+              }
+            }}
+          />
+          <span>
+            <span className="text-xs text-[var(--scorp-muted)]">{label}</span>
+            <FieldHint text={def.hint} />
+          </span>
+        </label>
+      );
+    }
 
     if (def.type === "date") {
       return (

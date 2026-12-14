@@ -90,6 +90,11 @@
       "label": "Clauses dans le contrat",
       "hint": "Cochez ce qui doit apparaître au texte juridique. Les montants passent par les postes honoraires ou les champs dédiés."
     },
+    "proBono": {
+      "type": "boolean",
+      "label": "Mission pro bono",
+      "hint": "Aucun honoraire ni échéancier au contrat. Les modules (comparution, plea, procès) restent disponibles."
+    },
     "lineItems": {
       "type": "line_items",
       "label": "Postes honoraires",
@@ -255,6 +260,25 @@
         ]
       },
       "modules": { "comparution": true, "plea": false, "proces": false }
+    },
+    {
+      "id": "pack_part_pro_bono_integral",
+      "title": "Pro bono · Intégral",
+      "description": "Périmètre Intégral sans facturation contractuelle (mission gracieuse).",
+      "templateId": "penal_fee_agreement",
+      "defaultParams": {
+        "proBono": true,
+        "dureeSemaines": 12,
+        "billingCadence": "ONE_TIME",
+        "paymentSchedule": [],
+        "echeancierAcomptePct": 0,
+        "echeancierSoldeLabel": "",
+        "missionObject": "Défense intégrale et priorité associé : stratégie complète, coordination DOJ, comparutions et actes judiciaires convenus, sans rémunération financière au titre des présentes.",
+        "lineItems": [
+          { "id": "pro_bono", "label": "Mission pro bono · sans honoraires", "amountUsd": 0 }
+        ]
+      },
+      "modules": { "comparution": true, "plea": true, "proces": true }
     },
     {
       "id": "pack_ent_portail",
@@ -669,7 +693,7 @@
         },
         {
           "label": "Honoraires",
-          "fields": ["palierId", "lineItems", "modules"]
+          "fields": ["proBono", "palierId", "lineItems", "modules"]
         },
         {
           "label": "Échéancier",

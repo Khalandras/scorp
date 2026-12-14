@@ -45,6 +45,19 @@ describe("renderEngagementDocument", () => {
     assert.match(html, /4 semaines/);
   });
 
+  it("affiche la clause pro bono sans échéancier", () => {
+    const params = resolveEngagementParams("penal_fee_agreement", {
+      clientLegalName: "Client Test",
+      proBono: true,
+      dureeSemaines: 8,
+      modules: { comparution: true, plea: true, proces: true },
+    });
+    const html = renderEngagementDocument("penal_fee_agreement", params);
+    assert.match(html, /pro bono/i);
+    assert.match(html, /Total financier convenu : 0/);
+    assert.doesNotMatch(html, /Retard de paiement/i);
+  });
+
   it("affiche un tableau d'échéances structuré", () => {
     const params = resolveEngagementParams("enterprise_mandate", {
       clientLegalName: "Test SA",
