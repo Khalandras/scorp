@@ -1264,6 +1264,10 @@ model EmploymentContract {
   employeeInviteToken        String?                  @unique
   employeeInviteExpiresAt    DateTime?
   employeeInviteSubmittedAt  DateTime?
+  hostedAssetIdFiche         String?                  @unique
+  hostedAssetFiche           HostedAsset?             @relation("EmploymentContractHostedFiche", fields: [hostedAssetIdFiche], references: [id], onDelete: SetNull)
+  hostedAssetIdFull          String?                  @unique
+  hostedAssetFull            HostedAsset?             @relation("EmploymentContractHostedFull", fields: [hostedAssetIdFull], references: [id], onDelete: SetNull)
   createdAt              DateTime                 @default(now())
   updatedAt              DateTime                 @updatedAt
 
@@ -1399,6 +1403,8 @@ model InterOrgAgreement {
   cabinetDecisionNote     String?                  @db.Text
   cabinetDecidedByUserId    String?
   cabinetDecidedBy          User?                  @relation("InterOrgAgreementCabinetBy", fields: [cabinetDecidedByUserId], references: [id], onDelete: SetNull)
+  hostedAssetIdFull       String?                  @unique
+  hostedAssetFull         HostedAsset?             @relation("InterOrgAgreementHostedFull", fields: [hostedAssetIdFull], references: [id], onDelete: SetNull)
   createdAt               DateTime                 @default(now())
   updatedAt               DateTime                 @updatedAt
   portalInvites           PortalInvite[]
@@ -1527,6 +1533,9 @@ model HostedAsset {
   uploadedBy     User              @relation("HostedAssetUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
   createdAt      DateTime          @default(now())
   clientEngagementHosted ClientEngagement? @relation("ClientEngagementHostedJpeg")
+  employmentContractHostedFiche EmploymentContract? @relation("EmploymentContractHostedFiche")
+  employmentContractHostedFull EmploymentContract? @relation("EmploymentContractHostedFull")
+  interOrgAgreementHostedFull InterOrgAgreement? @relation("InterOrgAgreementHostedFull")
 
   @@index([uploadedById])
   @@index([createdAt])

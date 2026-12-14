@@ -10,6 +10,7 @@ import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { safeListSectorsForB2b } from "@/lib/b2b/safe-list-sectors-for-b2b";
 import Link from "next/link";
 import { facadePortalB2b } from "@/content/facade";
+import { printerUrlFromHostedAssetId } from "@/lib/exports/deliverable-links";
 import { scorpDb } from "@khalandras/db-scorp";
 import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
@@ -73,6 +74,10 @@ export default async function ConventionDetailPage({
     cabinetVisaPolicy: row.cabinetVisaPolicy,
     cabinetVisaStatus: row.cabinetVisaStatus,
     sheetPageCount: row.sheetPageCount,
+    printerUrl:
+      row.status === "ACTIVE" && row.hostedAssetIdFull
+        ? printerUrlFromHostedAssetId(row.hostedAssetIdFull)
+        : null,
     authorOrg: row.authorOrg,
     counterpartyOrg: row.counterpartyOrg,
     payerOrg: row.payerOrg,

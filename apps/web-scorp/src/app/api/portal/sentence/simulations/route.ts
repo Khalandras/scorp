@@ -88,6 +88,7 @@ export async function POST(request: Request) {
       evaluationId: evaluation.id,
       scenarioLabel: `Scénario ${inputs.focusedScenario}`,
       corpusKey,
+      uploadedByUserId: user.id,
     });
     if (!("error" in sheet)) {
       sheetExportId = sheet.exportId;

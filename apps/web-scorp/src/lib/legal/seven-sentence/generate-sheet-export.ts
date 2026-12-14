@@ -8,6 +8,7 @@ import {
   sentenceSheetRelativePath,
 } from "@/lib/legal/seven-sentence/sentence-sheet-storage";
 import type { SentenceLineInput } from "@/lib/legal/seven-sentence/types";
+import { registerPrinterHostedUrl } from "@/lib/exports/public-export-urls";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 
 export type GenerateSheetExportInput = {
@@ -18,11 +19,12 @@ export type GenerateSheetExportInput = {
   matterTitle?: string | null;
   evaluationId?: string;
   corpusKey?: string;
+  uploadedByUserId: string;
 };
 
 export async function generateSentenceSheetExport(
   input: GenerateSheetExportInput,
-): Promise<{ exportId: string; jpegUrl: string } | { error: "raster_failed" }> {
+): Promise<{ exportId: string; jpegUrl: string; printerUrl: string } | { error: "raster_failed" }> {
   const result = computeSentence(input.lines, {
     globalLawyer: input.globalLawyer,
     corpusKey: input.corpusKey,
@@ -40,10 +42,21 @@ export async function generateSentenceSheetExport(
   const relative = input.evaluationId
     ? sentenceEvaluationSheetRelativePath(exportId)
     : sentenceSheetRelativePath(exportId);
-  await saveScorpBinaryAtKey(relative, "image/jpeg", jpeg);
+  const storageKey = await saveScorpBinaryAtKey(relative, "image/jpeg", jpeg);
+  const jpegUrl = publicSentenceSheetUrl(exportId);
+  const printerUrl =
+    (await registerPrinterHostedUrl({
+      storageKey,
+      mimeType: "image/jpeg",
+      byteSize: jpeg.length,
+      uploadedById: input.uploadedByUserId,
+      label: input.scenarioLabel?.trim().slice(0, 160) || "Grille de peine",
+      originalName: "sheet.jpg",
+    })) ?? jpegUrl;
 
   return {
     exportId,
-    jpegUrl: publicSentenceSheetUrl(exportId),
+    jpegUrl,
+    printerUrl,
   };
 }

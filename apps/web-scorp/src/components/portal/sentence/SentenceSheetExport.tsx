@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import type { SentenceComputeResult, SentenceLineInput } from "@/lib/legal/seven-sentence/types";
 import type { ScenarioId } from "@/components/portal/sentence/sentence-workspace-types";
+import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 import { sentenceExportHelp } from "@/content/facade-sentence";
 
 export function SentenceSheetExport({
@@ -24,10 +25,10 @@ export function SentenceSheetExport({
   disabled: boolean;
 }) {
   const [jpegUrl, setJpegUrl] = useState<string | null>(null);
+  const [printerUrl, setPrinterUrl] = useState<string | null>(null);
   const [exportId, setExportId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const generate = async () => {
     if (disabled || lines.length === 0) return;
@@ -48,21 +49,15 @@ export function SentenceSheetExport({
         setErr(true);
         return;
       }
-      const data = (await res.json()) as { jpegUrl: string; exportId: string };
+      const data = (await res.json()) as { jpegUrl: string; exportId: string; printerUrl?: string };
       setJpegUrl(data.jpegUrl);
+      setPrinterUrl(data.printerUrl ?? null);
       setExportId(data.exportId);
     } catch {
       setErr(true);
     } finally {
       setLoading(false);
     }
-  };
-
-  const copyLink = async () => {
-    if (!jpegUrl) return;
-    await navigator.clipboard.writeText(jpegUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -77,23 +72,11 @@ export function SentenceSheetExport({
         >
           {loading ? "Génération…" : "Générer JPEG"}
         </button>
-        {jpegUrl ? (
-          <>
-            <button
-              type="button"
-              className="rounded border border-white/15 px-3 py-1.5 text-xs hover:border-[var(--scorp-gold)]"
-              onClick={() => void copyLink()}
-            >
-              Copier lien JPEG
-            </button>
-            <a className="text-xs scorp-link" href={jpegUrl} target="_blank" rel="noreferrer">
-              Ouvrir
-            </a>
-          </>
-        ) : null}
-        {copied ? <span className="text-xs text-green-400">Lien copié</span> : null}
         {err ? <span className="text-xs text-red-300">Raster indisponible</span> : null}
       </ExportActionsRow>
+      {jpegUrl ? (
+        <DeliverableJpegPanel printerUrl={printerUrl} publicJpegUrl={jpegUrl} />
+      ) : null}
       {jpegUrl && result ? (
         <a href={jpegUrl} target="_blank" rel="noreferrer" className="block">
           {/* eslint-disable-next-line @next/next/no-img-element */}

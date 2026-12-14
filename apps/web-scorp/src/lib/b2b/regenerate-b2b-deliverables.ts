@@ -7,11 +7,13 @@ import { withContractRasterBrowser } from "@/lib/contracts/render-raster";
 import { cropJpegPagesForStack } from "@/lib/contracts/crop-jpeg-page-margins";
 import { stackJpegPagesVertical } from "@/lib/contracts/stack-jpeg-pages";
 import { computeRasterStatus, preservedRasterStatusOnFailure } from "@/lib/contracts/regenerate-deliverables";
+import { resolveDeliverableLinks } from "@/lib/exports/deliverable-links";
 import { deleteScorpRelative, saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import {
   b2bPageRelativePath,
   b2bPdfRelativePath,
   b2bStackedRelativePath,
+  publicB2bFullStackedUrl,
   publicB2bSheetPageUrl,
 } from "@/lib/b2b/b2b-render-storage";
 
@@ -21,6 +23,8 @@ export type RegenerateB2bResult = {
   pageCount?: number;
   sheetRasterStatus?: ContractSheetRasterStatus;
   publicPageUrls?: string[];
+  publicFullUrl?: string;
+  printerUrl?: string;
   updatedAt?: Date;
   pdfUpdatedAt?: Date;
 };
@@ -28,7 +32,15 @@ export type RegenerateB2bResult = {
 export async function regenerateB2bDeliverables(
   row: Pick<
     InterOrgAgreement,
-    "id" | "status" | "templateId" | "paramsJson" | "sheetPageCount" | "sheetRasterStatus"
+    | "id"
+    | "status"
+    | "templateId"
+    | "paramsJson"
+    | "sheetPageCount"
+    | "sheetRasterStatus"
+    | "title"
+    | "createdByUserId"
+    | "hostedAssetIdFull"
   >,
 ): Promise<RegenerateB2bResult> {
   if (row.status !== "ACTIVE") {
@@ -42,6 +54,8 @@ export async function regenerateB2bDeliverables(
   const prevCount = row.sheetPageCount ?? 0;
   let pageCount = 0;
   let anyRaster = false;
+  let stackedKey: string | null = null;
+  let stackedBytes = 0;
 
   try {
     await withContractRasterBrowser(async (htmlToJpegPages) => {
@@ -53,7 +67,8 @@ export async function regenerateB2bDeliverables(
       }
       const cropped = await cropJpegPagesForStack(raster.pages);
       const stacked = await stackJpegPagesVertical(cropped);
-      await saveScorpBinaryAtKey(b2bStackedRelativePath(row.id), "image/jpeg", stacked);
+      stackedKey = await saveScorpBinaryAtKey(b2bStackedRelativePath(row.id), "image/jpeg", stacked);
+      stackedBytes = stacked.length;
       if (prevCount > raster.pageCount) {
         for (let p = raster.pageCount + 1; p <= prevCount; p += 1) {
           await deleteScorpRelative(b2bPageRelativePath(row.id, p));
@@ -89,6 +104,25 @@ export async function regenerateB2bDeliverables(
     return { ok: false, errorCode: "raster_failed" };
   }
 
+  const publicFullUrl = publicB2bFullStackedUrl(row.id);
+  let hostedAssetIdFull = row.hostedAssetIdFull;
+  let printerUrl = publicFullUrl;
+
+  if (stackedKey && stackedBytes > 0) {
+    const links = await resolveDeliverableLinks({
+      storageKey: stackedKey,
+      mimeType: "image/jpeg",
+      byteSize: stackedBytes,
+      uploadedById: row.createdByUserId,
+      publicJpegUrl: publicFullUrl,
+      label: `${row.title.trim().slice(0, 160) || "B2B"} · convention`,
+      originalName: "full.jpg",
+      existingHostedAssetId: row.hostedAssetIdFull,
+    });
+    printerUrl = links.printerUrl ?? publicFullUrl;
+    if (links.hostedAssetId) hostedAssetIdFull = links.hostedAssetId;
+  }
+
   await scorpDb.interOrgAgreement.update({
     where: { id: row.id },
     data: {
@@ -97,6 +131,7 @@ export async function regenerateB2bDeliverables(
       sheetRasterStatus,
       pdfStorageKey: b2bPdfRelativePath(row.id),
       pdfUpdatedAt: pdfUpdatedAt ?? undefined,
+      hostedAssetIdFull,
     },
   });
 
@@ -107,6 +142,8 @@ export async function regenerateB2bDeliverables(
     pageCount,
     sheetRasterStatus,
     publicPageUrls,
+    publicFullUrl,
+    printerUrl,
     updatedAt: now,
     pdfUpdatedAt,
   };

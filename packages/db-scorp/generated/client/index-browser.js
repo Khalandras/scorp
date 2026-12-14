@@ -688,6 +688,8 @@ exports.Prisma.EmploymentContractScalarFieldEnum = {
   employeeInviteToken: 'employeeInviteToken',
   employeeInviteExpiresAt: 'employeeInviteExpiresAt',
   employeeInviteSubmittedAt: 'employeeInviteSubmittedAt',
+  hostedAssetIdFiche: 'hostedAssetIdFiche',
+  hostedAssetIdFull: 'hostedAssetIdFull',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -781,6 +783,7 @@ exports.Prisma.InterOrgAgreementScalarFieldEnum = {
   cabinetDecidedAt: 'cabinetDecidedAt',
   cabinetDecisionNote: 'cabinetDecisionNote',
   cabinetDecidedByUserId: 'cabinetDecidedByUserId',
+  hostedAssetIdFull: 'hostedAssetIdFull',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

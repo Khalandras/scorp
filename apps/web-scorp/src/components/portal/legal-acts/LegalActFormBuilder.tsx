@@ -27,7 +27,7 @@ import {
 } from "@/lib/legal-acts/legal-act-render-core";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 import { normalizeLegalActPageUrl } from "@/lib/legal-acts/legal-act-page-url";
-import { PrinterJpegLinks } from "@/components/portal/PrinterJpegLinks";
+import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
   LegalActChronoEditor,
@@ -505,7 +505,7 @@ export function LegalActFormBuilder(props: Props) {
         ) : null}
         {printerUrl || pageUrls[0] ? (
           <div className="rounded border border-[var(--scorp-gold)]/35 p-3">
-            <PrinterJpegLinks printerUrl={printerUrl} jpegUrl={pageUrls[0] ?? null} />
+            <DeliverableJpegPanel printerUrl={printerUrl} publicJpegUrl={pageUrls[0] ?? null} />
           </div>
         ) : null}
         <Link href="/portal/tools/legal-acts" className="text-xs scorp-link">

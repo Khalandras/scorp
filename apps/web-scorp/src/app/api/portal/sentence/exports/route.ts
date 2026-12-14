@@ -61,6 +61,7 @@ export async function POST(request: Request) {
     matterNumber,
     matterTitle,
     corpusKey,
+    uploadedByUserId: user.id,
   });
 
   if ("error" in out) {

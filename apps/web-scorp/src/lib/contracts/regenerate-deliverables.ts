@@ -21,6 +21,7 @@ import { renderEmploymentContractHtml } from "@/lib/contracts/render-contract-ht
 import { htmlToPdfBuffer } from "@/lib/contracts/render-pdf";
 import { withContractRasterBrowser } from "@/lib/contracts/render-raster";
 import { ensureSignatureFontsOnContract } from "@/lib/contracts/ensure-signature-fonts";
+import { resolveDeliverableLinks } from "@/lib/exports/deliverable-links";
 import { deleteScorpRelative, saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 
 const RASTER_PRESETS: { presetId: string; variant: ContractDeliverableVariant }[] = [
@@ -41,6 +42,8 @@ export type RegenerateDeliverablesResult = {
   publicPdfUrl?: string;
   publicPageUrls?: string[];
   publicFullPageUrls?: string[];
+  printerFicheUrl?: string;
+  printerFullUrl?: string;
   updatedAt?: Date;
   pdfUpdatedAt?: Date;
   skippedRaster?: boolean;
@@ -80,6 +83,10 @@ export async function regenerateContractDeliverables(
     | "sheetRasterStatus"
     | "employerOrganizationId"
     | "employerKind"
+    | "createdByUserId"
+    | "employeeDisplayName"
+    | "hostedAssetIdFiche"
+    | "hostedAssetIdFull"
   >,
 ): Promise<RegenerateDeliverablesResult> {
   if (contract.status !== "FINAL") {
@@ -92,6 +99,10 @@ export async function regenerateContractDeliverables(
   let ficheCount = 0;
   let skippedMultiPage: boolean | undefined;
   let anyRaster = false;
+  let ficheStackedKey: string | null = null;
+  let ficheStackedBytes = 0;
+  let fullStackedKey: string | null = null;
+  let fullStackedBytes = 0;
 
   const prevFull = contract.sheetFullPageCount ?? contract.sheetPageCount ?? 0;
   const prevFiche = contract.sheetFichePageCount ?? 0;
@@ -126,10 +137,20 @@ export async function regenerateContractDeliverables(
           let stacked = await stackJpegPagesVertical(croppedForStack);
           if (variant === "fiche") {
             stacked = await resizeFicheStackForGame(stacked);
-            await saveScorpBinaryAtKey(contractFicheStackedRelativePath(contract.id), "image/jpeg", stacked);
+            ficheStackedKey = await saveScorpBinaryAtKey(
+              contractFicheStackedRelativePath(contract.id),
+              "image/jpeg",
+              stacked,
+            );
+            ficheStackedBytes = stacked.length;
             await saveScorpBinaryAtKey(contractLegacyPageRelativePath(contract.id, 1), "image/jpeg", stacked);
           } else if (variant === "full") {
-            await saveScorpBinaryAtKey(contractFullStackedRelativePath(contract.id), "image/jpeg", stacked);
+            fullStackedKey = await saveScorpBinaryAtKey(
+              contractFullStackedRelativePath(contract.id),
+              "image/jpeg",
+              stacked,
+            );
+            fullStackedBytes = stacked.length;
           }
         }
 
@@ -214,6 +235,45 @@ export async function regenerateContractDeliverables(
     };
   }
 
+  const displayName = contract.employeeDisplayName.trim().slice(0, 120) || "CDI";
+  const publicFicheUrl = publicContractFicheStackedUrl(contract.id);
+  const publicFullUrl = publicContractFullStackedUrl(contract.id);
+
+  let hostedAssetIdFiche = contract.hostedAssetIdFiche;
+  let hostedAssetIdFull = contract.hostedAssetIdFull;
+  let printerFicheUrl = publicFicheUrl;
+  let printerFullUrl = publicFullUrl;
+
+  if (ficheStackedKey && ficheStackedBytes > 0) {
+    const ficheLinks = await resolveDeliverableLinks({
+      storageKey: ficheStackedKey,
+      mimeType: "image/jpeg",
+      byteSize: ficheStackedBytes,
+      uploadedById: contract.createdByUserId,
+      publicJpegUrl: publicFicheUrl,
+      label: `${displayName} · fiche CDI`,
+      originalName: "fiche.jpg",
+      existingHostedAssetId: contract.hostedAssetIdFiche,
+    });
+    printerFicheUrl = ficheLinks.printerUrl ?? publicFicheUrl;
+    if (ficheLinks.hostedAssetId) hostedAssetIdFiche = ficheLinks.hostedAssetId;
+  }
+
+  if (fullStackedKey && fullStackedBytes > 0) {
+    const fullLinks = await resolveDeliverableLinks({
+      storageKey: fullStackedKey,
+      mimeType: "image/jpeg",
+      byteSize: fullStackedBytes,
+      uploadedById: contract.createdByUserId,
+      publicJpegUrl: publicFullUrl,
+      label: `${displayName} · CDI intégral`,
+      originalName: "full.jpg",
+      existingHostedAssetId: contract.hostedAssetIdFull,
+    });
+    printerFullUrl = fullLinks.printerUrl ?? publicFullUrl;
+    if (fullLinks.hostedAssetId) hostedAssetIdFull = fullLinks.hostedAssetId;
+  }
+
   await scorpDb.employmentContract.update({
     where: { id: contract.id },
     data: {
@@ -224,6 +284,8 @@ export async function regenerateContractDeliverables(
       sheetPageCount: fullCount || null,
       sheetRasterStatus,
       pdfUpdatedAt: pdfOk ? pdfUpdatedAt : undefined,
+      hostedAssetIdFiche,
+      hostedAssetIdFull,
     },
   });
 
@@ -233,8 +295,10 @@ export async function regenerateContractDeliverables(
     fichePageCount: ficheCount,
     sheetRasterStatus,
     publicUrl: publicContractSheetPageUrl(contract.id, 1, undefined, "fiche"),
-    publicFicheUrl: publicContractFicheStackedUrl(contract.id),
-    publicFullUrl: publicContractFullStackedUrl(contract.id),
+    publicFicheUrl,
+    publicFullUrl,
+    printerFicheUrl,
+    printerFullUrl,
     publicShareUrl: publicContractSharePageUrl(contract.id),
     publicPdfUrl: publicContractPdfUrl(contract.id),
     publicPageUrls: publicContractSheetPageUrls(contract.id, ficheCount, undefined, "fiche"),

@@ -27,7 +27,7 @@ import { cssFontFamily, renderTypographicSignature } from "@/lib/contracts/signa
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 import { RevisionCompareDrawer } from "@/components/portal/RevisionCompareDrawer";
 import { ClausePlaybookDrawer } from "@/components/portal/ClausePlaybookDrawer";
-import { PrinterJpegLinks } from "@/components/portal/PrinterJpegLinks";
+import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 
 type FieldDef = { type: string; label: string; hint?: string };
 type FieldGroup = { label: string; fields: string[] };
@@ -1311,16 +1311,16 @@ export function EngagementFormBuilder({
           <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
             Livrable / imprimante
           </h3>
-          <PrinterJpegLinks
+          <DeliverableJpegPanel
             printerUrl={printerUrl}
-            jpegUrl={publicMandatJpegUrl}
+            publicJpegUrl={publicMandatJpegUrl}
             hint={
               printerUrl || publicMandatJpegUrl
                 ? "Collez l'URL complète qui commence par https:// dans l'imprimante. Ne pas utiliser /api/portal/ ni un chemin du type engagements/…"
                 : "Générez le JPEG du mandat pour créer le lien imprimante (hosted public)."
             }
             onCopied={(which) =>
-              setCopyHint(which === "printer" ? "Lien imprimante copié." : "Lien JPEG public copié.")
+              setCopyHint(which === "printer" ? "Lien imprimante copié." : "Lien JPEG copié.")
             }
           />
           {!isFinal ? (

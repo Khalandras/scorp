@@ -1,11 +1,14 @@
-import { HostedAssetSource, scorpDb } from "@khalandras/db-scorp";
+import { scorpDb } from "@khalandras/db-scorp";
 import { engagementRevisionStackedRelativePath } from "@/lib/contracts/engagements/engagement-render-storage";
-import { registerHostedAssetFromStorageKey } from "@/lib/hosted-asset/register-hosted-from-storage-key";
+import {
+  printerUrlFromHostedAssetId,
+  syncHostedDeliverableAlias,
+} from "@/lib/exports/deliverable-links";
 import { readScorpMedia, scorpMediaRelativeFromStorageKey } from "@/lib/storage/scorp-storage";
 import { scorpPublicBaseUrl } from "@/lib/scorp-public-url";
 
 export function publicHostedEngagementJpegUrl(hostedAssetId: string, baseUrl?: string): string {
-  return `${scorpPublicBaseUrl(baseUrl)}/api/public/hosted/${hostedAssetId}`;
+  return printerUrlFromHostedAssetId(hostedAssetId, baseUrl ?? scorpPublicBaseUrl());
 }
 
 /** Pointe l'alias public HostedAsset vers la dernière révision JPEG empilée. */
@@ -34,38 +37,26 @@ export async function syncEngagementHostedJpegAsset(
 
   const label = `${engagement.title.trim().slice(0, 160) || "Mandat"} · v${last.version}`;
 
-  if (engagement.hostedAssetId) {
-    await scorpDb.hostedAsset.update({
-      where: { id: engagement.hostedAssetId },
-      data: {
-        storageKey: last.pdfStorageKey,
-        mimeType: file.mimeType || "image/jpeg",
-        byteSize: file.data.length,
-        label,
-        originalName: "mandat.jpg",
-      },
-    });
-    const publicUrl = publicHostedEngagementJpegUrl(engagement.hostedAssetId);
-    return { hostedAssetId: engagement.hostedAssetId, publicUrl };
-  }
-
-  const created = await registerHostedAssetFromStorageKey({
+  const synced = await syncHostedDeliverableAlias({
     storageKey: last.pdfStorageKey,
     mimeType: file.mimeType || "image/jpeg",
     byteSize: file.data.length,
     uploadedById: uploadedByUserId,
     label,
     originalName: "mandat.jpg",
+    existingHostedAssetId: engagement.hostedAssetId,
   });
-  if (!created.ok) return null;
+  if (!synced) return null;
 
-  await scorpDb.clientEngagement.update({
-    where: { id: engagementId },
-    data: { hostedAssetId: created.id },
-  });
+  if (!engagement.hostedAssetId) {
+    await scorpDb.clientEngagement.update({
+      where: { id: engagementId },
+      data: { hostedAssetId: synced.hostedAssetId },
+    });
+  }
 
   return {
-    hostedAssetId: created.id,
-    publicUrl: publicHostedEngagementJpegUrl(created.id),
+    hostedAssetId: synced.hostedAssetId,
+    publicUrl: synced.printerUrl,
   };
 }

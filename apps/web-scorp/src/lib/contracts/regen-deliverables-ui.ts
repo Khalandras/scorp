@@ -11,6 +11,8 @@ export type RegenDeliverablesApiBody = {
   fichePageCount?: number;
   publicPageUrls?: string[];
   publicFullPageUrls?: string[];
+  printerFicheUrl?: string;
+  printerFullUrl?: string;
   message?: string;
 };
 

@@ -61068,6 +61068,8 @@ export namespace Prisma {
     employeeInviteToken: string | null
     employeeInviteExpiresAt: Date | null
     employeeInviteSubmittedAt: Date | null
+    hostedAssetIdFiche: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -61097,6 +61099,8 @@ export namespace Prisma {
     employeeInviteToken: string | null
     employeeInviteExpiresAt: Date | null
     employeeInviteSubmittedAt: Date | null
+    hostedAssetIdFiche: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -61127,6 +61131,8 @@ export namespace Prisma {
     employeeInviteToken: number
     employeeInviteExpiresAt: number
     employeeInviteSubmittedAt: number
+    hostedAssetIdFiche: number
+    hostedAssetIdFull: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -61172,6 +61178,8 @@ export namespace Prisma {
     employeeInviteToken?: true
     employeeInviteExpiresAt?: true
     employeeInviteSubmittedAt?: true
+    hostedAssetIdFiche?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -61201,6 +61209,8 @@ export namespace Prisma {
     employeeInviteToken?: true
     employeeInviteExpiresAt?: true
     employeeInviteSubmittedAt?: true
+    hostedAssetIdFiche?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -61231,6 +61241,8 @@ export namespace Prisma {
     employeeInviteToken?: true
     employeeInviteExpiresAt?: true
     employeeInviteSubmittedAt?: true
+    hostedAssetIdFiche?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -61348,6 +61360,8 @@ export namespace Prisma {
     employeeInviteToken: string | null
     employeeInviteExpiresAt: Date | null
     employeeInviteSubmittedAt: Date | null
+    hostedAssetIdFiche: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date
     updatedAt: Date
     _count: EmploymentContractCountAggregateOutputType | null
@@ -61397,6 +61411,8 @@ export namespace Prisma {
     employeeInviteToken?: boolean
     employeeInviteExpiresAt?: boolean
     employeeInviteSubmittedAt?: boolean
+    hostedAssetIdFiche?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     employerOrganization?: boolean | EmploymentContract$employerOrganizationArgs<ExtArgs>
@@ -61404,6 +61420,8 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
     amendments?: boolean | EmploymentContract$amendmentsArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
     _count?: boolean | EmploymentContractCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employmentContract"]>
 
@@ -61433,12 +61451,16 @@ export namespace Prisma {
     employeeInviteToken?: boolean
     employeeInviteExpiresAt?: boolean
     employeeInviteSubmittedAt?: boolean
+    hostedAssetIdFiche?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     employerOrganization?: boolean | EmploymentContract$employerOrganizationArgs<ExtArgs>
     ownerUser?: boolean | UserDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["employmentContract"]>
 
   export type EmploymentContractSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -61467,12 +61489,16 @@ export namespace Prisma {
     employeeInviteToken?: boolean
     employeeInviteExpiresAt?: boolean
     employeeInviteSubmittedAt?: boolean
+    hostedAssetIdFiche?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     employerOrganization?: boolean | EmploymentContract$employerOrganizationArgs<ExtArgs>
     ownerUser?: boolean | UserDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["employmentContract"]>
 
   export type EmploymentContractSelectScalar = {
@@ -61501,17 +61527,21 @@ export namespace Prisma {
     employeeInviteToken?: boolean
     employeeInviteExpiresAt?: boolean
     employeeInviteSubmittedAt?: boolean
+    hostedAssetIdFiche?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type EmploymentContractOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "status" | "employerKind" | "employerPresetId" | "employerOrganizationId" | "ownerUserId" | "payloadJson" | "sectorId" | "grade" | "employeeDisplayName" | "weeklyAmount" | "trialEnabled" | "createdByUserId" | "finalizedAt" | "pdfStorageKey" | "sheetUpdatedAt" | "sheetPageCount" | "sheetFullPageCount" | "sheetFichePageCount" | "sheetRasterStatus" | "pdfUpdatedAt" | "parentContractId" | "employeeInviteToken" | "employeeInviteExpiresAt" | "employeeInviteSubmittedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["employmentContract"]>
+  export type EmploymentContractOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "status" | "employerKind" | "employerPresetId" | "employerOrganizationId" | "ownerUserId" | "payloadJson" | "sectorId" | "grade" | "employeeDisplayName" | "weeklyAmount" | "trialEnabled" | "createdByUserId" | "finalizedAt" | "pdfStorageKey" | "sheetUpdatedAt" | "sheetPageCount" | "sheetFullPageCount" | "sheetFichePageCount" | "sheetRasterStatus" | "pdfUpdatedAt" | "parentContractId" | "employeeInviteToken" | "employeeInviteExpiresAt" | "employeeInviteSubmittedAt" | "hostedAssetIdFiche" | "hostedAssetIdFull" | "createdAt" | "updatedAt", ExtArgs["result"]["employmentContract"]>
   export type EmploymentContractInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employerOrganization?: boolean | EmploymentContract$employerOrganizationArgs<ExtArgs>
     ownerUser?: boolean | UserDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
     amendments?: boolean | EmploymentContract$amendmentsArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
     _count?: boolean | EmploymentContractCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EmploymentContractIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -61519,12 +61549,16 @@ export namespace Prisma {
     ownerUser?: boolean | UserDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
   }
   export type EmploymentContractIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employerOrganization?: boolean | EmploymentContract$employerOrganizationArgs<ExtArgs>
     ownerUser?: boolean | UserDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     parentContract?: boolean | EmploymentContract$parentContractArgs<ExtArgs>
+    hostedAssetFiche?: boolean | EmploymentContract$hostedAssetFicheArgs<ExtArgs>
+    hostedAssetFull?: boolean | EmploymentContract$hostedAssetFullArgs<ExtArgs>
   }
 
   export type $EmploymentContractPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -61535,6 +61569,8 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       parentContract: Prisma.$EmploymentContractPayload<ExtArgs> | null
       amendments: Prisma.$EmploymentContractPayload<ExtArgs>[]
+      hostedAssetFiche: Prisma.$HostedAssetPayload<ExtArgs> | null
+      hostedAssetFull: Prisma.$HostedAssetPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -61562,6 +61598,8 @@ export namespace Prisma {
       employeeInviteToken: string | null
       employeeInviteExpiresAt: Date | null
       employeeInviteSubmittedAt: Date | null
+      hostedAssetIdFiche: string | null
+      hostedAssetIdFull: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["employmentContract"]>
@@ -61963,6 +62001,8 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     parentContract<T extends EmploymentContract$parentContractArgs<ExtArgs> = {}>(args?: Subset<T, EmploymentContract$parentContractArgs<ExtArgs>>): Prisma__EmploymentContractClient<$Result.GetResult<Prisma.$EmploymentContractPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     amendments<T extends EmploymentContract$amendmentsArgs<ExtArgs> = {}>(args?: Subset<T, EmploymentContract$amendmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmploymentContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    hostedAssetFiche<T extends EmploymentContract$hostedAssetFicheArgs<ExtArgs> = {}>(args?: Subset<T, EmploymentContract$hostedAssetFicheArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    hostedAssetFull<T extends EmploymentContract$hostedAssetFullArgs<ExtArgs> = {}>(args?: Subset<T, EmploymentContract$hostedAssetFullArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -62017,6 +62057,8 @@ export namespace Prisma {
     readonly employeeInviteToken: FieldRef<"EmploymentContract", 'String'>
     readonly employeeInviteExpiresAt: FieldRef<"EmploymentContract", 'DateTime'>
     readonly employeeInviteSubmittedAt: FieldRef<"EmploymentContract", 'DateTime'>
+    readonly hostedAssetIdFiche: FieldRef<"EmploymentContract", 'String'>
+    readonly hostedAssetIdFull: FieldRef<"EmploymentContract", 'String'>
     readonly createdAt: FieldRef<"EmploymentContract", 'DateTime'>
     readonly updatedAt: FieldRef<"EmploymentContract", 'DateTime'>
   }
@@ -62474,6 +62516,44 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmploymentContractScalarFieldEnum | EmploymentContractScalarFieldEnum[]
+  }
+
+  /**
+   * EmploymentContract.hostedAssetFiche
+   */
+  export type EmploymentContract$hostedAssetFicheArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
+  }
+
+  /**
+   * EmploymentContract.hostedAssetFull
+   */
+  export type EmploymentContract$hostedAssetFullArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
   }
 
   /**
@@ -67378,6 +67458,7 @@ export namespace Prisma {
     cabinetDecidedAt: Date | null
     cabinetDecisionNote: string | null
     cabinetDecidedByUserId: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -67414,6 +67495,7 @@ export namespace Prisma {
     cabinetDecidedAt: Date | null
     cabinetDecisionNote: string | null
     cabinetDecidedByUserId: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -67453,6 +67535,7 @@ export namespace Prisma {
     cabinetDecidedAt: number
     cabinetDecisionNote: number
     cabinetDecidedByUserId: number
+    hostedAssetIdFull: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -67499,6 +67582,7 @@ export namespace Prisma {
     cabinetDecidedAt?: true
     cabinetDecisionNote?: true
     cabinetDecidedByUserId?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -67535,6 +67619,7 @@ export namespace Prisma {
     cabinetDecidedAt?: true
     cabinetDecisionNote?: true
     cabinetDecidedByUserId?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -67574,6 +67659,7 @@ export namespace Prisma {
     cabinetDecidedAt?: true
     cabinetDecisionNote?: true
     cabinetDecidedByUserId?: true
+    hostedAssetIdFull?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -67700,6 +67786,7 @@ export namespace Prisma {
     cabinetDecidedAt: Date | null
     cabinetDecisionNote: string | null
     cabinetDecidedByUserId: string | null
+    hostedAssetIdFull: string | null
     createdAt: Date
     updatedAt: Date
     _count: InterOrgAgreementCountAggregateOutputType | null
@@ -67758,6 +67845,7 @@ export namespace Prisma {
     cabinetDecidedAt?: boolean
     cabinetDecisionNote?: boolean
     cabinetDecidedByUserId?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -67767,6 +67855,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
     portalInvites?: boolean | InterOrgAgreement$portalInvitesArgs<ExtArgs>
     _count?: boolean | InterOrgAgreementCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["interOrgAgreement"]>
@@ -67806,6 +67895,7 @@ export namespace Prisma {
     cabinetDecidedAt?: boolean
     cabinetDecisionNote?: boolean
     cabinetDecidedByUserId?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -67815,6 +67905,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["interOrgAgreement"]>
 
   export type InterOrgAgreementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -67852,6 +67943,7 @@ export namespace Prisma {
     cabinetDecidedAt?: boolean
     cabinetDecisionNote?: boolean
     cabinetDecidedByUserId?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -67861,6 +67953,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["interOrgAgreement"]>
 
   export type InterOrgAgreementSelectScalar = {
@@ -67898,11 +67991,12 @@ export namespace Prisma {
     cabinetDecidedAt?: boolean
     cabinetDecisionNote?: boolean
     cabinetDecidedByUserId?: boolean
+    hostedAssetIdFull?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "matterId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
+  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "matterId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "hostedAssetIdFull" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
   export type InterOrgAgreementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -67911,6 +68005,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
     portalInvites?: boolean | InterOrgAgreement$portalInvitesArgs<ExtArgs>
     _count?: boolean | InterOrgAgreementCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -67922,6 +68017,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }
   export type InterOrgAgreementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -67931,6 +68027,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
+    hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }
 
   export type $InterOrgAgreementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -67943,6 +68040,7 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       updatedBy: Prisma.$UserPayload<ExtArgs> | null
       cabinetDecidedBy: Prisma.$UserPayload<ExtArgs> | null
+      hostedAssetFull: Prisma.$HostedAssetPayload<ExtArgs> | null
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -67980,6 +68078,7 @@ export namespace Prisma {
       cabinetDecidedAt: Date | null
       cabinetDecisionNote: string | null
       cabinetDecidedByUserId: string | null
+      hostedAssetIdFull: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["interOrgAgreement"]>
@@ -68383,6 +68482,7 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     updatedBy<T extends InterOrgAgreement$updatedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$updatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     cabinetDecidedBy<T extends InterOrgAgreement$cabinetDecidedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    hostedAssetFull<T extends InterOrgAgreement$hostedAssetFullArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$hostedAssetFullArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     portalInvites<T extends InterOrgAgreement$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -68447,6 +68547,7 @@ export namespace Prisma {
     readonly cabinetDecidedAt: FieldRef<"InterOrgAgreement", 'DateTime'>
     readonly cabinetDecisionNote: FieldRef<"InterOrgAgreement", 'String'>
     readonly cabinetDecidedByUserId: FieldRef<"InterOrgAgreement", 'String'>
+    readonly hostedAssetIdFull: FieldRef<"InterOrgAgreement", 'String'>
     readonly createdAt: FieldRef<"InterOrgAgreement", 'DateTime'>
     readonly updatedAt: FieldRef<"InterOrgAgreement", 'DateTime'>
   }
@@ -68899,6 +69000,25 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * InterOrgAgreement.hostedAssetFull
+   */
+  export type InterOrgAgreement$hostedAssetFullArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HostedAsset
+     */
+    select?: HostedAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HostedAsset
+     */
+    omit?: HostedAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HostedAssetInclude<ExtArgs> | null
+    where?: HostedAssetWhereInput
   }
 
   /**
@@ -74178,6 +74298,9 @@ export namespace Prisma {
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
     clientEngagementHosted?: boolean | HostedAsset$clientEngagementHostedArgs<ExtArgs>
+    employmentContractHostedFiche?: boolean | HostedAsset$employmentContractHostedFicheArgs<ExtArgs>
+    employmentContractHostedFull?: boolean | HostedAsset$employmentContractHostedFullArgs<ExtArgs>
+    interOrgAgreementHostedFull?: boolean | HostedAsset$interOrgAgreementHostedFullArgs<ExtArgs>
   }, ExtArgs["result"]["hostedAsset"]>
 
   export type HostedAssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -74228,6 +74351,9 @@ export namespace Prisma {
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
     uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
     clientEngagementHosted?: boolean | HostedAsset$clientEngagementHostedArgs<ExtArgs>
+    employmentContractHostedFiche?: boolean | HostedAsset$employmentContractHostedFicheArgs<ExtArgs>
+    employmentContractHostedFull?: boolean | HostedAsset$employmentContractHostedFullArgs<ExtArgs>
+    interOrgAgreementHostedFull?: boolean | HostedAsset$interOrgAgreementHostedFullArgs<ExtArgs>
   }
   export type HostedAssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     folder?: boolean | HostedAsset$folderArgs<ExtArgs>
@@ -74244,6 +74370,9 @@ export namespace Prisma {
       folder: Prisma.$HostedFolderPayload<ExtArgs> | null
       uploadedBy: Prisma.$UserPayload<ExtArgs>
       clientEngagementHosted: Prisma.$ClientEngagementPayload<ExtArgs> | null
+      employmentContractHostedFiche: Prisma.$EmploymentContractPayload<ExtArgs> | null
+      employmentContractHostedFull: Prisma.$EmploymentContractPayload<ExtArgs> | null
+      interOrgAgreementHostedFull: Prisma.$InterOrgAgreementPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -74653,6 +74782,9 @@ export namespace Prisma {
     folder<T extends HostedAsset$folderArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$folderArgs<ExtArgs>>): Prisma__HostedFolderClient<$Result.GetResult<Prisma.$HostedFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     uploadedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     clientEngagementHosted<T extends HostedAsset$clientEngagementHostedArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$clientEngagementHostedArgs<ExtArgs>>): Prisma__ClientEngagementClient<$Result.GetResult<Prisma.$ClientEngagementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    employmentContractHostedFiche<T extends HostedAsset$employmentContractHostedFicheArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$employmentContractHostedFicheArgs<ExtArgs>>): Prisma__EmploymentContractClient<$Result.GetResult<Prisma.$EmploymentContractPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    employmentContractHostedFull<T extends HostedAsset$employmentContractHostedFullArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$employmentContractHostedFullArgs<ExtArgs>>): Prisma__EmploymentContractClient<$Result.GetResult<Prisma.$EmploymentContractPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    interOrgAgreementHostedFull<T extends HostedAsset$interOrgAgreementHostedFullArgs<ExtArgs> = {}>(args?: Subset<T, HostedAsset$interOrgAgreementHostedFullArgs<ExtArgs>>): Prisma__InterOrgAgreementClient<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -75123,6 +75255,63 @@ export namespace Prisma {
      */
     include?: ClientEngagementInclude<ExtArgs> | null
     where?: ClientEngagementWhereInput
+  }
+
+  /**
+   * HostedAsset.employmentContractHostedFiche
+   */
+  export type HostedAsset$employmentContractHostedFicheArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmploymentContract
+     */
+    select?: EmploymentContractSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmploymentContract
+     */
+    omit?: EmploymentContractOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmploymentContractInclude<ExtArgs> | null
+    where?: EmploymentContractWhereInput
+  }
+
+  /**
+   * HostedAsset.employmentContractHostedFull
+   */
+  export type HostedAsset$employmentContractHostedFullArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmploymentContract
+     */
+    select?: EmploymentContractSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmploymentContract
+     */
+    omit?: EmploymentContractOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmploymentContractInclude<ExtArgs> | null
+    where?: EmploymentContractWhereInput
+  }
+
+  /**
+   * HostedAsset.interOrgAgreementHostedFull
+   */
+  export type HostedAsset$interOrgAgreementHostedFullArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterOrgAgreement
+     */
+    select?: InterOrgAgreementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterOrgAgreement
+     */
+    omit?: InterOrgAgreementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterOrgAgreementInclude<ExtArgs> | null
+    where?: InterOrgAgreementWhereInput
   }
 
   /**
@@ -80296,6 +80485,8 @@ export namespace Prisma {
     employeeInviteToken: 'employeeInviteToken',
     employeeInviteExpiresAt: 'employeeInviteExpiresAt',
     employeeInviteSubmittedAt: 'employeeInviteSubmittedAt',
+    hostedAssetIdFiche: 'hostedAssetIdFiche',
+    hostedAssetIdFull: 'hostedAssetIdFull',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -80404,6 +80595,7 @@ export namespace Prisma {
     cabinetDecidedAt: 'cabinetDecidedAt',
     cabinetDecisionNote: 'cabinetDecisionNote',
     cabinetDecidedByUserId: 'cabinetDecidedByUserId',
+    hostedAssetIdFull: 'hostedAssetIdFull',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -85309,6 +85501,8 @@ export namespace Prisma {
     employeeInviteToken?: StringNullableFilter<"EmploymentContract"> | string | null
     employeeInviteExpiresAt?: DateTimeNullableFilter<"EmploymentContract"> | Date | string | null
     employeeInviteSubmittedAt?: DateTimeNullableFilter<"EmploymentContract"> | Date | string | null
+    hostedAssetIdFiche?: StringNullableFilter<"EmploymentContract"> | string | null
+    hostedAssetIdFull?: StringNullableFilter<"EmploymentContract"> | string | null
     createdAt?: DateTimeFilter<"EmploymentContract"> | Date | string
     updatedAt?: DateTimeFilter<"EmploymentContract"> | Date | string
     employerOrganization?: XOR<EmployerOrganizationNullableScalarRelationFilter, EmployerOrganizationWhereInput> | null
@@ -85316,6 +85510,8 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     parentContract?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
     amendments?: EmploymentContractListRelationFilter
+    hostedAssetFiche?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
+    hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
   }
 
   export type EmploymentContractOrderByWithRelationInput = {
@@ -85344,6 +85540,8 @@ export namespace Prisma {
     employeeInviteToken?: SortOrderInput | SortOrder
     employeeInviteExpiresAt?: SortOrderInput | SortOrder
     employeeInviteSubmittedAt?: SortOrderInput | SortOrder
+    hostedAssetIdFiche?: SortOrderInput | SortOrder
+    hostedAssetIdFull?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     employerOrganization?: EmployerOrganizationOrderByWithRelationInput
@@ -85351,11 +85549,15 @@ export namespace Prisma {
     createdBy?: UserOrderByWithRelationInput
     parentContract?: EmploymentContractOrderByWithRelationInput
     amendments?: EmploymentContractOrderByRelationAggregateInput
+    hostedAssetFiche?: HostedAssetOrderByWithRelationInput
+    hostedAssetFull?: HostedAssetOrderByWithRelationInput
   }
 
   export type EmploymentContractWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     employeeInviteToken?: string
+    hostedAssetIdFiche?: string
+    hostedAssetIdFull?: string
     AND?: EmploymentContractWhereInput | EmploymentContractWhereInput[]
     OR?: EmploymentContractWhereInput[]
     NOT?: EmploymentContractWhereInput | EmploymentContractWhereInput[]
@@ -85389,7 +85591,9 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     parentContract?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
     amendments?: EmploymentContractListRelationFilter
-  }, "id" | "employeeInviteToken">
+    hostedAssetFiche?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
+    hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
+  }, "id" | "employeeInviteToken" | "hostedAssetIdFiche" | "hostedAssetIdFull">
 
   export type EmploymentContractOrderByWithAggregationInput = {
     id?: SortOrder
@@ -85417,6 +85621,8 @@ export namespace Prisma {
     employeeInviteToken?: SortOrderInput | SortOrder
     employeeInviteExpiresAt?: SortOrderInput | SortOrder
     employeeInviteSubmittedAt?: SortOrderInput | SortOrder
+    hostedAssetIdFiche?: SortOrderInput | SortOrder
+    hostedAssetIdFull?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: EmploymentContractCountOrderByAggregateInput
@@ -85455,6 +85661,8 @@ export namespace Prisma {
     employeeInviteToken?: StringNullableWithAggregatesFilter<"EmploymentContract"> | string | null
     employeeInviteExpiresAt?: DateTimeNullableWithAggregatesFilter<"EmploymentContract"> | Date | string | null
     employeeInviteSubmittedAt?: DateTimeNullableWithAggregatesFilter<"EmploymentContract"> | Date | string | null
+    hostedAssetIdFiche?: StringNullableWithAggregatesFilter<"EmploymentContract"> | string | null
+    hostedAssetIdFull?: StringNullableWithAggregatesFilter<"EmploymentContract"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"EmploymentContract"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"EmploymentContract"> | Date | string
   }
@@ -85855,6 +86063,7 @@ export namespace Prisma {
     cabinetDecidedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     cabinetDecisionNote?: StringNullableFilter<"InterOrgAgreement"> | string | null
     cabinetDecidedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
+    hostedAssetIdFull?: StringNullableFilter<"InterOrgAgreement"> | string | null
     createdAt?: DateTimeFilter<"InterOrgAgreement"> | Date | string
     updatedAt?: DateTimeFilter<"InterOrgAgreement"> | Date | string
     authorOrg?: XOR<EmployerOrganizationScalarRelationFilter, EmployerOrganizationWhereInput>
@@ -85864,6 +86073,7 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     portalInvites?: PortalInviteListRelationFilter
   }
 
@@ -85902,6 +86112,7 @@ export namespace Prisma {
     cabinetDecidedAt?: SortOrderInput | SortOrder
     cabinetDecisionNote?: SortOrderInput | SortOrder
     cabinetDecidedByUserId?: SortOrderInput | SortOrder
+    hostedAssetIdFull?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     authorOrg?: EmployerOrganizationOrderByWithRelationInput
@@ -85911,12 +86122,14 @@ export namespace Prisma {
     createdBy?: UserOrderByWithRelationInput
     updatedBy?: UserOrderByWithRelationInput
     cabinetDecidedBy?: UserOrderByWithRelationInput
+    hostedAssetFull?: HostedAssetOrderByWithRelationInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
   }
 
   export type InterOrgAgreementWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     reference?: string
+    hostedAssetIdFull?: string
     AND?: InterOrgAgreementWhereInput | InterOrgAgreementWhereInput[]
     OR?: InterOrgAgreementWhereInput[]
     NOT?: InterOrgAgreementWhereInput | InterOrgAgreementWhereInput[]
@@ -85961,8 +86174,9 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     portalInvites?: PortalInviteListRelationFilter
-  }, "id" | "reference">
+  }, "id" | "reference" | "hostedAssetIdFull">
 
   export type InterOrgAgreementOrderByWithAggregationInput = {
     id?: SortOrder
@@ -85999,6 +86213,7 @@ export namespace Prisma {
     cabinetDecidedAt?: SortOrderInput | SortOrder
     cabinetDecisionNote?: SortOrderInput | SortOrder
     cabinetDecidedByUserId?: SortOrderInput | SortOrder
+    hostedAssetIdFull?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: InterOrgAgreementCountOrderByAggregateInput
@@ -86046,6 +86261,7 @@ export namespace Prisma {
     cabinetDecidedAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
     cabinetDecisionNote?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
     cabinetDecidedByUserId?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
+    hostedAssetIdFull?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"InterOrgAgreement"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"InterOrgAgreement"> | Date | string
   }
@@ -86464,6 +86680,9 @@ export namespace Prisma {
     folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     clientEngagementHosted?: XOR<ClientEngagementNullableScalarRelationFilter, ClientEngagementWhereInput> | null
+    employmentContractHostedFiche?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
+    employmentContractHostedFull?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
+    interOrgAgreementHostedFull?: XOR<InterOrgAgreementNullableScalarRelationFilter, InterOrgAgreementWhereInput> | null
   }
 
   export type HostedAssetOrderByWithRelationInput = {
@@ -86480,6 +86699,9 @@ export namespace Prisma {
     folder?: HostedFolderOrderByWithRelationInput
     uploadedBy?: UserOrderByWithRelationInput
     clientEngagementHosted?: ClientEngagementOrderByWithRelationInput
+    employmentContractHostedFiche?: EmploymentContractOrderByWithRelationInput
+    employmentContractHostedFull?: EmploymentContractOrderByWithRelationInput
+    interOrgAgreementHostedFull?: InterOrgAgreementOrderByWithRelationInput
   }
 
   export type HostedAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -86499,6 +86721,9 @@ export namespace Prisma {
     folder?: XOR<HostedFolderNullableScalarRelationFilter, HostedFolderWhereInput> | null
     uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     clientEngagementHosted?: XOR<ClientEngagementNullableScalarRelationFilter, ClientEngagementWhereInput> | null
+    employmentContractHostedFiche?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
+    employmentContractHostedFull?: XOR<EmploymentContractNullableScalarRelationFilter, EmploymentContractWhereInput> | null
+    interOrgAgreementHostedFull?: XOR<InterOrgAgreementNullableScalarRelationFilter, InterOrgAgreementWhereInput> | null
   }, "id">
 
   export type HostedAssetOrderByWithAggregationInput = {
@@ -91040,6 +91265,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
     parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
     amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateInput = {
@@ -91068,6 +91295,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
@@ -91102,6 +91331,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
     parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
     amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateInput = {
@@ -91130,6 +91361,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
@@ -91161,6 +91394,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -91217,6 +91452,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91634,6 +91871,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -91672,6 +91910,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -91714,6 +91953,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -91752,6 +91992,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -91792,6 +92033,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -91863,6 +92105,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -92281,6 +92524,9 @@ export namespace Prisma {
     folder?: HostedFolderCreateNestedOneWithoutAssetsInput
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
     clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetUncheckedCreateInput = {
@@ -92295,6 +92541,9 @@ export namespace Prisma {
     uploadedById: string
     createdAt?: Date | string
     clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetUpdateInput = {
@@ -92309,6 +92558,9 @@ export namespace Prisma {
     folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
     clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateInput = {
@@ -92323,6 +92575,9 @@ export namespace Prisma {
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetCreateManyInput = {
@@ -95918,6 +96173,8 @@ export namespace Prisma {
     employeeInviteToken?: SortOrder
     employeeInviteExpiresAt?: SortOrder
     employeeInviteSubmittedAt?: SortOrder
+    hostedAssetIdFiche?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -95954,6 +96211,8 @@ export namespace Prisma {
     employeeInviteToken?: SortOrder
     employeeInviteExpiresAt?: SortOrder
     employeeInviteSubmittedAt?: SortOrder
+    hostedAssetIdFiche?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -95983,6 +96242,8 @@ export namespace Prisma {
     employeeInviteToken?: SortOrder
     employeeInviteExpiresAt?: SortOrder
     employeeInviteSubmittedAt?: SortOrder
+    hostedAssetIdFiche?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -96372,6 +96633,7 @@ export namespace Prisma {
     cabinetDecidedAt?: SortOrder
     cabinetDecisionNote?: SortOrder
     cabinetDecidedByUserId?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -96412,6 +96674,7 @@ export namespace Prisma {
     cabinetDecidedAt?: SortOrder
     cabinetDecisionNote?: SortOrder
     cabinetDecidedByUserId?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -96448,6 +96711,7 @@ export namespace Prisma {
     cabinetDecidedAt?: SortOrder
     cabinetDecisionNote?: SortOrder
     cabinetDecidedByUserId?: SortOrder
+    hostedAssetIdFull?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -103508,6 +103772,18 @@ export namespace Prisma {
     connect?: EmploymentContractWhereUniqueInput | EmploymentContractWhereUniqueInput[]
   }
 
+  export type HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput = {
+    create?: XOR<HostedAssetCreateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFicheInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutEmploymentContractHostedFicheInput
+    connect?: HostedAssetWhereUniqueInput
+  }
+
+  export type HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput = {
+    create?: XOR<HostedAssetCreateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFullInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutEmploymentContractHostedFullInput
+    connect?: HostedAssetWhereUniqueInput
+  }
+
   export type EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput = {
     create?: XOR<EmploymentContractCreateWithoutParentContractInput, EmploymentContractUncheckedCreateWithoutParentContractInput> | EmploymentContractCreateWithoutParentContractInput[] | EmploymentContractUncheckedCreateWithoutParentContractInput[]
     connectOrCreate?: EmploymentContractCreateOrConnectWithoutParentContractInput | EmploymentContractCreateOrConnectWithoutParentContractInput[]
@@ -103575,6 +103851,26 @@ export namespace Prisma {
     update?: EmploymentContractUpdateWithWhereUniqueWithoutParentContractInput | EmploymentContractUpdateWithWhereUniqueWithoutParentContractInput[]
     updateMany?: EmploymentContractUpdateManyWithWhereWithoutParentContractInput | EmploymentContractUpdateManyWithWhereWithoutParentContractInput[]
     deleteMany?: EmploymentContractScalarWhereInput | EmploymentContractScalarWhereInput[]
+  }
+
+  export type HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFicheInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutEmploymentContractHostedFicheInput
+    upsert?: HostedAssetUpsertWithoutEmploymentContractHostedFicheInput
+    disconnect?: HostedAssetWhereInput | boolean
+    delete?: HostedAssetWhereInput | boolean
+    connect?: HostedAssetWhereUniqueInput
+    update?: XOR<XOR<HostedAssetUpdateToOneWithWhereWithoutEmploymentContractHostedFicheInput, HostedAssetUpdateWithoutEmploymentContractHostedFicheInput>, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFicheInput>
+  }
+
+  export type HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFullInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutEmploymentContractHostedFullInput
+    upsert?: HostedAssetUpsertWithoutEmploymentContractHostedFullInput
+    disconnect?: HostedAssetWhereInput | boolean
+    delete?: HostedAssetWhereInput | boolean
+    connect?: HostedAssetWhereUniqueInput
+    update?: XOR<XOR<HostedAssetUpdateToOneWithWhereWithoutEmploymentContractHostedFullInput, HostedAssetUpdateWithoutEmploymentContractHostedFullInput>, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFullInput>
   }
 
   export type EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput = {
@@ -103891,6 +104187,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput = {
+    create?: XOR<HostedAssetCreateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedCreateWithoutInterOrgAgreementHostedFullInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutInterOrgAgreementHostedFullInput
+    connect?: HostedAssetWhereUniqueInput
+  }
+
   export type PortalInviteCreateNestedManyWithoutInterOrgAgreementInput = {
     create?: XOR<PortalInviteCreateWithoutInterOrgAgreementInput, PortalInviteUncheckedCreateWithoutInterOrgAgreementInput> | PortalInviteCreateWithoutInterOrgAgreementInput[] | PortalInviteUncheckedCreateWithoutInterOrgAgreementInput[]
     connectOrCreate?: PortalInviteCreateOrConnectWithoutInterOrgAgreementInput | PortalInviteCreateOrConnectWithoutInterOrgAgreementInput[]
@@ -103981,6 +104283,16 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterOrgCabinetDecisionsInput, UserUpdateWithoutInterOrgCabinetDecisionsInput>, UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput>
+  }
+
+  export type HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput = {
+    create?: XOR<HostedAssetCreateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedCreateWithoutInterOrgAgreementHostedFullInput>
+    connectOrCreate?: HostedAssetCreateOrConnectWithoutInterOrgAgreementHostedFullInput
+    upsert?: HostedAssetUpsertWithoutInterOrgAgreementHostedFullInput
+    disconnect?: HostedAssetWhereInput | boolean
+    delete?: HostedAssetWhereInput | boolean
+    connect?: HostedAssetWhereUniqueInput
+    update?: XOR<XOR<HostedAssetUpdateToOneWithWhereWithoutInterOrgAgreementHostedFullInput, HostedAssetUpdateWithoutInterOrgAgreementHostedFullInput>, HostedAssetUncheckedUpdateWithoutInterOrgAgreementHostedFullInput>
   }
 
   export type PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput = {
@@ -104421,10 +104733,46 @@ export namespace Prisma {
     connect?: ClientEngagementWhereUniqueInput
   }
 
+  export type EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFicheInput
+    connect?: EmploymentContractWhereUniqueInput
+  }
+
+  export type EmploymentContractCreateNestedOneWithoutHostedAssetFullInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFullInput
+    connect?: EmploymentContractWhereUniqueInput
+  }
+
+  export type InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutHostedAssetFullInput
+    connect?: InterOrgAgreementWhereUniqueInput
+  }
+
   export type ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput = {
     create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
     connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
     connect?: ClientEngagementWhereUniqueInput
+  }
+
+  export type EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFicheInput
+    connect?: EmploymentContractWhereUniqueInput
+  }
+
+  export type EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFullInput
+    connect?: EmploymentContractWhereUniqueInput
+  }
+
+  export type InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutHostedAssetFullInput
+    connect?: InterOrgAgreementWhereUniqueInput
   }
 
   export type EnumHostedAssetSourceFieldUpdateOperationsInput = {
@@ -104459,6 +104807,36 @@ export namespace Prisma {
     update?: XOR<XOR<ClientEngagementUpdateToOneWithWhereWithoutHostedAssetInput, ClientEngagementUpdateWithoutHostedAssetInput>, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
   }
 
+  export type EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFicheInput
+    upsert?: EmploymentContractUpsertWithoutHostedAssetFicheInput
+    disconnect?: EmploymentContractWhereInput | boolean
+    delete?: EmploymentContractWhereInput | boolean
+    connect?: EmploymentContractWhereUniqueInput
+    update?: XOR<XOR<EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFicheInput, EmploymentContractUpdateWithoutHostedAssetFicheInput>, EmploymentContractUncheckedUpdateWithoutHostedAssetFicheInput>
+  }
+
+  export type EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFullInput
+    upsert?: EmploymentContractUpsertWithoutHostedAssetFullInput
+    disconnect?: EmploymentContractWhereInput | boolean
+    delete?: EmploymentContractWhereInput | boolean
+    connect?: EmploymentContractWhereUniqueInput
+    update?: XOR<XOR<EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFullInput, EmploymentContractUpdateWithoutHostedAssetFullInput>, EmploymentContractUncheckedUpdateWithoutHostedAssetFullInput>
+  }
+
+  export type InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutHostedAssetFullInput
+    upsert?: InterOrgAgreementUpsertWithoutHostedAssetFullInput
+    disconnect?: InterOrgAgreementWhereInput | boolean
+    delete?: InterOrgAgreementWhereInput | boolean
+    connect?: InterOrgAgreementWhereUniqueInput
+    update?: XOR<XOR<InterOrgAgreementUpdateToOneWithWhereWithoutHostedAssetFullInput, InterOrgAgreementUpdateWithoutHostedAssetFullInput>, InterOrgAgreementUncheckedUpdateWithoutHostedAssetFullInput>
+  }
+
   export type ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput = {
     create?: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
     connectOrCreate?: ClientEngagementCreateOrConnectWithoutHostedAssetInput
@@ -104467,6 +104845,36 @@ export namespace Prisma {
     delete?: ClientEngagementWhereInput | boolean
     connect?: ClientEngagementWhereUniqueInput
     update?: XOR<XOR<ClientEngagementUpdateToOneWithWhereWithoutHostedAssetInput, ClientEngagementUpdateWithoutHostedAssetInput>, ClientEngagementUncheckedUpdateWithoutHostedAssetInput>
+  }
+
+  export type EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFicheInput
+    upsert?: EmploymentContractUpsertWithoutHostedAssetFicheInput
+    disconnect?: EmploymentContractWhereInput | boolean
+    delete?: EmploymentContractWhereInput | boolean
+    connect?: EmploymentContractWhereUniqueInput
+    update?: XOR<XOR<EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFicheInput, EmploymentContractUpdateWithoutHostedAssetFicheInput>, EmploymentContractUncheckedUpdateWithoutHostedAssetFicheInput>
+  }
+
+  export type EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput = {
+    create?: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: EmploymentContractCreateOrConnectWithoutHostedAssetFullInput
+    upsert?: EmploymentContractUpsertWithoutHostedAssetFullInput
+    disconnect?: EmploymentContractWhereInput | boolean
+    delete?: EmploymentContractWhereInput | boolean
+    connect?: EmploymentContractWhereUniqueInput
+    update?: XOR<XOR<EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFullInput, EmploymentContractUpdateWithoutHostedAssetFullInput>, EmploymentContractUncheckedUpdateWithoutHostedAssetFullInput>
+  }
+
+  export type InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutHostedAssetFullInput
+    upsert?: InterOrgAgreementUpsertWithoutHostedAssetFullInput
+    disconnect?: InterOrgAgreementWhereInput | boolean
+    delete?: InterOrgAgreementWhereInput | boolean
+    connect?: InterOrgAgreementWhereUniqueInput
+    update?: XOR<XOR<InterOrgAgreementUpdateToOneWithWhereWithoutHostedAssetFullInput, InterOrgAgreementUpdateWithoutHostedAssetFullInput>, InterOrgAgreementUncheckedUpdateWithoutHostedAssetFullInput>
   }
 
   export type ClientEngagementCreateNestedOneWithoutInstallmentsInput = {
@@ -106878,6 +107286,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
     parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
     amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateWithoutOwnerUserInput = {
@@ -106905,6 +107315,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
@@ -106948,6 +107360,8 @@ export namespace Prisma {
     ownerUser: UserCreateNestedOneWithoutEmploymentContractsOwnedInput
     parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
     amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateWithoutCreatedByInput = {
@@ -106975,6 +107389,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
@@ -107544,6 +107960,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -107581,6 +107998,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -107632,6 +108050,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -107669,6 +108088,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -107720,6 +108140,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -107757,6 +108178,7 @@ export namespace Prisma {
     submittedToCabinetAt?: Date | string | null
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -107827,6 +108249,9 @@ export namespace Prisma {
     createdAt?: Date | string
     folder?: HostedFolderCreateNestedOneWithoutAssetsInput
     clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetUncheckedCreateWithoutUploadedByInput = {
@@ -107840,6 +108265,9 @@ export namespace Prisma {
     folderId?: string | null
     createdAt?: Date | string
     clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetCreateOrConnectWithoutUploadedByInput = {
@@ -108994,6 +109422,8 @@ export namespace Prisma {
     employeeInviteToken?: StringNullableFilter<"EmploymentContract"> | string | null
     employeeInviteExpiresAt?: DateTimeNullableFilter<"EmploymentContract"> | Date | string | null
     employeeInviteSubmittedAt?: DateTimeNullableFilter<"EmploymentContract"> | Date | string | null
+    hostedAssetIdFiche?: StringNullableFilter<"EmploymentContract"> | string | null
+    hostedAssetIdFull?: StringNullableFilter<"EmploymentContract"> | string | null
     createdAt?: DateTimeFilter<"EmploymentContract"> | Date | string
     updatedAt?: DateTimeFilter<"EmploymentContract"> | Date | string
   }
@@ -109409,6 +109839,7 @@ export namespace Prisma {
     cabinetDecidedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     cabinetDecisionNote?: StringNullableFilter<"InterOrgAgreement"> | string | null
     cabinetDecidedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
+    hostedAssetIdFull?: StringNullableFilter<"InterOrgAgreement"> | string | null
     createdAt?: DateTimeFilter<"InterOrgAgreement"> | Date | string
     updatedAt?: DateTimeFilter<"InterOrgAgreement"> | Date | string
   }
@@ -113087,6 +113518,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -113124,6 +113556,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -126683,6 +127116,8 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
     parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
     amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateWithoutEmployerOrganizationInput = {
@@ -126710,6 +127145,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
@@ -127215,6 +127652,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -127252,6 +127690,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -127303,6 +127742,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -127340,6 +127780,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -127391,6 +127832,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
 
@@ -127428,6 +127870,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
@@ -129327,6 +129770,9 @@ export namespace Prisma {
     createdAt?: Date | string
     folder?: HostedFolderCreateNestedOneWithoutAssetsInput
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetUncheckedCreateWithoutClientEngagementHostedInput = {
@@ -129340,6 +129786,9 @@ export namespace Prisma {
     folderId?: string | null
     uploadedById: string
     createdAt?: Date | string
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetCreateOrConnectWithoutClientEngagementHostedInput = {
@@ -129967,6 +130416,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutClientEngagementHostedInput = {
@@ -129980,6 +130432,9 @@ export namespace Prisma {
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type ClientEngagementRevisionUpsertWithWhereUniqueWithoutEngagementInput = {
@@ -131728,6 +132183,8 @@ export namespace Prisma {
     ownerUser: UserCreateNestedOneWithoutEmploymentContractsOwnedInput
     createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
     parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateWithoutAmendmentsInput = {
@@ -131756,6 +132213,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -131793,6 +132252,8 @@ export namespace Prisma {
     ownerUser: UserCreateNestedOneWithoutEmploymentContractsOwnedInput
     createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
     amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
   }
 
   export type EmploymentContractUncheckedCreateWithoutParentContractInput = {
@@ -131820,6 +132281,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
@@ -131833,6 +132296,80 @@ export namespace Prisma {
   export type EmploymentContractCreateManyParentContractInputEnvelope = {
     data: EmploymentContractCreateManyParentContractInput | EmploymentContractCreateManyParentContractInput[]
     skipDuplicates?: boolean
+  }
+
+  export type HostedAssetCreateWithoutEmploymentContractHostedFicheInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetUncheckedCreateWithoutEmploymentContractHostedFicheInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    folderId?: string | null
+    uploadedById: string
+    createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetCreateOrConnectWithoutEmploymentContractHostedFicheInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFicheInput>
+  }
+
+  export type HostedAssetCreateWithoutEmploymentContractHostedFullInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetUncheckedCreateWithoutEmploymentContractHostedFullInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    folderId?: string | null
+    uploadedById: string
+    createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetCreateOrConnectWithoutEmploymentContractHostedFullInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFullInput>
   }
 
   export type EmployerOrganizationUpsertWithoutContractsInput = {
@@ -132271,6 +132808,8 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneRequiredWithoutEmploymentContractsOwnedNestedInput
     createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
     parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateWithoutAmendmentsInput = {
@@ -132299,6 +132838,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -132317,6 +132858,92 @@ export namespace Prisma {
   export type EmploymentContractUpdateManyWithWhereWithoutParentContractInput = {
     where: EmploymentContractScalarWhereInput
     data: XOR<EmploymentContractUpdateManyMutationInput, EmploymentContractUncheckedUpdateManyWithoutParentContractInput>
+  }
+
+  export type HostedAssetUpsertWithoutEmploymentContractHostedFicheInput = {
+    update: XOR<HostedAssetUpdateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFicheInput>
+    create: XOR<HostedAssetCreateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFicheInput>
+    where?: HostedAssetWhereInput
+  }
+
+  export type HostedAssetUpdateToOneWithWhereWithoutEmploymentContractHostedFicheInput = {
+    where?: HostedAssetWhereInput
+    data: XOR<HostedAssetUpdateWithoutEmploymentContractHostedFicheInput, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFicheInput>
+  }
+
+  export type HostedAssetUpdateWithoutEmploymentContractHostedFicheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFicheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+  }
+
+  export type HostedAssetUpsertWithoutEmploymentContractHostedFullInput = {
+    update: XOR<HostedAssetUpdateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFullInput>
+    create: XOR<HostedAssetCreateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedCreateWithoutEmploymentContractHostedFullInput>
+    where?: HostedAssetWhereInput
+  }
+
+  export type HostedAssetUpdateToOneWithWhereWithoutEmploymentContractHostedFullInput = {
+    where?: HostedAssetWhereInput
+    data: XOR<HostedAssetUpdateWithoutEmploymentContractHostedFullInput, HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFullInput>
+  }
+
+  export type HostedAssetUpdateWithoutEmploymentContractHostedFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutEmploymentContractHostedFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type UserCreateWithoutInboxThreadsAsClientInput = {
@@ -135184,6 +135811,43 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutInterOrgCabinetDecisionsInput, UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput>
   }
 
+  export type HostedAssetCreateWithoutInterOrgAgreementHostedFullInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    createdAt?: Date | string
+    folder?: HostedFolderCreateNestedOneWithoutAssetsInput
+    uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
+    clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetUncheckedCreateWithoutInterOrgAgreementHostedFullInput = {
+    id?: string
+    storageKey: string
+    mimeType: string
+    byteSize: number
+    label?: string | null
+    originalName?: string | null
+    source: $Enums.HostedAssetSource
+    folderId?: string | null
+    uploadedById: string
+    createdAt?: Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+  }
+
+  export type HostedAssetCreateOrConnectWithoutInterOrgAgreementHostedFullInput = {
+    where: HostedAssetWhereUniqueInput
+    create: XOR<HostedAssetCreateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedCreateWithoutInterOrgAgreementHostedFullInput>
+  }
+
   export type PortalInviteCreateWithoutInterOrgAgreementInput = {
     id?: string
     kind: $Enums.PortalInviteKind
@@ -136057,6 +136721,49 @@ export namespace Prisma {
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
+  export type HostedAssetUpsertWithoutInterOrgAgreementHostedFullInput = {
+    update: XOR<HostedAssetUpdateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedUpdateWithoutInterOrgAgreementHostedFullInput>
+    create: XOR<HostedAssetCreateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedCreateWithoutInterOrgAgreementHostedFullInput>
+    where?: HostedAssetWhereInput
+  }
+
+  export type HostedAssetUpdateToOneWithWhereWithoutInterOrgAgreementHostedFullInput = {
+    where?: HostedAssetWhereInput
+    data: XOR<HostedAssetUpdateWithoutInterOrgAgreementHostedFullInput, HostedAssetUncheckedUpdateWithoutInterOrgAgreementHostedFullInput>
+  }
+
+  export type HostedAssetUpdateWithoutInterOrgAgreementHostedFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
+    uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
+    clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+  }
+
+  export type HostedAssetUncheckedUpdateWithoutInterOrgAgreementHostedFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    byteSize?: IntFieldUpdateOperationsInput | number
+    label?: NullableStringFieldUpdateOperationsInput | string | null
+    originalName?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumHostedAssetSourceFieldUpdateOperationsInput | $Enums.HostedAssetSource
+    folderId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+  }
+
   export type PortalInviteUpsertWithWhereUniqueWithoutInterOrgAgreementInput = {
     where: PortalInviteWhereUniqueInput
     update: XOR<PortalInviteUpdateWithoutInterOrgAgreementInput, PortalInviteUncheckedUpdateWithoutInterOrgAgreementInput>
@@ -136191,6 +136898,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
   }
 
   export type InterOrgAgreementUncheckedCreateWithoutPortalInvitesInput = {
@@ -136228,6 +136936,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -136991,6 +137700,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
   }
 
   export type InterOrgAgreementUncheckedUpdateWithoutPortalInvitesInput = {
@@ -137028,6 +137738,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -139471,6 +140182,9 @@ export namespace Prisma {
     createdAt?: Date | string
     uploadedBy: UserCreateNestedOneWithoutHostedAssetsUploadedInput
     clientEngagementHosted?: ClientEngagementCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetUncheckedCreateWithoutFolderInput = {
@@ -139484,6 +140198,9 @@ export namespace Prisma {
     uploadedById: string
     createdAt?: Date | string
     clientEngagementHosted?: ClientEngagementUncheckedCreateNestedOneWithoutHostedAssetInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFicheInput
+    employmentContractHostedFull?: EmploymentContractUncheckedCreateNestedOneWithoutHostedAssetFullInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedCreateNestedOneWithoutHostedAssetFullInput
   }
 
   export type HostedAssetCreateOrConnectWithoutFolderInput = {
@@ -139785,6 +140502,229 @@ export namespace Prisma {
     create: XOR<ClientEngagementCreateWithoutHostedAssetInput, ClientEngagementUncheckedCreateWithoutHostedAssetInput>
   }
 
+  export type EmploymentContractCreateWithoutHostedAssetFicheInput = {
+    id?: string
+    status?: $Enums.EmploymentContractStatus
+    employerKind: $Enums.EmployerKind
+    employerPresetId?: string | null
+    payloadJson: JsonNullValueInput | InputJsonValue
+    sectorId: string
+    grade: string
+    employeeDisplayName: string
+    weeklyAmount?: number | null
+    trialEnabled?: boolean
+    finalizedAt?: Date | string | null
+    pdfStorageKey?: string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetFullPageCount?: number | null
+    sheetFichePageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: Date | string | null
+    employeeInviteToken?: string | null
+    employeeInviteExpiresAt?: Date | string | null
+    employeeInviteSubmittedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employerOrganization?: EmployerOrganizationCreateNestedOneWithoutContractsInput
+    ownerUser: UserCreateNestedOneWithoutEmploymentContractsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
+    parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
+    amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFullInput
+  }
+
+  export type EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput = {
+    id?: string
+    status?: $Enums.EmploymentContractStatus
+    employerKind: $Enums.EmployerKind
+    employerPresetId?: string | null
+    employerOrganizationId?: string | null
+    ownerUserId: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    sectorId: string
+    grade: string
+    employeeDisplayName: string
+    weeklyAmount?: number | null
+    trialEnabled?: boolean
+    createdByUserId: string
+    finalizedAt?: Date | string | null
+    pdfStorageKey?: string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetFullPageCount?: number | null
+    sheetFichePageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: Date | string | null
+    parentContractId?: string | null
+    employeeInviteToken?: string | null
+    employeeInviteExpiresAt?: Date | string | null
+    employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFull?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
+  }
+
+  export type EmploymentContractCreateOrConnectWithoutHostedAssetFicheInput = {
+    where: EmploymentContractWhereUniqueInput
+    create: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+  }
+
+  export type EmploymentContractCreateWithoutHostedAssetFullInput = {
+    id?: string
+    status?: $Enums.EmploymentContractStatus
+    employerKind: $Enums.EmployerKind
+    employerPresetId?: string | null
+    payloadJson: JsonNullValueInput | InputJsonValue
+    sectorId: string
+    grade: string
+    employeeDisplayName: string
+    weeklyAmount?: number | null
+    trialEnabled?: boolean
+    finalizedAt?: Date | string | null
+    pdfStorageKey?: string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetFullPageCount?: number | null
+    sheetFichePageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: Date | string | null
+    employeeInviteToken?: string | null
+    employeeInviteExpiresAt?: Date | string | null
+    employeeInviteSubmittedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employerOrganization?: EmployerOrganizationCreateNestedOneWithoutContractsInput
+    ownerUser: UserCreateNestedOneWithoutEmploymentContractsOwnedInput
+    createdBy: UserCreateNestedOneWithoutEmploymentContractsCreatedInput
+    parentContract?: EmploymentContractCreateNestedOneWithoutAmendmentsInput
+    amendments?: EmploymentContractCreateNestedManyWithoutParentContractInput
+    hostedAssetFiche?: HostedAssetCreateNestedOneWithoutEmploymentContractHostedFicheInput
+  }
+
+  export type EmploymentContractUncheckedCreateWithoutHostedAssetFullInput = {
+    id?: string
+    status?: $Enums.EmploymentContractStatus
+    employerKind: $Enums.EmployerKind
+    employerPresetId?: string | null
+    employerOrganizationId?: string | null
+    ownerUserId: string
+    payloadJson: JsonNullValueInput | InputJsonValue
+    sectorId: string
+    grade: string
+    employeeDisplayName: string
+    weeklyAmount?: number | null
+    trialEnabled?: boolean
+    createdByUserId: string
+    finalizedAt?: Date | string | null
+    pdfStorageKey?: string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetFullPageCount?: number | null
+    sheetFichePageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: Date | string | null
+    parentContractId?: string | null
+    employeeInviteToken?: string | null
+    employeeInviteExpiresAt?: Date | string | null
+    employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    amendments?: EmploymentContractUncheckedCreateNestedManyWithoutParentContractInput
+  }
+
+  export type EmploymentContractCreateOrConnectWithoutHostedAssetFullInput = {
+    where: EmploymentContractWhereUniqueInput
+    create: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+  }
+
+  export type InterOrgAgreementCreateWithoutHostedAssetFullInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    sentAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
+    counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
+    payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
+    createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
+    updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    authorOrgId: string
+    counterpartyOrgId: string
+    payerOrgId: string
+    matterId?: string | null
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    sentAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    cabinetDecidedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementCreateOrConnectWithoutHostedAssetFullInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    create: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+  }
+
   export type HostedFolderUpsertWithoutAssetsInput = {
     update: XOR<HostedFolderUpdateWithoutAssetsInput, HostedFolderUncheckedUpdateWithoutAssetsInput>
     create: XOR<HostedFolderCreateWithoutAssetsInput, HostedFolderUncheckedCreateWithoutAssetsInput>
@@ -140018,6 +140958,247 @@ export namespace Prisma {
     revisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutEngagementNestedInput
     installments?: EngagementInstallmentUncheckedUpdateManyWithoutEngagementNestedInput
     previewInvites?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutEngagementNestedInput
+  }
+
+  export type EmploymentContractUpsertWithoutHostedAssetFicheInput = {
+    update: XOR<EmploymentContractUpdateWithoutHostedAssetFicheInput, EmploymentContractUncheckedUpdateWithoutHostedAssetFicheInput>
+    create: XOR<EmploymentContractCreateWithoutHostedAssetFicheInput, EmploymentContractUncheckedCreateWithoutHostedAssetFicheInput>
+    where?: EmploymentContractWhereInput
+  }
+
+  export type EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFicheInput = {
+    where?: EmploymentContractWhereInput
+    data: XOR<EmploymentContractUpdateWithoutHostedAssetFicheInput, EmploymentContractUncheckedUpdateWithoutHostedAssetFicheInput>
+  }
+
+  export type EmploymentContractUpdateWithoutHostedAssetFicheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmploymentContractStatusFieldUpdateOperationsInput | $Enums.EmploymentContractStatus
+    employerKind?: EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+    employerPresetId?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    sectorId?: StringFieldUpdateOperationsInput | string
+    grade?: StringFieldUpdateOperationsInput | string
+    employeeDisplayName?: StringFieldUpdateOperationsInput | string
+    weeklyAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    trialEnabled?: BoolFieldUpdateOperationsInput | boolean
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFullPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFichePageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerOrganization?: EmployerOrganizationUpdateOneWithoutContractsNestedInput
+    ownerUser?: UserUpdateOneRequiredWithoutEmploymentContractsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
+    parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
+    amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
+  }
+
+  export type EmploymentContractUncheckedUpdateWithoutHostedAssetFicheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmploymentContractStatusFieldUpdateOperationsInput | $Enums.EmploymentContractStatus
+    employerKind?: EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+    employerPresetId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    sectorId?: StringFieldUpdateOperationsInput | string
+    grade?: StringFieldUpdateOperationsInput | string
+    employeeDisplayName?: StringFieldUpdateOperationsInput | string
+    weeklyAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    trialEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFullPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFichePageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentContractId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
+  }
+
+  export type EmploymentContractUpsertWithoutHostedAssetFullInput = {
+    update: XOR<EmploymentContractUpdateWithoutHostedAssetFullInput, EmploymentContractUncheckedUpdateWithoutHostedAssetFullInput>
+    create: XOR<EmploymentContractCreateWithoutHostedAssetFullInput, EmploymentContractUncheckedCreateWithoutHostedAssetFullInput>
+    where?: EmploymentContractWhereInput
+  }
+
+  export type EmploymentContractUpdateToOneWithWhereWithoutHostedAssetFullInput = {
+    where?: EmploymentContractWhereInput
+    data: XOR<EmploymentContractUpdateWithoutHostedAssetFullInput, EmploymentContractUncheckedUpdateWithoutHostedAssetFullInput>
+  }
+
+  export type EmploymentContractUpdateWithoutHostedAssetFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmploymentContractStatusFieldUpdateOperationsInput | $Enums.EmploymentContractStatus
+    employerKind?: EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+    employerPresetId?: NullableStringFieldUpdateOperationsInput | string | null
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    sectorId?: StringFieldUpdateOperationsInput | string
+    grade?: StringFieldUpdateOperationsInput | string
+    employeeDisplayName?: StringFieldUpdateOperationsInput | string
+    weeklyAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    trialEnabled?: BoolFieldUpdateOperationsInput | boolean
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFullPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFichePageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerOrganization?: EmployerOrganizationUpdateOneWithoutContractsNestedInput
+    ownerUser?: UserUpdateOneRequiredWithoutEmploymentContractsOwnedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
+    parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
+    amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+  }
+
+  export type EmploymentContractUncheckedUpdateWithoutHostedAssetFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmploymentContractStatusFieldUpdateOperationsInput | $Enums.EmploymentContractStatus
+    employerKind?: EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+    employerPresetId?: NullableStringFieldUpdateOperationsInput | string | null
+    employerOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerUserId?: StringFieldUpdateOperationsInput | string
+    payloadJson?: JsonNullValueInput | InputJsonValue
+    sectorId?: StringFieldUpdateOperationsInput | string
+    grade?: StringFieldUpdateOperationsInput | string
+    employeeDisplayName?: StringFieldUpdateOperationsInput | string
+    weeklyAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    trialEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    finalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFullPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetFichePageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentContractId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
+  }
+
+  export type InterOrgAgreementUpsertWithoutHostedAssetFullInput = {
+    update: XOR<InterOrgAgreementUpdateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedUpdateWithoutHostedAssetFullInput>
+    create: XOR<InterOrgAgreementCreateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedCreateWithoutHostedAssetFullInput>
+    where?: InterOrgAgreementWhereInput
+  }
+
+  export type InterOrgAgreementUpdateToOneWithWhereWithoutHostedAssetFullInput = {
+    where?: InterOrgAgreementWhereInput
+    data: XOR<InterOrgAgreementUpdateWithoutHostedAssetFullInput, InterOrgAgreementUncheckedUpdateWithoutHostedAssetFullInput>
+  }
+
+  export type InterOrgAgreementUpdateWithoutHostedAssetFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
+    counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
+    payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
+    updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
+  }
+
+  export type InterOrgAgreementUncheckedUpdateWithoutHostedAssetFullInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    authorOrgId?: StringFieldUpdateOperationsInput | string
+    counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
   export type ClientEngagementCreateWithoutInstallmentsInput = {
@@ -140905,6 +142086,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -140934,6 +142117,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -141154,6 +142339,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -141192,6 +142378,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -141230,6 +142417,7 @@ export namespace Prisma {
     submittedToCabinetAt?: Date | string | null
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -142556,6 +143744,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
     parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
     amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateWithoutOwnerUserInput = {
@@ -142583,6 +143773,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
@@ -142613,6 +143805,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -142645,6 +143839,8 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneRequiredWithoutEmploymentContractsOwnedNestedInput
     parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
     amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateWithoutCreatedByInput = {
@@ -142672,6 +143868,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
@@ -142702,6 +143900,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143312,6 +144512,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -143349,6 +144550,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -143388,6 +144590,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143428,6 +144631,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -143465,6 +144669,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -143504,6 +144709,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143544,6 +144750,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -143581,6 +144788,7 @@ export namespace Prisma {
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -143620,6 +144828,7 @@ export namespace Prisma {
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -143686,6 +144895,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     folder?: HostedFolderUpdateOneWithoutAssetsNestedInput
     clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutUploadedByInput = {
@@ -143699,6 +144911,9 @@ export namespace Prisma {
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateManyWithoutUploadedByInput = {
@@ -145009,6 +146224,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -145700,6 +146916,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -145737,6 +146954,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -145776,6 +146994,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -146509,6 +147728,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146697,6 +147918,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146735,6 +147957,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146773,6 +147996,7 @@ export namespace Prisma {
     cabinetDecidedAt?: Date | string | null
     cabinetDecisionNote?: string | null
     cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146817,6 +148041,8 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
     parentContract?: EmploymentContractUpdateOneWithoutAmendmentsNestedInput
     amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateWithoutEmployerOrganizationInput = {
@@ -146844,6 +148070,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
@@ -146874,6 +148102,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -147418,6 +148648,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -147455,6 +148686,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -147494,6 +148726,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -147534,6 +148767,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -147571,6 +148805,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -147610,6 +148845,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -147650,6 +148886,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
 
@@ -147687,6 +148924,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
@@ -147726,6 +148964,7 @@ export namespace Prisma {
     cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
     cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -147933,6 +149172,8 @@ export namespace Prisma {
     employeeInviteToken?: string | null
     employeeInviteExpiresAt?: Date | string | null
     employeeInviteSubmittedAt?: Date | string | null
+    hostedAssetIdFiche?: string | null
+    hostedAssetIdFull?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -147965,6 +149206,8 @@ export namespace Prisma {
     ownerUser?: UserUpdateOneRequiredWithoutEmploymentContractsOwnedNestedInput
     createdBy?: UserUpdateOneRequiredWithoutEmploymentContractsCreatedNestedInput
     amendments?: EmploymentContractUpdateManyWithoutParentContractNestedInput
+    hostedAssetFiche?: HostedAssetUpdateOneWithoutEmploymentContractHostedFicheNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutEmploymentContractHostedFullNestedInput
   }
 
   export type EmploymentContractUncheckedUpdateWithoutParentContractInput = {
@@ -147992,6 +149235,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     amendments?: EmploymentContractUncheckedUpdateManyWithoutParentContractNestedInput
@@ -148022,6 +149267,8 @@ export namespace Prisma {
     employeeInviteToken?: NullableStringFieldUpdateOperationsInput | string | null
     employeeInviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeInviteSubmittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hostedAssetIdFiche?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -148265,6 +149512,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploadedBy?: UserUpdateOneRequiredWithoutHostedAssetsUploadedNestedInput
     clientEngagementHosted?: ClientEngagementUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateWithoutFolderInput = {
@@ -148278,6 +149528,9 @@ export namespace Prisma {
     uploadedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientEngagementHosted?: ClientEngagementUncheckedUpdateOneWithoutHostedAssetNestedInput
+    employmentContractHostedFiche?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFicheNestedInput
+    employmentContractHostedFull?: EmploymentContractUncheckedUpdateOneWithoutHostedAssetFullNestedInput
+    interOrgAgreementHostedFull?: InterOrgAgreementUncheckedUpdateOneWithoutHostedAssetFullNestedInput
   }
 
   export type HostedAssetUncheckedUpdateManyWithoutFolderInput = {

@@ -1,7 +1,9 @@
-import { hostedAssetAbsoluteUrl } from "@/lib/hosted-asset/hosted-asset-url";
-import { registerHostedAssetFromStorageKey } from "@/lib/hosted-asset/register-hosted-from-storage-key";
+import { syncHostedDeliverableAlias } from "@/lib/exports/deliverable-links";
 import { publicEngagementMandatJpegUrl } from "@/lib/contracts/engagements/engagement-render-storage";
 import { scorpPublicBaseUrl } from "@/lib/scorp-public-url";
+
+export type { DeliverableLinks } from "@/lib/exports/deliverable-links";
+export { resolveDeliverableLinks, syncHostedDeliverableAlias } from "@/lib/exports/deliverable-links";
 
 export function publicMatterExportSheetUrl(exportId: string, baseUrl?: string): string {
   return `${scorpPublicBaseUrl(baseUrl)}/api/public/matter-exports/${encodeURIComponent(exportId)}/sheet.jpg`;
@@ -28,7 +30,9 @@ export async function registerPrinterHostedUrl(input: {
   label?: string | null;
   originalName?: string | null;
 }): Promise<string | null> {
-  const alias = await registerHostedAssetFromStorageKey(input);
-  if (!alias.ok) return null;
-  return hostedAssetAbsoluteUrl(alias.id);
+  const synced = await syncHostedDeliverableAlias({
+    ...input,
+    existingHostedAssetId: null,
+  });
+  return synced?.printerUrl ?? null;
 }

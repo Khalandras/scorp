@@ -50,6 +50,7 @@ type AgreementPayload = {
   cabinetVisaPolicy?: string;
   cabinetVisaStatus?: string;
   sheetPageCount?: number | null;
+  printerUrl?: string | null;
   authorOrg?: { displayName: string; legalName: string };
   counterpartyOrg?: { displayName: string; legalName: string };
   payerOrg?: { displayName: string };
@@ -1185,6 +1186,7 @@ export function B2bAgreementFormBuilder({
             agreementId={id}
             status={agreement.status}
             sheetPageCount={agreement.sheetPageCount}
+            printerUrl={agreement.printerUrl}
             showHtmlPreview={showStaffPreview}
           />
         ) : (

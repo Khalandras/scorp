@@ -16,6 +16,7 @@ import { ParticipationClauseParams } from "@/components/portal/contracts/Partici
 import { ContractEmployeeInvite } from "@/components/portal/contracts/ContractEmployeeInvite";
 import { ContractDeletePanel } from "@/components/portal/contracts/ContractDeletePanel";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
+import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 
 type GradeOption = {
   gradeId: string;
@@ -51,6 +52,8 @@ type Props = {
   publicSheetUrl: string;
   publicFicheUrl: string;
   publicFullUrl: string;
+  printerFicheUrl: string | null;
+  printerFullUrl: string | null;
   publicShareUrl: string;
   publicPdfUrl: string;
   publicPageUrls: string[];
@@ -82,45 +85,6 @@ const PAY_MODELS: { value: CompensationModel; label: string }[] = [
   { value: "PARTICIPATION_ONLY_CAPPED", label: "Intéressement seul (plafond)" },
 ];
 
-function DeliverableCard({
-  title,
-  subtitle,
-  emphasized,
-  jpegUrl,
-  jpegRaw,
-  onCopied,
-}: {
-  title: string;
-  subtitle: string;
-  emphasized?: boolean;
-  jpegUrl: string;
-  jpegRaw: string;
-  onCopied: () => void;
-}) {
-  return (
-    <div
-      className={`rounded border p-3 space-y-2 text-xs ${
-        emphasized ? "border-[var(--scorp-gold)]/45 bg-white/[0.03]" : "border-white/10"
-      }`}
-    >
-      <p className="text-sm font-medium text-white">{title}</p>
-      <p className="text-[var(--scorp-muted)]">{subtitle}</p>
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="rounded border border-[var(--scorp-gold)]/40 px-2 py-1 text-white hover:bg-white/5"
-          onClick={() => void navigator.clipboard.writeText(jpegRaw).then(onCopied)}
-        >
-          Copier lien JPEG
-        </button>
-        <a className="scorp-link self-center" href={jpegUrl} target="_blank" rel="noreferrer">
-          Ouvrir JPEG
-        </a>
-      </div>
-    </div>
-  );
-}
-
 export function ContractEditor({
   contractId,
   initialPayload,
@@ -142,6 +106,8 @@ export function ContractEditor({
   publicSheetUrl,
   publicFicheUrl,
   publicFullUrl,
+  printerFicheUrl: initialPrinterFicheUrl,
+  printerFullUrl: initialPrinterFullUrl,
   publicShareUrl,
   publicPdfUrl,
   publicPageUrls: initialPublicPageUrls,
@@ -167,6 +133,8 @@ export function ContractEditor({
   const [sheetRasterStatus, setSheetRasterStatus] = useState(initialRasterStatus);
   const [publicPageUrls, setPublicPageUrls] = useState(initialPublicPageUrls);
   const [publicFullPageUrls, setPublicFullPageUrls] = useState(initialPublicFullPageUrls);
+  const [printerFicheUrl, setPrinterFicheUrl] = useState(initialPrinterFicheUrl);
+  const [printerFullUrl, setPrinterFullUrl] = useState(initialPrinterFullUrl);
   const [previewPreset, setPreviewPreset] = useState<"employee-fiche" | "certified-full">("employee-fiche");
   const [previewTick, setPreviewTick] = useState(0);
   const [previewHtml, setPreviewHtml] = useState("");
@@ -384,6 +352,8 @@ export function ContractEditor({
         if (data.fichePageCount) setFichePageCount(data.fichePageCount);
         if (data.publicPageUrls?.length) setPublicPageUrls(data.publicPageUrls);
         if (data.publicFullPageUrls?.length) setPublicFullPageUrls(data.publicFullPageUrls);
+        if (data.printerFicheUrl) setPrinterFicheUrl(data.printerFicheUrl);
+        if (data.printerFullUrl) setPrinterFullUrl(data.printerFullUrl);
         setPreviewTick((t) => t + 1);
         router.refresh();
       }
@@ -577,20 +547,28 @@ export function ContractEditor({
             {sheetUpdatedAt ? ` · ${new Date(sheetUpdatedAt).toLocaleString("fr-FR")}` : ""}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <DeliverableCard
+            <DeliverableJpegPanel
               title="Fiche · à partager en jeu"
               subtitle="JPEG ~1984 px, résumé embauche"
               emphasized
-              jpegUrl={publicFicheUrlCached}
-              jpegRaw={publicFicheUrl}
-              onCopied={() => setMessage("Lien JPEG fiche copié.")}
+              printerUrl={printerFicheUrl}
+              publicJpegUrl={publicFicheUrl}
+              previewHref={publicFicheUrlCached}
+              onCopied={(which) =>
+                setMessage(which === "printer" ? "Lien imprimante fiche copié." : "Lien JPEG fiche copié.")
+              }
             />
-            <DeliverableCard
+            <DeliverableJpegPanel
               title="Détaillé · dossier / contentieux"
               subtitle="JPEG multi-pages, contrat intégral"
-              jpegUrl={publicFullUrlCached}
-              jpegRaw={publicFullUrl}
-              onCopied={() => setMessage("Lien JPEG détaillé copié.")}
+              printerUrl={printerFullUrl}
+              publicJpegUrl={publicFullUrl}
+              previewHref={publicFullUrlCached}
+              onCopied={(which) =>
+                setMessage(
+                  which === "printer" ? "Lien imprimante détaillé copié." : "Lien JPEG détaillé copié.",
+                )
+              }
             />
           </div>
           <div className="rounded border border-white/10 p-4 space-y-2">

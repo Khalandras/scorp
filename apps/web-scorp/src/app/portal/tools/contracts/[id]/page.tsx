@@ -18,6 +18,7 @@ import { areDeliverablesStale } from "@/lib/contracts/deliverables-epoch";
 import { isEmployeeInviteActive } from "@/lib/contracts/employee-invite";
 import { publicEmployeeInviteCompleteUrl } from "@/lib/contracts/contract-render-storage";
 import { lookupSector } from "@/lib/contracts/grille";
+import { printerUrlFromHostedAssetId } from "@/lib/exports/deliverable-links";
 import { hasMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
@@ -67,6 +68,17 @@ export default async function ContractDetailPage({ params }: Props) {
     ? publicEmployeeInviteCompleteUrl(contract.employeeInviteToken!)
     : null;
 
+  const publicFicheUrl = publicContractFicheStackedUrl(contract.id);
+  const publicFullUrl = publicContractFullStackedUrl(contract.id);
+  const printerFicheUrl =
+    contract.status === "FINAL" && contract.hostedAssetIdFiche
+      ? printerUrlFromHostedAssetId(contract.hostedAssetIdFiche)
+      : null;
+  const printerFullUrl =
+    contract.status === "FINAL" && contract.hostedAssetIdFull
+      ? printerUrlFromHostedAssetId(contract.hostedAssetIdFull)
+      : null;
+
   return (
     <PortalPageFrame title="Contrat de travail" kicker="Édition">
       <ContractEditor
@@ -88,8 +100,10 @@ export default async function ContractDetailPage({ params }: Props) {
         isManagerPlus={hasMinRole(user.siteRole, SiteRole.MANAGER)}
         canReopen={canReopen}
         publicSheetUrl={publicContractSheetPageUrl(contract.id, 1, undefined, "fiche")}
-        publicFicheUrl={publicContractFicheStackedUrl(contract.id)}
-        publicFullUrl={publicContractFullStackedUrl(contract.id)}
+        publicFicheUrl={publicFicheUrl}
+        publicFullUrl={publicFullUrl}
+        printerFicheUrl={printerFicheUrl}
+        printerFullUrl={printerFullUrl}
         publicShareUrl={publicContractSharePageUrl(contract.id)}
         publicPdfUrl={publicContractPdfUrl(contract.id)}
         publicPageUrls={publicContractSheetPageUrls(

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePortalExportOverlay } from "@/components/motion/PortalMotionPrimitives";
+import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 
 export type BordereauExportBody = {
   weekStart?: string;
@@ -26,7 +27,7 @@ export function CommisBordereauExport({
   const [exportId, setExportId] = useState<string | null>(null);
   const [busy, setBusy] = useState<"jpeg" | "html" | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [copied, setCopied] = useState<"printer" | "full" | null>(null);
+  const [copyHint, setCopyHint] = useState<string | null>(null);
 
   async function run(format: "jpeg" | "html") {
     setBusy(format);
@@ -69,20 +70,6 @@ export function CommisBordereauExport({
     }
   }
 
-  async function copyPrinterLink() {
-    if (!printerUrl) return;
-    await navigator.clipboard.writeText(printerUrl);
-    setCopied("printer");
-    setTimeout(() => setCopied(null), 2000);
-  }
-
-  async function copyFullLink() {
-    if (!jpegUrl) return;
-    await navigator.clipboard.writeText(jpegUrl);
-    setCopied("full");
-    setTimeout(() => setCopied(null), 2000);
-  }
-
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -102,44 +89,17 @@ export function CommisBordereauExport({
         >
           {busy === "html" ? "Aperçu…" : "Aperçu HTML"}
         </button>
-        {printerUrl || jpegUrl ? (
-          <>
-            <p className="w-full text-[10px] text-[var(--scorp-muted)]">
-              Collez l&apos;URL entière dans le champ imprimante. Lien court recommandé.
-            </p>
-            {printerUrl ? (
-              <button type="button" className="text-xs scorp-link" onClick={() => void copyPrinterLink()}>
-                Copier lien imprimante
-              </button>
-            ) : null}
-            {jpegUrl ? (
-              <>
-                <button type="button" className="text-xs scorp-link" onClick={() => void copyFullLink()}>
-                  Copier lien complet (Discord)
-                </button>
-                <a className="text-xs scorp-link" href={jpegUrl} target="_blank" rel="noreferrer">
-                  Ouvrir JPEG
-                </a>
-              </>
-            ) : null}
-          </>
-        ) : null}
-        {copied === "printer" ? <span className="text-xs text-green-400">Lien imprimante copié</span> : null}
-        {copied === "full" ? <span className="text-xs text-green-400">Lien complet copié</span> : null}
+        {copyHint ? <span className="text-xs text-green-400">{copyHint}</span> : null}
       </div>
       {err ? <p className="text-xs text-red-400">{err}</p> : null}
-      {printerUrl ? (
-        <div className="space-y-1">
-          <label className="text-[10px] text-[var(--scorp-muted)]">
-            Lien imprimante ({printerUrl.length} caractères)
-          </label>
-          <input
-            readOnly
-            className="w-full font-mono text-[10px] text-white"
-            value={printerUrl}
-            onFocus={(e) => e.target.select()}
-          />
-        </div>
+      {printerUrl || jpegUrl ? (
+        <DeliverableJpegPanel
+          printerUrl={printerUrl}
+          publicJpegUrl={jpegUrl}
+          onCopied={(which) =>
+            setCopyHint(which === "printer" ? "Lien imprimante copié." : "Lien JPEG copié.")
+          }
+        />
       ) : null}
       {jpegUrl ? (
         <a href={jpegUrl} target="_blank" rel="noreferrer" className="block">

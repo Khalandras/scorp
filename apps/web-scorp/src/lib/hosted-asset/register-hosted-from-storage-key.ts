@@ -12,6 +12,9 @@ const LEGAL_ACT_PAGE_PATH = /^legal-acts\/[a-z0-9]+\/rev-\d+\/page-\d+\.jpg$/i;
 const MATTER_EXPORT_PATH =
   /^matters\/[a-z0-9-]+\/(audience-kit|plea-offer|summons|evidence-roll)\/[a-f0-9-]+\.jpg$/i;
 const SENTENCE_SHEET_PATH = /^sentence-sheets\/[a-zA-Z0-9-]+\/sheet\.jpg$/i;
+const CONTRACT_FICHE_STACKED_PATH = /^contracts\/[a-z0-9]+\/fiche\/sheet-stacked\.jpg$/i;
+const CONTRACT_FULL_STACKED_PATH = /^contracts\/[a-z0-9]+\/full\/sheet-stacked\.jpg$/i;
+const B2B_FULL_STACKED_PATH = /^b2b\/[a-z0-9]+\/full\/sheet-stacked\.jpg$/i;
 
 function isAllowedHostedRelativePath(relative: string): boolean {
   if (!isAllowedScorpMediaRelativePath(relative)) return false;
@@ -20,7 +23,10 @@ function isAllowedHostedRelativePath(relative: string): boolean {
     ENGAGEMENT_STACKED_PATH.test(relative) ||
     LEGAL_ACT_PAGE_PATH.test(relative) ||
     MATTER_EXPORT_PATH.test(relative) ||
-    SENTENCE_SHEET_PATH.test(relative)
+    SENTENCE_SHEET_PATH.test(relative) ||
+    CONTRACT_FICHE_STACKED_PATH.test(relative) ||
+    CONTRACT_FULL_STACKED_PATH.test(relative) ||
+    B2B_FULL_STACKED_PATH.test(relative)
   );
 }
 
