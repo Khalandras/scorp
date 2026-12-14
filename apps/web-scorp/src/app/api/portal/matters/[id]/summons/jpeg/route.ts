@@ -3,6 +3,7 @@ import { appendMatterAudit } from "@/lib/matters/matter-audit";
 import { generateSummonsJpeg } from "@/lib/matters/summons-render";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { hasMinRole, requireUser } from "@/lib/session";
+import { scorpRequestPublicBaseUrl } from "@/lib/scorp-public-url";
 import { SiteRole } from "@khalandras/db-scorp";
 import { z } from "zod";
 
@@ -24,7 +25,7 @@ export async function POST(request: Request, ctx: Ctx) {
   await assertMatterAccess(user, id);
   const parsed = bodySchema.safeParse(await request.json());
   if (!parsed.success) return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  const baseUrl = new URL(request.url).origin;
+  const baseUrl = scorpRequestPublicBaseUrl(request);
   const out = await generateSummonsJpeg(id, baseUrl, user.id, parsed.data);
   if ("error" in out) {
     return NextResponse.json({ error: out.error }, { status: 404 });

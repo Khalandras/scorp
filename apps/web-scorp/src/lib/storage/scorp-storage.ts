@@ -161,7 +161,11 @@ export function isAllowedScorpMediaRelativePath(relativePath: string): boolean {
     (normalized.startsWith("inbox/") &&
       /^inbox\/[a-z0-9]+\/[a-f0-9-]{36}-.+$/i.test(normalized)) ||
     (normalized.startsWith("matters/") &&
-      /^matters\/[a-z0-9]+\/evidence\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(normalized)) ||
+      (/^matters\/[a-z0-9]+\/evidence\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(normalized) ||
+        /^matters\/[a-z0-9]+\/(audience-kit|plea-offer|summons|evidence-roll)\/[a-f0-9-]+\.jpg$/i.test(
+          normalized,
+        ))) ||
+    /^legal-acts\/[a-z0-9]+\/rev-\d+\/page-\d+\.jpg$/i.test(normalized) ||
     (normalized.startsWith("b2b/") &&
       (/^b2b\/[a-z0-9]+\/certified\.pdf$/i.test(normalized) ||
         /^b2b\/[a-z0-9]+\/full\/page-\d{3}\.jpg$/i.test(normalized) ||

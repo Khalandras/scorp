@@ -3,6 +3,7 @@ import { appendMatterAudit } from "@/lib/matters/matter-audit";
 import { generateEvidenceRollJpeg } from "@/lib/matters/evidence-roll-render";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { hasMinRole, requireUser } from "@/lib/session";
+import { scorpRequestPublicBaseUrl } from "@/lib/scorp-public-url";
 import { SiteRole } from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -14,7 +15,7 @@ export async function POST(request: Request, ctx: Ctx) {
   }
   const { id } = await ctx.params;
   await assertMatterAccess(user, id);
-  const baseUrl = new URL(request.url).origin;
+  const baseUrl = scorpRequestPublicBaseUrl(request);
   const out = await generateEvidenceRollJpeg(id, baseUrl, user.id);
   if ("error" in out) {
     return NextResponse.json({ error: out.error }, { status: 404 });

@@ -8,10 +8,20 @@ const COMMIS_BORDEREAU_PATH =
   /^commis\/bordereau\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/sheet\.jpg$/i;
 
 const ENGAGEMENT_STACKED_PATH = /^engagements\/[a-z0-9]+\/v\d+\/sheet-stacked\.jpg$/i;
+const LEGAL_ACT_PAGE_PATH = /^legal-acts\/[a-z0-9]+\/rev-\d+\/page-\d+\.jpg$/i;
+const MATTER_EXPORT_PATH =
+  /^matters\/[a-z0-9-]+\/(audience-kit|plea-offer|summons|evidence-roll)\/[a-f0-9-]+\.jpg$/i;
+const SENTENCE_SHEET_PATH = /^sentence-sheets\/[a-zA-Z0-9-]+\/sheet\.jpg$/i;
 
 function isAllowedHostedRelativePath(relative: string): boolean {
   if (!isAllowedScorpMediaRelativePath(relative)) return false;
-  return COMMIS_BORDEREAU_PATH.test(relative) || ENGAGEMENT_STACKED_PATH.test(relative);
+  return (
+    COMMIS_BORDEREAU_PATH.test(relative) ||
+    ENGAGEMENT_STACKED_PATH.test(relative) ||
+    LEGAL_ACT_PAGE_PATH.test(relative) ||
+    MATTER_EXPORT_PATH.test(relative) ||
+    SENTENCE_SHEET_PATH.test(relative)
+  );
 }
 
 export type RegisterHostedFromStorageKeyInput = {

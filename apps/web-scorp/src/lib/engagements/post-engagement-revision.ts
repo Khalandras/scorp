@@ -5,6 +5,7 @@ import {
   publicEngagementSharePageUrl,
 } from "@/lib/contracts/engagements/engagement-render-storage";
 import { EngagementPublishError, generateEngagementRevision } from "@/lib/engagements/engagement-db";
+import { publicEngagementMandatJpegUrl } from "@/lib/exports/public-export-urls";
 import { syncEngagementHostedJpegAsset } from "@/lib/engagements/engagement-hosted-jpeg";
 import { buildEngagementTransmissionRecap } from "@/lib/engagements/engagement-transmission-recap";
 import { ClientEngagementStatus, type ClientEngagement, scorpDb } from "@khalandras/db-scorp";
@@ -43,9 +44,13 @@ export async function postEngagementRevisionResponse(
         const synced = await syncEngagementHostedJpegAsset(row.id, userId);
         hostedPublicUrl = synced?.publicUrl ?? null;
       }
+      const publicMandatJpegUrl = isFinal ? publicEngagementMandatJpegUrl(row.id) : null;
+      const printerUrl = hostedPublicUrl ?? publicMandatJpegUrl;
       return {
         sharePageUrl: isFinal ? publicEngagementSharePageUrl(row.id) : null,
         hostedPublicUrl,
+        publicMandatJpegUrl,
+        printerUrl,
       };
     }
 
@@ -64,6 +69,7 @@ export async function postEngagementRevisionResponse(
               version,
               siteHost: brand.siteHost,
               sharePageUrl: publicLinks.sharePageUrl,
+              printerUrl: publicLinks.printerUrl,
             })
           : undefined;
       return NextResponse.json({
@@ -72,6 +78,8 @@ export async function postEngagementRevisionResponse(
         jpegUrl: last ? portalEngagementMandatJpegUrl(row.id) : null,
         sharePageUrl: publicLinks.sharePageUrl,
         hostedPublicUrl: publicLinks.hostedPublicUrl,
+        publicMandatJpegUrl: publicLinks.publicMandatJpegUrl,
+        printerUrl: publicLinks.printerUrl,
         transmissionRecap,
       });
     }
@@ -83,6 +91,7 @@ export async function postEngagementRevisionResponse(
       version: result.revision.version,
       siteHost: brand.siteHost,
       sharePageUrl: publicLinks.sharePageUrl,
+      printerUrl: publicLinks.printerUrl,
     });
 
     return NextResponse.json({
@@ -90,6 +99,8 @@ export async function postEngagementRevisionResponse(
       jpegUrl: result.jpegUrl,
       sharePageUrl: publicLinks.sharePageUrl,
       hostedPublicUrl: publicLinks.hostedPublicUrl,
+      publicMandatJpegUrl: publicLinks.publicMandatJpegUrl,
+      printerUrl: publicLinks.printerUrl,
       transmissionRecap,
     });
   } catch (e) {

@@ -22,6 +22,7 @@ export async function GET(_request: Request, ctx: RouteCtx) {
     status: 200,
     headers: {
       "Content-Type": media.mimeType,
+      "Content-Disposition": 'inline; filename="mandat.jpg"',
       "Cache-Control": "public, max-age=300",
       ETag: `"${etag}-mandat-v${media.version}"`,
     },

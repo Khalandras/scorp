@@ -1,4 +1,8 @@
 import { randomUUID } from "node:crypto";
+import {
+  publicMatterExportSheetUrl,
+  registerPrinterHostedUrl,
+} from "@/lib/exports/public-export-urls";
 import { htmlToSentenceSheetJpeg } from "@/lib/legal/seven-sentence/raster-sheet";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import { AssignmentRole, MatterExportKind, scorpDb } from "@khalandras/db-scorp";
@@ -12,7 +16,7 @@ export async function rasterMatterExportJpeg(params: {
   apiPathSegment: string;
   discordMemo?: string;
 }): Promise<
-  | { jpegUrl: string; exportId: string; discordMemo?: string }
+  | { jpegUrl: string; exportId: string; printerUrl: string | null; discordMemo?: string }
   | { error: "raster_failed" }
 > {
   const jpeg = await htmlToSentenceSheetJpeg(params.html);
@@ -47,8 +51,16 @@ export async function rasterMatterExportJpeg(params: {
       });
     }
   }
-  const jpegUrl = `${params.baseUrl}/api/portal/matters/${encodeURIComponent(params.matterId)}/${params.apiPathSegment}/${encodeURIComponent(exportId)}/jpeg`;
-  return { jpegUrl, exportId, discordMemo: params.discordMemo };
+  const jpegUrl = publicMatterExportSheetUrl(exportId, params.baseUrl);
+  const printerUrl = await registerPrinterHostedUrl({
+    storageKey: key,
+    mimeType: "image/jpeg",
+    byteSize: jpeg.length,
+    uploadedById: params.createdByUserId,
+    label: `Livrable dossier · ${params.kind}`,
+    originalName: "export.jpg",
+  });
+  return { jpegUrl, exportId, printerUrl: printerUrl ?? jpegUrl, discordMemo: params.discordMemo };
 }
 
 export function matterExportFooter(): string {

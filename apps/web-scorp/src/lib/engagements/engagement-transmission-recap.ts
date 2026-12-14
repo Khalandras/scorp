@@ -6,6 +6,7 @@ export function buildEngagementTransmissionRecap(input: {
   version: number;
   siteHost: string;
   sharePageUrl?: string | null;
+  printerUrl?: string | null;
 }): string {
   const client = input.clientLabel?.trim() || "Structure mandante";
   const lines = [
@@ -15,7 +16,9 @@ export function buildEngagementTransmissionRecap(input: {
     `Révision officielle n°${input.version} (image certifiée)`,
     `Document transmis via l'espace interne ${input.siteHost}.`,
   ];
-  if (input.sharePageUrl?.trim()) {
+  if (input.printerUrl?.trim()) {
+    lines.push(`Lien imprimante : ${input.printerUrl.trim()}`);
+  } else if (input.sharePageUrl?.trim()) {
     lines.push(`Lien : ${input.sharePageUrl.trim()}`);
   }
   lines.push("", "Sinclair Corporation · Cabinet juridique & stratégique");

@@ -57,6 +57,7 @@ export function buildProcedureActDiscordMemo(input: {
   recipientLabel?: string;
   templateKey: string;
   pageUrls: string[];
+  printerUrl?: string | null;
 }): string {
   const lines = [
     `## ${input.title}`,
@@ -64,7 +65,8 @@ export function buildProcedureActDiscordMemo(input: {
     input.recipientLabel ? `Destinataire : **${input.recipientLabel}**` : "",
     "",
   ].filter(Boolean);
-  if (input.pageUrls[0]) lines.push(`[Planche 1](${input.pageUrls[0]})`);
+  if (input.printerUrl?.trim()) lines.push(`Imprimante : ${input.printerUrl.trim()}`);
+  else if (input.pageUrls[0]) lines.push(`[Planche 1](${input.pageUrls[0]})`);
   lines.push("", "_S·CORP. · Los Santos, San Andreas_");
   return lines.join("\n");
 }

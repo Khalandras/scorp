@@ -3,6 +3,7 @@ import { appendMatterAudit } from "@/lib/matters/matter-audit";
 import { generatePleaOfferJpeg } from "@/lib/matters/plea-offer-render";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { hasMinRole, requireUser } from "@/lib/session";
+import { scorpRequestPublicBaseUrl } from "@/lib/scorp-public-url";
 import { SiteRole } from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -14,7 +15,7 @@ export async function POST(request: Request, ctx: Ctx) {
   }
   const { id } = await ctx.params;
   await assertMatterAccess(user, id);
-  const baseUrl = new URL(request.url).origin;
+  const baseUrl = scorpRequestPublicBaseUrl(request);
   const out = await generatePleaOfferJpeg(id, baseUrl, user.id);
   if ("error" in out) {
     const status = out.error === "not_found" ? 404 : 503;

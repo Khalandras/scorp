@@ -1,4 +1,8 @@
 import { randomUUID } from "node:crypto";
+import {
+  publicMatterExportSheetUrl,
+  registerPrinterHostedUrl,
+} from "@/lib/exports/public-export-urls";
 import { computeSentence } from "@/lib/legal/seven-sentence/compute";
 import { htmlToSentenceSheetJpeg } from "@/lib/legal/seven-sentence/raster-sheet";
 import { chargesToSentenceLines, listMatterCharges } from "@/lib/matters/matter-charges";
@@ -6,7 +10,7 @@ import { resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { formatAudienceKitDiscordMemo } from "@/lib/legal/seven-sentence/discord-export";
 import { computeMatterChargeScenarios } from "@/lib/matters/matter-charge-scenarios";
 import { saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
-import { MatterChargeProsecutionStatus, scorpDb } from "@khalandras/db-scorp";
+import { MatterChargeProsecutionStatus, MatterExportKind, scorpDb } from "@khalandras/db-scorp";
 
 function escapeHtml(s: string): string {
   return s
@@ -80,7 +84,7 @@ export async function renderAudienceKitHtml(matterId: string, attorneyUserId?: s
 export async function generateAudienceKitJpeg(
   matterId: string,
   baseUrl: string,
-  createdByUserId?: string,
+  createdByUserId: string,
 ) {
   const html = await renderAudienceKitHtml(matterId, createdByUserId);
   if (!html) return { error: "not_found" as const };
@@ -89,7 +93,24 @@ export async function generateAudienceKitJpeg(
   const exportId = randomUUID();
   const key = `matters/${matterId}/audience-kit/${exportId}.jpg`;
   await saveScorpBinaryAtKey(key, "image/jpeg", jpeg);
-  const jpegUrl = `${baseUrl}/api/portal/matters/${encodeURIComponent(matterId)}/audience-kit/${encodeURIComponent(exportId)}/jpeg`;
+  await scorpDb.matterExport.create({
+    data: {
+      id: exportId,
+      matterId,
+      kind: MatterExportKind.AUDIENCE_KIT,
+      storageKey: key,
+      createdByUserId,
+    },
+  });
+  const jpegUrl = publicMatterExportSheetUrl(exportId, baseUrl);
+  const printerUrl = await registerPrinterHostedUrl({
+    storageKey: key,
+    mimeType: "image/jpeg",
+    byteSize: jpeg.length,
+    uploadedById: createdByUserId,
+    label: "Kit audience",
+    originalName: "export.jpg",
+  });
   const matter = await scorpDb.matter.findUnique({
     where: { id: matterId },
     select: {
@@ -112,5 +133,5 @@ export async function generateAudienceKitJpeg(
         trialFine: scenarios?.trial?.retainedFine ?? null,
       })
     : "";
-  return { exportId, jpegUrl, discordMemo };
+  return { exportId, jpegUrl, printerUrl: printerUrl ?? jpegUrl, discordMemo };
 }

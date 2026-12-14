@@ -27,6 +27,7 @@ import {
 } from "@/lib/legal-acts/legal-act-render-core";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 import { normalizeLegalActPageUrl } from "@/lib/legal-acts/legal-act-page-url";
+import { PrinterJpegLinks } from "@/components/portal/PrinterJpegLinks";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
   LegalActChronoEditor,
@@ -100,6 +101,7 @@ export function LegalActFormBuilder(props: Props) {
   const [busy, setBusy] = useState(false);
   const [discordMemo, setDiscordMemo] = useState<string | null>(null);
   const [pageUrls, setPageUrls] = useState<string[]>([]);
+  const [printerUrl, setPrinterUrl] = useState<string | null>(null);
   const visaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const visaAbort = useRef<AbortController | null>(null);
   const prevClientForSignatory = useRef(String(initialParams.clientDisplayName ?? "").trim());
@@ -209,10 +211,15 @@ export function LegalActFormBuilder(props: Props) {
       toast.error("Génération JPEG impossible.");
       return;
     }
-    const data = (await res.json()) as { pageUrls: string[]; discordMemo: string };
+    const data = (await res.json()) as {
+      pageUrls: string[];
+      discordMemo: string;
+      printerUrl?: string | null;
+    };
     const normalized = data.pageUrls.map((u) => normalizeLegalActPageUrl(u));
     setPageUrls(normalized);
     setDiscordMemo(data.discordMemo);
+    setPrinterUrl(data.printerUrl ?? normalized[0] ?? null);
     if (normalized[0]) window.open(normalized[0], "_blank");
     toast.success("JPEG court généré.");
   }
@@ -495,6 +502,11 @@ export function LegalActFormBuilder(props: Props) {
         ) : null}
         {templateKey === "juge_incident" ? (
           <LegalActIncidentEditor params={params} setParams={setParams} />
+        ) : null}
+        {printerUrl || pageUrls[0] ? (
+          <div className="rounded border border-[var(--scorp-gold)]/35 p-3">
+            <PrinterJpegLinks printerUrl={printerUrl} jpegUrl={pageUrls[0] ?? null} />
+          </div>
         ) : null}
         <Link href="/portal/tools/legal-acts" className="text-xs scorp-link">
           Retour à l&apos;atelier

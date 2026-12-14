@@ -12,6 +12,10 @@ import {
   enrichParamsWithActContext,
   renderProcedureActHtml,
 } from "@/lib/legal-acts/legal-act-render";
+import {
+  publicLegalActPageUrl,
+  registerPrinterHostedUrl,
+} from "@/lib/exports/public-export-urls";
 import { procedureActPageStorageKey, parseJpegStorageKeys } from "@/lib/legal-acts/legal-act-storage";
 import { getLegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 
@@ -24,6 +28,7 @@ export async function publishProcedureActJpeg(
       revisionNumber: number;
       pageCount: number;
       pageUrls: string[];
+      printerUrl: string | null;
       discordMemo: string;
       matterExportId?: string;
     }
@@ -109,19 +114,27 @@ export async function publishProcedureActJpeg(
   });
 
   const template = getLegalActTemplate(act.templateKey);
-  const pageUrls = keys.map(
-    (_, i) =>
-      `${baseUrl}/api/portal/legal-acts/${encodeURIComponent(actId)}/pages/${i + 1}/jpeg?rev=${revisionNumber}`,
+  const pageUrls = keys.map((_, i) =>
+    publicLegalActPageUrl(actId, i + 1, revisionNumber, baseUrl),
   );
+  const printerUrl = await registerPrinterHostedUrl({
+    storageKey: keys[0]!,
+    mimeType: "image/jpeg",
+    byteSize: pages[0]!.length,
+    uploadedById: user.id,
+    label: `${act.title || template.title} · planche 1`,
+    originalName: "acte.jpg",
+  });
   const discordMemo = buildProcedureActDiscordMemo({
     title: act.title || template.title,
     matterNumber: String(params.matterNumber ?? ""),
     recipientLabel: act.recipientLabel ?? undefined,
     templateKey: act.templateKey,
     pageUrls,
+    printerUrl: printerUrl ?? pageUrls[0],
   });
 
-  return { revisionNumber, pageCount: pages.length, pageUrls, discordMemo, matterExportId };
+  return { revisionNumber, pageCount: pages.length, pageUrls, printerUrl, discordMemo, matterExportId };
 }
 
 export function currentJpegKeysForAct(act: {

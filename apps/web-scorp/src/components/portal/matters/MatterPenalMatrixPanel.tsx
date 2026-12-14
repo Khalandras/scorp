@@ -86,10 +86,12 @@ export function MatterPenalMatrixPanel({
       toast.error("Export impossible.");
       return;
     }
-    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    const data = (await res.json()) as { jpegUrl: string; printerUrl?: string; discordMemo?: string };
     setLastDiscordMemo(data.discordMemo ?? null);
-    window.open(data.jpegUrl, "_blank");
-    toast.success("Offre de transaction prête.");
+    const link = data.printerUrl ?? data.jpegUrl;
+    await navigator.clipboard.writeText(link);
+    window.open(link, "_blank");
+    toast.success("Lien imprimante copié · offre prête.");
   }
 
   async function exportEvidenceRoll() {
@@ -100,8 +102,11 @@ export function MatterPenalMatrixPanel({
       toast.error("Bordereau impossible.");
       return;
     }
-    const data = (await res.json()) as { jpegUrl: string };
-    window.open(data.jpegUrl, "_blank");
+    const data = (await res.json()) as { jpegUrl: string; printerUrl?: string };
+    const link = data.printerUrl ?? data.jpegUrl;
+    await navigator.clipboard.writeText(link);
+    window.open(link, "_blank");
+    toast.success("Lien imprimante copié.");
   }
 
   async function exportSummons() {
@@ -124,9 +129,12 @@ export function MatterPenalMatrixPanel({
       toast.error("Sommation impossible.");
       return;
     }
-    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    const data = (await res.json()) as { jpegUrl: string; printerUrl?: string; discordMemo?: string };
     setLastDiscordMemo(data.discordMemo ?? null);
-    window.open(data.jpegUrl, "_blank");
+    const link = data.printerUrl ?? data.jpegUrl;
+    await navigator.clipboard.writeText(link);
+    window.open(link, "_blank");
+    toast.success("Lien imprimante copié.");
   }
 
   async function exportKit() {
@@ -137,10 +145,12 @@ export function MatterPenalMatrixPanel({
       toast.error("Kit impossible à générer.");
       return;
     }
-    const data = (await res.json()) as { jpegUrl: string; discordMemo?: string };
+    const data = (await res.json()) as { jpegUrl: string; printerUrl?: string; discordMemo?: string };
     setLastDiscordMemo(data.discordMemo ?? null);
-    window.open(data.jpegUrl, "_blank");
-    toast.success("Kit d'audience prêt.");
+    const link = data.printerUrl ?? data.jpegUrl;
+    await navigator.clipboard.writeText(link);
+    window.open(link, "_blank");
+    toast.success("Lien imprimante copié · kit prêt.");
   }
 
   async function copyDiscordMemo() {
