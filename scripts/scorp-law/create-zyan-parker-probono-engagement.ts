@@ -60,8 +60,8 @@ async function main() {
     clientLegalName: displayName,
     clientRepresentativeName: displayName,
     clientRepresentativeTitle: "Client",
-    cabinetRepresentativeName: "Lazarus Sinclair",
-    cabinetRepresentativeTitle: "Maître · Associé named partner",
+    cabinetRepresentativeName: "Zachary Sinclair",
+    cabinetRepresentativeTitle: "Maître · Associé",
     dureeSemaines: 12,
     confidentialiteSurvieAnnees: 10,
     missionObject:
