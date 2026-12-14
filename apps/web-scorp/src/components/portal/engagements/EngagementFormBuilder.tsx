@@ -1266,20 +1266,24 @@ export function EngagementFormBuilder({
           <h3 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-muted)]">
             Livrable / imprimante
           </h3>
-          {isFinal ? (
-            <PrinterJpegLinks
-              printerUrl={printerUrl}
-              jpegUrl={publicMandatJpegUrl}
-              onCopied={(which) =>
-                setCopyHint(which === "printer" ? "Lien imprimante copié." : "Lien JPEG public copié.")
-              }
-            />
-          ) : (
+          <PrinterJpegLinks
+            printerUrl={printerUrl}
+            jpegUrl={publicMandatJpegUrl}
+            hint={
+              printerUrl || publicMandatJpegUrl
+                ? "Collez l'URL complète qui commence par https:// dans l'imprimante. Ne pas utiliser /api/portal/ ni un chemin du type engagements/…"
+                : "Générez le JPEG du mandat pour créer le lien imprimante (hosted public)."
+            }
+            onCopied={(which) =>
+              setCopyHint(which === "printer" ? "Lien imprimante copié." : "Lien JPEG public copié.")
+            }
+          />
+          {!isFinal ? (
             <p className="text-xs text-[var(--scorp-muted)]">
-              Validez le mandat (FINAL) pour obtenir un lien public utilisable dans l&apos;imprimante RP.
-              Les URLs /api/portal/… ne fonctionnent pas sans session S·CORP.
+              Brouillon : le lien hosted permet l&apos;impression en jeu. La page /m/ et le JPEG mandat.jpg public
+              arrivent après validation FINAL.
             </p>
-          )}
+          ) : null}
           {sharePageUrl ? (
             <div className="space-y-2 border-t border-[var(--scorp-border)] pt-2 text-xs">
               <p className="text-[var(--scorp-muted)]">Page partage (lecture web) :</p>

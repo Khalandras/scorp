@@ -39,11 +39,8 @@ export async function postEngagementRevisionResponse(
 
     async function publicLinksForRow() {
       const isFinal = row.status === ClientEngagementStatus.FINAL;
-      let hostedPublicUrl: string | null = null;
-      if (isFinal) {
-        const synced = await syncEngagementHostedJpegAsset(row.id, userId);
-        hostedPublicUrl = synced?.publicUrl ?? null;
-      }
+      const synced = await syncEngagementHostedJpegAsset(row.id, userId);
+      const hostedPublicUrl = synced?.publicUrl ?? null;
       const publicMandatJpegUrl = isFinal ? publicEngagementMandatJpegUrl(row.id) : null;
       const printerUrl = hostedPublicUrl ?? publicMandatJpegUrl;
       return {
@@ -69,7 +66,7 @@ export async function postEngagementRevisionResponse(
               version,
               siteHost: brand.siteHost,
               sharePageUrl: publicLinks.sharePageUrl,
-              printerUrl: publicLinks.printerUrl,
+              printerUrl: publicLinks.printerUrl ?? publicLinks.hostedPublicUrl,
             })
           : undefined;
       return NextResponse.json({
@@ -91,7 +88,7 @@ export async function postEngagementRevisionResponse(
       version: result.revision.version,
       siteHost: brand.siteHost,
       sharePageUrl: publicLinks.sharePageUrl,
-      printerUrl: publicLinks.printerUrl,
+      printerUrl: publicLinks.printerUrl ?? publicLinks.hostedPublicUrl,
     });
 
     return NextResponse.json({

@@ -17,7 +17,7 @@ export function buildEngagementTransmissionRecap(input: {
     `Document transmis via l'espace interne ${input.siteHost}.`,
   ];
   if (input.printerUrl?.trim()) {
-    lines.push(`Lien imprimante : ${input.printerUrl.trim()}`);
+    lines.push(`Lien imprimante (URL complète) : ${input.printerUrl.trim()}`);
   } else if (input.sharePageUrl?.trim()) {
     lines.push(`Lien : ${input.sharePageUrl.trim()}`);
   }

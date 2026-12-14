@@ -9,7 +9,7 @@ import {
   publicEngagementSharePageUrl,
   publicEngagementMandatJpegUrl,
 } from "@/lib/contracts/engagements/engagement-render-storage";
-import { publicHostedEngagementJpegUrl } from "@/lib/engagements/engagement-hosted-jpeg";
+import { publicHostedEngagementJpegUrl, syncEngagementHostedJpegAsset } from "@/lib/engagements/engagement-hosted-jpeg";
 import { ClientEngagementStatus, scorpDb, SiteRole } from "@khalandras/db-scorp";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,6 +48,19 @@ export default async function EngagementEditorPage({ params }: { params: Promise
   });
   if (!row || !canEditEngagement(user, row)) notFound();
 
+  let hostedAssetId = row.hostedAssetId;
+  if (!hostedAssetId) {
+    const lastRev = await scorpDb.clientEngagementRevision.findFirst({
+      where: { engagementId: row.id },
+      orderBy: { version: "desc" },
+      select: { version: true },
+    });
+    if (lastRev) {
+      const synced = await syncEngagementHostedJpegAsset(row.id, user.id);
+      hostedAssetId = synced?.hostedAssetId ?? null;
+    }
+  }
+
   const catalog = catalogForApi();
   const template = catalog.templates.find((t) => t.id === row.templateId);
   if (!template) notFound();
@@ -83,15 +96,11 @@ export default async function EngagementEditorPage({ params }: { params: Promise
           engagementId={row.id}
           templateId={row.templateId}
           initialStatus={row.status}
-          initialHostedPublicUrl={
-            row.hostedAssetId ? publicHostedEngagementJpegUrl(row.hostedAssetId) : null
-          }
+          initialHostedPublicUrl={hostedAssetId ? publicHostedEngagementJpegUrl(hostedAssetId) : null}
           initialSharePageUrl={
             row.status === ClientEngagementStatus.FINAL ? publicEngagementSharePageUrl(row.id) : null
           }
-          initialPrinterUrl={
-            row.hostedAssetId ? publicHostedEngagementJpegUrl(row.hostedAssetId) : null
-          }
+          initialPrinterUrl={hostedAssetId ? publicHostedEngagementJpegUrl(hostedAssetId) : null}
           initialPublicMandatJpegUrl={
             row.status === ClientEngagementStatus.FINAL ? publicEngagementMandatJpegUrl(row.id) : null
           }
