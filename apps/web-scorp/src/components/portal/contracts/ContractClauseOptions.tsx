@@ -177,7 +177,7 @@ export function ContractClauseOptions({
   }
 
   return (
-    <section className="portal-card p-6 space-y-4">
+    <section className="portal-card p-4 space-y-4">
       <h2 className="text-sm font-medium text-white">Options</h2>
       {visible.map((c) => {
         const active = isClauseActive(payload, c.id);

@@ -46,7 +46,7 @@ export async function OrgEngagementsSection({
   const visible = rows.filter((r) => canEditEngagement(user, r));
 
   return (
-    <section className="portal-card space-y-3 p-6">
+    <section className="portal-card space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg text-white">Mandats cabinet</h2>
         {readOnly ? null : (

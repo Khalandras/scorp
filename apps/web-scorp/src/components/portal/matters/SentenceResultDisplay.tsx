@@ -91,7 +91,8 @@ function SentenceV1Display({ output }: { output: SentenceOutput }) {
   return (
     <div className="space-y-3 text-sm">
       <p className="text-xs text-[var(--scorp-muted)]">Évaluation ancien format (barème seed).</p>
-      <table className="w-full border-collapse text-left">
+      <div className="overflow-x-auto">
+      <table className="min-w-[320px] w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-[var(--portal-border)] text-xs text-[var(--scorp-muted)]">
             <th className="py-2 pr-3 font-medium">Infraction</th>
@@ -111,6 +112,7 @@ function SentenceV1Display({ output }: { output: SentenceOutput }) {
           ))}
         </tbody>
       </table>
+      </div>
       <p className="text-xs text-[var(--scorp-muted)]">{output.disclaimer}</p>
     </div>
   );
@@ -148,7 +150,8 @@ function SentenceV2GlobalDisplay({
   return (
     <div className="space-y-4 text-sm">
       <p className="text-xs text-[var(--scorp-muted)]">Simulation globale (ancien format v2).</p>
-      <table className="w-full border-collapse text-left text-xs">
+      <div className="overflow-x-auto">
+      <table className="min-w-[280px] w-full border-collapse text-left text-xs">
         <thead>
           <tr className="border-b border-[var(--portal-border)] text-[var(--scorp-muted)]">
             <th className="py-1 pr-2">Palier</th>
@@ -169,6 +172,7 @@ function SentenceV2GlobalDisplay({
           ))}
         </tbody>
       </table>
+      </div>
       <p className="text-xs text-[var(--scorp-muted)]">{result.disclaimer}</p>
     </div>
   );

@@ -157,7 +157,7 @@ export default async function ContractsHomePage({
     ) : null;
 
   const createOrgFormPanel = showCreateForm ? (
-      <div className="portal-card p-6" id="nouvelle-fiche">
+      <div className="portal-card p-4" id="nouvelle-fiche">
         <h2 className="text-sm font-medium text-white">Nouvelle fiche employeur</h2>
         <div className="mt-4">
           <EmployerOrgForm
@@ -190,7 +190,7 @@ export default async function ContractsHomePage({
         </Link>
         <span className="mt-1 block">{facadePortalContracts.interOrgContractHint}</span>
       </p>
-      <div className="mt-8">
+      <div className="mt-4">
         <Suspense fallback={<p className="text-sm text-[var(--scorp-muted)]">Chargement…</p>}>
           <MandatsClientsWorkspace
             orgs={orgCards}

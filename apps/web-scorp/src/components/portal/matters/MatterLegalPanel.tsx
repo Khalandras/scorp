@@ -56,13 +56,13 @@ export function MatterLegalPanel({
   const atelierHref = `/portal/tools/legal-acts?matterId=${encodeURIComponent(matterId)}`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <p className="text-xs text-[var(--scorp-muted)]">
         <Link href={atelierHref} className="scorp-link">
           {facadePortalLegalActs.openAtelier}
         </Link>
       </p>
-      <section className="portal-card portal-card--holo p-6">
+      <section className="portal-card portal-card--holo p-4">
         <h2 className="text-lg text-[var(--scorp-gold)]">Articles épinglés</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {pins.length === 0 ? <li className="text-[var(--scorp-muted)]">Aucun article.</li> : null}
@@ -80,7 +80,7 @@ export function MatterLegalPanel({
       </section>
 
       {charges.length > 0 || suggestedRefs.length > 0 ? (
-        <section className="portal-card portal-card--holo p-6 text-sm">
+        <section className="portal-card portal-card--holo p-4 text-sm">
           <h2 className="text-lg text-[var(--scorp-gold)]">Lié aux charges / PV</h2>
           {charges.length > 0 ? (
             <ul className="mt-3 space-y-1 text-[var(--scorp-muted)]">
@@ -111,7 +111,7 @@ export function MatterLegalPanel({
         </section>
       ) : null}
 
-      <section className="portal-card portal-card--holo p-6">
+      <section className="portal-card portal-card--holo p-4">
         <h2 className="text-lg text-[var(--scorp-gold)]">Rechercher un article</h2>
         <input
           value={q}

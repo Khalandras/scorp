@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { facadePortalNav } from "@/content/facade";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  portalScrollTabLinkClassName,
+  portalScrollTabsNavClassName,
+  useScrollActiveTabIntoView,
+} from "@/lib/portal/use-scroll-active-tab";
 import { EmployerOrgCard } from "@/components/portal/contracts/EmployerOrgCard";
 import { OrgQuickDrawer } from "@/components/portal/crm/OrgQuickDrawer";
 import { NewMandatPanel } from "@/components/portal/mandats/NewMandatPanel";
@@ -177,6 +182,8 @@ export function MandatsClientsWorkspace({
       ? ["structures", "individuals"]
       : ["structures"];
   const tab: HubTab = allowed.includes(rawTab as HubTab) ? (rawTab as HubTab) : "structures";
+  const navRef = useRef<HTMLElement>(null);
+  useScrollActiveTabIntoView(navRef, tab);
 
   const filteredOrgs = useMemo(() => {
     const byText = filterEmployerOrgs(orgs, debouncedFilter);
@@ -196,9 +203,10 @@ export function MandatsClientsWorkspace({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <nav
-        className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"
+        ref={navRef}
+        className={portalScrollTabsNavClassName}
         aria-label="Hub mandats clients"
       >
         {allowed.map((id) => {
@@ -212,11 +220,8 @@ export function MandatsClientsWorkspace({
             <Link
               key={id}
               href={tabHref(id, searchParams, pathname)}
-              className={
-                tab === id
-                  ? "rounded border border-[var(--scorp-gold)] px-3 py-1 text-[var(--scorp-gold)]"
-                  : "rounded border border-transparent px-3 py-1 text-[var(--scorp-muted)] hover:text-white"
-              }
+              data-tab-active={tab === id ? "true" : undefined}
+              className={portalScrollTabLinkClassName(tab === id)}
             >
               {label}
             </Link>
@@ -240,7 +245,7 @@ export function MandatsClientsWorkspace({
           />
           {createOrgFormPanel}
           {filteredOrgs.length === 0 ? (
-            <p className="portal-card p-6 text-sm text-[var(--scorp-muted)]">
+            <p className="portal-card p-4 text-sm text-[var(--scorp-muted)]">
               {orgs.length === 0
                 ? "Aucune structure. Créez une fiche employeur ci-dessus."
                 : "Aucune structure ne correspond à la recherche ou au filtre."}
@@ -295,7 +300,7 @@ export function MandatsClientsWorkspace({
       ) : null}
 
       {tab === "unassigned" && showUnassigned ? (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <NewMandatPanel templates={templates} allowUnassigned />
           {unassigned.length === 0 ? (
             <p className="text-sm text-[var(--scorp-muted)]">Aucun mandat à classer.</p>
@@ -317,7 +322,7 @@ export function MandatsClientsWorkspace({
       ) : null}
 
       {tab === "individuals" ? (
-        <div className="portal-card space-y-3 p-6 text-sm text-[var(--scorp-muted)]">
+        <div className="portal-card space-y-3 p-4 text-sm text-[var(--scorp-muted)]">
           <p>Les mandats pour particuliers arriveront dans une prochaine version (fiche client directe).</p>
           <Link href="/portal/matters" className="scorp-link text-xs">
             {facadePortalNav.mattersClient}

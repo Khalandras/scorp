@@ -35,7 +35,7 @@ export function PortalSearchField({
   onPickSuggestion,
   renderSuggestion,
   className = "",
-  inputClassName = "w-full",
+  inputClassName = "portal-field min-h-[44px] w-full",
 }: Props) {
   const showSuggest = suggestions && suggestions.length > 0 && value.trim().length >= 2;
 
@@ -70,7 +70,7 @@ export function PortalSearchField({
               ) : (
                 <button
                   type="button"
-                  className="block w-full px-3 py-1.5 text-left text-xs text-white hover:bg-white/10"
+                  className="block min-h-[40px] w-full px-3 py-2 text-left text-xs text-white hover:bg-white/10"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => onPickSuggestion?.(row)}
                 >

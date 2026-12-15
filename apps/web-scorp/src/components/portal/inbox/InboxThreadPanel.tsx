@@ -103,7 +103,7 @@ export function InboxThreadPanel({
   }
 
   return (
-    <section className="portal-card space-y-4 p-6">
+    <section className="portal-card space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg text-white">{title}</h2>
         {allowCreate && (

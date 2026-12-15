@@ -18,6 +18,11 @@ import {
   packageTotalFromParams,
   paymentSchedulePercentSum,
 } from "@/lib/contracts/engagements/engagement-params-base";
+import { AutoHeightIframe } from "@/components/portal/AutoHeightIframe";
+import {
+  PortalSplitPreviewShell,
+  useSplitPreviewPane,
+} from "@/components/portal/PortalSplitPreviewTabs";
 import { EngagementAttachOrg } from "@/components/portal/engagements/EngagementAttachOrg";
 import { EngagementDeletePanel } from "@/components/portal/engagements/EngagementDeletePanel";
 import { EngagementMatterPicker } from "@/components/portal/engagements/EngagementMatterPicker";
@@ -143,6 +148,7 @@ export function EngagementFormBuilder({
   signatureFonts = [],
   cabinetOfficialSignature = null,
 }: Props) {
+  const [splitPane, setSplitPane] = useSplitPreviewPane();
   const [params, setParams] = useState<Record<string, unknown>>(initialParams);
   const [matterId, setMatterId] = useState<string | null>(initialMatterId ?? null);
   const [matterLabel, setMatterLabel] = useState<string | null>(initialMatterLabel);
@@ -1103,7 +1109,7 @@ export function EngagementFormBuilder({
   }
 
   const formColumn = (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div className="space-y-1">
         <p className="text-xs text-[var(--scorp-muted)]">
           Chaque révision JPEG est archivée (historique en bas de page).
@@ -1352,7 +1358,7 @@ export function EngagementFormBuilder({
           </h3>
           <textarea
             readOnly
-            rows={6}
+            rows={3}
             className="w-full rounded border border-[var(--scorp-border)] bg-black/30 p-3 text-xs text-white"
             value={transmissionRecap}
           />
@@ -1411,30 +1417,38 @@ export function EngagementFormBuilder({
   );
 
   return (
-    <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
+    <div className="portal-card relative p-4">
       <PortalExportOverlay
         open={busy === "jpeg" || busy === "finalize"}
         label={busy === "finalize" ? "Validation du mandat" : "Génération JPEG du mandat"}
         fullViewport
       />
-      {formColumn}
-      <aside className="mt-6 lg:mt-0">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">
-          <p className="border-b border-[var(--scorp-border)] px-3 py-2 text-xs text-[var(--scorp-muted)]">
-            Aperçu officiel du mandat
-          </p>
-          {previewHtml ? (
-            <iframe
-              title="Aperçu mandat"
-              className="min-h-[240px] w-full bg-white"
-              srcDoc={previewHtml}
-              sandbox=""
-            />
-          ) : (
-            <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
-          )}
-        </div>
-      </aside>
+      <PortalSplitPreviewShell
+        pane={splitPane}
+        onPaneChange={setSplitPane}
+        previewLabel="Aperçu mandat"
+        gridClassName="lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6"
+        form={formColumn}
+        preview={
+          <aside className="mt-6 lg:mt-0">
+            <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">
+              <p className="border-b border-[var(--scorp-border)] px-3 py-2 text-xs text-[var(--scorp-muted)]">
+                Aperçu officiel du mandat
+              </p>
+              {previewHtml ? (
+                <AutoHeightIframe
+                  title="Aperçu mandat"
+                  className="bg-white"
+                  srcDoc={previewHtml}
+                  sandbox=""
+                />
+              ) : (
+                <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
+              )}
+            </div>
+          </aside>
+        }
+      />
     </div>
   );
 }

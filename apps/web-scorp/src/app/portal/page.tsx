@@ -62,7 +62,7 @@ export default async function PortalHome() {
     : [];
 
   return (
-    <div className="mx-auto max-w-6xl py-5">
+    <div className="mx-auto max-w-6xl pb-6 pt-0">
       <ZoneEntryFade>
         <p className="portal-signal-label">{facadeLabels.internalSpace}</p>
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>

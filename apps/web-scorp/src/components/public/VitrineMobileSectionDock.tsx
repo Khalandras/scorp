@@ -5,7 +5,7 @@ import { vitrineHomeSections } from "@/lib/vitrine-sections";
 export function VitrineMobileSectionDock() {
   return (
     <nav
-      className="scorp-mobile-section-dock xl:hidden"
+      className="scorp-mobile-section-dock md:hidden"
       aria-label="Sections de la page d'accueil"
     >
       <ul className="flex items-center justify-between gap-1 font-mono text-[9px] uppercase tracking-wider text-[var(--scorp-muted)]">

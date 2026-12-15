@@ -2,7 +2,12 @@ import { canCreateContractOnOrg } from "@/lib/contracts/org-access";
 import { isContractsStaff } from "@/lib/contracts/access";
 import { loadClientOrgContext, type ClientOrgContext } from "@/lib/org/client-org-context";
 import { memberHasB2bLeadership } from "@/lib/org/org-leadership";
-import type { EmployerOrganizationStatus, InterOrgAgreement, User } from "@khalandras/db-scorp";
+import {
+  InterOrgAgreementStatus,
+  type EmployerOrganizationStatus,
+  type InterOrgAgreement,
+  type User,
+} from "@khalandras/db-scorp";
 
 type OrgRef = {
   id: string;
@@ -10,6 +15,11 @@ type OrgRef = {
   createdByUserId: string;
   status: EmployerOrganizationStatus;
 };
+
+export type InterOrgAgreementViewRef = Pick<
+  InterOrgAgreement,
+  "authorOrgId" | "counterpartyOrgId" | "status" | "counterpartySharedAt"
+>;
 
 function leadershipOnOrg(
   user: Pick<User, "id">,
@@ -21,20 +31,46 @@ function leadershipOnOrg(
   return false;
 }
 
+function canViewAsAuthorParty(
+  user: Pick<User, "id" | "siteRole">,
+  agreement: Pick<InterOrgAgreement, "authorOrgId">,
+  authorOrg: OrgRef,
+  ctx?: ClientOrgContext,
+): boolean {
+  if (authorOrg.id !== agreement.authorOrgId) return false;
+  if (canCreateContractOnOrg(user, authorOrg, ctx)) return true;
+  return leadershipOnOrg(user, authorOrg, ctx);
+}
+
+function canViewAsCounterpartyParty(
+  user: Pick<User, "id" | "siteRole">,
+  agreement: Pick<InterOrgAgreement, "counterpartyOrgId">,
+  counterpartyOrg: OrgRef,
+  ctx?: ClientOrgContext,
+): boolean {
+  if (counterpartyOrg.id !== agreement.counterpartyOrgId) return false;
+  if (canCreateContractOnOrg(user, counterpartyOrg, ctx)) return true;
+  return leadershipOnOrg(user, counterpartyOrg, ctx);
+}
+
+export function counterpartyCanViewAgreementContent(
+  agreement: Pick<InterOrgAgreement, "status" | "counterpartySharedAt">,
+): boolean {
+  if (agreement.status !== InterOrgAgreementStatus.DRAFT) return true;
+  return agreement.counterpartySharedAt != null;
+}
+
 export function canViewInterOrgAgreement(
   user: Pick<User, "id" | "siteRole">,
-  agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
+  agreement: InterOrgAgreementViewRef,
   authorOrg: OrgRef,
   counterpartyOrg: OrgRef,
   ctx?: ClientOrgContext,
 ): boolean {
   if (isContractsStaff(user)) return true;
-  if (canCreateContractOnOrg(user, authorOrg, ctx)) return true;
-  if (canCreateContractOnOrg(user, counterpartyOrg, ctx)) return true;
-  if (authorOrg.id === agreement.authorOrgId && leadershipOnOrg(user, authorOrg, ctx)) return true;
-  if (counterpartyOrg.id === agreement.counterpartyOrgId && leadershipOnOrg(user, counterpartyOrg, ctx))
-    return true;
-  return false;
+  if (canViewAsAuthorParty(user, agreement, authorOrg, ctx)) return true;
+  if (!canViewAsCounterpartyParty(user, agreement, counterpartyOrg, ctx)) return false;
+  return counterpartyCanViewAgreementContent(agreement);
 }
 
 export function canEditInterOrgDraft(
@@ -57,12 +93,35 @@ export async function canEditInterOrgDraftAsync(
 
 export async function canViewInterOrgAgreementAsync(
   user: Pick<User, "id" | "siteRole">,
-  agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
+  agreement: InterOrgAgreementViewRef,
   authorOrg: OrgRef,
   counterpartyOrg: OrgRef,
 ): Promise<boolean> {
   const ctx = await loadClientOrgContext(user.id);
   return canViewInterOrgAgreement(user, agreement, authorOrg, counterpartyOrg, ctx);
+}
+
+/** Utilisateur côté B (pas rédacteur A), pour UI lecture seule. */
+export function isB2bCounterpartyViewer(
+  user: Pick<User, "id" | "siteRole">,
+  agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
+  authorOrg: OrgRef,
+  counterpartyOrg: OrgRef,
+  ctx?: ClientOrgContext,
+): boolean {
+  if (isContractsStaff(user)) return false;
+  if (canViewAsAuthorParty(user, agreement, authorOrg, ctx)) return false;
+  return canViewAsCounterpartyParty(user, agreement, counterpartyOrg, ctx);
+}
+
+export async function isB2bCounterpartyViewerAsync(
+  user: Pick<User, "id" | "siteRole">,
+  agreement: Pick<InterOrgAgreement, "authorOrgId" | "counterpartyOrgId">,
+  authorOrg: OrgRef,
+  counterpartyOrg: OrgRef,
+): Promise<boolean> {
+  const ctx = await loadClientOrgContext(user.id);
+  return isB2bCounterpartyViewer(user, agreement, authorOrg, counterpartyOrg, ctx);
 }
 
 export function canActAsCounterparty(

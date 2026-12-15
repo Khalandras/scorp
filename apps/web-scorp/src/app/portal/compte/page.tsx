@@ -6,6 +6,7 @@ import { facadeAccount, facadeInvitation, facadeOnboarding } from "@/content/fac
 import { resolveAvatarUrl, resolveDisplayName } from "@/lib/scorp-user-presentation";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { PortalAccountSecurityPanel } from "@/components/portal/PortalAccountSecurityPanel";
+import { PortalDisplayPreferencesPanel } from "@/components/portal/PortalDisplayPreferencesPanel";
 import { SignatureFontFaces } from "@/components/portal/SignatureFontFaces";
 import { SignatureOfficiellePanel } from "@/components/portal/SignatureOfficiellePanel";
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
@@ -52,7 +53,7 @@ export default async function PortalComptePage({
   return (
     <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker}>
       <SignatureFontFaces />
-      <div className="flex max-w-4xl flex-col gap-5">
+      <div className="flex max-w-4xl flex-col gap-4">
         {inviteToken ? (
           <p className="rounded border border-amber-900/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-100">
             {facadeInvitation.credentialsPendingEmployer}{" "}
@@ -61,7 +62,7 @@ export default async function PortalComptePage({
             </Link>
           </p>
         ) : null}
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <ProfileAvatarEditor displayName={displayName} previewUrl={avatarUrl} />
           <SignatureOfficiellePanel
             defaultText={user.profile?.signatureText ?? user.profile?.displayName ?? displayName}
@@ -72,9 +73,9 @@ export default async function PortalComptePage({
           />
         </div>
 
-        <section className="portal-card p-6">
+        <section className="portal-card p-4">
           <h2 className="font-display text-xl text-white">{facadeAccount.identityTitle}</h2>
-          <form action={updateCabinetProfile} className="mt-6 flex flex-col gap-5">
+          <form action={updateCabinetProfile} className="mt-4 grid gap-3 md:grid-cols-2">
             <label className="block text-sm">
               <span className="text-[var(--scorp-text)]">{facadeAccount.displayNameLabel}</span>
               <input
@@ -93,26 +94,28 @@ export default async function PortalComptePage({
                 placeholder="Ex. Client · affaires"
               />
             </label>
-            <label className="block text-sm">
+            <label className="block text-sm md:col-span-2">
               <span className="text-[var(--scorp-text)]">{facadeAccount.phoneLabel}</span>
               <input
                 name="phoneRp"
                 defaultValue={user.profile?.phoneRp ?? ""}
-                className="scorp-field mt-2 w-full"
+                className="scorp-field mt-2 w-full md:max-w-md"
               />
             </label>
-            <label className="block text-sm">
+            <label className="block text-sm md:col-span-2">
               <span className="text-[var(--scorp-text)]">{facadeAccount.bioLabel}</span>
               <textarea
                 name="bio"
-                rows={4}
+                rows={3}
                 defaultValue={user.profile?.bio ?? ""}
                 className="scorp-field mt-2 w-full"
               />
             </label>
-            <button type="submit" className="scorp-btn-primary w-fit">
-              {facadeAccount.saveProfile}
-            </button>
+            <div className="md:col-span-2">
+              <button type="submit" className="scorp-btn-primary w-fit">
+                {facadeAccount.saveProfile}
+              </button>
+            </div>
           </form>
         </section>
 
@@ -126,9 +129,11 @@ export default async function PortalComptePage({
           }
         />
 
+        <PortalDisplayPreferencesPanel />
+
         <InboxThreadPanel title="Mes échanges avec le cabinet" />
 
-        <section className="portal-card p-6">
+        <section className="portal-card p-4">
           <h2 className="font-display text-xl text-white">{facadeAccount.accessTitle}</h2>
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">
             Rôle : <span className="text-[var(--scorp-text)]">{user.siteRole}</span>

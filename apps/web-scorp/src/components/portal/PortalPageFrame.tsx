@@ -17,8 +17,8 @@ export function PortalPageFrame({
   proseSurface?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-6xl py-5">
-      {breadcrumb ? <nav className="mb-4 text-sm text-[var(--scorp-muted)]">{breadcrumb}</nav> : null}
+    <div className="mx-auto max-w-6xl pb-6 pt-0">
+      {breadcrumb ? <nav className="mb-3 text-sm text-[var(--scorp-muted)]">{breadcrumb}</nav> : null}
       <ZoneEntryFade>
         <div className="portal-hud-bracket portal-page-title-scan">
           <p className="portal-signal-label">{kicker}</p>
@@ -26,7 +26,7 @@ export function PortalPageFrame({
           {subtitle ? <p className="mt-1 text-sm text-[var(--scorp-muted)]">{subtitle}</p> : null}
         </div>
       </ZoneEntryFade>
-      <div className={proseSurface ? "portal-prose-surface mt-5" : "mt-5"}>{children}</div>
+      <div className={proseSurface ? "portal-prose-surface mt-4" : "mt-4"}>{children}</div>
     </div>
   );
 }

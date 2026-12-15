@@ -424,6 +424,7 @@ model User {
   interOrgAgreementsCreated  InterOrgAgreement[]       @relation("InterOrgAgreementCreatedBy")
   interOrgAgreementsUpdated  InterOrgAgreement[]       @relation("InterOrgAgreementUpdatedBy")
   interOrgCabinetDecisions   InterOrgAgreement[]       @relation("InterOrgAgreementCabinetBy")
+  interOrgAgreementsSharedWithCounterparty InterOrgAgreement[] @relation("InterOrgAgreementSharedBy")
   orgServiceOfferingsApproved OrgServiceOffering[]     @relation("OrgServiceOfferingApprovedBy")
   hostedAssetsUploaded        HostedAsset[]            @relation("HostedAssetUploader")
   accountClaimsSubmitted      AccountClaimRequest[]    @relation("AccountClaimRequester")
@@ -1396,6 +1397,9 @@ model InterOrgAgreement {
   updatedByUserId         String?
   updatedBy               User?                    @relation("InterOrgAgreementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
   sentAt                  DateTime?
+  counterpartySharedAt    DateTime?
+  counterpartySharedByUserId String?
+  counterpartySharedBy    User?                    @relation("InterOrgAgreementSharedBy", fields: [counterpartySharedByUserId], references: [id], onDelete: SetNull)
   counterpartyAcceptedAt  DateTime?
   counterpartyRejectedAt  DateTime?
   submittedToCabinetAt    DateTime?

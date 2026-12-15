@@ -61,7 +61,17 @@ export function LedgerRightPanel({
   if (mode === "closed") return null;
 
   return (
-    <aside className="ledger-constellation-drawer-overlay ledger-constellation-drawer flex h-full w-full max-w-[22rem] flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_90%,black)] shadow-2xl backdrop-blur-md">
+    <div
+      className="ledger-constellation-drawer-overlay ledger-constellation-drawer--sheet"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+    <aside
+      className="ledger-constellation-drawer flex h-full w-full max-w-[22rem] flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_90%,black)] shadow-2xl backdrop-blur-md lg:h-full lg:max-h-none"
+      onClick={(e) => e.stopPropagation()}
+    >
       <div className="flex items-center justify-between gap-2 border-b border-[var(--ledger-border)] px-4 py-3">
         <p className="font-portal-mono text-xs text-[var(--ledger-accent)]">
           {mode === "inspect"
@@ -113,6 +123,7 @@ export function LedgerRightPanel({
         ) : null}
       </div>
     </aside>
+    </div>
   );
 }
 

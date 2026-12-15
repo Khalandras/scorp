@@ -32,7 +32,7 @@ export function MatterOverviewSection({
     nextDeadlineAt.getTime() > Date.now();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {nextDeadlineAt ? (
         <div
           className={`portal-card portal-card--holo border-l-2 p-4 text-sm ${

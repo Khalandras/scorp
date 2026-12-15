@@ -44,7 +44,7 @@ export default async function ConventionsListPage({
       ) : (
         <p className="mt-6 text-sm text-[var(--scorp-muted)]">Créez d&apos;abord une structure employeur.</p>
       )}
-      <div className="mt-8">
+      <div className="mt-4">
         <B2bAgreementsList organizationId={selectedOrg} />
       </div>
       <B2bCabinetListFootnote />

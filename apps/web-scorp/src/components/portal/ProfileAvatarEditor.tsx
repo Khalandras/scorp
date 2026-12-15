@@ -38,7 +38,7 @@ export function ProfileAvatarEditor({
   }
 
   return (
-    <div className="portal-card p-6">
+    <div className="portal-card p-4">
       <h2 className="font-display text-xl text-white">{facadeAccount.portraitTitle}</h2>
       <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadeAccount.portraitHint}</p>
 

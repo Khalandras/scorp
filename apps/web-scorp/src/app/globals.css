@@ -852,6 +852,44 @@ body {
   }
 }
 
+@media (max-width: 1023.98px) {
+  .ledger-constellation-drawer-overlay.ledger-constellation-drawer--sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .ledger-constellation-drawer-overlay.ledger-constellation-drawer--sheet .ledger-constellation-drawer {
+    position: relative;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 65dvh;
+    border-left: none;
+    border-top: 1px solid var(--ledger-border);
+    border-radius: 0.75rem 0.75rem 0 0;
+    animation: ledger-sheet-in 0.28s var(--ease-premium) both;
+  }
+}
+
+@keyframes ledger-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .ledger-shell--scan::after {
   content: "";
   position: fixed;
@@ -3625,6 +3663,47 @@ html.portal-field-mode .portal-side-nav-label {
 
 html.portal-field-mode .portal-nav-badge {
   display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .portal-shell-aside:not(.portal-shell-aside--expanded) .portal-side-nav-label,
+  .portal-shell-aside:not(.portal-shell-aside--expanded) .portal-nav-badge {
+    display: none;
+  }
+
+  .portal-shell-aside.portal-shell-aside--expanded {
+    position: fixed;
+    z-index: 55;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 14rem;
+    max-width: 85vw;
+    background: var(--portal-cyber-bg, var(--portal-surface));
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+html.scorp-tablet-assist .scorp-field,
+html.scorp-tablet-assist .portal-field,
+html.scorp-tablet-assist input.scorp-field,
+html.scorp-tablet-assist textarea.scorp-field {
+  scroll-margin-top: 5rem;
+}
+
+html.scorp-tablet-assist-keyboard .scorp-mobile-section-dock,
+html.scorp-tablet-assist-keyboard .portal-legal-act-sticky-actions {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .scorp-honoraires-table th {

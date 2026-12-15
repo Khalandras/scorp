@@ -121,8 +121,8 @@ export function InboxThreadDetail({ threadId }: { threadId: string }) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="portal-card space-y-2 p-6">
+    <div className="space-y-4">
+      <div className="portal-card space-y-2 p-4">
         <p className="text-xs text-[var(--scorp-muted)]">Statut : {thread.status}</p>
         {thread.publicSenderName && (
           <p className="text-sm text-[var(--scorp-muted)]">

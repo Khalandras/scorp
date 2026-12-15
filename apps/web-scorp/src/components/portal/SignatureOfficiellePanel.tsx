@@ -33,7 +33,7 @@ export function SignatureOfficiellePanel({
   const scriptFont = cssFontFamily(font);
 
   return (
-    <section className="portal-card p-6">
+    <section className="portal-card p-4">
       <h2 className="font-display text-xl text-white">Signature officielle</h2>
       <p className="mt-1 text-xs text-[var(--scorp-muted)]">Griffe apposée sur les actes JPEG du cabinet.</p>
       <div className={`mt-4 grid gap-4 ${compact ? "grid-cols-1" : "md:grid-cols-2"}`}>

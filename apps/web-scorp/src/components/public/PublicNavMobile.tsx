@@ -35,7 +35,7 @@ export function PublicNavMobile({
   }, [open]);
 
   return (
-    <div className="relative md:hidden">
+    <div className="relative lg:hidden">
       <button
         type="button"
         className="scorp-focus-ring rounded border border-[var(--scorp-border)] px-3 py-2 text-sm text-[var(--scorp-muted)]"
@@ -61,7 +61,7 @@ export function PublicNavMobile({
           />
           <div className="scorp-drawer-panel relative mt-auto max-h-[85vh] border-t border-[var(--scorp-border)] bg-[var(--scorp-bg-elevated)] px-6 pb-10 pt-8">
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-[var(--scorp-gold)]">Navigation</p>
-            <nav className="mt-8 flex flex-col gap-4">
+            <nav className="mt-4 flex flex-col gap-4">
               <Link href="/" className="font-display text-3xl text-white" onClick={() => setOpen(false)}>
                 Accueil
               </Link>

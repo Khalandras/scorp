@@ -20,7 +20,7 @@ export function MatterPinsSection({
 }) {
   const list = compact ? pins.slice(0, 3) : pins;
   return (
-    <section className="portal-card portal-card--holo p-6">
+    <section className="portal-card portal-card--holo p-4">
       <h2 className="text-lg text-[var(--scorp-gold)]">Articles épinglés</h2>
       <ul className="mt-4 space-y-2 text-sm">
         {list.length === 0 ? <li className="text-[var(--scorp-muted)]">Aucun article épinglé.</li> : null}

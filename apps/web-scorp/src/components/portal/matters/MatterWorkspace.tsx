@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import {
+  portalScrollTabLinkClassName,
+  portalScrollTabsNavClassName,
+  useScrollActiveTabIntoView,
+} from "@/lib/portal/use-scroll-active-tab";
 
 export type MatterWorkspaceTab =
   | "overview"
@@ -82,6 +87,9 @@ export function MatterWorkspace({
     ? (raw as MatterWorkspaceTab)
     : "overview";
 
+  const navRef = useRef<HTMLElement>(null);
+  useScrollActiveTabIntoView(navRef, tab);
+
   const panels: Partial<Record<MatterWorkspaceTab, ReactNode>> = {
     overview,
     presences,
@@ -97,7 +105,8 @@ export function MatterWorkspace({
     <div className="mx-auto max-w-6xl py-5">
       <div className="portal-matter-banner-sticky z-20 pb-4">{banner}</div>
       <nav
-        className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"
+        ref={navRef}
+        className={portalScrollTabsNavClassName}
         aria-label="Sections du dossier"
       >
         {allowed.map((id) => {
@@ -108,13 +117,10 @@ export function MatterWorkspace({
             <Link
               key={id}
               href={href}
+              data-tab-active={active ? "true" : undefined}
               onMouseEnter={() => router.prefetch(href)}
               onFocus={() => router.prefetch(href)}
-              className={
-                active
-                  ? "inline-flex items-center gap-1.5 rounded border border-[var(--scorp-gold)] bg-[color-mix(in_srgb,var(--scorp-gold)_10%,transparent)] px-3 py-1.5 text-[var(--scorp-gold)]"
-                  : "inline-flex items-center gap-1.5 rounded border border-transparent px-3 py-1.5 text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
-              }
+              className={portalScrollTabLinkClassName(active)}
             >
               {TAB_LABELS[id]}
               {showExchangeBadge ? (
@@ -127,7 +133,7 @@ export function MatterWorkspace({
         })}
       </nav>
       <div className="mt-6">{panels[tab]}</div>
-      <Link href="/portal/matters" className="mt-8 inline-block text-sm scorp-link">
+      <Link href="/portal/matters" className="mt-4 inline-block text-sm scorp-link">
         Retour aux dossiers
       </Link>
     </div>

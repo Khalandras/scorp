@@ -159,7 +159,7 @@ export function OnboardingAffiliationWorkspace({
 
   if (mode === "choose") {
     return (
-      <div className="space-y-6">
+      <div className="space-y-4">
         {claims.length > 0 ? (
           <ul className="space-y-2 text-sm text-[var(--scorp-muted)]">
             {claims.map((c) => {
@@ -177,7 +177,7 @@ export function OnboardingAffiliationWorkspace({
         <div className="grid gap-3 md:grid-cols-2">
           <button
             type="button"
-            className="portal-card scorp-card-lift block p-6 text-left"
+            className="portal-card scorp-card-lift block p-4 text-left"
             onClick={() => setMode("create-org")}
           >
             <p className="font-medium text-white">{facadeOnboarding.createOrgCardTitle}</p>
@@ -185,7 +185,7 @@ export function OnboardingAffiliationWorkspace({
           </button>
           <button
             type="button"
-            className="portal-card scorp-card-lift block p-6 text-left"
+            className="portal-card scorp-card-lift block p-4 text-left"
             onClick={() => setMode("client")}
           >
             <p className="font-medium text-white">Rattacher un dossier client</p>
@@ -193,7 +193,7 @@ export function OnboardingAffiliationWorkspace({
           </button>
           <button
             type="button"
-            className="portal-card scorp-card-lift block p-6 text-left"
+            className="portal-card scorp-card-lift block p-4 text-left"
             onClick={() => setMode("employer")}
           >
             <p className="font-medium text-white">Rattacher une structure</p>
@@ -201,7 +201,7 @@ export function OnboardingAffiliationWorkspace({
           </button>
           <button
             type="button"
-            className="portal-card scorp-card-lift block p-6 text-left"
+            className="portal-card scorp-card-lift block p-4 text-left"
             onClick={() => setMode("contact")}
           >
             <p className="font-medium text-white">Première prise de contact</p>

@@ -21,7 +21,7 @@ export function ConfirmDestructiveAction({
   const ok = typed.trim() === confirmLabel.trim();
 
   return (
-    <div className="portal-card border border-red-500/30 p-6 space-y-3">
+    <div className="portal-card border border-red-500/30 p-4 space-y-3">
       <h2 className="text-sm font-medium text-red-200">{title}</h2>
       <p className="text-xs text-[var(--scorp-muted)]">{description}</p>
       <label className="block text-xs text-[var(--scorp-muted)]">

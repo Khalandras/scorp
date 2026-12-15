@@ -79,7 +79,7 @@ export default async function EntreprisePortalPage({
         </Link>
       ) : null}
       {canOrgMatters ? (
-        <section className="portal-card portal-card--holo mt-8 p-6">
+        <section className="portal-card portal-card--holo mt-4 p-4">
           <h2 className="font-display text-lg text-white">Dossiers de la structure</h2>
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">
             Affaires au nom de l&apos;entreprise (hors contrats de travail).
@@ -97,7 +97,7 @@ export default async function EntreprisePortalPage({
       ) : null}
       {hasMinRole(user.siteRole, SiteRole.ASSISTANT) ||
       (membership && hasOrgGrant(membership.grants, "contracts:read_org")) ? (
-        <div className="mt-8">
+        <div className="mt-4">
           <OrgEngagementsSection
             organizationId={orgId}
             user={user}
@@ -110,16 +110,16 @@ export default async function EntreprisePortalPage({
           />
         </div>
       ) : null}
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <VaultDrawer parentType="ORG" parentId={orgId} />
         {org.clientRecordId ? <RelationMapPanel clientRecordId={org.clientRecordId} /> : null}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <InboxThreadPanel organizationId={orgId} newThreadTitle={`Structure · ${org.displayName}`} />
       </div>
 
-      <section className="portal-card mt-8 p-6">
+      <section className="portal-card mt-4 p-4">
         <h2 className="font-display text-lg text-white">Membres</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {org.members.map((m) => (

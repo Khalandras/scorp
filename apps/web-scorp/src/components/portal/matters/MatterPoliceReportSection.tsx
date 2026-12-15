@@ -23,7 +23,7 @@ export function MatterPoliceReportSection({
   return (
     <>
       {showForm ? (
-        <section className="portal-card portal-card--holo p-6">
+        <section className="portal-card portal-card--holo p-4">
           <h2 className="text-lg text-[var(--scorp-gold)]">Procès-verbal / rapport police</h2>
           <form action={addPoliceReport.bind(null, matterId)} className="mt-4 flex flex-col gap-3">
             <input name="title" placeholder="Objet" defaultValue="Procès-verbal LSPD" />
@@ -35,7 +35,7 @@ export function MatterPoliceReportSection({
         </section>
       ) : null}
       {reports.map((r) => (
-        <section key={r.id} className="portal-card portal-card--holo mt-6 p-6">
+        <section key={r.id} className="portal-card portal-card--holo mt-6 p-4">
           <h3 className="font-medium text-white">{r.title}</h3>
           {r.analysis ? (
             <div className="mt-4 space-y-4 text-sm text-[var(--scorp-muted)]">

@@ -43,7 +43,7 @@ export function EmployerOrgDeletePanel({
   }
 
   return (
-    <div className="mt-8 border-t border-white/10 pt-6">
+    <div className="mt-4 border-t border-white/10 pt-6">
       <ConfirmDestructiveAction
         title="Supprimer cette entreprise"
         description="Brouillons CDI et conventions effacés. Refus si un CDI ou une convention FINAL existe."

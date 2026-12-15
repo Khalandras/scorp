@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { SectorOfferingPreset } from "@/lib/b2b/sector-offerings-catalog";
@@ -41,6 +41,8 @@ type AgreementPayload = {
   id: string;
   status: string;
   title: string;
+  updatedAt?: string;
+  counterpartySharedAt?: string | null;
   authorOrgId: string;
   counterpartyOrgId: string;
   payerOrgId: string;
@@ -104,6 +106,7 @@ export function B2bAgreementFormBuilder({
   initial,
   reselectPartyB = false,
   showStaffPreview = false,
+  counterpartyViewer = false,
 }: {
   agreementId?: string;
   authorOrgId: string;
@@ -113,6 +116,7 @@ export function B2bAgreementFormBuilder({
   initial?: AgreementPayload;
   reselectPartyB?: boolean;
   showStaffPreview?: boolean;
+  counterpartyViewer?: boolean;
 }) {
   const router = useRouter();
   const defaultSector =
@@ -179,8 +183,38 @@ export function B2bAgreementFormBuilder({
   const [counterpartyLacksOwner, setCounterpartyLacksOwner] = useState(false);
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
   const [previewNonce, setPreviewNonce] = useState(0);
+  const liveUpdatedAtRef = useRef<string | null>(
+    initial?.updatedAt ? new Date(initial.updatedAt).toISOString() : null,
+  );
+  const [partnerUpdatingBanner, setPartnerUpdatingBanner] = useState(false);
 
   const id = agreement?.id ?? agreementId;
+
+  useEffect(() => {
+    if (!counterpartyViewer || !id) return;
+    let cancelled = false;
+    const poll = async () => {
+      const res = await fetch(`/api/portal/b2b/agreements/${id}`);
+      if (!res.ok || cancelled) return;
+      const data = (await res.json()) as { agreement?: AgreementPayload & { updatedAt?: string } };
+      const row = data.agreement;
+      if (!row?.updatedAt) return;
+      const remote = new Date(row.updatedAt).toISOString();
+      if (liveUpdatedAtRef.current && remote !== liveUpdatedAtRef.current) {
+        setPartnerUpdatingBanner(true);
+        setAgreement((prev) => (prev ? { ...prev, ...row } : prev));
+        setPreviewNonce((n) => n + 1);
+        window.setTimeout(() => setPartnerUpdatingBanner(false), 8000);
+      }
+      liveUpdatedAtRef.current = remote;
+    };
+    void poll();
+    const t = window.setInterval(() => void poll(), 12_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(t);
+    };
+  }, [counterpartyViewer, id]);
 
   const wizardSnap = useMemo(
     () => ({
@@ -671,9 +705,30 @@ export function B2bAgreementFormBuilder({
   const effectiveMode = (agreement?.activationMode ?? activationMode ?? "CO_PRESENT_ATTEST") as B2bActivationMode;
   const useDefaultSignPath = effectiveMode === "CO_PRESENT_ATTEST" && status === "DRAFT";
   const hasDiscountLines = selected.some((l) => defaultLineType(l) === "discount");
-  const editable = status === "DRAFT" || status === "ACTIVE";
-  const contentEditable = status === "DRAFT" || (status === "ACTIVE" && activeAmendMode);
-  const partnerEditable = status === "DRAFT";
+  const editable = !counterpartyViewer && (status === "DRAFT" || status === "ACTIVE");
+  const contentEditable =
+    !counterpartyViewer && (status === "DRAFT" || (status === "ACTIVE" && activeAmendMode));
+  const partnerEditable = !counterpartyViewer && status === "DRAFT";
+  const counterpartyName =
+    agreement?.counterpartyOrg?.displayName ?? initial?.counterpartyOrg?.displayName ?? "la contrepartie";
+  const sharedAt = agreement?.counterpartySharedAt ?? initial?.counterpartySharedAt;
+
+  async function shareWithCounterparty() {
+    if (!id) return;
+    setBusy(true);
+    setMessage(null);
+    const res = await fetch(`/api/portal/b2b/agreements/${id}/share-with-counterparty`, { method: "POST" });
+    const data = (await res.json()) as { agreement?: AgreementPayload; error?: string };
+    setBusy(false);
+    if (!res.ok) {
+      setMessage(clientError(data.error));
+      return;
+    }
+    if (data.agreement) {
+      setAgreement((prev) => ({ ...(prev ?? {}), ...data.agreement } as AgreementPayload));
+    }
+    setMessage(facadePortalB2b.shareWithCounterpartyDone);
+  }
 
   const catalogManageHref = `/portal/tools/contracts/org/${encodeURIComponent(authorOrgId)}?tab=partenaires`;
 
@@ -707,7 +762,7 @@ export function B2bAgreementFormBuilder({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {agreement ? (
         <p className="text-xs uppercase tracking-wider text-[var(--scorp-gold)]">
           {STATUS_LABELS[status] ?? status}
@@ -715,12 +770,54 @@ export function B2bAgreementFormBuilder({
       ) : (
         <p className="text-sm text-[var(--scorp-muted)]">{facadePortalB2b.afterSaveHint}</p>
       )}
-      {nextStepMessage && agreement ? (
+      {nextStepMessage && agreement && !counterpartyViewer ? (
         <B2bNextStepBanner message={nextStepMessage} onAction={handleNextStepAction} />
+      ) : null}
+      {counterpartyViewer && partnerUpdatingBanner ? (
+        <p className="rounded border border-[var(--scorp-border)] bg-black/20 px-3 py-2 text-xs text-[var(--scorp-gold)]">
+          {facadePortalB2b.counterpartyLiveUpdateBanner}
+        </p>
       ) : null}
       {wizardNav}
 
-      {!agreement || status === "DRAFT" ? (
+      <button
+        type="button"
+        className="fixed bottom-20 right-4 z-40 min-h-[40px] rounded border border-[var(--scorp-gold)] bg-[color-mix(in_srgb,var(--portal-cyber-bg)_92%,transparent)] px-3 text-xs text-[var(--scorp-gold)] shadow-lg backdrop-blur-sm lg:hidden"
+        onClick={() => {
+          setActiveWizardStep("validate");
+          window.setTimeout(() => {
+            document.getElementById("b2b-validate")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }}
+      >
+        Voir l&apos;aperçu
+      </button>
+
+      {status === "DRAFT" && id && !counterpartyViewer && counterpartyId && counterpartyId !== authorOrgId ? (
+        <div className="portal-card space-y-2 p-4">
+          <p className="text-sm text-white">
+            {facadePortalB2b.shareWithCounterpartyButton} · {counterpartyName}
+          </p>
+          <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.shareWithCounterpartyLead}</p>
+          {sharedAt ? (
+            <p className="text-xs text-[var(--scorp-gold)]">
+              {facadePortalB2b.shareWithCounterpartyDone}{" "}
+              {new Date(sharedAt).toLocaleString("fr-FR")}
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="scorp-btn-primary text-sm"
+              disabled={busy}
+              onClick={() => void shareWithCounterparty()}
+            >
+              {facadePortalB2b.shareWithCounterpartyButton}
+            </button>
+          )}
+        </div>
+      ) : null}
+
+      {!counterpartyViewer && (!agreement || status === "DRAFT") ? (
         <div className="flex flex-wrap gap-2">
           {B2B_QUICK_START_PRESETS.map((p) => (
             <button
@@ -1204,6 +1301,7 @@ export function B2bAgreementFormBuilder({
           ) : null}
         </div>
 
+        {!counterpartyViewer ? (
         <details
           className="portal-card p-4"
           open={showAdvancedOptions}
@@ -1284,6 +1382,7 @@ export function B2bAgreementFormBuilder({
             ) : null}
           </div>
         </details>
+        ) : null}
 
         {agreement?.status === "PENDING_COUNTERPARTY" ? (
           <div className="portal-card border border-[var(--scorp-gold)]/30 p-4 text-sm text-[var(--scorp-text)]">

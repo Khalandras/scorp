@@ -176,7 +176,7 @@ export function MatterPenalMatrixPanel({
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          className="scorp-btn-secondary px-3 py-1.5 text-xs"
+          className="scorp-btn-secondary min-h-[38px] px-3 py-1.5 text-xs"
           disabled={busy}
           onClick={() => void importAnalysis()}
         >
@@ -184,24 +184,24 @@ export function MatterPenalMatrixPanel({
         </button>
         <button
           type="button"
-          className="scorp-btn-primary px-3 py-1.5 text-xs"
+          className="scorp-btn-primary min-h-[38px] px-3 py-1.5 text-xs"
           disabled={busy || charges.length === 0}
           onClick={() => void exportKit()}
         >
           Kit d&apos;audience JPEG
         </button>
-        <button type="button" className="scorp-btn-secondary px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportPlea()}>
+        <button type="button" className="scorp-btn-secondary min-h-[38px] px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportPlea()}>
           Offre de transaction JPEG
         </button>
-        <button type="button" className="scorp-btn-ghost px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportSummons()}>
+        <button type="button" className="scorp-btn-ghost min-h-[38px] px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportSummons()}>
           Sommation JPEG
         </button>
-        <button type="button" className="scorp-btn-ghost px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportEvidenceRoll()}>
+        <button type="button" className="scorp-btn-ghost min-h-[38px] px-3 py-1.5 text-xs" disabled={busy} onClick={() => void exportEvidenceRoll()}>
           Bordereau pièces
         </button>
         <button
           type="button"
-          className="scorp-btn-ghost px-3 py-1.5 text-xs"
+          className="scorp-btn-ghost min-h-[38px] px-3 py-1.5 text-xs"
           disabled={!lastDiscordMemo}
           onClick={() => void copyDiscordMemo()}
         >
@@ -209,7 +209,7 @@ export function MatterPenalMatrixPanel({
         </button>
         <Link
           href={`/portal/matters/${matterId}?tab=sentence`}
-          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white"
+          className="min-h-[38px] rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white"
           onClick={pushToCalculator}
         >
           Ouvrir le calculateur

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
-import { ContractsNewButton } from "@/components/portal/contracts/ContractsNewButton";
+import { OrgDocumentCreateChooser } from "@/components/portal/contracts/OrgDocumentCreateChooser";
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { OrgContractDossierWorkspace } from "@/components/portal/contracts/OrgContractDossierWorkspace";
 import { OrgIdentityPanel } from "@/components/portal/contracts/OrgIdentityPanel";
@@ -26,7 +26,7 @@ import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
 import { CrmActivityFeed } from "@/components/portal/crm/CrmActivityFeed";
 import { QuickInteractionBar } from "@/components/portal/crm/QuickInteractionBar";
 import { listCrmInteractionLogs } from "@/lib/portal/crm-interactions";
-import { scorpDb, SiteRole } from "@khalandras/db-scorp";
+import { CrmInteractionKind, scorpDb, SiteRole } from "@khalandras/db-scorp";
 
 export default async function OrgContractDossierPage({
   params,
@@ -94,6 +94,7 @@ export default async function OrgContractDossierPage({
         reference: true,
         authorOrgId: true,
         counterpartyOrgId: true,
+        counterpartySharedAt: true,
         updatedAt: true,
         authorOrg: { select: { displayName: true } },
         counterpartyOrg: { select: { displayName: true } },
@@ -126,25 +127,12 @@ export default async function OrgContractDossierPage({
 
   const actions = (
     <div className="flex flex-wrap items-center gap-2">
-      {canWriteContracts ? (
-        <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
-      ) : null}
-      {canGenerateMandats && canFinalizeContracts ? (
-        <Link
-          href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}&template=enterprise_mandate`}
-          className="scorp-btn-secondary text-xs"
-        >
-          + Mandat S·CORP
-        </Link>
-      ) : null}
-      {canFinalizeContracts ? (
-        <Link
-          href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(orgId)}`}
-          className="scorp-btn-secondary text-xs"
-        >
-          {facadePortalContracts.dossierInterOrgContract}
-        </Link>
-      ) : null}
+      <OrgDocumentCreateChooser
+        orgId={orgId}
+        canCdi={Boolean(canWriteContracts)}
+        canMandat={Boolean(canGenerateMandats && canFinalizeContracts)}
+        canB2b={Boolean(canFinalizeContracts)}
+      />
       {staff ? (
         <Link
           href={`/portal/matters/new?mode=standard&organizationId=${encodeURIComponent(orgId)}&title=${encodeURIComponent(`Affaire · ${org.displayName}`)}`}
@@ -157,7 +145,7 @@ export default async function OrgContractDossierPage({
   );
 
   const personnelPanel = (
-    <div className="portal-card p-6 space-y-3">
+    <div className="portal-card p-4 space-y-3">
       <h2 className="text-sm font-medium text-white">Contrats de travail</h2>
       {contracts.length === 0 ? (
         <p className="text-sm text-[var(--scorp-muted)]">Aucun CDI pour cette structure.</p>
@@ -179,7 +167,7 @@ export default async function OrgContractDossierPage({
   );
 
   const cabinetMandatesPanel = (
-    <div className="portal-card p-6 space-y-3">
+    <div className="portal-card p-4 space-y-3">
       <h2 className="text-sm font-medium text-white">Mandats cabinet</h2>
       {visibleEngagements.length === 0 ? (
         <p className="text-sm text-[var(--scorp-muted)]">Aucun mandat.</p>
@@ -211,17 +199,34 @@ export default async function OrgContractDossierPage({
     </div>
   );
 
+  const partnershipCrmLogs =
+    staff || membership
+      ? (
+          await listCrmInteractionLogs({ organizationId: orgId, take: 16 })
+        )
+          .filter(
+            (l) => l.kind === CrmInteractionKind.SYSTEM && l.summary.includes("/portal/conventions/"),
+          )
+          .slice(0, 8)
+          .map((l) => ({
+            id: l.id,
+            summary: l.summary,
+            createdAt: l.createdAt.toISOString(),
+          }))
+      : [];
+
   const partenairesPanel = (
     <OrgB2bPartnersPanel
       orgId={orgId}
       orgDisplayName={org.displayName}
       agreements={b2bAgreements}
       approvedOfferingCount={approvedOfferingCount}
+      partnershipActivityLogs={partnershipCrmLogs}
     />
   );
 
   const affairesPanel = (
-    <div className="portal-card p-6 space-y-3">
+    <div className="portal-card p-4 space-y-3">
       <h2 className="text-sm font-medium text-white">Affaires au nom de la structure</h2>
       {matters.length === 0 ? (
         <p className="text-sm text-[var(--scorp-muted)]">Aucune affaire ouverte.</p>
@@ -244,7 +249,7 @@ export default async function OrgContractDossierPage({
   const echangesPanel = (
     <div className="space-y-4">
       {staff ? (
-        <div className="portal-card p-6">
+        <div className="portal-card p-4">
           <h2 className="text-sm font-medium text-white">Chronologie CRM</h2>
           <div className="mt-3">
             <CrmActivityFeed logs={crmLogRows} />
@@ -262,7 +267,7 @@ export default async function OrgContractDossierPage({
 
   const identityPanel = (
     <div className="space-y-4">
-      <div className="portal-card p-6">
+      <div className="portal-card p-4">
         <OrgIdentityPanel
           org={org}
           user={user}

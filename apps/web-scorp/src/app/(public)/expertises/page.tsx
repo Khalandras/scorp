@@ -39,7 +39,7 @@ const details = [
 
 export default function ExpertisesPage() {
   return (
-    <div className="pb-16">
+    <div className="pb-7 md:pb-8">
       <PublicPageHeader
         kicker="Expertises"
         title="Nos pôles d'intervention"
@@ -61,7 +61,7 @@ export default function ExpertisesPage() {
             </Link>
           ))}
         </nav>
-        <div className="scorp-section-cv space-y-8">
+        <div className="scorp-section-cv space-y-4">
           {details.map((d) => (
             <ScrollReveal key={d.id}>
               <VitrineSectionReveal>

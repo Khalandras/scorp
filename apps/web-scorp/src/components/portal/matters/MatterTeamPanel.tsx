@@ -19,7 +19,7 @@ type Props = {
 
 export function MatterTeamPanel({ matterId, assignments, staffOptions, canManage }: Props) {
   return (
-    <section className="scorp-card mt-8 p-6">
+    <section className="scorp-card mt-4 p-6">
       <h2 className="text-lg text-[var(--scorp-gold)]">Équipe</h2>
       <ul className="mt-4 space-y-2 text-sm">
         {assignments.map((a) => {

@@ -164,7 +164,7 @@ export default async function MatterDetailPage({
         }
         penal={
           staff ? (
-            <div className="space-y-6">
+            <div className="space-y-4">
               <MatterTimeSessionPanel matterId={matter.id} />
               <MatterParticipantsPanel matterId={matter.id} clientRecordId={matter.clientRecordId} />
               <MatterPenalMatrixPanel matterId={matter.id} legalCorpusKey={legalCorpusKey} />
@@ -176,7 +176,7 @@ export default async function MatterDetailPage({
         }
         overview={
           staff ? (
-            <div className="space-y-6">
+            <div className="space-y-4">
               <MatterTimeSessionPanel matterId={matter.id} />
               <MatterLedgerLinkSection
                 matterId={matter.id}
@@ -218,7 +218,7 @@ export default async function MatterDetailPage({
               ) : null}
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-4">
               <MatterPinsSection
                 matterId={matter.id}
                 pins={matter.pins}
@@ -271,7 +271,7 @@ export default async function MatterDetailPage({
         }
         sentence={
           staff ? (
-            <div className="space-y-6">
+            <div className="space-y-4">
               <MatterSentenceFormSection
                 matterId={matter.id}
                 corpusVersion={sentenceCorpusVersion}

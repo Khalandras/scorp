@@ -28,10 +28,10 @@ export default function MentionsPage() {
         hud
         breadcrumb="mentions"
       />
-      <div className="mx-auto mt-8 max-w-6xl px-4">
+      <div className="mx-auto mt-4 max-w-6xl px-4">
         <p className="scorp-hud-meta max-w-3xl">{facadeMentions.intro}</p>
       </div>
-      <div className="mx-auto mt-8 grid max-w-6xl gap-6 px-4 md:grid-cols-[12rem_1fr]">
+      <div className="mx-auto mt-4 grid max-w-6xl gap-6 px-4 md:grid-cols-[12rem_1fr]">
         <nav className="text-sm">
           <p className="text-xs font-medium uppercase tracking-wider text-[var(--scorp-gold)]">Sommaire</p>
           <ul className="mt-4 space-y-2 text-[var(--scorp-muted)]">
@@ -44,7 +44,7 @@ export default function MentionsPage() {
             ))}
           </ul>
         </nav>
-        <div className="space-y-10 border-t border-[var(--scorp-border)] pt-10 md:border-t-0 md:pt-0">
+        <div className="space-y-4 border-t border-[var(--scorp-border)] pt-5 md:border-t-0 md:pt-0">
           {facadeMentions.sections.map((s) => (
             <section key={s.id} id={s.id} className="scroll-mt-28">
               <div className="scorp-hud-title-wrap">

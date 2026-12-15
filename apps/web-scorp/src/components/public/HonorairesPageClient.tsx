@@ -47,21 +47,20 @@ export function HonorairesPageClient() {
         breadcrumb="honoraires"
       />
 
-      <div className="mx-auto mt-8 max-w-6xl px-4">
+      <div className="mx-auto mt-4 max-w-6xl px-4">
         <VitrineProfileFilter
           value={profile}
           onChange={(v) => setProfile(v as HonorairesPageProfile)}
           options={HONORAIRES_PAGE_PROFILES}
         />
         <ScrollReveal>
-          <MotionFormula />
+          <HonorairesFormulaBanner />
         </ScrollReveal>
-        <div className="mt-6">
-          <HonorairesSimulator
-            pageProfile={profile}
-            onPageProfileChange={(v) => setProfile(v as HonorairesPageProfile)}
-          />
-        </div>
+        {profile !== "commis" ? (
+          <div className="mt-6">
+            <HonorairesSimulator profile={profile} />
+          </div>
+        ) : null}
       </div>
 
       {honorairesSectionVisible("A", profile) ? (
@@ -73,7 +72,7 @@ export function HonorairesPageClient() {
         hud
         className="pt-4"
       >
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {honorairesConseil.map((row) => (
             <li
               key={row.id}
@@ -96,7 +95,7 @@ export function HonorairesPageClient() {
           Une facture par semaine. Durée initiale {honorairesDureeInitialeSemaines} semaines, renouvelable
           par écrit.
         </p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {honorairesForfaitsParticulier.map((row) => (
             <li
               key={row.id}
@@ -120,7 +119,7 @@ export function HonorairesPageClient() {
           Conseil et accès au portail contrats en entrée de gamme. Accompagnement et partenariat pour
           représentation et montages sensibles.
         </p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {honorairesForfaitsEntreprise.map((row) => (
             <li
               key={row.id}
@@ -167,7 +166,7 @@ export function HonorairesPageClient() {
           </table>
         </div>
 
-        <aside className="scorp-marble-surface mt-8 border border-[var(--scorp-border)] p-5 md:p-6">
+        <aside className="scorp-marble-surface mt-4 border border-[var(--scorp-border)] p-5 md:p-6">
           <p className="text-xs font-medium uppercase tracking-wider text-[var(--scorp-muted)]">
             Barème indicatif · avocats commis d&apos;office
           </p>
@@ -255,7 +254,7 @@ export function HonorairesPageClient() {
             {d}
           </p>
         ))}
-        <Link href="/contact" className="scorp-btn-primary scorp-focus-ring mt-8 inline-flex">
+        <Link href="/contact" className="scorp-btn-primary scorp-focus-ring mt-4 inline-flex">
           Nous contacter
         </Link>
       </SectionShell>
@@ -264,47 +263,13 @@ export function HonorairesPageClient() {
   );
 }
 
-function MotionFormula() {
+function HonorairesFormulaBanner() {
   return (
-    <div className="scorp-marble-surface scorp-hud-panel flex flex-col items-center gap-4 border border-[var(--scorp-border)] px-6 py-8 text-center">
-      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
-        <FormulaBlock label="Forfait" sub="particulier ou entreprise" />
-        <span className="text-2xl text-[var(--scorp-gold)]" aria-hidden>
-          /
-        </span>
-        <FormulaBlock label="Semaine" sub="facturation récurrente" highlight />
-        <span className="text-2xl text-[var(--scorp-gold)]" aria-hidden>
-          +
-        </span>
-        <FormulaBlock label="Actes" sub="si hors forfait" />
-      </div>
-      <p className="max-w-xl text-xs text-[var(--scorp-muted)]">
-        Durée initiale {honorairesDureeInitialeSemaines} semaines. Comparution, plea et procès selon section
-        actes judiciaires.
-      </p>
-    </div>
-  );
-}
-
-function FormulaBlock({
-  label,
-  sub,
-  highlight = false,
-}: {
-  label: string;
-  sub: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`min-w-[7rem] rounded border px-4 py-3 ${
-        highlight
-          ? "border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)] bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)]"
-          : "border-[var(--scorp-border)]"
-      }`}
-    >
-      <p className="font-display text-lg text-white">{label}</p>
-      <p className="mt-1 text-xs text-[var(--scorp-muted)]">{sub}</p>
-    </div>
+    <p className="mt-6 text-center text-sm text-[var(--scorp-muted)]">
+      <span className="text-[var(--scorp-text)]">Forfait</span> particulier ou entreprise{" "}
+      <span className="text-[var(--scorp-gold)]">/</span> semaine{" "}
+      <span className="text-[var(--scorp-gold)]">+</span> actes judiciaires hors forfait. Période initiale
+      type {honorairesDureeInitialeSemaines} semaines, renouvelable par écrit.
+    </p>
   );
 }

@@ -59,7 +59,7 @@ export function MatterTimelineEditor({
   const visible = compact ? events.slice(-5) : events;
 
   return (
-    <section className="portal-card portal-card--holo p-6">
+    <section className="portal-card portal-card--holo p-4">
       <h2 className="text-lg text-[var(--scorp-gold)]">Fil d&apos;activité</h2>
       <p className="mt-1 text-xs text-[var(--scorp-muted)]">Chronologie du dossier. Corrigez une entrée si besoin.</p>
       <ul className="mt-4 space-y-3 text-sm text-[var(--scorp-muted)]">

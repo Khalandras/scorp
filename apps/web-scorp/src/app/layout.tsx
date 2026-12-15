@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: siteUrl,
     siteName: brand.legalName,
-    title: `${brand.shortName} · Sinclair Corporation`,
+    title: brand.shortName,
     description: brand.publicOgDescription,
   },
   twitter: {

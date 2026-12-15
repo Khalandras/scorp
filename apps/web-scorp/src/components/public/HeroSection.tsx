@@ -7,9 +7,9 @@ export function HeroSection() {
   return (
     <section
       id="scorp-hero"
-      className="scorp-hero-perspective scorp-scan-once-hero relative overflow-hidden border-b border-[var(--scorp-border)] scorp-rule-double py-8 md:py-10"
+      className="scorp-hero-perspective scorp-scan-once-hero relative overflow-hidden border-b border-[var(--scorp-border)] scorp-rule-double py-5 md:py-7"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl items-center gap-5 px-4 lg:grid-cols-2">
         <div>
           <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[var(--scorp-gold)]">
             <span className="h-px w-8 bg-[var(--scorp-gold)] opacity-50" />
@@ -19,9 +19,9 @@ export function HeroSection() {
             {facadeHero.name}
           </h1>
           <p className="mt-3 text-lg italic text-[var(--scorp-gold-dim)] md:text-xl">{facadeHero.subtitle}</p>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--scorp-muted)] md:text-lg">{facadeHero.lead}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--scorp-muted)] md:text-lg">{facadeHero.lead}</p>
           <p className="mt-4 text-sm italic text-[var(--scorp-muted)]">{facadeHero.subRosa}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/login" className="scorp-btn-primary">
               {facadeLabels.accessCta}
             </Link>
@@ -32,7 +32,7 @@ export function HeroSection() {
         </div>
         <HeroVisual />
       </div>
-      <HeroReadoutPanel className="scorp-hero-readout-dock mx-auto mt-8 max-w-[14rem] px-4 md:hidden" />
+      <HeroReadoutPanel className="scorp-hero-readout-dock mx-auto mt-4 max-w-[14rem] px-4 md:hidden" />
       <blockquote className="scorp-quote-stele scorp-quote-stele-readout mx-auto mt-6 max-w-6xl px-6 text-lg italic leading-relaxed text-[var(--scorp-muted)] md:px-4 md:pl-8 md:text-xl">
         « {facadeHero.quote} »
         <footer className="mt-4 font-sans text-sm not-italic text-[var(--scorp-gold)]">{facadeHero.quoteAuthor}</footer>

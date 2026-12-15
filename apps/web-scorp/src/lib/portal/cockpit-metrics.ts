@@ -1,3 +1,4 @@
+import { buildB2bCounterpartyAttentionWhere } from "@/lib/b2b/b2b-counterparty-attention";
 import { buildB2bAgreementListWhere } from "@/lib/b2b/b2b-agreement-list-where";
 import { orgIdsWithB2bPortalAccess } from "@/lib/b2b/b2b-membership-org-ids";
 import { isContractsStaff } from "@/lib/contracts/access";
@@ -79,14 +80,7 @@ export async function loadPortalCockpitMetrics(
           },
         ],
       }
-    : {
-        AND: [
-          buildB2bAgreementListWhere(user, {
-            memberOrgIds: orgIdsWithB2bPortalAccess(orgContext),
-          }),
-          { status: InterOrgAgreementStatus.PENDING_COUNTERPARTY },
-        ],
-      };
+    : await buildB2bCounterpartyAttentionWhere(user);
 
   const claimsReviewer = canReviewAccountClaimsAsCabinet(user);
   const manageableOrgs = patronManageableOrgIds(orgContext);

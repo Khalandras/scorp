@@ -8,6 +8,7 @@ import { ScorpHeaderAccount } from "@/components/public/ScorpHeaderAccount";
 import { PortalHudBar } from "@/components/portal/PortalHudBar";
 import { PortalNavMetricsProvider } from "@/components/portal/PortalNavMetricsProvider";
 import { PortalShellChrome } from "@/components/portal/PortalShellChrome";
+import { PortalTabletAssistProvider } from "@/components/portal/PortalTabletAssistProvider";
 import { brand } from "@/content/brand";
 import type { CommandPaletteTool, PortalNavItem } from "@/lib/portal-nav";
 
@@ -39,7 +40,8 @@ export function PortalShellClient({
   const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   return (
-    <div className="portal-shell portal-shell--cyber flex min-h-screen flex-col">
+    <PortalTabletAssistProvider>
+    <div className="portal-shell portal-shell--cyber flex min-h-dvh flex-col">
       <header className="portal-chrome-scanlines relative border-b border-[var(--portal-border)] scorp-header-gold-bar">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/portal" className="font-display text-lg text-[var(--scorp-text)]">
@@ -83,5 +85,6 @@ export function PortalShellClient({
         </PortalNavMetricsProvider>
       </main>
     </div>
+    </PortalTabletAssistProvider>
   );
 }

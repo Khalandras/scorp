@@ -76,7 +76,7 @@ export function PublicHeaderChrome({ account }: { account: ScorpHeaderAccountPro
         <Link href="/" className="scorp-focus-ring transition-opacity duration-200 hover:opacity-90">
           <ScorpLogo variant="header" animate={false} />
         </Link>
-        <nav className="hidden items-center gap-8 text-sm text-[var(--scorp-muted)] md:flex">
+        <nav className="hidden items-center gap-4 text-sm text-[var(--scorp-muted)] lg:flex">
           {nav.map((l) => (
             <PublicNavLink key={l.href} href={l.href} label={l.label} />
           ))}

@@ -37,7 +37,7 @@ export function PortalAccountSecurityPanel({
   const [msg, setMsg] = useState<string | null>(null);
 
   return (
-    <section className="portal-card space-y-6 p-6">
+    <section className="portal-card space-y-4 p-4">
       <h2 className="font-display text-xl text-white">{facadeAccount.securityTitle}</h2>
 
       {loginUsername ? (

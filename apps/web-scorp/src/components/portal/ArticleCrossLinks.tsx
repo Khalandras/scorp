@@ -27,7 +27,7 @@ export async function ArticleBodyWithCrossLinks({
   const parts = body.split(LEGAL_REF_SPLIT);
 
   return (
-    <article className="prose prose-invert mt-8 max-w-none whitespace-pre-wrap text-sm leading-relaxed text-[var(--scorp-muted)]">
+    <article className="prose prose-invert mt-4 max-w-none whitespace-pre-wrap text-sm leading-relaxed text-[var(--scorp-muted)]">
       {parts.map((part, i) => {
         const ref = parseLegalReference(part);
         if (ref) {

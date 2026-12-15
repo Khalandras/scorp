@@ -37,7 +37,7 @@ export default async function ContractsAllCdiPage() {
       <div className="mt-4">
         <ContractsRegenAllDeliverables />
       </div>
-      <ul className="portal-card portal-card--holo mt-8 divide-y divide-[var(--portal-border)]">
+      <ul className="portal-card portal-card--holo mt-4 divide-y divide-[var(--portal-border)]">
         {contracts.length === 0 && (
           <li className="p-6 text-sm text-[var(--scorp-muted)]">Aucun contrat pour le moment.</li>
         )}

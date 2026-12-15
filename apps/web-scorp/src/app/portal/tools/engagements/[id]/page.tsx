@@ -1,4 +1,5 @@
 import { EngagementFormBuilder } from "@/components/portal/engagements/EngagementFormBuilder";
+import { EngagementMandateWizardShell } from "@/components/portal/engagements/EngagementMandateWizardShell";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { catalogForApi, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
 import { canDeleteEngagement, canEditEngagement } from "@/lib/engagements/engagement-access";
@@ -92,8 +93,14 @@ export default async function EngagementEditorPage({ params }: { params: Promise
       </Link>
       <SignatureFontFaces />
       <div className="mt-4">
-        <EngagementFormBuilder
-          engagementId={row.id}
+        {row.templateId === "enterprise_mandate" ? (
+          <EngagementMandateWizardShell
+            organizationId={row.organizationId}
+            engagementId={row.id}
+            status={row.status}
+          >
+            <EngagementFormBuilder
+              engagementId={row.id}
           templateId={row.templateId}
           initialStatus={row.status}
           initialHostedPublicUrl={hostedAssetId ? publicHostedEngagementJpegUrl(hostedAssetId) : null}
@@ -125,7 +132,44 @@ export default async function EngagementEditorPage({ params }: { params: Promise
           deleteRedirectHref={
             dossierMandatsHref ?? "/portal/tools/contracts?tab=unassigned"
           }
-        />
+            />
+          </EngagementMandateWizardShell>
+        ) : (
+          <EngagementFormBuilder
+            engagementId={row.id}
+            templateId={row.templateId}
+            initialStatus={row.status}
+            initialHostedPublicUrl={hostedAssetId ? publicHostedEngagementJpegUrl(hostedAssetId) : null}
+            initialSharePageUrl={
+              row.status === ClientEngagementStatus.FINAL ? publicEngagementSharePageUrl(row.id) : null
+            }
+            initialPrinterUrl={hostedAssetId ? publicHostedEngagementJpegUrl(hostedAssetId) : null}
+            initialPublicMandatJpegUrl={
+              row.status === ClientEngagementStatus.FINAL ? publicEngagementMandatJpegUrl(row.id) : null
+            }
+            initialUpdatedAt={row.updatedAt.toISOString()}
+            initialMatterId={row.matterId}
+            initialMatterLabel={
+              row.matter ? `${row.matter.number} · ${row.matter.title}` : null
+            }
+            initialParams={paramsResolved}
+            signatureFonts={signatureFonts}
+            cabinetOfficialSignature={cabinetOfficialSignature}
+            catalogPacks={catalog.packs}
+            templateMeta={template}
+            fieldDefs={catalog.fieldDefs}
+            moduleKeys={template.moduleKeys}
+            moduleDefs={catalog.moduleDefs}
+            organization={row.organization}
+            isOrphan={!row.organizationId}
+            showStaffOrgLink={showStaffOrgLink}
+            canDelete={canDelete}
+            deleteConfirmLabel={row.title}
+            deleteRedirectHref={
+              dossierMandatsHref ?? "/portal/tools/contracts?tab=unassigned"
+            }
+          />
+        )}
       </div>
     </PortalPageFrame>
   );

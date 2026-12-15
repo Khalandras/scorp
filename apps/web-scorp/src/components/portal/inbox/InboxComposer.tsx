@@ -28,7 +28,7 @@ export function InboxComposer(props: {
   }
 
   return (
-    <div className="portal-card space-y-3 p-6">
+    <div className="portal-card space-y-3 p-4">
       {props.canManage ? (
         <label className="block text-xs text-[var(--scorp-muted)]">
           Insérer un courrier type…

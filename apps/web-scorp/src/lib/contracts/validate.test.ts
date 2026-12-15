@@ -5,7 +5,7 @@ import type { ContractPayload } from "@/lib/contracts/types";
 
 const base: ContractPayload = {
   employer: {
-    legalName: "Sinclair Corporation",
+    legalName: "S·CORP.",
     tradeName: "S·CORP.",
     addressBlock: "Los Santos",
     representativeName: "Maître Z. Sinclair",

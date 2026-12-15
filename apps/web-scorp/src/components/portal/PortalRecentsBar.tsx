@@ -17,10 +17,15 @@ export function PortalRecentsBar() {
   if (items.length === 0) return null;
 
   return (
-    <div className="flex min-w-0 items-center gap-2 overflow-x-auto text-[10px] text-[var(--scorp-muted)]">
+    <div className="flex min-w-0 snap-x snap-mandatory items-center gap-2 overflow-x-auto text-[10px] text-[var(--scorp-muted)] no-scrollbar">
       <span className="shrink-0 uppercase tracking-wider">Récents</span>
       {items.map((r) => (
-        <PortalTransitionLink key={r.href} href={r.href} className="shrink-0 hover:text-[var(--scorp-gold)]">
+        <PortalTransitionLink
+          key={r.href}
+          href={r.href}
+          className="max-w-[8rem] shrink-0 snap-start truncate hover:text-[var(--scorp-gold)]"
+          title={r.label}
+        >
           {r.label}
         </PortalTransitionLink>
       ))}

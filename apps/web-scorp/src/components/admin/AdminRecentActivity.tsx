@@ -10,7 +10,7 @@ export type AdminRecentActivityRow = {
 
 export function AdminRecentActivity({ logs }: { logs: AdminRecentActivityRow[] }) {
   return (
-    <section className="portal-card portal-card--holo mt-8 p-6">
+    <section className="portal-card portal-card--holo mt-4 p-4">
       <h2 className="font-display text-lg text-white">Activité récente</h2>
       <ul className="mt-4 space-y-3 text-sm">
         {logs.map((log) => {

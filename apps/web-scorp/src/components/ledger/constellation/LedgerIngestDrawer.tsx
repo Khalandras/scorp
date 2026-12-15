@@ -149,12 +149,27 @@ export function LedgerIngestDrawer({
   const entityById = (id: string) => entities.find((e) => e.localId === id);
 
   return (
-    <aside className="ledger-constellation-drawer-overlay ledger-constellation-drawer flex w-full max-w-[24rem] flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_92%,black)] shadow-2xl backdrop-blur-md">
+    <div
+      className="ledger-constellation-drawer-overlay ledger-constellation-drawer--sheet"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+    <aside
+      className="ledger-constellation-drawer flex h-full w-full max-w-[24rem] flex-col border-l border-[var(--ledger-border)] bg-[color-mix(in_srgb,var(--ledger-surface)_92%,black)] shadow-2xl backdrop-blur-md lg:h-full lg:max-h-none"
+      onClick={(e) => e.stopPropagation()}
+    >
       <div className="flex items-center justify-between border-b border-[var(--ledger-border)] px-4 py-3">
         <p className="font-portal-mono text-xs uppercase tracking-wider text-[var(--ledger-accent)]">
           Nouvelle entrée
         </p>
-        <button type="button" className="ledger-btn px-2 text-lg leading-none" onClick={onClose} aria-label="Fermer">
+        <button
+          type="button"
+          className="ledger-btn min-h-[40px] min-w-[40px] px-2 text-lg leading-none"
+          onClick={onClose}
+          aria-label="Fermer"
+        >
           ×
         </button>
       </div>
@@ -332,7 +347,7 @@ export function LedgerIngestDrawer({
             <p>Création sans langage naturel :</p>
             <button
               type="button"
-              className="ledger-btn w-full text-left"
+              className="ledger-btn min-h-[40px] w-full text-left"
               onClick={() => {
                 onClose();
                 onManualNode();
@@ -342,7 +357,7 @@ export function LedgerIngestDrawer({
             </button>
             <button
               type="button"
-              className="ledger-btn w-full text-left"
+              className="ledger-btn min-h-[40px] w-full text-left"
               onClick={() => {
                 onClose();
                 onManualLink();
@@ -352,7 +367,7 @@ export function LedgerIngestDrawer({
             </button>
             <button
               type="button"
-              className="ledger-btn w-full text-left"
+              className="ledger-btn min-h-[40px] w-full text-left"
               onClick={() => {
                 onClose();
                 onManualSighting();
@@ -369,7 +384,7 @@ export function LedgerIngestDrawer({
           <button
             type="button"
             disabled={busy || (clauses.length === 0 && links.length === 0)}
-            className="ledger-btn w-full border border-[var(--ledger-accent)]/50 bg-[color-mix(in_srgb,var(--ledger-accent)_18%,transparent)] py-2 text-xs font-medium text-[var(--ledger-accent)]"
+            className="ledger-btn min-h-[44px] w-full border border-[var(--ledger-accent)]/50 bg-[color-mix(in_srgb,var(--ledger-accent)_18%,transparent)] py-2 text-xs font-medium text-[var(--ledger-accent)]"
             onClick={() => void inject()}
           >
             Injecter dans le Cortex
@@ -377,6 +392,7 @@ export function LedgerIngestDrawer({
         </div>
       ) : null}
     </aside>
+    </div>
   );
 }
 

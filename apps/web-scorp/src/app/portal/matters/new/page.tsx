@@ -49,7 +49,7 @@ export default async function NewMatterPage({
           Ouverture = prise d&apos;appel : date de l&apos;intervention, personne assistée, avocat. Une
           première présence est créée pour le bordereau ; le détail du dossier se complète ensuite.
         </p>
-        <form action={createMatterCommisOffice} className="portal-card mt-6 space-y-4 p-6">
+        <form action={createMatterCommisOffice} className="portal-card mt-6 space-y-4 p-4">
           <label className="block text-sm">
             <span className="text-xs text-[var(--scorp-muted)]">Date et heure de l&apos;appel</span>
             <input
@@ -104,7 +104,7 @@ export default async function NewMatterPage({
 
   return (
     <PortalPageFrame title="Nouveau dossier" kicker="Ouverture">
-      <form action={createMatterWithClient} className="portal-card mt-6 space-y-4 p-6">
+      <form action={createMatterWithClient} className="portal-card mt-6 space-y-4 p-4">
         {presetClientRecordId ? (
           <>
             <input type="hidden" name="clientRecordId" value={presetClientRecordId} />

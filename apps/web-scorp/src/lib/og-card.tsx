@@ -140,7 +140,7 @@ export async function renderScorpOgCard() {
                 margin: 0,
               }}
             >
-              Sinclair Corporation
+              {brand.legalName}
             </p>
           </div>
           <p

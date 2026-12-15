@@ -477,29 +477,29 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             </>
           ) : null}
           <div className="pointer-events-auto absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1 rounded-full border border-[var(--ledger-border)] bg-black/45 px-2 py-1 text-[10px] backdrop-blur-md">
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1.2)}>
+            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1.2)}>
               +
             </button>
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1 / 1.2)}>
+            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1 / 1.2)}>
               −
             </button>
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => graphRef.current?.zoomToFit()}>
+            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomToFit()}>
               Recentrer
             </button>
             <button
               type="button"
-              className="ledger-btn px-2 py-0.5"
+              className="ledger-btn min-h-[36px] px-2 py-0.5"
               onClick={() => setImpactSimulationNodeId(inspectNode?.id ?? null)}
             >
               Impact
             </button>
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("all")}>
+            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("all")}>
               Tout
             </button>
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("7d")}>
+            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("7d")}>
               7j
             </button>
-            <button type="button" className="ledger-btn px-2 py-0.5" onClick={() => setSince("24h")}>
+            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("24h")}>
               24h
             </button>
           </div>

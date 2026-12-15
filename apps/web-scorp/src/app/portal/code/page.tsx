@@ -178,7 +178,7 @@ export default async function CodeLibraryPage({
           {page > 1 ? ` · page ${page}` : ""}
         </p>
 
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 space-y-4">
           {[...grouped.entries()].map(([wk, chapters]) => (
             <div key={wk}>
               {scopeAll ? (
@@ -220,7 +220,7 @@ export default async function CodeLibraryPage({
         ) : null}
 
         {(page > 1 || hasMore) && (
-          <nav className="mt-10 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
+          <nav className="mt-4 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
             {page > 1 ? (
               <Link href={paginationHref(page - 1)} className="scorp-link">
                 Page précédente
@@ -291,7 +291,7 @@ export default async function CodeLibraryPage({
           return (
             <div key={a.id}>
               {showWork ? (
-                <h2 className="font-display mb-3 mt-10 text-xl text-white first:mt-0">{workLabel(a.workKey)}</h2>
+                <h2 className="font-display mb-3 mt-4 text-xl text-white first:mt-0">{workLabel(a.workKey)}</h2>
               ) : null}
               {showChapter ? (
                 <h3 className="font-display mb-3 mt-6 text-lg text-[var(--scorp-gold)]">{a.chapterPath}</h3>
@@ -314,7 +314,7 @@ export default async function CodeLibraryPage({
       ) : null}
 
       {pageCount > 1 ? (
-        <nav className="mt-10 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
+        <nav className="mt-4 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
           {page > 1 ? (
             <Link href={paginationHref(page - 1)} className="scorp-link">
               Page précédente

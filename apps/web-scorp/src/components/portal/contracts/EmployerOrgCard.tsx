@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
-import { ContractsNewButton } from "@/components/portal/contracts/ContractsNewButton";
+import { OrgDocumentCreateChooser } from "@/components/portal/contracts/OrgDocumentCreateChooser";
 
 function initialsFromName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -69,8 +69,6 @@ export function EmployerOrgCard({
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
   const dossierHref = `/portal/tools/contracts/org/${encodeURIComponent(id)}`;
-  const mandatHref = `/portal/tools/engagements?orgId=${encodeURIComponent(id)}&template=enterprise_mandate`;
-
   return (
     <article className="portal-card portal-card--holo group relative flex h-full flex-col gap-2 p-4 transition-colors hover:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]">
       <PortalTransitionLink
@@ -147,19 +145,13 @@ export function EmployerOrgCard({
         </div>
       </div>
       <div className="pointer-events-auto relative z-[2] mt-auto flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-        <ContractsNewButton organizationId={id} label="+ CDI" compact />
-        {canGenerateMandats ? (
-          <Link href={mandatHref} className={footerActionClass} onClick={(e) => e.stopPropagation()}>
-            + Mandat S·CORP
-          </Link>
-        ) : null}
-        <Link
-          href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(id)}`}
-          className={footerActionClass}
-          onClick={(e) => e.stopPropagation()}
-        >
-          + Convention B2B
-        </Link>
+        <OrgDocumentCreateChooser
+          orgId={id}
+          canCdi={staff}
+          canMandat={Boolean(canGenerateMandats)}
+          canB2b
+          compact
+        />
         {onQuickPreview ? (
           <button
             type="button"

@@ -153,7 +153,7 @@ export default async function MattersPage({
       ) : null}
       <MattersToolbar user={user} params={params} sort={sort} />
       {matters.length === 0 ? (
-        <p className="mt-8 text-sm text-[var(--scorp-muted)]">
+        <p className="mt-4 text-sm text-[var(--scorp-muted)]">
           {staff ? "Aucun dossier pour ces critères." : "Aucun dossier ne vous est associé."}
         </p>
       ) : (

@@ -287,7 +287,7 @@ export function SentenceCalculatorWorkspace({
   };
 
   return (
-    <div className={embedded ? "space-y-6" : "lg:grid lg:grid-cols-[1fr_minmax(280px,360px)] lg:gap-8"}>
+    <div className={embedded ? "space-y-4" : "lg:grid lg:grid-cols-[1fr_minmax(280px,360px)] lg:gap-4"}>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--scorp-muted)]">
           <span>Corpus {corpusVersion}</span>
@@ -320,7 +320,7 @@ export function SentenceCalculatorWorkspace({
         </div>
       </div>
 
-      <div className="mt-8 space-y-4 lg:mt-0">
+      <div className="mt-4 space-y-4 lg:mt-0">
         <SentenceScenarioBar
           scenarios={scenarios}
           focused={focusedScenario}

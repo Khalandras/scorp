@@ -21,6 +21,6 @@ export function buildEngagementTransmissionRecap(input: {
   } else if (input.sharePageUrl?.trim()) {
     lines.push(`Lien : ${input.sharePageUrl.trim()}`);
   }
-  lines.push("", "Sinclair Corporation · Cabinet juridique & stratégique");
+  lines.push("", `${brand.shortName} · Cabinet juridique & stratégique`);
   return lines.join("\n");
 }

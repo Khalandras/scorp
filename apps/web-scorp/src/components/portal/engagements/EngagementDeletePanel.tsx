@@ -35,7 +35,7 @@ export function EngagementDeletePanel({
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-4">
       <ConfirmDestructiveAction
         title="Supprimer cette convention"
         description="La convention et l'historique des révisions officielles seront effacés. Irréversible."

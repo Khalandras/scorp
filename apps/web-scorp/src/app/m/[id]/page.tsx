@@ -48,7 +48,7 @@ export default async function EngagementMandatSharePage({ params }: Props) {
 
       <p className="text-xs leading-relaxed text-neutral-500">
         Mandat transmis via l&apos;espace {brand.siteHost}.
-        Sinclair Corporation · Cabinet juridique &amp; stratégique.
+        {brand.shortName} · Cabinet juridique &amp; stratégique.
       </p>
     </main>
   );

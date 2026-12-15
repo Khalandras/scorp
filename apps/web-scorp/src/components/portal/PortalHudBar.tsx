@@ -51,14 +51,14 @@ export function PortalHudBar({
         <LedgerPortalHudGate enabled={ledgerHudGateEnabled} className="shrink-0">
           {clientFacingHud ? facadePortalNav.hudChannelClient : facadePortal.hudChannelLabel}
         </LedgerPortalHudGate>
-        <span className="shrink-0 text-[color-mix(in_srgb,var(--scorp-muted)_90%,transparent)]">
+        <span className="hidden shrink-0 text-[color-mix(in_srgb,var(--scorp-muted)_90%,transparent)] lg:inline">
           SECTEUR · OUTILS
         </span>
         {onOpenCommandPalette ? (
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="shrink-0 font-portal-mono text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+            className="shrink-0 font-portal-mono min-h-[34px] rounded px-2.5 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
           >
             Recherche · Ctrl+K
           </button>
@@ -71,7 +71,7 @@ export function PortalHudBar({
         <button
           type="button"
           onClick={() => setSignalsOpen(true)}
-          className="relative shrink-0 font-portal-mono text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+          className="relative shrink-0 font-portal-mono min-h-[34px] rounded px-2.5 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
           aria-label="Signaux"
         >
           Signal
@@ -82,7 +82,9 @@ export function PortalHudBar({
           ) : null}
         </button>
         {clock ? (
-          <span className="ml-auto shrink-0 tabular-nums text-[var(--portal-cyber-accent-dim)]">{clock}</span>
+          <span className="ml-auto hidden shrink-0 tabular-nums text-[var(--portal-cyber-accent-dim)] lg:inline">
+            {clock}
+          </span>
         ) : null}
         <SignalCenterDrawer
           open={signalsOpen}

@@ -73,7 +73,7 @@ export default async function CodeAskPage({
       />
 
       {query && bullets.length > 0 ? (
-        <section className="portal-card scorp-card-lift mt-8 p-6">
+        <section className="portal-card scorp-card-lift mt-4 p-4">
           <h2 className="font-display text-lg text-[var(--scorp-gold)]">Synthèse indicative</h2>
           <p className="mt-2 text-sm text-[var(--scorp-muted)]">D’après le corpus :</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--scorp-text)]">
@@ -85,15 +85,15 @@ export default async function CodeAskPage({
       ) : null}
 
       {query ? (
-        <section className="mt-10">
+        <section className="mt-4">
           <h2 className="font-display text-lg text-[var(--scorp-gold)]">{facadeCode.askSources}</h2>
           <AskSourceList hits={hits} terms={terms} askReturnQs={askReturnQs} corpusKey={corpusKey} />
         </section>
       ) : (
-        <p className="mt-8 text-sm text-[var(--scorp-muted)]">Saisissez une question ou un mot-clé.</p>
+        <p className="mt-4 text-sm text-[var(--scorp-muted)]">Saisissez une question ou un mot-clé.</p>
       )}
 
-      <p className="mt-8 text-xs text-[var(--scorp-muted)]">{facadeCode.askDisclaimer}</p>
+      <p className="mt-4 text-xs text-[var(--scorp-muted)]">{facadeCode.askDisclaimer}</p>
 
       <Link href={`/portal/code?${backParams.toString()}`} className="mt-6 inline-block text-sm scorp-link">
         {facadeCode.askBack}

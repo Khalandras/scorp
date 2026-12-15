@@ -82,7 +82,7 @@ export function EmployerOrgForm({
   }
 
   return (
-    <form onSubmit={submit} className="portal-card p-6 space-y-4 max-w-lg">
+    <form onSubmit={submit} className="portal-card space-y-4 p-4">
       {staff && (
         <>
           <p className="text-xs text-[var(--scorp-muted)]">
@@ -98,64 +98,66 @@ export function EmployerOrgForm({
           </label>
         </>
       )}
-      <label className="block text-xs text-[var(--scorp-muted)]">
-        Nom affiché (enseigne)
-        <input
-          required
-          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
-          value={form.displayName}
-          onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-        />
-      </label>
-      <label className="block text-xs text-[var(--scorp-muted)]">
-        Raison sociale
-        <input
-          required
-          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
-          value={form.legalName}
-          onChange={(e) => setForm({ ...form, legalName: e.target.value })}
-        />
-      </label>
-      <label className="block text-xs text-[var(--scorp-muted)]">
-        Adresse
-        <textarea
-          required
-          rows={2}
-          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
-          value={form.addressRp}
-          onChange={(e) => setForm({ ...form, addressRp: e.target.value })}
-        />
-      </label>
-      <label className="block text-xs text-[var(--scorp-muted)]">
-        Forme juridique
-        <select
-          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
-          value={form.legalForm}
-          onChange={(e) =>
-            setForm({ ...form, legalForm: e.target.value as (typeof LEGAL_FORMS)[number]["value"] })
-          }
-        >
-          {LEGAL_FORMS.map((f) => (
-            <option key={f.value} value={f.value}>
-              {f.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-xs text-[var(--scorp-muted)]">
-        Secteur barème (C.T.S.A.)
-        <select
-          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
-          value={form.defaultSectorId}
-          onChange={(e) => onSectorChange(e.target.value)}
-        >
-          {sectors.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.labelFr}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="grid gap-3 md:grid-cols-2">
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Nom affiché (enseigne)
+          <input
+            required
+            className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+            value={form.displayName}
+            onChange={(e) => setForm({ ...form, displayName: e.target.value })}
+          />
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Raison sociale
+          <input
+            required
+            className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+            value={form.legalName}
+            onChange={(e) => setForm({ ...form, legalName: e.target.value })}
+          />
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)] md:col-span-2">
+          Adresse
+          <textarea
+            required
+            rows={2}
+            className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+            value={form.addressRp}
+            onChange={(e) => setForm({ ...form, addressRp: e.target.value })}
+          />
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Forme juridique
+          <select
+            className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+            value={form.legalForm}
+            onChange={(e) =>
+              setForm({ ...form, legalForm: e.target.value as (typeof LEGAL_FORMS)[number]["value"] })
+            }
+          >
+            {LEGAL_FORMS.map((f) => (
+              <option key={f.value} value={f.value}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          Secteur barème (C.T.S.A.)
+          <select
+            className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+            value={form.defaultSectorId}
+            onChange={(e) => onSectorChange(e.target.value)}
+          >
+            {sectors.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.labelFr}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <label className="block text-xs text-[var(--scorp-muted)]">
         Politique de rémunération (défaut nouveaux contrats)
         <select

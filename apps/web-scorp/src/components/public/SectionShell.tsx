@@ -35,7 +35,7 @@ export function SectionShell({
   return (
     <section
       id={id}
-      className={`py-8 md:py-10 ${contentVisibility ? "scorp-section-cv" : ""} ${className}`}
+      className={`py-5 md:py-7 ${contentVisibility ? "scorp-section-cv" : ""} ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex gap-6">
@@ -65,7 +65,7 @@ export function SectionShell({
             ) : (
               <h2 className="font-display mt-3 text-[clamp(1.75rem,4vw,2.5rem)] font-medium text-white">{title}</h2>
             )}
-            <div className="mt-4 min-w-0 md:mt-6">{body}</div>
+            <div className="mt-3 min-w-0 md:mt-4">{body}</div>
           </div>
         </div>
       </div>

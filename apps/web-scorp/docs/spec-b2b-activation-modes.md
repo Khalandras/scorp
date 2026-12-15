@@ -22,6 +22,14 @@ Types dans `selectedOfferingsJson` : `money`, `in_kind_quota`, `discount`, `cust
 
 Post `ACTIVE`, `POST /api/portal/b2b/agreements/:id/regenerate-deliverables` génère les JPEG stockés sous `b2b/{id}/` (pages + empilé). Aperçu HTML via `/api/portal/b2b/agreements/:id/preview`, lecture publique `/b/{id}`. Pas de PDF pour ce flux.
 
+## Partage brouillon avec la contrepartie
+
+- Champs `counterpartySharedAt` / `counterpartySharedByUserId` sur `InterOrgAgreement`.
+- `POST /api/portal/b2b/agreements/:id/share-with-counterparty` : partie A uniquement, statut `DRAFT`.
+- La partie B ne peut pas lire le brouillon via API tant que `counterpartySharedAt` est null (leadership B).
+- L’envoi ASYNC (`send`) pose aussi `counterpartySharedAt` si absent.
+- Log CRM `SYSTEM` sur l’org B à chaque partage ; panneau « Propositions entrantes » sur le dossier structure.
+
 ## Self-service patron (2026)
 
 - Partie B : recherche registre (`scope=registry` sur suggest) ou création express `POST /api/portal/b2b/counterparty-orgs` sans rattacher le patron comme CEO de B.

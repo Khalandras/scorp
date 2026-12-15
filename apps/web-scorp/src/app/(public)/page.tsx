@@ -67,7 +67,7 @@ export default function HomePage() {
         hud
         scanOnEnter
         staggerIndex={3}
-        className="pb-16 xl:pb-12"
+        className="pb-7 md:pb-8"
       >
         <ContactStrip />
       </SectionShell>

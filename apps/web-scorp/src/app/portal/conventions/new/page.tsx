@@ -21,7 +21,7 @@ export default async function NewConventionPage({
   if (!orgCheck.ok) {
     return (
       <PortalPageFrame title={facadePortalB2b.newPageTitle} kicker={facadePortalB2b.listKicker}>
-        <div className="portal-card p-6 text-sm text-[var(--scorp-muted)]">
+        <div className="portal-card p-4 text-sm text-[var(--scorp-muted)]">
           <p>
             {orgCheck.code === "forbidden"
               ? facadePortalB2b.conventionsOwnerOnly
@@ -43,7 +43,7 @@ export default async function NewConventionPage({
     <PortalPageFrame title={facadePortalB2b.newPageTitle} kicker={facadePortalB2b.listKicker}>
       <B2bConventionIntroBanner authorOrgName={orgName} />
       {sectors.length === 0 ? (
-        <div className="portal-card border border-amber-900/40 bg-amber-950/20 p-6 text-sm text-amber-100/90">
+        <div className="portal-card border border-amber-900/40 bg-amber-950/20 p-4 text-sm text-amber-100/90">
           <p>Impossible de charger les secteurs d&apos;activité (grille indisponible).</p>
           <p className="mt-2 text-xs text-[var(--scorp-muted)]">
             Réessayez plus tard ou contactez le cabinet. Les conventions inter-structures nécessitent cette

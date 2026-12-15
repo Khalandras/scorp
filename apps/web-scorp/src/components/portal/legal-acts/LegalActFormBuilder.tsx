@@ -28,6 +28,10 @@ import {
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 import { normalizeLegalActPageUrl } from "@/lib/legal-acts/legal-act-page-url";
 import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
+import {
+  PortalSplitPreviewShell,
+  useSplitPreviewPane,
+} from "@/components/portal/PortalSplitPreviewTabs";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
   LegalActChronoEditor,
@@ -92,6 +96,7 @@ export function LegalActFormBuilder(props: Props) {
 
   const toast = useScorpToast();
   const router = useRouter();
+  const [splitPane, setSplitPane] = useSplitPreviewPane();
   const [title, setTitle] = useState(initialTitle);
   const [recipientLabel, setRecipientLabel] = useState(initialRecipient ?? "");
   const [matterId, setMatterId] = useState(initialMatterId ?? "");
@@ -338,7 +343,7 @@ export function LegalActFormBuilder(props: Props) {
   }
 
   const actionBar = (
-    <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-[var(--scorp-border)] bg-[var(--scorp-panel)]/95 px-4 py-3 backdrop-blur-sm">
+    <div className="portal-legal-act-sticky-actions sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-[var(--scorp-border)] bg-[var(--scorp-panel)]/95 px-4 py-3 backdrop-blur-sm">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
           {facadePortalLegalActs.saveDraft}
@@ -382,8 +387,13 @@ export function LegalActFormBuilder(props: Props) {
   const clientSigFont = cssFontFamily(String(params.clientSignatureFont ?? "Caveat"));
 
   return (
-    <div className="portal-card relative p-4 lg:grid lg:grid-cols-[1fr_460px] lg:gap-6 lg:items-start">
+    <div className="portal-card relative p-4">
       <PortalExportOverlay open={busy} label="Génération de l'acte" />
+      <PortalSplitPreviewShell
+        pane={splitPane}
+        onPaneChange={setSplitPane}
+        gridClassName="lg:grid lg:grid-cols-[1fr_460px] lg:gap-6 lg:items-start"
+        form={
       <div className="flex min-h-0 flex-col">
         <div className="space-y-4 pb-4">
         <div>
@@ -520,9 +530,13 @@ export function LegalActFormBuilder(props: Props) {
         </div>
         {actionBar}
       </div>
+        }
+        preview={
       <div className="sticky top-20 mt-6 h-auto overflow-visible rounded border border-[var(--scorp-border)] bg-[var(--scorp-panel)]/40 lg:mt-0">
         <LegalActPreviewPane html={previewHtml} jpegPages={jpegPages} />
       </div>
+        }
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { facadePortalB2b } from "@/content/facade";
+import { PortalDocumentWizardNav } from "@/components/portal/PortalDocumentWizardShell";
 import {
   WIZARD_STEP_ORDER,
   type WizardStepId,
@@ -28,48 +29,16 @@ export function B2bConventionWizardNav({
   onSelectStep,
   readOnly = false,
 }: Props) {
+  const steps = WIZARD_STEP_ORDER.map((id) => ({ id, label: stepLabels[id] }));
   return (
-    <ol className="flex flex-wrap gap-2 text-xs text-[var(--scorp-muted)]" aria-label="Étapes du contrat">
-      {WIZARD_STEP_ORDER.map((stepId, i) => {
-        const isActive = stepId === activeStep;
-        const isDone = completedSteps.has(stepId);
-        const locked = !canOpen(stepId);
-        const clickable = !readOnly && onSelectStep && !locked;
-
-        return (
-          <li key={stepId} className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={!clickable}
-              onClick={() => clickable && onSelectStep(stepId)}
-              className={`flex items-center gap-2 rounded border px-2 py-1 transition-colors ${
-                isActive
-                  ? "border-[var(--scorp-gold)] text-[var(--scorp-gold)]"
-                  : isDone
-                    ? "border-emerald-900/40 text-emerald-100"
-                    : locked
-                      ? "cursor-not-allowed border-[var(--scorp-border)] opacity-50"
-                      : "border-[var(--scorp-border)] hover:border-[var(--scorp-gold)]/40"
-              }`}
-              title={locked ? facadePortalB2b.wizardStepLocked : undefined}
-            >
-              <span
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] ${
-                  isActive ? "border-[var(--scorp-gold)]" : ""
-                }`}
-              >
-                {i + 1}
-              </span>
-              <span>{stepLabels[stepId]}</span>
-            </button>
-            {i < WIZARD_STEP_ORDER.length - 1 ? (
-              <span className="hidden text-[var(--scorp-border)] sm:inline" aria-hidden>
-                →
-              </span>
-            ) : null}
-          </li>
-        );
-      })}
-    </ol>
+    <PortalDocumentWizardNav
+      steps={steps}
+      activeStep={activeStep}
+      completedSteps={completedSteps}
+      canOpen={canOpen}
+      onSelectStep={onSelectStep}
+      readOnly={readOnly}
+      lockedTitle={facadePortalB2b.wizardStepLocked}
+    />
   );
 }

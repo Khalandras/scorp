@@ -46,7 +46,7 @@ export function ClientUserSuggestField({
           setSelectedId("");
         }}
         placeholder="Rechercher un compte portail…"
-        className="scorp-field w-full text-sm"
+        className="scorp-field min-h-[44px] w-full text-sm"
         autoComplete="off"
       />
       {items.length > 0 && !selectedId ? (
@@ -55,7 +55,7 @@ export function ClientUserSuggestField({
             <li key={u.id}>
               <button
                 type="button"
-                className="block w-full px-3 py-2 text-left hover:bg-white/5"
+                className="block min-h-[40px] w-full px-3 py-2 text-left hover:bg-white/5"
                 onClick={() => {
                   setSelectedId(u.id);
                   setQuery(u.displayName);

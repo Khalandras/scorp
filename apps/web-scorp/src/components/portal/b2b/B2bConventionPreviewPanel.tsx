@@ -1,5 +1,6 @@
 "use client";
 
+import { AutoHeightIframe } from "@/components/portal/AutoHeightIframe";
 import { useCallback, useEffect, useState } from "react";
 
 export function B2bConventionPreviewPanel({ agreementId }: { agreementId?: string | null }) {
@@ -49,10 +50,10 @@ export function B2bConventionPreviewPanel({ agreementId }: { agreementId?: strin
       {loading ? <p className="text-xs text-[var(--scorp-muted)]">Chargement…</p> : null}
       {error ? <p className="text-xs text-red-300/90">{error}</p> : null}
       {html ? (
-        <iframe
+        <AutoHeightIframe
           title="Aperçu convention"
           srcDoc={html}
-          className="min-h-[420px] w-full rounded border border-[var(--portal-border)] bg-white"
+          className="rounded border border-[var(--portal-border)] bg-white"
         />
       ) : null}
     </section>

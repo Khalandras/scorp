@@ -825,7 +825,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     graphData.nodes.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   }, [graphData.nodes, updateCentroid]);
 
-  const handlePointerMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = useCallback((e: { clientX: number; clientY: number; currentTarget: HTMLDivElement }) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -835,14 +835,18 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     };
   }, []);
 
+  const resetPointer = useCallback(() => {
+    pointerTargetRef.current = { x: 0, y: 0 };
+  }, []);
+
   return (
     <div
       ref={shellRef}
       className="ledger-constellation-canvas relative h-full min-h-0 w-full flex-1"
       onMouseMove={handlePointerMove}
-      onMouseLeave={() => {
-        pointerTargetRef.current = { x: 0, y: 0 };
-      }}
+      onMouseLeave={resetPointer}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
     >
       {hoverScreen && !reduced ? (
         <LedgerNodeHologram

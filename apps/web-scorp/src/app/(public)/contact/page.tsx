@@ -58,7 +58,7 @@ export default function ContactPage() {
           <div className="scorp-marble-surface p-5">
             <h2 className="font-display text-xl text-white">Correspondance confidentielle</h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--scorp-muted)]">{facadeContact.confidentialNote}</p>
-            <Link href="/login" className="scorp-btn-primary mt-8 inline-flex w-fit">
+            <Link href="/login" className="scorp-btn-primary mt-4 inline-flex w-fit">
               {facadeLabels.accessCta}
             </Link>
           </div>

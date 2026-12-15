@@ -243,6 +243,28 @@ export function LedgerCommandChrome({
           </span>
         </div>
 
+        <div className="hidden max-w-[14rem] shrink-0 items-center gap-0.5 overflow-x-auto rounded border border-[var(--ledger-border)] p-0.5 no-scrollbar snap-x snap-mandatory md:flex lg:hidden">
+          {(
+            [
+              ["constellation", "Constellation"],
+              ["clusters", "Grappe"],
+              ["impact", "Impact"],
+              ["intersection", "Intersection"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`ledger-btn shrink-0 snap-start px-2 py-0.5 text-[10px] ${
+                activeSeg === id ? "bg-[color-mix(in_srgb,var(--ledger-accent)_18%,transparent)] text-[var(--ledger-accent)]" : ""
+              }`}
+              onClick={() => onSegment(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div className="hidden items-center gap-0.5 rounded border border-[var(--ledger-border)] p-0.5 lg:flex">
           {(
             [

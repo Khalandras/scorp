@@ -134,7 +134,7 @@ export default async function LegalArticlePage({
         </ScrollReveal>
       </div>
 
-      <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[var(--portal-border)] pt-6 text-sm">
+      <nav className="mt-4 flex flex-wrap justify-between gap-4 border-t border-[var(--portal-border)] pt-6 text-sm">
         {prev ? (
           <Link href={buildArticleHref(prev.slug, navQs)} className="scorp-link">
             ← {prev.reference}

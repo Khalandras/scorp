@@ -116,7 +116,7 @@ export function LegalActsHubClient({
   const phases = Object.keys(templatesByPhase);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <WorkflowSections phaseLabels={phaseLabels} templatesByPhase={templatesByPhase} phases={phases} />
 
       <section className="portal-card space-y-4 p-4">

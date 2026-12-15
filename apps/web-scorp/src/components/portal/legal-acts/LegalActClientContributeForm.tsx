@@ -146,7 +146,7 @@ export function LegalActClientContributeForm({
   const clientSigFont = cssFontFamily(String(params.clientSignatureFont ?? "Caveat"));
 
   return (
-    <form onSubmit={submit} className="space-y-6 rounded border border-neutral-200 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="space-y-4 rounded border border-neutral-200 bg-white p-6 shadow-sm">
       <p className="text-sm text-neutral-600">{guidance}</p>
       <p className="text-xs text-neutral-500">
         Document confidentiel. Ne partagez pas ce lien. Les textes juridiques seront validés par votre avocat.

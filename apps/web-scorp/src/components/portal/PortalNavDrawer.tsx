@@ -59,7 +59,7 @@ export function PortalNavDrawer({ items }: { items: PortalNavItem[] }) {
             </div>
             <Link
               href="/"
-              className="scorp-focus-ring mt-8 inline-block text-sm text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+              className="scorp-focus-ring mt-4 inline-block text-sm text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
               onClick={() => setOpen(false)}
             >
               Retour vitrine

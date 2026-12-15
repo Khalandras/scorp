@@ -41,7 +41,7 @@ export function PortalFieldModeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+      className="min-h-[34px] shrink-0 rounded px-2.5 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
     >
       Mode {on ? "terrain" : "bureau"}
     </button>

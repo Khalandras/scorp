@@ -43,7 +43,7 @@ export default function DroitPublicPage() {
           Chercher
         </button>
       </form>
-      <ul className="mt-8 space-y-4 text-sm">
+      <ul className="mt-4 space-y-4 text-sm">
         {hits.map((h) => (
           <li key={h.slug + h.reference} className="border-b border-[var(--scorp-border)] pb-4">
             <p className="font-medium text-[var(--scorp-gold)]">

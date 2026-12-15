@@ -30,6 +30,7 @@ import { hashPortalInviteToken, newPortalInviteToken, portalInviteExpiry } from 
 import { validateOfferingsForSend } from "@/lib/b2b/b2b-send-offerings-validation";
 import { ensureScorpArbitrationArticle } from "@/lib/b2b/b2b-scorp-arbitration-clause";
 import { isContractsStaff } from "@/lib/contracts/access";
+import { logB2bCrmForAuthor, logB2bCrmForCounterparty } from "@/lib/b2b/b2b-crm-events";
 
 const orgSelect = {
   id: true,
@@ -343,6 +344,45 @@ export async function duplicateInterOrgAgreement(user: User, sourceId: string) {
   });
 }
 
+export async function shareDraftWithCounterparty(user: User, agreementId: string) {
+  const row = await scorpDb.interOrgAgreement.findUnique({ where: { id: agreementId } });
+  if (!row || row.status !== InterOrgAgreementStatus.DRAFT) throw new Error("invalid_status");
+  const author = await scorpDb.employerOrganization.findUnique({
+    where: { id: row.authorOrgId },
+    select: orgSelect,
+  });
+  if (!author) throw new Error("forbidden");
+  await assertAuthorCanEditB2b(user, author);
+  if (row.counterpartySharedAt) return row;
+
+  const updated = await scorpDb.interOrgAgreement.update({
+    where: { id: agreementId },
+    data: {
+      counterpartySharedAt: new Date(),
+      counterpartySharedByUserId: user.id,
+      updatedByUserId: user.id,
+    },
+  });
+  await logB2bCrmForCounterparty({
+    authorUserId: user.id,
+    counterpartyOrgId: updated.counterpartyOrgId,
+    authorOrgId: updated.authorOrgId,
+    agreementId: updated.id,
+    reference: updated.reference,
+    title: updated.title,
+    summaryVerb: "Proposition B2B partagée",
+  }).catch(() => undefined);
+  await logB2bCrmForAuthor({
+    authorUserId: user.id,
+    authorOrgId: updated.authorOrgId,
+    agreementId: updated.id,
+    reference: updated.reference,
+    title: updated.title,
+    summary: "Proposition partagée avec la contrepartie",
+  }).catch(() => undefined);
+  return updated;
+}
+
 export async function sendToCounterparty(user: User, agreementId: string) {
   const row = await scorpDb.interOrgAgreement.findUnique({ where: { id: agreementId } });
   if (!row || row.status !== InterOrgAgreementStatus.DRAFT) throw new Error("invalid_status");
@@ -363,14 +403,27 @@ export async function sendToCounterparty(user: User, agreementId: string) {
     throw new Error(legacy.error);
   }
 
-  return scorpDb.interOrgAgreement.update({
+  const now = new Date();
+  const updated = await scorpDb.interOrgAgreement.update({
     where: { id: agreementId },
     data: {
       status: InterOrgAgreementStatus.PENDING_COUNTERPARTY,
-      sentAt: new Date(),
+      sentAt: now,
+      counterpartySharedAt: row.counterpartySharedAt ?? now,
+      counterpartySharedByUserId: row.counterpartySharedByUserId ?? user.id,
       updatedByUserId: user.id,
     },
   });
+  await logB2bCrmForCounterparty({
+    authorUserId: user.id,
+    counterpartyOrgId: updated.counterpartyOrgId,
+    authorOrgId: updated.authorOrgId,
+    agreementId: updated.id,
+    reference: updated.reference,
+    title: updated.title,
+    summaryVerb: "Contrat B2B envoyé pour acceptation",
+  }).catch(() => undefined);
+  return updated;
 }
 
 export async function acceptByCounterparty(user: User, agreementId: string) {

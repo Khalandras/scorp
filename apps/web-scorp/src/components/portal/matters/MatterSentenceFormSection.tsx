@@ -11,7 +11,7 @@ export function MatterSentenceFormSection({
   legalCorpusKey: string;
 }) {
   return (
-    <section className="portal-card portal-card--holo p-6">
+    <section className="portal-card portal-card--holo p-4">
       <h2 className="text-lg text-[var(--scorp-gold)]">Simulation pénale</h2>
       <p className="mt-1 text-xs text-[var(--scorp-muted)]">
         {sentenceMatterKicker}

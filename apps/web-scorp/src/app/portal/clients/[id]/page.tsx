@@ -127,7 +127,10 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
           <CrmActivityFeed logs={crmLogRows} />
         </div>
       </div>
-      <form action={updateClientRecord.bind(null, id)} className="portal-card mt-4 space-y-3 p-4 text-sm">
+      <form
+        action={updateClientRecord.bind(null, id)}
+        className="portal-card mt-4 grid gap-3 p-4 text-sm md:grid-cols-2"
+      >
         <label className="block">
           <span className="text-xs text-[var(--scorp-muted)]">Nom affiché</span>
           <input name="displayName" defaultValue={record.displayName} className="mt-1 w-full" required />
@@ -137,25 +140,27 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
           <input name="phoneRp" defaultValue={record.phoneRp ?? ""} className="mt-1 w-full" />
         </label>
         {canViewAllMatters(user) ? (
-          <label className="block">
+          <label className="block md:col-span-2">
             <span className="text-xs text-[var(--scorp-muted)]">Notes cabinet</span>
-            <textarea name="notes" rows={4} defaultValue={record.notes ?? ""} className="mt-1 w-full" />
+            <textarea name="notes" rows={3} defaultValue={record.notes ?? ""} className="mt-1 w-full" />
           </label>
         ) : null}
         {canViewAllMatters(user) ? (
-          <label className="block">
+          <label className="block md:col-span-2">
             <span className="text-xs text-[var(--scorp-muted)]">Discord dossé (ID numérique, auto-accreditation)</span>
             <input
               name="portalDiscordId"
               defaultValue={record.portalDiscordId ?? ""}
-              className="mt-1 w-full font-mono text-xs"
+              className="mt-1 w-full font-mono text-xs md:max-w-md"
               placeholder="ex. 123456789012345678"
             />
           </label>
         ) : null}
-        <button type="submit" className="text-xs scorp-link">
-          Enregistrer la fiche
-        </button>
+        <div className="md:col-span-2">
+          <button type="submit" className="text-xs scorp-link">
+            Enregistrer la fiche
+          </button>
+        </div>
       </form>
 
       {canViewAllMatters(user) ? <PortalInviteStaffPanel kind="CLIENT_RECORD" clientRecordId={id} /> : null}
@@ -208,7 +213,7 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
         </Link>
       </div>
 
-      <section className="mt-8">
+      <section className="mt-4">
         <h2 className="text-lg text-[var(--scorp-gold)]">Structures employeur</h2>
         <p className="text-xs text-[var(--scorp-muted)] mt-1">
           Entreprises pour lesquelles le cabinet prépare des contrats de travail.
@@ -268,12 +273,12 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
         ))}
       </ul>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <VaultDrawer parentType="CLIENT_RECORD" parentId={id} />
         <RelationMapPanel clientRecordId={id} />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <InboxThreadPanel clientRecordId={record.id} title="Échanges liés au client" />
       </div>
 

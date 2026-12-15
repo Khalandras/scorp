@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import {
+  portalScrollTabLinkClassName,
+  portalScrollTabsNavClassName,
+  useScrollActiveTabIntoView,
+} from "@/lib/portal/use-scroll-active-tab";
 import { facadePortalNav } from "@/content/facade";
 
 export type OrgDossierTab = "identite" | "personnel" | "mandats" | "partenaires" | "affaires" | "echanges";
@@ -70,6 +75,9 @@ export function OrgContractDossierWorkspace({
     ? (resolvedRaw as OrgDossierTab)
     : "personnel";
 
+  const navRef = useRef<HTMLElement>(null);
+  useScrollActiveTabIntoView(navRef, tab);
+
   const panels: Record<OrgDossierTab, ReactNode> = {
     identite: identity,
     personnel,
@@ -94,18 +102,16 @@ export function OrgContractDossierWorkspace({
         </p>
       ) : null}
       <nav
-        className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"
+        ref={navRef}
+        className={portalScrollTabsNavClassName}
         aria-label="Sections du dossier structure"
       >
         {allowed.map((id) => (
           <Link
             key={id}
             href={tabHref(id, searchParams, orgId)}
-            className={
-              tab === id
-                ? "rounded border border-[var(--scorp-gold)] px-3 py-1 text-[var(--scorp-gold)]"
-                : "rounded border border-transparent px-3 py-1 text-[var(--scorp-muted)] hover:text-white"
-            }
+            data-tab-active={tab === id ? "true" : undefined}
+            className={portalScrollTabLinkClassName(tab === id)}
           >
             {TAB_LABELS[id]}
           </Link>

@@ -39,7 +39,7 @@ export default async function MatterBriefingPage({ params }: { params: Promise<{
       <Link href={`/portal/matters/${id}`} className="text-xs scorp-link">
         ← Retour au dossier
       </Link>
-      <div className="mt-6 max-w-3xl space-y-8">
+      <div className="mt-6 max-w-3xl space-y-4">
         <section>
           <h2 className="text-lg text-[var(--scorp-gold)]">Chefs retenus</h2>
           <ul className="mt-2 list-disc pl-5 text-sm text-[var(--scorp-text)]">

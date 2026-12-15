@@ -18,11 +18,14 @@ export function MattersKanban({
   staffMode: boolean;
 }) {
   return (
-    <div className="mt-6 grid gap-3 lg:grid-cols-3">
+    <div className="mt-6 flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar lg:grid lg:grid-cols-3 lg:overflow-visible lg:snap-none">
       {COLS.map((col) => {
         const items = matters.filter((m) => m.status === col.status);
         return (
-          <section key={col.status} className="portal-card portal-card--holo min-h-[12rem] p-3">
+          <section
+            key={col.status}
+            className="portal-card portal-card--holo min-h-[12rem] min-w-[260px] shrink-0 snap-start p-3 lg:min-w-0"
+          >
             <h3 className="text-xs uppercase tracking-wider text-[var(--scorp-muted)]">
               {col.label} · {items.length}
             </h3>

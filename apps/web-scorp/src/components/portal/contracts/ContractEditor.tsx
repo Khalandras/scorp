@@ -17,6 +17,10 @@ import { ContractEmployeeInvite } from "@/components/portal/contracts/ContractEm
 import { ContractDeletePanel } from "@/components/portal/contracts/ContractDeletePanel";
 import { PortalExportOverlay } from "@/components/motion/PortalExportOverlay";
 import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
+import {
+  PortalSplitPreviewShell,
+  useSplitPreviewPane,
+} from "@/components/portal/PortalSplitPreviewTabs";
 
 type GradeOption = {
   gradeId: string;
@@ -124,6 +128,7 @@ export function ContractEditor({
   employeeInviteSubmittedAt,
 }: Props) {
   const router = useRouter();
+  const [splitPane, setSplitPane] = useSplitPreviewPane();
   const [status, setStatus] = useState<"DRAFT" | "FINAL">(initialStatus);
   const [sheetUpdatedAt, setSheetUpdatedAt] = useState<string | null>(initialSheetUpdatedAt);
   const [pdfUpdatedAt, setPdfUpdatedAt] = useState<string | null>(initialPdfUpdatedAt);
@@ -429,7 +434,7 @@ export function ContractEditor({
 
   function documentPreviewPanel() {
     return (
-      <section className="portal-card space-y-3 p-6">
+      <section className="portal-card space-y-3 p-4">
         <h2 className="text-sm font-medium text-white">Aperçu document</h2>
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--portal-border)] pb-3">
           <span className="text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">Mode</span>
@@ -512,8 +517,13 @@ export function ContractEditor({
 
   if (status === "FINAL") {
     return (
-      <div className="space-y-6">
-        <div className="portal-card p-6 space-y-4">
+      <div className="space-y-4">
+        <PortalSplitPreviewShell
+          pane={splitPane}
+          onPaneChange={setSplitPane}
+          gridClassName="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-4 lg:items-start"
+          form={
+        <div className="portal-card p-4 space-y-4">
           {regenBusy && (
             <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
               Génération en cours… Ne fermez pas cette page.
@@ -614,19 +624,26 @@ export function ContractEditor({
             </button>
           </div>
         </div>
-        {documentPreviewPanel()}
+          }
+          preview={documentPreviewPanel()}
+        />
         <PortalExportOverlay open={regenBusy} label="Régénération des livrables" fullViewport />
       </div>
     );
   }
 
   return (
-    <div className="relative space-y-6">
+    <PortalSplitPreviewShell
+      pane={splitPane}
+      onPaneChange={setSplitPane}
+      gridClassName="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-4 lg:items-start"
+      form={
+    <div className="relative space-y-4">
       <p className="text-xs text-[var(--scorp-muted)]">
         Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
       </p>
 
-      <section className="portal-card p-6 space-y-4">
+      <section className="portal-card p-4 space-y-4">
         <h2 className="text-sm font-medium text-white">Salarié</h2>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Civilité
@@ -664,7 +681,7 @@ export function ContractEditor({
         />
       </section>
 
-      <section className="portal-card p-6 space-y-4">
+      <section className="portal-card p-4 space-y-4">
         <h2 className="text-sm font-medium text-white">Poste</h2>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Grade
@@ -687,7 +704,8 @@ export function ContractEditor({
         </p>
         <details className="text-xs text-[var(--scorp-muted)]">
           <summary className="cursor-pointer text-[var(--scorp-gold)]">Voir la grille de ce secteur</summary>
-          <table className="mt-2 w-full border-collapse">
+          <div className="mt-2 overflow-x-auto">
+          <table className="min-w-[280px] w-full border-collapse">
             <thead>
               <tr className="text-left text-[10px] uppercase tracking-wide">
                 <th className="py-1 pr-2">Grade</th>
@@ -703,6 +721,7 @@ export function ContractEditor({
               ))}
             </tbody>
           </table>
+          </div>
         </details>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Intitulé du poste
@@ -727,7 +746,7 @@ export function ContractEditor({
         </label>
       </section>
 
-      <section className="portal-card p-6 space-y-4">
+      <section className="portal-card p-4 space-y-4">
         <h2 className="text-sm font-medium text-white">Rémunération</h2>
         <p className="text-sm">
           Max barème : <strong>{weeklyMax.toLocaleString("fr-FR")} $</strong> / semaine
@@ -887,7 +906,7 @@ export function ContractEditor({
         setPayload={setPayload}
         readOnly={status !== "DRAFT"}
       />
-      <section className="portal-card p-6 space-y-3">
+      <section className="portal-card p-4 space-y-3">
         <label className="block text-xs text-[var(--scorp-muted)]">
           Avocat certificateur
           <input
@@ -918,8 +937,6 @@ export function ContractEditor({
         </ul>
       )}
       {message && <p className="text-sm text-[var(--scorp-muted)]">{message}</p>}
-
-      {documentPreviewPanel()}
 
       <p className="text-xs text-[var(--scorp-muted)]">
         Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
@@ -953,5 +970,8 @@ export function ContractEditor({
       </div>
       <PortalExportOverlay open={finalizeBusy} label="Finalisation du contrat" fullViewport />
     </div>
+      }
+      preview={documentPreviewPanel()}
+    />
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { AutoHeightIframe } from "@/components/portal/AutoHeightIframe";
 import { useEffect, useRef, useState } from "react";
 
 export function EngagementMandatPreviewFrame({ token }: { token: string }) {
@@ -46,9 +47,9 @@ export function EngagementMandatPreviewFrame({ token }: { token: string }) {
   }
 
   return (
-    <iframe
+    <AutoHeightIframe
       title="Aperçu mandat"
-      className="min-h-[280px] w-full rounded border border-neutral-200 bg-white"
+      className="rounded border border-neutral-200 bg-white"
       srcDoc={html}
       sandbox=""
     />

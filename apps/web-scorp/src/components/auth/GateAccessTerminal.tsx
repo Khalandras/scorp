@@ -8,6 +8,7 @@ import { signIn } from "next-auth/react";
 import { ScorpDiscordSignInButton } from "@/components/auth/ScorpDiscordSignInButton";
 import { AuthAccreditationSequence } from "@/components/auth/AuthAccreditationSequence";
 import { LoginSeal } from "@/components/public/LoginSeal";
+import { brand } from "@/content/brand";
 import { facadeGate } from "@/content/facade";
 import { suggestLoginUsernameFromCivilName } from "@/lib/portal/suggest-login-username";
 import { validatePasswordStrength } from "@/lib/portal/password";
@@ -265,7 +266,7 @@ function TriggerLeftColumn() {
       <div>
         <LoginSeal className="[&_svg]:h-20 [&_svg]:w-20" />
         <p className="font-display mt-6 text-3xl text-white">S· CORP.</p>
-        <p className="mt-2 text-sm text-[var(--scorp-muted)]">Sinclair Corporation · Los Santos</p>
+        <p className="mt-2 text-sm text-[var(--scorp-muted)]">{brand.shortName} · Los Santos</p>
         <p className="mt-4 inline-block rounded border border-[var(--scorp-border)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--scorp-gold)]">
           {facadeGate.internalBadge}
         </p>

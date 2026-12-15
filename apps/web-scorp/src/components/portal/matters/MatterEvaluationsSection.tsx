@@ -28,7 +28,7 @@ export function MatterEvaluationsSection({
       {visible.map((ev) => {
         const parsed = parseSentenceOutput(ev.output);
         return (
-          <section key={ev.id} className="portal-card portal-card--holo mt-6 p-6 text-sm">
+          <section key={ev.id} className="portal-card portal-card--holo mt-6 p-4 text-sm">
             <h3 className="text-[var(--scorp-gold)]">
               {parsed?.kind === "v3" || parsed?.kind === "v2global"
                 ? "Simulation"
