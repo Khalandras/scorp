@@ -99,9 +99,9 @@ export function formatB2bEnrichmentBlocks(input: {
     cabinetVisaRequired: cabinetVisaRequired ? "1" : "",
     cabinetVisaOptionalNote:
       input.cabinetVisaPolicy === "OPTIONAL_AFTER"
-        ? "Les parties peuvent demander un visa de cohérence au cabinet Scorpion après activation."
+        ? "Les parties peuvent demander un visa de cohérence au cabinet S·CORP. après activation."
         : input.cabinetVisaPolicy === "NONE"
-          ? "Exécution sur attestation des signataires, sans visa préalable du cabinet Scorpion."
+          ? "Exécution sur attestation des signataires, sans visa préalable du cabinet S·CORP."
           : "",
   };
 }

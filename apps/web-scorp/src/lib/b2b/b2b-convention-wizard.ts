@@ -1,14 +1,8 @@
 import { facadePortalB2b } from "@/content/facade";
 
-export type WizardStepId = "partner" | "content" | "signature" | "finalize" | "documents";
+export type WizardStepId = "partner" | "content" | "validate" | "documents";
 
-export const WIZARD_STEP_ORDER: WizardStepId[] = [
-  "partner",
-  "content",
-  "signature",
-  "finalize",
-  "documents",
-];
+export const WIZARD_STEP_ORDER: WizardStepId[] = ["partner", "content", "validate", "documents"];
 
 export const STATUS_LABELS: Record<string, string> = {
   DRAFT: "Brouillon",
@@ -24,7 +18,6 @@ export const STATUS_LABELS: Record<string, string> = {
 
 export type WizardFormSnapshot = {
   counterpartyId: string;
-  activationMode: string | null;
   agreementId?: string | null;
   status?: string;
 };
@@ -32,9 +25,9 @@ export type WizardFormSnapshot = {
 export function canOpenStep(step: WizardStepId, snap: WizardFormSnapshot): boolean {
   if (step === "partner") return true;
   if (!snap.counterpartyId) return false;
-  if (step === "content" || step === "signature") return true;
-  if (step === "finalize") return Boolean(snap.agreementId) || Boolean(snap.activationMode);
-  if (step === "documents") return Boolean(snap.agreementId);
+  if (step === "content") return true;
+  if (step === "validate") return Boolean(snap.agreementId);
+  if (step === "documents") return Boolean(snap.agreementId) && snap.status === "ACTIVE";
   return false;
 }
 
@@ -42,23 +35,19 @@ export function completedSteps(snap: WizardFormSnapshot): Set<WizardStepId> {
   const done = new Set<WizardStepId>();
   if (snap.counterpartyId) done.add("partner");
   if (snap.counterpartyId) done.add("content");
-  if (snap.activationMode) done.add("signature");
-  if (snap.agreementId) {
-    done.add("finalize");
-    if (snap.status === "ACTIVE") done.add("documents");
-  }
+  if (snap.agreementId) done.add("validate");
+  if (snap.status === "ACTIVE") done.add("documents");
   return done;
 }
 
 export function deriveWizardStep(snap: WizardFormSnapshot): WizardStepId {
   if (!snap.counterpartyId) return "partner";
-  if (!snap.activationMode && !snap.agreementId) return "signature";
-  if (!snap.agreementId) return "finalize";
+  if (!snap.agreementId) return "content";
   if (snap.status === "ACTIVE") return "documents";
-  return "finalize";
+  return "validate";
 }
 
-export type NextStepAction = "scroll_finalize" | "scroll_invite" | "scroll_documents" | "open_signature";
+export type NextStepAction = "scroll_validate" | "scroll_invite" | "scroll_documents";
 
 export type NextStepMessage = {
   title: string;
@@ -80,16 +69,16 @@ export function getNextStepMessage(input: {
     if (activationMode === "ASYNC") {
       return {
         title: facadePortalB2b.nextStepTitle,
-        body: "Brouillon prêt : envoyez le projet à la partie B ou demandez un visa si nécessaire.",
-        action: "scroll_finalize",
+        body: "Brouillon prêt : envoyez le projet à la partie B ou ouvrez les options avancées.",
+        action: "scroll_validate",
         actionLabel: facadePortalB2b.nextStepActionFinalize,
       };
     }
     return {
       title: facadePortalB2b.nextStepTitle,
-      body: "Vérifiez le contenu puis activez selon le mode de signature choisi.",
-      action: "scroll_finalize",
-      actionLabel: facadePortalB2b.nextStepActionFinalize,
+      body: "Vérifiez l'aperçu puis signez pour les deux parties.",
+      action: "scroll_validate",
+      actionLabel: facadePortalB2b.signBothPartiesButton,
     };
   }
   if (status === "PENDING_COUNTERPARTY") {
@@ -104,7 +93,7 @@ export function getNextStepMessage(input: {
     return {
       title: facadePortalB2b.nextStepTitle,
       body: "Le dirigeant B doit confirmer dans le portail.",
-      action: "scroll_finalize",
+      action: "scroll_validate",
       actionLabel: facadePortalB2b.dualConfirmButton,
     };
   }
@@ -112,7 +101,7 @@ export function getNextStepMessage(input: {
     return {
       title: facadePortalB2b.nextStepTitle,
       body: "Soumettez le dossier au cabinet pour visa avant activation.",
-      action: "scroll_finalize",
+      action: "scroll_validate",
       actionLabel: facadePortalB2b.requestCabinetVisaButton,
     };
   }

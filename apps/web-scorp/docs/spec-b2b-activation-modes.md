@@ -20,7 +20,7 @@ Types dans `selectedOfferingsJson` : `money`, `in_kind_quota`, `discount`, `cust
 
 ## Livrables
 
-Post `ACTIVE`, `POST /api/portal/b2b/agreements/:id/regenerate-deliverables` génère JPEG/PDF stockés sous `b2b/{id}/`.
+Post `ACTIVE`, `POST /api/portal/b2b/agreements/:id/regenerate-deliverables` génère les JPEG stockés sous `b2b/{id}/` (pages + empilé). Aperçu HTML via `/api/portal/b2b/agreements/:id/preview`, lecture publique `/b/{id}`. Pas de PDF pour ce flux.
 
 ## Self-service patron (2026)
 

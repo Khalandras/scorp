@@ -8,33 +8,26 @@ import {
 } from "@/lib/b2b/b2b-convention-wizard";
 
 test("deriveWizardStep sans partenaire", () => {
-  assert.equal(deriveWizardStep({ counterpartyId: "", activationMode: null }), "partner");
+  assert.equal(deriveWizardStep({ counterpartyId: "" }), "partner");
 });
 
-test("deriveWizardStep sans mode ni agreement", () => {
-  assert.equal(
-    deriveWizardStep({ counterpartyId: "org-b", activationMode: null }),
-    "signature",
-  );
+test("deriveWizardStep sans agreement enregistré", () => {
+  assert.equal(deriveWizardStep({ counterpartyId: "org-b" }), "content");
 });
 
 test("canOpenStep documents sans agreement", () => {
-  assert.equal(
-    canOpenStep("documents", { counterpartyId: "x", activationMode: "ASYNC" }),
-    false,
-  );
+  assert.equal(canOpenStep("documents", { counterpartyId: "x" }), false);
 });
 
 test("completedSteps après create", () => {
   const done = completedSteps({
     counterpartyId: "b",
-    activationMode: "ASYNC",
     agreementId: "id-1",
     status: "DRAFT",
   });
   assert.ok(done.has("partner"));
-  assert.ok(done.has("signature"));
-  assert.ok(done.has("finalize"));
+  assert.ok(done.has("content"));
+  assert.ok(done.has("validate"));
   assert.equal(done.has("documents"), false);
 });
 

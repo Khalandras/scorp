@@ -17,9 +17,8 @@ type Props = {
 const stepLabels: Record<WizardStepId, string> = {
   partner: facadePortalB2b.newSteps[0],
   content: facadePortalB2b.newSteps[1],
-  signature: facadePortalB2b.newSteps[2],
-  finalize: facadePortalB2b.newSteps[3],
-  documents: facadePortalB2b.newSteps[4],
+  validate: facadePortalB2b.newSteps[2],
+  documents: facadePortalB2b.newSteps[3],
 };
 
 export function B2bConventionWizardNav({

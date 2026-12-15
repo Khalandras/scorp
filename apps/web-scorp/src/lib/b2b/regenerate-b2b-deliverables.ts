@@ -2,7 +2,6 @@ import type { InterOrgAgreement } from "@khalandras/db-scorp";
 import { ContractSheetRasterStatus, scorpDb } from "@khalandras/db-scorp";
 import { resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { renderB2bAgreementDocument } from "@/lib/contracts/b2b/render-b2b-agreement-document";
-import { htmlToPdfBuffer } from "@/lib/contracts/render-pdf";
 import { withContractRasterBrowser } from "@/lib/contracts/render-raster";
 import { cropJpegPagesForStack } from "@/lib/contracts/crop-jpeg-page-margins";
 import { stackJpegPagesVertical } from "@/lib/contracts/stack-jpeg-pages";
@@ -11,7 +10,6 @@ import { resolveDeliverableLinks } from "@/lib/exports/deliverable-links";
 import { deleteScorpRelative, saveScorpBinaryAtKey } from "@/lib/storage/scorp-storage";
 import {
   b2bPageRelativePath,
-  b2bPdfRelativePath,
   b2bStackedRelativePath,
   publicB2bFullStackedUrl,
   publicB2bSheetPageUrl,
@@ -26,7 +24,6 @@ export type RegenerateB2bResult = {
   publicFullUrl?: string;
   printerUrl?: string;
   updatedAt?: Date;
-  pdfUpdatedAt?: Date;
 };
 
 export async function regenerateB2bDeliverables(
@@ -80,16 +77,7 @@ export async function regenerateB2bDeliverables(
     anyRaster = false;
   }
 
-  let pdfUpdatedAt: Date | undefined;
-  try {
-    const pdf = await htmlToPdfBuffer(html);
-    await saveScorpBinaryAtKey(b2bPdfRelativePath(row.id), "application/pdf", pdf);
-    pdfUpdatedAt = now;
-  } catch {
-    pdfUpdatedAt = undefined;
-  }
-
-  const sheetRasterStatus = computeRasterStatus(pageCount, 0, Boolean(pdfUpdatedAt));
+  const sheetRasterStatus = computeRasterStatus(pageCount, 0);
 
   if (!anyRaster) {
     const had = row.sheetRasterStatus === "READY" || row.sheetRasterStatus === "PARTIAL" || prevCount > 0;
@@ -129,8 +117,6 @@ export async function regenerateB2bDeliverables(
       sheetUpdatedAt: now,
       sheetPageCount: pageCount,
       sheetRasterStatus,
-      pdfStorageKey: b2bPdfRelativePath(row.id),
-      pdfUpdatedAt: pdfUpdatedAt ?? undefined,
       hostedAssetIdFull,
     },
   });
@@ -145,6 +131,5 @@ export async function regenerateB2bDeliverables(
     publicFullUrl,
     printerUrl,
     updatedAt: now,
-    pdfUpdatedAt,
   };
 }

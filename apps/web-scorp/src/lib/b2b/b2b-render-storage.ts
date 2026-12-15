@@ -27,7 +27,7 @@ export function publicB2bFullStackedUrl(agreementId: string, baseUrl?: string): 
   return `${root}/api/public/b2b/agreements/${encodeURIComponent(agreementId)}/full.jpg`;
 }
 
-export function publicB2bPdfUrl(agreementId: string, baseUrl?: string): string {
-  const root = publicContractBaseUrl(baseUrl);
-  return `${root}/api/public/b2b/agreements/${encodeURIComponent(agreementId)}/pdf`;
+/** @deprecated PDF non exposé pour les conventions B2B. */
+export function publicB2bPdfUrl(_agreementId: string, _baseUrl?: string): string {
+  return "";
 }

@@ -57,7 +57,12 @@ export function B2bCounterpartyQuickCreate({
       displayName: string;
       legalName: string;
     };
-    onCreated({ id: org.id, displayName: org.displayName, legalName: org.legalName ?? org.displayName });
+    onCreated({
+      id: org.id,
+      displayName: org.displayName,
+      legalName: org.legalName ?? org.displayName,
+      ownerUserId: null,
+    });
   }
 
   return (

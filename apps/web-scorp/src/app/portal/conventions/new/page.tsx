@@ -18,7 +18,22 @@ export default async function NewConventionPage({
   if (!authorOrgId?.trim()) redirect("/portal/conventions");
 
   const orgCheck = await assertEngagementOrganization(user, authorOrgId.trim());
-  if (!orgCheck.ok) redirect("/portal/conventions");
+  if (!orgCheck.ok) {
+    return (
+      <PortalPageFrame title={facadePortalB2b.newPageTitle} kicker={facadePortalB2b.listKicker}>
+        <div className="portal-card p-6 text-sm text-[var(--scorp-muted)]">
+          <p>
+            {orgCheck.code === "forbidden"
+              ? facadePortalB2b.conventionsOwnerOnly
+              : "Structure introuvable ou inactive."}
+          </p>
+          <Link href="/portal/conventions" className="mt-4 inline-block scorp-link text-sm">
+            Retour aux conventions
+          </Link>
+        </div>
+      </PortalPageFrame>
+    );
+  }
 
   const sectors = safeListSectorsForB2b();
   const orgName =

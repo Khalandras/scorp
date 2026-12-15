@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { B2bAgreementsList } from "@/components/portal/b2b/B2bAgreementsList";
 import { B2bConventionsHelp } from "@/components/portal/b2b/B2bConventionsHelp";
+import { B2bCabinetListFootnote } from "@/components/portal/b2b/B2bNextStepBanner";
 import { facadePortalB2b } from "@/content/facade";
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
 import { listEngagementOrganizations } from "@/lib/engagements/engagement-org-access";
@@ -46,6 +47,7 @@ export default async function ConventionsListPage({
       <div className="mt-8">
         <B2bAgreementsList organizationId={selectedOrg} />
       </div>
+      <B2bCabinetListFootnote />
     </PortalPageFrame>
   );
 }

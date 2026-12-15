@@ -29,8 +29,6 @@ export function B2bNextStepBanner({
   );
 }
 
-export function B2bCabinetRoleOneLiner() {
-  return (
-    <p className="mb-4 text-xs text-[var(--scorp-muted)]">{facadePortalB2b.wizardCabinetRoleOneLiner}</p>
-  );
+export function B2bCabinetListFootnote() {
+  return <p className="mt-4 text-xs text-[var(--scorp-muted)]">{facadePortalB2b.listCabinetFootnote}</p>;
 }

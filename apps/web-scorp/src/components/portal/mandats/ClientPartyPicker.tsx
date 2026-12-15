@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import { PortalSearchField, type PortalSearchSuggestRow } from "@/components/portal/PortalSearchField";
 import { usePortalSuggest } from "@/hooks/use-portal-suggest";
 
-export type ClientPartyOrg = { id: string; displayName: string; legalName: string };
+export type ClientPartyOrg = {
+  id: string;
+  displayName: string;
+  legalName: string;
+  ownerUserId?: string | null;
+};
 
 export function ClientPartyPicker({
   value,
@@ -95,6 +100,8 @@ export function ClientPartyPicker({
             id: org.id,
             displayName: org.displayName,
             legalName: org.legalName ?? "",
+            ownerUserId:
+              "ownerUserId" in org ? ((org as { ownerUserId?: string | null }).ownerUserId ?? null) : undefined,
           };
           setPicked(full);
           onChange(org.id, full);

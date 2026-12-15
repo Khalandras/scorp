@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { facadePortalB2b } from "@/content/facade";
 import { DeliverableJpegPanel } from "@/components/portal/DeliverableJpegPanel";
 import {
@@ -15,6 +15,7 @@ type Props = {
   sheetPageCount?: number | null;
   printerUrl?: string | null;
   showHtmlPreview?: boolean;
+  autoRegenerateOnMount?: boolean;
 };
 
 export function B2bDeliverablesPanel({
@@ -23,13 +24,29 @@ export function B2bDeliverablesPanel({
   sheetPageCount,
   printerUrl: initialPrinterUrl = null,
   showHtmlPreview = false,
+  autoRegenerateOnMount = true,
 }: Props) {
   const [count, setCount] = useState(sheetPageCount ?? 0);
   const [printerUrl, setPrinterUrl] = useState<string | null>(initialPrinterUrl);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const autoTried = useRef(false);
   const shareUrl = publicB2bSharePageUrl(agreementId);
   const publicFull = publicB2bFullStackedUrl(agreementId);
+  const previewHref = `/api/portal/b2b/agreements/${agreementId}/preview`;
+
+  useEffect(() => {
+    if (typeof sheetPageCount === "number") setCount(sheetPageCount);
+  }, [sheetPageCount]);
+
+  useEffect(() => {
+    if (!autoRegenerateOnMount || autoTried.current) return;
+    if (status !== "ACTIVE") return;
+    if ((sheetPageCount ?? count) > 0) return;
+    autoTried.current = true;
+    void regen();
+  }, [status, sheetPageCount, count, autoRegenerateOnMount]);
+
   async function regen() {
     if (status !== "ACTIVE") {
       setMessage(facadePortalB2b.deliverablesNeedActive);
@@ -64,29 +81,25 @@ export function B2bDeliverablesPanel({
       <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.deliverablesLead}</p>
       {status === "ACTIVE" ? (
         <div className="flex flex-wrap gap-2">
+          <a href={shareUrl} className="scorp-btn-primary text-sm" target="_blank" rel="noreferrer">
+            {facadePortalB2b.readOnSiteLink}
+          </a>
           <button type="button" className="scorp-btn-secondary text-sm" onClick={() => void copyShare()}>
             {facadePortalB2b.copyShareLinkButton}
           </button>
-          <a href={shareUrl} className="scorp-link text-sm" target="_blank" rel="noreferrer">
-            {facadePortalB2b.openSharePage}
-          </a>
         </div>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        {showHtmlPreview ? (
-          <a
-            href={`/api/portal/b2b/agreements/${agreementId}/preview`}
-            className="scorp-btn-secondary text-sm"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Aperçu HTML
+        {(showHtmlPreview || status === "DRAFT") && (
+          <a href={previewHref} className="scorp-btn-secondary text-sm" target="_blank" rel="noreferrer">
+            {facadePortalB2b.previewHtmlLink}
           </a>
-        ) : null}
+        )}
         <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void regen()}>
-          {busy ? "Génération…" : facadePortalB2b.regenerateJpegButton}
+          {busy ? facadePortalB2b.deliverablesRegenerating : facadePortalB2b.regenerateJpegButton}
         </button>
       </div>
+      {busy ? <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.deliverablesRegenerating}</p> : null}
       {count > 0 && status === "ACTIVE" ? (
         <div className="space-y-3">
           <DeliverableJpegPanel

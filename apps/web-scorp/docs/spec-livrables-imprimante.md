@@ -31,7 +31,7 @@ Ne jamais donner `/api/portal/...` ni un chemin storage brut (`engagements/...`)
 | Bordereau commis | oui (par export) | API commis inchangée |
 | Mandat | `ClientEngagement.hostedAssetId` | `mandat.jpg` |
 | CDI FINAL | `hostedAssetIdFiche` / `hostedAssetIdFull` | fiche.jpg / full.jpg |
-| B2B ACTIVE | `hostedAssetIdFull` | full.jpg |
+| B2B ACTIVE | `hostedAssetIdFull` | full.jpg + page `/b/{id}` (pas de PDF) |
 | Grille peine | alias par export | sentence-sheets |
 | Actes / dossier | selon flux existant | routes publiques dédiées |
 

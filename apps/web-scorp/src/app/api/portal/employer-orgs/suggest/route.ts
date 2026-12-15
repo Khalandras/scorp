@@ -10,6 +10,7 @@ const registrySelect = {
   legalName: true,
   defaultSectorId: true,
   representativeName: true,
+  ownerUserId: true,
 } as const;
 
 async function registrySearch(q: string) {

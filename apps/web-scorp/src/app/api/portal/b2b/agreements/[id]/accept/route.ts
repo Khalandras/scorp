@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
+import { b2bErrorResponse } from "@/lib/b2b/b2b-api-error";
 import { acceptByCounterparty } from "@/lib/b2b/inter-org-agreement-workflow";
 
 export async function POST(_request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -19,6 +20,6 @@ export async function POST(_request: Request, ctx: { params: Promise<{ id: strin
           : code === "invalid_status"
             ? 409
             : 400;
-    return NextResponse.json({ error: code }, { status });
+    return b2bErrorResponse(code, status);
   }
 }
