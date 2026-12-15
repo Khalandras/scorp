@@ -9,7 +9,7 @@ import { PortalHudBar } from "@/components/portal/PortalHudBar";
 import { PortalNavMetricsProvider } from "@/components/portal/PortalNavMetricsProvider";
 import { PortalShellChrome } from "@/components/portal/PortalShellChrome";
 import { brand } from "@/content/brand";
-import type { PortalNavItem } from "@/lib/portal-nav";
+import type { CommandPaletteTool, PortalNavItem } from "@/lib/portal-nav";
 
 type Account = {
   displayName: string;
@@ -23,12 +23,16 @@ export function PortalShellClient({
   account,
   ledgerHudGateEnabled,
   ledgerAccess,
+  clientFacingHud = false,
+  commandPaletteTools,
 }: {
   children: React.ReactNode;
   navItems: PortalNavItem[];
   account: Account | null;
   ledgerHudGateEnabled: boolean;
   ledgerAccess: boolean;
+  clientFacingHud?: boolean;
+  commandPaletteTools: CommandPaletteTool[];
 }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPalette = useCallback(() => setPaletteOpen(true), []);
@@ -51,7 +55,11 @@ export function PortalShellClient({
             {account ? <ScorpHeaderAccount {...account} /> : null}
           </nav>
         </div>
-        <PortalHudBar ledgerHudGateEnabled={ledgerHudGateEnabled} onOpenCommandPalette={openPalette} />
+        <PortalHudBar
+          ledgerHudGateEnabled={ledgerHudGateEnabled}
+          clientFacingHud={clientFacingHud}
+          onOpenCommandPalette={openPalette}
+        />
       </header>
       <main className="flex flex-1 flex-col">
         <PortalNavMetricsProvider baseItems={navItems}>
@@ -60,6 +68,7 @@ export function PortalShellClient({
               <PortalShellChrome
                 navItems={badgedNav}
                 ledgerAccess={ledgerAccess}
+                commandPaletteTools={commandPaletteTools}
                 paletteOpen={paletteOpen}
                 onPaletteOpen={openPalette}
                 onPaletteClose={closePalette}

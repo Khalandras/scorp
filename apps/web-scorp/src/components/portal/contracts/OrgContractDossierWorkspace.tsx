@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
+import { facadePortalNav } from "@/content/facade";
 
 export type OrgDossierTab = "identite" | "personnel" | "mandats" | "partenaires" | "affaires" | "echanges";
 
@@ -38,11 +39,13 @@ export function OrgContractDossierWorkspace({
   echanges,
   actions,
   interactionBar,
+  hubBackLabel,
 }: {
   orgId: string;
   displayName: string;
   legalName: string;
   clientRecordId: string | null;
+  hubBackLabel?: string;
   identity: ReactNode;
   personnel: ReactNode;
   cabinetMandatesPanel: ReactNode;
@@ -79,7 +82,7 @@ export function OrgContractDossierWorkspace({
   return (
     <div className="space-y-4">
       <Link href="/portal/tools/contracts" className="text-xs text-[var(--scorp-muted)] underline">
-        Mandats clients
+        {hubBackLabel ?? facadePortalNav.structureHub}
       </Link>
       {interactionBar}
       <div className="flex flex-wrap gap-2">{actions}</div>

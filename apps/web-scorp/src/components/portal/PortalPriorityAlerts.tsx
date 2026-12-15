@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { facadePortalNav } from "@/content/facade";
 import type { PortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
 
 function hasAnyAlert(m: PortalCockpitMetrics): boolean {
@@ -19,7 +20,13 @@ type AlertTile = {
   detail: string;
 };
 
-export function PortalPriorityAlerts({ metrics }: { metrics: PortalCockpitMetrics }) {
+export function PortalPriorityAlerts({
+  metrics,
+  clientFacing = false,
+}: {
+  metrics: PortalCockpitMetrics;
+  clientFacing?: boolean;
+}) {
   if (!hasAnyAlert(metrics)) return null;
 
   const tiles: AlertTile[] = [];
@@ -27,7 +34,7 @@ export function PortalPriorityAlerts({ metrics }: { metrics: PortalCockpitMetric
   if (metrics.waitingInboxCount > 0) {
     tiles.push({
       href: "/portal/inbox",
-      label: "Boîte de réception",
+      label: clientFacing ? facadePortalNav.inboxClient : facadePortalNav.inboxStaff,
       detail: `${metrics.waitingInboxCount} en attente de réponse`,
     });
   }
@@ -40,8 +47,8 @@ export function PortalPriorityAlerts({ metrics }: { metrics: PortalCockpitMetric
   }
   if (metrics.pendingB2bCount > 0) {
     tiles.push({
-      href: "/portal/conventions",
-      label: "Conventions B2B",
+      href: "/portal/tools/contracts",
+      label: clientFacing ? facadePortalNav.alertPartnerships : "Conventions B2B",
       detail: `${metrics.pendingB2bCount} à traiter`,
     });
   }

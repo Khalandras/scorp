@@ -19,6 +19,7 @@ import { loadPortalOrgOptions } from "@/lib/matter-portal-orgs";
 import { requireUser } from "@/lib/session";
 import Link from "next/link";
 import { publicContractSharePageUrl } from "@/lib/contracts/contract-render-storage";
+import { facadePortalNav } from "@/content/facade";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { MatterOrigin, scorpDb } from "@khalandras/db-scorp";
 import {
@@ -101,7 +102,11 @@ export default async function MattersPage({
   const staffCabinetView =
     staff && canViewAllMatters(user) && (!params.assigned || params.assigned === "all");
   const kicker = staff ? (staffCabinetView ? "Affaires · cabinet" : "Affaires confiées") : "Dossier personnel";
-  const title = staff ? (staffCabinetView ? "Tout le cabinet" : "Affaires") : "Mon dossier";
+  const title = staff
+    ? staffCabinetView
+      ? "Tout le cabinet"
+      : "Affaires"
+    : facadePortalNav.mattersClient;
 
   return (
     <PortalPageFrame title={title} kicker={kicker}>
@@ -140,7 +145,7 @@ export default async function MattersPage({
           {employerPortalAccess ? (
             <p className="mt-3 text-xs">
               <Link href="/portal/tools/contracts" className="scorp-link">
-                Mes entreprises
+                {facadePortalNav.structureLinkFromMatter}
               </Link>
             </p>
           ) : null}

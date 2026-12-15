@@ -19,7 +19,7 @@ import { hasOrgGrant } from "@/lib/org/grants";
 import { loadCompensationPoliciesFile } from "@/lib/contracts/content-loader";
 import { listSectors } from "@/lib/contracts/grille";
 import { hasMinRole } from "@/lib/session";
-import { facadePortal, facadePortalContracts } from "@/content/facade";
+import { facadePortal, facadePortalContracts, facadePortalNav } from "@/content/facade";
 import { OrgB2bPartnersPanel } from "@/components/portal/b2b/OrgB2bPartnersPanel";
 import { canEditEmployerOrg } from "@/lib/contracts/org-access";
 import { canManageOrgGovernance } from "@/lib/portal/org-governance-auth";
@@ -305,6 +305,9 @@ export default async function OrgContractDossierPage({
           affaires={affairesPanel}
           echanges={echangesPanel}
           interactionBar={interactionBar}
+          hubBackLabel={
+            staff ? facadePortalNav.structureHubStaff : facadePortalNav.structureHub
+          }
         />
       </Suspense>
     </PortalPageFrame>

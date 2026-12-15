@@ -6,7 +6,7 @@ import { LedgerPortalHudGate } from "@/components/portal/LedgerPortalHudGate";
 import { PortalChronoHeader } from "@/components/portal/PortalChronoHeader";
 import { PortalFieldModeToggle } from "@/components/portal/PortalFieldModeToggle";
 import { PortalRecentsBar } from "@/components/portal/PortalRecentsBar";
-import { facadePortal } from "@/content/facade";
+import { facadePortal, facadePortalNav } from "@/content/facade";
 
 function formatClock(d: Date): string {
   return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -14,9 +14,11 @@ function formatClock(d: Date): string {
 
 export function PortalHudBar({
   ledgerHudGateEnabled = false,
+  clientFacingHud = false,
   onOpenCommandPalette,
 }: {
   ledgerHudGateEnabled?: boolean;
+  clientFacingHud?: boolean;
   onOpenCommandPalette?: () => void;
 }) {
   const [clock, setClock] = useState<string | null>(null);
@@ -47,7 +49,7 @@ export function PortalHudBar({
     <div className="portal-hud-bar hidden border-t border-[var(--portal-border)] py-1.5 sm:block">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-4 px-4">
         <LedgerPortalHudGate enabled={ledgerHudGateEnabled} className="shrink-0">
-          {facadePortal.hudChannelLabel}
+          {clientFacingHud ? facadePortalNav.hudChannelClient : facadePortal.hudChannelLabel}
         </LedgerPortalHudGate>
         <span className="shrink-0 text-[color-mix(in_srgb,var(--scorp-muted)_90%,transparent)]">
           SECTEUR · OUTILS

@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { PortalShellClient } from "@/components/portal/PortalShellClient";
 import { redirect } from "next/navigation";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
-import { buildPortalNav } from "@/lib/portal-nav";
+import { buildCommandPaletteTools, buildPortalNav } from "@/lib/portal-nav";
 import {
   PROFILE_HREF,
   resolveAvatarUrl,
@@ -16,6 +16,12 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
   let account = null;
   let ledgerHudGateEnabled = false;
   let ledgerAccess = false;
+  let clientFacingHud = false;
+  let commandPaletteTools = buildCommandPaletteTools({
+    siteRole: SiteRole.VISITOR,
+    ledgerAccess: false,
+    khandralasModerator: false,
+  });
   let navItems = buildPortalNav({
     siteRole: SiteRole.VISITOR,
     ledgerAccess: false,
@@ -36,9 +42,12 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
       profileHref: PROFILE_HREF,
     };
     const employerPortalAccess = await hasEmployerPortalAccess(user);
-    navItems = buildPortalNav(user, { employerPortalAccess });
+    const navOpts = { employerPortalAccess };
+    navItems = buildPortalNav(user, navOpts);
+    commandPaletteTools = buildCommandPaletteTools(user, navOpts);
     ledgerAccess = Boolean(user.ledgerAccess);
     ledgerHudGateEnabled = ledgerAccess && hasMinRole(user.siteRole, SiteRole.ASSISTANT);
+    clientFacingHud = !hasMinRole(user.siteRole, SiteRole.ASSISTANT);
   }
 
   return (
@@ -47,6 +56,8 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
       account={account}
       ledgerHudGateEnabled={ledgerHudGateEnabled}
       ledgerAccess={ledgerAccess}
+      clientFacingHud={clientFacingHud}
+      commandPaletteTools={commandPaletteTools}
     >
       {children}
     </PortalShellClient>

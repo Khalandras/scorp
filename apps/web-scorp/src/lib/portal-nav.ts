@@ -1,5 +1,5 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
-import { facadePortalLegalActs } from "@/content/facade";
+import { facadePortalContracts, facadePortalLegalActs, facadePortalNav } from "@/content/facade";
 import { hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
 
@@ -23,8 +23,8 @@ export type PortalNavItem = {
 
 export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions): PortalNavItem[] {
   const items: PortalNavItem[] = [
-    { href: "/portal", label: "Accueil", exact: true },
-    { href: "/portal/compte", label: "Mon compte", tool: "account" },
+    { href: "/portal", label: facadePortalNav.home, exact: true },
+    { href: "/portal/compte", label: facadePortalNav.account, tool: "account" },
   ];
 
   const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
@@ -32,33 +32,28 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
   const employerAccess = options?.employerPortalAccess === true;
 
   if (client) {
-    items.push({ href: "/portal/code", label: "Code", tool: "code" });
+    items.push({ href: "/portal/code", label: facadePortalNav.code, tool: "code" });
     items.push({
       href: "/portal/matters",
-      label: staff ? "Affaires" : "Mon dossier",
+      label: staff ? facadePortalNav.mattersStaff : facadePortalNav.mattersClient,
       tool: "matters",
     });
     if (!staff) {
-      items.push({ href: "/portal/inbox", label: "Échanges", tool: "inbox" });
+      items.push({ href: "/portal/inbox", label: facadePortalNav.inboxClient, tool: "inbox" });
     }
   }
 
   if (employerAccess) {
     items.push({
       href: "/portal/tools/contracts",
-      label: "Mandats clients",
-      tool: "contracts",
-    });
-    items.push({
-      href: "/portal/conventions",
-      label: "Conventions B2B",
+      label: staff ? facadePortalNav.structureHubStaff : facadePortalNav.structureHub,
       tool: "contracts",
     });
   }
 
   if (staff) {
     items.push({ href: "/portal/clients", label: "Clients", tool: "clients" });
-    items.push({ href: "/portal/inbox", label: "Boîte de réception", tool: "inbox" });
+    items.push({ href: "/portal/inbox", label: facadePortalNav.inboxStaff, tool: "inbox" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
     items.push({
       href: "/portal/tools/legal-acts",
@@ -80,4 +75,35 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
   }
 
   return items;
+}
+
+export type CommandPaletteTool = {
+  id: string;
+  label: string;
+  href: string;
+  group: string;
+};
+
+export function buildCommandPaletteTools(
+  user: PortalNavUser,
+  options?: PortalNavOptions,
+): CommandPaletteTool[] {
+  const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
+  const tools = buildPortalNav(user, options)
+    .filter((i) => i.href !== "/portal" && i.href !== "/portal/compte")
+    .map((i) => ({
+      id: i.href.replace(/\//g, "-").replace(/^-/, ""),
+      label: i.label,
+      href: i.href,
+      group: "Outils",
+    }));
+  if (staff && options?.employerPortalAccess === true) {
+    tools.push({
+      id: "b2b-conventions",
+      label: facadePortalContracts.interOrgContractLink,
+      href: "/portal/conventions",
+      group: "Outils",
+    });
+  }
+  return tools;
 }

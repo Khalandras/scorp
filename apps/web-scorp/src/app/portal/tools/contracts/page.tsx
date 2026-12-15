@@ -178,18 +178,18 @@ export default async function ContractsHomePage({
     </p>
   ) : null;
 
+  const pageTitle = staff ? facadePortalContracts.listTitleStaff : facadePortalContracts.listTitle;
+  const pageLead = staff ? facadePortalContracts.listLeadStaff : facadePortalContracts.listLead;
+
   return (
-    <PortalPageFrame title={facadePortalContracts.listTitle} kicker={facadePortalContracts.kicker}>
-      <p className="text-sm text-[var(--scorp-muted)]">{facadePortalContracts.listLead}</p>
-      <Link
-        href="/portal/conventions"
-        className="portal-card scorp-card-lift mt-6 block max-w-xl p-4 text-sm"
-      >
-        <span className="font-medium text-white">{facadePortalContracts.interOrgContractLink}</span>
-        <span className="mt-1 block text-xs text-[var(--scorp-muted)]">
-          {facadePortalContracts.interOrgContractHint}
-        </span>
-      </Link>
+    <PortalPageFrame title={pageTitle} kicker={facadePortalContracts.kicker}>
+      <p className="text-sm text-[var(--scorp-muted)]">{pageLead}</p>
+      <p className="mt-4 text-xs text-[var(--scorp-muted)]">
+        <Link href="/portal/conventions" className="scorp-link">
+          {facadePortalContracts.interOrgContractLink}
+        </Link>
+        <span className="mt-1 block">{facadePortalContracts.interOrgContractHint}</span>
+      </p>
       <div className="mt-8">
         <Suspense fallback={<p className="text-sm text-[var(--scorp-muted)]">Chargement…</p>}>
           <MandatsClientsWorkspace

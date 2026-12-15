@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { normalizeForSearch } from "@/lib/portal/search-normalize";
+import type { CommandPaletteTool } from "@/lib/portal-nav";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Item = {
@@ -12,23 +13,14 @@ type Item = {
   group: string;
 };
 
-const STATIC_TOOLS: Item[] = [
-  { id: "matters", label: "Affaires", href: "/portal/matters", group: "Outils" },
-  { id: "clients", label: "Clients", href: "/portal/clients", group: "Outils" },
-  { id: "contracts", label: "Mandats clients", href: "/portal/tools/contracts", group: "Outils" },
-  { id: "b2b", label: "Contrats entre structures", href: "/portal/conventions", group: "Outils" },
-  { id: "inbox", label: "Boîte de réception", href: "/portal/inbox", group: "Outils" },
-  { id: "sentence", label: "Calculateur de peine", href: "/portal/tools/sentence", group: "Outils" },
-  { id: "code", label: "Code pénal", href: "/portal/code", group: "Outils" },
-];
-
 type Props = {
   open: boolean;
   onClose: () => void;
   ledgerAccess?: boolean;
+  staticTools: CommandPaletteTool[];
 };
 
-export function PortalCommandPalette({ open, onClose, ledgerAccess }: Props) {
+export function PortalCommandPalette({ open, onClose, ledgerAccess, staticTools }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -98,9 +90,9 @@ export function PortalCommandPalette({ open, onClose, ledgerAccess }: Props) {
 
   const filteredStatic = useMemo(() => {
     const needle = normalizeForSearch(q);
-    if (!needle) return STATIC_TOOLS;
-    return STATIC_TOOLS.filter((t) => normalizeForSearch(t.label).includes(needle));
-  }, [q]);
+    if (!needle) return staticTools;
+    return staticTools.filter((t) => normalizeForSearch(t.label).includes(needle));
+  }, [q, staticTools]);
 
   const items = useMemo(
     () => [...ledgerCommand, ...filteredStatic, ...remote],

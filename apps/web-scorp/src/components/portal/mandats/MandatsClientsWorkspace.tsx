@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { facadePortalNav } from "@/content/facade";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { EmployerOrgCard } from "@/components/portal/contracts/EmployerOrgCard";
@@ -172,7 +173,9 @@ export function MandatsClientsWorkspace({
   const rawTab = searchParams.get("tab");
   const allowed: HubTab[] = showUnassigned
     ? ["structures", "unassigned", "individuals"]
-    : ["structures", "individuals"];
+    : staff
+      ? ["structures", "individuals"]
+      : ["structures"];
   const tab: HubTab = allowed.includes(rawTab as HubTab) ? (rawTab as HubTab) : "structures";
 
   const filteredOrgs = useMemo(() => {
@@ -317,7 +320,7 @@ export function MandatsClientsWorkspace({
         <div className="portal-card space-y-3 p-6 text-sm text-[var(--scorp-muted)]">
           <p>Les mandats pour particuliers arriveront dans une prochaine version (fiche client directe).</p>
           <Link href="/portal/matters" className="scorp-link text-xs">
-            Ouvrir Affaires
+            {facadePortalNav.mattersClient}
           </Link>
         </div>
       ) : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import type { PortalNavItem } from "@/lib/portal-nav";
+import type { CommandPaletteTool, PortalNavItem } from "@/lib/portal-nav";
 import { PortalBootSequence } from "@/components/portal/PortalBootSequence";
 import { PortalNavDrawer } from "@/components/portal/PortalNavDrawer";
 import { PortalSideNav } from "@/components/portal/PortalSideNav";
@@ -15,6 +15,7 @@ export function PortalShellChrome({
   children,
   navItems,
   ledgerAccess,
+  commandPaletteTools,
   paletteOpen,
   onPaletteOpen,
   onPaletteClose,
@@ -22,6 +23,7 @@ export function PortalShellChrome({
   children: React.ReactNode;
   navItems: PortalNavItem[];
   ledgerAccess?: boolean;
+  commandPaletteTools: CommandPaletteTool[];
   paletteOpen: boolean;
   onPaletteOpen: () => void;
   onPaletteClose: () => void;
@@ -32,7 +34,12 @@ export function PortalShellChrome({
     <PortalMotionProvider>
       <PortalRouteProgressBar />
       <PortalBootSequence />
-      <PortalCommandPalette open={paletteOpen} onClose={onPaletteClose} ledgerAccess={ledgerAccess} />
+      <PortalCommandPalette
+        open={paletteOpen}
+        onClose={onPaletteClose}
+        ledgerAccess={ledgerAccess}
+        staticTools={commandPaletteTools}
+      />
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-0 px-4 md:gap-8">
         <aside className="portal-chrome-scanlines portal-shell-aside relative hidden w-56 shrink-0 border-r border-[var(--portal-border)] py-4 md:py-5 md:block">
           <PortalSideNav items={navItems} />

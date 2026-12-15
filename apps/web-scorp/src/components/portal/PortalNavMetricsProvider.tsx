@@ -15,7 +15,7 @@ function mergeNavBadges(
     if (item.href === "/portal/inbox" && metrics.waitingInboxCount > 0) {
       return { ...item, badge: metrics.waitingInboxCount };
     }
-    if (item.href === "/portal/conventions" && metrics.pendingB2bCount > 0) {
+    if (item.href === "/portal/tools/contracts" && metrics.pendingB2bCount > 0) {
       return { ...item, badge: metrics.pendingB2bCount };
     }
     if (item.href === "/portal/matters" && metrics.urgentDeadlinesCount > 0) {

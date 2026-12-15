@@ -8,7 +8,9 @@ import {
   facadePortal,
   facadePortalCommisBordereau,
   facadePortalContracts,
+  facadePortalNav,
 } from "@/content/facade";
+import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { sentencePortalTeaser } from "@/content/facade-sentence";
 import { canViewAllMatters } from "@/lib/matter-access";
 import { resolveDisplayName } from "@/lib/scorp-user-presentation";
@@ -29,6 +31,7 @@ import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 export default async function PortalHome() {
   const { session, user } = await requireUser();
   const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
+  const employerPortalAccess = await hasEmployerPortalAccess(user);
   const cockpitMetrics = await loadPortalCockpitMetrics(user);
   const accountClaimsHref = canReviewAccountClaimsAsCabinet(user) ? "/portal/reviews/claims" : null;
   const showPatronBriefing =
@@ -65,12 +68,14 @@ export default async function PortalHome() {
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>
         <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadePortal.welcomeSuffix}</p>
       </ZoneEntryFade>
-      <PortalPriorityAlerts metrics={cockpitMetrics} />
+      <PortalPriorityAlerts metrics={cockpitMetrics} clientFacing={!staff} />
       {staff ? (
         <PortalCockpitMetricsBar metrics={cockpitMetrics} accountClaimsHref={accountClaimsHref} />
       ) : null}
       {patronBriefing ? <PatronBriefing data={patronBriefing} /> : null}
-      {!staff ? <PortalClientHomeBanner blocks={clientBlocks} /> : null}
+      {!staff ? (
+        <PortalClientHomeBanner blocks={clientBlocks} employerPortalAccess={employerPortalAccess} />
+      ) : null}
       {!staff && clientBlocks[0] ? (
         <PocketTerminalCard matterHref={clientBlocks[0].href} matterLabel={clientBlocks[0].title} />
       ) : !staff ? (
@@ -91,29 +96,48 @@ export default async function PortalHome() {
         />
         {hasMinRole(user.siteRole, SiteRole.CLIENT) &&
           (() => {
-            const codeStagger = stagger++;
             const mattersStagger = stagger;
             stagger += matterSpan;
-            const contractsStagger = stagger++;
-            return (
-              <>
+            const cards = [
+              <MatterScopePortalCards key="matters" user={user} staggerStart={mattersStagger} />,
+            ];
+            if (!staff) {
+              cards.push(
                 <PortalCard
-                  href="/portal/code"
-                  title="Code pénal"
-                  text="Bibliothèque des codes de San Andreas (éditions cabinet)."
-                  tool="code"
-                  staggerIndex={codeStagger}
-                />
-                <MatterScopePortalCards user={user} staggerStart={mattersStagger} />
-                <PortalCard
-                  href="/portal/tools/contracts"
-                  title={facadePortalContracts.cardTitle}
-                  text={facadePortalContracts.cardText}
-                  tool="contracts"
-                  staggerIndex={contractsStagger}
-                />
-              </>
+                  key="inbox"
+                  href="/portal/inbox"
+                  title={facadePortalNav.messagesCardTitle}
+                  text={facadePortalNav.messagesCardText}
+                  tool="inbox"
+                  staggerIndex={stagger++}
+                />,
+              );
+            }
+            cards.push(
+              <PortalCard
+                key="code"
+                href="/portal/code"
+                title={facadePortalNav.code}
+                text="Bibliothèque des codes de San Andreas (éditions cabinet)."
+                tool="code"
+                staggerIndex={stagger++}
+              />,
             );
+            if (employerPortalAccess) {
+              cards.push(
+                <PortalCard
+                  key="contracts"
+                  href="/portal/tools/contracts"
+                  title={staff ? facadePortalNav.structureHubStaff : facadePortalContracts.cardTitle}
+                  text={
+                    staff ? facadePortalContracts.listLeadStaff : facadePortalContracts.cardText
+                  }
+                  tool="contracts"
+                  staggerIndex={stagger++}
+                />,
+              );
+            }
+            return cards;
           })()}
         {staff && (
           <PortalCard

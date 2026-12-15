@@ -340,6 +340,26 @@ export const facadeInvitation = {
     `Voici ton accès dirigeant pour ${orgName} sur le portail S·CORP. : ${url}\nUne fois le compte créé, tu arrives sur le dossier de la structure. Lien valable 14 jours, usage unique.`,
 } as const;
 
+export const facadePortalNav = {
+  home: "Accueil",
+  account: "Mon compte",
+  mattersClient: "Mon affaire",
+  mattersStaff: "Affaires",
+  inboxClient: "Messages",
+  inboxStaff: "Boîte de réception",
+  code: "Code pénal",
+  structureHub: "Entreprise & partenariats",
+  structureHubStaff: "Mandats clients",
+  clientHomeBannerTitle: "Vos dossiers",
+  alertPartnerships: "Partenariats",
+  messagesCardTitle: "Messages",
+  messagesCardText: "Échanges avec le cabinet sur vos dossiers.",
+  mattersCardText: "Suivi des affaires qui vous concernent.",
+  conventionsListLink: "Voir tous les contrats entre structures",
+  structureLinkFromMatter: "Entreprise & partenariats",
+  hudChannelClient: "Espace client · S·CORP.",
+} as const;
+
 export const facadePortal = {
   visitorBanner:
     "Accès visiteur : rattachez un dossier client, une structure employeur ou transmettez une demande d'accréditation depuis Mon compte ou l'assistant d'entrée.",
@@ -354,16 +374,19 @@ export const facadePortal = {
 
 export const facadePortalContracts = {
   kicker: "Structures employeur",
-  listTitle: "Mandats clients",
+  listTitle: "Entreprise & partenariats",
+  listTitleStaff: "Mandats clients",
   listLead:
-    "Par structure : CDI (personnel), mandats cabinet avec " +
+    "Par structure : personnel (CDI), mandats avec " +
     brand.legalName +
-    " (onglet Mandats cabinet), contrats entre structures avec un autre employeur (onglet dédié), et affaires.",
-  cardTitle: "Mandats clients",
-  cardText: "Personnel, mandats cabinet et dossiers par structure.",
+    " et accords avec d'autres employeurs. Les affaires liées restent dans Mon affaire.",
+  listLeadStaff:
+    "Par structure : CDI (personnel), mandats cabinet, contrats entre employeurs et affaires.",
+  cardTitle: "Entreprise & partenariats",
+  cardText: "Personnel, mandat cabinet et partenariats commerciaux avec d'autres structures.",
   interOrgContractLink: "Contrats entre structures",
   interOrgContractHint:
-    "Accords commerciaux entre deux employeurs (pas un mandat avec le cabinet).",
+    "Liste globale des accords entre employeurs (accès aussi depuis chaque dossier structure).",
   dossierCabinetMandate: "Nouveau mandat cabinet",
   dossierInterOrgContract: "Contrat avec une autre structure",
   enterpriseDossierLink: "Dossier contrats cabinet (CDI et mandats cabinet)",
