@@ -166,20 +166,16 @@ async function linkPersonPerson(
   });
 }
 
-async function linkPersonMatter(personId: string, matterId: string, src: string) {
-  await upsertLedgerEdge({
-    fromKind: "person",
-    fromId: personId,
-    toKind: "matter",
-    toId: matterId,
-    category: "CLIENT_DEFENSE",
-    label: "client cabinet",
-    certainty: "CONFIRMED",
-    backfillKey: `canon:matter:${personId}:${matterId}`,
-    observation: { note: src },
+async function ensureClientProfileLink(personId: string, clientRecordId: string) {
+  const nodeKey = `person:${personId}`;
+  await scorpDb.ledgerNodeProfile.upsert({
+    where: { nodeKey },
+    create: { nodeKey, linkedClientRecordId: clientRecordId },
+    update: { linkedClientRecordId: clientRecordId },
   });
 }
 
+/** Clients portail → personnes uniquement (pas de nœuds affaire sur la carte). */
 async function ingestHarvestMatters() {
   const harvestPath =
     "/root/.local/state/cursor/agent-stores/cursor_agent_stores/u375692112/files/grand-livre/harvest-portail-2026-12-15.json";
@@ -205,22 +201,15 @@ async function ingestHarvestMatters() {
   const personByNorm = new Map<string, string>();
 
   for (const [key, matters] of byClient) {
-    matters.sort((a, b) => Date.parse(b.openedAt) - Date.parse(a.openedAt));
-    const primary =
-      matters.find((m) => m.status === "OPEN") ?? matters[0];
-    const client = primary.client!;
+    const client = matters[0]?.client;
+    if (!client) continue;
     const person = await ensurePerson({
       displayName: client.displayName,
       aliases: client.aliases,
-      matterId: primary.id,
-      clientRecordId: client.id,
-      notes: `${SRC_HARVEST} · fiche client`,
+      notes: `${SRC_HARVEST} · client cabinet (sans lien affaire sur la carte)`,
     });
     personByNorm.set(key, person.id);
-
-    for (const m of matters) {
-      await linkPersonMatter(person.id, m.id, `${SRC_HARVEST} · ${m.title}`);
-    }
+    await ensureClientProfileLink(person.id, client.id);
   }
 
   return personByNorm;
