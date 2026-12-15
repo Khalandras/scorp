@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { OrgServiceOfferingApprovalStatus, scorpDb } from "@khalandras/db-scorp";
 import { getB2bApiUser } from "@/lib/b2b/b2b-api-auth";
 import { assertEngagementOrganization } from "@/lib/engagements/engagement-org-access";
+import { parseOrgOfferingBody } from "@/lib/b2b/org-offering-line";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -31,6 +32,8 @@ export async function PATCH(request: Request, { params }: Params) {
     unit?: string;
     active?: boolean;
     sortOrder?: number;
+    lineType?: string;
+    termsJson?: unknown;
     action?: "submit_cabinet";
   };
   try {
@@ -60,10 +63,30 @@ export async function PATCH(request: Request, { params }: Params) {
   const data: Record<string, unknown> = {};
   if (body.label != null) data.label = body.label.trim();
   if (body.description != null) data.description = body.description.trim();
-  if (body.unitPrice != null) data.unitPrice = Math.round(Number(body.unitPrice));
   if (body.unit != null) data.unit = body.unit.trim() || "forfait";
   if (body.active != null) data.active = body.active;
   if (body.sortOrder != null) data.sortOrder = body.sortOrder;
+
+  const touchesPricing =
+    body.lineType != null || body.termsJson != null || body.unitPrice != null || body.label != null;
+  if (touchesPricing) {
+    const merged = {
+      label: (body.label ?? access.offering.label) as string,
+      description: (body.description ?? access.offering.description) as string,
+      unitPrice: body.unitPrice ?? access.offering.unitPrice,
+      unit: (body.unit ?? access.offering.unit) as string,
+      lineType: (body.lineType ?? access.offering.lineType) as string,
+      termsJson: body.termsJson ?? access.offering.termsJson,
+    };
+    const parsed = parseOrgOfferingBody(merged);
+    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
+    data.label = parsed.data.label;
+    data.description = parsed.data.description;
+    data.lineType = parsed.data.lineType;
+    data.unitPrice = parsed.data.unitPrice;
+    data.termsJson = parsed.data.termsJson;
+    data.unit = parsed.data.unit;
+  }
 
   if (
     Object.keys(data).length > 0 &&

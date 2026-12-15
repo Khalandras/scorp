@@ -7,6 +7,7 @@ import {
   type EmployerOrganizationStatus,
   type InterOrgAgreement,
   type User,
+  scorpDb,
 } from "@khalandras/db-scorp";
 
 type OrgRef = {
@@ -112,6 +113,26 @@ export function isB2bCounterpartyViewer(
   if (isContractsStaff(user)) return false;
   if (canViewAsAuthorParty(user, agreement, authorOrg, ctx)) return false;
   return canViewAsCounterpartyParty(user, agreement, counterpartyOrg, ctx);
+}
+
+/** Rédacteur A d'un brouillon peut parcourir le catalogue B approuvé pour cet accord. */
+export async function canPickCounterpartyCatalog(
+  user: Pick<User, "id" | "siteRole">,
+  agreementId: string,
+  counterpartyOrgId: string,
+): Promise<boolean> {
+  const row = await scorpDb.interOrgAgreement.findUnique({
+    where: { id: agreementId },
+    include: {
+      authorOrg: { select: { id: true, ownerUserId: true, createdByUserId: true, status: true } },
+    },
+  });
+  if (!row) return false;
+  if (row.counterpartyOrgId !== counterpartyOrgId) return false;
+  if (isContractsStaff(user)) return true;
+  const ctx = await loadClientOrgContext(user.id);
+  if (!canEditInterOrgDraft(user, row.authorOrg, ctx)) return false;
+  return true;
 }
 
 export async function isB2bCounterpartyViewerAsync(

@@ -10,13 +10,8 @@ import {
   scorpDb,
 } from "@khalandras/db-scorp";
 import { getB2bTemplate, resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
-import {
-  applyOrgsToB2bParams,
-  sumSelectedOfferings,
-  normalizeOfferingKind,
-  type SelectedOfferingLine,
-} from "@/lib/b2b/b2b-org-prefill";
-import { formatB2bEnrichmentBlocks } from "@/lib/b2b/b2b-enrichment-blocks";
+import { normalizeOfferingKind, type SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
+import { enrichB2bAgreementParams } from "@/lib/b2b/b2b-enrich-params";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
 import { validateOfferingsForActivation } from "@/lib/b2b/b2b-activation-validation";
 import { newB2bReference } from "@/lib/b2b/b2b-reference";
@@ -97,53 +92,6 @@ function assertPayer(authorOrgId: string, counterpartyOrgId: string, payerOrgId:
   }
 }
 
-function enrichParams(
-  sectorId: string,
-  partyA: Prisma.EmployerOrganizationGetPayload<{ select: typeof orgSelect }>,
-  partyB: Prisma.EmployerOrganizationGetPayload<{ select: typeof orgSelect }>,
-  selected: SelectedOfferingLine[],
-  articles: B2bCustomArticle[],
-  params: Record<string, unknown>,
-  meta: {
-    activationMode: InterOrgActivationMode;
-    cabinetVisaPolicy: InterOrgCabinetVisaPolicy;
-    coPresentNote?: string | null;
-    activatedAt?: Date | null;
-  },
-): Record<string, unknown> {
-  let merged = applyOrgsToB2bParams(partyA, partyB, sectorId, params);
-  const blocks = formatB2bEnrichmentBlocks({
-    lines: selected,
-    articles,
-    partyALegalName: partyA.legalName ?? partyA.displayName,
-    partyBLegalName: partyB.legalName ?? partyB.displayName,
-    activationMode: meta.activationMode,
-    cabinetVisaPolicy: meta.cabinetVisaPolicy,
-    coPresentNote: meta.coPresentNote ?? undefined,
-    activatedAt: meta.activatedAt,
-  });
-  const total = sumSelectedOfferings(selected);
-  const modules = {
-    ...(typeof merged.modules === "object" && merged.modules ? merged.modules : {}),
-    remises: Number(merged.remisePercent ?? 0) > 0,
-    inKind: Boolean(blocks.inKindBlock?.trim()),
-    customArticles: Boolean(blocks.customArticlesBlock?.trim()),
-    discountsDetail: Boolean(blocks.discountsBlock?.trim()),
-    cabinetVisaRequired: meta.cabinetVisaPolicy === "REQUIRED_BEFORE_ACTIVE",
-    coPresent:
-      meta.activationMode === "CO_PRESENT_ATTEST" || meta.activationMode === "CO_PRESENT_DUAL",
-    cabinetVisaOptional: meta.cabinetVisaPolicy === "OPTIONAL_AFTER",
-    cabinetVisaNone: meta.cabinetVisaPolicy === "NONE",
-  };
-  merged = {
-    ...merged,
-    ...blocks,
-    packageTotal: total,
-    modules,
-  };
-  return merged;
-}
-
 export async function createInterOrgDraft(user: User, input: CreateDraftInput) {
   assertPayer(input.authorOrgId, input.counterpartyOrgId, input.payerOrgId);
   const templateId = input.templateId?.trim() || "convention_cadre";
@@ -167,7 +115,7 @@ export async function createInterOrgDraft(user: User, input: CreateDraftInput) {
   const cabinetVisaPolicy =
     input.cabinetVisaPolicy ??
     (activationMode === "ASYNC" ? "REQUIRED_BEFORE_ACTIVE" : "NONE");
-  const params = enrichParams(
+  const params = enrichB2bAgreementParams(
     input.sectorId,
     author,
     counterparty,
@@ -264,7 +212,7 @@ export async function updateInterOrgAgreement(
   }
 
   const baseParams = { ...(row.paramsJson as Record<string, unknown>), ...(patch.params ?? {}) };
-  const params = enrichParams(sectorId, author, counterparty, selected, articles, baseParams, {
+  const params = enrichB2bAgreementParams(sectorId, author, counterparty, selected, articles, baseParams, {
     activationMode,
     cabinetVisaPolicy,
     coPresentNote: row.coPresentNote,
@@ -514,7 +462,7 @@ async function refreshParamsForActivation(
   const selected = (row.selectedOfferingsJson as SelectedOfferingLine[] | null) ?? [];
   const articles = parseArticles(row.customArticlesJson);
   const base = row.paramsJson as Record<string, unknown>;
-  const params = enrichParams(row.sectorId, author, counterparty, selected, articles, base, {
+  const params = enrichB2bAgreementParams(row.sectorId, author, counterparty, selected, articles, base, {
     activationMode: row.activationMode,
     cabinetVisaPolicy: row.cabinetVisaPolicy,
     coPresentNote: row.coPresentNote,

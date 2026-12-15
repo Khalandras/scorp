@@ -43,6 +43,14 @@ enum OrgServiceOfferingApprovalStatus {
   REJECTED
 }
 
+enum OrgServiceOfferingLineType {
+  money
+  discount
+  in_kind_quota
+  in_kind_credit
+  custom_article
+}
+
 enum InterOrgAgreementStatus {
   DRAFT
   PENDING_COUNTERPARTY
@@ -378,61 +386,62 @@ model User {
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 
-  profile                               UserProfile?
-  accessRequests                        AccessRequest[]
-  moderationLogs                        ModerationLog[]                 @relation("ModerationActor")
-  moderationLogsAcknowledged            ModerationLog[]                 @relation("ModerationAcknowledgedBy")
-  mattersAsClient                       Matter[]                        @relation("MatterClient")
-  clientRecordsLinked                   ClientRecord[]                  @relation("ClientRecordPortalUser")
-  clientRecordsCreated                  ClientRecord[]                  @relation("ClientRecordCreatedBy")
-  matterAssignments                     MatterAssignment[]              @relation("MatterAssignmentUser")
-  matterAssignmentsMade                 MatterAssignment[]              @relation("MatterAssignmentAssignedBy")
-  matterEvents                          MatterEvent[]
-  commisPresencesAsLawyer               CommisPresence[]                @relation("CommisPresenceLawyer")
-  commisPresencesCreated                CommisPresence[]                @relation("CommisPresenceCreatedBy")
-  matterTimeSessions                    MatterTimeSession[]
-  matterTasksAssigned                   MatterTask[]                    @relation("MatterTaskAssignee")
-  matterTasksCreated                    MatterTask[]                    @relation("MatterTaskCreator")
-  matterInternalNotes                   MatterInternalNote[]
-  matterAuditLogs                       MatterAuditLog[]
-  matterExportsCreated                  MatterExport[]
-  portalNotifications                   PortalNotification[]
-  evidenceVerified                      PoliceReportAttachment[]        @relation("EvidenceVerifiedBy")
-  matterFavorites                       MatterUserFavorite[]
-  reports                               PoliceReport[]
-  policeReportAttachmentsCreated        PoliceReportAttachment[]        @relation("PoliceReportAttachmentCreatedBy")
-  evaluations                           SentenceEvaluation[]
-  attachments                           Attachment[]                    @relation("AttachmentUploader")
-  sightingAuthor                        Sighting[]
-  employerOrganizationsOwned            EmployerOrganization[]          @relation("EmployerOrgOwner")
-  employerOrganizationsCreated          EmployerOrganization[]          @relation("EmployerOrgCreatedBy")
-  employmentContractsOwned              EmploymentContract[]            @relation("EmploymentContractOwner")
-  employmentContractsCreated            EmploymentContract[]            @relation("EmploymentContractCreatedBy")
-  clientEngagementsCreated              ClientEngagement[]              @relation("ClientEngagementCreatedBy")
-  clientEngagementsUpdated              ClientEngagement[]              @relation("ClientEngagementUpdatedBy")
-  clientEngagementRevisions             ClientEngagementRevision[]      @relation("ClientEngagementRevisionAuthor")
-  clientEngagementPreviewInvitesCreated ClientEngagementPreviewInvite[] @relation("ClientEngagementPreviewInviteAuthor")
-  organizationMembers                   OrganizationMember[]
-  inboxThreadsAsClient                  InboxThread[]                   @relation("InboxClientUser")
-  inboxThreadsAssigned                  InboxThread[]                   @relation("InboxAssignedTo")
-  inboxMessagesAuthored                 InboxMessage[]                  @relation("InboxMessageAuthor")
-  portalInvitesCreated                  PortalInvite[]                  @relation("PortalInviteCreatedBy")
-  portalInvitesConsumed                 PortalInvite[]                  @relation("PortalInviteConsumedBy")
-  portalInvitesReserved                 PortalInvite[]                  @relation("PortalInviteReservedFor")
-  patronAttachmentRequests              PatronAttachmentRequest[]       @relation("PatronAttachmentRequester")
-  patronAttachmentResolved              PatronAttachmentRequest[]       @relation("PatronAttachmentResolver")
-  interOrgAgreementsCreated             InterOrgAgreement[]             @relation("InterOrgAgreementCreatedBy")
-  interOrgAgreementsUpdated             InterOrgAgreement[]             @relation("InterOrgAgreementUpdatedBy")
-  interOrgCabinetDecisions              InterOrgAgreement[]             @relation("InterOrgAgreementCabinetBy")
-  orgServiceOfferingsApproved           OrgServiceOffering[]            @relation("OrgServiceOfferingApprovedBy")
-  hostedAssetsUploaded                  HostedAsset[]                   @relation("HostedAssetUploader")
-  accountClaimsSubmitted                AccountClaimRequest[]           @relation("AccountClaimRequester")
-  accountClaimsReviewed                 AccountClaimRequest[]           @relation("AccountClaimReviewer")
-  crmInteractionLogsAuthored            CrmInteractionLog[]
-  procedureActsCreated                  ProcedureAct[]                  @relation("ProcedureActCreatedBy")
-  procedureActsUpdated                  ProcedureAct[]                  @relation("ProcedureActUpdatedBy")
-  procedureActRevisions                 ProcedureActRevision[]          @relation("ProcedureActRevisionAuthor")
-  ledgerEdgesCreated                    LedgerEdge[]                    @relation("LedgerEdgeCreatedBy")
+  profile                                  UserProfile?
+  accessRequests                           AccessRequest[]
+  moderationLogs                           ModerationLog[]                 @relation("ModerationActor")
+  moderationLogsAcknowledged               ModerationLog[]                 @relation("ModerationAcknowledgedBy")
+  mattersAsClient                          Matter[]                        @relation("MatterClient")
+  clientRecordsLinked                      ClientRecord[]                  @relation("ClientRecordPortalUser")
+  clientRecordsCreated                     ClientRecord[]                  @relation("ClientRecordCreatedBy")
+  matterAssignments                        MatterAssignment[]              @relation("MatterAssignmentUser")
+  matterAssignmentsMade                    MatterAssignment[]              @relation("MatterAssignmentAssignedBy")
+  matterEvents                             MatterEvent[]
+  commisPresencesAsLawyer                  CommisPresence[]                @relation("CommisPresenceLawyer")
+  commisPresencesCreated                   CommisPresence[]                @relation("CommisPresenceCreatedBy")
+  matterTimeSessions                       MatterTimeSession[]
+  matterTasksAssigned                      MatterTask[]                    @relation("MatterTaskAssignee")
+  matterTasksCreated                       MatterTask[]                    @relation("MatterTaskCreator")
+  matterInternalNotes                      MatterInternalNote[]
+  matterAuditLogs                          MatterAuditLog[]
+  matterExportsCreated                     MatterExport[]
+  portalNotifications                      PortalNotification[]
+  evidenceVerified                         PoliceReportAttachment[]        @relation("EvidenceVerifiedBy")
+  matterFavorites                          MatterUserFavorite[]
+  reports                                  PoliceReport[]
+  policeReportAttachmentsCreated           PoliceReportAttachment[]        @relation("PoliceReportAttachmentCreatedBy")
+  evaluations                              SentenceEvaluation[]
+  attachments                              Attachment[]                    @relation("AttachmentUploader")
+  sightingAuthor                           Sighting[]
+  employerOrganizationsOwned               EmployerOrganization[]          @relation("EmployerOrgOwner")
+  employerOrganizationsCreated             EmployerOrganization[]          @relation("EmployerOrgCreatedBy")
+  employmentContractsOwned                 EmploymentContract[]            @relation("EmploymentContractOwner")
+  employmentContractsCreated               EmploymentContract[]            @relation("EmploymentContractCreatedBy")
+  clientEngagementsCreated                 ClientEngagement[]              @relation("ClientEngagementCreatedBy")
+  clientEngagementsUpdated                 ClientEngagement[]              @relation("ClientEngagementUpdatedBy")
+  clientEngagementRevisions                ClientEngagementRevision[]      @relation("ClientEngagementRevisionAuthor")
+  clientEngagementPreviewInvitesCreated    ClientEngagementPreviewInvite[] @relation("ClientEngagementPreviewInviteAuthor")
+  organizationMembers                      OrganizationMember[]
+  inboxThreadsAsClient                     InboxThread[]                   @relation("InboxClientUser")
+  inboxThreadsAssigned                     InboxThread[]                   @relation("InboxAssignedTo")
+  inboxMessagesAuthored                    InboxMessage[]                  @relation("InboxMessageAuthor")
+  portalInvitesCreated                     PortalInvite[]                  @relation("PortalInviteCreatedBy")
+  portalInvitesConsumed                    PortalInvite[]                  @relation("PortalInviteConsumedBy")
+  portalInvitesReserved                    PortalInvite[]                  @relation("PortalInviteReservedFor")
+  patronAttachmentRequests                 PatronAttachmentRequest[]       @relation("PatronAttachmentRequester")
+  patronAttachmentResolved                 PatronAttachmentRequest[]       @relation("PatronAttachmentResolver")
+  interOrgAgreementsCreated                InterOrgAgreement[]             @relation("InterOrgAgreementCreatedBy")
+  interOrgAgreementsUpdated                InterOrgAgreement[]             @relation("InterOrgAgreementUpdatedBy")
+  interOrgCabinetDecisions                 InterOrgAgreement[]             @relation("InterOrgAgreementCabinetBy")
+  interOrgAgreementsSharedWithCounterparty InterOrgAgreement[]             @relation("InterOrgAgreementSharedBy")
+  orgServiceOfferingsApproved              OrgServiceOffering[]            @relation("OrgServiceOfferingApprovedBy")
+  hostedAssetsUploaded                     HostedAsset[]                   @relation("HostedAssetUploader")
+  accountClaimsSubmitted                   AccountClaimRequest[]           @relation("AccountClaimRequester")
+  accountClaimsReviewed                    AccountClaimRequest[]           @relation("AccountClaimReviewer")
+  crmInteractionLogsAuthored               CrmInteractionLog[]
+  procedureActsCreated                     ProcedureAct[]                  @relation("ProcedureActCreatedBy")
+  procedureActsUpdated                     ProcedureAct[]                  @relation("ProcedureActUpdatedBy")
+  procedureActRevisions                    ProcedureActRevision[]          @relation("ProcedureActRevisionAuthor")
+  ledgerEdgesCreated                       LedgerEdge[]                    @relation("LedgerEdgeCreatedBy")
 
   @@index([discordId])
   @@index([loginUsername])
@@ -1343,6 +1352,8 @@ model OrgServiceOffering {
   employerOrganization   EmployerOrganization             @relation(fields: [employerOrganizationId], references: [id], onDelete: Cascade)
   label                  String
   description            String                           @default("") @db.Text
+  lineType               OrgServiceOfferingLineType       @default(money)
+  termsJson              Json?
   unitPrice              Int
   unit                   String                           @default("forfait")
   active                 Boolean                          @default(true)
@@ -1362,52 +1373,55 @@ model OrgServiceOffering {
 }
 
 model InterOrgAgreement {
-  id                     String                     @id @default(cuid())
-  reference              String                     @unique
-  templateId             String                     @default("convention_cadre")
-  status                 InterOrgAgreementStatus    @default(DRAFT)
-  title                  String
-  authorOrgId            String
-  authorOrg              EmployerOrganization       @relation("InterOrgAgreementAuthor", fields: [authorOrgId], references: [id], onDelete: Restrict)
-  counterpartyOrgId      String
-  counterpartyOrg        EmployerOrganization       @relation("InterOrgAgreementCounterparty", fields: [counterpartyOrgId], references: [id], onDelete: Restrict)
-  payerOrgId             String
-  payerOrg               EmployerOrganization       @relation("InterOrgAgreementPayer", fields: [payerOrgId], references: [id], onDelete: Restrict)
-  matterId               String?
-  matter                 Matter?                    @relation(fields: [matterId], references: [id], onDelete: SetNull)
-  sectorId               String
-  paramsJson             Json
-  selectedOfferingsJson  Json                       @default("[]")
-  customArticlesJson     Json                       @default("[]")
-  activationMode         InterOrgActivationMode     @default(CO_PRESENT_ATTEST)
-  cabinetVisaPolicy      InterOrgCabinetVisaPolicy  @default(NONE)
-  cabinetVisaStatus      InterOrgCabinetVisaStatus  @default(NOT_REQUESTED)
-  activatedAt            DateTime?
-  partyAConfirmedAt      DateTime?
-  partyBConfirmedAt      DateTime?
-  coPresentNote          String?                    @db.Text
-  pdfStorageKey          String?
-  pdfUpdatedAt           DateTime?
-  sheetUpdatedAt         DateTime?
-  sheetPageCount         Int?
-  sheetRasterStatus      ContractSheetRasterStatus?
-  createdByUserId        String
-  createdBy              User                       @relation("InterOrgAgreementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
-  updatedByUserId        String?
-  updatedBy              User?                      @relation("InterOrgAgreementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
-  sentAt                 DateTime?
-  counterpartyAcceptedAt DateTime?
-  counterpartyRejectedAt DateTime?
-  submittedToCabinetAt   DateTime?
-  cabinetDecidedAt       DateTime?
-  cabinetDecisionNote    String?                    @db.Text
-  cabinetDecidedByUserId String?
-  cabinetDecidedBy       User?                      @relation("InterOrgAgreementCabinetBy", fields: [cabinetDecidedByUserId], references: [id], onDelete: SetNull)
-  hostedAssetIdFull      String?                    @unique
-  hostedAssetFull        HostedAsset?               @relation("InterOrgAgreementHostedFull", fields: [hostedAssetIdFull], references: [id], onDelete: SetNull)
-  createdAt              DateTime                   @default(now())
-  updatedAt              DateTime                   @updatedAt
-  portalInvites          PortalInvite[]
+  id                         String                     @id @default(cuid())
+  reference                  String                     @unique
+  templateId                 String                     @default("convention_cadre")
+  status                     InterOrgAgreementStatus    @default(DRAFT)
+  title                      String
+  authorOrgId                String
+  authorOrg                  EmployerOrganization       @relation("InterOrgAgreementAuthor", fields: [authorOrgId], references: [id], onDelete: Restrict)
+  counterpartyOrgId          String
+  counterpartyOrg            EmployerOrganization       @relation("InterOrgAgreementCounterparty", fields: [counterpartyOrgId], references: [id], onDelete: Restrict)
+  payerOrgId                 String
+  payerOrg                   EmployerOrganization       @relation("InterOrgAgreementPayer", fields: [payerOrgId], references: [id], onDelete: Restrict)
+  matterId                   String?
+  matter                     Matter?                    @relation(fields: [matterId], references: [id], onDelete: SetNull)
+  sectorId                   String
+  paramsJson                 Json
+  selectedOfferingsJson      Json                       @default("[]")
+  customArticlesJson         Json                       @default("[]")
+  activationMode             InterOrgActivationMode     @default(CO_PRESENT_ATTEST)
+  cabinetVisaPolicy          InterOrgCabinetVisaPolicy  @default(NONE)
+  cabinetVisaStatus          InterOrgCabinetVisaStatus  @default(NOT_REQUESTED)
+  activatedAt                DateTime?
+  partyAConfirmedAt          DateTime?
+  partyBConfirmedAt          DateTime?
+  coPresentNote              String?                    @db.Text
+  pdfStorageKey              String?
+  pdfUpdatedAt               DateTime?
+  sheetUpdatedAt             DateTime?
+  sheetPageCount             Int?
+  sheetRasterStatus          ContractSheetRasterStatus?
+  createdByUserId            String
+  createdBy                  User                       @relation("InterOrgAgreementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedByUserId            String?
+  updatedBy                  User?                      @relation("InterOrgAgreementUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+  sentAt                     DateTime?
+  counterpartySharedAt       DateTime?
+  counterpartySharedByUserId String?
+  counterpartySharedBy       User?                      @relation("InterOrgAgreementSharedBy", fields: [counterpartySharedByUserId], references: [id], onDelete: SetNull)
+  counterpartyAcceptedAt     DateTime?
+  counterpartyRejectedAt     DateTime?
+  submittedToCabinetAt       DateTime?
+  cabinetDecidedAt           DateTime?
+  cabinetDecisionNote        String?                    @db.Text
+  cabinetDecidedByUserId     String?
+  cabinetDecidedBy           User?                      @relation("InterOrgAgreementCabinetBy", fields: [cabinetDecidedByUserId], references: [id], onDelete: SetNull)
+  hostedAssetIdFull          String?                    @unique
+  hostedAssetFull            HostedAsset?               @relation("InterOrgAgreementHostedFull", fields: [hostedAssetIdFull], references: [id], onDelete: SetNull)
+  createdAt                  DateTime                   @default(now())
+  updatedAt                  DateTime                   @updatedAt
+  portalInvites              PortalInvite[]
 
   @@index([status])
   @@index([authorOrgId])

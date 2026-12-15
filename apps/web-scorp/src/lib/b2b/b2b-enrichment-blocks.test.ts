@@ -26,4 +26,28 @@ describe("formatB2bEnrichmentBlocks", () => {
     assert.ok(blocks.inKindBlock.includes("5"));
     assert.ok(blocks.inKindBlock.includes("Réparation gratuite"));
   });
+
+  it("remise catalogue hors lineItemsBlock", () => {
+    const blocks = formatB2bEnrichmentBlocks({
+      lines: [
+        {
+          kind: "org_catalog",
+          id: "o1",
+          offeringId: "o1",
+          label: "Remise 30 %",
+          unitPrice: 0,
+          lineType: "discount",
+          discountPercent: 30,
+          direction: "a_to_b",
+        },
+      ],
+      articles: [],
+      partyALegalName: "A",
+      partyBLegalName: "B",
+      activationMode: "CO_PRESENT_ATTEST",
+      cabinetVisaPolicy: "NONE",
+    });
+    assert.ok(blocks.discountsBlock.includes("30"));
+    assert.ok(!blocks.lineItemsBlock?.includes("30 USD"));
+  });
 });

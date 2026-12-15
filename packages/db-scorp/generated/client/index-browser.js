@@ -735,6 +735,8 @@ exports.Prisma.OrgServiceOfferingScalarFieldEnum = {
   employerOrganizationId: 'employerOrganizationId',
   label: 'label',
   description: 'description',
+  lineType: 'lineType',
+  termsJson: 'termsJson',
   unitPrice: 'unitPrice',
   unit: 'unit',
   active: 'active',
@@ -777,6 +779,8 @@ exports.Prisma.InterOrgAgreementScalarFieldEnum = {
   createdByUserId: 'createdByUserId',
   updatedByUserId: 'updatedByUserId',
   sentAt: 'sentAt',
+  counterpartySharedAt: 'counterpartySharedAt',
+  counterpartySharedByUserId: 'counterpartySharedByUserId',
   counterpartyAcceptedAt: 'counterpartyAcceptedAt',
   counterpartyRejectedAt: 'counterpartyRejectedAt',
   submittedToCabinetAt: 'submittedToCabinetAt',
@@ -1203,6 +1207,14 @@ exports.InboxThreadSource = exports.$Enums.InboxThreadSource = {
 exports.InboxMessageVisibility = exports.$Enums.InboxMessageVisibility = {
   CLIENT: 'CLIENT',
   INTERNAL_NOTE: 'INTERNAL_NOTE'
+};
+
+exports.OrgServiceOfferingLineType = exports.$Enums.OrgServiceOfferingLineType = {
+  money: 'money',
+  discount: 'discount',
+  in_kind_quota: 'in_kind_quota',
+  in_kind_credit: 'in_kind_credit',
+  custom_article: 'custom_article'
 };
 
 exports.OrgServiceOfferingApprovalStatus = exports.$Enums.OrgServiceOfferingApprovalStatus = {

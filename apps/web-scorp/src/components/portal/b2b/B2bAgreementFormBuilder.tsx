@@ -32,7 +32,13 @@ import {
   type WizardStepId,
 } from "@/lib/b2b/b2b-convention-wizard";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
-import { defaultLineType, type B2bOfferingLineType } from "@/lib/b2b/b2b-line-types";
+import { defaultLineType, type B2bOfferingDirection, type B2bOfferingLineType } from "@/lib/b2b/b2b-line-types";
+import {
+  formatOrgOfferingChipLabel,
+  orgOfferingToSelectedLine,
+  selectedLineToOrgOfferingDraft,
+  type OrgOfferingRow,
+} from "@/lib/b2b/org-offering-line";
 import type { OrgServiceOfferingApprovalStatus } from "@khalandras/db-scorp";
 
 type SectorOption = { id: string; labelFr: string };
@@ -61,12 +67,7 @@ type AgreementPayload = {
   matterId?: string | null;
 };
 
-type CatalogOffering = {
-  id: string;
-  label: string;
-  description: string;
-  unitPrice: number;
-  unit: string;
+type CatalogOffering = OrgOfferingRow & {
   approvalStatus: OrgServiceOfferingApprovalStatus;
   active: boolean;
 };
@@ -174,6 +175,7 @@ export function B2bAgreementFormBuilder({
   const [coPresentAttested, setCoPresentAttested] = useState(false);
   const [sectorPresets, setSectorPresets] = useState<SectorOfferingPreset[]>([]);
   const [catalog, setCatalog] = useState<CatalogOffering[]>([]);
+  const [counterpartyCatalog, setCounterpartyCatalog] = useState<CatalogOffering[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [agreement, setAgreement] = useState<AgreementPayload | null>(initial ?? null);
@@ -312,6 +314,24 @@ export function B2bAgreementFormBuilder({
     setCatalog((data.offerings as CatalogOffering[]).filter((o) => o.active));
   }, [authorOrgId]);
 
+  const loadCounterpartyCatalog = useCallback(async () => {
+    if (!counterpartyId || !id || counterpartyId === authorOrgId) {
+      setCounterpartyCatalog([]);
+      return;
+    }
+    const q = new URLSearchParams({
+      organizationId: counterpartyId,
+      counterpartyForAgreementId: id,
+    });
+    const res = await fetch(`/api/portal/b2b/org-service-offerings?${q}`);
+    if (!res.ok) {
+      setCounterpartyCatalog([]);
+      return;
+    }
+    const data = await res.json();
+    setCounterpartyCatalog(data.offerings as CatalogOffering[]);
+  }, [authorOrgId, counterpartyId, id]);
+
   const loadSectorPresets = useCallback(async () => {
     const res = await fetch(`/api/portal/b2b/sector-offerings?sectorId=${encodeURIComponent(sectorId)}`);
     if (!res.ok) {
@@ -338,6 +358,10 @@ export function B2bAgreementFormBuilder({
   useEffect(() => {
     void loadCatalog();
   }, [loadCatalog]);
+
+  useEffect(() => {
+    void loadCounterpartyCatalog();
+  }, [loadCounterpartyCatalog]);
 
   useEffect(() => {
     void loadSectorPresets();
@@ -542,23 +566,11 @@ export function B2bAgreementFormBuilder({
     ]);
   }
 
-  function addCatalogLine(o: CatalogOffering) {
-    setSelected((prev) => [
-      ...prev,
-      {
-        kind: "org_catalog",
-        id: o.id,
-        offeringId: o.id,
-        label: o.label,
-        description: o.description,
-        unitPrice: o.unitPrice,
-        unit: o.unit,
-        quantity: 1,
-      },
-    ]);
+  function addCatalogLine(o: CatalogOffering, direction: B2bOfferingDirection) {
+    setSelected((prev) => [...prev, orgOfferingToSelectedLine(o, direction)]);
   }
 
-  function addAdHocLine() {
+  function addAdHocLine(direction: B2bOfferingDirection) {
     if (!adHocDraft.label.trim()) return;
     const lt = adHocDraft.lineType;
     const base = {
@@ -566,7 +578,7 @@ export function B2bAgreementFormBuilder({
       id: `adhoc-${Date.now()}`,
       label: adHocDraft.label.trim(),
       lineType: lt,
-      direction: "a_to_b" as const,
+      direction,
       unit: "forfait",
       quantity: 1,
     };
@@ -588,7 +600,7 @@ export function B2bAgreementFormBuilder({
     } else if (lt === "discount") {
       const pct = Number(adHocDraft.discountPercent || adHocDraft.unitPrice);
       if (!Number.isFinite(pct)) return;
-      setSelected((prev) => [...prev, { ...base, unitPrice: pct, discountPercent: pct }]);
+      setSelected((prev) => [...prev, { ...base, unitPrice: 0, discountPercent: pct }]);
     } else if (lt === "in_kind_credit") {
       const cap = Number(adHocDraft.unitPrice);
       if (!Number.isFinite(cap) || cap <= 0) return;
@@ -612,18 +624,18 @@ export function B2bAgreementFormBuilder({
     });
   }
 
-  function addQuickAdvantageDiscount() {
+  function addQuickAdvantageDiscount(direction: B2bOfferingDirection = "a_to_b") {
     setSelected((prev) => [
       ...prev,
       {
         kind: "ad_hoc" as const,
         id: `adhoc-${Date.now()}`,
-        label: "Remise partenaire 10 %",
+        label: direction === "b_to_a" ? "Remise partenaire 10 % (B vers A)" : "Remise partenaire 10 %",
         lineType: "discount" as const,
-        direction: "a_to_b" as const,
+        direction,
         unit: "forfait",
         quantity: 1,
-        unitPrice: 10,
+        unitPrice: 0,
         discountPercent: 10,
       },
     ]);
@@ -642,7 +654,7 @@ export function B2bAgreementFormBuilder({
     ]);
   }
 
-  function addQuickFreeServices() {
+  function addQuickFreeServices(direction: B2bOfferingDirection = "a_to_b") {
     setSelected((prev) => [
       ...prev,
       {
@@ -650,7 +662,7 @@ export function B2bAgreementFormBuilder({
         id: `adhoc-${Date.now()}`,
         label: "Prestations offertes",
         lineType: "in_kind_quota" as const,
-        direction: "a_to_b" as const,
+        direction,
         unit: "forfait",
         quantity: 1,
         unitPrice: 0,
@@ -659,6 +671,11 @@ export function B2bAgreementFormBuilder({
         serviceLabel: "Prestations offertes",
       },
     ]);
+  }
+
+  function lineOfferedByLabel(line: SelectedOfferingLine): string {
+    if (line.direction === "b_to_a") return `Offert par ${counterpartyName}`;
+    return `Offert par ${authorOrgName}`;
   }
 
   function addCustomArticle() {
@@ -681,14 +698,18 @@ export function B2bAgreementFormBuilder({
   }
 
   async function saveAdHocAsOffering(line: SelectedOfferingLine) {
+    const draft = selectedLineToOrgOfferingDraft(line);
     setBusy(true);
     await fetch("/api/portal/b2b/org-service-offerings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         organizationId: authorOrgId,
-        label: line.label,
-        unitPrice: line.unitPrice,
+        label: draft.label,
+        description: draft.description,
+        lineType: draft.lineType,
+        unitPrice: draft.unitPrice,
+        termsJson: draft.termsJson,
       }),
     });
     setBusy(false);
@@ -704,6 +725,82 @@ export function B2bAgreementFormBuilder({
     status === "DRAFT";
   const effectiveMode = (agreement?.activationMode ?? activationMode ?? "CO_PRESENT_ATTEST") as B2bActivationMode;
   const useDefaultSignPath = effectiveMode === "CO_PRESENT_ATTEST" && status === "DRAFT";
+
+  function renderAdHocRow(direction: B2bOfferingDirection) {
+    return (
+      <>
+        {effectiveMode === "ASYNC" ? (
+          <p className="mt-2 text-xs text-amber-100">{facadePortalB2b.adHocWarning}</p>
+        ) : (
+          <p className="mt-2 text-xs text-[var(--scorp-muted)]">{facadePortalB2b.adHocAllowedCoPresent}</p>
+        )}
+        <div className="mt-2 flex flex-wrap gap-2">
+          <select
+            className="scorp-field text-sm"
+            value={adHocDraft.lineType}
+            onChange={(e) => setAdHocDraft((d) => ({ ...d, lineType: e.target.value as B2bOfferingLineType }))}
+          >
+            <option value="money">{facadePortalB2b.lineTypeMoney}</option>
+            <option value="in_kind_quota">{facadePortalB2b.lineTypeInKindQuota}</option>
+            <option value="in_kind_credit">{facadePortalB2b.lineTypeInKindCredit}</option>
+            <option value="discount">{facadePortalB2b.lineTypeDiscount}</option>
+            <option value="custom_article">{facadePortalB2b.lineTypeCustomArticle}</option>
+          </select>
+          <input
+            className="scorp-field text-sm"
+            placeholder="Libellé"
+            value={adHocDraft.label}
+            onChange={(e) => setAdHocDraft((d) => ({ ...d, label: e.target.value }))}
+          />
+          {adHocDraft.lineType === "money" ? (
+            <input
+              className="scorp-field w-28 text-sm"
+              placeholder="USD"
+              inputMode="numeric"
+              value={adHocDraft.unitPrice}
+              onChange={(e) => setAdHocDraft((d) => ({ ...d, unitPrice: e.target.value }))}
+            />
+          ) : null}
+          {adHocDraft.lineType === "in_kind_quota" ? (
+            <>
+              <input
+                className="scorp-field w-20 text-sm"
+                placeholder="Qté"
+                value={adHocDraft.quotaQuantity}
+                onChange={(e) => setAdHocDraft((d) => ({ ...d, quotaQuantity: e.target.value }))}
+              />
+              <input
+                className="scorp-field w-24 text-sm"
+                placeholder="Période"
+                value={adHocDraft.periodLabel}
+                onChange={(e) => setAdHocDraft((d) => ({ ...d, periodLabel: e.target.value }))}
+              />
+            </>
+          ) : null}
+          {adHocDraft.lineType === "in_kind_credit" ? (
+            <input
+              className="scorp-field w-28 text-sm"
+              placeholder="Plafond USD"
+              inputMode="numeric"
+              value={adHocDraft.unitPrice}
+              onChange={(e) => setAdHocDraft((d) => ({ ...d, unitPrice: e.target.value }))}
+            />
+          ) : null}
+          {adHocDraft.lineType === "discount" ? (
+            <input
+              className="scorp-field w-20 text-sm"
+              placeholder="%"
+              value={adHocDraft.discountPercent}
+              onChange={(e) => setAdHocDraft((d) => ({ ...d, discountPercent: e.target.value }))}
+            />
+          ) : null}
+          <button type="button" className="scorp-btn-secondary text-sm" onClick={() => addAdHocLine(direction)}>
+            Ajouter
+          </button>
+        </div>
+      </>
+    );
+  }
   const hasDiscountLines = selected.some((l) => defaultLineType(l) === "discount");
   const editable = !counterpartyViewer && (status === "DRAFT" || status === "ACTIVE");
   const contentEditable =
@@ -995,6 +1092,9 @@ export function B2bAgreementFormBuilder({
           {selected.map((line) => (
             <li key={line.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--scorp-border)] px-2 py-1">
               <span>
+                <span className="mr-2 rounded bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--scorp-muted)]">
+                  {lineOfferedByLabel(line)}
+                </span>
                 {formatB2bSelectedLineSummary(line)}
                 {line.kind === "ad_hoc" || line.kind === "custom" ? (
                   <span className="ml-1 text-xs text-amber-200">(ponctuelle)</span>
@@ -1002,7 +1102,7 @@ export function B2bAgreementFormBuilder({
               </span>
               {contentEditable ? (
                 <span className="flex gap-2">
-                  {line.kind === "ad_hoc" ? (
+                  {line.kind === "ad_hoc" && line.direction !== "b_to_a" ? (
                     <button type="button" className="text-xs text-[var(--scorp-gold)] underline" onClick={() => void saveAdHocAsOffering(line)}>
                       Enregistrer comme offre
                     </button>
@@ -1041,25 +1141,24 @@ export function B2bAgreementFormBuilder({
             </div>
 
             <div className="border-t border-[var(--scorp-border)] pt-3">
-              <p className="text-xs text-white">{facadePortalB2b.orgCatalogTitle}</p>
-              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.orgCatalogLead}</p>
+              <p className="text-xs font-medium text-white">{facadePortalB2b.mesProduitsTitle} · {authorOrgName}</p>
+              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.mesProduitsLead}</p>
+              <p className="mt-1 text-xs text-white">{facadePortalB2b.orgCatalogTitle}</p>
               <Link href={catalogManageHref} className="scorp-link text-xs">
                 {facadePortalB2b.orgCatalogManageLink}
               </Link>
               <div className="mt-2 flex flex-wrap gap-2">
-                {catalog
-                  .filter((o) => o.active)
-                  .map((o) => (
-                    <button
-                      key={o.id}
-                      type="button"
-                      className="rounded border border-emerald-900/40 px-2 py-1 text-xs text-emerald-100"
-                      onClick={() => addCatalogLine(o)}
-                    >
-                      {o.label} · {o.unitPrice} USD
-                    </button>
-                  ))}
-                {catalog.filter((o) => o.active).length === 0 ? (
+                {catalog.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    className="rounded border border-emerald-900/40 px-2 py-1 text-xs text-emerald-100"
+                    onClick={() => addCatalogLine(o, "a_to_b")}
+                  >
+                    {formatOrgOfferingChipLabel(o)}
+                  </button>
+                ))}
+                {catalog.length === 0 ? (
                   <p className="text-xs text-[var(--scorp-muted)]">
                     {facadePortalB2b.catalogEmptyCta}{" "}
                     <Link href={catalogManageHref} className="scorp-link">
@@ -1068,92 +1167,57 @@ export function B2bAgreementFormBuilder({
                   </p>
                 ) : null}
               </div>
-            </div>
-
-            <div className="border-t border-[var(--scorp-border)] pt-3">
-              <p className="text-xs font-medium text-white">{facadePortalB2b.advantagesSectionTitle}</p>
+              <p className="mt-3 text-xs text-white">{facadePortalB2b.adHocFromAuthorTitle}</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" className="scorp-btn-secondary text-xs" onClick={addQuickAdvantageDiscount}>
+                <button type="button" className="scorp-btn-secondary text-xs" onClick={() => addQuickAdvantageDiscount("a_to_b")}>
                   Remise 10 %
                 </button>
                 <button type="button" className="scorp-btn-secondary text-xs" onClick={addQuickPayment30Article}>
                   Paiement à 30 jours
                 </button>
-                <button type="button" className="scorp-btn-secondary text-xs" onClick={addQuickFreeServices}>
+                <button type="button" className="scorp-btn-secondary text-xs" onClick={() => addQuickFreeServices("a_to_b")}>
                   Prestations offertes
                 </button>
               </div>
-              {effectiveMode === "ASYNC" ? (
-                <p className="mt-2 text-xs text-amber-100">{facadePortalB2b.adHocWarning}</p>
+              {renderAdHocRow("a_to_b")}
+            </div>
+
+            <div className="border-t border-[var(--scorp-border)] pt-3">
+              <p className="text-xs font-medium text-white">
+                {facadePortalB2b.counterpartyProductsTitle} · {counterpartyName}
+              </p>
+              <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.counterpartyProductsLead}</p>
+              {!counterpartyId ? (
+                <p className="mt-2 text-xs text-[var(--scorp-muted)]">Choisissez une contrepartie à l&apos;étape partenaire.</p>
+              ) : !id ? (
+                <p className="mt-2 text-xs text-[var(--scorp-muted)]">{facadePortalB2b.counterpartyCatalogNeedsDraft}</p>
               ) : (
-                <p className="mt-2 text-xs text-[var(--scorp-muted)]">{facadePortalB2b.adHocAllowedCoPresent}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {counterpartyCatalog.map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      className="rounded border border-sky-900/40 px-2 py-1 text-xs text-sky-100"
+                      onClick={() => addCatalogLine(o, "b_to_a")}
+                    >
+                      {formatOrgOfferingChipLabel(o)}
+                    </button>
+                  ))}
+                  {counterpartyCatalog.length === 0 ? (
+                    <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.counterpartyCatalogEmpty}</p>
+                  ) : null}
+                </div>
               )}
+              <p className="mt-3 text-xs text-white">{facadePortalB2b.adHocFromCounterpartyTitle}</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <select
-                  className="scorp-field text-sm"
-                  value={adHocDraft.lineType}
-                  onChange={(e) =>
-                    setAdHocDraft((d) => ({ ...d, lineType: e.target.value as B2bOfferingLineType }))
-                  }
-                >
-                  <option value="money">{facadePortalB2b.lineTypeMoney}</option>
-                  <option value="in_kind_quota">{facadePortalB2b.lineTypeInKindQuota}</option>
-                  <option value="in_kind_credit">{facadePortalB2b.lineTypeInKindCredit}</option>
-                  <option value="discount">{facadePortalB2b.lineTypeDiscount}</option>
-                  <option value="custom_article">{facadePortalB2b.lineTypeCustomArticle}</option>
-                </select>
-                <input
-                  className="scorp-field text-sm"
-                  placeholder="Libellé"
-                  value={adHocDraft.label}
-                  onChange={(e) => setAdHocDraft((d) => ({ ...d, label: e.target.value }))}
-                />
-                {adHocDraft.lineType === "money" ? (
-                  <input
-                    className="scorp-field w-28 text-sm"
-                    placeholder="USD"
-                    inputMode="numeric"
-                    value={adHocDraft.unitPrice}
-                    onChange={(e) => setAdHocDraft((d) => ({ ...d, unitPrice: e.target.value }))}
-                  />
-                ) : null}
-                {adHocDraft.lineType === "in_kind_quota" ? (
-                  <>
-                    <input
-                      className="scorp-field w-20 text-sm"
-                      placeholder="Qté"
-                      value={adHocDraft.quotaQuantity}
-                      onChange={(e) => setAdHocDraft((d) => ({ ...d, quotaQuantity: e.target.value }))}
-                    />
-                    <input
-                      className="scorp-field w-24 text-sm"
-                      placeholder="Période"
-                      value={adHocDraft.periodLabel}
-                      onChange={(e) => setAdHocDraft((d) => ({ ...d, periodLabel: e.target.value }))}
-                    />
-                  </>
-                ) : null}
-                {adHocDraft.lineType === "in_kind_credit" ? (
-                  <input
-                    className="scorp-field w-28 text-sm"
-                    placeholder="Plafond USD"
-                    inputMode="numeric"
-                    value={adHocDraft.unitPrice}
-                    onChange={(e) => setAdHocDraft((d) => ({ ...d, unitPrice: e.target.value }))}
-                  />
-                ) : null}
-                {adHocDraft.lineType === "discount" ? (
-                  <input
-                    className="scorp-field w-20 text-sm"
-                    placeholder="%"
-                    value={adHocDraft.discountPercent}
-                    onChange={(e) => setAdHocDraft((d) => ({ ...d, discountPercent: e.target.value }))}
-                  />
-                ) : null}
-                <button type="button" className="scorp-btn-secondary text-sm" onClick={addAdHocLine}>
-                  Ajouter
+                <button type="button" className="scorp-btn-secondary text-xs" onClick={() => addQuickAdvantageDiscount("b_to_a")}>
+                  Remise 10 %
+                </button>
+                <button type="button" className="scorp-btn-secondary text-xs" onClick={() => addQuickFreeServices("b_to_a")}>
+                  Prestations offertes
                 </button>
               </div>
+              {renderAdHocRow("b_to_a")}
             </div>
           </>
         ) : null}

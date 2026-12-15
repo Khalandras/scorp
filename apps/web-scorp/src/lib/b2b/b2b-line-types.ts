@@ -14,7 +14,9 @@ export type B2bCustomArticle = {
   sortOrder?: number;
 };
 
-export function defaultLineType(line: { lineType?: string; unitPrice?: number }): B2bOfferingLineType {
+export function defaultLineType(
+  line: { lineType?: string; unitPrice?: number; discountPercent?: number },
+): B2bOfferingLineType {
   if (
     line.lineType === "money" ||
     line.lineType === "discount" ||
@@ -24,5 +26,7 @@ export function defaultLineType(line: { lineType?: string; unitPrice?: number })
   ) {
     return line.lineType;
   }
+  const pct = Number(line.discountPercent ?? 0);
+  if (Number.isFinite(pct) && pct > 0) return "discount";
   return "money";
 }

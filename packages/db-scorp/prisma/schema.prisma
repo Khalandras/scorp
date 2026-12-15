@@ -43,6 +43,14 @@ enum OrgServiceOfferingApprovalStatus {
   REJECTED
 }
 
+enum OrgServiceOfferingLineType {
+  money
+  discount
+  in_kind_quota
+  in_kind_credit
+  custom_article
+}
+
 enum InterOrgAgreementStatus {
   DRAFT
   PENDING_COUNTERPARTY
@@ -1344,6 +1352,8 @@ model OrgServiceOffering {
   employerOrganization   EmployerOrganization              @relation(fields: [employerOrganizationId], references: [id], onDelete: Cascade)
   label                  String
   description            String                            @default("") @db.Text
+  lineType               OrgServiceOfferingLineType        @default(money)
+  termsJson              Json?
   unitPrice              Int
   unit                   String                            @default("forfait")
   active                 Boolean                           @default(true)

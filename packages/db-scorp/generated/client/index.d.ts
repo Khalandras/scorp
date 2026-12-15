@@ -358,6 +358,17 @@ export const OrgServiceOfferingApprovalStatus: {
 export type OrgServiceOfferingApprovalStatus = (typeof OrgServiceOfferingApprovalStatus)[keyof typeof OrgServiceOfferingApprovalStatus]
 
 
+export const OrgServiceOfferingLineType: {
+  money: 'money',
+  discount: 'discount',
+  in_kind_quota: 'in_kind_quota',
+  in_kind_credit: 'in_kind_credit',
+  custom_article: 'custom_article'
+};
+
+export type OrgServiceOfferingLineType = (typeof OrgServiceOfferingLineType)[keyof typeof OrgServiceOfferingLineType]
+
+
 export const InterOrgAgreementStatus: {
   DRAFT: 'DRAFT',
   PENDING_COUNTERPARTY: 'PENDING_COUNTERPARTY',
@@ -834,6 +845,10 @@ export const PortalInviteKind: typeof $Enums.PortalInviteKind
 export type OrgServiceOfferingApprovalStatus = $Enums.OrgServiceOfferingApprovalStatus
 
 export const OrgServiceOfferingApprovalStatus: typeof $Enums.OrgServiceOfferingApprovalStatus
+
+export type OrgServiceOfferingLineType = $Enums.OrgServiceOfferingLineType
+
+export const OrgServiceOfferingLineType: typeof $Enums.OrgServiceOfferingLineType
 
 export type InterOrgAgreementStatus = $Enums.InterOrgAgreementStatus
 
@@ -6808,6 +6823,7 @@ export namespace Prisma {
     interOrgAgreementsCreated: number
     interOrgAgreementsUpdated: number
     interOrgCabinetDecisions: number
+    interOrgAgreementsSharedWithCounterparty: number
     orgServiceOfferingsApproved: number
     hostedAssetsUploaded: number
     accountClaimsSubmitted: number
@@ -6865,6 +6881,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: boolean | UserCountOutputTypeCountInterOrgAgreementsCreatedArgs
     interOrgAgreementsUpdated?: boolean | UserCountOutputTypeCountInterOrgAgreementsUpdatedArgs
     interOrgCabinetDecisions?: boolean | UserCountOutputTypeCountInterOrgCabinetDecisionsArgs
+    interOrgAgreementsSharedWithCounterparty?: boolean | UserCountOutputTypeCountInterOrgAgreementsSharedWithCounterpartyArgs
     orgServiceOfferingsApproved?: boolean | UserCountOutputTypeCountOrgServiceOfferingsApprovedArgs
     hostedAssetsUploaded?: boolean | UserCountOutputTypeCountHostedAssetsUploadedArgs
     accountClaimsSubmitted?: boolean | UserCountOutputTypeCountAccountClaimsSubmittedArgs
@@ -7199,6 +7216,13 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountInterOrgCabinetDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterOrgAgreementWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInterOrgAgreementsSharedWithCounterpartyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InterOrgAgreementWhereInput
   }
 
@@ -8590,6 +8614,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: boolean | User$interOrgAgreementsCreatedArgs<ExtArgs>
     interOrgAgreementsUpdated?: boolean | User$interOrgAgreementsUpdatedArgs<ExtArgs>
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
+    interOrgAgreementsSharedWithCounterparty?: boolean | User$interOrgAgreementsSharedWithCounterpartyArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
@@ -8704,6 +8729,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: boolean | User$interOrgAgreementsCreatedArgs<ExtArgs>
     interOrgAgreementsUpdated?: boolean | User$interOrgAgreementsUpdatedArgs<ExtArgs>
     interOrgCabinetDecisions?: boolean | User$interOrgCabinetDecisionsArgs<ExtArgs>
+    interOrgAgreementsSharedWithCounterparty?: boolean | User$interOrgAgreementsSharedWithCounterpartyArgs<ExtArgs>
     orgServiceOfferingsApproved?: boolean | User$orgServiceOfferingsApprovedArgs<ExtArgs>
     hostedAssetsUploaded?: boolean | User$hostedAssetsUploadedArgs<ExtArgs>
     accountClaimsSubmitted?: boolean | User$accountClaimsSubmittedArgs<ExtArgs>
@@ -8767,6 +8793,7 @@ export namespace Prisma {
       interOrgAgreementsCreated: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       interOrgAgreementsUpdated: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       interOrgCabinetDecisions: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
+      interOrgAgreementsSharedWithCounterparty: Prisma.$InterOrgAgreementPayload<ExtArgs>[]
       orgServiceOfferingsApproved: Prisma.$OrgServiceOfferingPayload<ExtArgs>[]
       hostedAssetsUploaded: Prisma.$HostedAssetPayload<ExtArgs>[]
       accountClaimsSubmitted: Prisma.$AccountClaimRequestPayload<ExtArgs>[]
@@ -9233,6 +9260,7 @@ export namespace Prisma {
     interOrgAgreementsCreated<T extends User$interOrgAgreementsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgAgreementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interOrgAgreementsUpdated<T extends User$interOrgAgreementsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgAgreementsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interOrgCabinetDecisions<T extends User$interOrgCabinetDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgCabinetDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interOrgAgreementsSharedWithCounterparty<T extends User$interOrgAgreementsSharedWithCounterpartyArgs<ExtArgs> = {}>(args?: Subset<T, User$interOrgAgreementsSharedWithCounterpartyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterOrgAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orgServiceOfferingsApproved<T extends User$orgServiceOfferingsApprovedArgs<ExtArgs> = {}>(args?: Subset<T, User$orgServiceOfferingsApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hostedAssetsUploaded<T extends User$hostedAssetsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$hostedAssetsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountClaimsSubmitted<T extends User$accountClaimsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$accountClaimsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountClaimRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10752,6 +10780,30 @@ export namespace Prisma {
    * User.interOrgCabinetDecisions
    */
   export type User$interOrgCabinetDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InterOrgAgreement
+     */
+    select?: InterOrgAgreementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InterOrgAgreement
+     */
+    omit?: InterOrgAgreementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterOrgAgreementInclude<ExtArgs> | null
+    where?: InterOrgAgreementWhereInput
+    orderBy?: InterOrgAgreementOrderByWithRelationInput | InterOrgAgreementOrderByWithRelationInput[]
+    cursor?: InterOrgAgreementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterOrgAgreementScalarFieldEnum | InterOrgAgreementScalarFieldEnum[]
+  }
+
+  /**
+   * User.interOrgAgreementsSharedWithCounterparty
+   */
+  export type User$interOrgAgreementsSharedWithCounterpartyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the InterOrgAgreement
      */
@@ -66180,6 +66232,7 @@ export namespace Prisma {
     employerOrganizationId: string | null
     label: string | null
     description: string | null
+    lineType: $Enums.OrgServiceOfferingLineType | null
     unitPrice: number | null
     unit: string | null
     active: boolean | null
@@ -66198,6 +66251,7 @@ export namespace Prisma {
     employerOrganizationId: string | null
     label: string | null
     description: string | null
+    lineType: $Enums.OrgServiceOfferingLineType | null
     unitPrice: number | null
     unit: string | null
     active: boolean | null
@@ -66216,6 +66270,8 @@ export namespace Prisma {
     employerOrganizationId: number
     label: number
     description: number
+    lineType: number
+    termsJson: number
     unitPrice: number
     unit: number
     active: number
@@ -66246,6 +66302,7 @@ export namespace Prisma {
     employerOrganizationId?: true
     label?: true
     description?: true
+    lineType?: true
     unitPrice?: true
     unit?: true
     active?: true
@@ -66264,6 +66321,7 @@ export namespace Prisma {
     employerOrganizationId?: true
     label?: true
     description?: true
+    lineType?: true
     unitPrice?: true
     unit?: true
     active?: true
@@ -66282,6 +66340,8 @@ export namespace Prisma {
     employerOrganizationId?: true
     label?: true
     description?: true
+    lineType?: true
+    termsJson?: true
     unitPrice?: true
     unit?: true
     active?: true
@@ -66387,6 +66447,8 @@ export namespace Prisma {
     employerOrganizationId: string
     label: string
     description: string
+    lineType: $Enums.OrgServiceOfferingLineType
+    termsJson: JsonValue | null
     unitPrice: number
     unit: string
     active: boolean
@@ -66424,6 +66486,8 @@ export namespace Prisma {
     employerOrganizationId?: boolean
     label?: boolean
     description?: boolean
+    lineType?: boolean
+    termsJson?: boolean
     unitPrice?: boolean
     unit?: boolean
     active?: boolean
@@ -66444,6 +66508,8 @@ export namespace Prisma {
     employerOrganizationId?: boolean
     label?: boolean
     description?: boolean
+    lineType?: boolean
+    termsJson?: boolean
     unitPrice?: boolean
     unit?: boolean
     active?: boolean
@@ -66464,6 +66530,8 @@ export namespace Prisma {
     employerOrganizationId?: boolean
     label?: boolean
     description?: boolean
+    lineType?: boolean
+    termsJson?: boolean
     unitPrice?: boolean
     unit?: boolean
     active?: boolean
@@ -66484,6 +66552,8 @@ export namespace Prisma {
     employerOrganizationId?: boolean
     label?: boolean
     description?: boolean
+    lineType?: boolean
+    termsJson?: boolean
     unitPrice?: boolean
     unit?: boolean
     active?: boolean
@@ -66497,7 +66567,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrgServiceOfferingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employerOrganizationId" | "label" | "description" | "unitPrice" | "unit" | "active" | "sortOrder" | "approvalStatus" | "submittedAt" | "approvedAt" | "approvedByUserId" | "rejectionNote" | "createdAt" | "updatedAt", ExtArgs["result"]["orgServiceOffering"]>
+  export type OrgServiceOfferingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employerOrganizationId" | "label" | "description" | "lineType" | "termsJson" | "unitPrice" | "unit" | "active" | "sortOrder" | "approvalStatus" | "submittedAt" | "approvedAt" | "approvedByUserId" | "rejectionNote" | "createdAt" | "updatedAt", ExtArgs["result"]["orgServiceOffering"]>
   export type OrgServiceOfferingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employerOrganization?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     approvedBy?: boolean | OrgServiceOffering$approvedByArgs<ExtArgs>
@@ -66522,6 +66592,8 @@ export namespace Prisma {
       employerOrganizationId: string
       label: string
       description: string
+      lineType: $Enums.OrgServiceOfferingLineType
+      termsJson: Prisma.JsonValue | null
       unitPrice: number
       unit: string
       active: boolean
@@ -66962,6 +67034,8 @@ export namespace Prisma {
     readonly employerOrganizationId: FieldRef<"OrgServiceOffering", 'String'>
     readonly label: FieldRef<"OrgServiceOffering", 'String'>
     readonly description: FieldRef<"OrgServiceOffering", 'String'>
+    readonly lineType: FieldRef<"OrgServiceOffering", 'OrgServiceOfferingLineType'>
+    readonly termsJson: FieldRef<"OrgServiceOffering", 'Json'>
     readonly unitPrice: FieldRef<"OrgServiceOffering", 'Int'>
     readonly unit: FieldRef<"OrgServiceOffering", 'String'>
     readonly active: FieldRef<"OrgServiceOffering", 'Boolean'>
@@ -67452,6 +67526,8 @@ export namespace Prisma {
     createdByUserId: string | null
     updatedByUserId: string | null
     sentAt: Date | null
+    counterpartySharedAt: Date | null
+    counterpartySharedByUserId: string | null
     counterpartyAcceptedAt: Date | null
     counterpartyRejectedAt: Date | null
     submittedToCabinetAt: Date | null
@@ -67489,6 +67565,8 @@ export namespace Prisma {
     createdByUserId: string | null
     updatedByUserId: string | null
     sentAt: Date | null
+    counterpartySharedAt: Date | null
+    counterpartySharedByUserId: string | null
     counterpartyAcceptedAt: Date | null
     counterpartyRejectedAt: Date | null
     submittedToCabinetAt: Date | null
@@ -67529,6 +67607,8 @@ export namespace Prisma {
     createdByUserId: number
     updatedByUserId: number
     sentAt: number
+    counterpartySharedAt: number
+    counterpartySharedByUserId: number
     counterpartyAcceptedAt: number
     counterpartyRejectedAt: number
     submittedToCabinetAt: number
@@ -67576,6 +67656,8 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     sentAt?: true
+    counterpartySharedAt?: true
+    counterpartySharedByUserId?: true
     counterpartyAcceptedAt?: true
     counterpartyRejectedAt?: true
     submittedToCabinetAt?: true
@@ -67613,6 +67695,8 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     sentAt?: true
+    counterpartySharedAt?: true
+    counterpartySharedByUserId?: true
     counterpartyAcceptedAt?: true
     counterpartyRejectedAt?: true
     submittedToCabinetAt?: true
@@ -67653,6 +67737,8 @@ export namespace Prisma {
     createdByUserId?: true
     updatedByUserId?: true
     sentAt?: true
+    counterpartySharedAt?: true
+    counterpartySharedByUserId?: true
     counterpartyAcceptedAt?: true
     counterpartyRejectedAt?: true
     submittedToCabinetAt?: true
@@ -67780,6 +67866,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId: string | null
     sentAt: Date | null
+    counterpartySharedAt: Date | null
+    counterpartySharedByUserId: string | null
     counterpartyAcceptedAt: Date | null
     counterpartyRejectedAt: Date | null
     submittedToCabinetAt: Date | null
@@ -67839,6 +67927,8 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     sentAt?: boolean
+    counterpartySharedAt?: boolean
+    counterpartySharedByUserId?: boolean
     counterpartyAcceptedAt?: boolean
     counterpartyRejectedAt?: boolean
     submittedToCabinetAt?: boolean
@@ -67854,6 +67944,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
     portalInvites?: boolean | InterOrgAgreement$portalInvitesArgs<ExtArgs>
@@ -67889,6 +67980,8 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     sentAt?: boolean
+    counterpartySharedAt?: boolean
+    counterpartySharedByUserId?: boolean
     counterpartyAcceptedAt?: boolean
     counterpartyRejectedAt?: boolean
     submittedToCabinetAt?: boolean
@@ -67904,6 +67997,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["interOrgAgreement"]>
@@ -67937,6 +68031,8 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     sentAt?: boolean
+    counterpartySharedAt?: boolean
+    counterpartySharedByUserId?: boolean
     counterpartyAcceptedAt?: boolean
     counterpartyRejectedAt?: boolean
     submittedToCabinetAt?: boolean
@@ -67952,6 +68048,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }, ExtArgs["result"]["interOrgAgreement"]>
@@ -67985,6 +68082,8 @@ export namespace Prisma {
     createdByUserId?: boolean
     updatedByUserId?: boolean
     sentAt?: boolean
+    counterpartySharedAt?: boolean
+    counterpartySharedByUserId?: boolean
     counterpartyAcceptedAt?: boolean
     counterpartyRejectedAt?: boolean
     submittedToCabinetAt?: boolean
@@ -67996,7 +68095,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "matterId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "hostedAssetIdFull" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
+  export type InterOrgAgreementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reference" | "templateId" | "status" | "title" | "authorOrgId" | "counterpartyOrgId" | "payerOrgId" | "matterId" | "sectorId" | "paramsJson" | "selectedOfferingsJson" | "customArticlesJson" | "activationMode" | "cabinetVisaPolicy" | "cabinetVisaStatus" | "activatedAt" | "partyAConfirmedAt" | "partyBConfirmedAt" | "coPresentNote" | "pdfStorageKey" | "pdfUpdatedAt" | "sheetUpdatedAt" | "sheetPageCount" | "sheetRasterStatus" | "createdByUserId" | "updatedByUserId" | "sentAt" | "counterpartySharedAt" | "counterpartySharedByUserId" | "counterpartyAcceptedAt" | "counterpartyRejectedAt" | "submittedToCabinetAt" | "cabinetDecidedAt" | "cabinetDecisionNote" | "cabinetDecidedByUserId" | "hostedAssetIdFull" | "createdAt" | "updatedAt", ExtArgs["result"]["interOrgAgreement"]>
   export type InterOrgAgreementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     authorOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
     counterpartyOrg?: boolean | EmployerOrganizationDefaultArgs<ExtArgs>
@@ -68004,6 +68103,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
     portalInvites?: boolean | InterOrgAgreement$portalInvitesArgs<ExtArgs>
@@ -68016,6 +68116,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }
@@ -68026,6 +68127,7 @@ export namespace Prisma {
     matter?: boolean | InterOrgAgreement$matterArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     updatedBy?: boolean | InterOrgAgreement$updatedByArgs<ExtArgs>
+    counterpartySharedBy?: boolean | InterOrgAgreement$counterpartySharedByArgs<ExtArgs>
     cabinetDecidedBy?: boolean | InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>
     hostedAssetFull?: boolean | InterOrgAgreement$hostedAssetFullArgs<ExtArgs>
   }
@@ -68039,6 +68141,7 @@ export namespace Prisma {
       matter: Prisma.$MatterPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs>
       updatedBy: Prisma.$UserPayload<ExtArgs> | null
+      counterpartySharedBy: Prisma.$UserPayload<ExtArgs> | null
       cabinetDecidedBy: Prisma.$UserPayload<ExtArgs> | null
       hostedAssetFull: Prisma.$HostedAssetPayload<ExtArgs> | null
       portalInvites: Prisma.$PortalInvitePayload<ExtArgs>[]
@@ -68072,6 +68175,8 @@ export namespace Prisma {
       createdByUserId: string
       updatedByUserId: string | null
       sentAt: Date | null
+      counterpartySharedAt: Date | null
+      counterpartySharedByUserId: string | null
       counterpartyAcceptedAt: Date | null
       counterpartyRejectedAt: Date | null
       submittedToCabinetAt: Date | null
@@ -68481,6 +68586,7 @@ export namespace Prisma {
     matter<T extends InterOrgAgreement$matterArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$matterArgs<ExtArgs>>): Prisma__MatterClient<$Result.GetResult<Prisma.$MatterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     updatedBy<T extends InterOrgAgreement$updatedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$updatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    counterpartySharedBy<T extends InterOrgAgreement$counterpartySharedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$counterpartySharedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     cabinetDecidedBy<T extends InterOrgAgreement$cabinetDecidedByArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$cabinetDecidedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     hostedAssetFull<T extends InterOrgAgreement$hostedAssetFullArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$hostedAssetFullArgs<ExtArgs>>): Prisma__HostedAssetClient<$Result.GetResult<Prisma.$HostedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     portalInvites<T extends InterOrgAgreement$portalInvitesArgs<ExtArgs> = {}>(args?: Subset<T, InterOrgAgreement$portalInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -68541,6 +68647,8 @@ export namespace Prisma {
     readonly createdByUserId: FieldRef<"InterOrgAgreement", 'String'>
     readonly updatedByUserId: FieldRef<"InterOrgAgreement", 'String'>
     readonly sentAt: FieldRef<"InterOrgAgreement", 'DateTime'>
+    readonly counterpartySharedAt: FieldRef<"InterOrgAgreement", 'DateTime'>
+    readonly counterpartySharedByUserId: FieldRef<"InterOrgAgreement", 'String'>
     readonly counterpartyAcceptedAt: FieldRef<"InterOrgAgreement", 'DateTime'>
     readonly counterpartyRejectedAt: FieldRef<"InterOrgAgreement", 'DateTime'>
     readonly submittedToCabinetAt: FieldRef<"InterOrgAgreement", 'DateTime'>
@@ -68968,6 +69076,25 @@ export namespace Prisma {
    * InterOrgAgreement.updatedBy
    */
   export type InterOrgAgreement$updatedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * InterOrgAgreement.counterpartySharedBy
+   */
+  export type InterOrgAgreement$counterpartySharedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the User
      */
@@ -80544,6 +80671,8 @@ export namespace Prisma {
     employerOrganizationId: 'employerOrganizationId',
     label: 'label',
     description: 'description',
+    lineType: 'lineType',
+    termsJson: 'termsJson',
     unitPrice: 'unitPrice',
     unit: 'unit',
     active: 'active',
@@ -80589,6 +80718,8 @@ export namespace Prisma {
     createdByUserId: 'createdByUserId',
     updatedByUserId: 'updatedByUserId',
     sentAt: 'sentAt',
+    counterpartySharedAt: 'counterpartySharedAt',
+    counterpartySharedByUserId: 'counterpartySharedByUserId',
     counterpartyAcceptedAt: 'counterpartyAcceptedAt',
     counterpartyRejectedAt: 'counterpartyRejectedAt',
     submittedToCabinetAt: 'submittedToCabinetAt',
@@ -81426,6 +81557,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'OrgServiceOfferingLineType'
+   */
+  export type EnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgServiceOfferingLineType'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrgServiceOfferingLineType[]'
+   */
+  export type ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgServiceOfferingLineType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'OrgServiceOfferingApprovalStatus'
    */
   export type EnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgServiceOfferingApprovalStatus'>
@@ -81675,6 +81820,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementListRelationFilter
     interOrgAgreementsUpdated?: InterOrgAgreementListRelationFilter
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
     hostedAssetsUploaded?: HostedAssetListRelationFilter
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
@@ -81748,6 +81894,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementOrderByRelationAggregateInput
     interOrgAgreementsUpdated?: InterOrgAgreementOrderByRelationAggregateInput
     interOrgCabinetDecisions?: InterOrgAgreementOrderByRelationAggregateInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementOrderByRelationAggregateInput
     orgServiceOfferingsApproved?: OrgServiceOfferingOrderByRelationAggregateInput
     hostedAssetsUploaded?: HostedAssetOrderByRelationAggregateInput
     accountClaimsSubmitted?: AccountClaimRequestOrderByRelationAggregateInput
@@ -81824,6 +81971,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementListRelationFilter
     interOrgAgreementsUpdated?: InterOrgAgreementListRelationFilter
     interOrgCabinetDecisions?: InterOrgAgreementListRelationFilter
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementListRelationFilter
     orgServiceOfferingsApproved?: OrgServiceOfferingListRelationFilter
     hostedAssetsUploaded?: HostedAssetListRelationFilter
     accountClaimsSubmitted?: AccountClaimRequestListRelationFilter
@@ -85923,6 +86071,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFilter<"OrgServiceOffering"> | string
     label?: StringFilter<"OrgServiceOffering"> | string
     description?: StringFilter<"OrgServiceOffering"> | string
+    lineType?: EnumOrgServiceOfferingLineTypeFilter<"OrgServiceOffering"> | $Enums.OrgServiceOfferingLineType
+    termsJson?: JsonNullableFilter<"OrgServiceOffering">
     unitPrice?: IntFilter<"OrgServiceOffering"> | number
     unit?: StringFilter<"OrgServiceOffering"> | string
     active?: BoolFilter<"OrgServiceOffering"> | boolean
@@ -85943,6 +86093,8 @@ export namespace Prisma {
     employerOrganizationId?: SortOrder
     label?: SortOrder
     description?: SortOrder
+    lineType?: SortOrder
+    termsJson?: SortOrderInput | SortOrder
     unitPrice?: SortOrder
     unit?: SortOrder
     active?: SortOrder
@@ -85966,6 +86118,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFilter<"OrgServiceOffering"> | string
     label?: StringFilter<"OrgServiceOffering"> | string
     description?: StringFilter<"OrgServiceOffering"> | string
+    lineType?: EnumOrgServiceOfferingLineTypeFilter<"OrgServiceOffering"> | $Enums.OrgServiceOfferingLineType
+    termsJson?: JsonNullableFilter<"OrgServiceOffering">
     unitPrice?: IntFilter<"OrgServiceOffering"> | number
     unit?: StringFilter<"OrgServiceOffering"> | string
     active?: BoolFilter<"OrgServiceOffering"> | boolean
@@ -85986,6 +86140,8 @@ export namespace Prisma {
     employerOrganizationId?: SortOrder
     label?: SortOrder
     description?: SortOrder
+    lineType?: SortOrder
+    termsJson?: SortOrderInput | SortOrder
     unitPrice?: SortOrder
     unit?: SortOrder
     active?: SortOrder
@@ -86012,6 +86168,8 @@ export namespace Prisma {
     employerOrganizationId?: StringWithAggregatesFilter<"OrgServiceOffering"> | string
     label?: StringWithAggregatesFilter<"OrgServiceOffering"> | string
     description?: StringWithAggregatesFilter<"OrgServiceOffering"> | string
+    lineType?: EnumOrgServiceOfferingLineTypeWithAggregatesFilter<"OrgServiceOffering"> | $Enums.OrgServiceOfferingLineType
+    termsJson?: JsonNullableWithAggregatesFilter<"OrgServiceOffering">
     unitPrice?: IntWithAggregatesFilter<"OrgServiceOffering"> | number
     unit?: StringWithAggregatesFilter<"OrgServiceOffering"> | string
     active?: BoolWithAggregatesFilter<"OrgServiceOffering"> | boolean
@@ -86057,6 +86215,8 @@ export namespace Prisma {
     createdByUserId?: StringFilter<"InterOrgAgreement"> | string
     updatedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sentAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     counterpartyAcceptedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     counterpartyRejectedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     submittedToCabinetAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
@@ -86072,6 +86232,7 @@ export namespace Prisma {
     matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    counterpartySharedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     portalInvites?: PortalInviteListRelationFilter
@@ -86106,6 +86267,8 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrderInput | SortOrder
     sentAt?: SortOrderInput | SortOrder
+    counterpartySharedAt?: SortOrderInput | SortOrder
+    counterpartySharedByUserId?: SortOrderInput | SortOrder
     counterpartyAcceptedAt?: SortOrderInput | SortOrder
     counterpartyRejectedAt?: SortOrderInput | SortOrder
     submittedToCabinetAt?: SortOrderInput | SortOrder
@@ -86121,6 +86284,7 @@ export namespace Prisma {
     matter?: MatterOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     updatedBy?: UserOrderByWithRelationInput
+    counterpartySharedBy?: UserOrderByWithRelationInput
     cabinetDecidedBy?: UserOrderByWithRelationInput
     hostedAssetFull?: HostedAssetOrderByWithRelationInput
     portalInvites?: PortalInviteOrderByRelationAggregateInput
@@ -86159,6 +86323,8 @@ export namespace Prisma {
     createdByUserId?: StringFilter<"InterOrgAgreement"> | string
     updatedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sentAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     counterpartyAcceptedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     counterpartyRejectedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     submittedToCabinetAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
@@ -86173,6 +86339,7 @@ export namespace Prisma {
     matter?: XOR<MatterNullableScalarRelationFilter, MatterWhereInput> | null
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    counterpartySharedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     cabinetDecidedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     hostedAssetFull?: XOR<HostedAssetNullableScalarRelationFilter, HostedAssetWhereInput> | null
     portalInvites?: PortalInviteListRelationFilter
@@ -86207,6 +86374,8 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrderInput | SortOrder
     sentAt?: SortOrderInput | SortOrder
+    counterpartySharedAt?: SortOrderInput | SortOrder
+    counterpartySharedByUserId?: SortOrderInput | SortOrder
     counterpartyAcceptedAt?: SortOrderInput | SortOrder
     counterpartyRejectedAt?: SortOrderInput | SortOrder
     submittedToCabinetAt?: SortOrderInput | SortOrder
@@ -86255,6 +86424,8 @@ export namespace Prisma {
     createdByUserId?: StringWithAggregatesFilter<"InterOrgAgreement"> | string
     updatedByUserId?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
     sentAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedByUserId?: StringNullableWithAggregatesFilter<"InterOrgAgreement"> | string | null
     counterpartyAcceptedAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
     counterpartyRejectedAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
     submittedToCabinetAt?: DateTimeNullableWithAggregatesFilter<"InterOrgAgreement"> | Date | string | null
@@ -87124,6 +87295,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -87197,6 +87369,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -87270,6 +87443,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -87343,6 +87517,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -91714,6 +91889,8 @@ export namespace Prisma {
     id?: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -91733,6 +91910,8 @@ export namespace Prisma {
     employerOrganizationId: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -91750,6 +91929,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -91769,6 +91950,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -91787,6 +91970,8 @@ export namespace Prisma {
     employerOrganizationId: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -91804,6 +91989,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -91821,6 +92008,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -91857,6 +92046,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -91870,6 +92060,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -91904,6 +92095,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -91939,6 +92132,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -91952,6 +92146,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -91986,6 +92181,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -92027,6 +92224,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -92061,6 +92260,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -92099,6 +92299,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96489,6 +96691,13 @@ export namespace Prisma {
     sizeBytes?: SortOrder
   }
 
+  export type EnumOrgServiceOfferingLineTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgServiceOfferingLineType | EnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel> | $Enums.OrgServiceOfferingLineType
+  }
+
   export type EnumOrgServiceOfferingApprovalStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrgServiceOfferingApprovalStatus | EnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrgServiceOfferingApprovalStatus[] | ListEnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel>
@@ -96501,6 +96710,8 @@ export namespace Prisma {
     employerOrganizationId?: SortOrder
     label?: SortOrder
     description?: SortOrder
+    lineType?: SortOrder
+    termsJson?: SortOrder
     unitPrice?: SortOrder
     unit?: SortOrder
     active?: SortOrder
@@ -96524,6 +96735,7 @@ export namespace Prisma {
     employerOrganizationId?: SortOrder
     label?: SortOrder
     description?: SortOrder
+    lineType?: SortOrder
     unitPrice?: SortOrder
     unit?: SortOrder
     active?: SortOrder
@@ -96542,6 +96754,7 @@ export namespace Prisma {
     employerOrganizationId?: SortOrder
     label?: SortOrder
     description?: SortOrder
+    lineType?: SortOrder
     unitPrice?: SortOrder
     unit?: SortOrder
     active?: SortOrder
@@ -96558,6 +96771,16 @@ export namespace Prisma {
   export type OrgServiceOfferingSumOrderByAggregateInput = {
     unitPrice?: SortOrder
     sortOrder?: SortOrder
+  }
+
+  export type EnumOrgServiceOfferingLineTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgServiceOfferingLineType | EnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgServiceOfferingLineTypeWithAggregatesFilter<$PrismaModel> | $Enums.OrgServiceOfferingLineType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel>
+    _max?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel>
   }
 
   export type EnumOrgServiceOfferingApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -96627,6 +96850,8 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     sentAt?: SortOrder
+    counterpartySharedAt?: SortOrder
+    counterpartySharedByUserId?: SortOrder
     counterpartyAcceptedAt?: SortOrder
     counterpartyRejectedAt?: SortOrder
     submittedToCabinetAt?: SortOrder
@@ -96668,6 +96893,8 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     sentAt?: SortOrder
+    counterpartySharedAt?: SortOrder
+    counterpartySharedByUserId?: SortOrder
     counterpartyAcceptedAt?: SortOrder
     counterpartyRejectedAt?: SortOrder
     submittedToCabinetAt?: SortOrder
@@ -96705,6 +96932,8 @@ export namespace Prisma {
     createdByUserId?: SortOrder
     updatedByUserId?: SortOrder
     sentAt?: SortOrder
+    counterpartySharedAt?: SortOrder
+    counterpartySharedByUserId?: SortOrder
     counterpartyAcceptedAt?: SortOrder
     counterpartyRejectedAt?: SortOrder
     submittedToCabinetAt?: SortOrder
@@ -97667,6 +97896,13 @@ export namespace Prisma {
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
   }
 
+  export type InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput> | InterOrgAgreementCreateWithoutCounterpartySharedByInput[] | InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput | InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput[]
+    createMany?: InterOrgAgreementCreateManyCounterpartySharedByInputEnvelope
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+  }
+
   export type OrgServiceOfferingCreateNestedManyWithoutApprovedByInput = {
     create?: XOR<OrgServiceOfferingCreateWithoutApprovedByInput, OrgServiceOfferingUncheckedCreateWithoutApprovedByInput> | OrgServiceOfferingCreateWithoutApprovedByInput[] | OrgServiceOfferingUncheckedCreateWithoutApprovedByInput[]
     connectOrCreate?: OrgServiceOfferingCreateOrConnectWithoutApprovedByInput | OrgServiceOfferingCreateOrConnectWithoutApprovedByInput[]
@@ -98048,6 +98284,13 @@ export namespace Prisma {
     create?: XOR<InterOrgAgreementCreateWithoutCabinetDecidedByInput, InterOrgAgreementUncheckedCreateWithoutCabinetDecidedByInput> | InterOrgAgreementCreateWithoutCabinetDecidedByInput[] | InterOrgAgreementUncheckedCreateWithoutCabinetDecidedByInput[]
     connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutCabinetDecidedByInput | InterOrgAgreementCreateOrConnectWithoutCabinetDecidedByInput[]
     createMany?: InterOrgAgreementCreateManyCabinetDecidedByInputEnvelope
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+  }
+
+  export type InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput> | InterOrgAgreementCreateWithoutCounterpartySharedByInput[] | InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput | InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput[]
+    createMany?: InterOrgAgreementCreateManyCounterpartySharedByInputEnvelope
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
   }
 
@@ -98775,6 +99018,20 @@ export namespace Prisma {
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
     update?: InterOrgAgreementUpdateWithWhereUniqueWithoutCabinetDecidedByInput | InterOrgAgreementUpdateWithWhereUniqueWithoutCabinetDecidedByInput[]
     updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutCabinetDecidedByInput | InterOrgAgreementUpdateManyWithWhereWithoutCabinetDecidedByInput[]
+    deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
+  }
+
+  export type InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput> | InterOrgAgreementCreateWithoutCounterpartySharedByInput[] | InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput | InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput[]
+    upsert?: InterOrgAgreementUpsertWithWhereUniqueWithoutCounterpartySharedByInput | InterOrgAgreementUpsertWithWhereUniqueWithoutCounterpartySharedByInput[]
+    createMany?: InterOrgAgreementCreateManyCounterpartySharedByInputEnvelope
+    set?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    disconnect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    delete?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    update?: InterOrgAgreementUpdateWithWhereUniqueWithoutCounterpartySharedByInput | InterOrgAgreementUpdateWithWhereUniqueWithoutCounterpartySharedByInput[]
+    updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutCounterpartySharedByInput | InterOrgAgreementUpdateManyWithWhereWithoutCounterpartySharedByInput[]
     deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
   }
 
@@ -99541,6 +99798,20 @@ export namespace Prisma {
     connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
     update?: InterOrgAgreementUpdateWithWhereUniqueWithoutCabinetDecidedByInput | InterOrgAgreementUpdateWithWhereUniqueWithoutCabinetDecidedByInput[]
     updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutCabinetDecidedByInput | InterOrgAgreementUpdateManyWithWhereWithoutCabinetDecidedByInput[]
+    deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
+  }
+
+  export type InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput = {
+    create?: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput> | InterOrgAgreementCreateWithoutCounterpartySharedByInput[] | InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput[]
+    connectOrCreate?: InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput | InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput[]
+    upsert?: InterOrgAgreementUpsertWithWhereUniqueWithoutCounterpartySharedByInput | InterOrgAgreementUpsertWithWhereUniqueWithoutCounterpartySharedByInput[]
+    createMany?: InterOrgAgreementCreateManyCounterpartySharedByInputEnvelope
+    set?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    disconnect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    delete?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    connect?: InterOrgAgreementWhereUniqueInput | InterOrgAgreementWhereUniqueInput[]
+    update?: InterOrgAgreementUpdateWithWhereUniqueWithoutCounterpartySharedByInput | InterOrgAgreementUpdateWithWhereUniqueWithoutCounterpartySharedByInput[]
+    updateMany?: InterOrgAgreementUpdateManyWithWhereWithoutCounterpartySharedByInput | InterOrgAgreementUpdateManyWithWhereWithoutCounterpartySharedByInput[]
     deleteMany?: InterOrgAgreementScalarWhereInput | InterOrgAgreementScalarWhereInput[]
   }
 
@@ -104123,6 +104394,10 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput = {
+    set?: $Enums.OrgServiceOfferingLineType
+  }
+
   export type EnumOrgServiceOfferingApprovalStatusFieldUpdateOperationsInput = {
     set?: $Enums.OrgServiceOfferingApprovalStatus
   }
@@ -104178,6 +104453,12 @@ export namespace Prisma {
   export type UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput = {
     create?: XOR<UserCreateWithoutInterOrgAgreementsUpdatedInput, UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput>
     connectOrCreate?: UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    create?: XOR<UserCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterOrgAgreementsSharedWithCounterpartyInput
     connect?: UserWhereUniqueInput
   }
 
@@ -104273,6 +104554,16 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterOrgAgreementsUpdatedInput, UserUpdateWithoutInterOrgAgreementsUpdatedInput>, UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput>
+  }
+
+  export type UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput = {
+    create?: XOR<UserCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterOrgAgreementsSharedWithCounterpartyInput
+    upsert?: UserUpsertWithoutInterOrgAgreementsSharedWithCounterpartyInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput>, UserUncheckedUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
   }
 
   export type UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput = {
@@ -105893,11 +106184,28 @@ export namespace Prisma {
     _max?: NestedEnumInboxMessageVisibilityFilter<$PrismaModel>
   }
 
+  export type NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgServiceOfferingLineType | EnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel> | $Enums.OrgServiceOfferingLineType
+  }
+
   export type NestedEnumOrgServiceOfferingApprovalStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.OrgServiceOfferingApprovalStatus | EnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrgServiceOfferingApprovalStatus[] | ListEnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.OrgServiceOfferingApprovalStatus[] | ListEnumOrgServiceOfferingApprovalStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumOrgServiceOfferingApprovalStatusFilter<$PrismaModel> | $Enums.OrgServiceOfferingApprovalStatus
+  }
+
+  export type NestedEnumOrgServiceOfferingLineTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrgServiceOfferingLineType | EnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrgServiceOfferingLineType[] | ListEnumOrgServiceOfferingLineTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrgServiceOfferingLineTypeWithAggregatesFilter<$PrismaModel> | $Enums.OrgServiceOfferingLineType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel>
+    _max?: NestedEnumOrgServiceOfferingLineTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumOrgServiceOfferingApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -107947,6 +108255,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -107959,6 +108268,7 @@ export namespace Prisma {
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -107992,6 +108302,8 @@ export namespace Prisma {
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -108037,6 +108349,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -108049,6 +108362,7 @@ export namespace Prisma {
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -108082,6 +108396,8 @@ export namespace Prisma {
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     createdByUserId: string
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -108127,6 +108443,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -108140,6 +108457,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
@@ -108173,6 +108491,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -108194,10 +108514,106 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InterOrgAgreementCreateWithoutCounterpartySharedByInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    authorOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsAuthorInput
+    counterpartyOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsCounterpartyInput
+    payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
+    matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
+    createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
+    updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
+    hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
+    portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    authorOrgId: string
+    counterpartyOrgId: string
+    payerOrgId: string
+    matterId?: string | null
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    portalInvites?: PortalInviteUncheckedCreateNestedManyWithoutInterOrgAgreementInput
+  }
+
+  export type InterOrgAgreementCreateOrConnectWithoutCounterpartySharedByInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    create: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput>
+  }
+
+  export type InterOrgAgreementCreateManyCounterpartySharedByInputEnvelope = {
+    data: InterOrgAgreementCreateManyCounterpartySharedByInput | InterOrgAgreementCreateManyCounterpartySharedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type OrgServiceOfferingCreateWithoutApprovedByInput = {
     id?: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -108216,6 +108632,8 @@ export namespace Prisma {
     employerOrganizationId: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -109833,6 +110251,8 @@ export namespace Prisma {
     createdByUserId?: StringFilter<"InterOrgAgreement"> | string
     updatedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     sentAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
+    counterpartySharedByUserId?: StringNullableFilter<"InterOrgAgreement"> | string | null
     counterpartyAcceptedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     counterpartyRejectedAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
     submittedToCabinetAt?: DateTimeNullableFilter<"InterOrgAgreement"> | Date | string | null
@@ -109876,6 +110296,22 @@ export namespace Prisma {
     data: XOR<InterOrgAgreementUpdateManyMutationInput, InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByInput>
   }
 
+  export type InterOrgAgreementUpsertWithWhereUniqueWithoutCounterpartySharedByInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    update: XOR<InterOrgAgreementUpdateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedUpdateWithoutCounterpartySharedByInput>
+    create: XOR<InterOrgAgreementCreateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedCreateWithoutCounterpartySharedByInput>
+  }
+
+  export type InterOrgAgreementUpdateWithWhereUniqueWithoutCounterpartySharedByInput = {
+    where: InterOrgAgreementWhereUniqueInput
+    data: XOR<InterOrgAgreementUpdateWithoutCounterpartySharedByInput, InterOrgAgreementUncheckedUpdateWithoutCounterpartySharedByInput>
+  }
+
+  export type InterOrgAgreementUpdateManyWithWhereWithoutCounterpartySharedByInput = {
+    where: InterOrgAgreementScalarWhereInput
+    data: XOR<InterOrgAgreementUpdateManyMutationInput, InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByInput>
+  }
+
   export type OrgServiceOfferingUpsertWithWhereUniqueWithoutApprovedByInput = {
     where: OrgServiceOfferingWhereUniqueInput
     update: XOR<OrgServiceOfferingUpdateWithoutApprovedByInput, OrgServiceOfferingUncheckedUpdateWithoutApprovedByInput>
@@ -109900,6 +110336,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFilter<"OrgServiceOffering"> | string
     label?: StringFilter<"OrgServiceOffering"> | string
     description?: StringFilter<"OrgServiceOffering"> | string
+    lineType?: EnumOrgServiceOfferingLineTypeFilter<"OrgServiceOffering"> | $Enums.OrgServiceOfferingLineType
+    termsJson?: JsonNullableFilter<"OrgServiceOffering">
     unitPrice?: IntFilter<"OrgServiceOffering"> | number
     unit?: StringFilter<"OrgServiceOffering"> | string
     active?: BoolFilter<"OrgServiceOffering"> | boolean
@@ -110216,6 +110654,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -110288,6 +110727,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -110376,6 +110816,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -110448,6 +110889,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -110520,6 +110962,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -110592,6 +111035,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -110680,6 +111124,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -110752,6 +111197,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -110824,6 +111270,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -110896,6 +111343,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -110973,6 +111421,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -111045,6 +111494,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -111133,6 +111583,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -111205,6 +111656,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -111288,6 +111740,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -111360,6 +111813,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -111480,6 +111934,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -111552,6 +112007,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -111629,6 +112085,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -111701,6 +112158,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -112265,6 +112723,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -112337,6 +112796,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -112420,6 +112880,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -112492,6 +112953,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -112785,6 +113247,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -112857,6 +113320,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -113505,6 +113969,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -113517,6 +113982,7 @@ export namespace Prisma {
     payerOrg: EmployerOrganizationCreateNestedOneWithoutAgreementsAsPayerInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -113550,6 +114016,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -113925,6 +114393,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -113997,6 +114466,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -114676,6 +115146,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -114748,6 +115219,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -114825,6 +115297,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -114897,6 +115370,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -115167,6 +115641,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -115239,6 +115714,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -115322,6 +115798,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -115394,6 +115871,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -115535,6 +116013,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -115607,6 +116086,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -115754,6 +116234,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -115826,6 +116307,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -115897,6 +116379,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -115969,6 +116452,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -116150,6 +116634,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -116222,6 +116707,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -116486,6 +116972,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -116558,6 +117045,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -116635,6 +117123,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -116707,6 +117196,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -116894,6 +117384,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -116966,6 +117457,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -117049,6 +117541,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -117121,6 +117614,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -117286,6 +117780,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -117358,6 +117853,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -117578,6 +118074,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -117650,6 +118147,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -118506,6 +119004,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -118578,6 +119077,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -118790,6 +119290,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -118862,6 +119363,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -119153,6 +119655,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -119225,6 +119728,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -119302,6 +119806,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -119374,6 +119879,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -119628,6 +120134,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -119700,6 +120207,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -119783,6 +120291,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -119855,6 +120364,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -120280,6 +120790,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -120352,6 +120863,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -120604,6 +121116,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -120676,6 +121189,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -120921,6 +121435,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -120993,6 +121508,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -121070,6 +121586,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -121142,6 +121659,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -121368,6 +121886,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -121440,6 +121959,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -121523,6 +122043,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -121595,6 +122116,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -121760,6 +122282,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -121832,6 +122355,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -121909,6 +122433,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -121981,6 +122506,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -122168,6 +122694,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -122240,6 +122767,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -122323,6 +122851,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -122395,6 +122924,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -122560,6 +123090,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -122632,6 +123163,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -122819,6 +123351,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -122891,6 +123424,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -123056,6 +123590,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -123128,6 +123663,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -123315,6 +123851,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -123387,6 +123924,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -123552,6 +124090,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -123624,6 +124163,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -123811,6 +124351,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -123883,6 +124424,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -124232,6 +124774,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -124304,6 +124847,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -124491,6 +125035,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -124563,6 +125108,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -125288,6 +125834,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -125360,6 +125907,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -125592,6 +126140,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -125664,6 +126213,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -125737,6 +126287,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -125809,6 +126360,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -125897,6 +126449,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -125969,6 +126522,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -126500,6 +127054,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -126572,6 +127127,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -126660,6 +127216,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -126732,6 +127289,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -126804,6 +127362,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -126876,6 +127435,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -126953,6 +127513,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -127025,6 +127586,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -127546,6 +128108,8 @@ export namespace Prisma {
     id?: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -127563,6 +128127,8 @@ export namespace Prisma {
     id?: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -127639,6 +128205,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127651,6 +128218,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -127684,6 +128252,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127729,6 +128299,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127741,6 +128312,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -127774,6 +128346,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127819,6 +128393,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127831,6 +128406,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
@@ -127864,6 +128440,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -127992,6 +128570,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -128064,6 +128643,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -128147,6 +128727,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -128219,6 +128800,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -128806,6 +129388,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -128878,6 +129461,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -129205,6 +129789,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -129277,6 +129862,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -129522,6 +130108,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -129594,6 +130181,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -129671,6 +130259,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -129743,6 +130332,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -130156,6 +130746,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -130228,6 +130819,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -130311,6 +130903,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -130383,6 +130976,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -130610,6 +131204,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -130682,6 +131277,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -130821,6 +131417,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -130893,6 +131490,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -131010,6 +131608,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -131082,6 +131681,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -131221,6 +131821,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -131293,6 +131894,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -131446,6 +132048,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -131518,6 +132121,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -131693,6 +132297,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -131765,6 +132370,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -131918,6 +132524,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -131990,6 +132597,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -132067,6 +132675,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -132139,6 +132748,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -132531,6 +133141,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -132603,6 +133214,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -132686,6 +133298,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -132758,6 +133371,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -133007,6 +133621,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -133079,6 +133694,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -133377,6 +133993,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -133449,6 +134066,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -133565,6 +134183,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -133637,6 +134256,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -133959,6 +134579,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -134031,6 +134652,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -134160,6 +134782,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -134232,6 +134855,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -134393,6 +135017,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -134465,6 +135090,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -134699,6 +135325,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
@@ -134771,6 +135398,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -134946,6 +135574,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
@@ -135018,6 +135647,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -135425,6 +136055,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -135497,6 +136128,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -135574,6 +136206,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -135646,6 +136279,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -135660,6 +136294,157 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutInterOrgAgreementsUpdatedInput, UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput>
+  }
+
+  export type UserCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
   }
 
   export type UserCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -135723,6 +136508,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -135795,6 +136581,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -136328,6 +137115,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -136400,6 +137188,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -136483,6 +137272,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -136554,6 +137344,164 @@ export namespace Prisma {
     patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUpsertWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    update: XOR<UserUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
+    create: XOR<UserCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput, UserUncheckedUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput>
+  }
+
+  export type UserUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -136638,6 +137586,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -136710,6 +137659,7 @@ export namespace Prisma {
     patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -136884,6 +137834,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -136897,6 +137848,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     hostedAssetFull?: HostedAssetCreateNestedOneWithoutInterOrgAgreementHostedFullInput
   }
@@ -136930,6 +137882,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -137147,6 +138101,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -137219,6 +138174,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -137296,6 +138252,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -137368,6 +138325,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -137445,6 +138403,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -137517,6 +138476,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -137686,6 +138646,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -137699,6 +138660,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
   }
@@ -137732,6 +138694,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -137967,6 +138931,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -138039,6 +139004,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -138122,6 +139088,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -138194,6 +139161,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -138277,6 +139245,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -138349,6 +139318,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -138561,6 +139531,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -138633,6 +139604,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -138710,6 +139682,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -138782,6 +139755,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -139006,6 +139980,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -139078,6 +140053,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -139161,6 +140137,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -139233,6 +140210,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -139306,6 +140284,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
@@ -139378,6 +140357,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -139583,6 +140563,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -139655,6 +140636,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -139743,6 +140725,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
@@ -139815,6 +140798,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -140038,6 +141022,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -140110,6 +141095,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -140370,6 +141356,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
@@ -140442,6 +141429,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -140663,6 +141651,7 @@ export namespace Prisma {
     sheetPageCount?: number | null
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -140676,6 +141665,7 @@ export namespace Prisma {
     matter?: MatterCreateNestedOneWithoutInterOrgAgreementsInput
     createdBy: UserCreateNestedOneWithoutInterOrgAgreementsCreatedInput
     updatedBy?: UserCreateNestedOneWithoutInterOrgAgreementsUpdatedInput
+    counterpartySharedBy?: UserCreateNestedOneWithoutInterOrgAgreementsSharedWithCounterpartyInput
     cabinetDecidedBy?: UserCreateNestedOneWithoutInterOrgCabinetDecisionsInput
     portalInvites?: PortalInviteCreateNestedManyWithoutInterOrgAgreementInput
   }
@@ -140709,6 +141699,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -140827,6 +141819,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
@@ -140899,6 +141892,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
     accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -141144,6 +142138,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -141157,6 +142152,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
@@ -141190,6 +142186,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -141486,6 +142484,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
@@ -141558,6 +142557,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
     hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
@@ -141646,6 +142646,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
@@ -141718,6 +142719,7 @@ export namespace Prisma {
     interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
     interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
     interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
     orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
     hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
     accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
@@ -142333,6 +143335,8 @@ export namespace Prisma {
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -142372,6 +143376,8 @@ export namespace Prisma {
     sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
     createdByUserId: string
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -142412,6 +143418,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -142422,11 +143430,54 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type InterOrgAgreementCreateManyCounterpartySharedByInput = {
+    id?: string
+    reference: string
+    templateId?: string
+    status?: $Enums.InterOrgAgreementStatus
+    title: string
+    authorOrgId: string
+    counterpartyOrgId: string
+    payerOrgId: string
+    matterId?: string | null
+    sectorId: string
+    paramsJson: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: Date | string | null
+    partyAConfirmedAt?: Date | string | null
+    partyBConfirmedAt?: Date | string | null
+    coPresentNote?: string | null
+    pdfStorageKey?: string | null
+    pdfUpdatedAt?: Date | string | null
+    sheetUpdatedAt?: Date | string | null
+    sheetPageCount?: number | null
+    sheetRasterStatus?: $Enums.ContractSheetRasterStatus | null
+    createdByUserId: string
+    updatedByUserId?: string | null
+    sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartyAcceptedAt?: Date | string | null
+    counterpartyRejectedAt?: Date | string | null
+    submittedToCabinetAt?: Date | string | null
+    cabinetDecidedAt?: Date | string | null
+    cabinetDecisionNote?: string | null
+    cabinetDecidedByUserId?: string | null
+    hostedAssetIdFull?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OrgServiceOfferingCreateManyApprovedByInput = {
     id?: string
     employerOrganizationId: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -144499,6 +145550,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144511,6 +145563,7 @@ export namespace Prisma {
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -144544,6 +145597,8 @@ export namespace Prisma {
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144584,6 +145639,8 @@ export namespace Prisma {
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144618,6 +145675,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144630,6 +145688,7 @@ export namespace Prisma {
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -144663,6 +145722,8 @@ export namespace Prisma {
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     createdByUserId?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144703,6 +145764,8 @@ export namespace Prisma {
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     createdByUserId?: StringFieldUpdateOperationsInput | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144737,6 +145800,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144750,6 +145814,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
   }
@@ -144783,6 +145848,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144823,6 +145890,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -144833,10 +145902,137 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type InterOrgAgreementUpdateWithoutCounterpartySharedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authorOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsAuthorNestedInput
+    counterpartyOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsCounterpartyNestedInput
+    payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
+    matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
+    updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
+    hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
+    portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
+  }
+
+  export type InterOrgAgreementUncheckedUpdateWithoutCounterpartySharedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    authorOrgId?: StringFieldUpdateOperationsInput | string
+    counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portalInvites?: PortalInviteUncheckedUpdateManyWithoutInterOrgAgreementNestedInput
+  }
+
+  export type InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInterOrgAgreementStatusFieldUpdateOperationsInput | $Enums.InterOrgAgreementStatus
+    title?: StringFieldUpdateOperationsInput | string
+    authorOrgId?: StringFieldUpdateOperationsInput | string
+    counterpartyOrgId?: StringFieldUpdateOperationsInput | string
+    payerOrgId?: StringFieldUpdateOperationsInput | string
+    matterId?: NullableStringFieldUpdateOperationsInput | string | null
+    sectorId?: StringFieldUpdateOperationsInput | string
+    paramsJson?: JsonNullValueInput | InputJsonValue
+    selectedOfferingsJson?: JsonNullValueInput | InputJsonValue
+    customArticlesJson?: JsonNullValueInput | InputJsonValue
+    activationMode?: EnumInterOrgActivationModeFieldUpdateOperationsInput | $Enums.InterOrgActivationMode
+    cabinetVisaPolicy?: EnumInterOrgCabinetVisaPolicyFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaPolicy
+    cabinetVisaStatus?: EnumInterOrgCabinetVisaStatusFieldUpdateOperationsInput | $Enums.InterOrgCabinetVisaStatus
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyAConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partyBConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    coPresentNote?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetUpdatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
+    sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cabinetDecisionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    cabinetDecidedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    hostedAssetIdFull?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrgServiceOfferingUpdateWithoutApprovedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -144855,6 +146051,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -144872,6 +146070,8 @@ export namespace Prisma {
     employerOrganizationId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -146218,6 +147418,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -146903,6 +148105,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -146915,6 +148118,7 @@ export namespace Prisma {
     payerOrg?: EmployerOrganizationUpdateOneRequiredWithoutAgreementsAsPayerNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -146948,6 +148152,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -146988,6 +148194,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -147861,6 +149069,8 @@ export namespace Prisma {
     id?: string
     label: string
     description?: string
+    lineType?: $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice: number
     unit?: string
     active?: boolean
@@ -147912,6 +149122,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -147951,6 +149163,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -147990,6 +149204,8 @@ export namespace Prisma {
     createdByUserId: string
     updatedByUserId?: string | null
     sentAt?: Date | string | null
+    counterpartySharedAt?: Date | string | null
+    counterpartySharedByUserId?: string | null
     counterpartyAcceptedAt?: Date | string | null
     counterpartyRejectedAt?: Date | string | null
     submittedToCabinetAt?: Date | string | null
@@ -148535,6 +149751,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -148552,6 +149770,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -148569,6 +149789,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    lineType?: EnumOrgServiceOfferingLineTypeFieldUpdateOperationsInput | $Enums.OrgServiceOfferingLineType
+    termsJson?: NullableJsonNullValueInput | InputJsonValue
     unitPrice?: IntFieldUpdateOperationsInput | number
     unit?: StringFieldUpdateOperationsInput | string
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -148635,6 +149857,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148647,6 +149870,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -148680,6 +149904,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148720,6 +149946,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148754,6 +149982,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148766,6 +149995,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -148799,6 +150029,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148839,6 +150071,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148873,6 +150107,7 @@ export namespace Prisma {
     sheetPageCount?: NullableIntFieldUpdateOperationsInput | number | null
     sheetRasterStatus?: NullableEnumContractSheetRasterStatusFieldUpdateOperationsInput | $Enums.ContractSheetRasterStatus | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148885,6 +150120,7 @@ export namespace Prisma {
     matter?: MatterUpdateOneWithoutInterOrgAgreementsNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInterOrgAgreementsCreatedNestedInput
     updatedBy?: UserUpdateOneWithoutInterOrgAgreementsUpdatedNestedInput
+    counterpartySharedBy?: UserUpdateOneWithoutInterOrgAgreementsSharedWithCounterpartyNestedInput
     cabinetDecidedBy?: UserUpdateOneWithoutInterOrgCabinetDecisionsNestedInput
     hostedAssetFull?: HostedAssetUpdateOneWithoutInterOrgAgreementHostedFullNestedInput
     portalInvites?: PortalInviteUpdateManyWithoutInterOrgAgreementNestedInput
@@ -148918,6 +150154,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -148958,6 +150196,8 @@ export namespace Prisma {
     createdByUserId?: StringFieldUpdateOperationsInput | string
     updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    counterpartySharedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     counterpartyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     counterpartyRejectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     submittedToCabinetAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
