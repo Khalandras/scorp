@@ -240,13 +240,21 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     setLinkNodeA(null);
     setLinkNodeB(null);
     setSightingSeedNode(null);
-  }, []);
+    setResonanceCenterId(null);
+    if (viewMode !== "impact") {
+      setImpactSimulationNodeId(null);
+    }
+  }, [viewMode]);
 
   const onGraphBackgroundClick = useCallback(() => {
+    setResonanceCenterId(null);
+    if (viewMode !== "impact") {
+      setImpactSimulationNodeId(null);
+    }
     if (panelMode === "inspect") {
       closePanel();
     }
-  }, [panelMode, closePanel]);
+  }, [panelMode, closePanel, viewMode]);
 
   const onGraphNodeClick = useCallback(
     (node: LedgerGraphNode) => {

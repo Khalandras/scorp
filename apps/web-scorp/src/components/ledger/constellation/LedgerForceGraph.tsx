@@ -27,13 +27,20 @@ import {
   applyImpactRadialLayout,
   releaseFrozenPositions,
 } from "@/lib/ledger/cortex-layout-modes";
-import { resolveLabelOffset, type LabelRect } from "@/lib/ledger/cortex-label-collision";
+import {
+  isPointInGraphViewport,
+  resolveLabelOffset,
+  tryPlaceEdgeLabelRect,
+  type LabelRect,
+} from "@/lib/ledger/cortex-label-collision";
+import { forceCollide } from "d3-force";
 import { shortEdgeLabel, nodeSubMetaLine } from "@/lib/ledger/cortex-link-labels";
 import {
   cortexZoomTier,
   isPivotHub,
   labelPriority,
   linkOpacityForTier,
+  minLabelPriorityToShow,
   shouldPaintNodeLabel,
 } from "@/lib/ledger/cortex-zoom-tiers";
 import type { CortexViewMode } from "@/lib/ledger/ledger-graph-view";
@@ -82,7 +89,7 @@ type SimNode = LedgerGraphNode & {
 };
 
 const GOLDEN_ANGLE = 2.39996;
-const ORPHAN_SEED_RADIUS = 115;
+const ORPHAN_SEED_RADIUS = 280;
 const LINK_CURVE_MAIN = 0.16;
 const LINK_CURVE_DENDRITE = -0.08;
 
@@ -393,6 +400,9 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const centroidTickRef = useRef(0);
   const viewportRef = useRef<CortexViewport>({ k: 1, x: 0, y: 0 });
   const labelPlacedRef = useRef<LabelRect[]>([]);
+  const edgeLabelCountRef = useRef({ n: 0 });
+  const canvasSizeRef = useRef(canvasSize);
+  canvasSizeRef.current = canvasSize;
 
   const resonanceMode = Boolean(resonanceCenterId && !impactSimulationNodeId);
   const spotlightCenterId = selectedNodeId ?? hoverNodeId;
@@ -507,11 +517,23 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       const za = a.z ?? 0;
       const zb = b.z ?? 0;
       if (za !== zb) return za - zb;
-      const pa = labelPriority(a, degreeMap.get(a.id) ?? 0, activeNodeId === a.id);
-      const pb = labelPriority(b, degreeMap.get(b.id) ?? 0, activeNodeId === b.id);
+      const pa = labelPriority({
+        node: a,
+        degree: degreeMap.get(a.id) ?? 0,
+        emphasized: activeNodeId === a.id,
+        hovered: hoverNodeId === a.id,
+        spotlightDistance: spotlightCenterId ? (spotlightDist.get(a.id) ?? null) : null,
+      });
+      const pb = labelPriority({
+        node: b,
+        degree: degreeMap.get(b.id) ?? 0,
+        emphasized: activeNodeId === b.id,
+        hovered: hoverNodeId === b.id,
+        spotlightDistance: spotlightCenterId ? (spotlightDist.get(b.id) ?? null) : null,
+      });
       return pb - pa;
     });
-  }, [graphData.nodes, degreeMap, activeNodeId]);
+  }, [graphData.nodes, degreeMap, activeNodeId, hoverNodeId, spotlightCenterId, spotlightDist]);
 
   const rank1Set = useMemo(
     () => buildNeighborSet(rankCenterId, graphDataWithCurvature.links),
@@ -539,22 +561,32 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         const sid = typeof l.source === "object" ? l.source.id : linkEndpointId(l.source as string);
         const tid = typeof l.target === "object" ? l.target.id : linkEndpointId(l.target as string);
         const hub = Math.max(degreeMap.get(sid) ?? 0, degreeMap.get(tid) ?? 0);
-        return 34 + hub * 11;
+        return 115 + Math.min(hub, 8) * 18;
       },
     );
 
     const charge = g.d3Force("charge") as unknown as {
       strength?: (fn: (n: SimNode) => number) => void;
+      distanceMax?: (v: number) => void;
     };
     charge?.strength?.((n) => {
       const d = degreeMap.get(n.id) ?? 0;
-      return -48 - d * 16;
+      return -180 - Math.min(d, 10) * 34;
     });
+    charge?.distanceMax?.(650);
 
     const center = g.d3Force("center") as unknown as { strength?: (v: number) => void };
-    center?.strength?.(viewMode === "constellation" ? 0.2 : 0.08);
+    center?.strength?.(viewMode === "constellation" ? 0.05 : 0.03);
 
-    g.d3Force("orphanRing", forceOrphanRing(degreeMap, 132, 0.06) as never);
+    g.d3Force(
+      "collide",
+      forceCollide((n: SimNode) => {
+        const d = degreeMap.get(n.id) ?? 0;
+        return 22 + Math.min(d, 8) * 2.5;
+      }).iterations(2) as never,
+    );
+
+    g.d3Force("orphanRing", forceOrphanRing(degreeMap, 280, 0.06) as never);
   }, [graphData, degreeMap, viewMode]);
 
   useEffect(() => {
@@ -829,8 +861,25 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       }
       strokeQuadratic(ctx, srcPt, mainCp, tgtPt);
       ctx.setLineDash([]);
-      if (l.observationCount > 1) {
-        const mid = pointOnQuadratic(srcPt, mainCp, tgtPt, 0.5);
+
+      const sid = linkEndpointId(l.source as string | { id?: string });
+      const tid = linkEndpointId(l.target as string | { id?: string });
+      const linkIncidentsSpotlight =
+        spotlightActive &&
+        spotlightCenterId &&
+        (sid === spotlightCenterId || tid === spotlightCenterId);
+
+      const mid = pointOnQuadratic(srcPt, mainCp, tgtPt, 0.5);
+      const size = canvasSizeRef.current;
+      const inViewport = isPointInGraphViewport(
+        mid.x,
+        mid.y,
+        viewportRef.current,
+        size.width,
+        size.height,
+      );
+
+      if (l.observationCount > 1 && (linkIncidentsSpotlight || globalScale >= 1.4)) {
         ctx.font = `${Math.max(7, 9 / globalScale)}px monospace`;
         ctx.fillStyle = hexAlpha(catColor, 0.95);
         ctx.fillText(`×${l.observationCount}`, mid.x + 2, mid.y - 2);
@@ -840,30 +889,56 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       ctx.lineWidth = 0.5 / globalScale;
       strokeQuadratic(ctx, srcPt, dendCp, tgtPt);
 
-      if (zoomTier === 4 && (rank !== "rest" || globalScale >= 1.55)) {
+      const showEdgeSpotlight = spotlightActive && rank === "rank1";
+      const showEdgeZoom =
+        globalScale >= 2.2 && inViewport && zoomTier >= 3 && rank === "rest";
+      if (showEdgeSpotlight || showEdgeZoom) {
         const edgeLabel = l.label ?? shortEdgeLabel(l.category);
-        const mid = pointOnQuadratic(srcPt, mainCp, tgtPt, 0.5);
         ctx.font = `${Math.max(7, 8 / globalScale)}px "JetBrains Mono", ui-monospace, monospace`;
-        ctx.fillStyle = hexAlpha(catColor, spotlightActive && rank === "rest" ? 0.2 : 0.82);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(edgeLabel, mid.x, mid.y - 5 / globalScale);
+        const metrics = ctx.measureText(edgeLabel);
+        const blockW = metrics.width + 6 / globalScale;
+        const blockH = Math.max(8, 10 / globalScale);
+        let drawX = mid.x;
+        let drawY = mid.y - 5 / globalScale;
+        let ok = true;
+        if (showEdgeZoom && !showEdgeSpotlight) {
+          const placed = tryPlaceEdgeLabelRect(
+            mid.x - blockW / 2,
+            mid.y - blockH / 2 - 5 / globalScale,
+            blockW,
+            blockH,
+            120,
+            labelPlacedRef.current,
+            edgeLabelCountRef.current,
+          );
+          if (!placed) ok = false;
+          else {
+            drawX = placed.x + blockW / 2;
+            drawY = placed.y + blockH / 2;
+          }
+        }
+        if (ok) {
+          ctx.fillStyle = hexAlpha(catColor, showEdgeSpotlight ? 0.88 : 0.72);
+          ctx.fillText(edgeLabel, drawX, drawY);
+        }
+        ctx.textAlign = "left";
       }
 
-      if (!reduced && layoutSettled && rank !== "rest") {
+      if (!reduced && layoutSettled && spotlightActive && rank === "rank1") {
         const now = performance.now();
         const phase0 = linkImpulsePhase(l.id);
-        const period = rank === "rank1" ? 1200 : 2000;
-        const speed = rank === "rank1" ? 1 : 0.65;
-        const t = ((now / period) * speed + phase0) % 1;
+        const period = 1200;
+        const t = ((now / period + phase0) % 1);
         const head = pointOnQuadratic(srcPt, mainCp, tgtPt, t);
         const tailT = Math.max(0, t - 0.08);
         const tail = pointOnQuadratic(srcPt, mainCp, tgtPt, tailT);
         const impulseGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
         impulseGrad.addColorStop(0, hexAlpha("#fff8e8", 0));
-        impulseGrad.addColorStop(1, hexAlpha("#ffe4a8", rank === "rank1" ? 0.95 : 0.55));
+        impulseGrad.addColorStop(1, hexAlpha("#ffe4a8", 0.55));
         ctx.strokeStyle = impulseGrad;
-        ctx.lineWidth = (rank === "rank1" ? 2.2 : 1.4) / globalScale;
+        ctx.lineWidth = 2 / globalScale;
         ctx.beginPath();
         ctx.moveTo(tail.x, tail.y);
         ctx.lineTo(head.x, head.y);
@@ -881,6 +956,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       resonanceMode,
       rankCenterId,
       spotlightActive,
+      spotlightCenterId,
     ],
   );
 
@@ -1029,7 +1105,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       });
 
       if (showLabel && n.label) {
-        const fontSize = Math.max(8, 10 / globalScale);
+        const fontSize = Math.min(13, Math.max(8, 10 / globalScale));
         ctx.font = `${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
         const cx = centroidRef.current.x;
         const cy = centroidRef.current.y;
@@ -1045,13 +1121,19 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         const metrics = ctx.measureText(text);
         const blockW = glyphSize + 4 / globalScale + metrics.width;
         const blockH = fontSize + 4 / globalScale;
-        const priority = labelPriority(n, degree, emphasized || isHovered);
+        const priority = labelPriority({
+          node: n,
+          degree,
+          emphasized,
+          hovered: isHovered,
+          spotlightDistance: spotDist ?? null,
+        });
 
         let labelX = baseLabelX - blockW / 2;
         let labelY = baseLabelY - blockH / 2;
         let drawLabel = true;
 
-        if (zoomTier === 4 && !emphasized && !isHovered) {
+        if (!emphasized && !isHovered) {
           const resolved = resolveLabelOffset(
             labelX,
             labelY,
@@ -1059,7 +1141,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
             blockH,
             priority,
             labelPlacedRef.current,
-            degree >= 2 ? 4 : 2,
+            minLabelPriorityToShow(zoomTier, degree),
           );
           if (!resolved) drawLabel = false;
           else {
@@ -1118,6 +1200,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       spotlightCenterId,
       spotlightDist,
       viewMode,
+      minLabelPriorityToShow,
     ],
   );
 
@@ -1232,9 +1315,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         }}
         onEngineTick={onEngineTick}
         onRenderFramePre={() => {
-          if (cortexZoomTier(globalScalePaintRef.current) === 4) {
-            labelPlacedRef.current = [];
-          }
+          labelPlacedRef.current = [];
+          edgeLabelCountRef.current.n = 0;
         }}
         onZoom={(transform: { k: number; x: number; y: number }) => {
           viewportRef.current = { k: transform.k, x: transform.x, y: transform.y };
@@ -1279,7 +1361,10 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
           setFocusHintConsumed(true);
           onNodeClick(node as LedgerGraphNode);
         }}
-        onBackgroundClick={() => onBackgroundClick?.()}
+        onBackgroundClick={() => {
+          setFocusHintConsumed(true);
+          onBackgroundClick?.();
+        }}
         enableNodeDrag={!reduced && !linkPickActive}
       />
     </div>

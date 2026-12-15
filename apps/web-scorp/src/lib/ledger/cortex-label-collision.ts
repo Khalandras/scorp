@@ -1,3 +1,5 @@
+export const MAX_EDGE_LABELS_PER_FRAME = 12;
+
 export type LabelRect = {
   x: number;
   y: number;
@@ -49,4 +51,33 @@ export function resolveLabelOffset(
   const fallback: LabelRect = { x: baseX, y: baseY, w, h, priority };
   placed.push(fallback);
   return { x: baseX, y: baseY };
+}
+
+export function tryPlaceEdgeLabelRect(
+  baseX: number,
+  baseY: number,
+  w: number,
+  h: number,
+  priority: number,
+  placed: LabelRect[],
+  edgeCount: { n: number },
+): { x: number; y: number } | null {
+  if (edgeCount.n >= MAX_EDGE_LABELS_PER_FRAME) return null;
+  const resolved = resolveLabelOffset(baseX, baseY, w, h, priority, placed, priority);
+  if (!resolved) return null;
+  edgeCount.n += 1;
+  return resolved;
+}
+
+export function isPointInGraphViewport(
+  gx: number,
+  gy: number,
+  transform: { k: number; x: number; y: number },
+  width: number,
+  height: number,
+  margin = 48,
+): boolean {
+  const sx = gx * transform.k + transform.x;
+  const sy = gy * transform.k + transform.y;
+  return sx >= -margin && sx <= width + margin && sy >= -margin && sy <= height + margin;
 }
