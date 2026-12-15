@@ -245,6 +245,30 @@ export async function runInjectLedgerCanon() {
   await ensurePlace("ledger-place-casse-auto", "Casse automobile", "Fusillade 26/11/2026");
   stats.places = 4;
 
+  await scorpDb.ledgerPerson.updateMany({
+    where: { isZachary: true, id: { not: "ledger-canon-zachary-sinclair" } },
+    data: { isZachary: false },
+  });
+  await scorpDb.ledgerPerson.upsert({
+    where: { id: "ledger-canon-zachary-sinclair" },
+    create: {
+      id: "ledger-canon-zachary-sinclair",
+      displayName: "Zachary Sinclair",
+      isZachary: true,
+      status: "UNKNOWN",
+      aliases: ["Z. Sinclair"],
+      notes:
+        "Cartographe du registre · fondateur · dernière trace non confirmée. [src:registre-lore]",
+    },
+    update: {
+      displayName: "Zachary Sinclair",
+      isZachary: true,
+      status: "UNKNOWN",
+      aliases: ["Z. Sinclair"],
+    },
+  });
+  stats.persons += 1;
+
   const p = async (draft: PersonDraft) => {
     const row = await ensurePerson(draft);
     stats.persons += 1;
