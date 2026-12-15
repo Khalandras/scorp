@@ -1,6 +1,6 @@
 /**
  * Renomme les affaires ouvertes selon buildMatterTitle (sauf titre verrouillé).
- * Verrouille les titres mandat Kiri déjà posés à la main.
+ * Verrouille les titres commis Kiri (bijouterie) déjà posés à la main.
  *
  * Usage:
  *   npx tsx --env-file=apps/web-scorp/.env scripts/scorp-law/cleanup-open-matter-titles.ts --dry-run
