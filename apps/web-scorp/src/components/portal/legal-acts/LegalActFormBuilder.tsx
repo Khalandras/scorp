@@ -74,7 +74,7 @@ export function LegalActFormBuilder(props: Props) {
     attorneySignatureHtml,
     initialLegalBasisHtml,
     fontFaceCss,
-    templateTitle,
+    templateTitle: _templateTitle,
     summary,
     guidanceTip,
     articleBadges,
@@ -338,33 +338,40 @@ export function LegalActFormBuilder(props: Props) {
   }
 
   const actionBar = (
-    <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-2 border-t border-[var(--scorp-border)] bg-[var(--scorp-panel)]/95 px-4 py-3 backdrop-blur-sm">
-      <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
-        {facadePortalLegalActs.saveDraft}
-      </button>
-      <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void publishJpeg()}>
-        {facadePortalLegalActs.publishJpeg}
-      </button>
-      <button type="button" className="text-xs text-red-400 underline" disabled={busy} onClick={() => void deleteDraft()}>
-        Supprimer
-      </button>
-      {discordMemo ? (
-        <button
-          type="button"
-          className="text-xs scorp-link"
-          onClick={async () => {
-            await navigator.clipboard.writeText(discordMemo);
-            toast.success("Mémo copié.");
-          }}
-        >
-          {facadePortalLegalActs.copyDiscordMemo}
+    <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-[var(--scorp-border)] bg-[var(--scorp-panel)]/95 px-4 py-3 backdrop-blur-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className="scorp-btn-primary text-sm" disabled={busy} onClick={() => void saveDraft()}>
+          {facadePortalLegalActs.saveDraft}
         </button>
-      ) : null}
-      {pageUrls.map((u, i) => (
-        <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
-          Planche {i + 1}
-        </a>
-      ))}
+        <button type="button" className="scorp-btn-secondary text-sm" disabled={busy} onClick={() => void publishJpeg()}>
+          {facadePortalLegalActs.publishJpeg}
+        </button>
+        {discordMemo ? (
+          <button
+            type="button"
+            className="text-xs scorp-link"
+            onClick={async () => {
+              await navigator.clipboard.writeText(discordMemo);
+              toast.success("Mémo copié.");
+            }}
+          >
+            {facadePortalLegalActs.copyDiscordMemo}
+          </button>
+        ) : null}
+        {pageUrls.map((u, i) => (
+          <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
+            Planche {i + 1}
+          </a>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="text-xs text-red-400 underline"
+        disabled={busy}
+        onClick={() => void deleteDraft()}
+      >
+        Supprimer le brouillon
+      </button>
     </div>
   );
 
@@ -380,8 +387,7 @@ export function LegalActFormBuilder(props: Props) {
       <div className="flex min-h-0 flex-col">
         <div className="space-y-4 pb-4">
         <div>
-          <p className="text-xs text-[var(--scorp-muted)]">{templateTitle}</p>
-          <p className="mt-1 text-sm text-white">{summary}</p>
+          <p className="text-sm text-white">{summary}</p>
           {guidanceTip ? <p className="mt-1 text-xs text-[var(--scorp-gold)]">{guidanceTip}</p> : null}
           {articleBadges.length > 0 ? (
             <p className="mt-2 flex flex-wrap gap-1">

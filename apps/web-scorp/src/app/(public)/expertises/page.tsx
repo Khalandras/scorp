@@ -61,18 +61,18 @@ export default function ExpertisesPage() {
             </Link>
           ))}
         </nav>
-        <div className="scorp-section-cv space-y-12">
-          {details.map((d, i) => (
+        <div className="scorp-section-cv space-y-8">
+          {details.map((d) => (
             <ScrollReveal key={d.id}>
               <VitrineSectionReveal>
               <article
                 id={d.id}
-                className="scroll-mt-28 grid gap-4 border-t border-[var(--scorp-border)] pt-10 md:grid-cols-[4rem_1fr]"
+                className="scroll-mt-28 border-t border-[var(--scorp-border)] pt-8"
               >
-                <p className="font-display text-2xl text-[var(--scorp-gold)]">{String(i + 1).padStart(2, "0")}</p>
+                <p className="scorp-hud-pole-label">{d.id.toUpperCase()}</p>
+                <h2 className="font-display mt-2 text-2xl text-white">{d.title}</h2>
                 <div>
-                  <h2 className="font-display text-2xl text-white">{d.title}</h2>
-                  <p className="mt-4 leading-relaxed text-[var(--scorp-muted)]">
+                  <p className="leading-relaxed text-[var(--scorp-muted)]">
                     {d.body}
                     {d.id === "penal" ? (
                       <>

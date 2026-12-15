@@ -68,7 +68,7 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
   const fontFaceCss = buildFontFaceCss({ signatureFamilies: fontFamilies.length ? fontFamilies : undefined });
 
   return (
-    <PortalPageFrame title={row.title} kicker={facadePortalLegalActs.hubKicker}>
+    <PortalPageFrame title={template.title} kicker={facadePortalLegalActs.hubKicker} subtitle={row.title}>
       <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--scorp-muted)]">
         <Link href="/portal/tools/legal-acts" className="scorp-link">
           {facadePortalLegalActs.hubTitle}

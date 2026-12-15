@@ -20,7 +20,7 @@ export function MatterContextActions({
   }, [matterId, number]);
 
   return (
-    <div className="mt-2 flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2">
       <button
         type="button"
         className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"

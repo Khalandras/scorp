@@ -40,7 +40,6 @@ export function PortalShellClient({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
           <Link href="/portal" className="font-display text-lg text-[var(--scorp-text)]">
             {brand.shortName}
-            <span className="text-[var(--scorp-gold)]">.</span>
             <span className="ml-2 text-xs font-sans uppercase tracking-widest text-[var(--scorp-muted)]">
               Portail
             </span>

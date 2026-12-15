@@ -1105,7 +1105,6 @@ export function EngagementFormBuilder({
   const formColumn = (
     <div className="space-y-6">
       <div className="space-y-1">
-        <p className="text-sm text-white">{templateMeta.title}</p>
         <p className="text-xs text-[var(--scorp-muted)]">
           Chaque révision JPEG est archivée (historique en bas de page).
         </p>
@@ -1251,49 +1250,53 @@ export function EngagementFormBuilder({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          className="rounded border border-[var(--scorp-border)] px-4 py-2 text-sm text-white"
-          disabled={busy !== null || isFinal}
-          onClick={() => void save()}
-        >
-          {busy === "save" ? "…" : "Sauvegarder le brouillon"}
-        </button>
-        <button
-          type="button"
-          className="scorp-btn-primary px-4 py-2 text-sm"
-          disabled={busy !== null || isOrphan || isFinal || Boolean(paymentPercentWarn)}
-          onClick={() => void generateJpeg(false)}
-        >
-          {busy === "jpeg" ? "JPEG…" : "Générer la révision officielle (JPEG)"}
-        </button>
-        <button
-          type="button"
-          className="rounded border border-[var(--scorp-border)] px-4 py-2 text-sm text-white"
-          disabled={busy !== null || isOrphan || isFinal}
-          onClick={() => void generateJpeg(true)}
-        >
-          Télécharger en JPEG
-        </button>
-        <button
-          type="button"
-          className="rounded border border-white/20 px-4 py-2 text-sm text-white"
-          disabled={busy !== null || isOrphan || isFinal}
-          onClick={() => void createPatronPreviewLink()}
-        >
-          Lien lecture patron
-        </button>
-        {!isFinal ? (
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            className="rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm font-medium text-black"
-            disabled={busy !== null || isOrphan || revisions.length < 1}
-            onClick={() => void finalizeMandat()}
+            className="scorp-btn-primary px-4 py-2 text-sm"
+            disabled={busy !== null || isOrphan || isFinal || Boolean(paymentPercentWarn)}
+            onClick={() => void generateJpeg(false)}
           >
-            {busy === "finalize" ? "Validation…" : "Valider le mandat"}
+            {busy === "jpeg" ? "JPEG…" : "Générer la révision officielle (JPEG)"}
           </button>
-        ) : null}
+          {!isFinal ? (
+            <button
+              type="button"
+              className="scorp-btn-secondary px-4 py-2 text-sm"
+              disabled={busy !== null || isOrphan || revisions.length < 1}
+              onClick={() => void finalizeMandat()}
+            >
+              {busy === "finalize" ? "Validation…" : "Valider le mandat"}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="scorp-btn-secondary px-4 py-2 text-sm"
+            disabled={busy !== null || isFinal}
+            onClick={() => void save()}
+          >
+            {busy === "save" ? "…" : "Sauvegarder le brouillon"}
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <button
+            type="button"
+            className="scorp-link text-xs"
+            disabled={busy !== null || isOrphan || isFinal}
+            onClick={() => void generateJpeg(true)}
+          >
+            Télécharger en JPEG
+          </button>
+          <button
+            type="button"
+            className="scorp-link text-xs"
+            disabled={busy !== null || isOrphan || isFinal}
+            onClick={() => void createPatronPreviewLink()}
+          >
+            Lien lecture patron
+          </button>
+        </div>
       </div>
 
       {copyHint ? <p className="text-xs text-[var(--scorp-muted)]">{copyHint}</p> : null}
@@ -1423,7 +1426,7 @@ export function EngagementFormBuilder({
           {previewHtml ? (
             <iframe
               title="Aperçu mandat"
-              className="min-h-[480px] w-full bg-white"
+              className="min-h-[240px] w-full bg-white"
               srcDoc={previewHtml}
               sandbox=""
             />

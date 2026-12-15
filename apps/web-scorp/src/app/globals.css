@@ -1641,7 +1641,7 @@ a.scorp-link:hover {
   display: block;
   max-width: 100%;
   padding-bottom: 0.4rem;
-  overflow-x: clip;
+  overflow-x: visible;
 }
 
 .scorp-hud-bracket {
@@ -1844,23 +1844,23 @@ a.scorp-link:hover {
 
 .scorp-hud-section-index {
   position: absolute;
-  right: 0;
+  right: -0.5rem;
   top: 0.35rem;
-  max-width: min(42vw, 7rem);
+  max-width: min(36vw, 5.5rem);
   overflow: hidden;
   font-family: ui-monospace, monospace;
-  font-size: clamp(3.5rem, 12vw, 6rem);
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
   font-weight: 600;
   line-height: 1;
-  color: color-mix(in srgb, var(--scorp-gold) 6%, transparent);
+  color: color-mix(in srgb, var(--scorp-gold) 4%, transparent);
   pointer-events: none;
   user-select: none;
 }
 
 @media (max-width: 767px) {
   .scorp-hud-section-index {
-    font-size: clamp(2.25rem, 18vw, 3.5rem);
-    max-width: min(36vw, 5rem);
+    font-size: clamp(2rem, 14vw, 3rem);
+    max-width: min(32vw, 4rem);
   }
 }
 

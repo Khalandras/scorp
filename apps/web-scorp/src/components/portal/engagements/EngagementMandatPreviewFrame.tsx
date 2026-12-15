@@ -48,7 +48,7 @@ export function EngagementMandatPreviewFrame({ token }: { token: string }) {
   return (
     <iframe
       title="Aperçu mandat"
-      className="min-h-[70vh] w-full rounded border border-neutral-200 bg-white"
+      className="min-h-[280px] w-full rounded border border-neutral-200 bg-white"
       srcDoc={html}
       sandbox=""
     />

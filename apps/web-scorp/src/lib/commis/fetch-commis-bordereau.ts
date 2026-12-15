@@ -66,6 +66,9 @@ function mapCommisBordereauRows(
   });
 }
 
+// Evol. prévue : bordereau limité aux affaires CLOSED, semaine calée sur matter.closedAt
+// (pas startedAt des présences sur dossiers encore OPEN).
+
 export async function fetchCommisBordereauRows(
   weekStart: string,
   bareme: CommisBaremeAmounts = defaultCommisBaremeAmounts(),

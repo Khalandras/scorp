@@ -52,7 +52,7 @@ export default async function PortalComptePage({
   return (
     <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker}>
       <SignatureFontFaces />
-      <div className="flex max-w-3xl flex-col gap-8">
+      <div className="flex max-w-4xl flex-col gap-5">
         {inviteToken ? (
           <p className="rounded border border-amber-900/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-100">
             {facadeInvitation.credentialsPendingEmployer}{" "}
@@ -61,14 +61,16 @@ export default async function PortalComptePage({
             </Link>
           </p>
         ) : null}
-        <ProfileAvatarEditor displayName={displayName} previewUrl={avatarUrl} />
-
-        <SignatureOfficiellePanel
-          defaultText={user.profile?.signatureText ?? user.profile?.displayName ?? displayName}
-          defaultFont={user.profile?.signatureFont ?? "Caveat"}
-          defaultTitle={user.profile?.signatureTitle ?? user.profile?.title ?? ""}
-          fonts={loadSignatureFontCatalog()}
-        />
+        <div className="grid gap-5 md:grid-cols-2">
+          <ProfileAvatarEditor displayName={displayName} previewUrl={avatarUrl} />
+          <SignatureOfficiellePanel
+            defaultText={user.profile?.signatureText ?? user.profile?.displayName ?? displayName}
+            defaultFont={user.profile?.signatureFont ?? "Caveat"}
+            defaultTitle={user.profile?.signatureTitle ?? user.profile?.title ?? ""}
+            fonts={loadSignatureFontCatalog()}
+            compact
+          />
+        </div>
 
         <section className="portal-card p-6">
           <h2 className="font-display text-xl text-white">{facadeAccount.identityTitle}</h2>

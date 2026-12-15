@@ -39,7 +39,7 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
       tool: "matters",
     });
     if (!staff) {
-      items.push({ href: "/portal/inbox", label: "Échanges", tool: "matters" });
+      items.push({ href: "/portal/inbox", label: "Échanges", tool: "inbox" });
     }
   }
 
@@ -57,13 +57,13 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
   }
 
   if (staff) {
-    items.push({ href: "/portal/clients", label: "Clients", tool: "matters" });
-    items.push({ href: "/portal/inbox", label: "Boîte de réception", tool: "matters" });
+    items.push({ href: "/portal/clients", label: "Clients", tool: "clients" });
+    items.push({ href: "/portal/inbox", label: "Boîte de réception", tool: "inbox" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
     items.push({
       href: "/portal/tools/legal-acts",
       label: facadePortalLegalActs.navLabel,
-      tool: "matters",
+      tool: "legalActs",
     });
   }
 
@@ -71,7 +71,7 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
     items.push({
       href: "/portal/tools/commis-bordereau",
       label: "Bordereau commis",
-      tool: "matters",
+      tool: "commis",
     });
   }
 

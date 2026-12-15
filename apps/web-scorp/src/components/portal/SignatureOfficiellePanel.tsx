@@ -8,11 +8,13 @@ export function SignatureOfficiellePanel({
   defaultFont,
   defaultTitle,
   fonts,
+  compact = false,
 }: {
   defaultText: string;
   defaultFont: string;
   defaultTitle: string;
   fonts: { family: string }[];
+  compact?: boolean;
 }) {
   const [text, setText] = useState(defaultText);
   const [font, setFont] = useState(defaultFont || "Caveat");
@@ -34,7 +36,7 @@ export function SignatureOfficiellePanel({
     <section className="portal-card p-6">
       <h2 className="font-display text-xl text-white">Signature officielle</h2>
       <p className="mt-1 text-xs text-[var(--scorp-muted)]">Griffe apposée sur les actes JPEG du cabinet.</p>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className={`mt-4 grid gap-4 ${compact ? "grid-cols-1" : "md:grid-cols-2"}`}>
         <div className="flex flex-col gap-3 text-sm">
           <label className="block">
             <span className="text-xs text-[var(--scorp-muted)]">Texte de signature</span>
@@ -54,17 +56,17 @@ export function SignatureOfficiellePanel({
             <span className="text-xs text-[var(--scorp-muted)]">Titre sous signature</span>
             <input value={title} onChange={(e) => setTitle(e.target.value)} className="scorp-field mt-1 w-full" />
           </label>
-          <button type="button" className="scorp-btn-primary px-4 py-2 text-sm" onClick={() => void save()}>
+          <button type="button" className="scorp-btn-primary w-fit px-4 py-2 text-sm" onClick={() => void save()}>
             Enregistrer
           </button>
           {saved ? <p className="text-xs text-[var(--scorp-gold)]">Enregistré.</p> : null}
         </div>
-        <div className="portal-jpeg-sheet-frame rounded border border-[var(--scorp-border)] bg-[#101015] p-6">
-          <p className="text-xs uppercase tracking-wide text-[var(--scorp-gold)]">S·CORP.</p>
-          <p className="mt-6 text-2xl text-white" style={{ fontFamily: scriptFont }}>
-            {text || "—"}
+        <div className="portal-jpeg-sheet-frame flex max-h-32 min-h-0 flex-col justify-center rounded border border-[var(--scorp-border)] bg-[#101015] p-4">
+          <p className="text-[10px] uppercase tracking-wide text-[var(--scorp-gold)]">S·CORP.</p>
+          <p className="truncate text-xl text-white" style={{ fontFamily: scriptFont }}>
+            {text || "…"}
           </p>
-          {title ? <p className="mt-2 text-xs text-[var(--scorp-muted)]">{title}</p> : null}
+          {title ? <p className="mt-1 truncate text-xs text-[var(--scorp-muted)]">{title}</p> : null}
         </div>
       </div>
     </section>

@@ -1,6 +1,17 @@
 import type { ReactNode } from "react";
 
-export type PortalToolKind = "code" | "matters" | "sentence" | "contracts" | "ledger" | "admin" | "account";
+export type PortalToolKind =
+  | "code"
+  | "matters"
+  | "sentence"
+  | "contracts"
+  | "ledger"
+  | "admin"
+  | "account"
+  | "clients"
+  | "inbox"
+  | "legalActs"
+  | "commis";
 
 const paths: Record<PortalToolKind, ReactNode> = {
   code: (
@@ -51,14 +62,40 @@ const paths: Record<PortalToolKind, ReactNode> = {
       />
     </>
   ),
+  clients: (
+    <>
+      <circle cx="9" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="16" cy="9" r="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4 19v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M15 14a3 3 0 0 1 3 3v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  inbox: (
+    <>
+      <path d="M4 6h16v12H4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M4 8l8 5 8-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </>
+  ),
+  legalActs: (
+    <>
+      <path d="M8 3h8l4 4v14H8z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M16 3v4h4" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M11 13h6M11 17h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  commis: (
+    <>
+      <rect x="5" y="4" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12 4v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
 };
 
 export function PortalToolIcon({ kind, className = "" }: { kind: PortalToolKind; className?: string }) {
   return (
     <svg
-      className={`shrink-0 text-[var(--scorp-gold)] ${className}`}
-      width="28"
-      height="28"
+      className={`h-4 w-4 shrink-0 text-[var(--scorp-gold)] ${className}`}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden

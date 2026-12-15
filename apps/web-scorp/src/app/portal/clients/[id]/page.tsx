@@ -103,19 +103,12 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
 
   return (
     <PortalPageFrame title={record.displayName} kicker="Fiche personne">
-      <QuickInteractionBar clientRecordId={id} initialLogs={crmLogRows} />
-      <div className="mt-4 portal-card p-4">
-        <h2 className="text-sm font-medium text-[var(--scorp-gold)]">Activité CRM</h2>
-        <div className="mt-3">
-          <CrmActivityFeed logs={crmLogRows} />
-        </div>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 border-b border-[var(--portal-border)] pb-3 text-xs">
         <Link
           href={`/portal/matters?q=${encodeURIComponent(record.displayName)}`}
-          className="text-xs scorp-link"
+          className="scorp-link"
         >
-          Retour aux affaires (filtre « {record.displayName} »)
+          Retour aux affaires
         </Link>
         {staffLedger && !ledgerGateOpen ? <LedgerSubRosaLatch /> : null}
         {staffLedger && ledgerGateOpen ? (
@@ -126,6 +119,13 @@ export default async function ClientRecordPage({ params }: { params: Promise<{ i
             SR · {record.displayName}
           </Link>
         ) : null}
+      </div>
+      <QuickInteractionBar clientRecordId={id} initialLogs={crmLogRows} />
+      <div className="mt-4 portal-card p-4">
+        <h2 className="text-sm font-medium text-[var(--scorp-gold)]">Activité CRM</h2>
+        <div className="mt-3">
+          <CrmActivityFeed logs={crmLogRows} />
+        </div>
       </div>
       <form action={updateClientRecord.bind(null, id)} className="portal-card mt-4 space-y-3 p-4 text-sm">
         <label className="block">

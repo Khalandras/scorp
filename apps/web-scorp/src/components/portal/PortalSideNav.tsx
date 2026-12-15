@@ -26,6 +26,7 @@ export function PortalSideNav({ items }: { items: PortalNavItem[] }) {
             key={item.href}
             href={item.href}
             prefetch={true}
+            title={item.label}
             className={`scorp-focus-ring relative flex items-center gap-3 rounded py-2 pr-3 pl-3 text-sm transition-colors ${
               active
                 ? "text-[var(--portal-cyber-accent)]"

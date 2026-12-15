@@ -31,7 +31,7 @@ export default function MentionsPage() {
       <div className="mx-auto mt-8 max-w-6xl px-4">
         <p className="scorp-hud-meta max-w-3xl">{facadeMentions.intro}</p>
       </div>
-      <div className="mx-auto mt-12 grid max-w-6xl gap-10 px-4 md:grid-cols-[12rem_1fr]">
+      <div className="mx-auto mt-8 grid max-w-6xl gap-6 px-4 md:grid-cols-[12rem_1fr]">
         <nav className="text-sm">
           <p className="text-xs font-medium uppercase tracking-wider text-[var(--scorp-gold)]">Sommaire</p>
           <ul className="mt-4 space-y-2 text-[var(--scorp-muted)]">

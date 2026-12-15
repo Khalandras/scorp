@@ -27,8 +27,8 @@ function tabHref(tab: OrgDossierTab, searchParams: URLSearchParams, orgId: strin
 
 export function OrgContractDossierWorkspace({
   orgId,
-  displayName,
-  legalName,
+  displayName: _displayName,
+  legalName: _legalName,
   clientRecordId,
   identity,
   personnel,
@@ -77,14 +77,10 @@ export function OrgContractDossierWorkspace({
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <Link href="/portal/tools/contracts" className="text-xs text-[var(--scorp-muted)] underline">
-          Mandats clients
-        </Link>
-        <h1 className="mt-2 font-display text-xl text-white">{displayName}</h1>
-        <p className="text-sm text-[var(--scorp-muted)]">{legalName}</p>
-      </div>
+    <div className="space-y-4">
+      <Link href="/portal/tools/contracts" className="text-xs text-[var(--scorp-muted)] underline">
+        Mandats clients
+      </Link>
       {interactionBar}
       <div className="flex flex-wrap gap-2">{actions}</div>
       {clientRecordId ? (

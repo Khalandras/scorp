@@ -42,7 +42,7 @@ export function ProfileAvatarEditor({
       <h2 className="font-display text-xl text-white">{facadeAccount.portraitTitle}</h2>
       <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadeAccount.portraitHint}</p>
 
-      <div className="mt-6 flex flex-wrap items-center gap-6">
+      <div className="mt-4 grid gap-4 md:grid-cols-[auto_1fr] md:items-start">
         {preview ? (
           <Image
             src={preview}
@@ -131,7 +131,7 @@ function PasteZone({
       role="textbox"
       tabIndex={0}
       aria-label={facadeAccount.pasteZone}
-      className={`rounded border border-dashed px-4 py-6 text-center text-sm transition-colors ${
+      className={`rounded border border-dashed px-4 py-3 text-center text-sm transition-colors ${
         active
           ? "border-[var(--scorp-gold)] text-[var(--scorp-gold)]"
           : "border-[var(--portal-border)] text-[var(--scorp-muted)]"

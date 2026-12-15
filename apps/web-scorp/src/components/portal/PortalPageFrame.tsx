@@ -6,21 +6,24 @@ export function PortalPageFrame({
   children,
   kicker = "Portail",
   breadcrumb,
+  subtitle,
   proseSurface = false,
 }: {
   title: string;
   children: React.ReactNode;
   kicker?: string;
   breadcrumb?: ReactNode;
+  subtitle?: ReactNode;
   proseSurface?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5">
+    <div className="mx-auto max-w-6xl py-5">
       {breadcrumb ? <nav className="mb-4 text-sm text-[var(--scorp-muted)]">{breadcrumb}</nav> : null}
       <ZoneEntryFade>
         <div className="portal-hud-bracket portal-page-title-scan">
           <p className="portal-signal-label">{kicker}</p>
           <h1 className="font-display mt-1.5 text-2xl text-white">{title}</h1>
+          {subtitle ? <p className="mt-1 text-sm text-[var(--scorp-muted)]">{subtitle}</p> : null}
         </div>
       </ZoneEntryFade>
       <div className={proseSurface ? "portal-prose-surface mt-5" : "mt-5"}>{children}</div>

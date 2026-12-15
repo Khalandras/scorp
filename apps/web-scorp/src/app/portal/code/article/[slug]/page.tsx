@@ -89,7 +89,11 @@ export default async function LegalArticlePage({
       })();
 
   return (
-    <PortalPageFrame title={article.title} kicker={workLabel(article.workKey)}>
+    <PortalPageFrame
+      title={article.reference}
+      kicker={workLabel(article.workKey)}
+      subtitle={article.title !== article.reference ? article.title : undefined}
+    >
       <nav className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
         {fromAsk ? (
           <Link href={`/portal/code/ask?${askBackParams.toString()}`} className="scorp-link">
@@ -104,14 +108,7 @@ export default async function LegalArticlePage({
         ) : null}
       </nav>
 
-      <h1 className="font-display mt-4 text-2xl text-[var(--scorp-gold)]">
-        {article.reference}
-        {article.title !== article.reference ? (
-          <span className="mt-2 block text-xl text-white">{article.title}</span>
-        ) : null}
-      </h1>
-
-      <p className="mt-2 font-mono text-xs text-[var(--scorp-muted)] select-all">{article.reference}</p>
+      <p className="font-mono text-xs text-[var(--scorp-muted)] select-all">{article.reference}</p>
 
       {pinMatter ? (
         <form action={pinMatterArticle.bind(null, pinMatter)} className="portal-card mt-6 flex flex-wrap items-end gap-3 p-4">

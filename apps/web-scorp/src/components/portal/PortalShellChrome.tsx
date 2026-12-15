@@ -34,7 +34,7 @@ export function PortalShellChrome({
       <PortalBootSequence />
       <PortalCommandPalette open={paletteOpen} onClose={onPaletteClose} ledgerAccess={ledgerAccess} />
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-0 px-4 md:gap-8">
-        <aside className="portal-chrome-scanlines portal-shell-aside relative hidden w-52 shrink-0 border-r border-[var(--portal-border)] py-4 md:py-5 md:block">
+        <aside className="portal-chrome-scanlines portal-shell-aside relative hidden w-56 shrink-0 border-r border-[var(--portal-border)] py-4 md:py-5 md:block">
           <PortalSideNav items={navItems} />
         </aside>
         <div className="min-w-0 flex-1 py-4 md:py-5">

@@ -31,7 +31,7 @@ export default function ContactPage() {
         <p className="text-sm italic text-[var(--scorp-muted)]">{facadeContact.recommendation}</p>
         <VitrineReadingComfortToggle />
       </div>
-      <div className="mx-auto mt-10 grid max-w-6xl gap-6 px-4 md:grid-cols-2">
+      <div className="mx-auto mt-6 grid max-w-6xl gap-6 px-4 md:grid-cols-2 md:items-start">
         <ScrollReveal>
           <VitrineSectionReveal>
             <div className="scorp-marble-surface h-full p-5">
@@ -52,7 +52,7 @@ export default function ContactPage() {
           </VitrineSectionReveal>
         </ScrollReveal>
       </div>
-      <div className="mx-auto mt-8 max-w-6xl px-4">
+      <div className="mx-auto mt-5 max-w-6xl px-4">
         <ScrollReveal>
           <VitrineSectionReveal>
           <div className="scorp-marble-surface p-5">

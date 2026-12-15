@@ -429,9 +429,10 @@ export function ContractEditor({
 
   function documentPreviewPanel() {
     return (
-      <section className="portal-card p-6 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-white">Aperçu document</h2>
+      <section className="portal-card space-y-3 p-6">
+        <h2 className="text-sm font-medium text-white">Aperçu document</h2>
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--portal-border)] pb-3">
+          <span className="text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">Mode</span>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -501,7 +502,7 @@ export function ContractEditor({
                 previewHtml ||
                 "<!DOCTYPE html><html><body style='margin:0;background:#0a0c10;color:#8b95a8;font:12px sans-serif;padding:2rem'>Chargement…</body></html>"
               }
-              className="w-full min-h-[800px] rounded border border-[color-mix(in_srgb,var(--scorp-gold)_22%,transparent)] bg-white"
+              className="w-full min-h-[min(80vh,720px)] max-h-[85vh] rounded border border-[color-mix(in_srgb,var(--scorp-gold)_22%,transparent)] bg-white"
             />
           )}
         </div>

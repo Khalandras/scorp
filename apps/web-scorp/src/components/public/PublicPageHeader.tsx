@@ -24,7 +24,7 @@ export function PublicPageHeader({
 }: PublicPageHeaderProps) {
   return (
     <header
-      className={`border-b border-[var(--scorp-border)] pb-10 pt-12 md:pb-12 md:pt-16 ${className}`}
+      className={`border-b border-[var(--scorp-border)] pb-6 pt-8 md:pb-8 md:pt-10 ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4">
         {breadcrumb ? <PublicBreadcrumb current={breadcrumb} className="mb-4" /> : null}

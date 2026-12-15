@@ -118,7 +118,8 @@ export function LegalActPreviewPane({
           <div className="mt-4 flex flex-1 justify-center overflow-auto">
             <iframe
               title="Aperçu acte plein écran"
-              className="min-h-[70vh] w-full max-w-[920px] border-0 bg-white shadow-2xl"
+              className="w-full max-w-[920px] border-0 bg-white shadow-2xl"
+              style={{ minHeight: Math.max(docHeight, 280), maxHeight: "85vh" }}
               srcDoc={html}
             />
           </div>

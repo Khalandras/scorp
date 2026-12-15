@@ -11,10 +11,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <PortalCyberEffects>
       <PortalShell>
-        <div className="mx-auto max-w-6xl px-4 py-5">
-          <AdminNav counts={counts} />
-          {children}
-        </div>
+        <AdminNav counts={counts} />
+        {children}
       </PortalShell>
     </PortalCyberEffects>
   );

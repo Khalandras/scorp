@@ -39,7 +39,7 @@ export function JpegPreviewFrame({ src, alt }: { src: string; alt?: string }) {
   }, [src]);
 
   return (
-    <div className="portal-jpeg-sheet-frame flex items-center justify-center overflow-auto">
+    <div className="portal-jpeg-sheet-frame flex items-start justify-center overflow-auto">
       <AnimatePresence mode="wait">
         {failed ? (
           <motion.p

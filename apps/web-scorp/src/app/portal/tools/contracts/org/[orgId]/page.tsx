@@ -125,14 +125,14 @@ export default async function OrgContractDossierPage({
   const defaultPolicyBySector = loadCompensationPoliciesFile().defaultPolicyBySector;
 
   const actions = (
-    <>
+    <div className="flex flex-wrap items-center gap-2">
       {canWriteContracts ? (
         <ContractsNewButton organizationId={orgId} label="Nouveau CDI" />
       ) : null}
       {canGenerateMandats && canFinalizeContracts ? (
         <Link
           href={`/portal/tools/engagements?orgId=${encodeURIComponent(orgId)}&template=enterprise_mandate`}
-          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-white hover:border-[var(--scorp-gold)]"
+          className="scorp-btn-secondary text-xs"
         >
           + Mandat S·CORP
         </Link>
@@ -140,7 +140,7 @@ export default async function OrgContractDossierPage({
       {canFinalizeContracts ? (
         <Link
           href={`/portal/conventions/new?authorOrgId=${encodeURIComponent(orgId)}`}
-          className="rounded border border-[var(--scorp-border)] px-3 py-1.5 text-xs text-[var(--scorp-gold)] hover:border-[var(--scorp-gold)]"
+          className="scorp-btn-secondary text-xs"
         >
           {facadePortalContracts.dossierInterOrgContract}
         </Link>
@@ -148,12 +148,12 @@ export default async function OrgContractDossierPage({
       {staff ? (
         <Link
           href={`/portal/matters/new?mode=standard&organizationId=${encodeURIComponent(orgId)}&title=${encodeURIComponent(`Affaire · ${org.displayName}`)}`}
-          className="text-xs scorp-link self-center"
+          className="scorp-link text-xs"
         >
           Nouvelle affaire structure
         </Link>
       ) : null}
-    </>
+    </div>
   );
 
   const personnelPanel = (
@@ -280,7 +280,7 @@ export default async function OrgContractDossierPage({
   const orgLabel = org.legalName || org.displayName;
 
   return (
-    <PortalPageFrame title={org.displayName} kicker="Dossier structure">
+    <PortalPageFrame title={org.displayName} kicker="Dossier structure" subtitle={org.legalName}>
       <Suspense fallback={null}>
         <InviteWelcomeBanner
           welcomeKey="dirigeant"

@@ -71,17 +71,17 @@ export function HonorairesPageClient() {
         title="Conseil juridique"
         index="A"
         hud
-        className="pt-8"
+        className="pt-4"
       >
         <ul className="grid gap-4 md:grid-cols-3">
           {honorairesConseil.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[var(--scorp-border)] p-5"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive flex h-full flex-col border border-[var(--scorp-border)] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
-              <p className="mt-4 font-display text-2xl text-[var(--scorp-gold)]">
+              <p className="mt-auto pt-4 font-display text-2xl text-[var(--scorp-gold)]">
                 {formatUsd(row.amount)}
               </p>
             </li>
@@ -100,11 +100,11 @@ export function HonorairesPageClient() {
           {honorairesForfaitsParticulier.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[var(--scorp-border)] p-5"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive flex h-full flex-col border border-[var(--scorp-border)] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
-              <p className="mt-4 font-display text-2xl text-[var(--scorp-gold)]">
+              <p className="mt-auto pt-4 font-display text-2xl text-[var(--scorp-gold)]">
                 {formatUsd(row.amountPerWeek)}
                 <span className="text-base font-normal text-[var(--scorp-muted)]"> / sem</span>
               </p>
@@ -124,11 +124,11 @@ export function HonorairesPageClient() {
           {honorairesForfaitsEntreprise.map((row) => (
             <li
               key={row.id}
-              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive border border-[color-mix(in_srgb,var(--scorp-gold)_20%,var(--scorp-border))] p-5"
+              className="scorp-marble-surface scorp-hud-panel scorp-card-vitrine scorp-hud-interactive flex h-full flex-col border border-[color-mix(in_srgb,var(--scorp-gold)_20%,var(--scorp-border))] p-5"
             >
               <p className="font-display text-lg text-white">{row.label}</p>
               <p className="mt-2 text-sm text-[var(--scorp-muted)]">{row.detail}</p>
-              <p className="mt-4 font-display text-2xl text-[var(--scorp-gold)]">
+              <p className="mt-auto pt-4 font-display text-2xl text-[var(--scorp-gold)]">
                 {formatUsd(row.amountPerWeek)}
                 <span className="text-base font-normal text-[var(--scorp-muted)]"> / sem</span>
               </p>

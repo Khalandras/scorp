@@ -125,8 +125,10 @@ export default async function MatterDetailPage({
         ledgerGateOpen={ledgerGateOpen}
         waitingReplyCount={waitingReplyCount}
       />
-      <MatterStatusStepper status={matter.status} />
-      <MatterContextActions matterId={matter.id} number={matter.number} title={matter.title} />
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <MatterStatusStepper status={matter.status} />
+        <MatterContextActions matterId={matter.id} number={matter.number} title={matter.title} />
+      </div>
       {staff ? (
         <MatterActorsBar
           clientId={matter.clientRecordId}
@@ -142,7 +144,7 @@ export default async function MatterDetailPage({
   );
 
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-10 text-sm text-[var(--scorp-muted)]">Chargement…</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-6xl py-10 text-sm text-[var(--scorp-muted)]">Chargement…</div>}>
       {staff ? <MatterPresenceHeartbeat matterId={matter.id} /> : null}
       <MatterWorkspace
         matterId={matter.id}

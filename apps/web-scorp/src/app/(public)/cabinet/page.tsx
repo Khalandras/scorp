@@ -30,13 +30,13 @@ export default function CabinetPage() {
       <div className="mx-auto mt-4 flex max-w-6xl justify-end px-4">
         <VitrineReadingComfortToggle />
       </div>
-      <div className="mx-auto mt-8 max-w-6xl space-y-8 px-4">
+      <div className="mx-auto mt-8 max-w-6xl space-y-5 px-4">
         <ScrollReveal>
         <VitrineSectionReveal className="max-w-3xl space-y-6 text-[var(--scorp-muted)] leading-relaxed">
           {facadeCabinet.intro.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
-          <ol className="mt-10 space-y-6 border-l border-[var(--scorp-border)] pl-6">
+          <ol className="mt-6 space-y-6 border-l border-[var(--scorp-border)] pl-6">
             {facadeCabinet.milestones.map((m) => (
               <li key={m.year}>
                 <p className="text-xs font-medium uppercase tracking-wider text-[var(--scorp-gold)]">{m.year}</p>

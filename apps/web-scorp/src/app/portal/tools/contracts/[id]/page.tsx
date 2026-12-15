@@ -80,7 +80,10 @@ export default async function ContractDetailPage({ params }: Props) {
       : null;
 
   return (
-    <PortalPageFrame title="Contrat de travail" kicker="Édition">
+    <PortalPageFrame
+      title={contract.employeeDisplayName || payload.employee.fullName || "Sans nom"}
+      kicker="CDI"
+    >
       <ContractEditor
         contractId={contract.id}
         initialPayload={payload}

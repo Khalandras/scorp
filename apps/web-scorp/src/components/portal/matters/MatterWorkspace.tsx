@@ -94,7 +94,7 @@ export function MatterWorkspace({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-5">
+    <div className="mx-auto max-w-6xl py-5">
       <div className="portal-matter-banner-sticky z-20 pb-4">{banner}</div>
       <nav
         className="font-portal-mono flex flex-wrap gap-2 border-b border-[var(--portal-border)] pb-3 text-xs"
