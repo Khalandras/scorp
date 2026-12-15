@@ -559,7 +559,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 }}
               />
               <LedgerGraphMinimap
-                nodes={displayGraph.nodes}
+                nodes={forceGraphData.nodes}
                 positions={nodePositions}
                 viewport={cortexViewport}
                 focusId={inspectNode?.id ?? data?.focusId}
