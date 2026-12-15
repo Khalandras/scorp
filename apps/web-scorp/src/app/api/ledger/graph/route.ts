@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { buildLedgerGraph } from "@/lib/ledger/build-graph";
 import type { LedgerNodeKind } from "@/lib/ledger/ledger-graph";
 import { countActiveLedgerOperators } from "@/lib/ledger/graph-presence";
+import { getLedgerGraphRevision } from "@/lib/ledger/graph-revision";
 import { assertLedgerGraphApiAccess } from "@/lib/ledger/require-ledger-api";
 
 const kinds = new Set<LedgerNodeKind>(["person", "vehicle", "group", "place", "matter"]);
@@ -24,18 +25,21 @@ export async function GET(request: Request) {
   const since =
     sinceRaw === "24h" || sinceRaw === "7d" || sinceRaw === "all" ? sinceRaw : undefined;
 
-  const graph = await buildLedgerGraph({
-    focusId: focus,
-    focusKind: focusKind,
-    depth,
-    q,
-    matterId,
-    organizationId,
-    since,
-  });
+  const [graph, revision] = await Promise.all([
+    buildLedgerGraph({
+      focusId: focus,
+      focusKind: focusKind,
+      depth,
+      q,
+      matterId,
+      organizationId,
+      since,
+    }),
+    getLedgerGraphRevision(),
+  ]);
 
   return NextResponse.json(
-    { ...graph, activeOperators: countActiveLedgerOperators() },
+    { ...graph, revision, activeOperators: countActiveLedgerOperators() },
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

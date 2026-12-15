@@ -51,6 +51,7 @@ export type LedgerGraphPayload = {
   truncated: boolean;
   focusId: string | null;
   activeOperators?: number;
+  revision?: string;
 };
 
 export type BuildLedgerGraphInput = {

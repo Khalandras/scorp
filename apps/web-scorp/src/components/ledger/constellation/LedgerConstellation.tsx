@@ -26,6 +26,7 @@ import {
   LEDGER_UNSEAL_HANDOFF_MS,
   LEDGER_UNSEAL_REVEAL_KEY,
 } from "@/lib/ledger-seal-manifest";
+import { diffLedgerGraphPulse } from "@/lib/ledger/graph-live-diff";
 import { parseNodeId } from "@/lib/ledger/ledger-graph";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -122,32 +123,56 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     }
   }, [reduce]);
 
-  const load = useCallback(async (queryOverride?: string, opts?: { silent?: boolean }) => {
-    const qs = queryOverride ?? queryString;
-    if (!opts?.silent) {
-      setLoading(true);
-      setError(null);
-    }
-    try {
-      const res = await fetch(`/api/ledger/graph?${qs}`, { credentials: "include" });
-      if (!res.ok) {
+  const pulseNewGraphEntities = useCallback((keys: string[]) => {
+    if (keys.length === 0) return;
+    setPulseNodeIds((prev) => [...new Set([...prev, ...keys])]);
+    window.setTimeout(() => {
+      setPulseNodeIds((prev) => prev.filter((id) => !keys.includes(id)));
+    }, 2600);
+  }, []);
+
+  const load = useCallback(
+    async (
+      queryOverride?: string,
+      opts?: { silent?: boolean; pulseDiff?: boolean; skipPulseKeys?: string[] },
+    ) => {
+      const qs = queryOverride ?? queryString;
+      if (!opts?.silent) {
+        setLoading(true);
+        setError(null);
+      }
+      try {
+        const res = await fetch(`/api/ledger/graph?${qs}`, { credentials: "include" });
+        if (!res.ok) {
+          if (!opts?.silent) {
+            setError(res.status === 404 ? "Accès refusé ou coffre fermé." : "Chargement impossible.");
+            setData(null);
+          }
+          return;
+        }
+        const json = (await res.json()) as LedgerGraphPayload;
+        if (opts?.pulseDiff) {
+          setData((prev) => {
+            const diff = diffLedgerGraphPulse(prev, json);
+            const skip = new Set(opts.skipPulseKeys ?? []);
+            const toPulse = diff.createdNodeKeys.filter((id) => !skip.has(id));
+            if (toPulse.length > 0) pulseNewGraphEntities(toPulse);
+            return json;
+          });
+        } else {
+          setData(json);
+        }
+      } catch {
         if (!opts?.silent) {
-          setError(res.status === 404 ? "Accès refusé ou coffre fermé." : "Chargement impossible.");
+          setError("Réseau indisponible.");
           setData(null);
         }
-        return;
+      } finally {
+        if (!opts?.silent) setLoading(false);
       }
-      const json = (await res.json()) as LedgerGraphPayload;
-      setData(json);
-    } catch {
-      if (!opts?.silent) {
-        setError("Réseau indisponible.");
-        setData(null);
-      }
-    } finally {
-      if (!opts?.silent) setLoading(false);
-    }
-  }, [queryString]);
+    },
+    [pulseNewGraphEntities, queryString],
+  );
 
   useEffect(() => {
     void load();
@@ -169,13 +194,27 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   }, []);
 
   useEffect(() => {
+    const es = new EventSource("/api/ledger/events", { withCredentials: true });
+    es.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(event.data) as { type?: string };
+        if (msg.type === "graph") {
+          void load(undefined, { silent: true, pulseDiff: true });
+        }
+      } catch {
+        /* ignore */
+      }
+    };
+    return () => es.close();
+  }, [load]);
+
+  useEffect(() => {
     const tick = window.setInterval(() => {
       if (document.hidden) return;
-      void load(undefined, { silent: true });
       void fetch("/api/ledger/presence", { method: "POST", credentials: "include" });
-    }, 3500);
+    }, 4000);
     return () => window.clearInterval(tick);
-  }, [load]);
+  }, []);
 
   const closePanel = useCallback(() => {
     setPanelMode("closed");
@@ -350,7 +389,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
           router.replace(`/ledger?${qs}`);
         }
       }
-      await load(qs);
+      await load(qs, { silent: true, pulseDiff: true });
     },
     [closePanel, load, queryString, router],
   );
@@ -362,12 +401,23 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
         : result.focusNodeKey
           ? [result.focusNodeKey]
           : [];
-      setPulseNodeIds(pulse);
-      window.setTimeout(() => setPulseNodeIds([]), 2600);
+      if (pulse.length > 0) pulseNewGraphEntities(pulse);
       if (result.focusNodeKey) graphRef.current?.flyToNode(result.focusNodeKey);
-      await onSaved(result.focusNodeKey);
+      let qs = queryString;
+      if (result.focusNodeKey) {
+        const parsed = parseNodeId(result.focusNodeKey);
+        if (parsed) {
+          const next = new URLSearchParams(searchParams.toString());
+          next.set("focus", parsed.id);
+          next.set("type", parsed.kind);
+          qs = next.toString();
+          router.replace(`/ledger?${qs}`);
+        }
+      }
+      await load(qs, { silent: true, pulseDiff: true, skipPulseKeys: pulse });
+      closePanel();
     },
-    [onSaved],
+    [closePanel, load, pulseNewGraphEntities, queryString, router, searchParams],
   );
 
   const highlightIds = [

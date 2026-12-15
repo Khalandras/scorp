@@ -78,6 +78,42 @@ function seedOrphanPositions(nodes: SimNode[], links: LedgerGraphLink[]) {
   });
 }
 
+function seedNewNodesNearNeighbors(
+  nodes: SimNode[],
+  links: LedgerGraphLink[],
+  hasCachedPosition: (id: string) => boolean,
+  freeze: boolean,
+) {
+  const positioned = new Map<string, { x: number; y: number }>();
+  for (const n of nodes) {
+    if (typeof n.x === "number" && typeof n.y === "number") {
+      positioned.set(n.id, { x: n.x, y: n.y });
+    }
+  }
+  for (const n of nodes) {
+    if (positioned.has(n.id) || hasCachedPosition(n.id)) continue;
+    for (const l of links) {
+      const sid = linkEndpointId(l.source as string | { id?: string });
+      const tid = linkEndpointId(l.target as string | { id?: string });
+      const otherId = sid === n.id ? tid : tid === n.id ? sid : null;
+      if (!otherId) continue;
+      const anchor = positioned.get(otherId);
+      if (!anchor) continue;
+      const angle =
+        (n.id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 360) * (Math.PI / 180);
+      const r = 52;
+      n.x = anchor.x + Math.cos(angle) * r;
+      n.y = anchor.y + Math.sin(angle) * r;
+      if (freeze) {
+        n.fx = n.x;
+        n.fy = n.y;
+      }
+      positioned.set(n.id, { x: n.x, y: n.y });
+      break;
+    }
+  }
+}
+
 function buildDegreeMap(links: LedgerGraphLink[]): Map<string, number> {
   const degree = new Map<string, number>();
   const bump = (id: string) => degree.set(id, (degree.get(id) ?? 0) + 1);
@@ -354,6 +390,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       }
       return { ...n };
     });
+    const hasCachedPosition = (id: string) => nodePositionCacheRef.current.has(id);
+    seedNewNodesNearNeighbors(nodes, links, hasCachedPosition, layoutFrozenRef.current);
     if (!layoutFrozenRef.current) {
       seedOrphanPositions(nodes, links);
     } else {
