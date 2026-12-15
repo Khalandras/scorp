@@ -103,6 +103,15 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     return intersectionHighlight(intersectionPick, inspectNode.id, displayGraph.links);
   }, [displayGraph, inspectNode, intersectionMode, intersectionPick]);
 
+  const forceGraphData = useMemo(() => {
+    if (!displayGraph) return null;
+    return {
+      nodes: displayGraph.nodes,
+      links: displayGraph.links,
+      revision: data?.revision,
+    };
+  }, [displayGraph, data?.revision]);
+
   const pushQuery = useCallback(
     (mutate: (p: URLSearchParams) => void) => {
       const next = new URLSearchParams(searchParams.toString());
@@ -527,11 +536,11 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 : "Registre vide."}
             </p>
           ) : null}
-          {displayGraph && displayGraph.nodes.length > 0 ? (
+          {forceGraphData && forceGraphData.nodes.length > 0 ? (
             <>
               <LedgerForceGraph
                 ref={graphRef}
-                data={{ nodes: displayGraph.nodes, links: displayGraph.links }}
+                data={forceGraphData}
                 focusId={data?.focusId ?? null}
                 selectedNodeId={inspectNode?.id ?? null}
                 onNodeClick={onGraphNodeClick}

@@ -821,6 +821,15 @@ body {
   display: block;
 }
 
+.ledger-constellation-canvas--settling canvas {
+  opacity: 0.42;
+}
+
+.ledger-constellation-canvas--settled canvas {
+  opacity: 1;
+  transition: opacity 0.5s var(--ease-premium);
+}
+
 .ledger-constellation-drawer {
   animation: ledger-drawer-in 0.28s var(--ease-premium) both;
 }

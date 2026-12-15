@@ -57,7 +57,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false });
 
-type GraphData = { nodes: LedgerGraphNode[]; links: LedgerGraphLink[] };
+type GraphData = { nodes: LedgerGraphNode[]; links: LedgerGraphLink[]; revision?: string };
 
 export type CortexViewport = { k: number; x: number; y: number };
 
@@ -376,6 +376,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const nodeByIdRef = useRef<Map<string, SimNode>>(new Map());
   const layoutFrozenRef = useRef(false);
   const nodePositionCacheRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const [layoutSettled, setLayoutSettled] = useState(() => reduced);
+  const dataEpochRef = useRef("");
   const [hoverScreen, setHoverScreen] = useState<{
     node: LedgerGraphNode;
     x: number;
@@ -395,6 +397,17 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const resonanceMode = Boolean(resonanceCenterId && !impactSimulationNodeId);
   const spotlightCenterId = selectedNodeId ?? hoverNodeId;
   const spotlightActive = Boolean(spotlightCenterId);
+
+  useEffect(() => {
+    const epoch =
+      data.revision ?? `${data.nodes.length}:${data.links.length}:${data.nodes[0]?.id ?? ""}`;
+    if (epoch === dataEpochRef.current) return;
+    dataEpochRef.current = epoch;
+    layoutFrozenRef.current = false;
+    didFitRef.current = false;
+    centroidTickRef.current = 0;
+    setLayoutSettled(reduced);
+  }, [data.nodes, data.links, data.revision, reduced]);
 
   useEffect(() => {
     const el = shellRef.current;
@@ -453,7 +466,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       n.__paintOrder = i;
     });
     return { nodes, links };
-  }, [data, layoutEpoch]);
+  }, [data.nodes, data.links, layoutEpoch]);
 
   const graphDataWithCurvature = useMemo(() => {
     const groups = new Map<string, LedgerGraphLink[]>();
@@ -566,7 +579,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     const g = fgRef.current;
     if (!g || graphData.nodes.length === 0) return;
 
-    const ms = reduced ? 0 : 400;
+    const ms = reduced || !layoutSettled ? 0 : 400;
 
     if (focusId) {
       const node = graphData.nodes.find((n) => n.id === focusId);
@@ -578,7 +591,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     }
 
     g.zoomToFit(ms, 48);
-  }, [focusId, graphData.nodes, reduced]);
+  }, [focusId, graphData.nodes, layoutSettled, reduced]);
 
   useImperativeHandle(
     ref,
@@ -601,6 +614,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       },
       reorganize() {
         layoutFrozenRef.current = false;
+        setLayoutSettled(reduced);
         centroidTickRef.current = 0;
         nodePositionCacheRef.current.clear();
         didFitRef.current = false;
@@ -661,7 +675,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   }, [hoverNodeId, graphData.nodes]);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !layoutSettled) return;
     let raf = 0;
     const tick = () => {
       const cur = pointerCurrentRef.current;
@@ -680,7 +694,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [reduced]);
+  }, [layoutSettled, reduced]);
 
   const updateCentroid = useCallback((nodes: SimNode[]) => {
     let sx = 0;
@@ -836,7 +850,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         ctx.fillText(edgeLabel, mid.x, mid.y - 5 / globalScale);
       }
 
-      if (!reduced && rank !== "rest") {
+      if (!reduced && layoutSettled && rank !== "rest") {
         const now = performance.now();
         const phase0 = linkImpulsePhase(l.id);
         const period = rank === "rank1" ? 1200 : 2000;
@@ -862,6 +876,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       intersectionHighlightIds,
       linkRank,
       palette.nodes,
+      layoutSettled,
       reduced,
       resonanceMode,
       rankCenterId,
@@ -923,9 +938,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       }
 
       const phase = nodePhase(n.id);
-      const breath = reduced
-        ? 1
-        : 0.82 + 0.18 * Math.sin(performance.now() * 0.0025 + phase);
+      const breath =
+        reduced || !layoutSettled ? 1 : 0.82 + 0.18 * Math.sin(performance.now() * 0.0025 + phase);
       const auraBase = emphasized ? 18 : 12;
       const auraRadius = auraBase * breath * scale * (emphasized ? 1.15 : 1);
       const auraInner = hexAlpha(kindColor, (emphasized ? 0.42 : 0.18) * clarity);
@@ -1093,6 +1107,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       hoverNodeId,
       palette.nodes,
       impactSimulationNodeId,
+      layoutSettled,
       rank1Set,
       rank2Set,
       reduced,
@@ -1143,7 +1158,10 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   return (
     <div
       ref={shellRef}
-      className="ledger-constellation-canvas relative h-full min-h-0 w-full flex-1"
+      className={[
+        "ledger-constellation-canvas relative h-full min-h-0 w-full flex-1",
+        layoutSettled ? "ledger-constellation-canvas--settled" : "ledger-constellation-canvas--settling",
+      ].join(" ")}
       onMouseMove={handlePointerMove}
       onMouseLeave={resetPointer}
       onPointerMove={handlePointerMove}
@@ -1224,8 +1242,6 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
           cancelAnimationFrame(viewportNotifyRaf.current);
           viewportNotifyRaf.current = requestAnimationFrame(() => {
             onViewportChange?.(viewportRef.current);
-            const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
-            g?.refresh?.();
           });
         }}
         warmupTicks={layoutFrozenRef.current || reduced ? 0 : 80}
@@ -1254,6 +1270,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
             g?.d3AlphaTarget?.(0);
             g?.d3VelocityDecay?.(1);
           }
+          setLayoutSettled(true);
           if (didFitRef.current) return;
           didFitRef.current = true;
           applyCamera();
