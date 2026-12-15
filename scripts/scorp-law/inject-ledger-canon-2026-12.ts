@@ -37,18 +37,46 @@ async function findPersonByName(displayName: string) {
         { aliases: { has: displayName } },
       ],
     },
-    take: 20,
+    take: 50,
   });
-  return rows.find((r) => normName(r.displayName) === n) ?? rows[0] ?? null;
+  const exact = rows.find(
+    (r) =>
+      normName(r.displayName) === n ||
+      r.aliases.some((a) => normName(a) === n),
+  );
+  return exact ?? rows.find((r) => normName(r.displayName) === n) ?? rows[0] ?? null;
+}
+
+async function findJackMendoza() {
+  return (
+    (await findPersonByName("Jack Mendoza")) ??
+    (await findPersonByName("Jack HARLAN")) ??
+    (await findPersonByName("Jack Harlan"))
+  );
 }
 
 async function ensurePerson(draft: PersonDraft) {
-  const existing = await findPersonByName(draft.displayName);
+  let existing = await findPersonByName(draft.displayName);
+  if (!existing && draft.aliases?.length) {
+    for (const alias of draft.aliases) {
+      existing = await findPersonByName(alias);
+      if (existing) break;
+    }
+  }
   if (existing) {
-    const aliases = [...new Set([...existing.aliases, ...(draft.aliases ?? [])])];
+    const aliases = [
+      ...new Set([
+        ...existing.aliases,
+        ...(draft.aliases ?? []),
+        ...(normName(existing.displayName) !== normName(draft.displayName)
+          ? [existing.displayName]
+          : []),
+      ]),
+    ];
     return scorpDb.ledgerPerson.update({
       where: { id: existing.id },
       data: {
+        displayName: draft.displayName,
         aliases,
         notes: draft.notes ? [existing.notes, draft.notes].filter(Boolean).join("\n") : existing.notes,
         matterId: draft.matterId ?? existing.matterId,
@@ -393,7 +421,7 @@ export async function runInjectLedgerCanon() {
 
   const pacificVictims = [
     "Ashley Baker",
-    "Jack HARLAN",
+    "Jack Mendoza",
     "Jade VOSS",
     "Hugo Recaro",
     "John Wells",
@@ -409,9 +437,11 @@ export async function runInjectLedgerCanon() {
 
   const victimPeople: Record<string, { id: string }> = {};
   for (const name of pacificVictims) {
+    const isJack = normName(name) === normName("Jack Mendoza");
     victimPeople[normName(name)] = await p({
       displayName: name,
-      notes: `${SRC_PACIFIC_16} · victime déclarée Pacific`,
+      aliases: isJack ? ["Jack HARLAN", "Jack Harlan"] : undefined,
+      notes: `${SRC_PACIFIC_16} · victime déclarée Pacific${isJack ? " · ancien nom Jack Harlan" : ""}`,
     });
   }
   victimPeople[normName("Livan Rivera-Knox")] = livan;
@@ -529,7 +559,7 @@ export async function runInjectLedgerCanon() {
     stats.edges += 1;
   }
 
-  const jack = await findPersonByName("Jack HARLAN");
+  const jack = await findJackMendoza();
   const kaila = await findPersonByName("Kaila Shellmaan");
   if (jack && kaila) {
     await linkPersonPerson(
@@ -725,7 +755,7 @@ export async function runInjectLedgerEnrich() {
 
   const pacificNames = [
     "Ashley Baker",
-    "Jack HARLAN",
+    "Jack Mendoza",
     "Jade VOSS",
     "Hugo Recaro",
     "John Wells",
@@ -911,7 +941,7 @@ export async function runInjectLedgerEnrich() {
   }
 
   const casse = "ledger-place-casse-auto";
-  for (const name of ["Jack HARLAN", "Jade VOSS"]) {
+  for (const name of ["Jack Mendoza", "Jade VOSS"]) {
     const row = await findPersonByName(name);
     if (!row) continue;
     await linkPersonPlace(
@@ -968,7 +998,7 @@ export async function runInjectLedgerEnrich() {
   }
 
   const kaila = await findPersonByName("Kaila Shellmaan");
-  const jack = await findPersonByName("Jack HARLAN");
+  const jack = await findJackMendoza();
   if (kaila) {
     await linkPersonPlace(
       kaila.id,
@@ -1245,7 +1275,7 @@ export async function runInjectLedgerEnrichPass2() {
     edges += 1;
   }
 
-  const brinks = await persons(["Jack HARLAN", "Kaila Shellmaan", "Jade VOSS"]);
+  const brinks = await persons(["Jack Mendoza", "Kaila Shellmaan", "Jade VOSS"]);
   if (brinks.length >= 2) {
     await meshObservation(
       brinks.map((x) => x.id),
@@ -1275,7 +1305,7 @@ export async function runInjectLedgerEnrichPass2() {
     );
     edges += 1;
   }
-  for (const name of ["Jack HARLAN", "Jade VOSS", "Vance Winchester"]) {
+  for (const name of ["Jack Mendoza", "Jade VOSS", "Vance Winchester"]) {
     const row = await findPersonByName(name);
     if (!row) continue;
     await linkPersonPlace(
@@ -1590,13 +1620,13 @@ export async function runInjectLedgerEnrichPass3() {
   const orphelinNames = [
     "Kaila Shellmaan",
     "Jade VOSS",
-    "Jack HARLAN",
+    "Jack Mendoza",
     "Percy DUDLEY",
     "Ernestio LOPEZ",
   ];
   const orphelinIds: string[] = [];
   for (const name of orphelinNames) {
-    const row = await findPersonByName(name);
+    const row = name === "Jack Mendoza" ? await findJackMendoza() : await findPersonByName(name);
     if (!row) continue;
     orphelinIds.push(row.id);
     await ensureMembership(row.id, orphelin.id);
@@ -1707,13 +1737,83 @@ export async function runInjectLedgerEnrichPass3() {
   return { edges, memberships };
 }
 
+/** Estreya / Carambar, renommage Jack Mendoza. */
+export async function runInjectLedgerEnrichPass4() {
+  const SRC = "[src:enrich-pass4-2026-12]";
+  let edges = 0;
+  let persons = 0;
+
+  const jack = await findJackMendoza();
+  if (jack) {
+    const aliases = [
+      ...new Set([
+        ...jack.aliases,
+        "Jack HARLAN",
+        "Jack Harlan",
+        ...(normName(jack.displayName) !== normName("Jack Mendoza") ? [jack.displayName] : []),
+      ]),
+    ];
+    await scorpDb.ledgerPerson.update({
+      where: { id: jack.id },
+      data: {
+        displayName: "Jack Mendoza",
+        aliases,
+        notes: [
+          jack.notes,
+          `${SRC} · adoption · porte désormais le nom Mendoza (ex Harlan)`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      },
+    });
+    persons += 1;
+  }
+
+  const estreya = await ensurePerson({
+    displayName: "Estreya",
+    notes: `${SRC} · profil · goût marqué pour la torture`,
+  });
+  const carambar = await ensurePerson({
+    displayName: "Professeur Carambar",
+    aliases: ["Dr Carambar", "Carambar"],
+    notes: `${SRC} · torture subie dans le passé (Estreya)`,
+  });
+  persons += 2;
+
+  await linkPersonPerson(
+    estreya.id,
+    carambar.id,
+    "RIVALRY",
+    "a torturé (passé)",
+    "CONFIRMED",
+    "canon:estreya-carambar-torture",
+    SRC,
+    { detail: "Estreya a torturé le Professeur Carambar" },
+  );
+  edges += 1;
+  await linkPersonPerson(
+    estreya.id,
+    carambar.id,
+    "OBSERVATION",
+    "penchant pour la torture",
+    "RUMOR",
+    "canon:estreya-torture-trait",
+    SRC,
+    { detail: "semble éprouver un goût pour la torture" },
+  );
+  edges += 1;
+
+  return { edges, persons };
+}
+
 async function main() {
   const stats = await runInjectLedgerCanon();
   const enrich = await runInjectLedgerEnrich();
   const pass2 = await runInjectLedgerEnrichPass2();
   const pass3 = await runInjectLedgerEnrichPass3();
+  const pass4 = await runInjectLedgerEnrichPass4();
   console.log(
-    `Injection Grand Livre OK · groupes=${stats.groups} personnes~=${stats.persons} memberships~=${stats.memberships + enrich.memberships + pass2.memberships + pass3.memberships} arêtes~=${stats.edges + enrich.edges + pass2.edges + pass3.edges} lieux=${stats.places} véhicules=${stats.vehicles} sightings=${stats.sightings + pass2.sightings}`,
+    `Injection Grand Livre OK · groupes=${stats.groups} personnes~=${stats.persons} memberships~=${stats.memberships + enrich.memberships + pass2.memberships + pass3.memberships} arêtes~=${stats.edges + enrich.edges + pass2.edges + pass3.edges + pass4.edges} lieux=${stats.places} véhicules=${stats.vehicles} sightings=${stats.sightings + pass2.sightings}`,
   );
 }
 
