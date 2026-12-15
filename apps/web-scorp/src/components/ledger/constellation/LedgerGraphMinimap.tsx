@@ -94,7 +94,7 @@ export function LedgerGraphMinimap({
       className="pointer-events-auto absolute bottom-3 left-3 z-20 rounded border border-[var(--ledger-border)] bg-black/55 backdrop-blur-md"
       aria-label="Mini-carte radar"
     >
-      <motionHeader onHide={() => setHidden(true)} />
+      <RadarHeader onHide={() => setHidden(true)} />
       <svg width={W} height={H} className="block">
         <rect
           x={0}
@@ -133,7 +133,7 @@ export function LedgerGraphMinimap({
   );
 }
 
-function motionHeader({ onHide }: { onHide: () => void }) {
+function RadarHeader({ onHide }: { onHide: () => void }) {
   return (
     <div className="flex items-center justify-between gap-2 border-b border-[var(--ledger-border)] px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-[var(--ledger-muted)]">
       <span>Radar</span>
