@@ -8,7 +8,7 @@ import {
   type CortexViewport,
   type LedgerForceGraphHandle,
 } from "@/components/ledger/constellation/LedgerForceGraph";
-import { cortexZoomTier } from "@/lib/ledger/cortex-zoom-tiers";
+import { cortexZoomTier as resolveCortexZoomTier } from "@/lib/ledger/cortex-zoom-tiers";
 import { LedgerCommandChrome } from "@/components/ledger/constellation/LedgerCommandChrome";
 import { LedgerIngestDrawer } from "@/components/ledger/constellation/LedgerIngestDrawer";
 import { LedgerGraphMinimap } from "@/components/ledger/constellation/LedgerGraphMinimap";
@@ -56,7 +56,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   const [reveal, setReveal] = useState(false);
   const [focusDepth, setFocusDepth] = useState<1 | 2>(2);
   const [cortexViewport, setCortexViewport] = useState<CortexViewport>({ k: 1, x: 0, y: 0 });
-  const [cortexZoomTier, setCortexZoomTier] = useState<1 | 2 | 3 | 4>(2);
+  const [mapZoomTier, setMapZoomTier] = useState<1 | 2 | 3 | 4>(2);
   const [nodePositions, setNodePositions] = useState<Map<string, { x: number; y: number }>>(
     () => new Map(),
   );
@@ -545,7 +545,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 focusDepth={focusDepth}
                 onViewportChange={(vp) => {
                   setCortexViewport(vp);
-                  setCortexZoomTier(cortexZoomTier(vp.k));
+                  setMapZoomTier(resolveCortexZoomTier(vp.k));
                 }}
               />
               <LedgerGraphMinimap
@@ -553,7 +553,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 positions={nodePositions}
                 viewport={cortexViewport}
                 focusId={inspectNode?.id ?? data?.focusId}
-                zoomTier={cortexZoomTier}
+                zoomTier={mapZoomTier}
               />
             </>
           ) : null}
