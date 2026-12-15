@@ -361,7 +361,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const [focusHintConsumed, setFocusHintConsumed] = useState(false);
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const pointerCurrentRef = useRef({ x: 0, y: 0 });
-  const [pointerNorm, setPointerNorm] = useState({ x: 0, y: 0 });
+  const globalScalePaintRef = useRef(1);
   const palette = useLedgerGraphPalette();
   const initialFocusId = focusHintConsumed ? null : focusId;
   const activeNodeId = selectedNodeId ?? hoverNodeId ?? initialFocusId;
@@ -386,11 +386,11 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     x: number;
     y: number;
   } | null>(null);
-  const [globalScale, setGlobalScale] = useState(1);
+  const viewportNotifyRaf = useRef(0);
   const [layoutEpoch, setLayoutEpoch] = useState(0);
+  const centroidTickRef = useRef(0);
   const viewportRef = useRef<CortexViewport>({ k: 1, x: 0, y: 0 });
   const labelPlacedRef = useRef<LabelRect[]>([]);
-  const zoomTier = cortexZoomTier(globalScale);
 
   const resonanceMode = Boolean(resonanceCenterId && !impactSimulationNodeId);
   const spotlightCenterId = selectedNodeId ?? hoverNodeId;
@@ -601,6 +601,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       },
       reorganize() {
         layoutFrozenRef.current = false;
+        centroidTickRef.current = 0;
         nodePositionCacheRef.current.clear();
         didFitRef.current = false;
         releaseFrozenPositions(graphData.nodes);
@@ -666,11 +667,15 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       const cur = pointerCurrentRef.current;
       const tgt = pointerTargetRef.current;
       const k = 0.055;
+      const prevX = cur.x;
+      const prevY = cur.y;
       cur.x += (tgt.x - cur.x) * k;
       cur.y += (tgt.y - cur.y) * k;
-      setPointerNorm({ x: cur.x, y: cur.y });
-      const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
-      g?.refresh?.();
+      const moved = Math.abs(cur.x - prevX) + Math.abs(cur.y - prevY) > 0.0008;
+      if (moved) {
+        const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
+        g?.refresh?.();
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -735,6 +740,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
 
   const paintNeuralLink = useCallback(
     (link: object, ctx: CanvasRenderingContext2D, globalScale: number) => {
+      globalScalePaintRef.current = globalScale;
+      const zoomTier = cortexZoomTier(globalScale);
       const l = link as LedgerGraphLink;
       const source = resolveLinkNode(l.source as string | SimNode, nodeByIdRef.current);
       const target = resolveLinkNode(l.target as string | SimNode, nodeByIdRef.current);
@@ -851,7 +858,6 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     },
     [
       focusDepth,
-      globalScale,
       impactSimulationNodeId,
       intersectionHighlightIds,
       linkRank,
@@ -860,23 +866,21 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       resonanceMode,
       rankCenterId,
       spotlightActive,
-      zoomTier,
     ],
   );
 
   const paintNeuralNode = useCallback(
     (node: object, ctx: CanvasRenderingContext2D, globalScale: number) => {
+      globalScalePaintRef.current = globalScale;
+      const zoomTier = cortexZoomTier(globalScale);
       const n = node as SimNode;
       if (typeof n.x !== "number" || typeof n.y !== "number") return;
 
-      if (n.__paintOrder === 0) {
-        labelPlacedRef.current = [];
-      }
-
       const z = n.z ?? 0;
       const parallax = 8 * z;
-      const px = n.x + pointerNorm.x * parallax;
-      const py = n.y + pointerNorm.y * parallax;
+      const ptr = pointerCurrentRef.current;
+      const px = n.x + ptr.x * parallax;
+      const py = n.y + ptr.y * parallax;
       const scale = depthScaleFromZ(z);
       let clarity = clarityFromZ(z);
 
@@ -1033,7 +1037,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         let labelY = baseLabelY - blockH / 2;
         let drawLabel = true;
 
-        if (zoomTier >= 3 && !emphasized && !isHovered) {
+        if (zoomTier === 4 && !emphasized && !isHovered) {
           const resolved = resolveLabelOffset(
             labelX,
             labelY,
@@ -1088,8 +1092,6 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       highlightSet,
       hoverNodeId,
       palette.nodes,
-      pointerNorm.x,
-      pointerNorm.y,
       impactSimulationNodeId,
       rank1Set,
       rank2Set,
@@ -1101,7 +1103,6 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       spotlightCenterId,
       spotlightDist,
       viewMode,
-      zoomTier,
     ],
   );
 
@@ -1114,9 +1115,15 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
     ctx.fill();
   }, []);
 
-  const onEngineTick = useCallback(() => {
-    updateCentroid(graphData.nodes);
+  useEffect(() => {
     graphData.nodes.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
+  }, [graphData.nodes, layoutEpoch]);
+
+  const onEngineTick = useCallback(() => {
+    centroidTickRef.current += 1;
+    if (centroidTickRef.current % 14 === 0) {
+      updateCentroid(graphData.nodes);
+    }
   }, [graphData.nodes, updateCentroid]);
 
   const handlePointerMove = useCallback((e: { clientX: number; clientY: number; currentTarget: HTMLDivElement }) => {
@@ -1207,12 +1214,19 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         }}
         onEngineTick={onEngineTick}
         onRenderFramePre={() => {
-          labelPlacedRef.current = [];
+          if (cortexZoomTier(globalScalePaintRef.current) === 4) {
+            labelPlacedRef.current = [];
+          }
         }}
         onZoom={(transform: { k: number; x: number; y: number }) => {
           viewportRef.current = { k: transform.k, x: transform.x, y: transform.y };
-          setGlobalScale(transform.k);
-          onViewportChange?.(viewportRef.current);
+          globalScalePaintRef.current = transform.k;
+          cancelAnimationFrame(viewportNotifyRaf.current);
+          viewportNotifyRaf.current = requestAnimationFrame(() => {
+            onViewportChange?.(viewportRef.current);
+            const g = fgRef.current as (ForceGraphMethods & { refresh?: () => void }) | undefined;
+            g?.refresh?.();
+          });
         }}
         warmupTicks={layoutFrozenRef.current || reduced ? 0 : 80}
         cooldownTicks={layoutFrozenRef.current || reduced ? 0 : 120}

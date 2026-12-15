@@ -1661,6 +1661,23 @@ export async function runInjectLedgerEnrichPass3() {
   const zachary = await scorpDb.ledgerPerson.findFirst({ where: { isZachary: true } });
   const commisByNorm = new Map<string, { id: string; clientId: string }>();
 
+  const prunedSpokes = await scorpDb.ledgerEdge.deleteMany({
+    where: { backfillKey: { startsWith: "canon:scorp-commis" } },
+  });
+  if (prunedSpokes.count > 0) {
+    console.log(`Pass3 · arêtes commis↔Zachary retirées: ${prunedSpokes.count}`);
+  }
+  const commisTerritories = await scorpDb.ledgerNodeProfile.findMany({
+    where: { linkedClientRecordId: { not: null }, nodeKey: { startsWith: "person:" } },
+    select: { nodeKey: true },
+  });
+  for (const row of commisTerritories) {
+    await scorpDb.ledgerNodeProfile.update({
+      where: { nodeKey: row.nodeKey },
+      data: { territoryEnabled: false, linkedClientRecordId: null },
+    });
+  }
+
   for (const m of harvest.matters) {
     if (m.origin !== "COMMIS_OFFICE" || !m.client) continue;
     const key = normName(m.client.displayName);
@@ -1678,29 +1695,6 @@ export async function runInjectLedgerEnrichPass3() {
       await ensureMembership(id, scorp.id);
       memberships += 1;
       await ensureClientProfileLink(id, clientId);
-      await tagScorpTerritory(`person:${id}`, clientId);
-      if (zachary) {
-        await linkPersonPerson(
-          id,
-          zachary.id,
-          "HIERARCHY",
-          "commis d'office",
-          "CONFIRMED",
-          `canon:scorp-commis:${id}`,
-          SRC_HARVEST,
-        );
-        edges += 1;
-        await linkPersonPerson(
-          zachary.id,
-          id,
-          "OBSERVATION",
-          "mandat représenté",
-          "CONFIRMED",
-          `canon:scorp-commis-z:${id}`,
-          SRC_HARVEST,
-        );
-        edges += 1;
-      }
     }
   }
 

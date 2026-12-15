@@ -335,7 +335,7 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   useEffect(() => {
     const id = window.setInterval(() => {
       setNodePositions(new Map(graphRef.current?.getNodePositions() ?? []));
-    }, 480);
+    }, 2200);
     return () => window.clearInterval(id);
   }, [displayGraph?.nodes.length]);
 
@@ -545,7 +545,8 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 focusDepth={focusDepth}
                 onViewportChange={(vp) => {
                   setCortexViewport(vp);
-                  setMapZoomTier(resolveCortexZoomTier(vp.k));
+                  const tier = resolveCortexZoomTier(vp.k);
+                  setMapZoomTier((prev) => (prev === tier ? prev : tier));
                 }}
               />
               <LedgerGraphMinimap
@@ -557,60 +558,85 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
               />
             </>
           ) : null}
-          <div className="pointer-events-auto absolute bottom-3 right-3 z-20 flex max-w-[min(100%,22rem)] flex-wrap items-center justify-end gap-1 rounded-full border border-[var(--ledger-border)] bg-black/45 px-2 py-1 text-[10px] backdrop-blur-md">
-            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1.2)}>
-              +
-            </button>
-            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1 / 1.2)}>
-              −
-            </button>
-            <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomToFit()}>
-              Recentrer
-            </button>
-            <button
-              type="button"
-              className="ledger-btn min-h-[36px] px-2 py-0.5"
-              onClick={() => graphRef.current?.reorganize()}
-            >
-              Réorganiser
-            </button>
-            <span className="hidden px-1 text-[var(--ledger-muted)] sm:inline">Focus</span>
-            <button
-              type="button"
-              className={[
-                "ledger-btn min-h-[36px] px-2 py-0.5",
-                focusDepth === 1 ? "ring-1 ring-[var(--ledger-accent)]" : "",
-              ].join(" ")}
-              onClick={() => setFocusDepth(1)}
-            >
-              1°
-            </button>
-            <button
-              type="button"
-              className={[
-                "ledger-btn min-h-[36px] px-2 py-0.5",
-                focusDepth === 2 ? "ring-1 ring-[var(--ledger-accent)]" : "",
-              ].join(" ")}
-              onClick={() => setFocusDepth(2)}
-            >
-              2°
-            </button>
-            <button
-              type="button"
-              className="ledger-btn min-h-[36px] px-2 py-0.5"
-              onClick={() => setImpactSimulationNodeId(inspectNode?.id ?? null)}
-            >
-              Impact
-            </button>
-            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("all")}>
-              Tout
-            </button>
-            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("7d")}>
-              7j
-            </button>
-            <button type="button" className="ledger-btn min-h-[36px] px-2 py-0.5" onClick={() => setSince("24h")}>
-              24h
-            </button>
+          <div className="pointer-events-auto absolute bottom-3 right-3 z-20 flex flex-col items-end gap-1.5 text-[10px]">
+            <div className="flex items-center gap-1 rounded-lg border border-[var(--ledger-border)] bg-black/55 px-1.5 py-1 backdrop-blur-md">
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] min-w-[34px] px-2 py-0.5"
+                onClick={() => graphRef.current?.zoomBy(1.2)}
+                aria-label="Zoom avant"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] min-w-[34px] px-2 py-0.5"
+                onClick={() => graphRef.current?.zoomBy(1 / 1.2)}
+                aria-label="Zoom arrière"
+              >
+                −
+              </button>
+              <span className="mx-0.5 h-5 w-px bg-[var(--ledger-border)]" aria-hidden />
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] px-2 py-0.5"
+                onClick={() => graphRef.current?.zoomToFit()}
+              >
+                Recentrer
+              </button>
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] px-2 py-0.5"
+                onClick={() => graphRef.current?.reorganize()}
+              >
+                Réorganiser
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-1 rounded-lg border border-[var(--ledger-border)] bg-black/55 px-1.5 py-1 backdrop-blur-md">
+              <span className="px-1 text-[var(--ledger-muted)]">Focus</span>
+              <button
+                type="button"
+                className={[
+                  "ledger-btn min-h-[34px] px-2 py-0.5",
+                  focusDepth === 1 ? "ring-1 ring-[var(--ledger-accent)]" : "",
+                ].join(" ")}
+                onClick={() => setFocusDepth(1)}
+              >
+                1°
+              </button>
+              <button
+                type="button"
+                className={[
+                  "ledger-btn min-h-[34px] px-2 py-0.5",
+                  focusDepth === 2 ? "ring-1 ring-[var(--ledger-accent)]" : "",
+                ].join(" ")}
+                onClick={() => setFocusDepth(2)}
+              >
+                2°
+              </button>
+              <span className="mx-0.5 hidden h-5 w-px bg-[var(--ledger-border)] sm:inline" aria-hidden />
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] px-2 py-0.5"
+                onClick={() => setSince("all")}
+              >
+                Tout
+              </button>
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] px-2 py-0.5"
+                onClick={() => setSince("7d")}
+              >
+                7j
+              </button>
+              <button
+                type="button"
+                className="ledger-btn min-h-[34px] px-2 py-0.5"
+                onClick={() => setSince("24h")}
+              >
+                24h
+              </button>
+            </div>
           </div>
         </div>
 

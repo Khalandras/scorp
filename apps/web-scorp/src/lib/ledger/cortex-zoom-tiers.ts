@@ -51,7 +51,11 @@ export function shouldPaintNodeLabel(input: LabelVisibilityInput): boolean {
     if (isPivotHub(node, degree)) return true;
     return degree >= 2;
   }
-  return true;
+  if (tier === 3) {
+    if (isPivotHub(node, degree)) return true;
+    return degree >= 2;
+  }
+  return degree >= 1 || node.kind === "group" || node.kind === "place";
 }
 
 export function linkOpacityForTier(tier: CortexZoomTier, base: number): number {
