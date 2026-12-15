@@ -5,8 +5,10 @@ import { exportCortexBriefingPng } from "@/lib/ledger/export-cortex-briefing-png
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   LedgerForceGraph,
+  type CortexViewport,
   type LedgerForceGraphHandle,
 } from "@/components/ledger/constellation/LedgerForceGraph";
+import { cortexZoomTier } from "@/lib/ledger/cortex-zoom-tiers";
 import { LedgerCommandChrome } from "@/components/ledger/constellation/LedgerCommandChrome";
 import { LedgerIngestDrawer } from "@/components/ledger/constellation/LedgerIngestDrawer";
 import { LedgerGraphMinimap } from "@/components/ledger/constellation/LedgerGraphMinimap";
@@ -52,6 +54,13 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
   const graphRef = useRef<LedgerForceGraphHandle>(null);
   const reduce = useReducedMotion();
   const [reveal, setReveal] = useState(false);
+  const [focusDepth, setFocusDepth] = useState<1 | 2>(2);
+  const [cortexViewport, setCortexViewport] = useState<CortexViewport>({ k: 1, x: 0, y: 0 });
+  const [cortexZoomTier, setCortexZoomTier] = useState<1 | 2 | 3 | 4>(2);
+  const [nodePositions, setNodePositions] = useState<Map<string, { x: number; y: number }>>(
+    () => new Map(),
+  );
+  const prevViewModeRef = useRef<CortexViewMode>("constellation");
 
   const queryString = searchParams.toString();
 
@@ -316,6 +325,20 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
     }
   }, [viewMode, inspectNode, searchParams]);
 
+  useEffect(() => {
+    if (prevViewModeRef.current !== "constellation" && viewMode === "constellation") {
+      graphRef.current?.reorganize();
+    }
+    prevViewModeRef.current = viewMode;
+  }, [viewMode]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNodePositions(new Map(graphRef.current?.getNodePositions() ?? []));
+    }, 480);
+    return () => window.clearInterval(id);
+  }, [displayGraph?.nodes.length]);
+
   const setSince = useCallback(
     (since: "all" | "7d" | "24h") => {
       const next = new URLSearchParams(searchParams.toString());
@@ -518,15 +541,23 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
                 impactSimulationNodeId={impactSimulationNodeId}
                 resonanceCenterId={resonanceCenterId}
                 intersectionHighlightIds={intersectionSet}
+                viewMode={viewMode}
+                focusDepth={focusDepth}
+                onViewportChange={(vp) => {
+                  setCortexViewport(vp);
+                  setCortexZoomTier(cortexZoomTier(vp.k));
+                }}
               />
               <LedgerGraphMinimap
                 nodes={displayGraph.nodes}
-                links={displayGraph.links}
+                positions={nodePositions}
+                viewport={cortexViewport}
                 focusId={inspectNode?.id ?? data?.focusId}
+                zoomTier={cortexZoomTier}
               />
             </>
           ) : null}
-          <div className="pointer-events-auto absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1 rounded-full border border-[var(--ledger-border)] bg-black/45 px-2 py-1 text-[10px] backdrop-blur-md">
+          <div className="pointer-events-auto absolute bottom-3 right-3 z-20 flex max-w-[min(100%,22rem)] flex-wrap items-center justify-end gap-1 rounded-full border border-[var(--ledger-border)] bg-black/45 px-2 py-1 text-[10px] backdrop-blur-md">
             <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomBy(1.2)}>
               +
             </button>
@@ -535,6 +566,34 @@ function ConstellationInner({ canWrite }: { canWrite: boolean }) {
             </button>
             <button type="button" className="ledger-btn min-h-[36px] min-w-[36px] px-2 py-0.5" onClick={() => graphRef.current?.zoomToFit()}>
               Recentrer
+            </button>
+            <button
+              type="button"
+              className="ledger-btn min-h-[36px] px-2 py-0.5"
+              onClick={() => graphRef.current?.reorganize()}
+            >
+              Réorganiser
+            </button>
+            <span className="hidden px-1 text-[var(--ledger-muted)] sm:inline">Focus</span>
+            <button
+              type="button"
+              className={[
+                "ledger-btn min-h-[36px] px-2 py-0.5",
+                focusDepth === 1 ? "ring-1 ring-[var(--ledger-accent)]" : "",
+              ].join(" ")}
+              onClick={() => setFocusDepth(1)}
+            >
+              1°
+            </button>
+            <button
+              type="button"
+              className={[
+                "ledger-btn min-h-[36px] px-2 py-0.5",
+                focusDepth === 2 ? "ring-1 ring-[var(--ledger-accent)]" : "",
+              ].join(" ")}
+              onClick={() => setFocusDepth(2)}
+            >
+              2°
             </button>
             <button
               type="button"

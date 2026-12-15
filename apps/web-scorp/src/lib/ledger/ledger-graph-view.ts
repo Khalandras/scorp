@@ -15,20 +15,59 @@ export function neighborsOf(nodeId: string, links: LedgerGraphLink[]): Set<strin
   return out;
 }
 
+function buildAdjacency(links: LedgerGraphLink[]): Map<string, string[]> {
+  const adj = new Map<string, string[]>();
+  const push = (a: string, b: string) => {
+    const list = adj.get(a) ?? [];
+    list.push(b);
+    adj.set(a, list);
+  };
+  for (const l of links) {
+    push(l.source, l.target);
+    push(l.target, l.source);
+  }
+  return adj;
+}
+
+/** Chemins les plus courts (BFS) entre deux nœuds. */
 export function intersectionHighlight(
   nodeA: string,
   nodeB: string,
   links: LedgerGraphLink[],
 ): Set<string> {
-  const na = neighborsOf(nodeA, links);
-  const nb = neighborsOf(nodeB, links);
-  const common = new Set<string>();
-  for (const id of na) {
-    if (nb.has(id)) common.add(id);
+  if (nodeA === nodeB) return new Set([nodeA]);
+  const adj = buildAdjacency(links);
+  const parent = new Map<string, string>();
+  const queue = [nodeA];
+  parent.set(nodeA, nodeA);
+  let found = false;
+  while (queue.length > 0) {
+    const id = queue.shift()!;
+    if (id === nodeB) {
+      found = true;
+      break;
+    }
+    for (const nb of adj.get(id) ?? []) {
+      if (parent.has(nb)) continue;
+      parent.set(nb, id);
+      queue.push(nb);
+    }
   }
-  common.add(nodeA);
-  common.add(nodeB);
-  return common;
+  if (!found) {
+    const na = neighborsOf(nodeA, links);
+    const nb = neighborsOf(nodeB, links);
+    const common = new Set<string>([nodeA, nodeB]);
+    for (const id of na) if (nb.has(id)) common.add(id);
+    return common;
+  }
+  const path = new Set<string>();
+  let cur: string | undefined = nodeB;
+  while (cur && cur !== nodeA) {
+    path.add(cur);
+    cur = parent.get(cur);
+  }
+  path.add(nodeA);
+  return path;
 }
 
 export function filterGraphByHiddenKinds(

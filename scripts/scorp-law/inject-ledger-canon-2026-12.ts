@@ -65,11 +65,52 @@ async function ensurePerson(draft: PersonDraft) {
   });
 }
 
-async function ensureGroup(id: string, name: string, notes?: string) {
+async function ensureGroup(id: string, name: string, notes?: string, kind = "institution") {
   return scorpDb.ledgerGroup.upsert({
     where: { id },
-    create: { id, name, kind: "institution", notes: notes ?? null },
-    update: { name, notes: notes ?? null },
+    create: { id, name, kind, notes: notes ?? null },
+    update: { name, kind, notes: notes ?? null },
+  });
+}
+
+const SCORP_TERRITORY_COLOR = "#D4AF37";
+
+async function tagScorpTerritory(nodeKey: string, clientRecordId?: string) {
+  await scorpDb.ledgerNodeProfile.upsert({
+    where: { nodeKey },
+    create: {
+      nodeKey,
+      territoryEnabled: true,
+      territoryColor: SCORP_TERRITORY_COLOR,
+      linkedClientRecordId: clientRecordId ?? null,
+    },
+    update: {
+      territoryEnabled: true,
+      territoryColor: SCORP_TERRITORY_COLOR,
+      linkedClientRecordId: clientRecordId ?? undefined,
+    },
+  });
+}
+
+async function linkPersonGroupEdge(
+  personId: string,
+  groupId: string,
+  category: LedgerEdgeCategory,
+  label: string,
+  certainty: LedgerCertainty,
+  backfillKey: string,
+  src: string,
+) {
+  await upsertLedgerEdge({
+    fromKind: "person",
+    fromId: personId,
+    toKind: "group",
+    toId: groupId,
+    category,
+    label,
+    certainty,
+    backfillKey,
+    observation: { note: src },
   });
 }
 
@@ -130,6 +171,7 @@ async function linkPersonPlace(
   certainty: LedgerCertainty,
   backfillKey: string,
   src: string,
+  fact?: { occurredOn: string; detail?: string },
 ) {
   await upsertLedgerEdge({
     fromKind: "person",
@@ -140,7 +182,10 @@ async function linkPersonPlace(
     label,
     certainty,
     backfillKey,
-    observation: { note: src },
+    observation: {
+      note: fact?.detail ? `${src} · ${fact.detail}` : src,
+      date: fact?.occurredOn,
+    },
   });
 }
 
@@ -152,6 +197,7 @@ async function linkPersonPerson(
   certainty: LedgerCertainty,
   backfillKey: string,
   src: string,
+  fact?: { occurredOn: string; detail?: string },
 ) {
   await upsertLedgerEdge({
     fromKind: "person",
@@ -162,7 +208,10 @@ async function linkPersonPerson(
     label,
     certainty,
     backfillKey,
-    observation: { note: src },
+    observation: {
+      note: fact?.detail ? `${src} · ${fact.detail}` : src,
+      date: fact?.occurredOn,
+    },
   });
 }
 
@@ -235,12 +284,8 @@ export async function runInjectLedgerCanon() {
   const bsaa = await ensureGroup("ledger-grp-bsaa", "BSAA", "Bureau fédéral San Andreas");
   stats.groups = 3;
 
-  await ensurePlace(
-    "ledger-place-pacific-bank",
-    "Pacific Bank",
-    "Braquage 01/12/2026 · otages LSPD",
-  );
-  await ensurePlace("ledger-place-parking-rouge-atm", "Parking rouge · ATM", "Épisode 15/12/2026");
+  await ensurePlace("ledger-place-pacific-bank", "Pacific Bank", null);
+  await ensurePlace("ledger-place-parking-rouge-atm", "Parking rouge (ATM)", null);
   await ensurePlace("ledger-place-freeway-est", "Freeway EST", null);
   await ensurePlace("ledger-place-casse-auto", "Casse automobile", "Fusillade 26/11/2026");
   stats.places = 4;
@@ -419,10 +464,14 @@ export async function runInjectLedgerCanon() {
     await linkPersonPlace(
       row.id,
       pacificPlaceId,
-      "victime déclarée · Pacific",
+      "braquage · otage",
       "CONFIRMED",
       `canon:pacific-victim:${row.id}`,
       SRC_PACIFIC_16,
+      {
+        occurredOn: "2026-12-01",
+        detail: "braquage Pacific Bank du 01/12/2026",
+      },
     );
     stats.edges += 1;
   }
@@ -436,10 +485,14 @@ export async function runInjectLedgerCanon() {
     await linkPersonPlace(
       member.id,
       pacificPlaceId,
-      "co-accusé Pacific 01/12",
+      "braquage · co-accusé",
       "CONFIRMED",
       `canon:pacific-crew:${member.id}`,
       SRC_HARVEST,
+      {
+        occurredOn: "2026-12-01",
+        detail: "braquage Pacific Bank du 01/12/2026",
+      },
     );
     stats.edges += 1;
   }
@@ -449,10 +502,11 @@ export async function runInjectLedgerCanon() {
         pacificCrew[i].id,
         pacificCrew[j].id,
         "OBSERVATION",
-        "co-accusé Pacific 01/12",
+        "braquage · co-accusés",
         "CONFIRMED",
         `canon:pacific-pair:${pacificCrew[i].id}:${pacificCrew[j].id}`,
         SRC_HARVEST,
+        { occurredOn: "2026-12-01", detail: "Pacific Bank" },
       );
       stats.edges += 1;
     }
@@ -466,10 +520,11 @@ export async function runInjectLedgerCanon() {
     await linkPersonPlace(
       who.id,
       atmPlace,
-      "co-présence ATM 15/12",
+      "braquage DAB",
       "CONFIRMED",
       `canon:atm:${who.id}`,
       SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "parking rouge (ATM)" },
     );
     stats.edges += 1;
   }
@@ -539,12 +594,12 @@ export async function runInjectLedgerCanon() {
     where: { id: "ledger-canon-sighting-pacific-01-12" },
     create: {
       id: "ledger-canon-sighting-pacific-01-12",
-      freeText: `${SRC_PACIFIC_16} Otages / victimes nommées LSPD · Pacific Bank 01/12/2026`,
+      freeText: `${SRC_PACIFIC_16} Braquage du 01/12/2026 · Pacific Bank (lieu) · otages et co-accusés nommés LSPD`,
       placeId: pacificPlaceId,
       occurredAt: new Date("2026-12-01T22:45:00Z"),
     },
     update: {
-      freeText: `${SRC_PACIFIC_16} Otages / victimes nommées LSPD · Pacific Bank 01/12/2026`,
+      freeText: `${SRC_PACIFIC_16} Braquage du 01/12/2026 · Pacific Bank (lieu) · otages et co-accusés nommés LSPD`,
       placeId: pacificPlaceId,
     },
   });
@@ -552,14 +607,14 @@ export async function runInjectLedgerCanon() {
     where: { id: "ledger-canon-sighting-atm-15-12" },
     create: {
       id: "ledger-canon-sighting-atm-15-12",
-      freeText: `${SRC_HARVEST} Lopez, Dudley, Jade · parking rouge ATM 15/12`,
+      freeText: `${SRC_HARVEST} Braquage DAB du 15/12/2026 · parking rouge (ATM) · Lopez, Dudley, Jade`,
       placeId: atmPlace,
       personId: lopez?.id ?? null,
       relatedPersonId: dudley?.id ?? null,
       occurredAt: new Date("2026-12-15T00:15:00Z"),
     },
     update: {
-      freeText: `${SRC_HARVEST} Lopez, Dudley, Jade · parking rouge ATM 15/12`,
+      freeText: `${SRC_HARVEST} Braquage DAB du 15/12/2026 · parking rouge (ATM) · Lopez, Dudley, Jade`,
       placeId: atmPlace,
       personId: lopez?.id ?? null,
       relatedPersonId: dudley?.id ?? null,
@@ -572,10 +627,1099 @@ export async function runInjectLedgerCanon() {
   return stats;
 }
 
+/** Retire les anciens « groupes épisode » (lieux mal typés en org). */
+async function removeLedgerGroupsMislabeledAsPlaces(ids: string[]) {
+  for (const groupId of ids) {
+    await scorpDb.personGroupLink.deleteMany({ where: { groupId } });
+    await scorpDb.ledgerEdge.deleteMany({
+      where: {
+        OR: [
+          { fromKind: "group", fromId: groupId },
+          { toKind: "group", toId: groupId },
+        ],
+      },
+    });
+    await scorpDb.ledgerGroup.deleteMany({ where: { id: groupId } });
+  }
+}
+
+/** Personnes éparses, LSPD manquants, lore Lazarus, faits datés sur les lieux. */
+export async function runInjectLedgerEnrich() {
+  const SRC = "[src:enrich-connections-2026-12]";
+  let edges = 0;
+  let memberships = 0;
+
+  await removeLedgerGroupsMislabeledAsPlaces([
+    "ledger-grp-episode-pacific",
+    "ledger-grp-episode-atm",
+    "ledger-grp-episode-bijou-09",
+  ]);
+
+  const scorp = await ensureGroup("ledger-grp-scorp", "S·CORP.", "Cabinet · mandats");
+  const mhd = await ensureGroup("ledger-grp-mhd", "MHD", "Collectif revendiqué Rockford");
+  const lspd = await scorpDb.ledgerGroup.findUnique({ where: { id: "ledger-grp-lspd" } });
+
+  await ensurePlace("ledger-place-bijouterie", "Bijouterie", null);
+  await ensurePlace("ledger-place-hopital", "Hôpital", null);
+  await ensurePlace("ledger-place-paleto", "Paleto", null);
+  await ensurePlace("ledger-place-vinewood", "Vinewood", null);
+
+  const lazarus = await ensurePerson({
+    displayName: "Lazarus Sinclair",
+    aliases: ["L. Sinclair"],
+    notes: `${SRC} · conservateur du registre`,
+  });
+  const zachary = await scorpDb.ledgerPerson.findFirst({ where: { isZachary: true } });
+  if (zachary) {
+    await linkPersonPerson(
+      lazarus.id,
+      zachary.id,
+      "FAMILY",
+      "frère",
+      "CONFIRMED",
+      "canon:lazarus-zachary",
+      SRC,
+    );
+    edges += 1;
+    await ensureMembership(lazarus.id, scorp.id);
+    memberships += 1;
+    await ensureMembership(zachary.id, scorp.id);
+    memberships += 1;
+    await linkPersonPerson(
+      lazarus.id,
+      zachary.id,
+      "HIERARCHY",
+      "registre fondé",
+      "CONFIRMED",
+      "canon:zachary-hierarchy-lazarus",
+      SRC,
+    );
+    edges += 1;
+  }
+
+  const lspdAgents = [
+    { name: "James Torrento", aliases: ["#92", "matricule 92"] },
+    { name: "Shawn Frost", aliases: ["#52"] },
+    { name: "Pierce", aliases: ["officier Pierce"] },
+    { name: "Kane O'Connor", aliases: [] },
+    { name: "Ashton Smotherwilf", aliases: ["#53"] },
+    { name: "Camilo Garcia", aliases: ["#27"] },
+    { name: "Marie Jane Bloom", aliases: [] },
+    { name: "Brooklin Calloway", aliases: [] },
+    { name: "Jaysen Bennett", aliases: [] },
+  ];
+  if (lspd) {
+    for (const ag of lspdAgents) {
+      const row = await ensurePerson({
+        displayName: ag.name,
+        aliases: ag.aliases,
+        notes: `${SRC} · LSPD / RA`,
+      });
+      await ensureMembership(row.id, lspd.id);
+      memberships += 1;
+    }
+  }
+
+  const pacificPlace = "ledger-place-pacific-bank";
+  const bijouPlace = "ledger-place-bijouterie";
+
+  const pacificNames = [
+    "Ashley Baker",
+    "Jack HARLAN",
+    "Jade VOSS",
+    "Hugo Recaro",
+    "John Wells",
+    "Marcus Reyes",
+    "Caleb Jefferson",
+    "John Freeks",
+    "Kenzo Morrow",
+    "Catalina Valentina Cruz",
+    "Livan Rivera-Knox",
+    "Adrien Castillo",
+    "Aziel Maddox",
+    "Marcus Mccall",
+    "Paprika Blanca",
+    "Vance Winchester",
+    "Noah LINDHOLM",
+    "Wade MERCER",
+    "Jessy FLINT",
+    "Cosmo WINCHESTER",
+  ];
+  for (const name of pacificNames) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    const coAccused = new Set(["Noah LINDHOLM", "Wade MERCER", "Jessy FLINT", "Cosmo WINCHESTER"]);
+    const role = coAccused.has(name) ? "braquage · co-accusé" : "braquage · otage";
+    await linkPersonPlace(
+      row.id,
+      pacificPlace,
+      role,
+      "CONFIRMED",
+      `canon:pacific-place:${row.id}`,
+      SRC_PACIFIC_16,
+      {
+        occurredOn: "2026-12-01",
+        detail: "braquage Pacific Bank du 01/12/2026",
+      },
+    );
+    edges += 1;
+  }
+
+  const atmNames = ["Ernestio LOPEZ", "Percy DUDLEY", "Jade VOSS"];
+  const atmIds: string[] = [];
+  const atmPlace = "ledger-place-parking-rouge-atm";
+  for (const name of atmNames) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    atmIds.push(row.id);
+    await linkPersonPlace(
+      row.id,
+      atmPlace,
+      "braquage DAB",
+      "CONFIRMED",
+      `canon:atm-place:${row.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "parking rouge (ATM)" },
+    );
+    edges += 1;
+  }
+  for (let i = 0; i < atmIds.length; i++) {
+    for (let j = i + 1; j < atmIds.length; j++) {
+      await linkPersonPerson(
+        atmIds[i],
+        atmIds[j],
+        "OBSERVATION",
+        "braquage DAB · co-présents",
+        "CONFIRMED",
+        `canon:atm-pair:${atmIds[i]}:${atmIds[j]}`,
+        SRC_HARVEST,
+        { occurredOn: "2026-12-15", detail: "Lopez, Dudley, Jade" },
+      );
+      edges += 1;
+    }
+  }
+
+  await scorpDb.sighting.upsert({
+    where: { id: "ledger-canon-sighting-bijou-09-12" },
+    create: {
+      id: "ledger-canon-sighting-bijou-09-12",
+      freeText: `${SRC_HARVEST} Braquage du 09/12/2026 · bijouterie (lieu) · interpellations Brady KIRI, Kurt SANTIAN`,
+      placeId: bijouPlace,
+      occurredAt: new Date("2026-12-09T01:00:00Z"),
+    },
+    update: {
+      freeText: `${SRC_HARVEST} Braquage du 09/12/2026 · bijouterie (lieu) · interpellations Brady KIRI, Kurt SANTIAN`,
+      placeId: bijouPlace,
+      occurredAt: new Date("2026-12-09T01:00:00Z"),
+    },
+  });
+
+  const brady = await findPersonByName("Brady KIRI");
+  const kurt = await findPersonByName("Kurt SANTIAN");
+  if (brady) {
+    await ensureMembership(brady.id, mhd.id);
+    memberships += 1;
+    await linkPersonPlace(
+      brady.id,
+      bijouPlace,
+      "braquage bijouterie",
+      "CONFIRMED",
+      `canon:bijou:${brady.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-09", detail: "braquage du 09/12/2026" },
+    );
+    edges += 1;
+  }
+  if (kurt) {
+    await linkPersonPlace(
+      kurt.id,
+      bijouPlace,
+      "braquage bijouterie",
+      "CONFIRMED",
+      `canon:bijou:${kurt.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-09", detail: "braquage du 09/12/2026" },
+    );
+    edges += 1;
+  }
+  if (brady && kurt) {
+    await linkPersonPerson(
+      brady.id,
+      kurt.id,
+      "OBSERVATION",
+      "braquage bijouterie · co-interpellés",
+      "CONFIRMED",
+      "canon:bijou-brady-kurt",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-09", detail: "bijouterie (lieu)" },
+    );
+    edges += 1;
+  }
+
+  for (const name of ["Aziel Maddox", "James Torrento"]) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    await linkPersonPlace(
+      row.id,
+      bijouPlace,
+      "intervention LSPD",
+      "CONFIRMED",
+      `canon:bijou-lspd:${row.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-09", detail: "RA braquage bijouterie" },
+    );
+    edges += 1;
+  }
+
+  const jason = await findPersonByName("Jason SULLY");
+  const andre = await findPersonByName("André Keaton");
+  if (jason) {
+    await linkPersonPlace(
+      jason.id,
+      "ledger-place-freeway-est",
+      "poursuite Freeway",
+      "CONFIRMED",
+      "canon:sully-freeway",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+  if (jason && andre) {
+    await linkPersonPerson(
+      andre.id,
+      jason.id,
+      "OBSERVATION",
+      "interpellation Freeway 13/12",
+      "CONFIRMED",
+      "canon:sully-keaton",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  const coby = await findPersonByName("Coby STERLING");
+  if (coby) {
+    await linkPersonPlace(
+      coby.id,
+      "ledger-place-hopital",
+      "interception hôpital 12/12",
+      "CONFIRMED",
+      "canon:sterling-hopital",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  const casse = "ledger-place-casse-auto";
+  for (const name of ["Jack HARLAN", "Jade VOSS"]) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    await linkPersonPlace(
+      row.id,
+      casse,
+      "fusillade casse 26/11",
+      "CONFIRMED",
+      `canon:casse:${row.id}`,
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  const paletoNames = ["Mike JOHNSON", "Alexis JOHNSON"];
+  for (const name of paletoNames) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    await linkPersonPlace(
+      row.id,
+      "ledger-place-paleto",
+      "fusillade 06/12",
+      "CONFIRMED",
+      `canon:paleto:${row.id}`,
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  const cabinetOrphans = [
+    "Driss FROST",
+    "Kamaal TYREEL",
+    "Malik CARTER",
+    "Mason ROCKWELL",
+    "Zachary Sinclair",
+  ];
+  for (const name of cabinetOrphans) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    if (name === "Zachary Sinclair") continue;
+    await ensureMembership(row.id, scorp.id);
+    memberships += 1;
+    if (zachary) {
+      await linkPersonPerson(
+        row.id,
+        zachary.id,
+        "HIERARCHY",
+        "mandat cabinet",
+        "CONFIRMED",
+        `canon:scorp-client:${row.id}`,
+        SRC_HARVEST,
+      );
+      edges += 1;
+    }
+  }
+
+  const kaila = await findPersonByName("Kaila Shellmaan");
+  const jack = await findPersonByName("Jack HARLAN");
+  if (kaila) {
+    await linkPersonPlace(
+      kaila.id,
+      "ledger-place-vinewood",
+      "course-poursuite Vinewood 20/11",
+      "CONFIRMED",
+      "canon:kaila-vinewood",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+  if (kaila && jack) {
+    await linkPersonPerson(
+      kaila.id,
+      jack.id,
+      "OBSERVATION",
+      "repérés ensemble Vinewood (verre)",
+      "CONFIRMED",
+      "canon:kaila-harlan-vinewood",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  // Livan déjà membre LSPD : pont Pacific ↔ LSPD social
+  const livanRow = await findPersonByName("Livan Rivera-Knox");
+  const emilioRow = await findPersonByName("Emilio Castillo");
+  if (livanRow && emilioRow) {
+    await linkPersonPerson(
+      livanRow.id,
+      emilioRow.id,
+      "OBSERVATION",
+      "même écosystème LSPD",
+      "RUMOR",
+      "canon:livan-emilio-bridge",
+      SRC,
+    );
+    edges += 1;
+  }
+
+  const frost = await findPersonByName("Shawn Frost");
+  const sterling = await findPersonByName("Coby STERLING");
+  if (frost && sterling) {
+    await linkPersonPerson(
+      frost.id,
+      sterling.id,
+      "OBSERVATION",
+      "RA interception Sterling 12/12",
+      "CONFIRMED",
+      "canon:frost-sterling-ra",
+      SRC_HARVEST,
+    );
+    edges += 1;
+  }
+
+  return { edges, memberships };
+}
+
+/** Lot 2 · RA harvest, patrouilles LSPD, véhicules d'épisode, maille co-accusés. */
+export async function runInjectLedgerEnrichPass2() {
+  const SRC = "[src:enrich-pass2-harvest-ra]";
+  let edges = 0;
+  let memberships = 0;
+  const sightings = 0;
+
+  await ensurePlace("ledger-place-rockford", "Rockford", null);
+  await ensurePlace("ledger-place-rancho", "Rancho", null);
+  await ensurePlace("ledger-place-vespucci-blvd", "Vespucci Blvd", null);
+  await ensurePlace("ledger-place-place-des-cubes", "Place des cubes (DAB)", null);
+  await ensurePlace("ledger-place-rockford-hills", "Rockford Hills", "Secteur bijouterie");
+
+  const lspd = await scorpDb.ledgerGroup.findUnique({ where: { id: "ledger-grp-lspd" } });
+  const scorp = await scorpDb.ledgerGroup.findUnique({ where: { id: "ledger-grp-scorp" } });
+
+  const zack = await ensurePerson({
+    displayName: "Zack Tucker",
+    aliases: ["stagiaire LSPD"],
+    notes: `${SRC} · RA Pacific 01/12 (patrouille Frost)`,
+  });
+  if (lspd) {
+    await ensureMembership(zack.id, lspd.id);
+    memberships += 1;
+  }
+
+  async function persons(names: string[]) {
+    const rows: { id: string; name: string }[] = [];
+    for (const name of names) {
+      const row = await findPersonByName(name);
+      if (row) rows.push({ id: row.id, name });
+    }
+    return rows;
+  }
+
+  async function meshObservation(
+    ids: string[],
+    label: string,
+    key: string,
+    occurredOn: string,
+    detail: string,
+  ) {
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        await linkPersonPerson(
+          ids[i],
+          ids[j],
+          "OBSERVATION",
+          label,
+          "CONFIRMED",
+          `canon:mesh:${key}:${ids[i]}:${ids[j]}`,
+          SRC_HARVEST,
+          { occurredOn, detail },
+        );
+        edges += 1;
+      }
+    }
+  }
+
+  const pacificCrew = await persons([
+    "Noah LINDHOLM",
+    "Wade MERCER",
+    "Jessy FLINT",
+    "Cosmo WINCHESTER",
+  ]);
+  await meshObservation(
+    pacificCrew.map((x) => x.id),
+    "Sultan noir · co-accusés Pacific",
+    "pacific-sultan-crew",
+    "2026-12-01",
+    "braquage Pacific Bank",
+  );
+
+  const sultanPacific = await scorpDb.ledgerVehicle.findUnique({
+    where: { plateNormalized: "SULTANPAC01" },
+  });
+  if (sultanPacific) {
+    for (const who of pacificCrew) {
+      await upsertLedgerEdge({
+        fromKind: "person",
+        fromId: who.id,
+        toKind: "vehicle",
+        toId: sultanPacific.id,
+        category: "VEHICLE_USE",
+        label: "Sultan noir Pacific",
+        certainty: "CONFIRMED",
+        backfillKey: `canon:pacific-sultan:${who.id}`,
+        observation: {
+          note: `${SRC_HARVEST} · ${SRC_PACIFIC_16}`,
+          date: "2026-12-01",
+        },
+      });
+      edges += 1;
+    }
+  }
+
+  const flint = await findPersonByName("Jessy FLINT");
+  const frost = await findPersonByName("Shawn Frost");
+  if (flint) {
+    await linkPersonPlace(
+      flint.id,
+      "ledger-place-rancho",
+      "obstruction bétonnière",
+      "CONFIRMED",
+      "canon:flint-rancho",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-01", detail: "poursuite Pacific" },
+    );
+    edges += 1;
+  }
+  if (flint && frost) {
+    await linkPersonPerson(
+      frost.id,
+      flint.id,
+      "OBSERVATION",
+      "RA Pacific · patrouille",
+      "CONFIRMED",
+      "canon:frost-flint-pacific",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-01", detail: "RAP-2024-0064" },
+    );
+    edges += 1;
+  }
+  if (flint && zack) {
+    await linkPersonPerson(
+      zack.id,
+      flint.id,
+      "OBSERVATION",
+      "RA Pacific · patrouille",
+      "CONFIRMED",
+      "canon:zack-flint-pacific",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-01", detail: "stagiaire" },
+    );
+    edges += 1;
+  }
+
+  const cosmo = await findPersonByName("Cosmo WINCHESTER");
+  if (cosmo) {
+    await linkPersonPlace(
+      cosmo.id,
+      "ledger-place-vespucci-blvd",
+      "interpellation Pacific",
+      "CONFIRMED",
+      "canon:cosmo-vespucci",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-01", detail: "Adam-24" },
+    );
+    edges += 1;
+  }
+
+  const noah = await findPersonByName("Noah LINDHOLM");
+  const ethan = await findPersonByName("Ethan Miller");
+  if (noah) {
+    await linkPersonPlace(
+      noah.id,
+      "ledger-place-rockford",
+      "stupéfiants",
+      "CONFIRMED",
+      "canon:noah-rockford-stup",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "RAP-2026-0071" },
+    );
+    edges += 1;
+  }
+  if (noah && ethan) {
+    await linkPersonPerson(
+      ethan.id,
+      noah.id,
+      "OBSERVATION",
+      "interpellation Rockford",
+      "CONFIRMED",
+      "canon:ethan-noah-rockford",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "RA stup" },
+    );
+    edges += 1;
+  }
+
+  const atmPlace = "ledger-place-parking-rouge-atm";
+  const atmCrew = await persons(["Ernestio LOPEZ", "Percy DUDLEY", "Jade VOSS"]);
+  await meshObservation(
+    atmCrew.map((x) => x.id),
+    "braquage DAB · co-présents",
+    "atm-crew-v2",
+    "2026-12-15",
+    "parking rouge",
+  );
+
+  const atmAgents = await persons(["Emilio Castillo", "Blue Berry", "Aziel Maddox"]);
+  for (const ag of atmAgents) {
+    await linkPersonPlace(
+      ag.id,
+      atmPlace,
+      "intervention LSPD",
+      "CONFIRMED",
+      `canon:atm-lspd:${ag.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "RAP-0074 / 0075" },
+    );
+    edges += 1;
+  }
+  const emilio = atmAgents.find((a) => a.name.includes("Emilio"));
+  for (const sus of atmCrew) {
+    if (!emilio) break;
+    await linkPersonPerson(
+      emilio.id,
+      sus.id,
+      "OBSERVATION",
+      "RA ATM · scène",
+      "CONFIRMED",
+      `canon:atm-emilio:${sus.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-12-15", detail: "parking rouge" },
+    );
+    edges += 1;
+  }
+
+  const brinks = await persons(["Jack HARLAN", "Kaila Shellmaan", "Jade VOSS"]);
+  if (brinks.length >= 2) {
+    await meshObservation(
+      brinks.map((x) => x.id),
+      "fourgon Brinks · co-accusés présumés",
+      "brinks-14-12",
+      "2026-12-14",
+      "épisode fourgon blindé",
+    );
+  }
+
+  const casse = "ledger-place-casse-auto";
+  const cassePatrol = await persons([
+    "Emilio Castillo",
+    "Blue Berry",
+    "Marie Jane Bloom",
+    "Brooklin Calloway",
+  ]);
+  for (const ag of cassePatrol) {
+    await linkPersonPlace(
+      ag.id,
+      casse,
+      "patrouille · fusillade",
+      "CONFIRMED",
+      `canon:casse-patrol:${ag.id}`,
+      SRC_HARVEST,
+      { occurredOn: "2026-11-26", detail: "RA casse auto" },
+    );
+    edges += 1;
+  }
+  for (const name of ["Jack HARLAN", "Jade VOSS", "Vance Winchester"]) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    await linkPersonPlace(
+      row.id,
+      casse,
+      "fusillade casse",
+      "CONFIRMED",
+      `canon:casse:${row.id}:v2`,
+      SRC_HARVEST,
+      { occurredOn: "2026-11-26", detail: "RA 26/11" },
+    );
+    edges += 1;
+  }
+
+  const mike = await findPersonByName("Mike JOHNSON");
+  const alexis = await findPersonByName("Alexis JOHNSON");
+  if (mike && alexis) {
+    await linkPersonPerson(
+      mike.id,
+      alexis.id,
+      "OBSERVATION",
+      "fusillade Paleto · même soir",
+      "CONFIRMED",
+      "canon:johnson-paleto-event",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-06", detail: "Paleto" },
+    );
+    edges += 1;
+  }
+  const camilo = await findPersonByName("Camilo Garcia");
+  if (camilo && mike) {
+    await linkPersonPerson(
+      camilo.id,
+      mike.id,
+      "OBSERVATION",
+      "RA Paleto · interpellation",
+      "CONFIRMED",
+      "canon:camilo-mike-paleto",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-06", detail: "RAP-2024-0060" },
+    );
+    edges += 1;
+  }
+
+  const coby = await findPersonByName("Coby STERLING");
+  if (coby) {
+    await linkPersonPlace(
+      coby.id,
+      "ledger-place-place-des-cubes",
+      "braquage DAB",
+      "CONFIRMED",
+      "canon:sterling-cubes-dab",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-07", detail: "Sultan 64TNH112" },
+    );
+    edges += 1;
+  }
+
+  const brady = await findPersonByName("Brady KIRI");
+  const kurt = await findPersonByName("Kurt SANTIAN");
+  if (brady) {
+    await linkPersonPlace(
+      brady.id,
+      "ledger-place-rockford-hills",
+      "braquage bijouterie MHD",
+      "CONFIRMED",
+      "canon:brady-rockford-mhd",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-05", detail: "revendiqué MHD" },
+    );
+    edges += 1;
+  }
+  if (brady && kurt) {
+    await linkPersonPerson(
+      brady.id,
+      kurt.id,
+      "OBSERVATION",
+      "co-interpellation Rockford",
+      "CONFIRMED",
+      "canon:brady-kurt-rockford-05",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-05", detail: "Rockford Hills" },
+    );
+    edges += 1;
+  }
+
+  const jason = await findPersonByName("Jason SULLY");
+  const ashton = await findPersonByName("Ashton Smotherwilf");
+  if (ashton && jason) {
+    await linkPersonPerson(
+      ashton.id,
+      jason.id,
+      "OBSERVATION",
+      "RA Freeway · poursuite",
+      "CONFIRMED",
+      "canon:ashton-sully",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-13", detail: "RAP-2026-0070" },
+    );
+    edges += 1;
+  }
+
+  const kamaal = await findPersonByName("Kamaal TYREEL");
+  const jaysen = await findPersonByName("Jaysen Bennett");
+  const tatsu = await findPersonByName("Tatsuhikonosuke Teshigawara");
+  if (kamaal && jaysen) {
+    await linkPersonPerson(
+      kamaal.id,
+      jaysen.id,
+      "OBSERVATION",
+      "contrôle · fuite moto",
+      "CONFIRMED",
+      "canon:tyreel-bennett",
+      SRC_HARVEST,
+      { occurredOn: "2026-11-29", detail: "RA intervention" },
+    );
+    edges += 1;
+  }
+  if (kamaal && emilio?.id) {
+    await linkPersonPerson(
+      emilio.id,
+      kamaal.id,
+      "OBSERVATION",
+      "patrouille · contrôle",
+      "CONFIRMED",
+      "canon:emilio-tyreel",
+      SRC_HARVEST,
+      { occurredOn: "2026-11-29", detail: "RA Tyreel" },
+    );
+    edges += 1;
+  }
+  if (kamaal && tatsu) {
+    await linkPersonPerson(
+      tatsu.id,
+      kamaal.id,
+      "OBSERVATION",
+      "patrouille · contrôle",
+      "CONFIRMED",
+      "canon:tatsu-tyreel",
+      SRC_HARVEST,
+      { occurredOn: "2026-11-29", detail: "RA Tyreel" },
+    );
+    edges += 1;
+  }
+  if (kamaal && scorp) {
+    const zachary = await scorpDb.ledgerPerson.findFirst({ where: { isZachary: true } });
+    if (zachary) {
+      await ensureMembership(kamaal.id, scorp.id);
+      memberships += 1;
+      await linkPersonPerson(
+        kamaal.id,
+        zachary.id,
+        "HIERARCHY",
+        "mandat cabinet",
+        "CONFIRMED",
+        "canon:scorp-client:kamaal",
+        SRC_HARVEST,
+      );
+      edges += 1;
+    }
+  }
+
+  const kaila = await findPersonByName("Kaila Shellmaan");
+  const kane = await findPersonByName("Kane O'Connor");
+  const livan = await findPersonByName("Livan Rivera-Knox");
+  if (kaila && livan) {
+    await linkPersonPerson(
+      livan.id,
+      kaila.id,
+      "OBSERVATION",
+      "RA Vinewood · course-poursuite",
+      "CONFIRMED",
+      "canon:livan-kaila-vinewood",
+      SRC_HARVEST,
+      { occurredOn: "2026-11-20", detail: "RAP-2026-0012" },
+    );
+    edges += 1;
+  }
+  if (kaila && kane) {
+    await linkPersonPerson(
+      kane.id,
+      kaila.id,
+      "OBSERVATION",
+      "RA Vinewood · course-poursuite",
+      "CONFIRMED",
+      "canon:kane-kaila-vinewood",
+      SRC_HARVEST,
+      { occurredOn: "2026-11-20", detail: "RAP-2026-0012" },
+    );
+    edges += 1;
+  }
+
+  const pierce = await findPersonByName("Pierce");
+  const vance = await findPersonByName("Vance Winchester");
+  if (pierce && frost && coby) {
+    await linkPersonPerson(
+      pierce.id,
+      coby.id,
+      "OBSERVATION",
+      "RA Sterling hôpital",
+      "CONFIRMED",
+      "canon:pierce-sterling",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-12", detail: "SWAT" },
+    );
+    edges += 1;
+  }
+  if (vance && frost && coby) {
+    await linkPersonPerson(
+      vance.id,
+      coby.id,
+      "OBSERVATION",
+      "RA Sterling hôpital",
+      "CONFIRMED",
+      "canon:vance-sterling",
+      SRC_HARVEST,
+      { occurredOn: "2026-12-12", detail: "SWAT" },
+    );
+    edges += 1;
+  }
+
+  const sightingDefs = [
+    {
+      id: "ledger-canon-sighting-rockford-noah-15-12",
+      place: "ledger-place-rockford",
+      text: `${SRC_HARVEST} Stupéfiants du 15/12/2026 · Rockford · Noah LINDHOLM`,
+      at: "2026-12-15T00:01:00Z",
+      personId: noah?.id,
+    },
+    {
+      id: "ledger-canon-sighting-casse-26-11",
+      place: casse,
+      text: `${SRC_HARVEST} Fusillade du 26/11/2026 · casse automobile · ~15 individus`,
+      at: "2026-11-26T22:33:00Z",
+      personId: emilio?.id,
+    },
+    {
+      id: "ledger-canon-sighting-brinks-14-12",
+      place: "ledger-place-vinewood",
+      text: `${SRC_HARVEST} Fourgon Brinks du 14/12/2026 · co-accusés présumés Harlan / Shellmaan / Voss`,
+      at: "2026-12-14T12:00:00Z",
+      personId: brinks[0]?.id,
+    },
+    {
+      id: "ledger-canon-sighting-rockford-mhd-05-12",
+      place: "ledger-place-rockford-hills",
+      text: `${SRC_HARVEST} Braquage bijouterie du 05/12/2026 · Rockford Hills · MHD`,
+      at: "2026-12-05T23:00:00Z",
+      personId: brady?.id,
+    },
+    {
+      id: "ledger-canon-sighting-freeway-sully-13-12",
+      place: "ledger-place-freeway-est",
+      text: `${SRC_HARVEST} Poursuite du 13/12/2026 · Freeway EST · Jason SULLY`,
+      at: "2026-12-13T01:48:00Z",
+      personId: jason?.id,
+    },
+  ];
+
+  let sightingCount = 0;
+  for (const s of sightingDefs) {
+    await scorpDb.sighting.upsert({
+      where: { id: s.id },
+      create: {
+        id: s.id,
+        freeText: s.text,
+        placeId: s.place,
+        personId: s.personId ?? null,
+        occurredAt: new Date(s.at),
+      },
+      update: {
+        freeText: s.text,
+        placeId: s.place,
+        personId: s.personId ?? null,
+        occurredAt: new Date(s.at),
+      },
+    });
+    sightingCount += 1;
+  }
+
+  void sightings;
+  return { edges, memberships, sightings: sightingCount };
+}
+
+/** Orphelin, Baker, AOD, nuage S·CORP (commis d'office). */
+export async function runInjectLedgerEnrichPass3() {
+  const SRC = "[src:enrich-pass3-groupes-scorp]";
+  let edges = 0;
+  let memberships = 0;
+
+  const orphelin = await ensureGroup(
+    "ledger-grp-orphelin",
+    "Orphelin",
+    "Épisodes ATM / Brinks / fourre-tout cabinet",
+    "collective",
+  );
+  const familleBaker = await ensureGroup(
+    "ledger-grp-famille-baker",
+    "Famille Baker",
+    "Lien familial soupçonné · patronyme Baker",
+    "criminal",
+  );
+  const aod = await ensureGroup(
+    "ledger-grp-aod",
+    "AOD",
+    "All Outfit Disciples · signalements dealers",
+    "criminal",
+  );
+  await ensureGroup("ledger-grp-scorp", "S·CORP.", "Cabinet · mandats", "institution");
+  await tagScorpTerritory("group:ledger-grp-scorp");
+
+  const orphelinNames = [
+    "Kaila Shellmaan",
+    "Jade VOSS",
+    "Jack HARLAN",
+    "Percy DUDLEY",
+    "Ernestio LOPEZ",
+  ];
+  const orphelinIds: string[] = [];
+  for (const name of orphelinNames) {
+    const row = await findPersonByName(name);
+    if (!row) continue;
+    orphelinIds.push(row.id);
+    await ensureMembership(row.id, orphelin.id);
+    memberships += 1;
+  }
+  for (let i = 0; i < orphelinIds.length; i++) {
+    for (let j = i + 1; j < orphelinIds.length; j++) {
+      await linkPersonPerson(
+        orphelinIds[i],
+        orphelinIds[j],
+        "OBSERVATION",
+        "nuage Orphelin",
+        "RUMOR",
+        `canon:orphelin-pair:${orphelinIds[i]}:${orphelinIds[j]}`,
+        SRC,
+      );
+      edges += 1;
+    }
+  }
+
+  const allPersons = await scorpDb.ledgerPerson.findMany({
+    select: { id: true, displayName: true },
+  });
+  for (const person of allPersons) {
+  if (!/\bbaker\b/i.test(person.displayName)) continue;
+    await linkPersonGroupEdge(
+      person.id,
+      familleBaker.id,
+      "OBSERVATION",
+      "patronyme · lien soupçonné",
+      "RUMOR",
+      `canon:baker-suspect:${person.id}`,
+      SRC,
+    );
+    edges += 1;
+  }
+
+  const noah = await findPersonByName("Noah LINDHOLM");
+  if (noah) {
+    await linkPersonGroupEdge(
+      noah.id,
+      aod.id,
+      "OBSERVATION",
+      "polo Cuir AOD",
+      "CONFIRMED",
+      "canon:noah-aod-rockford",
+      `${SRC_HARVEST} · RAP Rockford 15/12`,
+    );
+    edges += 1;
+  }
+
+  const harvestPath =
+    "/root/.local/state/cursor/agent-stores/cursor_agent_stores/u375692112/files/grand-livre/harvest-portail-2026-12-15.json";
+  const harvest = JSON.parse(readFileSync(harvestPath, "utf8")) as {
+    matters: Array<{
+      origin?: string;
+      client?: { id: string; displayName: string; aliases?: string[] };
+    }>;
+  };
+
+  const scorp = await scorpDb.ledgerGroup.findUnique({ where: { id: "ledger-grp-scorp" } });
+  const zachary = await scorpDb.ledgerPerson.findFirst({ where: { isZachary: true } });
+  const commisByNorm = new Map<string, { id: string; clientId: string }>();
+
+  for (const m of harvest.matters) {
+    if (m.origin !== "COMMIS_OFFICE" || !m.client) continue;
+    const key = normName(m.client.displayName);
+    if (commisByNorm.has(key)) continue;
+    const person = await ensurePerson({
+      displayName: m.client.displayName,
+      aliases: m.client.aliases,
+      notes: `${SRC_HARVEST} · commis d'office · client cabinet`,
+    });
+    commisByNorm.set(key, { id: person.id, clientId: m.client.id });
+  }
+
+  if (scorp) {
+    for (const { id, clientId } of commisByNorm.values()) {
+      await ensureMembership(id, scorp.id);
+      memberships += 1;
+      await ensureClientProfileLink(id, clientId);
+      await tagScorpTerritory(`person:${id}`, clientId);
+      if (zachary) {
+        await linkPersonPerson(
+          id,
+          zachary.id,
+          "HIERARCHY",
+          "commis d'office",
+          "CONFIRMED",
+          `canon:scorp-commis:${id}`,
+          SRC_HARVEST,
+        );
+        edges += 1;
+        await linkPersonPerson(
+          zachary.id,
+          id,
+          "OBSERVATION",
+          "mandat représenté",
+          "CONFIRMED",
+          `canon:scorp-commis-z:${id}`,
+          SRC_HARVEST,
+        );
+        edges += 1;
+      }
+    }
+  }
+
+  if (zachary) {
+    await tagScorpTerritory(`person:${zachary.id}`);
+    const lazarus = await findPersonByName("Lazarus Sinclair");
+    if (lazarus) await tagScorpTerritory(`person:${lazarus.id}`);
+  }
+
+  return { edges, memberships };
+}
+
 async function main() {
   const stats = await runInjectLedgerCanon();
+  const enrich = await runInjectLedgerEnrich();
+  const pass2 = await runInjectLedgerEnrichPass2();
+  const pass3 = await runInjectLedgerEnrichPass3();
   console.log(
-    `Injection Grand Livre OK · groupes=${stats.groups} personnes~=${stats.persons} memberships~=${stats.memberships} arêtes~=${stats.edges} lieux=${stats.places} véhicules=${stats.vehicles} sightings=${stats.sightings}`,
+    `Injection Grand Livre OK · groupes=${stats.groups} personnes~=${stats.persons} memberships~=${stats.memberships + enrich.memberships + pass2.memberships + pass3.memberships} arêtes~=${stats.edges + enrich.edges + pass2.edges + pass3.edges} lieux=${stats.places} véhicules=${stats.vehicles} sightings=${stats.sightings + pass2.sightings}`,
   );
 }
 
