@@ -4,7 +4,7 @@ import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import { enrichParamsWithActContext, renderProcedureActHtml } from "@/lib/legal-acts/legal-act-render";
 import { matterAttorneySignatureSection } from "@/lib/matters/matter-jpeg-export";
-import { scorpDb } from "@khalandras/db-scorp";
+import { ProcedureActStatus, scorpDb } from "@khalandras/db-scorp";
 
 export async function POST(request: Request, ctx: { params: Promise<{ id: string }> }) {
   const authResult = await getLegalActApiUser();
@@ -45,6 +45,8 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     templateKey: act.templateKey,
     params,
     attorneySignatureHtml: sig,
+    actTitle: act.title,
+    isDraftPreview: act.status !== ProcedureActStatus.FINAL,
   });
 
   return new NextResponse(html, {

@@ -9,15 +9,16 @@ import {
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 
 describe("legal-act-registry", () => {
-  it("catalogue valide avec 13 actes et phase civil_contentieux", () => {
+  it("catalogue valide avec 14 actes et phase civil_contentieux", () => {
     const catalog = loadLegalActCatalog();
-    assert.equal(catalog.templates.length, 13);
+    assert.equal(catalog.templates.length, 14);
     const ids = new Set(listLegalActTemplates().map((t) => t.id));
     assert.ok(ids.has("chronologie_factuelle"));
     assert.ok(ids.has("declaration_client"));
     assert.ok(ids.has("pg_prise_en_charge_communication"));
     assert.ok(ids.has("memoire_defense"));
     assert.ok(ids.has("mise_en_demeure_civile"));
+    assert.ok(ids.has("ecrit_libre"));
 
     const phases = [
       "client_faits",

@@ -2,7 +2,9 @@
 
 ## Périmètre livré
 
-- Catalogue **13 modèles** dont `mise_en_demeure_civile` (phase `civil_contentieux`).
+- Catalogue **14 modèles** dont `mise_en_demeure_civile` (phase `civil_contentieux`) et `ecrit_libre` (corps libre, visa modulaire).
+- Export JPEG **document unique** (capture pleine page 900px, un lien public / imprimante).
+- Filigrane optionnel sur tous les modèles (section Présentation) ; brouillon auto « BROUILLON · NON CERTIFIÉ » à l'aperçu si désactivé.
 - Métadonnées par acte : `summary`, `guidanceTip`, `articleBadges`.
 - Visa des textes hybride : corpus `articles.json` + blocs `legal-acts/civil/*.md`.
 - Éditeurs dédiés (chrono, déclaration, PG, plainte 331, incident, signature client).

@@ -125,6 +125,11 @@
       "label": "Dispositif (optionnel)",
       "audience": "staff"
     },
+    "bodyFree": {
+      "type": "textarea",
+      "label": "Corps de l'acte",
+      "audience": "staff"
+    },
     "clientDisplayName": {
       "type": "text",
       "label": "Client / représenté",
@@ -162,6 +167,9 @@
     },
     "proc_191": {
       "label": "Proc. art. 191"
+    },
+    "penal_324": {
+      "label": "Code pénal art. 324 (diffamation)"
     }
   },
   "templates": [
@@ -831,6 +839,56 @@
           "clientSignatoryName",
           "clientSignatureFont"
         ]
+      }
+    },
+    {
+      "id": "ecrit_libre",
+      "title": "Écrit libre (cabinet)",
+      "documentTitle": "ÉCRIT DU CABINET",
+      "phase": "urgence_parquet",
+      "markdownFile": "act-body.md",
+      "fieldGroups": [
+        {
+          "label": "En-tête",
+          "fields": [
+            "actDate",
+            "clientDisplayName",
+            "attorneyName"
+          ]
+        },
+        {
+          "label": "Contenu",
+          "fields": [
+            "introNote",
+            "bodyFree"
+          ]
+        }
+      ],
+      "moduleKeys": [
+        "client_signature",
+        "penal_324",
+        "const_30"
+      ],
+      "defaultParams": {
+        "actDate": "",
+        "recipientLabel": "",
+        "introNote": "",
+        "bodyFree": "",
+        "modules": {},
+        "clientDisplayName": "",
+        "attorneyName": ""
+      },
+      "sortOrder": 5,
+      "summary": "Courrier ou écrit sur mesure : corps libre, visa optionnel, export JPEG unique.",
+      "guidanceTip": "Le titre affiché suit le champ « Titre » de l'acte. Cochez les modules pour invoquer des articles au visa.",
+      "articleBadges": [
+        "Sur mesure"
+      ],
+      "clientContribute": {
+        "enabled": false,
+        "guidance": "",
+        "editors": [],
+        "editableParams": []
       }
     }
   ]

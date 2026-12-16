@@ -24,6 +24,8 @@ export type RenderProcedureActInput = {
   templateKey: string;
   params: ProcedureActParams;
   attorneySignatureHtml?: string;
+  actTitle?: string | null;
+  isDraftPreview?: boolean;
 };
 
 export function loadLegalActRenderBlocks(templateKey: string): LegalActRenderBlocks {
@@ -48,6 +50,8 @@ export function renderProcedureActHtml(input: RenderProcedureActInput): string {
     attorneySignatureHtml: input.attorneySignatureHtml,
     legalBasisOverride: buildLegalBasisBlock(input.templateKey, input.params),
     fontFaceCss: buildFontFaceCss({ signatureFamilies: signatureFontFamilies(input.params, modules) }),
+    actTitle: input.actTitle,
+    isDraftPreview: input.isDraftPreview,
   });
 }
 
@@ -65,8 +69,9 @@ export function buildProcedureActDiscordMemo(input: {
     input.recipientLabel ? `Destinataire : **${input.recipientLabel}**` : "",
     "",
   ].filter(Boolean);
+  const docUrl = input.pageUrls[0];
   if (input.printerUrl?.trim()) lines.push(`Imprimante : ${input.printerUrl.trim()}`);
-  else if (input.pageUrls[0]) lines.push(`[Planche 1](${input.pageUrls[0]})`);
+  if (docUrl) lines.push(`[Document JPEG](${docUrl})`);
   lines.push("", "_S·CORP. · Los Santos, San Andreas_");
   return lines.join("\n");
 }

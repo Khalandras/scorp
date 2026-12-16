@@ -51,6 +51,8 @@ export async function publishProcedureActJpeg(
     templateKey: act.templateKey,
     params,
     attorneySignatureHtml: sig,
+    actTitle: act.title,
+    isDraftPreview: false,
   });
 
   const pages = await rasterProcedureActJpegPages(html);
@@ -122,7 +124,7 @@ export async function publishProcedureActJpeg(
     mimeType: "image/jpeg",
     byteSize: pages[0]!.length,
     uploadedById: user.id,
-    label: `${act.title || template.title} · planche 1`,
+    label: `${act.title || template.title} · document`,
     originalName: "acte.jpg",
   });
   const discordMemo = buildProcedureActDiscordMemo({

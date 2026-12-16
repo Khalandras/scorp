@@ -9,6 +9,10 @@ import {
 } from "@/lib/legal-acts/legal-act-expand";
 import { interpolateLegalActTemplate } from "@/lib/legal-acts/legal-act-interpolate";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
+import {
+  buildWatermarkOverlayHtml,
+  resolveWatermarkLabel,
+} from "@/lib/legal-acts/legal-act-watermark";
 
 export const LEGAL_ACT_WRAPPER_CSS = `
 @page { size: 900px auto; margin: 6mm; }
@@ -40,6 +44,19 @@ table.grid th, table.grid td { border: 1px solid #ccc; padding: 3px 5px; vertica
 .master-sig .signature-script { font-size: 20px; display: block; }
 .master-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
 .approval { margin-top: 6px; font-style: italic; }
+.act-sheet { position: relative; }
+.act-watermark {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  pointer-events: none; user-select: none; overflow: hidden; z-index: 0;
+}
+.act-sheet > *:not(.act-watermark) { position: relative; z-index: 1; }
+.act-watermark-text {
+  position: absolute; left: 50%; top: 45%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font-size: 42px; font-weight: 600; letter-spacing: 0.35em;
+  color: rgba(80, 70, 60, 0.11); text-transform: uppercase;
+  white-space: nowrap;
+}
 `;
 
 export type LegalActRenderBlocks = {
@@ -78,6 +95,8 @@ export function renderProcedureActHtmlFromBlocks(input: {
   attorneySignatureHtml?: string;
   fontFaceCss?: string;
   legalBasisOverride?: string;
+  actTitle?: string | null;
+  isDraftPreview?: boolean;
 }): string {
   const params = input.params;
   const modules = { ...(params.modules ?? {}) };
@@ -114,17 +133,28 @@ export function renderProcedureActHtmlFromBlocks(input: {
     modules,
   );
 
-  const bodyMd = interpolateLegalActTemplate(
+  const titleText =
+    input.templateKey === "ecrit_libre" && input.actTitle?.trim()
+      ? input.actTitle.trim()
+      : input.template.documentTitle;
+  const watermarkLabel = resolveWatermarkLabel(params, {
+    isDraftPreview: input.isDraftPreview,
+  });
+  const watermarkBlock = watermarkLabel ? buildWatermarkOverlayHtml(watermarkLabel) : "";
+
+  const innerMd = interpolateLegalActTemplate(
     input.blocks.bodyMd,
     {
       headerBlock,
-      documentTitle: escapeHtml(input.template.documentTitle),
+      documentTitle: escapeHtml(titleText),
       legalBasisBlock,
       expandedBody,
       signaturesBlock,
     },
     modules,
   );
+
+  const bodyMd = `<div class="act-sheet">${watermarkBlock}${innerMd}</div>`;
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <meta name="scorp-raster-profile" content="discord-act" />

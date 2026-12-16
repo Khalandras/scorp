@@ -26,4 +26,32 @@ describe("legal-act-render-core", () => {
     assert.match(html, /Valentina &lt;test&gt;/);
     assert.doesNotMatch(html, /<test>/);
   });
+
+  it("affiche le filigrane et le titre acte pour ecrit_libre", () => {
+    const html = renderProcedureActHtmlFromBlocks({
+      templateKey: "ecrit_libre",
+      template: {
+        id: "ecrit_libre",
+        documentTitle: "ÉCRIT DU CABINET",
+      } as never,
+      params: {
+        clientDisplayName: "Client",
+        actDate: "2026-12-16",
+        watermarkEnabled: true,
+        watermarkPreset: "confidentiel",
+        modules: {},
+      },
+      blocks: {
+        headerMd: "",
+        signaturesMd: "",
+        bodyMd: "<h1 class=\"doc-title\">{{documentTitle}}</h1><div class=\"body\">x</div>",
+        tamponUrl: "",
+      },
+      legalBasisOverride: "",
+      actTitle: "Mise en demeure",
+    });
+    assert.match(html, /act-watermark/);
+    assert.match(html, /CONFIDENTIEL/);
+    assert.match(html, /Mise en demeure/);
+  });
 });

@@ -7,6 +7,7 @@ export const MODULE_ARTICLE_REFS: Record<string, string[]> = {
   const_42: ["Article 41", "Article 42"],
   const_62: ["Article 62"],
   proc_191: ["Article 191"],
+  penal_324: ["Article 324"],
 };
 
 /** Références additionnelles par type d'acte (hors modules). */
@@ -24,6 +25,7 @@ export const ACT_BASE_REFS: Record<string, string[]> = {
   memoire_defense: ["Article 185", "Article 187", "Article 188", "Article 194"],
   attestation_temoin: [],
   mise_en_demeure_civile: ["civil:obligations", "civil:mise-en-demeure", "civil:saisie"],
+  ecrit_libre: [],
 };
 
 export function collectArticleRefsForAct(

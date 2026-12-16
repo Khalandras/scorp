@@ -41,6 +41,10 @@ export type ProcedureActParams = Record<string, unknown> & {
   clientDisplayName?: string;
   attorneyName?: string;
   legalCorpusKey?: string;
+  bodyFree?: string;
+  watermarkEnabled?: boolean;
+  watermarkPreset?: string;
+  watermarkCustomText?: string;
 };
 
 function esc(s: unknown): string {
@@ -57,6 +61,15 @@ function sectionH3(title: string, inner: string): string {
   const body = inner.trim();
   if (!body) return "";
   return `<h3>${esc(title)}</h3>${body}`;
+}
+
+function freeTextToHtml(raw: string): string {
+  const t = raw.trim();
+  if (!t) return "";
+  return t
+    .split(/\n\n+/)
+    .map((para) => `<p>${esc(para).replace(/\n/g, "<br/>")}</p>`)
+    .join("");
 }
 
 function listItems(items: string[] | undefined): string {
@@ -258,6 +271,10 @@ ${amount}${due}
 ${section("Faits et fondement", facts)}
 ${section("Dispositif", disp)}
 <p class="muted">Avertissement : voies de saisie civile et saisie conservatoire envisagées à l'issue du délai.</p>`;
+    }
+    case "ecrit_libre": {
+      const body = freeTextToHtml(String(params.bodyFree ?? ""));
+      return [intro, body || "<p class=\"muted\">Rédigez le corps de l'acte ci-dessus.</p>"].filter(Boolean).join("");
     }
     default:
       return intro || "<p>Contenu de l'acte.</p>";

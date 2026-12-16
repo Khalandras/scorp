@@ -21,6 +21,7 @@ import { cssFontFamily } from "@/lib/contracts/css-font-family";
 import { renderTypographicSignature } from "@/lib/contracts/signature-script-html";
 import { legalActOptionLabel } from "@/lib/legal-acts/legal-act-field-labels";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
+import { WATERMARK_PRESET_LABELS } from "@/lib/legal-acts/legal-act-watermark";
 import {
   renderProcedureActHtmlFromBlocks,
   type LegalActRenderBlocks,
@@ -67,6 +68,7 @@ type Props = {
   moduleKeys: string[];
   moduleDefs: Record<string, ModuleDef>;
   signatureFonts: { family: string }[];
+  isDraftPreview?: boolean;
 };
 
 export function LegalActFormBuilder(props: Props) {
@@ -92,6 +94,7 @@ export function LegalActFormBuilder(props: Props) {
     moduleKeys,
     moduleDefs,
     signatureFonts,
+    isDraftPreview = true,
   } = props;
 
   const toast = useScorpToast();
@@ -130,15 +133,19 @@ export function LegalActFormBuilder(props: Props) {
         attorneySignatureHtml,
         fontFaceCss,
         legalBasisOverride: legalBasisHtml,
+        actTitle: title,
+        isDraftPreview,
       }),
     [
       actTemplate,
       attorneySignatureHtml,
       fontFaceCss,
+      isDraftPreview,
       legalBasisHtml,
       previewParams,
       renderBlocks,
       templateKey,
+      title,
     ],
   );
 
@@ -181,7 +188,11 @@ export function LegalActFormBuilder(props: Props) {
   }, [params.clientDisplayName]);
 
   const jpegPages = useMemo(
-    () => pageUrls.map((src, i) => ({ src, label: `Planche ${i + 1}` })),
+    () =>
+      pageUrls.map((src, i) => ({
+        src,
+        label: pageUrls.length === 1 ? "Document" : `Planche ${i + 1}`,
+      })),
     [pageUrls],
   );
 
@@ -363,11 +374,13 @@ export function LegalActFormBuilder(props: Props) {
             {facadePortalLegalActs.copyDiscordMemo}
           </button>
         ) : null}
-        {pageUrls.map((u, i) => (
-          <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
-            Planche {i + 1}
-          </a>
-        ))}
+        {pageUrls.length > 1
+          ? pageUrls.map((u, i) => (
+              <a key={u} href={u} target="_blank" rel="noreferrer" className="text-xs scorp-link">
+                Planche {i + 1}
+              </a>
+            ))
+          : null}
       </div>
       <button
         type="button"
@@ -446,6 +459,49 @@ export function LegalActFormBuilder(props: Props) {
               });
           }}
         />
+        <LegalActFormSection title="Présentation">
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={Boolean(params.watermarkEnabled)}
+              onChange={(e) => setField("watermarkEnabled", e.target.checked)}
+            />
+            <span>Filigrane sur le document</span>
+          </label>
+          <p className="text-[10px] leading-relaxed text-[var(--scorp-muted)]">
+            Sans filigrane choisi, l&apos;aperçu brouillon affiche « BROUILLON · NON CERTIFIÉ ».
+            Après publication JPEG, seul un filigrane activé apparaît sur le document final.
+          </p>
+          {params.watermarkEnabled ? (
+            <>
+              <label className="mt-2 block text-sm">
+                <span className="text-[var(--scorp-muted)]">Texte du filigrane</span>
+                <select
+                  className="mt-1 w-full text-sm"
+                  value={String(params.watermarkPreset ?? "none")}
+                  onChange={(e) => setField("watermarkPreset", e.target.value)}
+                >
+                  {Object.entries(WATERMARK_PRESET_LABELS).map(([k, label]) => (
+                    <option key={k} value={k}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {params.watermarkPreset === "personnalise" ? (
+                <label className="mt-2 block text-sm">
+                  <span className="text-[var(--scorp-muted)]">Libellé personnalisé (40 car. max)</span>
+                  <input
+                    className="mt-1 w-full text-sm"
+                    maxLength={40}
+                    value={String(params.watermarkCustomText ?? "")}
+                    onChange={(e) => setField("watermarkCustomText", e.target.value)}
+                  />
+                </label>
+              ) : null}
+            </>
+          ) : null}
+        </LegalActFormSection>
         {fieldGroups.map((g) => (
           <LegalActFormSection key={g.label} title={g.label}>
             {g.fields.map((f) => renderField(f))}

@@ -66,7 +66,11 @@ export async function MatterProcedureActsPanel({ matterId, user, compact = false
                 </Link>
                 <p className="text-xs text-[var(--scorp-muted)]">
                   {templateTitle} · {a.status}
-                  {a.sheetPageCount > 0 ? ` · ${a.sheetPageCount} planche(s)` : ""}
+                  {a.sheetPageCount > 0
+                    ? a.sheetPageCount === 1
+                      ? " · document JPEG"
+                      : ` · ${a.sheetPageCount} planches`
+                    : ""}
                 </p>
               </div>
               {a.sheetPageCount > 0 ? (

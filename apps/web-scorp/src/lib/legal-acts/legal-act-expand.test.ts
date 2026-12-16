@@ -48,6 +48,14 @@ describe("legal-act-expand", () => {
     assert.match(body, /Communication du dossier/);
   });
 
+  it("ecrit_libre formate le corps libre", () => {
+    const body = expandProcedureActBody("ecrit_libre", {
+      bodyFree: "Premier paragraphe.\n\nDeuxième ligne.",
+    });
+    assert.match(body, /Premier paragraphe/);
+    assert.match(body, /Deuxième ligne/);
+  });
+
   it("pg_prise_en_charge_communication expose 8 demandes", () => {
     const demands = Array.from({ length: 8 }, (_, i) => ({
       enabled: true,

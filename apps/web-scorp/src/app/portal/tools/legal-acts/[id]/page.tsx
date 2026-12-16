@@ -12,7 +12,7 @@ import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import { enrichParamsWithActContext, loadLegalActRenderBlocks } from "@/lib/legal-acts/legal-act-render";
 import { matterAttorneySignatureSection } from "@/lib/matters/matter-jpeg-export";
 import { requireUser, hasMinRole } from "@/lib/session";
-import { scorpDb, SiteRole } from "@khalandras/db-scorp";
+import { ProcedureActStatus, scorpDb, SiteRole } from "@khalandras/db-scorp";
 import { notFound } from "next/navigation";
 
 export default async function LegalActEditorPage({ params }: { params: Promise<{ id: string }> }) {
@@ -104,6 +104,7 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
           moduleKeys={template.moduleKeys}
           moduleDefs={catalog.moduleDefs ?? {}}
           signatureFonts={loadSignatureFontCatalog()}
+          isDraftPreview={row.status !== ProcedureActStatus.FINAL}
         />
       </div>
     </PortalPageFrame>
