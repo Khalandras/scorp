@@ -46,7 +46,39 @@ describe("computeSentence Seven WL", () => {
     );
     const line = result.lines[0]!;
     assert.equal(line.tierEligible, true);
-    assert.equal(line.retainedFine, applyTier(line.maxFine, line.maxCustodyMinutes, "min1").fine);
+    const rawMin1 = applyTier(line.maxFine, line.maxCustodyMinutes, "min1").fine;
+    assert.equal(line.retainedFine, Math.round(rawMin1 * 0.9));
+  });
+
+  it("réduction 10 pour cent avec avocat dossier sur palier nominal", () => {
+    const without = computeSentence([
+      {
+        clientLineId: "1",
+        infractionId: "ART301",
+        qty: 1,
+        aggravantIds: [],
+        attempt: false,
+        complicity: false,
+        lawyerPresent: false,
+        selectedTier: "nominal",
+      },
+    ]);
+    const withLawyer = computeSentence(
+      [
+        {
+          clientLineId: "1",
+          infractionId: "ART301",
+          qty: 1,
+          aggravantIds: [],
+          attempt: false,
+          complicity: false,
+          lawyerPresent: false,
+          selectedTier: "nominal",
+        },
+      ],
+      { globalLawyer: true },
+    );
+    assert.equal(withLawyer.retainedFine, Math.round(without.retainedFine * 0.9));
   });
 
   it("retirer une ligne diminue les totaux", () => {

@@ -8,6 +8,7 @@ import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeCode } from "@/content/facade";
 import { buildArticleHref } from "@/lib/legal/legal-ref-map";
 import { buildFromAskQs } from "@/lib/legal/legal-article-neighbors";
+import { buildCodeReturnQs } from "@/lib/legal/code-return-qs";
 import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { workLabel } from "@/lib/legal/works";
 import { requireMinRole } from "@/lib/session";
@@ -24,11 +25,13 @@ export default async function LegalArticlePage({
     q?: string;
     work?: string;
     corpus?: string;
+    page?: string;
+    chapter?: string;
   }>;
 }) {
   await requireMinRole(SiteRole.CLIENT);
   const { slug } = await params;
-  const { pinMatter, from, q, work, corpus: corpusParam } = await searchParams;
+  const { pinMatter, from, q, work, corpus: corpusParam, page: pageParam, chapter } = await searchParams;
   const fromAsk = from === "ask";
 
   const cookieStore = await cookies();
@@ -70,8 +73,14 @@ export default async function LegalArticlePage({
     }),
   ]);
 
-  const libraryQs = new URLSearchParams({ work: article.workKey, corpus: corpusKey });
-  if (pinMatter) libraryQs.set("pinMatter", pinMatter);
+  const libraryQs = buildCodeReturnQs({
+    corpus: corpusKey,
+    work: work ?? article.workKey,
+    q: q?.trim() || undefined,
+    pinMatter,
+    page: Math.max(1, Number(pageParam) || 1),
+    chapter: chapter?.trim() || undefined,
+  });
 
   const askBackParams = new URLSearchParams();
   askBackParams.set("corpus", corpusKey);

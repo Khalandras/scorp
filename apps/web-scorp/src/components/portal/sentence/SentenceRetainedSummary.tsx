@@ -2,9 +2,16 @@
 
 import type { SentenceComputeResult } from "@/lib/legal/seven-sentence/types";
 import { TIER_LABELS } from "@/lib/legal/seven-sentence/types";
+import { sentenceGlobalLawyerLabel } from "@/content/facade-sentence";
 import { formatCustodyMinutes, formatFine } from "@/lib/legal/seven-sentence/format";
 
-export function SentenceRetainedSummary({ result }: { result: SentenceComputeResult | null }) {
+export function SentenceRetainedSummary({
+  result,
+  globalLawyer,
+}: {
+  result: SentenceComputeResult | null;
+  globalLawyer?: boolean;
+}) {
   if (!result || result.lines.length === 0) {
     return (
       <p className="text-sm text-[var(--scorp-muted)]">Ajoutez des chefs et choisissez un palier par ligne.</p>
@@ -19,6 +26,9 @@ export function SentenceRetainedSummary({ result }: { result: SentenceComputeRes
       <p className="text-xs text-[var(--scorp-muted)]">
         Maximum dossier : {formatFine(result.maxFine)} · {formatCustodyMinutes(result.maxCustodyMinutes)}
       </p>
+      {globalLawyer ? (
+        <p className="text-xs text-[var(--scorp-gold)]">{sentenceGlobalLawyerLabel}</p>
+      ) : null}
       <ul className="space-y-2 text-xs text-[var(--scorp-muted)]">
         {result.lines.map((l) => (
           <li key={l.clientLineId} className="rounded border border-[var(--portal-border)]/60 p-2">

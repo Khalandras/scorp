@@ -365,6 +365,15 @@ exports.Prisma.MatterArticlePinScalarFieldEnum = {
   note: 'note'
 };
 
+exports.Prisma.UserLegalArticlePinScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  legalArticleId: 'legalArticleId',
+  corpusKey: 'corpusKey',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.PoliceReportScalarFieldEnum = {
   id: 'id',
   matterId: 'matterId',
@@ -1319,6 +1328,7 @@ exports.Prisma.ModelName = {
   MatterTimeSession: 'MatterTimeSession',
   CommisPresence: 'CommisPresence',
   MatterArticlePin: 'MatterArticlePin',
+  UserLegalArticlePin: 'UserLegalArticlePin',
   PoliceReport: 'PoliceReport',
   PoliceReportAttachment: 'PoliceReportAttachment',
   MatterTask: 'MatterTask',

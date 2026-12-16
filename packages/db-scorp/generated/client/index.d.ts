@@ -99,6 +99,11 @@ export type CommisPresence = $Result.DefaultSelection<Prisma.$CommisPresencePayl
  */
 export type MatterArticlePin = $Result.DefaultSelection<Prisma.$MatterArticlePinPayload>
 /**
+ * Model UserLegalArticlePin
+ * 
+ */
+export type UserLegalArticlePin = $Result.DefaultSelection<Prisma.$UserLegalArticlePinPayload>
+/**
  * Model PoliceReport
  * 
  */
@@ -1323,6 +1328,16 @@ export class PrismaClient<
   get matterArticlePin(): Prisma.MatterArticlePinDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.userLegalArticlePin`: Exposes CRUD operations for the **UserLegalArticlePin** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserLegalArticlePins
+    * const userLegalArticlePins = await prisma.userLegalArticlePin.findMany()
+    * ```
+    */
+  get userLegalArticlePin(): Prisma.UserLegalArticlePinDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.policeReport`: Exposes CRUD operations for the **PoliceReport** model.
     * Example usage:
     * ```ts
@@ -2189,6 +2204,7 @@ export namespace Prisma {
     MatterTimeSession: 'MatterTimeSession',
     CommisPresence: 'CommisPresence',
     MatterArticlePin: 'MatterArticlePin',
+    UserLegalArticlePin: 'UserLegalArticlePin',
     PoliceReport: 'PoliceReport',
     PoliceReportAttachment: 'PoliceReportAttachment',
     MatterTask: 'MatterTask',
@@ -2248,7 +2264,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "ledgerEdge" | "ledgerNodeProfile" | "ledgerMeta" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "clientEngagementPreviewInvite" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
+      modelProps: "user" | "userProfile" | "accessRequest" | "moderationLog" | "legalArticle" | "clientRecord" | "matter" | "procedureAct" | "procedureActRevision" | "matterUserFavorite" | "matterAssignment" | "matterEvent" | "matterCharge" | "matterParticipant" | "matterTimeSession" | "commisPresence" | "matterArticlePin" | "userLegalArticlePin" | "policeReport" | "policeReportAttachment" | "matterTask" | "matterInternalNote" | "matterAuditLog" | "matterExport" | "reportAnalysis" | "offense" | "sentenceRule" | "sentenceEvaluation" | "ledgerPerson" | "ledgerVehicle" | "ledgerPlace" | "ledgerGroup" | "personGroupLink" | "sighting" | "ledgerEdge" | "ledgerNodeProfile" | "ledgerMeta" | "attachment" | "employerOrganization" | "crmInteractionLog" | "clientEngagement" | "clientEngagementRevision" | "clientEngagementPreviewInvite" | "organizationMember" | "employmentContract" | "inboxThread" | "inboxMessage" | "inboxAttachment" | "orgServiceOffering" | "interOrgAgreement" | "portalInvite" | "patronAttachmentRequest" | "accountClaimRequest" | "hostedFolder" | "hostedAsset" | "engagementInstallment" | "paymentReceipt" | "vaultIndex" | "portalNotification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3507,6 +3523,80 @@ export namespace Prisma {
           count: {
             args: Prisma.MatterArticlePinCountArgs<ExtArgs>
             result: $Utils.Optional<MatterArticlePinCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserLegalArticlePin: {
+        payload: Prisma.$UserLegalArticlePinPayload<ExtArgs>
+        fields: Prisma.UserLegalArticlePinFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserLegalArticlePinFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserLegalArticlePinFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          findFirst: {
+            args: Prisma.UserLegalArticlePinFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserLegalArticlePinFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          findMany: {
+            args: Prisma.UserLegalArticlePinFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>[]
+          }
+          create: {
+            args: Prisma.UserLegalArticlePinCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          createMany: {
+            args: Prisma.UserLegalArticlePinCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserLegalArticlePinCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>[]
+          }
+          delete: {
+            args: Prisma.UserLegalArticlePinDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          update: {
+            args: Prisma.UserLegalArticlePinUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserLegalArticlePinDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserLegalArticlePinUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserLegalArticlePinUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserLegalArticlePinUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserLegalArticlePinPayload>
+          }
+          aggregate: {
+            args: Prisma.UserLegalArticlePinAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserLegalArticlePin>
+          }
+          groupBy: {
+            args: Prisma.UserLegalArticlePinGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserLegalArticlePinGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserLegalArticlePinCountArgs<ExtArgs>
+            result: $Utils.Optional<UserLegalArticlePinCountAggregateOutputType> | number
           }
         }
       }
@@ -6657,6 +6747,7 @@ export namespace Prisma {
     matterTimeSession?: MatterTimeSessionOmit
     commisPresence?: CommisPresenceOmit
     matterArticlePin?: MatterArticlePinOmit
+    userLegalArticlePin?: UserLegalArticlePinOmit
     policeReport?: PoliceReportOmit
     policeReportAttachment?: PoliceReportAttachmentOmit
     matterTask?: MatterTaskOmit
@@ -6833,6 +6924,7 @@ export namespace Prisma {
     procedureActsUpdated: number
     procedureActRevisions: number
     ledgerEdgesCreated: number
+    legalArticlePins: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6891,6 +6983,7 @@ export namespace Prisma {
     procedureActsUpdated?: boolean | UserCountOutputTypeCountProcedureActsUpdatedArgs
     procedureActRevisions?: boolean | UserCountOutputTypeCountProcedureActRevisionsArgs
     ledgerEdgesCreated?: boolean | UserCountOutputTypeCountLedgerEdgesCreatedArgs
+    legalArticlePins?: boolean | UserCountOutputTypeCountLegalArticlePinsArgs
   }
 
   // Custom InputTypes
@@ -7289,6 +7382,13 @@ export namespace Prisma {
     where?: LedgerEdgeWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLegalArticlePinsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserLegalArticlePinWhereInput
+  }
+
 
   /**
    * Count Type LegalArticleCountOutputType
@@ -7296,10 +7396,12 @@ export namespace Prisma {
 
   export type LegalArticleCountOutputType = {
     pins: number
+    userPins: number
   }
 
   export type LegalArticleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pins?: boolean | LegalArticleCountOutputTypeCountPinsArgs
+    userPins?: boolean | LegalArticleCountOutputTypeCountUserPinsArgs
   }
 
   // Custom InputTypes
@@ -7318,6 +7420,13 @@ export namespace Prisma {
    */
   export type LegalArticleCountOutputTypeCountPinsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MatterArticlePinWhereInput
+  }
+
+  /**
+   * LegalArticleCountOutputType without action
+   */
+  export type LegalArticleCountOutputTypeCountUserPinsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserLegalArticlePinWhereInput
   }
 
 
@@ -8624,6 +8733,7 @@ export namespace Prisma {
     procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
     procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
     ledgerEdgesCreated?: boolean | User$ledgerEdgesCreatedArgs<ExtArgs>
+    legalArticlePins?: boolean | User$legalArticlePinsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -8739,6 +8849,7 @@ export namespace Prisma {
     procedureActsUpdated?: boolean | User$procedureActsUpdatedArgs<ExtArgs>
     procedureActRevisions?: boolean | User$procedureActRevisionsArgs<ExtArgs>
     ledgerEdgesCreated?: boolean | User$ledgerEdgesCreatedArgs<ExtArgs>
+    legalArticlePins?: boolean | User$legalArticlePinsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8803,6 +8914,7 @@ export namespace Prisma {
       procedureActsUpdated: Prisma.$ProcedureActPayload<ExtArgs>[]
       procedureActRevisions: Prisma.$ProcedureActRevisionPayload<ExtArgs>[]
       ledgerEdgesCreated: Prisma.$LedgerEdgePayload<ExtArgs>[]
+      legalArticlePins: Prisma.$UserLegalArticlePinPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9270,6 +9382,7 @@ export namespace Prisma {
     procedureActsUpdated<T extends User$procedureActsUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     procedureActRevisions<T extends User$procedureActRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$procedureActRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureActRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ledgerEdgesCreated<T extends User$ledgerEdgesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$ledgerEdgesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEdgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    legalArticlePins<T extends User$legalArticlePinsArgs<ExtArgs> = {}>(args?: Subset<T, User$legalArticlePinsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11038,6 +11151,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LedgerEdgeScalarFieldEnum | LedgerEdgeScalarFieldEnum[]
+  }
+
+  /**
+   * User.legalArticlePins
+   */
+  export type User$legalArticlePinsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    where?: UserLegalArticlePinWhereInput
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserLegalArticlePinScalarFieldEnum | UserLegalArticlePinScalarFieldEnum[]
   }
 
   /**
@@ -14677,6 +14814,7 @@ export namespace Prisma {
     sortOrder?: boolean
     createdAt?: boolean
     pins?: boolean | LegalArticle$pinsArgs<ExtArgs>
+    userPins?: boolean | LegalArticle$userPinsArgs<ExtArgs>
     _count?: boolean | LegalArticleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["legalArticle"]>
 
@@ -14722,6 +14860,7 @@ export namespace Prisma {
   export type LegalArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "corpusKey" | "workKey" | "reference" | "slug" | "title" | "body" | "chapterPath" | "sortOrder" | "createdAt", ExtArgs["result"]["legalArticle"]>
   export type LegalArticleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pins?: boolean | LegalArticle$pinsArgs<ExtArgs>
+    userPins?: boolean | LegalArticle$userPinsArgs<ExtArgs>
     _count?: boolean | LegalArticleCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LegalArticleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -14731,6 +14870,7 @@ export namespace Prisma {
     name: "LegalArticle"
     objects: {
       pins: Prisma.$MatterArticlePinPayload<ExtArgs>[]
+      userPins: Prisma.$UserLegalArticlePinPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -15138,6 +15278,7 @@ export namespace Prisma {
   export interface Prisma__LegalArticleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     pins<T extends LegalArticle$pinsArgs<ExtArgs> = {}>(args?: Subset<T, LegalArticle$pinsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatterArticlePinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    userPins<T extends LegalArticle$userPinsArgs<ExtArgs> = {}>(args?: Subset<T, LegalArticle$userPinsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15586,6 +15727,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MatterArticlePinScalarFieldEnum | MatterArticlePinScalarFieldEnum[]
+  }
+
+  /**
+   * LegalArticle.userPins
+   */
+  export type LegalArticle$userPinsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    where?: UserLegalArticlePinWhereInput
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserLegalArticlePinScalarFieldEnum | UserLegalArticlePinScalarFieldEnum[]
   }
 
   /**
@@ -30839,6 +31004,1119 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MatterArticlePinInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserLegalArticlePin
+   */
+
+  export type AggregateUserLegalArticlePin = {
+    _count: UserLegalArticlePinCountAggregateOutputType | null
+    _avg: UserLegalArticlePinAvgAggregateOutputType | null
+    _sum: UserLegalArticlePinSumAggregateOutputType | null
+    _min: UserLegalArticlePinMinAggregateOutputType | null
+    _max: UserLegalArticlePinMaxAggregateOutputType | null
+  }
+
+  export type UserLegalArticlePinAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type UserLegalArticlePinSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type UserLegalArticlePinMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    legalArticleId: string | null
+    corpusKey: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type UserLegalArticlePinMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    legalArticleId: string | null
+    corpusKey: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type UserLegalArticlePinCountAggregateOutputType = {
+    id: number
+    userId: number
+    legalArticleId: number
+    corpusKey: number
+    sortOrder: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UserLegalArticlePinAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type UserLegalArticlePinSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type UserLegalArticlePinMinAggregateInputType = {
+    id?: true
+    userId?: true
+    legalArticleId?: true
+    corpusKey?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type UserLegalArticlePinMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    legalArticleId?: true
+    corpusKey?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type UserLegalArticlePinCountAggregateInputType = {
+    id?: true
+    userId?: true
+    legalArticleId?: true
+    corpusKey?: true
+    sortOrder?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UserLegalArticlePinAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserLegalArticlePin to aggregate.
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserLegalArticlePins to fetch.
+     */
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserLegalArticlePins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserLegalArticlePins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserLegalArticlePins
+    **/
+    _count?: true | UserLegalArticlePinCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserLegalArticlePinAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserLegalArticlePinSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserLegalArticlePinMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserLegalArticlePinMaxAggregateInputType
+  }
+
+  export type GetUserLegalArticlePinAggregateType<T extends UserLegalArticlePinAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserLegalArticlePin]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserLegalArticlePin[P]>
+      : GetScalarType<T[P], AggregateUserLegalArticlePin[P]>
+  }
+
+
+
+
+  export type UserLegalArticlePinGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserLegalArticlePinWhereInput
+    orderBy?: UserLegalArticlePinOrderByWithAggregationInput | UserLegalArticlePinOrderByWithAggregationInput[]
+    by: UserLegalArticlePinScalarFieldEnum[] | UserLegalArticlePinScalarFieldEnum
+    having?: UserLegalArticlePinScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserLegalArticlePinCountAggregateInputType | true
+    _avg?: UserLegalArticlePinAvgAggregateInputType
+    _sum?: UserLegalArticlePinSumAggregateInputType
+    _min?: UserLegalArticlePinMinAggregateInputType
+    _max?: UserLegalArticlePinMaxAggregateInputType
+  }
+
+  export type UserLegalArticlePinGroupByOutputType = {
+    id: string
+    userId: string
+    legalArticleId: string
+    corpusKey: string
+    sortOrder: number
+    createdAt: Date
+    _count: UserLegalArticlePinCountAggregateOutputType | null
+    _avg: UserLegalArticlePinAvgAggregateOutputType | null
+    _sum: UserLegalArticlePinSumAggregateOutputType | null
+    _min: UserLegalArticlePinMinAggregateOutputType | null
+    _max: UserLegalArticlePinMaxAggregateOutputType | null
+  }
+
+  type GetUserLegalArticlePinGroupByPayload<T extends UserLegalArticlePinGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserLegalArticlePinGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserLegalArticlePinGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserLegalArticlePinGroupByOutputType[P]>
+            : GetScalarType<T[P], UserLegalArticlePinGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserLegalArticlePinSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    legalArticleId?: boolean
+    corpusKey?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userLegalArticlePin"]>
+
+  export type UserLegalArticlePinSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    legalArticleId?: boolean
+    corpusKey?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userLegalArticlePin"]>
+
+  export type UserLegalArticlePinSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    legalArticleId?: boolean
+    corpusKey?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userLegalArticlePin"]>
+
+  export type UserLegalArticlePinSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    legalArticleId?: boolean
+    corpusKey?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }
+
+  export type UserLegalArticlePinOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "legalArticleId" | "corpusKey" | "sortOrder" | "createdAt", ExtArgs["result"]["userLegalArticlePin"]>
+  export type UserLegalArticlePinInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }
+  export type UserLegalArticlePinIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }
+  export type UserLegalArticlePinIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    legalArticle?: boolean | LegalArticleDefaultArgs<ExtArgs>
+  }
+
+  export type $UserLegalArticlePinPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserLegalArticlePin"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      legalArticle: Prisma.$LegalArticlePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      legalArticleId: string
+      corpusKey: string
+      sortOrder: number
+      createdAt: Date
+    }, ExtArgs["result"]["userLegalArticlePin"]>
+    composites: {}
+  }
+
+  type UserLegalArticlePinGetPayload<S extends boolean | null | undefined | UserLegalArticlePinDefaultArgs> = $Result.GetResult<Prisma.$UserLegalArticlePinPayload, S>
+
+  type UserLegalArticlePinCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserLegalArticlePinFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UserLegalArticlePinCountAggregateInputType | true
+    }
+
+  export interface UserLegalArticlePinDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserLegalArticlePin'], meta: { name: 'UserLegalArticlePin' } }
+    /**
+     * Find zero or one UserLegalArticlePin that matches the filter.
+     * @param {UserLegalArticlePinFindUniqueArgs} args - Arguments to find a UserLegalArticlePin
+     * @example
+     * // Get one UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserLegalArticlePinFindUniqueArgs>(args: SelectSubset<T, UserLegalArticlePinFindUniqueArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserLegalArticlePin that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserLegalArticlePinFindUniqueOrThrowArgs} args - Arguments to find a UserLegalArticlePin
+     * @example
+     * // Get one UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserLegalArticlePinFindUniqueOrThrowArgs>(args: SelectSubset<T, UserLegalArticlePinFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserLegalArticlePin that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinFindFirstArgs} args - Arguments to find a UserLegalArticlePin
+     * @example
+     * // Get one UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserLegalArticlePinFindFirstArgs>(args?: SelectSubset<T, UserLegalArticlePinFindFirstArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserLegalArticlePin that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinFindFirstOrThrowArgs} args - Arguments to find a UserLegalArticlePin
+     * @example
+     * // Get one UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserLegalArticlePinFindFirstOrThrowArgs>(args?: SelectSubset<T, UserLegalArticlePinFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserLegalArticlePins that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserLegalArticlePins
+     * const userLegalArticlePins = await prisma.userLegalArticlePin.findMany()
+     * 
+     * // Get first 10 UserLegalArticlePins
+     * const userLegalArticlePins = await prisma.userLegalArticlePin.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userLegalArticlePinWithIdOnly = await prisma.userLegalArticlePin.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserLegalArticlePinFindManyArgs>(args?: SelectSubset<T, UserLegalArticlePinFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserLegalArticlePin.
+     * @param {UserLegalArticlePinCreateArgs} args - Arguments to create a UserLegalArticlePin.
+     * @example
+     * // Create one UserLegalArticlePin
+     * const UserLegalArticlePin = await prisma.userLegalArticlePin.create({
+     *   data: {
+     *     // ... data to create a UserLegalArticlePin
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserLegalArticlePinCreateArgs>(args: SelectSubset<T, UserLegalArticlePinCreateArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserLegalArticlePins.
+     * @param {UserLegalArticlePinCreateManyArgs} args - Arguments to create many UserLegalArticlePins.
+     * @example
+     * // Create many UserLegalArticlePins
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserLegalArticlePinCreateManyArgs>(args?: SelectSubset<T, UserLegalArticlePinCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserLegalArticlePins and returns the data saved in the database.
+     * @param {UserLegalArticlePinCreateManyAndReturnArgs} args - Arguments to create many UserLegalArticlePins.
+     * @example
+     * // Create many UserLegalArticlePins
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserLegalArticlePins and only return the `id`
+     * const userLegalArticlePinWithIdOnly = await prisma.userLegalArticlePin.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserLegalArticlePinCreateManyAndReturnArgs>(args?: SelectSubset<T, UserLegalArticlePinCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserLegalArticlePin.
+     * @param {UserLegalArticlePinDeleteArgs} args - Arguments to delete one UserLegalArticlePin.
+     * @example
+     * // Delete one UserLegalArticlePin
+     * const UserLegalArticlePin = await prisma.userLegalArticlePin.delete({
+     *   where: {
+     *     // ... filter to delete one UserLegalArticlePin
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserLegalArticlePinDeleteArgs>(args: SelectSubset<T, UserLegalArticlePinDeleteArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserLegalArticlePin.
+     * @param {UserLegalArticlePinUpdateArgs} args - Arguments to update one UserLegalArticlePin.
+     * @example
+     * // Update one UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserLegalArticlePinUpdateArgs>(args: SelectSubset<T, UserLegalArticlePinUpdateArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserLegalArticlePins.
+     * @param {UserLegalArticlePinDeleteManyArgs} args - Arguments to filter UserLegalArticlePins to delete.
+     * @example
+     * // Delete a few UserLegalArticlePins
+     * const { count } = await prisma.userLegalArticlePin.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserLegalArticlePinDeleteManyArgs>(args?: SelectSubset<T, UserLegalArticlePinDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserLegalArticlePins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserLegalArticlePins
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserLegalArticlePinUpdateManyArgs>(args: SelectSubset<T, UserLegalArticlePinUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserLegalArticlePins and returns the data updated in the database.
+     * @param {UserLegalArticlePinUpdateManyAndReturnArgs} args - Arguments to update many UserLegalArticlePins.
+     * @example
+     * // Update many UserLegalArticlePins
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserLegalArticlePins and only return the `id`
+     * const userLegalArticlePinWithIdOnly = await prisma.userLegalArticlePin.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserLegalArticlePinUpdateManyAndReturnArgs>(args: SelectSubset<T, UserLegalArticlePinUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserLegalArticlePin.
+     * @param {UserLegalArticlePinUpsertArgs} args - Arguments to update or create a UserLegalArticlePin.
+     * @example
+     * // Update or create a UserLegalArticlePin
+     * const userLegalArticlePin = await prisma.userLegalArticlePin.upsert({
+     *   create: {
+     *     // ... data to create a UserLegalArticlePin
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserLegalArticlePin we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserLegalArticlePinUpsertArgs>(args: SelectSubset<T, UserLegalArticlePinUpsertArgs<ExtArgs>>): Prisma__UserLegalArticlePinClient<$Result.GetResult<Prisma.$UserLegalArticlePinPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserLegalArticlePins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinCountArgs} args - Arguments to filter UserLegalArticlePins to count.
+     * @example
+     * // Count the number of UserLegalArticlePins
+     * const count = await prisma.userLegalArticlePin.count({
+     *   where: {
+     *     // ... the filter for the UserLegalArticlePins we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserLegalArticlePinCountArgs>(
+      args?: Subset<T, UserLegalArticlePinCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserLegalArticlePinCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserLegalArticlePin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserLegalArticlePinAggregateArgs>(args: Subset<T, UserLegalArticlePinAggregateArgs>): Prisma.PrismaPromise<GetUserLegalArticlePinAggregateType<T>>
+
+    /**
+     * Group by UserLegalArticlePin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserLegalArticlePinGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserLegalArticlePinGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserLegalArticlePinGroupByArgs['orderBy'] }
+        : { orderBy?: UserLegalArticlePinGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserLegalArticlePinGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserLegalArticlePinGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserLegalArticlePin model
+   */
+  readonly fields: UserLegalArticlePinFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserLegalArticlePin.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserLegalArticlePinClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    legalArticle<T extends LegalArticleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LegalArticleDefaultArgs<ExtArgs>>): Prisma__LegalArticleClient<$Result.GetResult<Prisma.$LegalArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserLegalArticlePin model
+   */
+  interface UserLegalArticlePinFieldRefs {
+    readonly id: FieldRef<"UserLegalArticlePin", 'String'>
+    readonly userId: FieldRef<"UserLegalArticlePin", 'String'>
+    readonly legalArticleId: FieldRef<"UserLegalArticlePin", 'String'>
+    readonly corpusKey: FieldRef<"UserLegalArticlePin", 'String'>
+    readonly sortOrder: FieldRef<"UserLegalArticlePin", 'Int'>
+    readonly createdAt: FieldRef<"UserLegalArticlePin", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserLegalArticlePin findUnique
+   */
+  export type UserLegalArticlePinFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter, which UserLegalArticlePin to fetch.
+     */
+    where: UserLegalArticlePinWhereUniqueInput
+  }
+
+  /**
+   * UserLegalArticlePin findUniqueOrThrow
+   */
+  export type UserLegalArticlePinFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter, which UserLegalArticlePin to fetch.
+     */
+    where: UserLegalArticlePinWhereUniqueInput
+  }
+
+  /**
+   * UserLegalArticlePin findFirst
+   */
+  export type UserLegalArticlePinFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter, which UserLegalArticlePin to fetch.
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserLegalArticlePins to fetch.
+     */
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserLegalArticlePins.
+     */
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserLegalArticlePins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserLegalArticlePins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserLegalArticlePins.
+     */
+    distinct?: UserLegalArticlePinScalarFieldEnum | UserLegalArticlePinScalarFieldEnum[]
+  }
+
+  /**
+   * UserLegalArticlePin findFirstOrThrow
+   */
+  export type UserLegalArticlePinFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter, which UserLegalArticlePin to fetch.
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserLegalArticlePins to fetch.
+     */
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserLegalArticlePins.
+     */
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserLegalArticlePins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserLegalArticlePins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserLegalArticlePins.
+     */
+    distinct?: UserLegalArticlePinScalarFieldEnum | UserLegalArticlePinScalarFieldEnum[]
+  }
+
+  /**
+   * UserLegalArticlePin findMany
+   */
+  export type UserLegalArticlePinFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter, which UserLegalArticlePins to fetch.
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserLegalArticlePins to fetch.
+     */
+    orderBy?: UserLegalArticlePinOrderByWithRelationInput | UserLegalArticlePinOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserLegalArticlePins.
+     */
+    cursor?: UserLegalArticlePinWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserLegalArticlePins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserLegalArticlePins.
+     */
+    skip?: number
+    distinct?: UserLegalArticlePinScalarFieldEnum | UserLegalArticlePinScalarFieldEnum[]
+  }
+
+  /**
+   * UserLegalArticlePin create
+   */
+  export type UserLegalArticlePinCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserLegalArticlePin.
+     */
+    data: XOR<UserLegalArticlePinCreateInput, UserLegalArticlePinUncheckedCreateInput>
+  }
+
+  /**
+   * UserLegalArticlePin createMany
+   */
+  export type UserLegalArticlePinCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserLegalArticlePins.
+     */
+    data: UserLegalArticlePinCreateManyInput | UserLegalArticlePinCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserLegalArticlePin createManyAndReturn
+   */
+  export type UserLegalArticlePinCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserLegalArticlePins.
+     */
+    data: UserLegalArticlePinCreateManyInput | UserLegalArticlePinCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserLegalArticlePin update
+   */
+  export type UserLegalArticlePinUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserLegalArticlePin.
+     */
+    data: XOR<UserLegalArticlePinUpdateInput, UserLegalArticlePinUncheckedUpdateInput>
+    /**
+     * Choose, which UserLegalArticlePin to update.
+     */
+    where: UserLegalArticlePinWhereUniqueInput
+  }
+
+  /**
+   * UserLegalArticlePin updateMany
+   */
+  export type UserLegalArticlePinUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserLegalArticlePins.
+     */
+    data: XOR<UserLegalArticlePinUpdateManyMutationInput, UserLegalArticlePinUncheckedUpdateManyInput>
+    /**
+     * Filter which UserLegalArticlePins to update
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * Limit how many UserLegalArticlePins to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserLegalArticlePin updateManyAndReturn
+   */
+  export type UserLegalArticlePinUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * The data used to update UserLegalArticlePins.
+     */
+    data: XOR<UserLegalArticlePinUpdateManyMutationInput, UserLegalArticlePinUncheckedUpdateManyInput>
+    /**
+     * Filter which UserLegalArticlePins to update
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * Limit how many UserLegalArticlePins to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserLegalArticlePin upsert
+   */
+  export type UserLegalArticlePinUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserLegalArticlePin to update in case it exists.
+     */
+    where: UserLegalArticlePinWhereUniqueInput
+    /**
+     * In case the UserLegalArticlePin found by the `where` argument doesn't exist, create a new UserLegalArticlePin with this data.
+     */
+    create: XOR<UserLegalArticlePinCreateInput, UserLegalArticlePinUncheckedCreateInput>
+    /**
+     * In case the UserLegalArticlePin was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserLegalArticlePinUpdateInput, UserLegalArticlePinUncheckedUpdateInput>
+  }
+
+  /**
+   * UserLegalArticlePin delete
+   */
+  export type UserLegalArticlePinDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
+    /**
+     * Filter which UserLegalArticlePin to delete.
+     */
+    where: UserLegalArticlePinWhereUniqueInput
+  }
+
+  /**
+   * UserLegalArticlePin deleteMany
+   */
+  export type UserLegalArticlePinDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserLegalArticlePins to delete
+     */
+    where?: UserLegalArticlePinWhereInput
+    /**
+     * Limit how many UserLegalArticlePins to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserLegalArticlePin without action
+   */
+  export type UserLegalArticlePinDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserLegalArticlePin
+     */
+    select?: UserLegalArticlePinSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserLegalArticlePin
+     */
+    omit?: UserLegalArticlePinOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserLegalArticlePinInclude<ExtArgs> | null
   }
 
 
@@ -80211,6 +81489,18 @@ export namespace Prisma {
   export type MatterArticlePinScalarFieldEnum = (typeof MatterArticlePinScalarFieldEnum)[keyof typeof MatterArticlePinScalarFieldEnum]
 
 
+  export const UserLegalArticlePinScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    legalArticleId: 'legalArticleId',
+    corpusKey: 'corpusKey',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt'
+  };
+
+  export type UserLegalArticlePinScalarFieldEnum = (typeof UserLegalArticlePinScalarFieldEnum)[keyof typeof UserLegalArticlePinScalarFieldEnum]
+
+
   export const PoliceReportScalarFieldEnum: {
     id: 'id',
     matterId: 'matterId',
@@ -81830,6 +83120,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActListRelationFilter
     procedureActRevisions?: ProcedureActRevisionListRelationFilter
     ledgerEdgesCreated?: LedgerEdgeListRelationFilter
+    legalArticlePins?: UserLegalArticlePinListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -81904,6 +83195,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActOrderByRelationAggregateInput
     procedureActRevisions?: ProcedureActRevisionOrderByRelationAggregateInput
     ledgerEdgesCreated?: LedgerEdgeOrderByRelationAggregateInput
+    legalArticlePins?: UserLegalArticlePinOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -81981,6 +83273,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActListRelationFilter
     procedureActRevisions?: ProcedureActRevisionListRelationFilter
     ledgerEdgesCreated?: LedgerEdgeListRelationFilter
+    legalArticlePins?: UserLegalArticlePinListRelationFilter
   }, "id" | "loginUsername" | "discordId">
 
   export type UserOrderByWithAggregationInput = {
@@ -82278,6 +83571,7 @@ export namespace Prisma {
     sortOrder?: IntFilter<"LegalArticle"> | number
     createdAt?: DateTimeFilter<"LegalArticle"> | Date | string
     pins?: MatterArticlePinListRelationFilter
+    userPins?: UserLegalArticlePinListRelationFilter
   }
 
   export type LegalArticleOrderByWithRelationInput = {
@@ -82292,6 +83586,7 @@ export namespace Prisma {
     sortOrder?: SortOrder
     createdAt?: SortOrder
     pins?: MatterArticlePinOrderByRelationAggregateInput
+    userPins?: UserLegalArticlePinOrderByRelationAggregateInput
   }
 
   export type LegalArticleWhereUniqueInput = Prisma.AtLeast<{
@@ -82310,6 +83605,7 @@ export namespace Prisma {
     sortOrder?: IntFilter<"LegalArticle"> | number
     createdAt?: DateTimeFilter<"LegalArticle"> | Date | string
     pins?: MatterArticlePinListRelationFilter
+    userPins?: UserLegalArticlePinListRelationFilter
   }, "id" | "corpusKey_slug">
 
   export type LegalArticleOrderByWithAggregationInput = {
@@ -83572,6 +84868,72 @@ export namespace Prisma {
     matterId?: StringWithAggregatesFilter<"MatterArticlePin"> | string
     legalArticleId?: StringWithAggregatesFilter<"MatterArticlePin"> | string
     note?: StringNullableWithAggregatesFilter<"MatterArticlePin"> | string | null
+  }
+
+  export type UserLegalArticlePinWhereInput = {
+    AND?: UserLegalArticlePinWhereInput | UserLegalArticlePinWhereInput[]
+    OR?: UserLegalArticlePinWhereInput[]
+    NOT?: UserLegalArticlePinWhereInput | UserLegalArticlePinWhereInput[]
+    id?: StringFilter<"UserLegalArticlePin"> | string
+    userId?: StringFilter<"UserLegalArticlePin"> | string
+    legalArticleId?: StringFilter<"UserLegalArticlePin"> | string
+    corpusKey?: StringFilter<"UserLegalArticlePin"> | string
+    sortOrder?: IntFilter<"UserLegalArticlePin"> | number
+    createdAt?: DateTimeFilter<"UserLegalArticlePin"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    legalArticle?: XOR<LegalArticleScalarRelationFilter, LegalArticleWhereInput>
+  }
+
+  export type UserLegalArticlePinOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    legalArticleId?: SortOrder
+    corpusKey?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    legalArticle?: LegalArticleOrderByWithRelationInput
+  }
+
+  export type UserLegalArticlePinWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_legalArticleId?: UserLegalArticlePinUserIdLegalArticleIdCompoundUniqueInput
+    AND?: UserLegalArticlePinWhereInput | UserLegalArticlePinWhereInput[]
+    OR?: UserLegalArticlePinWhereInput[]
+    NOT?: UserLegalArticlePinWhereInput | UserLegalArticlePinWhereInput[]
+    userId?: StringFilter<"UserLegalArticlePin"> | string
+    legalArticleId?: StringFilter<"UserLegalArticlePin"> | string
+    corpusKey?: StringFilter<"UserLegalArticlePin"> | string
+    sortOrder?: IntFilter<"UserLegalArticlePin"> | number
+    createdAt?: DateTimeFilter<"UserLegalArticlePin"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    legalArticle?: XOR<LegalArticleScalarRelationFilter, LegalArticleWhereInput>
+  }, "id" | "userId_legalArticleId">
+
+  export type UserLegalArticlePinOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    legalArticleId?: SortOrder
+    corpusKey?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    _count?: UserLegalArticlePinCountOrderByAggregateInput
+    _avg?: UserLegalArticlePinAvgOrderByAggregateInput
+    _max?: UserLegalArticlePinMaxOrderByAggregateInput
+    _min?: UserLegalArticlePinMinOrderByAggregateInput
+    _sum?: UserLegalArticlePinSumOrderByAggregateInput
+  }
+
+  export type UserLegalArticlePinScalarWhereWithAggregatesInput = {
+    AND?: UserLegalArticlePinScalarWhereWithAggregatesInput | UserLegalArticlePinScalarWhereWithAggregatesInput[]
+    OR?: UserLegalArticlePinScalarWhereWithAggregatesInput[]
+    NOT?: UserLegalArticlePinScalarWhereWithAggregatesInput | UserLegalArticlePinScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserLegalArticlePin"> | string
+    userId?: StringWithAggregatesFilter<"UserLegalArticlePin"> | string
+    legalArticleId?: StringWithAggregatesFilter<"UserLegalArticlePin"> | string
+    corpusKey?: StringWithAggregatesFilter<"UserLegalArticlePin"> | string
+    sortOrder?: IntWithAggregatesFilter<"UserLegalArticlePin"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"UserLegalArticlePin"> | Date | string
   }
 
   export type PoliceReportWhereInput = {
@@ -87305,6 +88667,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -87379,6 +88742,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -87453,6 +88817,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -87527,6 +88892,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -87857,6 +89223,7 @@ export namespace Prisma {
     sortOrder?: number
     createdAt?: Date | string
     pins?: MatterArticlePinCreateNestedManyWithoutLegalArticleInput
+    userPins?: UserLegalArticlePinCreateNestedManyWithoutLegalArticleInput
   }
 
   export type LegalArticleUncheckedCreateInput = {
@@ -87871,6 +89238,7 @@ export namespace Prisma {
     sortOrder?: number
     createdAt?: Date | string
     pins?: MatterArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput
+    userPins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput
   }
 
   export type LegalArticleUpdateInput = {
@@ -87885,6 +89253,7 @@ export namespace Prisma {
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pins?: MatterArticlePinUpdateManyWithoutLegalArticleNestedInput
+    userPins?: UserLegalArticlePinUpdateManyWithoutLegalArticleNestedInput
   }
 
   export type LegalArticleUncheckedUpdateInput = {
@@ -87899,6 +89268,7 @@ export namespace Prisma {
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pins?: MatterArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput
+    userPins?: UserLegalArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput
   }
 
   export type LegalArticleCreateManyInput = {
@@ -89268,6 +90638,67 @@ export namespace Prisma {
     matterId?: StringFieldUpdateOperationsInput | string
     legalArticleId?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type UserLegalArticlePinCreateInput = {
+    id?: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutLegalArticlePinsInput
+    legalArticle: LegalArticleCreateNestedOneWithoutUserPinsInput
+  }
+
+  export type UserLegalArticlePinUncheckedCreateInput = {
+    id?: string
+    userId: string
+    legalArticleId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type UserLegalArticlePinUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLegalArticlePinsNestedInput
+    legalArticle?: LegalArticleUpdateOneRequiredWithoutUserPinsNestedInput
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    legalArticleId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserLegalArticlePinCreateManyInput = {
+    id?: string
+    userId: string
+    legalArticleId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type UserLegalArticlePinUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    legalArticleId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PoliceReportCreateInput = {
@@ -93447,6 +94878,12 @@ export namespace Prisma {
     none?: LedgerEdgeWhereInput
   }
 
+  export type UserLegalArticlePinListRelationFilter = {
+    every?: UserLegalArticlePinWhereInput
+    some?: UserLegalArticlePinWhereInput
+    none?: UserLegalArticlePinWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -93597,6 +95034,10 @@ export namespace Prisma {
   }
 
   export type LedgerEdgeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserLegalArticlePinOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -94987,6 +96428,46 @@ export namespace Prisma {
     matterId?: SortOrder
     legalArticleId?: SortOrder
     note?: SortOrder
+  }
+
+  export type UserLegalArticlePinUserIdLegalArticleIdCompoundUniqueInput = {
+    userId: string
+    legalArticleId: string
+  }
+
+  export type UserLegalArticlePinCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    legalArticleId?: SortOrder
+    corpusKey?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserLegalArticlePinAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type UserLegalArticlePinMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    legalArticleId?: SortOrder
+    corpusKey?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserLegalArticlePinMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    legalArticleId?: SortOrder
+    corpusKey?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserLegalArticlePinSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
   }
 
   export type ReportAnalysisNullableScalarRelationFilter = {
@@ -97966,6 +99447,13 @@ export namespace Prisma {
     connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
   }
 
+  export type UserLegalArticlePinCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput> | UserLegalArticlePinCreateWithoutUserInput[] | UserLegalArticlePinUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutUserInput | UserLegalArticlePinCreateOrConnectWithoutUserInput[]
+    createMany?: UserLegalArticlePinCreateManyUserInputEnvelope
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+  }
+
   export type UserProfileUncheckedCreateNestedOneWithoutUserInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -98355,6 +99843,13 @@ export namespace Prisma {
     connectOrCreate?: LedgerEdgeCreateOrConnectWithoutCreatedByInput | LedgerEdgeCreateOrConnectWithoutCreatedByInput[]
     createMany?: LedgerEdgeCreateManyCreatedByInputEnvelope
     connect?: LedgerEdgeWhereUniqueInput | LedgerEdgeWhereUniqueInput[]
+  }
+
+  export type UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput> | UserLegalArticlePinCreateWithoutUserInput[] | UserLegalArticlePinUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutUserInput | UserLegalArticlePinCreateOrConnectWithoutUserInput[]
+    createMany?: UserLegalArticlePinCreateManyUserInputEnvelope
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -99161,6 +100656,20 @@ export namespace Prisma {
     deleteMany?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
   }
 
+  export type UserLegalArticlePinUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput> | UserLegalArticlePinCreateWithoutUserInput[] | UserLegalArticlePinUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutUserInput | UserLegalArticlePinCreateOrConnectWithoutUserInput[]
+    upsert?: UserLegalArticlePinUpsertWithWhereUniqueWithoutUserInput | UserLegalArticlePinUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserLegalArticlePinCreateManyUserInputEnvelope
+    set?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    disconnect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    delete?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    update?: UserLegalArticlePinUpdateWithWhereUniqueWithoutUserInput | UserLegalArticlePinUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserLegalArticlePinUpdateManyWithWhereWithoutUserInput | UserLegalArticlePinUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
+  }
+
   export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserProfileCreateOrConnectWithoutUserInput
@@ -99941,6 +101450,20 @@ export namespace Prisma {
     deleteMany?: LedgerEdgeScalarWhereInput | LedgerEdgeScalarWhereInput[]
   }
 
+  export type UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput> | UserLegalArticlePinCreateWithoutUserInput[] | UserLegalArticlePinUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutUserInput | UserLegalArticlePinCreateOrConnectWithoutUserInput[]
+    upsert?: UserLegalArticlePinUpsertWithWhereUniqueWithoutUserInput | UserLegalArticlePinUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserLegalArticlePinCreateManyUserInputEnvelope
+    set?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    disconnect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    delete?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    update?: UserLegalArticlePinUpdateWithWhereUniqueWithoutUserInput | UserLegalArticlePinUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserLegalArticlePinUpdateManyWithWhereWithoutUserInput | UserLegalArticlePinUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutProfileInput = {
     create?: XOR<UserCreateWithoutProfileInput, UserUncheckedCreateWithoutProfileInput>
     connectOrCreate?: UserCreateOrConnectWithoutProfileInput
@@ -100018,11 +101541,25 @@ export namespace Prisma {
     connect?: MatterArticlePinWhereUniqueInput | MatterArticlePinWhereUniqueInput[]
   }
 
+  export type UserLegalArticlePinCreateNestedManyWithoutLegalArticleInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput> | UserLegalArticlePinCreateWithoutLegalArticleInput[] | UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput | UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput[]
+    createMany?: UserLegalArticlePinCreateManyLegalArticleInputEnvelope
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+  }
+
   export type MatterArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput = {
     create?: XOR<MatterArticlePinCreateWithoutLegalArticleInput, MatterArticlePinUncheckedCreateWithoutLegalArticleInput> | MatterArticlePinCreateWithoutLegalArticleInput[] | MatterArticlePinUncheckedCreateWithoutLegalArticleInput[]
     connectOrCreate?: MatterArticlePinCreateOrConnectWithoutLegalArticleInput | MatterArticlePinCreateOrConnectWithoutLegalArticleInput[]
     createMany?: MatterArticlePinCreateManyLegalArticleInputEnvelope
     connect?: MatterArticlePinWhereUniqueInput | MatterArticlePinWhereUniqueInput[]
+  }
+
+  export type UserLegalArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput> | UserLegalArticlePinCreateWithoutLegalArticleInput[] | UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput | UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput[]
+    createMany?: UserLegalArticlePinCreateManyLegalArticleInputEnvelope
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -100047,6 +101584,20 @@ export namespace Prisma {
     deleteMany?: MatterArticlePinScalarWhereInput | MatterArticlePinScalarWhereInput[]
   }
 
+  export type UserLegalArticlePinUpdateManyWithoutLegalArticleNestedInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput> | UserLegalArticlePinCreateWithoutLegalArticleInput[] | UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput | UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput[]
+    upsert?: UserLegalArticlePinUpsertWithWhereUniqueWithoutLegalArticleInput | UserLegalArticlePinUpsertWithWhereUniqueWithoutLegalArticleInput[]
+    createMany?: UserLegalArticlePinCreateManyLegalArticleInputEnvelope
+    set?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    disconnect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    delete?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    update?: UserLegalArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput | UserLegalArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput[]
+    updateMany?: UserLegalArticlePinUpdateManyWithWhereWithoutLegalArticleInput | UserLegalArticlePinUpdateManyWithWhereWithoutLegalArticleInput[]
+    deleteMany?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
+  }
+
   export type MatterArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput = {
     create?: XOR<MatterArticlePinCreateWithoutLegalArticleInput, MatterArticlePinUncheckedCreateWithoutLegalArticleInput> | MatterArticlePinCreateWithoutLegalArticleInput[] | MatterArticlePinUncheckedCreateWithoutLegalArticleInput[]
     connectOrCreate?: MatterArticlePinCreateOrConnectWithoutLegalArticleInput | MatterArticlePinCreateOrConnectWithoutLegalArticleInput[]
@@ -100059,6 +101610,20 @@ export namespace Prisma {
     update?: MatterArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput | MatterArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput[]
     updateMany?: MatterArticlePinUpdateManyWithWhereWithoutLegalArticleInput | MatterArticlePinUpdateManyWithWhereWithoutLegalArticleInput[]
     deleteMany?: MatterArticlePinScalarWhereInput | MatterArticlePinScalarWhereInput[]
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput = {
+    create?: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput> | UserLegalArticlePinCreateWithoutLegalArticleInput[] | UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput[]
+    connectOrCreate?: UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput | UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput[]
+    upsert?: UserLegalArticlePinUpsertWithWhereUniqueWithoutLegalArticleInput | UserLegalArticlePinUpsertWithWhereUniqueWithoutLegalArticleInput[]
+    createMany?: UserLegalArticlePinCreateManyLegalArticleInputEnvelope
+    set?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    disconnect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    delete?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    connect?: UserLegalArticlePinWhereUniqueInput | UserLegalArticlePinWhereUniqueInput[]
+    update?: UserLegalArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput | UserLegalArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput[]
+    updateMany?: UserLegalArticlePinUpdateManyWithWhereWithoutLegalArticleInput | UserLegalArticlePinUpdateManyWithWhereWithoutLegalArticleInput[]
+    deleteMany?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
   }
 
   export type ClientRecordCreatealiasesInput = {
@@ -102011,6 +103576,34 @@ export namespace Prisma {
     upsert?: LegalArticleUpsertWithoutPinsInput
     connect?: LegalArticleWhereUniqueInput
     update?: XOR<XOR<LegalArticleUpdateToOneWithWhereWithoutPinsInput, LegalArticleUpdateWithoutPinsInput>, LegalArticleUncheckedUpdateWithoutPinsInput>
+  }
+
+  export type UserCreateNestedOneWithoutLegalArticlePinsInput = {
+    create?: XOR<UserCreateWithoutLegalArticlePinsInput, UserUncheckedCreateWithoutLegalArticlePinsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLegalArticlePinsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type LegalArticleCreateNestedOneWithoutUserPinsInput = {
+    create?: XOR<LegalArticleCreateWithoutUserPinsInput, LegalArticleUncheckedCreateWithoutUserPinsInput>
+    connectOrCreate?: LegalArticleCreateOrConnectWithoutUserPinsInput
+    connect?: LegalArticleWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutLegalArticlePinsNestedInput = {
+    create?: XOR<UserCreateWithoutLegalArticlePinsInput, UserUncheckedCreateWithoutLegalArticlePinsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLegalArticlePinsInput
+    upsert?: UserUpsertWithoutLegalArticlePinsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLegalArticlePinsInput, UserUpdateWithoutLegalArticlePinsInput>, UserUncheckedUpdateWithoutLegalArticlePinsInput>
+  }
+
+  export type LegalArticleUpdateOneRequiredWithoutUserPinsNestedInput = {
+    create?: XOR<LegalArticleCreateWithoutUserPinsInput, LegalArticleUncheckedCreateWithoutUserPinsInput>
+    connectOrCreate?: LegalArticleCreateOrConnectWithoutUserPinsInput
+    upsert?: LegalArticleUpsertWithoutUserPinsInput
+    connect?: LegalArticleWhereUniqueInput
+    update?: XOR<XOR<LegalArticleUpdateToOneWithWhereWithoutUserPinsInput, LegalArticleUpdateWithoutUserPinsInput>, LegalArticleUncheckedUpdateWithoutUserPinsInput>
   }
 
   export type MatterCreateNestedOneWithoutReportsInput = {
@@ -109010,6 +110603,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type UserLegalArticlePinCreateWithoutUserInput = {
+    id?: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+    legalArticle: LegalArticleCreateNestedOneWithoutUserPinsInput
+  }
+
+  export type UserLegalArticlePinUncheckedCreateWithoutUserInput = {
+    id?: string
+    legalArticleId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type UserLegalArticlePinCreateOrConnectWithoutUserInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    create: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserLegalArticlePinCreateManyUserInputEnvelope = {
+    data: UserLegalArticlePinCreateManyUserInput | UserLegalArticlePinCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserProfileUpsertWithoutUserInput = {
     update: XOR<UserProfileUpdateWithoutUserInput, UserProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserProfileCreateWithoutUserInput, UserProfileUncheckedCreateWithoutUserInput>
@@ -110593,6 +112212,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"LedgerEdge"> | Date | string
   }
 
+  export type UserLegalArticlePinUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    update: XOR<UserLegalArticlePinUpdateWithoutUserInput, UserLegalArticlePinUncheckedUpdateWithoutUserInput>
+    create: XOR<UserLegalArticlePinCreateWithoutUserInput, UserLegalArticlePinUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserLegalArticlePinUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    data: XOR<UserLegalArticlePinUpdateWithoutUserInput, UserLegalArticlePinUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserLegalArticlePinUpdateManyWithWhereWithoutUserInput = {
+    where: UserLegalArticlePinScalarWhereInput
+    data: XOR<UserLegalArticlePinUpdateManyMutationInput, UserLegalArticlePinUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UserLegalArticlePinScalarWhereInput = {
+    AND?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
+    OR?: UserLegalArticlePinScalarWhereInput[]
+    NOT?: UserLegalArticlePinScalarWhereInput | UserLegalArticlePinScalarWhereInput[]
+    id?: StringFilter<"UserLegalArticlePin"> | string
+    userId?: StringFilter<"UserLegalArticlePin"> | string
+    legalArticleId?: StringFilter<"UserLegalArticlePin"> | string
+    corpusKey?: StringFilter<"UserLegalArticlePin"> | string
+    sortOrder?: IntFilter<"UserLegalArticlePin"> | number
+    createdAt?: DateTimeFilter<"UserLegalArticlePin"> | Date | string
+  }
+
   export type UserCreateWithoutProfileInput = {
     id?: string
     loginUsername?: string | null
@@ -110664,6 +112311,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProfileInput = {
@@ -110737,6 +112385,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProfileInput = {
@@ -110826,6 +112475,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProfileInput = {
@@ -110899,6 +112549,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccessRequestsInput = {
@@ -110972,6 +112623,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccessRequestsInput = {
@@ -111045,6 +112697,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccessRequestsInput = {
@@ -111134,6 +112787,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccessRequestsInput = {
@@ -111207,6 +112861,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutModerationLogsInput = {
@@ -111280,6 +112935,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -111353,6 +113009,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -111431,6 +113088,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutModerationLogsAcknowledgedInput = {
@@ -111504,6 +113162,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutModerationLogsAcknowledgedInput = {
@@ -111593,6 +113252,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -111666,6 +113326,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutModerationLogsAcknowledgedInput = {
@@ -111750,6 +113411,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationLogsAcknowledgedInput = {
@@ -111823,6 +113485,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterArticlePinCreateWithoutLegalArticleInput = {
@@ -111844,6 +113507,32 @@ export namespace Prisma {
 
   export type MatterArticlePinCreateManyLegalArticleInputEnvelope = {
     data: MatterArticlePinCreateManyLegalArticleInput | MatterArticlePinCreateManyLegalArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserLegalArticlePinCreateWithoutLegalArticleInput = {
+    id?: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutLegalArticlePinsInput
+  }
+
+  export type UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput = {
+    id?: string
+    userId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type UserLegalArticlePinCreateOrConnectWithoutLegalArticleInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    create: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput>
+  }
+
+  export type UserLegalArticlePinCreateManyLegalArticleInputEnvelope = {
+    data: UserLegalArticlePinCreateManyLegalArticleInput | UserLegalArticlePinCreateManyLegalArticleInput[]
     skipDuplicates?: boolean
   }
 
@@ -111871,6 +113560,22 @@ export namespace Prisma {
     matterId?: StringFilter<"MatterArticlePin"> | string
     legalArticleId?: StringFilter<"MatterArticlePin"> | string
     note?: StringNullableFilter<"MatterArticlePin"> | string | null
+  }
+
+  export type UserLegalArticlePinUpsertWithWhereUniqueWithoutLegalArticleInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    update: XOR<UserLegalArticlePinUpdateWithoutLegalArticleInput, UserLegalArticlePinUncheckedUpdateWithoutLegalArticleInput>
+    create: XOR<UserLegalArticlePinCreateWithoutLegalArticleInput, UserLegalArticlePinUncheckedCreateWithoutLegalArticleInput>
+  }
+
+  export type UserLegalArticlePinUpdateWithWhereUniqueWithoutLegalArticleInput = {
+    where: UserLegalArticlePinWhereUniqueInput
+    data: XOR<UserLegalArticlePinUpdateWithoutLegalArticleInput, UserLegalArticlePinUncheckedUpdateWithoutLegalArticleInput>
+  }
+
+  export type UserLegalArticlePinUpdateManyWithWhereWithoutLegalArticleInput = {
+    where: UserLegalArticlePinScalarWhereInput
+    data: XOR<UserLegalArticlePinUpdateManyMutationInput, UserLegalArticlePinUncheckedUpdateManyWithoutLegalArticleInput>
   }
 
   export type UserCreateWithoutClientRecordsLinkedInput = {
@@ -111944,6 +113649,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsLinkedInput = {
@@ -112017,6 +113723,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsLinkedInput = {
@@ -112095,6 +113802,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientRecordsCreatedInput = {
@@ -112168,6 +113876,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientRecordsCreatedInput = {
@@ -112733,6 +114442,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsLinkedInput = {
@@ -112806,6 +114516,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutClientRecordsCreatedInput = {
@@ -112890,6 +114601,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientRecordsCreatedInput = {
@@ -112963,6 +114675,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterUpsertWithWhereUniqueWithoutClientRecordInput = {
@@ -113257,6 +114970,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMattersAsClientInput = {
@@ -113330,6 +115044,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMattersAsClientInput = {
@@ -114403,6 +116118,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMattersAsClientInput = {
@@ -114476,6 +116192,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmployerOrganizationUpsertWithoutMattersInput = {
@@ -115155,6 +116872,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActsCreatedInput = {
@@ -115228,6 +116946,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActsCreatedInput = {
@@ -115306,6 +117025,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActsUpdatedInput = {
@@ -115379,6 +117099,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActsUpdatedInput = {
@@ -115650,6 +117371,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActsCreatedInput = {
@@ -115723,6 +117445,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutProcedureActsUpdatedInput = {
@@ -115807,6 +117530,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActsUpdatedInput = {
@@ -115880,6 +117604,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProcedureActRevisionUpsertWithWhereUniqueWithoutActInput = {
@@ -116022,6 +117747,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutProcedureActRevisionsInput = {
@@ -116095,6 +117821,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutProcedureActRevisionsInput = {
@@ -116243,6 +117970,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProcedureActRevisionsInput = {
@@ -116316,6 +118044,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutMatterFavoritesInput = {
@@ -116389,6 +118118,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterFavoritesInput = {
@@ -116462,6 +118192,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterFavoritesInput = {
@@ -116644,6 +118375,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterFavoritesInput = {
@@ -116717,6 +118449,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterUpsertWithoutFavoritesInput = {
@@ -116982,6 +118715,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsInput = {
@@ -117055,6 +118789,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsInput = {
@@ -117133,6 +118868,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterAssignmentsMadeInput = {
@@ -117206,6 +118942,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterAssignmentsMadeInput = {
@@ -117394,6 +119131,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsInput = {
@@ -117467,6 +119205,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutMatterAssignmentsMadeInput = {
@@ -117551,6 +119290,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAssignmentsMadeInput = {
@@ -117624,6 +119364,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutEventsInput = {
@@ -117790,6 +119531,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterEventsInput = {
@@ -117863,6 +119605,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterEventsInput = {
@@ -118084,6 +119827,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterEventsInput = {
@@ -118157,6 +119901,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterTimeSessionUpsertWithoutMatterEventInput = {
@@ -119014,6 +120759,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterTimeSessionsInput = {
@@ -119087,6 +120833,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterTimeSessionsInput = {
@@ -119300,6 +121047,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTimeSessionsInput = {
@@ -119373,6 +121121,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterEventUpsertWithoutTimeSessionInput = {
@@ -119665,6 +121414,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesAsLawyerInput = {
@@ -119738,6 +121488,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesAsLawyerInput = {
@@ -119816,6 +121567,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCommisPresencesCreatedInput = {
@@ -119889,6 +121641,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCommisPresencesCreatedInput = {
@@ -120144,6 +121897,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesAsLawyerInput = {
@@ -120217,6 +121971,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutCommisPresencesCreatedInput = {
@@ -120301,6 +122056,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommisPresencesCreatedInput = {
@@ -120374,6 +122130,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutPinsInput = {
@@ -120480,6 +122237,7 @@ export namespace Prisma {
     chapterPath?: string | null
     sortOrder?: number
     createdAt?: Date | string
+    userPins?: UserLegalArticlePinCreateNestedManyWithoutLegalArticleInput
   }
 
   export type LegalArticleUncheckedCreateWithoutPinsInput = {
@@ -120493,6 +122251,7 @@ export namespace Prisma {
     chapterPath?: string | null
     sortOrder?: number
     createdAt?: Date | string
+    userPins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput
   }
 
   export type LegalArticleCreateOrConnectWithoutPinsInput = {
@@ -120621,6 +122380,7 @@ export namespace Prisma {
     chapterPath?: NullableStringFieldUpdateOperationsInput | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userPins?: UserLegalArticlePinUpdateManyWithoutLegalArticleNestedInput
   }
 
   export type LegalArticleUncheckedUpdateWithoutPinsInput = {
@@ -120634,6 +122394,391 @@ export namespace Prisma {
     chapterPath?: NullableStringFieldUpdateOperationsInput | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userPins?: UserLegalArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput
+  }
+
+  export type UserCreateWithoutLegalArticlePinsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteCreateNestedManyWithoutUserInput
+    reports?: PoliceReportCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteCreateNestedManyWithoutCreatedByInput
+    organizationMembers?: OrganizationMemberCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementCreateNestedManyWithoutCounterpartySharedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutLegalArticlePinsInput = {
+    id?: string
+    loginUsername?: string | null
+    passwordHash?: string | null
+    discordId?: string | null
+    discordUsername?: string
+    siteRole?: $Enums.SiteRole
+    ledgerAccess?: boolean
+    ledgerWrite?: boolean
+    khandralasModerator?: boolean
+    isBanned?: boolean
+    isCeo?: boolean
+    showOnVitrine?: boolean
+    ledgerUnlockedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    profile?: UserProfileUncheckedCreateNestedOneWithoutUserInput
+    accessRequests?: AccessRequestUncheckedCreateNestedManyWithoutUserInput
+    moderationLogs?: ModerationLogUncheckedCreateNestedManyWithoutActorInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedCreateNestedManyWithoutAcknowledgedByInput
+    mattersAsClient?: MatterUncheckedCreateNestedManyWithoutClientInput
+    clientRecordsLinked?: ClientRecordUncheckedCreateNestedManyWithoutLinkedUserInput
+    clientRecordsCreated?: ClientRecordUncheckedCreateNestedManyWithoutCreatedByInput
+    matterAssignments?: MatterAssignmentUncheckedCreateNestedManyWithoutUserInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    matterEvents?: MatterEventUncheckedCreateNestedManyWithoutCreatedByInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedCreateNestedManyWithoutLawyerUserInput
+    commisPresencesCreated?: CommisPresenceUncheckedCreateNestedManyWithoutCreatedByInput
+    matterTimeSessions?: MatterTimeSessionUncheckedCreateNestedManyWithoutUserInput
+    matterTasksAssigned?: MatterTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    matterTasksCreated?: MatterTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    matterInternalNotes?: MatterInternalNoteUncheckedCreateNestedManyWithoutAuthorInput
+    matterAuditLogs?: MatterAuditLogUncheckedCreateNestedManyWithoutActorInput
+    matterExportsCreated?: MatterExportUncheckedCreateNestedManyWithoutCreatedByInput
+    portalNotifications?: PortalNotificationUncheckedCreateNestedManyWithoutUserInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutVerifiedByInput
+    matterFavorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutUserInput
+    reports?: PoliceReportUncheckedCreateNestedManyWithoutCreatedByInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedCreateNestedManyWithoutCreatedByInput
+    evaluations?: SentenceEvaluationUncheckedCreateNestedManyWithoutCreatedByInput
+    attachments?: AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+    sightingAuthor?: SightingUncheckedCreateNestedManyWithoutCreatedByInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedCreateNestedManyWithoutOwnerUserInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedCreateNestedManyWithoutCreatedByInput
+    employmentContractsOwned?: EmploymentContractUncheckedCreateNestedManyWithoutOwnerUserInput
+    employmentContractsCreated?: EmploymentContractUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsCreated?: ClientEngagementUncheckedCreateNestedManyWithoutCreatedByInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedCreateNestedManyWithoutUpdatedByInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedCreateNestedManyWithoutGeneratedByInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    organizationMembers?: OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+    inboxThreadsAsClient?: InboxThreadUncheckedCreateNestedManyWithoutClientUserInput
+    inboxThreadsAssigned?: InboxThreadUncheckedCreateNestedManyWithoutAssignedToInput
+    inboxMessagesAuthored?: InboxMessageUncheckedCreateNestedManyWithoutAuthorInput
+    portalInvitesCreated?: PortalInviteUncheckedCreateNestedManyWithoutCreatedByInput
+    portalInvitesConsumed?: PortalInviteUncheckedCreateNestedManyWithoutConsumedByInput
+    portalInvitesReserved?: PortalInviteUncheckedCreateNestedManyWithoutReservedForInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutRequesterInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedCreateNestedManyWithoutResolvedByInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedCreateNestedManyWithoutCreatedByInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedCreateNestedManyWithoutUpdatedByInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedCreateNestedManyWithoutCabinetDecidedByInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedCreateNestedManyWithoutCounterpartySharedByInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedCreateNestedManyWithoutApprovedByInput
+    hostedAssetsUploaded?: HostedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedCreateNestedManyWithoutRequesterInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedCreateNestedManyWithoutAuthorInput
+    procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
+    procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutLegalArticlePinsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLegalArticlePinsInput, UserUncheckedCreateWithoutLegalArticlePinsInput>
+  }
+
+  export type LegalArticleCreateWithoutUserPinsInput = {
+    id?: string
+    corpusKey?: string
+    workKey?: string
+    reference: string
+    slug: string
+    title: string
+    body: string
+    chapterPath?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    pins?: MatterArticlePinCreateNestedManyWithoutLegalArticleInput
+  }
+
+  export type LegalArticleUncheckedCreateWithoutUserPinsInput = {
+    id?: string
+    corpusKey?: string
+    workKey?: string
+    reference: string
+    slug: string
+    title: string
+    body: string
+    chapterPath?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+    pins?: MatterArticlePinUncheckedCreateNestedManyWithoutLegalArticleInput
+  }
+
+  export type LegalArticleCreateOrConnectWithoutUserPinsInput = {
+    where: LegalArticleWhereUniqueInput
+    create: XOR<LegalArticleCreateWithoutUserPinsInput, LegalArticleUncheckedCreateWithoutUserPinsInput>
+  }
+
+  export type UserUpsertWithoutLegalArticlePinsInput = {
+    update: XOR<UserUpdateWithoutLegalArticlePinsInput, UserUncheckedUpdateWithoutLegalArticlePinsInput>
+    create: XOR<UserCreateWithoutLegalArticlePinsInput, UserUncheckedCreateWithoutLegalArticlePinsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLegalArticlePinsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLegalArticlePinsInput, UserUncheckedUpdateWithoutLegalArticlePinsInput>
+  }
+
+  export type UserUpdateWithoutLegalArticlePinsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUpdateManyWithoutCreatedByNestedInput
+    organizationMembers?: OrganizationMemberUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUpdateManyWithoutCounterpartySharedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLegalArticlePinsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    loginUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    discordId?: NullableStringFieldUpdateOperationsInput | string | null
+    discordUsername?: StringFieldUpdateOperationsInput | string
+    siteRole?: EnumSiteRoleFieldUpdateOperationsInput | $Enums.SiteRole
+    ledgerAccess?: BoolFieldUpdateOperationsInput | boolean
+    ledgerWrite?: BoolFieldUpdateOperationsInput | boolean
+    khandralasModerator?: BoolFieldUpdateOperationsInput | boolean
+    isBanned?: BoolFieldUpdateOperationsInput | boolean
+    isCeo?: BoolFieldUpdateOperationsInput | boolean
+    showOnVitrine?: BoolFieldUpdateOperationsInput | boolean
+    ledgerUnlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    profile?: UserProfileUncheckedUpdateOneWithoutUserNestedInput
+    accessRequests?: AccessRequestUncheckedUpdateManyWithoutUserNestedInput
+    moderationLogs?: ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+    moderationLogsAcknowledged?: ModerationLogUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+    mattersAsClient?: MatterUncheckedUpdateManyWithoutClientNestedInput
+    clientRecordsLinked?: ClientRecordUncheckedUpdateManyWithoutLinkedUserNestedInput
+    clientRecordsCreated?: ClientRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterAssignments?: MatterAssignmentUncheckedUpdateManyWithoutUserNestedInput
+    matterAssignmentsMade?: MatterAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    matterEvents?: MatterEventUncheckedUpdateManyWithoutCreatedByNestedInput
+    commisPresencesAsLawyer?: CommisPresenceUncheckedUpdateManyWithoutLawyerUserNestedInput
+    commisPresencesCreated?: CommisPresenceUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterTimeSessions?: MatterTimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    matterTasksAssigned?: MatterTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    matterTasksCreated?: MatterTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    matterInternalNotes?: MatterInternalNoteUncheckedUpdateManyWithoutAuthorNestedInput
+    matterAuditLogs?: MatterAuditLogUncheckedUpdateManyWithoutActorNestedInput
+    matterExportsCreated?: MatterExportUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalNotifications?: PortalNotificationUncheckedUpdateManyWithoutUserNestedInput
+    evidenceVerified?: PoliceReportAttachmentUncheckedUpdateManyWithoutVerifiedByNestedInput
+    matterFavorites?: MatterUserFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    reports?: PoliceReportUncheckedUpdateManyWithoutCreatedByNestedInput
+    policeReportAttachmentsCreated?: PoliceReportAttachmentUncheckedUpdateManyWithoutCreatedByNestedInput
+    evaluations?: SentenceEvaluationUncheckedUpdateManyWithoutCreatedByNestedInput
+    attachments?: AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+    sightingAuthor?: SightingUncheckedUpdateManyWithoutCreatedByNestedInput
+    employerOrganizationsOwned?: EmployerOrganizationUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employerOrganizationsCreated?: EmployerOrganizationUncheckedUpdateManyWithoutCreatedByNestedInput
+    employmentContractsOwned?: EmploymentContractUncheckedUpdateManyWithoutOwnerUserNestedInput
+    employmentContractsCreated?: EmploymentContractUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsCreated?: ClientEngagementUncheckedUpdateManyWithoutCreatedByNestedInput
+    clientEngagementsUpdated?: ClientEngagementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    clientEngagementRevisions?: ClientEngagementRevisionUncheckedUpdateManyWithoutGeneratedByNestedInput
+    clientEngagementPreviewInvitesCreated?: ClientEngagementPreviewInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    organizationMembers?: OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+    inboxThreadsAsClient?: InboxThreadUncheckedUpdateManyWithoutClientUserNestedInput
+    inboxThreadsAssigned?: InboxThreadUncheckedUpdateManyWithoutAssignedToNestedInput
+    inboxMessagesAuthored?: InboxMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    portalInvitesCreated?: PortalInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    portalInvitesConsumed?: PortalInviteUncheckedUpdateManyWithoutConsumedByNestedInput
+    portalInvitesReserved?: PortalInviteUncheckedUpdateManyWithoutReservedForNestedInput
+    patronAttachmentRequests?: PatronAttachmentRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    patronAttachmentResolved?: PatronAttachmentRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+    interOrgAgreementsCreated?: InterOrgAgreementUncheckedUpdateManyWithoutCreatedByNestedInput
+    interOrgAgreementsUpdated?: InterOrgAgreementUncheckedUpdateManyWithoutUpdatedByNestedInput
+    interOrgCabinetDecisions?: InterOrgAgreementUncheckedUpdateManyWithoutCabinetDecidedByNestedInput
+    interOrgAgreementsSharedWithCounterparty?: InterOrgAgreementUncheckedUpdateManyWithoutCounterpartySharedByNestedInput
+    orgServiceOfferingsApproved?: OrgServiceOfferingUncheckedUpdateManyWithoutApprovedByNestedInput
+    hostedAssetsUploaded?: HostedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+    accountClaimsSubmitted?: AccountClaimRequestUncheckedUpdateManyWithoutRequesterNestedInput
+    accountClaimsReviewed?: AccountClaimRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    crmInteractionLogsAuthored?: CrmInteractionLogUncheckedUpdateManyWithoutAuthorNestedInput
+    procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
+    procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
+    procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type LegalArticleUpsertWithoutUserPinsInput = {
+    update: XOR<LegalArticleUpdateWithoutUserPinsInput, LegalArticleUncheckedUpdateWithoutUserPinsInput>
+    create: XOR<LegalArticleCreateWithoutUserPinsInput, LegalArticleUncheckedCreateWithoutUserPinsInput>
+    where?: LegalArticleWhereInput
+  }
+
+  export type LegalArticleUpdateToOneWithWhereWithoutUserPinsInput = {
+    where?: LegalArticleWhereInput
+    data: XOR<LegalArticleUpdateWithoutUserPinsInput, LegalArticleUncheckedUpdateWithoutUserPinsInput>
+  }
+
+  export type LegalArticleUpdateWithoutUserPinsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    workKey?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    chapterPath?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pins?: MatterArticlePinUpdateManyWithoutLegalArticleNestedInput
+  }
+
+  export type LegalArticleUncheckedUpdateWithoutUserPinsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    workKey?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    chapterPath?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pins?: MatterArticlePinUncheckedUpdateManyWithoutLegalArticleNestedInput
   }
 
   export type MatterCreateWithoutReportsInput = {
@@ -120800,6 +122945,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -120873,6 +123019,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -121126,6 +123273,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -121199,6 +123347,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ReportAnalysisUpsertWithoutReportInput = {
@@ -121445,6 +123594,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEvidenceVerifiedInput = {
@@ -121518,6 +123668,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEvidenceVerifiedInput = {
@@ -121596,6 +123747,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -121669,6 +123821,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPoliceReportAttachmentsCreatedInput = {
@@ -121896,6 +124049,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvidenceVerifiedInput = {
@@ -121969,6 +124123,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutPoliceReportAttachmentsCreatedInput = {
@@ -122053,6 +124208,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPoliceReportAttachmentsCreatedInput = {
@@ -122126,6 +124282,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutTasksInput = {
@@ -122292,6 +124449,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksAssignedInput = {
@@ -122365,6 +124523,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksAssignedInput = {
@@ -122443,6 +124602,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterTasksCreatedInput = {
@@ -122516,6 +124676,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterTasksCreatedInput = {
@@ -122704,6 +124865,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksAssignedInput = {
@@ -122777,6 +124939,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutMatterTasksCreatedInput = {
@@ -122861,6 +125024,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterTasksCreatedInput = {
@@ -122934,6 +125098,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutInternalNotesInput = {
@@ -123100,6 +125265,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterInternalNotesInput = {
@@ -123173,6 +125339,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterInternalNotesInput = {
@@ -123361,6 +125528,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterInternalNotesInput = {
@@ -123434,6 +125602,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutAuditLogsInput = {
@@ -123600,6 +125769,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterAuditLogsInput = {
@@ -123673,6 +125843,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterAuditLogsInput = {
@@ -123861,6 +126032,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterAuditLogsInput = {
@@ -123934,6 +126106,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutExportsInput = {
@@ -124100,6 +126273,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutMatterExportsCreatedInput = {
@@ -124173,6 +126347,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMatterExportsCreatedInput = {
@@ -124361,6 +126536,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMatterExportsCreatedInput = {
@@ -124434,6 +126610,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PoliceReportCreateWithoutAnalysisInput = {
@@ -124784,6 +126961,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEvaluationsInput = {
@@ -124857,6 +127035,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEvaluationsInput = {
@@ -125045,6 +127224,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluationsInput = {
@@ -125118,6 +127298,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type LedgerVehicleCreateWithoutOwnerInput = {
@@ -125844,6 +128025,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSightingAuthorInput = {
@@ -125917,6 +128099,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSightingAuthorInput = {
@@ -126150,6 +128333,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSightingAuthorInput = {
@@ -126223,6 +128407,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutLedgerEdgesCreatedInput = {
@@ -126296,6 +128481,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLedgerEdgesCreatedInput = {
@@ -126369,6 +128555,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedCreateNestedManyWithoutCreatedByInput
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLedgerEdgesCreatedInput = {
@@ -126458,6 +128645,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLedgerEdgesCreatedInput = {
@@ -126531,6 +128719,7 @@ export namespace Prisma {
     procedureActsCreated?: ProcedureActUncheckedUpdateManyWithoutCreatedByNestedInput
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientRecordCreateWithoutLedgerNodeProfilesInput = {
@@ -127064,6 +129253,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -127137,6 +129327,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -127226,6 +129417,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -127299,6 +129491,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -127372,6 +129565,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsOwnedInput = {
@@ -127445,6 +129639,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsOwnedInput = {
@@ -127523,6 +129718,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEmployerOrganizationsCreatedInput = {
@@ -127596,6 +129792,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEmployerOrganizationsCreatedInput = {
@@ -128580,6 +130777,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsOwnedInput = {
@@ -128653,6 +130851,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutEmployerOrganizationsCreatedInput = {
@@ -128737,6 +130936,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmployerOrganizationsCreatedInput = {
@@ -128810,6 +131010,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientRecordUpsertWithoutEmployerOrganizationsInput = {
@@ -129397,6 +131598,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCrmInteractionLogsAuthoredInput = {
@@ -129470,6 +131672,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCrmInteractionLogsAuthoredInput = {
@@ -129798,6 +132001,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCrmInteractionLogsAuthoredInput = {
@@ -129871,6 +132075,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatterCreateWithoutClientEngagementsInput = {
@@ -130118,6 +132323,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsCreatedInput = {
@@ -130191,6 +132397,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsCreatedInput = {
@@ -130269,6 +132476,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementsUpdatedInput = {
@@ -130342,6 +132550,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementsUpdatedInput = {
@@ -130756,6 +132965,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsCreatedInput = {
@@ -130829,6 +133039,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutClientEngagementsUpdatedInput = {
@@ -130913,6 +133124,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementsUpdatedInput = {
@@ -130986,6 +133198,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type HostedAssetUpsertWithoutClientEngagementHostedInput = {
@@ -131214,6 +133427,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementRevisionsInput = {
@@ -131287,6 +133501,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementRevisionsInput = {
@@ -131427,6 +133642,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementRevisionsInput = {
@@ -131500,6 +133716,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientEngagementCreateWithoutPreviewInvitesInput = {
@@ -131618,6 +133835,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutClientEngagementPreviewInvitesCreatedInput = {
@@ -131691,6 +133909,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutClientEngagementPreviewInvitesCreatedInput = {
@@ -131831,6 +134050,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClientEngagementPreviewInvitesCreatedInput = {
@@ -131904,6 +134124,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutMembersInput = {
@@ -132058,6 +134279,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationMembersInput = {
@@ -132131,6 +134353,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationMembersInput = {
@@ -132307,6 +134530,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
@@ -132380,6 +134604,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutContractsInput = {
@@ -132534,6 +134759,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsOwnedInput = {
@@ -132607,6 +134833,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsOwnedInput = {
@@ -132685,6 +134912,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutEmploymentContractsCreatedInput = {
@@ -132758,6 +134986,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutEmploymentContractsCreatedInput = {
@@ -133151,6 +135380,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsOwnedInput = {
@@ -133224,6 +135454,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutEmploymentContractsCreatedInput = {
@@ -133308,6 +135539,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmploymentContractsCreatedInput = {
@@ -133381,6 +135613,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmploymentContractUpsertWithoutAmendmentsInput = {
@@ -133631,6 +135864,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAsClientInput = {
@@ -133704,6 +135938,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAsClientInput = {
@@ -134003,6 +136238,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInboxThreadsAssignedInput = {
@@ -134076,6 +136312,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInboxThreadsAssignedInput = {
@@ -134193,6 +136430,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAsClientInput = {
@@ -134266,6 +136504,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientRecordUpsertWithoutInboxThreadsInput = {
@@ -134589,6 +136828,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxThreadsAssignedInput = {
@@ -134662,6 +136902,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -134792,6 +137033,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInboxMessagesAuthoredInput = {
@@ -134865,6 +137107,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInboxMessagesAuthoredInput = {
@@ -135027,6 +137270,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInboxMessagesAuthoredInput = {
@@ -135100,6 +137344,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type InboxAttachmentUpsertWithWhereUniqueWithoutMessageInput = {
@@ -135334,6 +137579,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrgServiceOfferingsApprovedInput = {
@@ -135407,6 +137653,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrgServiceOfferingsApprovedInput = {
@@ -135583,6 +137830,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrgServiceOfferingsApprovedInput = {
@@ -135656,6 +137904,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type EmployerOrganizationCreateWithoutAgreementsAsAuthorInput = {
@@ -136065,6 +138314,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsCreatedInput = {
@@ -136138,6 +138388,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsCreatedInput = {
@@ -136216,6 +138467,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsUpdatedInput = {
@@ -136289,6 +138541,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsUpdatedInput = {
@@ -136367,6 +138620,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
@@ -136440,6 +138694,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
@@ -136518,6 +138773,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutInterOrgCabinetDecisionsInput = {
@@ -136591,6 +138847,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutInterOrgCabinetDecisionsInput = {
@@ -137125,6 +139382,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsCreatedInput = {
@@ -137198,6 +139456,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsUpdatedInput = {
@@ -137282,6 +139541,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsUpdatedInput = {
@@ -137355,6 +139615,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
@@ -137439,6 +139700,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgAgreementsSharedWithCounterpartyInput = {
@@ -137512,6 +139774,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutInterOrgCabinetDecisionsInput = {
@@ -137596,6 +139859,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInterOrgCabinetDecisionsInput = {
@@ -137669,6 +139933,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type HostedAssetUpsertWithoutInterOrgAgreementHostedFullInput = {
@@ -138111,6 +140376,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesConsumedInput = {
@@ -138184,6 +140450,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesConsumedInput = {
@@ -138262,6 +140529,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesReservedInput = {
@@ -138335,6 +140603,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesReservedInput = {
@@ -138413,6 +140682,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPortalInvitesCreatedInput = {
@@ -138486,6 +140756,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPortalInvitesCreatedInput = {
@@ -138941,6 +141212,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesConsumedInput = {
@@ -139014,6 +141286,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesReservedInput = {
@@ -139098,6 +141371,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesReservedInput = {
@@ -139171,6 +141445,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutPortalInvitesCreatedInput = {
@@ -139255,6 +141530,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalInvitesCreatedInput = {
@@ -139328,6 +141604,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PatronAttachmentRequestUpsertWithWhereUniqueWithoutPortalInviteInput = {
@@ -139541,6 +141818,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentRequestsInput = {
@@ -139614,6 +141892,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentRequestsInput = {
@@ -139692,6 +141971,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPatronAttachmentResolvedInput = {
@@ -139765,6 +142045,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPatronAttachmentResolvedInput = {
@@ -139990,6 +142271,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentRequestsInput = {
@@ -140063,6 +142345,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithoutPatronAttachmentResolvedInput = {
@@ -140147,6 +142430,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatronAttachmentResolvedInput = {
@@ -140220,6 +142504,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountClaimsSubmittedInput = {
@@ -140293,6 +142578,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsSubmittedInput = {
@@ -140366,6 +142652,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsSubmittedInput = {
@@ -140572,6 +142859,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountClaimsReviewedInput = {
@@ -140645,6 +142933,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountClaimsReviewedInput = {
@@ -140734,6 +143023,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsSubmittedInput = {
@@ -140807,6 +143097,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientRecordUpsertWithoutAccountClaimRequestsInput = {
@@ -141031,6 +143322,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountClaimsReviewedInput = {
@@ -141104,6 +143396,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type HostedFolderCreateWithoutChildrenInput = {
@@ -141365,6 +143658,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHostedAssetsUploadedInput = {
@@ -141438,6 +143732,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHostedAssetsUploadedInput = {
@@ -141828,6 +144123,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHostedAssetsUploadedInput = {
@@ -141901,6 +144197,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientEngagementUpsertWithoutHostedAssetInput = {
@@ -142494,6 +144791,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPortalNotificationsInput = {
@@ -142567,6 +144865,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedCreateNestedManyWithoutUpdatedByInput
     procedureActRevisions?: ProcedureActRevisionUncheckedCreateNestedManyWithoutCreatedByInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedCreateNestedManyWithoutCreatedByInput
+    legalArticlePins?: UserLegalArticlePinUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPortalNotificationsInput = {
@@ -142656,6 +144955,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPortalNotificationsInput = {
@@ -142729,6 +145029,7 @@ export namespace Prisma {
     procedureActsUpdated?: ProcedureActUncheckedUpdateManyWithoutUpdatedByNestedInput
     procedureActRevisions?: ProcedureActRevisionUncheckedUpdateManyWithoutCreatedByNestedInput
     ledgerEdgesCreated?: LedgerEdgeUncheckedUpdateManyWithoutCreatedByNestedInput
+    legalArticlePins?: UserLegalArticlePinUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AccessRequestCreateManyUserInput = {
@@ -143619,6 +145920,14 @@ export namespace Prisma {
     backfillKey?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type UserLegalArticlePinCreateManyUserInput = {
+    id?: string
+    legalArticleId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
   }
 
   export type AccessRequestUpdateWithoutUserInput = {
@@ -146489,10 +148798,42 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UserLegalArticlePinUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    legalArticle?: LegalArticleUpdateOneRequiredWithoutUserPinsNestedInput
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    legalArticleId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    legalArticleId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MatterArticlePinCreateManyLegalArticleInput = {
     id?: string
     matterId: string
     note?: string | null
+  }
+
+  export type UserLegalArticlePinCreateManyLegalArticleInput = {
+    id?: string
+    userId: string
+    corpusKey: string
+    sortOrder?: number
+    createdAt?: Date | string
   }
 
   export type MatterArticlePinUpdateWithoutLegalArticleInput = {
@@ -146511,6 +148852,30 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     matterId?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type UserLegalArticlePinUpdateWithoutLegalArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLegalArticlePinsNestedInput
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateWithoutLegalArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserLegalArticlePinUncheckedUpdateManyWithoutLegalArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    corpusKey?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MatterCreateManyClientRecordInput = {

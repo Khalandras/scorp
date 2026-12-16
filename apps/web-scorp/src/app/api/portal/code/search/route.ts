@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   });
 
   const t0 = Date.now();
-  const { hits, resolvedReference, uniqueSlug } = await searchArticles({
+  const { hits, resolvedReference, uniqueSlug, totalCount } = await searchArticles({
     q,
     scope,
     workKey,
@@ -43,9 +43,10 @@ export async function GET(request: Request) {
   });
 
   return NextResponse.json({
-    hits: hits.map(({ body: _b, ...rest }) => rest),
+    hits: hits.map(({ body: _b, excerpt, ...rest }) => ({ ...rest, preview: excerpt })),
     resolvedReference,
     uniqueSlug,
+    totalCount,
     tookMs: Date.now() - t0,
   });
 }

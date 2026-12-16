@@ -17,7 +17,7 @@ import {
   type WorkspaceLine,
 } from "@/components/portal/sentence/sentence-workspace-types";
 import type { SentenceComputeResult, SentenceTierId, SevenAggravant } from "@/lib/legal/seven-sentence/types";
-import { sentenceToolDisclaimer } from "@/content/facade-sentence";
+import { sentenceGlobalLawyerLabel, sentenceToolDisclaimer } from "@/content/facade-sentence";
 import { SEVEN_CODES_SHEET_LINK_LABEL, SEVEN_CODES_SPREADSHEET_URL } from "@/content/seven-legal";
 
 type LineMeta = {
@@ -29,11 +29,13 @@ export function SentenceCalculatorWorkspace({
   corpusVersion,
   legalCorpusKey,
   embedded = false,
+  initialInfractionId,
 }: {
   matterId?: string;
   corpusVersion: string;
   legalCorpusKey: string;
   embedded?: boolean;
+  initialInfractionId?: string;
 }) {
   const corpusQuery = useMemo(() => {
     const p = new URLSearchParams();
@@ -50,6 +52,7 @@ export function SentenceCalculatorWorkspace({
   const [lineMeta, setLineMeta] = useState<Record<string, LineMeta>>({});
   const [saveState, setSaveState] = useState<"idle" | "saving" | "ok" | "err">("idle");
   const computeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const initialInfractionLoaded = useRef(false);
 
   const activeScenario = scenarios.find((s) => s.id === focusedScenario) ?? scenarios[0]!;
   const result = focusedScenario === "A" ? resultA : resultB;
@@ -239,6 +242,12 @@ export function SentenceCalculatorWorkspace({
     }));
   };
 
+  useEffect(() => {
+    if (!initialInfractionId || initialInfractionLoaded.current) return;
+    initialInfractionLoaded.current = true;
+    void addInfraction(initialInfractionId);
+  }, [initialInfractionId]);
+
   const removeLine = (clientLineId: string) => {
     setLines((prev) => prev.filter((l) => l.clientLineId !== clientLineId));
     setScenarios((prev) =>
@@ -298,7 +307,7 @@ export function SentenceCalculatorWorkspace({
         <SentenceInfractionSearch onPick={addInfraction} corpusQuery={corpusQuery} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={globalLawyer} onChange={(e) => setGlobalLawyer(e.target.checked)} />
-          Avocat présent (dossier entier)
+          {sentenceGlobalLawyerLabel}
         </label>
         <div className="space-y-3">
           {lines.length === 0 ? (
@@ -328,7 +337,7 @@ export function SentenceCalculatorWorkspace({
           resultB={resultB}
           onFocus={setFocusedScenario}
         />
-        <SentenceRetainedSummary result={result} />
+        <SentenceRetainedSummary result={result} globalLawyer={globalLawyer} />
         {flagsSummary && flagsSummary.length > 0 ? (
           <p className="text-xs text-amber-200/90">{flagsSummary.join(" · ")}</p>
         ) : null}

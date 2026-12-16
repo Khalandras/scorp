@@ -10,7 +10,14 @@ import {
   listCorpora,
   resolveCorpusKey,
 } from "@/lib/legal/legal-corpus";
-import { expandQueryTerms, highlightExcerpt, searchArticles } from "@/lib/legal/legal-search";
+import { highlightTermsForQuery, searchArticles } from "@/lib/legal/legal-search";
+import { findInfractionForArticle } from "@/lib/legal/legal-article-infraction";
+import { neighborsBySlug } from "@/lib/legal/legal-article-neighbors";
+import { buildCodeReturnQs } from "@/lib/legal/code-return-qs";
+import { listChapterTree } from "@/lib/legal/legal-chapter-tree";
+import { CodePinnedBar } from "@/components/portal/code/CodePinnedBar";
+import { CodeChapterSidebar } from "@/components/portal/code/CodeChapterSidebar";
+import { CodeSearchResultsWithPins } from "@/components/portal/code/CodeSearchResultsWithPins";
 import {
   PAGE_SIZE,
   WORK_ALL,
@@ -22,6 +29,7 @@ import {
   SEVEN_CODES_SHEET_LINK_LABEL,
   SEVEN_CODES_SPREADSHEET_URL,
 } from "@/content/seven-legal";
+import { facadeCode } from "@/content/facade";
 import { requireMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
@@ -50,11 +58,13 @@ export default async function CodeLibraryPage({
     page?: string;
     pinMatter?: string;
     corpus?: string;
+    chapter?: string;
   }>;
 }) {
   await requireMinRole(SiteRole.CLIENT);
-  const { q, work: workParam, page: pageParam, pinMatter, corpus: corpusParam } =
+  const { q, work: workParam, page: pageParam, pinMatter, corpus: corpusParam, chapter: chapterParam } =
     await searchParams;
+  const chapterFilter = chapterParam?.trim() || "";
   const cookieStore = await cookies();
   let matterCorpus: string | null = null;
   if (pinMatter) {
@@ -92,9 +102,15 @@ export default async function CodeLibraryPage({
   }
 
   const articleHref = (slug: string) => {
-    const p = baseParams();
-    if (pinMatter) p.set("pinMatter", pinMatter);
-    return `/portal/code/article/${slug}?${p.toString()}`;
+    const qs = buildCodeReturnQs({
+      corpus: corpusKey,
+      work: workTab,
+      q: query || undefined,
+      pinMatter,
+      page: page > 1 ? page : undefined,
+      chapter: chapterFilter || undefined,
+    });
+    return `/portal/code/article/${slug}?${qs}`;
   };
 
   const paginationHref = (p: number) => {
@@ -102,6 +118,7 @@ export default async function CodeLibraryPage({
     params.set("work", workTab);
     if (query) params.set("q", query);
     if (pinMatter) params.set("pinMatter", pinMatter);
+    if (chapterFilter) params.set("chapter", chapterFilter);
     if (p > 1) params.set("page", String(p));
     return `/portal/code?${params.toString()}`;
   };
@@ -115,130 +132,127 @@ export default async function CodeLibraryPage({
     return p.toString();
   };
 
+  const libraryQs = buildCodeReturnQs({
+    q: query || undefined,
+    work: workTab,
+    corpus: corpusKey,
+    pinMatter,
+    page,
+    chapter: chapterFilter || undefined,
+  });
+
+  const chapterTree = !scopeAll ? await listChapterTree(corpusKey, tab) : [];
+
+  const chapterSidebarQs = buildCodeReturnQs({
+    q: query || undefined,
+    work: workTab,
+    corpus: corpusKey,
+    pinMatter,
+    page: page > 1 ? page : undefined,
+  });
+
+  const browseIntro = (
+    <>
+      <CodePinnedBar corpusKey={corpusKey} articleHrefFor={articleHref} />
+      <CodeCorpusIntro />
+      <CodeCorpusSwitcher corpora={corpora} activeCorpusKey={corpusKey} searchString={switcherQs()} />
+      {pinMatter ? (
+        <p className="portal-card mt-4 border-[var(--scorp-gold)] p-4 text-sm text-[var(--scorp-text)]">
+          Mode épinglage : ouvrez un article puis utilisez « Épingler au dossier ».{" "}
+          <Link href={`/portal/matters/${pinMatter}`} className="scorp-link">
+            Retour dossier
+          </Link>
+        </p>
+      ) : null}
+      <CodeWorkTabs work={workTab} q={query || undefined} corpusKey={corpusKey} />
+      <CodeSearchPanel
+        defaultQ={query}
+        work={tab}
+        pinMatter={pinMatter}
+        scopeAll={scopeAll}
+        corpusKey={corpusKey}
+      />
+    </>
+  );
+
   if (query) {
     const scope = scopeAll ? "all" : "work";
-    const { hits, uniqueSlug } = await searchArticles({
+    const { hits: pageHits, totalCount } = await searchArticles({
       q: query,
       scope,
       workKey: scopeAll ? null : tab,
       corpusKey,
-      limit: PAGE_SIZE + 1,
+      limit: PAGE_SIZE,
       offset: skip,
     });
-    if (page === 1 && uniqueSlug) {
-      const p = baseParams();
-      if (pinMatter) p.set("pinMatter", pinMatter);
-      redirect(`/portal/code/article/${uniqueSlug}?${p.toString()}`);
-    }
-    const hasMore = hits.length > PAGE_SIZE;
-    const pageHits = hits.slice(0, PAGE_SIZE);
-    const terms = expandQueryTerms(query);
-
-    const grouped = new Map<string, Map<string, typeof pageHits>>();
-    for (const h of pageHits) {
-      const wk = h.workKey;
-      if (!grouped.has(wk)) grouped.set(wk, new Map());
-      const ch = h.chapterPath ?? "";
-      const byCh = grouped.get(wk)!;
-      if (!byCh.has(ch)) byCh.set(ch, []);
-      byCh.get(ch)!.push(h);
-    }
+    const hasMore = skip + pageHits.length < totalCount;
+    const terms = highlightTermsForQuery(query);
+    const neighborMap = await neighborsBySlug(pageHits, corpusKey);
+    const neighborsRecord = Object.fromEntries(neighborMap);
+    const resultHits = pageHits.map((h) => ({
+      id: h.id,
+      slug: h.slug,
+      reference: h.reference,
+      title: h.title,
+      workKey: h.workKey,
+      chapterPath: h.chapterPath,
+      body: h.body,
+      infraction: findInfractionForArticle(h.reference, corpusKey),
+    }));
 
     return (
       <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
-        <CodeCorpusIntro />
-        <CodeCorpusSwitcher
-          corpora={corpora}
-          activeCorpusKey={corpusKey}
-          searchString={switcherQs()}
-        />
-
-        {pinMatter ? (
-          <p className="portal-card mt-4 border-[var(--scorp-gold)] p-4 text-sm text-[var(--scorp-text)]">
-            Mode épinglage : ouvrez un article puis utilisez « Épingler au dossier ».{" "}
-            <Link href={`/portal/matters/${pinMatter}`} className="scorp-link">
-              Retour dossier
-            </Link>
-          </p>
-        ) : null}
-
-        <CodeWorkTabs work={workTab} q={query} corpusKey={corpusKey} />
-
-        <CodeSearchPanel
-          defaultQ={query}
-          work={tab}
-          pinMatter={pinMatter}
-          scopeAll={scopeAll}
-          corpusKey={corpusKey}
-        />
-
+        {browseIntro}
         <p className="mt-4 text-xs text-[var(--scorp-muted)]">
-          {scopeAll ? "Toute la collection" : workLabel(tab)} · {pageHits.length} résultat
-          {pageHits.length !== 1 ? "s" : ""} (recherche « {query} »)
-          {page > 1 ? ` · page ${page}` : ""}
+          {scopeAll ? "Toute la collection" : workLabel(tab)} · {totalCount} {facadeCode.articlesFound}{" "}
+          (recherche « {query} »){page > 1 ? ` · page ${page}` : ""}
         </p>
 
-        <div className="mt-6 space-y-4">
-          {[...grouped.entries()].map(([wk, chapters]) => (
-            <div key={wk}>
-              {scopeAll ? (
-                <h2 className="font-display mb-4 text-xl text-white">{workLabel(wk)}</h2>
-              ) : null}
-              {[...chapters.entries()].map(([ch, items]) => (
-                <div key={`${wk}-${ch}`}>
-                  {ch ? (
-                    <h3 className="font-display mb-3 mt-6 text-lg text-[var(--scorp-gold)]">{ch}</h3>
-                  ) : null}
-                  <ul className="space-y-2">
-                    {items.map((a) => (
-                      <li key={a.id}>
-                        <Link
-                          href={articleHref(a.slug)}
-                          className="scorp-card-lift scorp-focus-ring portal-card block p-4 text-sm transition-colors hover:border-[var(--scorp-gold)]"
-                        >
-                          <span className="text-[var(--scorp-gold)]">{a.reference}</span>
-                          <span className="text-[var(--scorp-muted)]"> · </span>
-                          <span className="text-[var(--scorp-text)]">{a.title}</span>
-                          {a.excerpt ? (
-                            <p
-                              className="mt-2 text-xs leading-relaxed text-[var(--scorp-muted)]"
-                              dangerouslySetInnerHTML={{ __html: highlightExcerpt(a.excerpt, terms) }}
-                            />
-                          ) : null}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          ))}
+        <div className="mt-4 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
+          {!scopeAll ? (
+            <CodeChapterSidebar chapters={chapterTree} baseQs={chapterSidebarQs} activeChapter={chapterFilter} />
+          ) : null}
+          <div>
+            <CodeSearchResultsWithPins
+              hits={resultHits}
+              highlightTerms={terms}
+              corpusKey={corpusKey}
+              pinMatter={pinMatter}
+              articleHrefFor={articleHref}
+              libraryQs={libraryQs}
+              neighborsBySlug={neighborsRecord}
+            />
+            {pageHits.length === 0 ? (
+              <p className="mt-6 text-sm text-[var(--scorp-muted)]">Aucun article pour ces critères.</p>
+            ) : null}
+            {(page > 1 || hasMore) ? (
+              <nav className="mt-4 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
+                {page > 1 ? (
+                  <Link href={paginationHref(page - 1)} className="scorp-link">
+                    Page précédente
+                  </Link>
+                ) : null}
+                <span className="text-[var(--scorp-muted)]">Page {page}</span>
+                {hasMore ? (
+                  <Link href={paginationHref(page + 1)} className="scorp-link">
+                    Page suivante
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+          </div>
         </div>
-
-        {pageHits.length === 0 ? (
-          <p className="mt-6 text-sm text-[var(--scorp-muted)]">Aucun article pour ces critères.</p>
-        ) : null}
-
-        {(page > 1 || hasMore) && (
-          <nav className="mt-4 flex flex-wrap items-center gap-4 text-sm" aria-label="Pagination">
-            {page > 1 ? (
-              <Link href={paginationHref(page - 1)} className="scorp-link">
-                Page précédente
-              </Link>
-            ) : null}
-            <span className="text-[var(--scorp-muted)]">Page {page}</span>
-            {hasMore ? (
-              <Link href={paginationHref(page + 1)} className="scorp-link">
-                Page suivante
-              </Link>
-            ) : null}
-          </nav>
-        )}
       </PortalPageFrame>
     );
   }
 
-  const where = scopeAll ? { corpusKey } : { corpusKey, workKey: tab };
+  const where = scopeAll
+    ? { corpusKey }
+    : {
+        corpusKey,
+        workKey: tab,
+        ...(chapterFilter ? { chapterPath: chapterFilter } : {}),
+      };
   const [articles, total] = await Promise.all([
     scorpDb.legalArticle.findMany({
       where,
@@ -255,31 +269,17 @@ export default async function CodeLibraryPage({
 
   return (
     <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
-      <CodeCorpusIntro />
-      <CodeCorpusSwitcher
-        corpora={corpora}
-        activeCorpusKey={corpusKey}
-        searchString={switcherQs()}
-      />
-
-      {pinMatter ? (
-        <p className="portal-card mt-4 border-[var(--scorp-gold)] p-4 text-sm text-[var(--scorp-text)]">
-          Mode épinglage : ouvrez un article puis utilisez « Épingler au dossier ».{" "}
-          <Link href={`/portal/matters/${pinMatter}`} className="scorp-link">
-            Retour dossier
-          </Link>
-        </p>
-      ) : null}
-
-      <CodeWorkTabs work={workTab} corpusKey={corpusKey} />
-
-      <CodeSearchPanel work={tab} pinMatter={pinMatter} scopeAll={scopeAll} corpusKey={corpusKey} />
+      {browseIntro}
 
       <p className="mt-4 text-xs text-[var(--scorp-muted)]">
         {scopeAll ? "Toute la collection" : workLabel(tab)} · {total} article{total !== 1 ? "s" : ""}
       </p>
 
-      <div className="mt-6 space-y-2">
+      <div className="mt-4 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
+        {!scopeAll ? (
+          <CodeChapterSidebar chapters={chapterTree} baseQs={chapterSidebarQs} activeChapter={chapterFilter} />
+        ) : null}
+        <div className="mt-6 space-y-2">
         {articles.map((a) => {
           const showWork = scopeAll && a.workKey !== lastWork;
           if (showWork) {
@@ -307,6 +307,7 @@ export default async function CodeLibraryPage({
             </div>
           );
         })}
+        </div>
       </div>
 
       {articles.length === 0 ? (

@@ -125,16 +125,23 @@ export function computeSentence(
     const retained = applyTier(base.maxFine, base.maxCustodyMinutes, selectedTier);
     const useRetained = tierEl.eligible ? retained : applyTier(base.maxFine, base.maxCustodyMinutes, "nominal");
 
-    retainedFine += useRetained.fine;
-    retainedCustodyMinutes += useRetained.minutes;
+    let lineRetainedFine = useRetained.fine;
+    let lineRetainedMinutes = useRetained.minutes;
+    if (globalLawyer || line.lawyerPresent) {
+      lineRetainedFine = Math.round(lineRetainedFine * 0.9);
+      lineRetainedMinutes = Math.round(lineRetainedMinutes * 0.9);
+    }
+
+    retainedFine += lineRetainedFine;
+    retainedCustodyMinutes += lineRetainedMinutes;
 
     results.push({
       ...base,
       clientLineId: line.clientLineId,
       qty: Math.max(1, line.qty),
       selectedTier,
-      retainedFine: useRetained.fine,
-      retainedCustodyMinutes: useRetained.minutes,
+      retainedFine: lineRetainedFine,
+      retainedCustodyMinutes: lineRetainedMinutes,
       tierEligible: tierEl.eligible,
       tierIneligibleReason: tierEl.ineligibleReason,
       decisionHint: decisionHintForTier(selectedTier),

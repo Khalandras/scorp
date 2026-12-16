@@ -24,3 +24,6 @@ export const sentenceExportBrandHeader = brand.shortName;
 export const sentenceSheetClosingLine = `Document de travail · ${brand.shortName}`;
 
 export const sentenceCorpusPortalLabel = "corpus pénal San Andreas";
+
+export const sentenceGlobalLawyerLabel =
+  "Avocat présent (dossier entier) : −10 % sur la peine retenue par chef";

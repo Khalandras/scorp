@@ -10,11 +10,12 @@ import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 export default async function SentenceToolPage({
   searchParams,
 }: {
-  searchParams: Promise<{ matterId?: string; corpus?: string }>;
+  searchParams: Promise<{ matterId?: string; corpus?: string; infractionId?: string }>;
 }) {
   await requireMinRole(SiteRole.ASSISTANT);
   const sp = await searchParams;
   const matterId = sp.matterId?.trim() || undefined;
+  const initialInfractionId = sp.infractionId?.trim() || undefined;
   const cookieStore = await cookies();
   let matterCorpus: string | null = null;
   if (matterId) {
@@ -37,6 +38,7 @@ export default async function SentenceToolPage({
         matterId={matterId}
         corpusVersion={version}
         legalCorpusKey={legalCorpusKey}
+        initialInfractionId={initialInfractionId}
       />
     </PortalPageFrame>
   );

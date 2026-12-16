@@ -6,6 +6,8 @@ import {
   referenceVariants,
 } from "@/lib/legal/legal-reference";
 import { escapeHtml } from "@/lib/legal/legal-ref-map";
+import { expandWithSynonymGroups } from "@/lib/legal/legal-search-synonyms";
+import { getSignificantTerms, referenceMatchTier, scoreArticle } from "@/lib/legal/legal-search-scoring";
 
 export type LegalSearchHit = {
   id: string;
@@ -67,16 +69,6 @@ const STOPWORDS = new Set([
   "vos",
 ]);
 
-const SYNONYMS: Record<string, string[]> = {
-  procureur: ["procureur", "bureau", "procureur général", "2.1.2"],
-  perquisition: ["perquisition", "fouille", "3.2"],
-  mandat: ["mandat", "2.1.4"],
-  droits: ["droits", "accusé", "suspect", "2.1.5", "notification"],
-  meurtre: ["meurtre", "homicide", "1.1.1"],
-  rétention: ["rétention", "arrestation", "garde", "3.1"],
-  vice: ["vice", "procédure", "4.1"],
-};
-
 const WORK_PRIORITY: Record<string, number> = {
   "seven-code-penal-crimes-et-peines": 0,
   "seven-liste-des-infractions": 1,
@@ -100,14 +92,15 @@ export function expandQueryTerms(question: string): string[] {
     .split(/[^\p{L}\p{N}]+/u)
     .filter((w) => w.length > 2 && !STOPWORDS.has(w));
 
-  const expanded = new Set<string>();
-  for (const w of raw) {
-    expanded.add(w);
-    for (const [key, syns] of Object.entries(SYNONYMS)) {
-      if (w.includes(key) || key.includes(w)) syns.forEach((s) => expanded.add(s));
-    }
-  }
+  const expanded = new Set(raw);
+  for (const w of expandWithSynonymGroups(raw)) expanded.add(w);
   return [...expanded];
+}
+
+export function highlightTermsForQuery(query: string): string[] {
+  const sig = getSignificantTerms(query);
+  const exp = expandQueryTerms(query);
+  return [...new Set([...sig, ...exp])];
 }
 
 export function buildExcerpt(body: string, terms: string[], radius = 260): string {
@@ -129,7 +122,7 @@ export function buildExcerpt(body: string, terms: string[], radius = 260): strin
   return excerpt;
 }
 
-function highlightEscapedText(escaped: string, terms: string[]): string {
+export function highlightEscapedText(escaped: string, terms: string[]): string {
   let out = escaped;
   for (const t of terms.sort((a, b) => b.length - a.length)) {
     if (t.length < 3) continue;
@@ -182,6 +175,76 @@ export async function resolveReferenceArticles(
   return rows.sort((a, b) => (WORK_PRIORITY[a.workKey] ?? 99) - (WORK_PRIORITY[b.workKey] ?? 99));
 }
 
+async function findArticlesCitingReference(
+  core: string,
+  opts: { corpusKey: string; workKey?: string | null },
+  limit = 25,
+) {
+  const patterns = [`Art. ${core}`, `Article ${core}`, `art. ${core}`, `article ${core}`];
+  const rows = await scorpDb.legalArticle.findMany({
+    where: {
+      corpusKey: opts.corpusKey,
+      ...(opts.workKey ? { workKey: opts.workKey } : {}),
+      OR: patterns.map((p) => ({ body: { contains: p, mode: "insensitive" as const } })),
+    },
+    take: limit,
+    orderBy: { sortOrder: "asc" },
+  });
+  return rows;
+}
+
+export async function searchReferenceRanked(
+  refKey: string,
+  opts: Pick<SearchOpts, "scope" | "workKey" | "corpusKey" | "limit" | "offset">,
+): Promise<{ hits: LegalSearchHit[]; totalCount: number }> {
+  const core = normalizeReferenceForMatch(refKey);
+  const workFilter = opts.scope === "work" && opts.workKey ? opts.workKey : null;
+  const base = await resolveReferenceArticles(refKey, workFilter, opts.corpusKey);
+  const citing = await findArticlesCitingReference(core, {
+    corpusKey: opts.corpusKey,
+    workKey: workFilter,
+  });
+
+  const seen = new Set<string>();
+  const merged: Array<{ row: (typeof base)[0]; tier: "exact" | "derived" | "cite" }> = [];
+
+  for (const row of base) {
+    if (seen.has(row.id)) continue;
+    seen.add(row.id);
+    const tier = referenceMatchTier(row.reference, core);
+    if (tier === "exact") merged.push({ row, tier: "exact" });
+    else merged.push({ row, tier: "derived" });
+  }
+  for (const row of citing) {
+    if (seen.has(row.id)) continue;
+    seen.add(row.id);
+    merged.push({ row, tier: "cite" });
+  }
+
+  merged.sort((a, b) => {
+    const rank = (t: string) => (t === "exact" ? 0 : t === "derived" ? 1 : 2);
+    const d = rank(a.tier) - rank(b.tier);
+    if (d !== 0) return d;
+    return a.row.sortOrder - b.row.sortOrder;
+  });
+
+  const terms = expandQueryTerms(refKey);
+  const significant = getSignificantTerms(refKey);
+  const scored = merged.map(({ row, tier }) => {
+    let score = scoreArticle(row, significant, refKey);
+    if (tier === "exact") score += 800;
+    if (tier === "derived") score += 400;
+    if (tier === "cite") score += 150;
+    return toHit(row, score, terms);
+  });
+
+  const totalCount = scored.length;
+  const offset = opts.offset ?? 0;
+  const limit = opts.limit ?? 45;
+  const hits = scored.slice(offset, offset + limit);
+  return { hits, totalCount };
+}
+
 type SearchOpts = {
   q: string;
   scope: "all" | "work";
@@ -225,55 +288,56 @@ function toHit(
   };
 }
 
-async function searchFts(opts: SearchOpts, terms: string[]): Promise<LegalSearchHit[]> {
-  const limit = opts.limit ?? 15;
-  const offset = opts.offset ?? 0;
-  const ftsQuery = terms.slice(0, 12).join(" ");
-  if (!ftsQuery.trim()) return [];
+const CANDIDATE_POOL_MAX = 2500;
 
+type ArticleRow = {
+  id: string;
+  slug: string;
+  reference: string;
+  title: string;
+  workKey: string;
+  chapterPath: string | null;
+  body: string;
+  sortOrder: number;
+};
+
+async function fetchCandidatePool(opts: SearchOpts, terms: string[]): Promise<ArticleRow[]> {
+  const q = opts.q.trim();
   const workFilter = opts.scope === "work" && opts.workKey ? opts.workKey : null;
   const corpusFilter = opts.corpusKey;
+  const searchTerms = terms.length ? terms.slice(0, 16) : [q];
 
-  type RawRow = {
-    id: string;
-    slug: string;
-    reference: string;
-    title: string;
-    workKey: string;
-    chapterPath: string | null;
-    body: string;
-    sortOrder: number;
-    score: number;
-  };
+  if (await checkFts()) {
+    const safe = searchTerms
+      .map((t) => t.replace(/[^\p{L}\p{N}]+/gu, "").trim())
+      .filter((t) => t.length > 1);
+    const orQuery = (safe.length ? safe : [q.replace(/[^\p{L}\p{N}]+/gu, "")]).join(" | ");
+    if (orQuery.trim()) {
+      try {
+        type RawRow = ArticleRow & { score: number };
+        const rows = workFilter
+          ? await scorpDb.$queryRaw<RawRow[]>`
+              SELECT id, slug, reference, title, "workKey", "chapterPath", body, "sortOrder"
+              FROM "LegalArticle"
+              WHERE "searchVector" @@ to_tsquery('french', ${orQuery})
+                AND "corpusKey" = ${corpusFilter}
+                AND "workKey" = ${workFilter}
+              LIMIT ${CANDIDATE_POOL_MAX}
+            `
+          : await scorpDb.$queryRaw<RawRow[]>`
+              SELECT id, slug, reference, title, "workKey", "chapterPath", body, "sortOrder"
+              FROM "LegalArticle"
+              WHERE "searchVector" @@ to_tsquery('french', ${orQuery})
+                AND "corpusKey" = ${corpusFilter}
+              LIMIT ${CANDIDATE_POOL_MAX}
+            `;
+        if (rows.length > 0) return rows;
+      } catch {
+        /* fallback contains */
+      }
+    }
+  }
 
-  const rows = workFilter
-    ? await scorpDb.$queryRaw<RawRow[]>`
-        SELECT id, slug, reference, title, "workKey", "chapterPath", body, "sortOrder",
-               ts_rank_cd("searchVector", plainto_tsquery('french', ${ftsQuery}))::float AS score
-        FROM "LegalArticle"
-        WHERE "searchVector" @@ plainto_tsquery('french', ${ftsQuery})
-          AND "corpusKey" = ${corpusFilter}
-          AND "workKey" = ${workFilter}
-        ORDER BY score DESC, "sortOrder" ASC
-        LIMIT ${limit} OFFSET ${offset}
-      `
-    : await scorpDb.$queryRaw<RawRow[]>`
-        SELECT id, slug, reference, title, "workKey", "chapterPath", body, "sortOrder",
-               ts_rank_cd("searchVector", plainto_tsquery('french', ${ftsQuery}))::float AS score
-        FROM "LegalArticle"
-        WHERE "searchVector" @@ plainto_tsquery('french', ${ftsQuery})
-          AND "corpusKey" = ${corpusFilter}
-        ORDER BY score DESC, "sortOrder" ASC
-        LIMIT ${limit} OFFSET ${offset}
-      `;
-
-  return rows.map((r) => toHit(r, Number(r.score) || 0, terms));
-}
-
-async function searchContains(opts: SearchOpts, terms: string[]): Promise<LegalSearchHit[]> {
-  const limit = opts.limit ?? 15;
-  const offset = opts.offset ?? 0;
-  const q = opts.q.trim();
   const where = {
     corpusKey: opts.corpusKey,
     ...(opts.scope === "work" && opts.workKey ? { workKey: opts.workKey } : {}),
@@ -281,58 +345,57 @@ async function searchContains(opts: SearchOpts, terms: string[]): Promise<LegalS
       { reference: { contains: q, mode: "insensitive" as const } },
       { title: { contains: q, mode: "insensitive" as const } },
       { body: { contains: q, mode: "insensitive" as const } },
-      ...terms.flatMap((t) => [
+      ...searchTerms.flatMap((t) => [
         { title: { contains: t, mode: "insensitive" as const } },
         { body: { contains: t, mode: "insensitive" as const } },
       ]),
     ],
   };
-  const rows = await scorpDb.legalArticle.findMany({
+  return scorpDb.legalArticle.findMany({
     where,
     orderBy: [{ sortOrder: "asc" }],
-    skip: offset,
-    take: limit,
+    take: CANDIDATE_POOL_MAX,
   });
-  return rows.map((r, i) => toHit(r, 1 - i * 0.01, terms));
+}
+
+async function searchTextRanked(opts: SearchOpts): Promise<{ hits: LegalSearchHit[]; totalCount: number }> {
+  const q = opts.q.trim();
+  const terms = expandQueryTerms(q);
+  const significant = getSignificantTerms(q);
+  const pool = await fetchCandidatePool(opts, terms);
+  const scored = pool
+    .map((row) => toHit(row, scoreArticle(row, significant, q), terms))
+    .filter((h) => h.score > 0)
+    .sort((a, b) => b.score - a.score || a.sortOrder - b.sortOrder);
+
+  const totalCount = scored.length;
+  const offset = opts.offset ?? 0;
+  const limit = opts.limit ?? 45;
+  return { hits: scored.slice(offset, offset + limit), totalCount };
 }
 
 export async function searchArticles(opts: SearchOpts): Promise<{
   hits: LegalSearchHit[];
   resolvedReference: string | null;
   uniqueSlug: string | null;
+  totalCount: number;
 }> {
   const q = opts.q.trim();
-  if (!q) return { hits: [], resolvedReference: null, uniqueSlug: null };
+  if (!q) return { hits: [], resolvedReference: null, uniqueSlug: null, totalCount: 0 };
 
   const ref = parseLegalReference(q);
   if (ref) {
-    const resolved = await resolveReferenceArticles(
-      ref,
-      opts.scope === "work" ? opts.workKey : null,
-      opts.corpusKey,
-    );
-    const terms = expandQueryTerms(q);
-    const hits = resolved.map((r, i) => toHit(r, 10 - i, terms));
+    const { hits, totalCount } = await searchReferenceRanked(ref, opts);
     return {
       hits,
       resolvedReference: ref,
-      uniqueSlug: hits.length === 1 ? hits[0]!.slug : null,
+      uniqueSlug: null,
+      totalCount,
     };
   }
 
-  const terms = expandQueryTerms(q);
-  let hits: LegalSearchHit[] = [];
-
-  if (await checkFts()) {
-    try {
-      hits = await searchFts(opts, terms.length ? terms : [q]);
-    } catch {
-      hits = [];
-    }
-  }
-  if (hits.length === 0) hits = await searchContains(opts, terms.length ? terms : [q]);
-
-  return { hits, resolvedReference: null, uniqueSlug: null };
+  const { hits, totalCount } = await searchTextRanked(opts);
+  return { hits, resolvedReference: null, uniqueSlug: null, totalCount };
 }
 
 export async function resolveSuggestedReference(label: string, corpusKey?: string | null) {

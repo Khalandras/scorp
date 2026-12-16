@@ -6,13 +6,15 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { facadeCode } from "@/content/facade";
 import { WORK_ALL, type LegalWorkKey } from "@/lib/legal/works";
 import { workLabel } from "@/lib/legal/works";
+import { highlightExcerpt } from "@/lib/legal/legal-search";
 
 type SuggestHit = {
   slug: string;
   reference: string;
   title: string;
   workKey: string;
-  excerpt: string;
+  preview?: string;
+  excerpt?: string;
 };
 
 export function CodeSearchPanel({
@@ -70,13 +72,22 @@ export function CodeSearchPanel({
     };
   }, [q, fetchSuggest]);
 
-  const goAsk = () => {
+  const libraryParams = () => {
     const p = new URLSearchParams();
     if (q.trim()) p.set("q", q.trim());
     p.set("work", workParam);
     p.set("corpus", corpusKey);
     if (pinMatter) p.set("pinMatter", pinMatter);
-    router.push(`/portal/code/ask?${p.toString()}`);
+    return p;
+  };
+
+  const goLibrary = () => {
+    router.push(`/portal/code?${libraryParams().toString()}`);
+  };
+
+  const askHref = () => {
+    const p = libraryParams();
+    return `/portal/code/ask?${p.toString()}`;
   };
 
   const pinQs = (() => {
@@ -108,7 +119,7 @@ export function CodeSearchPanel({
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();
-              setActive((a) => Math.min(a + 1, hits.length - 1));
+              setActive((a) => Math.min(a + 1, hits.length));
             }
             if (e.key === "ArrowUp") {
               e.preventDefault();
@@ -116,11 +127,11 @@ export function CodeSearchPanel({
             }
             if (e.key === "Enter") {
               e.preventDefault();
-              if (open && hits[active]) {
+              if (open && active < hits.length && hits[active]) {
                 router.push(`/portal/code/article/${hits[active]!.slug}${pinQs}`);
                 return;
               }
-              goAsk();
+              goLibrary();
             }
             if (e.key === "Escape") setOpen(false);
           }}
@@ -131,32 +142,58 @@ export function CodeSearchPanel({
           aria-controls={listId}
           autoComplete="off"
         />
-        <button type="button" onClick={goAsk} className="scorp-btn-primary shrink-0 px-4 py-2 text-sm">
+        <button type="button" onClick={goLibrary} className="scorp-btn-primary min-h-[38px] shrink-0 px-4 text-sm">
           {facadeCode.searchSubmit}
         </button>
+        <Link href={askHref()} className="scorp-btn-secondary inline-flex min-h-[38px] items-center px-3 text-sm">
+          {facadeCode.quickSynthesis}
+        </Link>
       </div>
-      {open && hits.length > 0 ? (
+      {open && (hits.length > 0 || q.trim().length >= 2) ? (
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-4 right-4 top-[calc(100%-0.5rem)] z-20 mt-1 max-h-72 overflow-y-auto rounded border border-[var(--portal-border)] bg-[var(--portal-surface)] shadow-lg"
+          className="absolute left-4 right-4 top-[calc(100%-0.5rem)] z-20 mt-1 max-h-80 overflow-y-auto rounded border border-[var(--portal-border)] bg-[var(--portal-surface)] shadow-lg"
         >
-          {hits.map((h, i) => (
-            <li key={h.slug} role="option" aria-selected={i === active}>
-              <Link
-                href={`/portal/code/article/${h.slug}${pinQs}`}
-                className={`block px-3 py-2 text-sm hover:bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)] ${
-                  i === active ? "bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)]" : ""
-                }`}
-                onClick={() => setOpen(false)}
-              >
-                <span className="text-[var(--scorp-gold)]">{h.reference}</span>
-                <span className="text-[var(--scorp-muted)]"> · </span>
-                {h.title}
-                <span className="ml-2 text-xs text-[var(--scorp-muted)]">({workLabel(h.workKey)})</span>
-              </Link>
-            </li>
-          ))}
+          {hits.map((h, i) => {
+            const preview = h.preview ?? h.excerpt ?? "";
+            return (
+              <li key={h.slug} role="option" aria-selected={i === active}>
+                <Link
+                  href={`/portal/code/article/${h.slug}${pinQs}`}
+                  className={`block px-3 py-2 text-sm hover:bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)] ${
+                    i === active ? "bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)]" : ""
+                  }`}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="text-[var(--scorp-gold)]">{h.reference}</span>
+                  <span className="text-[var(--scorp-muted)]"> · </span>
+                  {h.title}
+                  <span className="ml-2 text-xs text-[var(--scorp-muted)]">({workLabel(h.workKey)})</span>
+                  {preview ? (
+                    <p
+                      className="mt-1 line-clamp-2 text-xs text-[var(--scorp-muted)]"
+                      dangerouslySetInnerHTML={{
+                        __html: highlightExcerpt(preview, q.split(/\s+/).filter((w) => w.length > 2)),
+                      }}
+                    />
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
+          <li role="option">
+            <button
+              type="button"
+              className="w-full px-3 py-2 text-left text-xs text-[var(--scorp-gold)] hover:bg-white/5"
+              onClick={() => {
+                setOpen(false);
+                goLibrary();
+              }}
+            >
+              {facadeCode.seeAllResults}
+            </button>
+          </li>
         </ul>
       ) : null}
     </div>

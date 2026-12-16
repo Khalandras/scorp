@@ -442,6 +442,7 @@ model User {
   procedureActsUpdated                     ProcedureAct[]                  @relation("ProcedureActUpdatedBy")
   procedureActRevisions                    ProcedureActRevision[]          @relation("ProcedureActRevisionAuthor")
   ledgerEdgesCreated                       LedgerEdge[]                    @relation("LedgerEdgeCreatedBy")
+  legalArticlePins                         UserLegalArticlePin[]
 
   @@index([discordId])
   @@index([loginUsername])
@@ -507,7 +508,8 @@ model LegalArticle {
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
 
-  pins MatterArticlePin[]
+  pins     MatterArticlePin[]
+  userPins UserLegalArticlePin[]
 
   @@unique([corpusKey, slug])
   @@index([reference])
@@ -802,6 +804,20 @@ model MatterArticlePin {
   note           String?      @db.Text
 
   @@unique([matterId, legalArticleId])
+}
+
+model UserLegalArticlePin {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  legalArticleId String
+  legalArticle   LegalArticle @relation(fields: [legalArticleId], references: [id], onDelete: Cascade)
+  corpusKey      String
+  sortOrder      Int          @default(0)
+  createdAt      DateTime     @default(now())
+
+  @@unique([userId, legalArticleId])
+  @@index([userId, corpusKey])
 }
 
 model PoliceReport {
