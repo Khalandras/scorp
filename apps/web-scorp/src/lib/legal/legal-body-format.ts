@@ -1,5 +1,5 @@
 import { escapeHtml } from "@/lib/legal/legal-ref-map";
-import { highlightEscapedText } from "@/lib/legal/legal-search";
+import { highlightEscapedText } from "@/lib/legal/legal-search-highlight";
 
 export function splitArticleParagraphs(body: string): string[] {
   const trimmed = body.trim();

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { facadeCode } from "@/content/facade";
 import { WORK_ALL, type LegalWorkKey } from "@/lib/legal/works";
 import { workLabel } from "@/lib/legal/works";
-import { highlightExcerpt } from "@/lib/legal/legal-search";
+import { highlightExcerpt } from "@/lib/legal/legal-search-highlight";
 
 type SuggestHit = {
   slug: string;

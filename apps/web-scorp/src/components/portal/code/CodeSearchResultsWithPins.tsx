@@ -10,7 +10,7 @@ export function CodeSearchResultsWithPins(props: {
   highlightTerms: string[];
   corpusKey: string;
   pinMatter?: string;
-  articleHrefFor: (slug: string) => string;
+  articleReturnQs: string;
   libraryQs: string;
   neighborsBySlug: Record<string, { prev?: { slug: string; reference: string }; next?: { slug: string; reference: string } }>;
 }) {

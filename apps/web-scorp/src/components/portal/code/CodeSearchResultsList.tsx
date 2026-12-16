@@ -9,7 +9,7 @@ export function CodeSearchResultsList({
   highlightTerms,
   corpusKey,
   pinMatter,
-  articleHrefFor,
+  articleReturnQs,
   libraryQs,
   neighborsBySlug,
   pinnedIds,
@@ -19,7 +19,7 @@ export function CodeSearchResultsList({
   highlightTerms: string[];
   corpusKey: string;
   pinMatter?: string;
-  articleHrefFor: (slug: string) => string;
+  articleReturnQs: string;
   libraryQs: string;
   neighborsBySlug: Record<string, { prev?: { slug: string; reference: string }; next?: { slug: string; reference: string } }>;
   pinnedIds: Set<string>;
@@ -48,7 +48,7 @@ export function CodeSearchResultsList({
           highlightTerms={highlightTerms}
           corpusKey={corpusKey}
           pinMatter={pinMatter}
-          articleHref={articleHrefFor(hit.slug)}
+          articleHref={`/portal/code/article/${hit.slug}?${articleReturnQs}`}
           libraryQs={libraryQs}
           neighbors={neighborsBySlug[hit.slug]}
           pinned={pinnedIds.has(hit.id)}

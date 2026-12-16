@@ -101,17 +101,14 @@ export default async function CodeLibraryPage({
     redirect(`/portal/code?${params.toString()}`);
   }
 
-  const articleHref = (slug: string) => {
-    const qs = buildCodeReturnQs({
-      corpus: corpusKey,
-      work: workTab,
-      q: query || undefined,
-      pinMatter,
-      page: page > 1 ? page : undefined,
-      chapter: chapterFilter || undefined,
-    });
-    return `/portal/code/article/${slug}?${qs}`;
-  };
+  const articleReturnQs = buildCodeReturnQs({
+    corpus: corpusKey,
+    work: workTab,
+    q: query || undefined,
+    pinMatter,
+    page: page > 1 ? page : undefined,
+    chapter: chapterFilter || undefined,
+  });
 
   const paginationHref = (p: number) => {
     const params = baseParams();
@@ -153,7 +150,7 @@ export default async function CodeLibraryPage({
 
   const browseIntro = (
     <>
-      <CodePinnedBar corpusKey={corpusKey} articleHrefFor={articleHref} />
+      <CodePinnedBar corpusKey={corpusKey} articleReturnQs={articleReturnQs} />
       <CodeCorpusIntro />
       <CodeCorpusSwitcher corpora={corpora} activeCorpusKey={corpusKey} searchString={switcherQs()} />
       {pinMatter ? (
@@ -218,7 +215,7 @@ export default async function CodeLibraryPage({
               highlightTerms={terms}
               corpusKey={corpusKey}
               pinMatter={pinMatter}
-              articleHrefFor={articleHref}
+              articleReturnQs={articleReturnQs}
               libraryQs={libraryQs}
               neighborsBySlug={neighborsRecord}
             />
@@ -297,7 +294,7 @@ export default async function CodeLibraryPage({
                 <h3 className="font-display mb-3 mt-6 text-lg text-[var(--scorp-gold)]">{a.chapterPath}</h3>
               ) : null}
               <Link
-                href={articleHref(a.slug)}
+                href={`/portal/code/article/${a.slug}?${articleReturnQs}`}
                 className="scorp-card-lift scorp-focus-ring portal-card mb-2 block p-4 text-sm transition-colors hover:border-[var(--scorp-gold)]"
               >
                 <span className="text-[var(--scorp-gold)]">{a.reference}</span>

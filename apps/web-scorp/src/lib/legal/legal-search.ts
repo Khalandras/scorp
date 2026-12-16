@@ -122,27 +122,11 @@ export function buildExcerpt(body: string, terms: string[], radius = 260): strin
   return excerpt;
 }
 
-export function highlightEscapedText(escaped: string, terms: string[]): string {
-  let out = escaped;
-  for (const t of terms.sort((a, b) => b.length - a.length)) {
-    if (t.length < 3) continue;
-    const needle = escapeHtml(t);
-    const re = new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
-    out = out.replace(re, "<mark>$1</mark>");
-  }
-  return out;
-}
-
-/** Texte brut : échappement HTML puis surlignage. */
-export function highlightExcerpt(excerpt: string, terms: string[]): string {
-  return highlightEscapedText(escapeHtml(excerpt), terms);
-}
-
-/** HTML déjà sûr (ex. corps avec liens échappés) : surligne sans toucher aux balises. */
-export function highlightSafeHtml(html: string, terms: string[]): string {
-  const parts = html.split(/(<[^>]+>)/g);
-  return parts.map((part) => (part.startsWith("<") ? part : highlightEscapedText(part, terms))).join("");
-}
+export {
+  highlightEscapedText,
+  highlightExcerpt,
+  highlightSafeHtml,
+} from "@/lib/legal/legal-search-highlight";
 
 export function buildExtractiveSummary(hits: LegalSearchHit[], _question: string): string[] {
   const bullets: string[] = [];

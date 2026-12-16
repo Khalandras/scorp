@@ -6,12 +6,16 @@ import { facadeCode } from "@/content/facade";
 
 type PinRow = { legalArticleId: string; slug: string; reference: string; title: string };
 
+function articleHref(slug: string, articleReturnQs: string) {
+  return `/portal/code/article/${slug}?${articleReturnQs}`;
+}
+
 export function CodePinnedBar({
   corpusKey,
-  articleHrefFor,
+  articleReturnQs,
 }: {
   corpusKey: string;
-  articleHrefFor: (slug: string) => string;
+  articleReturnQs: string;
 }) {
   const [pins, setPins] = useState<PinRow[]>([]);
 
@@ -38,7 +42,7 @@ export function CodePinnedBar({
         {pins.map((p) => (
           <li key={p.legalArticleId}>
             <Link
-              href={articleHrefFor(p.slug)}
+              href={articleHref(p.slug, articleReturnQs)}
               className="rounded border border-[var(--scorp-border)] px-2 py-1 text-xs text-[var(--scorp-text)] hover:border-[var(--scorp-gold)]"
             >
               {p.reference}
