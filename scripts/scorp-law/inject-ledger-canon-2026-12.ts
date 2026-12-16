@@ -1803,6 +1803,37 @@ export async function runInjectLedgerEnrichPass4() {
   );
   edges += 1;
 
+  const kaila =
+    (await findPersonByName("Kaila Shellmaan")) ??
+    (await findPersonByName("Keila Shellmaan"));
+  if (kaila) {
+    const aliases = [...new Set([...kaila.aliases, "Keila Shellmaan"])];
+    if (aliases.length !== kaila.aliases.length) {
+      await scorpDb.ledgerPerson.update({
+        where: { id: kaila.id },
+        data: { aliases },
+      });
+    }
+    const primo = await ensureVehicle("PZR692", "PZR 692", {
+      model: "Primo",
+      notes: `${SRC} · custom`,
+      ownerId: kaila.id,
+    });
+    await upsertLedgerEdge({
+      fromKind: "person",
+      fromId: kaila.id,
+      toKind: "vehicle",
+      toId: primo.id,
+      category: "VEHICLE_USE",
+      label: "Primo custom",
+      certainty: "CONFIRMED",
+      backfillKey: "canon:kaila-primo-pzr692",
+      observation: { note: SRC },
+    });
+    edges += 1;
+    void primo;
+  }
+
   return { edges, persons };
 }
 
