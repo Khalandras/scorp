@@ -4,6 +4,7 @@ import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { hasMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 import { cookies } from "next/headers";
+import { legalArticleMatchesCorpus } from "@/lib/legal/legal-code-pin-corpus";
 
 export async function GET(request: Request) {
   const session = await auth();
@@ -58,8 +59,14 @@ export async function POST(request: Request) {
     body.corpusKey?.trim() ||
     resolveCorpusKey({ cookieCorpus: cookieStore.get(corpusCookieName())?.value });
 
-  const article = await scorpDb.legalArticle.findUnique({ where: { id: body.legalArticleId } });
+  const article = await scorpDb.legalArticle.findUnique({
+    where: { id: body.legalArticleId },
+    select: { id: true, corpusKey: true },
+  });
   if (!article) return NextResponse.json({ error: "not_found" }, { status: 404 });
+  if (!legalArticleMatchesCorpus(article.corpusKey, corpusKey)) {
+    return NextResponse.json({ error: "corpus_mismatch" }, { status: 400 });
+  }
 
   const count = await scorpDb.userLegalArticlePin.count({ where: { userId: user.id } });
   await scorpDb.userLegalArticlePin.upsert({
@@ -69,10 +76,10 @@ export async function POST(request: Request) {
     create: {
       userId: user.id,
       legalArticleId: body.legalArticleId,
-      corpusKey,
+      corpusKey: article.corpusKey,
       sortOrder: count,
     },
-    update: {},
+    update: { corpusKey: article.corpusKey },
   });
   return NextResponse.json({ ok: true });
 }
