@@ -1,0 +1,241 @@
+Conduite dangereuse
+Conduite en contre-sens
+Conduite sans port de casque
+Excès de vitesse 1-10 km/h
+Excès de vitesse 11-20 km/h
+Excès de vitesse 21-30 km/h
+Excès de vitesse 31-50 km/h
+Excès de vitesse 51+ km/h
+Véhicule non réglementaire
+Présence piétonne sur une autoroute
+Stationnement interdit
+Stationnement gênant
+Véhicule dégradé
+Non respect véhicule prioritaire
+Téléphone au volant
+Coups et blessures sans lésion manifeste
+Traumatisme ou blessure de plus de 8 jours
+Mutilation ou infirmité permanente
+Décès sans intention de tuer
+Entrave aux mesures d’assistance et omission de porter secours
+Menace avec une arme
+Décès de la victime
+Fausse alerte
+Mise en danger d’autrui
+Blessures causées
+Refus d’identification
+Comportement menaçant
+Entrave à une enquête
+Dissimulation du visage dans l’espace public
+Visage dissimulé pour commettre une infraction
+Dégradation
+Intention de nuire gravement
+Bien détruit ou inutilisable
+Effraction
+Dégradations importantes
+Effraction suivie d’un vol
+Blessures causées
+Effraction pour braquage
+Revente illicite de stupéfiants
+Conduite en état d'ivresse
+Conduite sans permis
+Harcèlement
+Abus d’autorité ou de confiance
+Victime vulnérable
+Graves conséquences physiques ou mentales
+Refus d’obtempérer
+Dégradation grave du domaine public
+Mise en danger de vies
+Délit de fuite
+Blessures graves
+Décès d’une personne
+Manifestation illicite
+Menace grave à l’ordre public
+Dégradations
+Violences sur des personnes
+Trouble à l’ordre public
+En réunion avec coups
+En réunion avec violences graves
+En réunion avec destructions
+Entrée illégale sur le territoire
+Séjour illégal sur le territoire
+Diffamation
+Diffusion par média
+Fonctionnaire ou élu visé
+Motif discriminatoire
+Menace
+Fonctionnaire ou élu visé
+Menace sous condition
+Groupe visé pour motif discriminatoire
+Menace de mort
+Vol
+Vol en réunion
+Abus d’une fonction publique
+Dégradations associées
+Violation de propriété privée
+Intention de causer des dommages
+Préparation d’une autre infraction
+Acquisition non réglementaire d’armes de catégorie C
+Exhibition d’une arme
+Lieu très fréquenté
+Présence de mineurs
+Possession illicite de stupéfiants
+Lieu public sensible
+Établissement accueillant des mineurs
+Quantité supérieure au seuil légal
+Récidive
+Détournement de fonds
+Mise en danger de la vie d’autrui
+Provocation au suicide
+Décès de la victime
+Non-signalement d’une suspicion de trafic d’organes par un professionnel de santé
+Participation à une fusillade
+Lieu public très fréquenté
+École, lieu pour mineurs ou lieu de culte
+Trafic d’êtres humains et aide à l’immigration illégale
+Outrage à la justice
+Outrage public ou diffusé
+Violences associées
+Parjure
+Entrave à une opération de police
+Entrave en réunion
+Menaces contre les forces de l’ordre
+Violences contre les forces de l’ordre
+Fuite ou évasion facilitée
+Enquête ou arrestation gravement compromise
+Recel
+Activité habituelle ou organisée
+Au profit d’une organisation criminelle
+Armes, explosifs ou matériel dangereux
+Biens publics ou de secours
+Produit direct d’un crime
+Usurpation d’identité
+Identité utilisée pour un délit
+Identité utilisée pour un crime
+Usurpation de fonction
+Usage d’un équipement officiel
+Obtention d’un avantage
+Atteinte aux droits ou libertés
+Usurpation d’une autorité publique
+Faux et usage de faux
+Obtention d’un avantage important
+Sous couvert d’une fonction publique
+Atteinte à la liberté individuelle (abus de pouvoir)
+Préjudice grave à la victime
+Atteinte au secret professionnel
+Conséquences graves de la divulgation
+Exercice illégal du droit
+Préjudice important aux parties
+Possession non autorisée d’équipement gouvernemental
+Infraction commise en réunion
+Équipement permettant une usurpation
+Équipement destiné à faciliter un délit
+Équipement destiné à faciliter un crime
+Arme, munitions ou matériel tactique
+Matériel classifié ou sensible
+Braquage
+Braquage d’un distributeur
+Braquage d’une supérette
+Braquage d’une banque Fleeca
+Braquage d’un fourgon blindé
+Braquage d’une bijouterie
+Braquage de la Pacific Bank
+Blessures graves
+Décès d’une personne
+Extorsion
+Victime vulnérable
+Violences physiques
+Escroquerie
+Préjudice de grande valeur
+Au profit d’une organisation criminelle
+Incendie criminel (ARSON)
+Dissimulation d’une autre infraction
+Au profit d’une organisation criminelle
+Bâtiment public ou infrastructure critique
+Bâtiment occupé
+Mise en danger de vies
+Blessures graves
+Décès d’une personne
+But terroriste
+Acquisition non réglementaire d’armes de catégorie B
+Trafic d’armes
+Armes de catégorie B
+Armes de catégorie A
+Trafic de stupéfiants — instigateur
+Personne vulnérable exploitée
+Mineur exploité
+Participation à un réseau organisé
+Direction ou financement du réseau
+Blanchiment
+Fraude fiscale
+Meurtre au premier degré (assassinat)
+Victime vulnérable
+Meurtre pendant un cambriolage
+Meurtre pendant un vol
+Meurtre pendant un incendie criminel
+Meurtre pendant un enlèvement
+Abus de pouvoir
+Magistrat ou agent public visé
+Acte terroriste
+Meurtre au second degré (homicide volontaire)
+Homicide involontaire
+Séquestration
+Séquestreur armé
+Séquestration pour faciliter un vol
+Blessure corporelle
+Séquestration pour faciliter un crime
+Entrave à une fonction publique
+But de terroriser la victime
+Blessures graves
+Kidnapping
+Demande de rançon ou avantage
+Fonctionnaire, élu ou agent public visé
+Victime mineure
+Violences graves
+Actes de torture
+Agression sexuelle
+Décès de la victime
+Torture
+Torture d’une gravité extrême
+Décès de la victime
+Vol d’organe
+Victime âgée ou handicapée
+Victime mineure
+Blessures graves
+Décès de la victime
+Trafic d’organe
+Personne vulnérable impliquée
+Mineur impliqué
+Évasion
+Évasion par effraction
+Évasion facilitée par corruption
+Violence ou menace
+Obstruction à la justice
+Aide apportée à un fugitif
+Enquête ou preuves gravement compromises
+Corruption
+Secret d’une enquête ou procédure
+Haut responsable impliqué
+Privatisation des libertés
+Répression d’une opposition politique
+Maintien d’un pouvoir illégitime
+Séparatisme (concernant des civils)
+Dirigeant public impliqué
+Séparation imposée par la force
+Atteinte à l’intégrité territoriale
+Cumul des trois circonstances
+Coup d’État
+Déstabilisation grave des institutions
+Pertes humaines importantes
+Terrorisme
+École, hôpital ou infrastructure critique
+Explosifs ou moyens de destruction massive
+Plusieurs victimes gravement blessées
+Un ou plusieurs décès
+Association de malfaiteurs
+Organisation structurée ou hiérarchisée
+Armes, explosifs ou matériel dangereux
+Direction ou financement du groupe
+Préparation de crimes violents
+Acquisition non réglementaire d’armes de catégorie A
+Non-respect des obligations des commerçants d’armes

@@ -20,7 +20,7 @@ export function chargesToWorkspaceLines(charges: ChargeRow[], chargeIds?: string
     aggravantIds: [],
     attempt: false,
     complicity: false,
-    lawyerPresent: true,
+    lawyerPresent: false,
     selectedTier: "nominal",
   }));
 }

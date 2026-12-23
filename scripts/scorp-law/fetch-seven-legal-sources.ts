@@ -55,13 +55,14 @@ function pickTextCell(cells: string[]): string {
   return middle;
 }
 
-async function fetchSheetCsv(spreadsheetId: string, gid: number): Promise<string> {
-  const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&gid=${gid}`;
+async function fetchSheetCsv(spreadsheetId: string, sheetTitle: string, gid: number): Promise<string> {
+  const base = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv`;
+  const url = `${base}&sheet=${encodeURIComponent(sheetTitle)}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} gid=${gid} ${url}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} sheet=${sheetTitle} gid=${gid} ${url}`);
   const body = await res.text();
   if (body.length < 20 || body.includes("<!DOCTYPE html")) {
-    throw new Error(`Réponse invalide pour gid=${gid} (auth ou gid absent)`);
+    throw new Error(`Réponse invalide pour sheet=${sheetTitle} (auth ou onglet absent)`);
   }
   return body;
 }
@@ -90,7 +91,7 @@ async function fetchCorpus(entry: CorpusRegistryEntry) {
   let badGidCount = 0;
 
   for (const sheet of meta.sheets) {
-    const csvRaw = await fetchSheetCsv(entry.spreadsheetId, sheet.gid);
+    const csvRaw = await fetchSheetCsv(entry.spreadsheetId, sheet.title, sheet.gid);
     writeFileSync(path.join(csvDir, `${sheet.slug}.csv`), csvRaw, "utf8");
 
     const rows = parseCsvRows(csvRaw);

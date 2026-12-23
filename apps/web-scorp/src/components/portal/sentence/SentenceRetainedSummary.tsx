@@ -27,7 +27,14 @@ export function SentenceRetainedSummary({
         Maximum dossier : {formatFine(result.maxFine)} · {formatCustodyMinutes(result.maxCustodyMinutes)}
       </p>
       {globalLawyer ? (
-        <p className="text-xs text-[var(--scorp-gold)]">{sentenceGlobalLawyerLabel}</p>
+        <>
+          <p className="text-xs text-[var(--scorp-gold)]">{sentenceGlobalLawyerLabel}</p>
+          <p className="text-xs text-[var(--scorp-muted)]">
+            Sous-total chefs (avant −10 %) :{" "}
+            {formatFine(result.lines.reduce((a, l) => a + l.retainedFine, 0))} ·{" "}
+            {formatCustodyMinutes(result.lines.reduce((a, l) => a + l.retainedCustodyMinutes, 0))}
+          </p>
+        </>
       ) : null}
       <ul className="space-y-2 text-xs text-[var(--scorp-muted)]">
         {result.lines.map((l) => (

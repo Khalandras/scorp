@@ -89,6 +89,6 @@ export function chargesToSentenceLines(
       aggravantIds: [],
       attempt: false,
       complicity: false,
-      lawyerPresent: true,
+      lawyerPresent: false,
     }));
 }

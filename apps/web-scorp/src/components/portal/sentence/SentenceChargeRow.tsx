@@ -70,14 +70,6 @@ export function SentenceChargeRow({
           />
           Complicité
         </label>
-        <label className="flex items-center gap-2 text-xs">
-          <input
-            type="checkbox"
-            checked={line.lawyerPresent}
-            onChange={(e) => onChange({ ...line, lawyerPresent: e.target.checked })}
-          />
-          Avocat (ligne)
-        </label>
       </div>
       {aggravants.length > 0 ? (
         <div className="mt-2 space-y-1">

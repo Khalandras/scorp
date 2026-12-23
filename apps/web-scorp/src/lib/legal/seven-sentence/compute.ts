@@ -88,14 +88,14 @@ export function computeSentence(
 ): SentenceComputeResult {
   const corpusKey = options.corpusKey;
   const { version } = loadSentenceCorpus(corpusKey);
-  const globalLawyer = options.globalLawyer ?? lines.some((l) => l.lawyerPresent);
+  const globalLawyer = options.globalLawyer === true;
 
   const results: SentenceLineResult[] = [];
   const allSpecials = new Set<string>();
   let maxFine = 0;
   let maxCustodyMinutes = 0;
-  let retainedFine = 0;
-  let retainedCustodyMinutes = 0;
+  let retainedFineBeforeLawyer = 0;
+  let retainedCustodyMinutesBeforeLawyer = 0;
   let hasCrime = false;
   let hasDelitMineur = false;
   let hasDelitMajeur = false;
@@ -118,22 +118,15 @@ export function computeSentence(
     base.specials.forEach((s) => allSpecials.add(s));
 
     const selectedTier = normalizeSelectedTier(line.selectedTier);
-    const tierEl = isTierEligible(selectedTier, {
-      globalLawyer,
-      lawyerOnLine: line.lawyerPresent,
-    });
+    const tierEl = isTierEligible(selectedTier, { globalLawyer });
     const retained = applyTier(base.maxFine, base.maxCustodyMinutes, selectedTier);
     const useRetained = tierEl.eligible ? retained : applyTier(base.maxFine, base.maxCustodyMinutes, "nominal");
 
-    let lineRetainedFine = useRetained.fine;
-    let lineRetainedMinutes = useRetained.minutes;
-    if (globalLawyer || line.lawyerPresent) {
-      lineRetainedFine = Math.round(lineRetainedFine * 0.9);
-      lineRetainedMinutes = Math.round(lineRetainedMinutes * 0.9);
-    }
+    const lineRetainedFine = useRetained.fine;
+    const lineRetainedMinutes = useRetained.minutes;
 
-    retainedFine += lineRetainedFine;
-    retainedCustodyMinutes += lineRetainedMinutes;
+    retainedFineBeforeLawyer += lineRetainedFine;
+    retainedCustodyMinutesBeforeLawyer += lineRetainedMinutes;
 
     results.push({
       ...base,
@@ -149,6 +142,13 @@ export function computeSentence(
   }
 
   const judgeRequired = tierRequiresJudge({ hasCrime, hasDelitMajeur, maxFine });
+
+  let retainedFine = retainedFineBeforeLawyer;
+  let retainedCustodyMinutes = retainedCustodyMinutesBeforeLawyer;
+  if (globalLawyer) {
+    retainedFine = Math.round(retainedFineBeforeLawyer * 0.9);
+    retainedCustodyMinutes = Math.round(retainedCustodyMinutesBeforeLawyer * 0.9);
+  }
 
   return {
     schemaVersion: SENTENCE_SCHEMA_VERSION,

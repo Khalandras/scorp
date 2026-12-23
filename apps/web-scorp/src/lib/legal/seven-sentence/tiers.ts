@@ -40,10 +40,10 @@ export function applyTier(maxFine: number, maxCustodyMinutes: number, tier: Sent
 
 export function isTierEligible(
   tier: SentenceTierId,
-  opts: { globalLawyer: boolean; lawyerOnLine: boolean },
+  opts: { globalLawyer: boolean },
 ): { eligible: boolean; ineligibleReason?: string } {
   if (tier !== "min1" && tier !== "min2") return { eligible: true };
-  if (opts.globalLawyer || opts.lawyerOnLine) return { eligible: true };
+  if (opts.globalLawyer) return { eligible: true };
   return {
     eligible: false,
     ineligibleReason:

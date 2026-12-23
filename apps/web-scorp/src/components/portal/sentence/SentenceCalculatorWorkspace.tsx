@@ -141,7 +141,7 @@ export function SentenceCalculatorWorkspace({
           aggravantIds: [],
           attempt: false,
           complicity: false,
-          lawyerPresent: true,
+          lawyerPresent: false,
           selectedTier: "nominal",
         }));
         setLines(nextLines);

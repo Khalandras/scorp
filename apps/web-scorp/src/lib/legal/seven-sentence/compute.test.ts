@@ -18,17 +18,17 @@ describe("computeSentence Seven WL", () => {
         selectedTier: "min1",
       },
     ]);
-    assert.equal(result.maxFine, 7000);
+    assert.equal(result.maxFine, 17500);
     assert.equal(result.maxCustodyMinutes, 35);
     const line = result.lines[0]!;
     const min1 = applyTier(line.maxFine, line.maxCustodyMinutes, "min1");
-    assert.equal(min1.fine, 1400);
+    assert.equal(min1.fine, 3500);
     assert.equal(min1.minutes, 7);
     assert.equal(line.tierEligible, false);
     assert.equal(line.retainedFine, applyTier(line.maxFine, line.maxCustodyMinutes, "nominal").fine);
   });
 
-  it("MIN 1/2 éligibles avec avocat", () => {
+  it("MIN 1/2 éligibles avec avocat dossier", () => {
     const result = computeSentence(
       [
         {
@@ -38,7 +38,7 @@ describe("computeSentence Seven WL", () => {
           aggravantIds: [],
           attempt: false,
           complicity: false,
-          lawyerPresent: true,
+          lawyerPresent: false,
           selectedTier: "min1",
         },
       ],
@@ -47,7 +47,8 @@ describe("computeSentence Seven WL", () => {
     const line = result.lines[0]!;
     assert.equal(line.tierEligible, true);
     const rawMin1 = applyTier(line.maxFine, line.maxCustodyMinutes, "min1").fine;
-    assert.equal(line.retainedFine, Math.round(rawMin1 * 0.9));
+    assert.equal(line.retainedFine, rawMin1);
+    assert.equal(result.retainedFine, Math.round(rawMin1 * 0.9));
   });
 
   it("réduction 10 pour cent avec avocat dossier sur palier nominal", () => {
@@ -119,7 +120,25 @@ describe("computeSentence Seven WL", () => {
     assert.ok(short.retainedFine < full.retainedFine);
   });
 
-  it("deux chefs paliers différents = somme des retained", () => {
+  it("remise avocat sur total dossier (pas par chef)", () => {
+    const line = {
+      clientLineId: "a",
+      infractionId: "CIRC_CONTRESENS",
+      qty: 1,
+      aggravantIds: [] as string[],
+      attempt: false,
+      complicity: false,
+      lawyerPresent: false,
+      selectedTier: "min1" as const,
+    };
+    const r = computeSentence([line, { ...line, clientLineId: "b" }], { globalLawyer: true });
+    const subtotal = r.lines.reduce((acc, l) => acc + l.retainedFine, 0);
+    const perLineDiscount = r.lines.reduce((acc, l) => acc + Math.round(l.retainedFine * 0.9), 0);
+    assert.equal(r.retainedFine, Math.round(subtotal * 0.9));
+    assert.notEqual(r.retainedFine, perLineDiscount);
+  });
+
+  it("deux chefs paliers différents = somme des retained ligne", () => {
     const r = computeSentence([
       {
         clientLineId: "a",

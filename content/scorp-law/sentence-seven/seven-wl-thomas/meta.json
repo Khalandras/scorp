@@ -1,9 +1,9 @@
 {
   "corpusKey": "seven-wl-thomas",
   "spreadsheetId": "1B6bYqqM5Gs0o5gKrO2b6f-2edjPD96h3KzkOxerUugU",
-  "importedAt": "2026-12-08",
-  "infractionCount": 84,
-  "aggravantCount": 159,
+  "importedAt": "2026-12-23",
+  "infractionCount": 83,
+  "aggravantCount": 158,
   "tierMultipliers": {
     "min1": 0.2,
     "min2": 0.4,

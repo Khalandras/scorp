@@ -4,7 +4,7 @@
     "article": "CIRCULATION",
     "label": "Conduite dangereuse",
     "category": "Contravention",
-    "fineBase": 400,
+    "fineBase": 1250,
     "custodyMinutesBase": 10,
     "aggravants": []
   },
@@ -13,7 +13,7 @@
     "article": "CIRCULATION",
     "label": "Conduite en contre-sens",
     "category": "Contravention",
-    "fineBase": 60,
+    "fineBase": 125,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -22,7 +22,7 @@
     "article": "CIRCULATION",
     "label": "Conduite sans port de casque",
     "category": "Contravention",
-    "fineBase": 150,
+    "fineBase": 375,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -31,7 +31,7 @@
     "article": "CIRCULATION",
     "label": "Excès de vitesse 1-10 km/h",
     "category": "Contravention",
-    "fineBase": 60,
+    "fineBase": 125,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -40,7 +40,7 @@
     "article": "CIRCULATION",
     "label": "Excès de vitesse 11-20 km/h",
     "category": "Contravention",
-    "fineBase": 125,
+    "fineBase": 250,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -49,7 +49,7 @@
     "article": "CIRCULATION",
     "label": "Excès de vitesse 21-30 km/h",
     "category": "Contravention",
-    "fineBase": 175,
+    "fineBase": 375,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -58,7 +58,7 @@
     "article": "CIRCULATION",
     "label": "Excès de vitesse 31-50 km/h",
     "category": "Contravention",
-    "fineBase": 225,
+    "fineBase": 500,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -67,7 +67,7 @@
     "article": "CIRCULATION",
     "label": "Excès de vitesse 51+ km/h",
     "category": "Contravention",
-    "fineBase": 300,
+    "fineBase": 625,
     "custodyMinutesBase": 0,
     "specialNote": "Retrait du permis pendant 48 heures",
     "aggravants": []
@@ -77,7 +77,7 @@
     "article": "CIRCULATION",
     "label": "Véhicule non réglementaire",
     "category": "Contravention",
-    "fineBase": 200,
+    "fineBase": 500,
     "custodyMinutesBase": 0,
     "specialNote": "Saisie du véhicule",
     "aggravants": []
@@ -87,7 +87,7 @@
     "article": "CIRCULATION",
     "label": "Présence piétonne sur une autoroute",
     "category": "Contravention",
-    "fineBase": 35,
+    "fineBase": 75,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -96,7 +96,7 @@
     "article": "CIRCULATION",
     "label": "Stationnement interdit",
     "category": "Contravention",
-    "fineBase": 100,
+    "fineBase": 250,
     "custodyMinutesBase": 0,
     "specialNote": "Mise en fourrière si conducteur absent",
     "aggravants": []
@@ -106,7 +106,7 @@
     "article": "CIRCULATION",
     "label": "Stationnement gênant",
     "category": "Contravention",
-    "fineBase": 75,
+    "fineBase": 150,
     "custodyMinutesBase": 0,
     "specialNote": "Sabot si conducteur absent ; libération après paiement de la fourrière",
     "aggravants": []
@@ -116,7 +116,7 @@
     "article": "CIRCULATION",
     "label": "Véhicule dégradé",
     "category": "Contravention",
-    "fineBase": 75,
+    "fineBase": 150,
     "custodyMinutesBase": 0,
     "specialNote": "Rappel à l'ordre si coopération ; immobilisation si opposition",
     "aggravants": []
@@ -126,7 +126,7 @@
     "article": "CIRCULATION",
     "label": "Non-respect d'un véhicule prioritaire",
     "category": "Contravention",
-    "fineBase": 250,
+    "fineBase": 625,
     "custodyMinutesBase": 0,
     "aggravants": []
   },
@@ -135,7 +135,7 @@
     "article": "CIRCULATION",
     "label": "Téléphone au volant",
     "category": "Contravention",
-    "fineBase": 100,
+    "fineBase": 250,
     "custodyMinutesBase": 0,
     "specialNote": "Amende à compléter",
     "aggravants": []
@@ -145,7 +145,7 @@
     "article": "Art. 206",
     "label": "Coups et blessures sans lésion manifeste",
     "category": "Contravention",
-    "fineBase": 200,
+    "fineBase": 500,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -153,7 +153,7 @@
         "infractionId": "ART206",
         "article": "206 Cir.Agg",
         "label": "Traumatisme ou blessure de plus de 8 jours",
-        "fineExtra": 500,
+        "fineExtra": 1500,
         "custodyMinutesExtra": 5
       },
       {
@@ -161,7 +161,7 @@
         "infractionId": "ART206",
         "article": "206 Cir.Agg",
         "label": "Mutilation ou infirmité permanente",
-        "fineExtra": 2000,
+        "fineExtra": 6000,
         "custodyMinutesExtra": 16
       },
       {
@@ -169,7 +169,7 @@
         "infractionId": "ART206",
         "article": "206 Cir.Agg",
         "label": "Décès sans intention de tuer",
-        "fineExtra": 5000,
+        "fineExtra": 12000,
         "custodyMinutesExtra": 0
       }
     ]
@@ -179,7 +179,7 @@
     "article": "Art. 303",
     "label": "Entrave aux mesures d’assistance et omission de porter secours",
     "category": "Contravention",
-    "fineBase": 500,
+    "fineBase": 1500,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -187,7 +187,7 @@
         "infractionId": "ART303",
         "article": "303 Cir.Agg",
         "label": "Menace avec une arme",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -195,7 +195,7 @@
         "infractionId": "ART303",
         "article": "303 Cir.Agg",
         "label": "Décès de la victime",
-        "fineExtra": 2500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 15
       }
     ]
@@ -205,7 +205,7 @@
     "article": "Art. 304",
     "label": "Fausse alerte",
     "category": "Contravention",
-    "fineBase": 400,
+    "fineBase": 1250,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -213,7 +213,7 @@
         "infractionId": "ART304",
         "article": "304 Cir.Agg",
         "label": "Mise en danger d’autrui",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 0
       },
       {
@@ -221,7 +221,7 @@
         "infractionId": "ART304",
         "article": "304 Cir.Agg",
         "label": "Blessures causées",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       }
     ]
@@ -231,7 +231,7 @@
     "article": "Art. 305",
     "label": "Refus d’identification",
     "category": "Contravention",
-    "fineBase": 150,
+    "fineBase": 400,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -239,7 +239,7 @@
         "infractionId": "ART305",
         "article": "305 Cir.Agg",
         "label": "Comportement menaçant",
-        "fineExtra": 100,
+        "fineExtra": 250,
         "custodyMinutesExtra": 0
       },
       {
@@ -247,7 +247,7 @@
         "infractionId": "ART305",
         "article": "305 Cir.Agg",
         "label": "Entrave à une enquête",
-        "fineExtra": 250,
+        "fineExtra": 625,
         "custodyMinutesExtra": 1
       }
     ]
@@ -257,7 +257,7 @@
     "article": "Art. 306",
     "label": "Dissimulation du visage dans l’espace public",
     "category": "Contravention",
-    "fineBase": 150,
+    "fineBase": 400,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -265,7 +265,7 @@
         "infractionId": "ART306",
         "article": "306 Cir.Agg",
         "label": "Visage dissimulé pour commettre une infraction",
-        "fineExtra": 250,
+        "fineExtra": 750,
         "custodyMinutesExtra": 1
       }
     ]
@@ -275,7 +275,7 @@
     "article": "Art. 406",
     "label": "Dégradation",
     "category": "Contravention",
-    "fineBase": 400,
+    "fineBase": 1250,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -283,7 +283,7 @@
         "infractionId": "ART406",
         "article": "406 Cir.Agg",
         "label": "Intention de nuire gravement",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 0
       },
       {
@@ -291,7 +291,7 @@
         "infractionId": "ART406",
         "article": "406 Cir.Agg",
         "label": "Bien détruit ou inutilisable",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       }
     ]
@@ -301,7 +301,7 @@
     "article": "Art. 408",
     "label": "Effraction",
     "category": "Contravention",
-    "fineBase": 400,
+    "fineBase": 1250,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
@@ -309,7 +309,7 @@
         "infractionId": "ART408",
         "article": "408 Cir.Agg",
         "label": "Dégradations importantes",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 2
       },
       {
@@ -317,7 +317,7 @@
         "infractionId": "ART408",
         "article": "408 Cir.Agg",
         "label": "Effraction suivie d’un vol",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 5
       },
       {
@@ -325,7 +325,7 @@
         "infractionId": "ART408",
         "article": "408 Cir.Agg",
         "label": "Blessures causées",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 7
       },
       {
@@ -333,17 +333,27 @@
         "infractionId": "ART408",
         "article": "408 Cir.Agg",
         "label": "Effraction pour braquage",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       }
     ]
+  },
+  {
+    "id": "ART703_2",
+    "article": "Art. 703-2",
+    "label": "Non-respect des obligations des commerçants d’armes",
+    "category": "Contravention",
+    "fineBase": 25000,
+    "custodyMinutesBase": 0,
+    "specialNote": "Suspension de licence ; amende maximale ; prison possible en cas de récidive",
+    "aggravants": []
   },
   {
     "id": "ART802_REVENTE",
     "article": "Art. 802",
     "label": "Revente illicite de stupéfiants",
     "category": "Contravention",
-    "fineBase": 25,
+    "fineBase": 115,
     "custodyMinutesBase": 0,
     "specialNote": "Amende par pochon",
     "aggravants": []
@@ -353,7 +363,7 @@
     "article": "CIRCULATION",
     "label": "Conduite en état d'ivresse",
     "category": "Délit mineur",
-    "fineBase": 500,
+    "fineBase": 1250,
     "custodyMinutesBase": 10,
     "specialNote": "Retrait du permis de conduire",
     "aggravants": []
@@ -363,7 +373,7 @@
     "article": "CIRCULATION",
     "label": "Conduite sans permis",
     "category": "Délit mineur",
-    "fineBase": 200,
+    "fineBase": 500,
     "custodyMinutesBase": 15,
     "specialNote": "Interdiction de passer le permis pendant 48 heures",
     "aggravants": []
@@ -373,7 +383,7 @@
     "article": "Art. 212",
     "label": "Harcèlement",
     "category": "Délit mineur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -381,7 +391,7 @@
         "infractionId": "ART212",
         "article": "212 Cir.Agg",
         "label": "Abus d’autorité ou de confiance",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -389,7 +399,7 @@
         "infractionId": "ART212",
         "article": "212 Cir.Agg",
         "label": "Victime vulnérable",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 4
       },
       {
@@ -397,7 +407,7 @@
         "infractionId": "ART212",
         "article": "212 Cir.Agg",
         "label": "Graves conséquences physiques ou mentales",
-        "fineExtra": 2000,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       }
     ]
@@ -407,7 +417,7 @@
     "article": "Art. 301",
     "label": "Refus d’obtempérer",
     "category": "Délit mineur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -415,7 +425,7 @@
         "infractionId": "ART301",
         "article": "301 Cir.Agg",
         "label": "Dégradation grave du domaine public",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -423,7 +433,7 @@
         "infractionId": "ART301",
         "article": "301 Cir.Agg",
         "label": "Mise en danger de vies",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       }
     ]
@@ -433,7 +443,7 @@
     "article": "Art. 302",
     "label": "Délit de fuite",
     "category": "Délit mineur",
-    "fineBase": 1000,
+    "fineBase": 3750,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -441,7 +451,7 @@
         "infractionId": "ART302",
         "article": "302 Cir.Agg",
         "label": "Blessures graves",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -449,7 +459,7 @@
         "infractionId": "ART302",
         "article": "302 Cir.Agg",
         "label": "Décès d’une personne",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 15
       }
     ]
@@ -459,7 +469,7 @@
     "article": "Art. 307",
     "label": "Manifestation illicite",
     "category": "Délit mineur",
-    "fineBase": 1000,
+    "fineBase": 3750,
     "custodyMinutesBase": 2,
     "aggravants": [
       {
@@ -467,7 +477,7 @@
         "infractionId": "ART307",
         "article": "307 Cir.Agg",
         "label": "Menace grave à l’ordre public",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 1
       },
       {
@@ -475,7 +485,7 @@
         "infractionId": "ART307",
         "article": "307 Cir.Agg",
         "label": "Dégradations",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       },
       {
@@ -483,7 +493,7 @@
         "infractionId": "ART307",
         "article": "307 Cir.Agg",
         "label": "Violences sur des personnes",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 3
       }
     ]
@@ -493,7 +503,7 @@
     "article": "Art. 308",
     "label": "Trouble à l’ordre public",
     "category": "Délit mineur",
-    "fineBase": 250,
+    "fineBase": 750,
     "custodyMinutesBase": 1,
     "aggravants": [
       {
@@ -501,7 +511,7 @@
         "infractionId": "ART308",
         "article": "308 Cir.Agg",
         "label": "En réunion avec coups",
-        "fineExtra": 250,
+        "fineExtra": 750,
         "custodyMinutesExtra": 2
       },
       {
@@ -509,7 +519,7 @@
         "infractionId": "ART308",
         "article": "308 Cir.Agg",
         "label": "En réunion avec violences graves",
-        "fineExtra": 500,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 3
       },
       {
@@ -517,7 +527,7 @@
         "infractionId": "ART308",
         "article": "308 Cir.Agg",
         "label": "En réunion avec destructions",
-        "fineExtra": 500,
+        "fineExtra": 1500,
         "custodyMinutesExtra": 4
       }
     ]
@@ -527,7 +537,7 @@
     "article": "Art. 310-2-1",
     "label": "Entrée illégale sur le territoire",
     "category": "Délit mineur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 30,
     "specialNote": "Peines maximales",
     "aggravants": []
@@ -537,7 +547,7 @@
     "article": "Art. 310-2-2",
     "label": "Séjour illégal sur le territoire",
     "category": "Délit mineur",
-    "fineBase": 1250,
+    "fineBase": 5000,
     "custodyMinutesBase": 60,
     "specialNote": "Peines maximales",
     "aggravants": []
@@ -547,7 +557,7 @@
     "article": "Art. 324",
     "label": "Diffamation",
     "category": "Délit mineur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 2,
     "aggravants": [
       {
@@ -555,7 +565,7 @@
         "infractionId": "ART324",
         "article": "324 Cir.Agg",
         "label": "Diffusion par média",
-        "fineExtra": 500,
+        "fineExtra": 1500,
         "custodyMinutesExtra": 2
       },
       {
@@ -563,7 +573,7 @@
         "infractionId": "ART324",
         "article": "324 Cir.Agg",
         "label": "Fonctionnaire ou élu visé",
-        "fineExtra": 500,
+        "fineExtra": 1500,
         "custodyMinutesExtra": 2
       },
       {
@@ -571,7 +581,7 @@
         "infractionId": "ART324",
         "article": "324 Cir.Agg",
         "label": "Motif discriminatoire",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       }
     ]
@@ -581,7 +591,7 @@
     "article": "Art. 325",
     "label": "Menace",
     "category": "Délit mineur",
-    "fineBase": 1000,
+    "fineBase": 3750,
     "custodyMinutesBase": 3,
     "aggravants": [
       {
@@ -589,7 +599,7 @@
         "infractionId": "ART325",
         "article": "325 Cir.Agg",
         "label": "Fonctionnaire ou élu visé",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       },
       {
@@ -597,7 +607,7 @@
         "infractionId": "ART325",
         "article": "325 Cir.Agg",
         "label": "Menace sous condition",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 3
       },
       {
@@ -605,7 +615,7 @@
         "infractionId": "ART325",
         "article": "325 Cir.Agg",
         "label": "Groupe visé pour motif discriminatoire",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 3
       },
       {
@@ -613,7 +623,7 @@
         "infractionId": "ART325",
         "article": "325 Cir.Agg",
         "label": "Menace de mort",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 5
       }
     ]
@@ -623,7 +633,7 @@
     "article": "Art. 401",
     "label": "Vol",
     "category": "Délit mineur",
-    "fineBase": 500,
+    "fineBase": 1500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -631,7 +641,7 @@
         "infractionId": "ART401",
         "article": "401 Cir.Agg",
         "label": "Vol en réunion",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 5
       },
       {
@@ -639,7 +649,7 @@
         "infractionId": "ART401",
         "article": "401 Cir.Agg",
         "label": "Abus d’une fonction publique",
-        "fineExtra": 1000,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 10
       },
       {
@@ -647,7 +657,7 @@
         "infractionId": "ART401",
         "article": "401 Cir.Agg",
         "label": "Dégradations associées",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       }
     ]
@@ -657,7 +667,7 @@
     "article": "Art. 409",
     "label": "Violation de propriété privée",
     "category": "Délit mineur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 30,
     "specialNote": "Peines maximales",
     "aggravants": [
@@ -666,7 +676,7 @@
         "infractionId": "ART409",
         "article": "409 Cir.Agg",
         "label": "Intention de causer des dommages",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 30
       },
       {
@@ -674,7 +684,7 @@
         "infractionId": "ART409",
         "article": "409 Cir.Agg",
         "label": "Préparation d’une autre infraction",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 60
       }
     ]
@@ -684,32 +694,32 @@
     "article": "Art. 701-3-1",
     "label": "Acquisition non réglementaire d’armes de catégorie C",
     "category": "Délit mineur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 1,
     "aggravants": []
   },
   {
-    "id": "ART705",
-    "article": "Art. 705",
+    "id": "ART704",
+    "article": "Art. 704",
     "label": "Exhibition d’une arme",
     "category": "Délit mineur",
-    "fineBase": 350,
+    "fineBase": 1000,
     "custodyMinutesBase": 0,
     "aggravants": [
       {
-        "id": "ART705::Lieu_très_fréquenté",
-        "infractionId": "ART705",
-        "article": "705 Cir.Agg",
+        "id": "ART704::Lieu_très_fréquenté",
+        "infractionId": "ART704",
+        "article": "704 Cir.Agg",
         "label": "Lieu très fréquenté",
-        "fineExtra": 500,
+        "fineExtra": 1500,
         "custodyMinutesExtra": 1
       },
       {
-        "id": "ART705::Présence_de_mineurs",
-        "infractionId": "ART705",
-        "article": "705 Cir.Agg",
+        "id": "ART704::Présence_de_mineurs",
+        "infractionId": "ART704",
+        "article": "704 Cir.Agg",
         "label": "Présence de mineurs",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       }
     ]
@@ -719,7 +729,7 @@
     "article": "Art. 803",
     "label": "Possession illicite de stupéfiants",
     "category": "Délit mineur",
-    "fineBase": 50,
+    "fineBase": 100,
     "custodyMinutesBase": 5,
     "specialNote": "par pochon",
     "aggravants": [
@@ -728,7 +738,7 @@
         "infractionId": "ART803",
         "article": "803 Cir.Agg",
         "label": "Lieu public sensible",
-        "fineExtra": 500,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       },
       {
@@ -736,7 +746,7 @@
         "infractionId": "ART803",
         "article": "803 Cir.Agg",
         "label": "Établissement accueillant des mineurs",
-        "fineExtra": 1250,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -744,7 +754,7 @@
         "infractionId": "ART803",
         "article": "803 Cir.Agg",
         "label": "Quantité supérieure au seuil légal",
-        "fineExtra": 1000,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -752,7 +762,7 @@
         "infractionId": "ART803",
         "article": "803 Cir.Agg",
         "label": "Récidive",
-        "fineExtra": 1250,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       }
     ]
@@ -762,7 +772,7 @@
     "article": "IRS",
     "label": "Détournement de fonds",
     "category": "Délit majeur",
-    "fineBase": 4000,
+    "fineBase": 12500,
     "custodyMinutesBase": 30,
     "specialNote": "Prix du détournement  + 12 500 $",
     "aggravants": []
@@ -772,7 +782,7 @@
     "article": "Art. 204",
     "label": "Mise en danger de la vie d’autrui",
     "category": "Délit majeur",
-    "fineBase": 750,
+    "fineBase": 2000,
     "custodyMinutesBase": 5,
     "aggravants": []
   },
@@ -781,7 +791,7 @@
     "article": "Art. 205",
     "label": "Provocation au suicide",
     "category": "Délit majeur",
-    "fineBase": 750,
+    "fineBase": 1500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -789,7 +799,7 @@
         "infractionId": "ART205",
         "article": "205 Cir.Agg",
         "label": "Décès de la victime",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 25
       }
     ]
@@ -799,7 +809,7 @@
     "article": "Art. 211-3",
     "label": "Non-signalement d’une suspicion de trafic d’organes par un professionnel de santé",
     "category": "Délit majeur",
-    "fineBase": 20000,
+    "fineBase": 50000,
     "custodyMinutesBase": 5,
     "specialNote": "Interdiction d’exercer jusqu’à 10 ans",
     "aggravants": []
@@ -809,7 +819,7 @@
     "article": "Art. 309",
     "label": "Participation à une fusillade",
     "category": "Délit majeur",
-    "fineBase": 1500,
+    "fineBase": 5000,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -817,7 +827,7 @@
         "infractionId": "ART309",
         "article": "309 Cir.Agg",
         "label": "Lieu public très fréquenté",
-        "fineExtra": 2000,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -825,7 +835,7 @@
         "infractionId": "ART309",
         "article": "309 Cir.Agg",
         "label": "École, lieu pour mineurs ou lieu de culte",
-        "fineExtra": 2500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       }
     ]
@@ -835,7 +845,7 @@
     "article": "Art. 310-2-3",
     "label": "Trafic d’êtres humains et aide à l’immigration illégale",
     "category": "Délit majeur",
-    "fineBase": 15000,
+    "fineBase": 40000,
     "custodyMinutesBase": 10,
     "specialNote": "Peines maximales",
     "aggravants": []
@@ -845,7 +855,7 @@
     "article": "Art. 311",
     "label": "Outrage à la justice",
     "category": "Délit majeur",
-    "fineBase": 2500,
+    "fineBase": 7500,
     "custodyMinutesBase": 1,
     "aggravants": [
       {
@@ -853,7 +863,7 @@
         "infractionId": "ART311",
         "article": "311 Cir.Agg",
         "label": "Outrage public ou diffusé",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 2
       },
       {
@@ -861,7 +871,7 @@
         "infractionId": "ART311",
         "article": "311 Cir.Agg",
         "label": "Violences associées",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 4
       }
     ]
@@ -871,7 +881,7 @@
     "article": "Art. 312",
     "label": "Parjure",
     "category": "Délit majeur",
-    "fineBase": 10000,
+    "fineBase": 30000,
     "custodyMinutesBase": 5,
     "aggravants": []
   },
@@ -880,7 +890,7 @@
     "article": "Art. 315",
     "label": "Entrave à une opération de police",
     "category": "Délit majeur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -888,7 +898,7 @@
         "infractionId": "ART315",
         "article": "315 Cir.Agg",
         "label": "Entrave en réunion",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 2
       },
       {
@@ -896,7 +906,7 @@
         "infractionId": "ART315",
         "article": "315 Cir.Agg",
         "label": "Menaces contre les forces de l’ordre",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -904,7 +914,7 @@
         "infractionId": "ART315",
         "article": "315 Cir.Agg",
         "label": "Violences contre les forces de l’ordre",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -912,7 +922,7 @@
         "infractionId": "ART315",
         "article": "315 Cir.Agg",
         "label": "Fuite ou évasion facilitée",
-        "fineExtra": 1500,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -920,7 +930,7 @@
         "infractionId": "ART315",
         "article": "315 Cir.Agg",
         "label": "Enquête ou arrestation gravement compromise",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 4
       }
     ]
@@ -930,7 +940,7 @@
     "article": "Art. 316",
     "label": "Recel",
     "category": "Délit majeur",
-    "fineBase": 1000,
+    "fineBase": 3750,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -938,7 +948,7 @@
         "infractionId": "ART316",
         "article": "316 Cir.Agg",
         "label": "Activité habituelle ou organisée",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -946,7 +956,7 @@
         "infractionId": "ART316",
         "article": "316 Cir.Agg",
         "label": "Au profit d’une organisation criminelle",
-        "fineExtra": 1000,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 4
       },
       {
@@ -954,7 +964,7 @@
         "infractionId": "ART316",
         "article": "316 Cir.Agg",
         "label": "Armes, explosifs ou matériel dangereux",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -962,7 +972,7 @@
         "infractionId": "ART316",
         "article": "316 Cir.Agg",
         "label": "Biens publics ou de secours",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -970,7 +980,7 @@
         "infractionId": "ART316",
         "article": "316 Cir.Agg",
         "label": "Produit direct d’un crime",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       }
     ]
@@ -980,7 +990,7 @@
     "article": "Art. 317",
     "label": "Usurpation d’identité",
     "category": "Délit majeur",
-    "fineBase": 500,
+    "fineBase": 1500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -988,7 +998,7 @@
         "infractionId": "ART317",
         "article": "317 Cir.Agg",
         "label": "Identité utilisée pour un délit",
-        "fineExtra": 750,
+        "fineExtra": 2000,
         "custodyMinutesExtra": 3
       },
       {
@@ -996,7 +1006,7 @@
         "infractionId": "ART317",
         "article": "317 Cir.Agg",
         "label": "Identité utilisée pour un crime",
-        "fineExtra": 1250,
+        "fineExtra": 3500,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1006,7 +1016,7 @@
     "article": "Art. 318",
     "label": "Usurpation de fonction",
     "category": "Délit majeur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -1014,7 +1024,7 @@
         "infractionId": "ART318",
         "article": "318 Cir.Agg",
         "label": "Usage d’un équipement officiel",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 2
       },
       {
@@ -1022,7 +1032,7 @@
         "infractionId": "ART318",
         "article": "318 Cir.Agg",
         "label": "Obtention d’un avantage",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -1030,7 +1040,7 @@
         "infractionId": "ART318",
         "article": "318 Cir.Agg",
         "label": "Atteinte aux droits ou libertés",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -1038,7 +1048,7 @@
         "infractionId": "ART318",
         "article": "318 Cir.Agg",
         "label": "Usurpation d’une autorité publique",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1048,7 +1058,7 @@
     "article": "Art. 319",
     "label": "Faux et usage de faux",
     "category": "Délit majeur",
-    "fineBase": 1500,
+    "fineBase": 4250,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -1056,7 +1066,7 @@
         "infractionId": "ART319",
         "article": "319 Cir.Agg",
         "label": "Obtention d’un avantage important",
-        "fineExtra": 750,
+        "fineExtra": 2000,
         "custodyMinutesExtra": 3
       },
       {
@@ -1064,7 +1074,7 @@
         "infractionId": "ART319",
         "article": "319 Cir.Agg",
         "label": "Sous couvert d’une fonction publique",
-        "fineExtra": 1250,
+        "fineExtra": 3250,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1074,7 +1084,7 @@
     "article": "Art. 321",
     "label": "Atteinte à la liberté individuelle (abus de pouvoir)",
     "category": "Délit majeur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -1082,7 +1092,7 @@
         "infractionId": "ART321",
         "article": "321 Cir.Agg",
         "label": "Préjudice grave à la victime",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       }
     ]
@@ -1092,7 +1102,7 @@
     "article": "Art. 322",
     "label": "Atteinte au secret professionnel",
     "category": "Délit majeur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 2,
     "aggravants": [
       {
@@ -1100,7 +1110,7 @@
         "infractionId": "ART322",
         "article": "322 Cir.Agg",
         "label": "Conséquences graves de la divulgation",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1110,7 +1120,7 @@
     "article": "Art. 323",
     "label": "Exercice illégal du droit",
     "category": "Délit majeur",
-    "fineBase": 5000,
+    "fineBase": 15000,
     "custodyMinutesBase": 2,
     "aggravants": [
       {
@@ -1118,7 +1128,7 @@
         "infractionId": "ART323",
         "article": "323 Cir.Agg",
         "label": "Préjudice important aux parties",
-        "fineExtra": 7500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1128,7 +1138,7 @@
     "article": "Art. 402",
     "label": "Possession non autorisée d’équipement gouvernemental",
     "category": "Délit majeur",
-    "fineBase": 1750,
+    "fineBase": 5000,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -1136,7 +1146,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Infraction commise en réunion",
-        "fineExtra": 400,
+        "fineExtra": 1250,
         "custodyMinutesExtra": 2
       },
       {
@@ -1144,7 +1154,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Équipement permettant une usurpation",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -1152,7 +1162,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Équipement destiné à faciliter un délit",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -1160,7 +1170,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Équipement destiné à faciliter un crime",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -1168,7 +1178,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Arme, munitions ou matériel tactique",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -1176,7 +1186,7 @@
         "infractionId": "ART402",
         "article": "402 Cir.Agg",
         "label": "Matériel classifié ou sensible",
-        "fineExtra": 2000,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 7
       }
     ]
@@ -1186,7 +1196,7 @@
     "article": "Art. 403",
     "label": "Braquage",
     "category": "Délit majeur",
-    "fineBase": 150,
+    "fineBase": 500,
     "custodyMinutesBase": 5,
     "aggravants": [
       {
@@ -1194,7 +1204,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage d’un distributeur",
-        "fineExtra": 100,
+        "fineExtra": 250,
         "custodyMinutesExtra": 2
       },
       {
@@ -1202,7 +1212,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage d’une supérette",
-        "fineExtra": 200,
+        "fineExtra": 500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1210,7 +1220,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage d’une banque Fleeca",
-        "fineExtra": 2850,
+        "fineExtra": 10750,
         "custodyMinutesExtra": 10
       },
       {
@@ -1218,7 +1228,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage d’un fourgon blindé",
-        "fineExtra": 4000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1226,7 +1236,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage d’une bijouterie",
-        "fineExtra": 4850,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 20
       },
       {
@@ -1234,7 +1244,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Braquage de la Pacific Bank",
-        "fineExtra": 29850,
+        "fineExtra": 125000,
         "custodyMinutesExtra": 20
       },
       {
@@ -1242,7 +1252,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Blessures graves",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       },
       {
@@ -1250,7 +1260,7 @@
         "infractionId": "ART403",
         "article": "403 Cir.Agg",
         "label": "Décès d’une personne",
-        "fineExtra": 7500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 30
       }
     ]
@@ -1260,7 +1270,7 @@
     "article": "Art. 404",
     "label": "Extorsion",
     "category": "Délit majeur",
-    "fineBase": 1250,
+    "fineBase": 3750,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1268,7 +1278,7 @@
         "infractionId": "ART404",
         "article": "404 Cir.Agg",
         "label": "Victime vulnérable",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 3
       },
       {
@@ -1276,7 +1286,7 @@
         "infractionId": "ART404",
         "article": "404 Cir.Agg",
         "label": "Violences physiques",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1286,7 +1296,7 @@
     "article": "Art. 405",
     "label": "Escroquerie",
     "category": "Délit majeur",
-    "fineBase": 750,
+    "fineBase": 2500,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1294,7 +1304,7 @@
         "infractionId": "ART405",
         "article": "405 Cir.Agg",
         "label": "Préjudice de grande valeur",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1302,7 +1312,7 @@
         "infractionId": "ART405",
         "article": "405 Cir.Agg",
         "label": "Au profit d’une organisation criminelle",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       }
     ]
@@ -1312,7 +1322,7 @@
     "article": "Art. 407",
     "label": "Incendie criminel (ARSON)",
     "category": "Délit majeur",
-    "fineBase": 3500,
+    "fineBase": 10000,
     "custodyMinutesBase": 15,
     "aggravants": [
       {
@@ -1320,7 +1330,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Dissimulation d’une autre infraction",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1328,7 +1338,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Au profit d’une organisation criminelle",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       },
       {
@@ -1336,7 +1346,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Bâtiment public ou infrastructure critique",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1344,7 +1354,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Bâtiment occupé",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1352,7 +1362,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Mise en danger de vies",
-        "fineExtra": 5000,
+        "fineExtra": 12500,
         "custodyMinutesExtra": 15
       },
       {
@@ -1360,7 +1370,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Blessures graves",
-        "fineExtra": 6000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1368,7 +1378,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "Décès d’une personne",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 50,
         "specialNote": "Réclusion à perpétuité possible"
       },
@@ -1377,7 +1387,7 @@
         "infractionId": "ART407",
         "article": "407 Cir.Agg",
         "label": "But terroriste",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 50,
         "specialNote": "Peine de mort possible"
       }
@@ -1388,32 +1398,32 @@
     "article": "Art. 701-3-2",
     "label": "Acquisition non réglementaire d’armes de catégorie B",
     "category": "Délit majeur",
-    "fineBase": 2000,
+    "fineBase": 6250,
     "custodyMinutesBase": 2,
     "aggravants": []
   },
   {
-    "id": "ART704",
-    "article": "Art. 704",
-    "label": "Vente illégale d’une arme à feu",
+    "id": "ART702",
+    "article": "Art. 702",
+    "label": "Trafic d’armes",
     "category": "Délit majeur",
-    "fineBase": 5000,
-    "custodyMinutesBase": 0,
+    "fineBase": 15000,
+    "custodyMinutesBase": 5,
     "aggravants": [
       {
-        "id": "ART704::Armes_de_catégorie_B",
-        "infractionId": "ART704",
+        "id": "ART702::Armes_de_catégorie_B",
+        "infractionId": "ART702",
         "article": "702 Cir.Agg",
         "label": "Armes de catégorie B",
-        "fineExtra": 3000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 2
       },
       {
-        "id": "ART704::Armes_de_catégorie_A",
-        "infractionId": "ART704",
+        "id": "ART702::Armes_de_catégorie_A",
+        "infractionId": "ART702",
         "article": "702 Cir.Agg",
         "label": "Armes de catégorie A",
-        "fineExtra": 6000,
+        "fineExtra": 20000,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1423,7 +1433,7 @@
     "article": "Art. 802",
     "label": "Trafic de stupéfiants — instigateur",
     "category": "Délit majeur",
-    "fineBase": 3500,
+    "fineBase": 15000,
     "custodyMinutesBase": 20,
     "aggravants": [
       {
@@ -1431,7 +1441,7 @@
         "infractionId": "ART802_TRAFIC",
         "article": "802 Cir.Agg",
         "label": "Personne vulnérable exploitée",
-        "fineExtra": 2500,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1439,7 +1449,7 @@
         "infractionId": "ART802_TRAFIC",
         "article": "802 Cir.Agg",
         "label": "Mineur exploité",
-        "fineExtra": 4000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1447,7 +1457,7 @@
         "infractionId": "ART802_TRAFIC",
         "article": "802 Cir.Agg",
         "label": "Participation à un réseau organisé",
-        "fineExtra": 2500,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 5,
         "specialNote": "Confiscation possible des biens utilisés ou obtenus"
       },
@@ -1456,7 +1466,7 @@
         "infractionId": "ART802_TRAFIC",
         "article": "802 Cir.Agg",
         "label": "Direction ou financement du réseau",
-        "fineExtra": 5000,
+        "fineExtra": 20000,
         "custodyMinutesExtra": 10,
         "specialNote": "Confiscation possible des biens utilisés ou obtenus"
       }
@@ -1467,7 +1477,7 @@
     "article": "IRS",
     "label": "Blanchiment",
     "category": "Crime",
-    "fineBase": 1,
+    "fineBase": 5,
     "custodyMinutesBase": 12,
     "specialNote": "5 $ × quantité saisie",
     "aggravants": []
@@ -1477,7 +1487,7 @@
     "article": "IRS",
     "label": "Fraude fiscale",
     "category": "Crime",
-    "fineBase": 12500,
+    "fineBase": 35000,
     "custodyMinutesBase": 20,
     "specialNote": "Remboursement du préjudice",
     "aggravants": []
@@ -1487,7 +1497,7 @@
     "article": "Art. 201",
     "label": "Meurtre au premier degré (assassinat)",
     "category": "Crime",
-    "fineBase": 25000,
+    "fineBase": 52500,
     "custodyMinutesBase": 70,
     "specialNote": "Prison fédérale",
     "aggravants": [
@@ -1496,7 +1506,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Victime vulnérable",
-        "fineExtra": 1250,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1504,7 +1514,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Meurtre pendant un cambriolage",
-        "fineExtra": 3000,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       },
       {
@@ -1512,7 +1522,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Meurtre pendant un vol",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1520,7 +1530,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Meurtre pendant un incendie criminel",
-        "fineExtra": 5000,
+        "fineExtra": 12500,
         "custodyMinutesExtra": 20
       },
       {
@@ -1528,7 +1538,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Meurtre pendant un enlèvement",
-        "fineExtra": 6000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1536,7 +1546,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Abus de pouvoir",
-        "fineExtra": 7500,
+        "fineExtra": 17500,
         "custodyMinutesExtra": 25
       },
       {
@@ -1544,7 +1554,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Magistrat ou agent public visé",
-        "fineExtra": 10000,
+        "fineExtra": 20000,
         "custodyMinutesExtra": 30
       },
       {
@@ -1552,7 +1562,7 @@
         "infractionId": "ART201",
         "article": "201 Cir.Agg",
         "label": "Acte terroriste",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 30,
         "specialNote": "Peine de mort possible"
       }
@@ -1563,7 +1573,7 @@
     "article": "Art. 202",
     "label": "Meurtre au second degré (homicide volontaire)",
     "category": "Crime",
-    "fineBase": 15000,
+    "fineBase": 32000,
     "custodyMinutesBase": 50,
     "specialNote": "Prison fédérale",
     "aggravants": []
@@ -1573,7 +1583,7 @@
     "article": "Art. 203",
     "label": "Homicide involontaire",
     "category": "Crime",
-    "fineBase": 5000,
+    "fineBase": 10000,
     "custodyMinutesBase": 20,
     "aggravants": []
   },
@@ -1582,7 +1592,7 @@
     "article": "Art. 207",
     "label": "Séquestration",
     "category": "Crime",
-    "fineBase": 3500,
+    "fineBase": 10000,
     "custodyMinutesBase": 15,
     "aggravants": [
       {
@@ -1590,7 +1600,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Séquestreur armé",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1598,7 +1608,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Séquestration pour faciliter un vol",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1606,7 +1616,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Blessure corporelle",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 7
       },
       {
@@ -1614,7 +1624,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Séquestration pour faciliter un crime",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1622,7 +1632,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Entrave à une fonction publique",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1630,7 +1640,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "But de terroriser la victime",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1638,7 +1648,7 @@
         "infractionId": "ART207",
         "article": "207 Cir.Agg",
         "label": "Blessures graves",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 15
       }
     ]
@@ -1648,7 +1658,7 @@
     "article": "Art. 208",
     "label": "Kidnapping",
     "category": "Crime",
-    "fineBase": 3000,
+    "fineBase": 7500,
     "custodyMinutesBase": 20,
     "aggravants": [
       {
@@ -1656,7 +1666,7 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Demande de rançon ou avantage",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       },
       {
@@ -1664,7 +1674,7 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Fonctionnaire, élu ou agent public visé",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1672,7 +1682,7 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Victime mineure",
-        "fineExtra": 5000,
+        "fineExtra": 12500,
         "custodyMinutesExtra": 20
       },
       {
@@ -1680,7 +1690,7 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Violences graves",
-        "fineExtra": 6000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1688,7 +1698,15 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Actes de torture",
-        "fineExtra": 7500,
+        "fineExtra": 17500,
+        "custodyMinutesExtra": 30
+      },
+      {
+        "id": "ART208::Agression_sexuelle",
+        "infractionId": "ART208",
+        "article": "208 Cir.Agg",
+        "label": "Agression sexuelle",
+        "fineExtra": 17500,
         "custodyMinutesExtra": 30
       },
       {
@@ -1696,7 +1714,7 @@
         "infractionId": "ART208",
         "article": "208 Cir.Agg",
         "label": "Décès de la victime",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 50,
         "specialNote": "Réclusion à perpétuité possible"
       }
@@ -1707,7 +1725,7 @@
     "article": "Art. 209",
     "label": "Torture",
     "category": "Crime",
-    "fineBase": 5000,
+    "fineBase": 12500,
     "custodyMinutesBase": 15,
     "aggravants": [
       {
@@ -1715,7 +1733,7 @@
         "infractionId": "ART209",
         "article": "209 Cir.Agg",
         "label": "Torture d’une gravité extrême",
-        "fineExtra": 6250,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 20
       },
       {
@@ -1723,7 +1741,7 @@
         "infractionId": "ART209",
         "article": "209 Cir.Agg",
         "label": "Décès de la victime",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 35,
         "specialNote": "Peine de mort possible"
       }
@@ -1734,7 +1752,7 @@
     "article": "Art. 210",
     "label": "Vol d’organe",
     "category": "Crime",
-    "fineBase": 12500,
+    "fineBase": 30000,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1742,7 +1760,7 @@
         "infractionId": "ART210",
         "article": "210 Cir.Agg",
         "label": "Victime âgée ou handicapée",
-        "fineExtra": 6000,
+        "fineExtra": 15000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1750,7 +1768,7 @@
         "infractionId": "ART210",
         "article": "210 Cir.Agg",
         "label": "Victime mineure",
-        "fineExtra": 10000,
+        "fineExtra": 20000,
         "custodyMinutesExtra": 10
       },
       {
@@ -1758,7 +1776,7 @@
         "infractionId": "ART210",
         "article": "210 Cir.Agg",
         "label": "Blessures graves",
-        "fineExtra": 12500,
+        "fineExtra": 30000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1766,7 +1784,7 @@
         "infractionId": "ART210",
         "article": "210 Cir.Agg",
         "label": "Décès de la victime",
-        "fineExtra": 30000,
+        "fineExtra": 60000,
         "custodyMinutesExtra": 30
       }
     ]
@@ -1776,7 +1794,7 @@
     "article": "Art. 211",
     "label": "Trafic d’organe",
     "category": "Crime",
-    "fineBase": 25000,
+    "fineBase": 60000,
     "custodyMinutesBase": 15,
     "aggravants": [
       {
@@ -1784,7 +1802,7 @@
         "infractionId": "ART211",
         "article": "211 Cir.Agg",
         "label": "Personne vulnérable impliquée",
-        "fineExtra": 12500,
+        "fineExtra": 30000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1792,7 +1810,7 @@
         "infractionId": "ART211",
         "article": "211 Cir.Agg",
         "label": "Mineur impliqué",
-        "fineExtra": 30000,
+        "fineExtra": 60000,
         "custodyMinutesExtra": 10
       }
     ]
@@ -1802,7 +1820,7 @@
     "article": "Art. 313",
     "label": "Évasion",
     "category": "Crime",
-    "fineBase": 4000,
+    "fineBase": 12500,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1810,7 +1828,7 @@
         "infractionId": "ART313",
         "article": "313 Cir.Agg",
         "label": "Évasion par effraction",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1818,7 +1836,7 @@
         "infractionId": "ART313",
         "article": "313 Cir.Agg",
         "label": "Évasion facilitée par corruption",
-        "fineExtra": 2000,
+        "fineExtra": 6250,
         "custodyMinutesExtra": 7
       },
       {
@@ -1826,7 +1844,7 @@
         "infractionId": "ART313",
         "article": "313 Cir.Agg",
         "label": "Violence ou menace",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       }
     ]
@@ -1836,7 +1854,7 @@
     "article": "Art. 314",
     "label": "Obstruction à la justice",
     "category": "Crime",
-    "fineBase": 4000,
+    "fineBase": 12500,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1844,7 +1862,7 @@
         "infractionId": "ART314",
         "article": "314 Cir.Agg",
         "label": "Aide apportée à un fugitif",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -1852,7 +1870,7 @@
         "infractionId": "ART314",
         "article": "314 Cir.Agg",
         "label": "Enquête ou preuves gravement compromises",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       }
     ]
@@ -1862,7 +1880,7 @@
     "article": "Art. 320",
     "label": "Corruption",
     "category": "Crime",
-    "fineBase": 5000,
+    "fineBase": 12500,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -1870,7 +1888,7 @@
         "infractionId": "ART320",
         "article": "320 Cir.Agg",
         "label": "Secret d’une enquête ou procédure",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 5
       },
       {
@@ -1878,7 +1896,7 @@
         "infractionId": "ART320",
         "article": "320 Cir.Agg",
         "label": "Haut responsable impliqué",
-        "fineExtra": 4000,
+        "fineExtra": 10000,
         "custodyMinutesExtra": 10
       }
     ]
@@ -1888,7 +1906,7 @@
     "article": "Art. 501",
     "label": "Privatisation des libertés",
     "category": "Crime",
-    "fineBase": 25000,
+    "fineBase": 50000,
     "custodyMinutesBase": 25,
     "aggravants": [
       {
@@ -1896,7 +1914,7 @@
         "infractionId": "ART501",
         "article": "501 Cir.Agg",
         "label": "Répression d’une opposition politique",
-        "fineExtra": 12500,
+        "fineExtra": 25000,
         "custodyMinutesExtra": 15
       },
       {
@@ -1904,7 +1922,7 @@
         "infractionId": "ART501",
         "article": "501 Cir.Agg",
         "label": "Maintien d’un pouvoir illégitime",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       }
     ]
@@ -1914,7 +1932,7 @@
     "article": "Art. 502",
     "label": "Séparatisme (concernant des civils)",
     "category": "Crime",
-    "fineBase": 62500,
+    "fineBase": 125000,
     "custodyMinutesBase": 100,
     "aggravants": [
       {
@@ -1922,7 +1940,7 @@
         "infractionId": "ART502",
         "article": "502 Cir.Agg",
         "label": "Dirigeant public impliqué",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1930,7 +1948,7 @@
         "infractionId": "ART502",
         "article": "502 Cir.Agg",
         "label": "Séparation imposée par la force",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1938,7 +1956,7 @@
         "infractionId": "ART502",
         "article": "502 Cir.Agg",
         "label": "Atteinte à l’intégrité territoriale",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1957,7 +1975,7 @@
     "article": "Art. 503",
     "label": "Coup d’État",
     "category": "Crime",
-    "fineBase": 125000,
+    "fineBase": 250000,
     "custodyMinutesBase": 100,
     "aggravants": [
       {
@@ -1965,7 +1983,7 @@
         "infractionId": "ART503",
         "article": "503 Cir.Agg",
         "label": "Déstabilisation grave des institutions",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -1973,7 +1991,7 @@
         "infractionId": "ART503",
         "article": "503 Cir.Agg",
         "label": "Pertes humaines importantes",
-        "fineExtra": 62500,
+        "fineExtra": 125000,
         "custodyMinutesExtra": 50,
         "specialNote": "Peine de mort possible"
       }
@@ -1984,7 +2002,7 @@
     "article": "Art. 601",
     "label": "Terrorisme",
     "category": "Crime",
-    "fineBase": 62500,
+    "fineBase": 125000,
     "custodyMinutesBase": 100,
     "aggravants": [
       {
@@ -1992,7 +2010,7 @@
         "infractionId": "ART601",
         "article": "601 Cir.Agg",
         "label": "École, hôpital ou infrastructure critique",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -2000,7 +2018,7 @@
         "infractionId": "ART601",
         "article": "601 Cir.Agg",
         "label": "Explosifs ou moyens de destruction massive",
-        "fineExtra": 25000,
+        "fineExtra": 50000,
         "custodyMinutesExtra": 25
       },
       {
@@ -2008,7 +2026,7 @@
         "infractionId": "ART601",
         "article": "601 Cir.Agg",
         "label": "Plusieurs victimes gravement blessées",
-        "fineExtra": 37500,
+        "fineExtra": 75000,
         "custodyMinutesExtra": 30
       },
       {
@@ -2016,7 +2034,7 @@
         "infractionId": "ART601",
         "article": "601 Cir.Agg",
         "label": "Un ou plusieurs décès",
-        "fineExtra": 62500,
+        "fineExtra": 125000,
         "custodyMinutesExtra": 50,
         "specialNote": "Peine de mort possible"
       }
@@ -2027,7 +2045,7 @@
     "article": "Art. 602",
     "label": "Association de malfaiteurs",
     "category": "Crime",
-    "fineBase": 1250,
+    "fineBase": 4000,
     "custodyMinutesBase": 10,
     "aggravants": [
       {
@@ -2035,7 +2053,7 @@
         "infractionId": "ART602",
         "article": "602 Cir.Agg",
         "label": "Organisation structurée ou hiérarchisée",
-        "fineExtra": 750,
+        "fineExtra": 2500,
         "custodyMinutesExtra": 5
       },
       {
@@ -2043,7 +2061,7 @@
         "infractionId": "ART602",
         "article": "602 Cir.Agg",
         "label": "Armes, explosifs ou matériel dangereux",
-        "fineExtra": 1250,
+        "fineExtra": 3750,
         "custodyMinutesExtra": 5
       },
       {
@@ -2051,7 +2069,7 @@
         "infractionId": "ART602",
         "article": "602 Cir.Agg",
         "label": "Direction ou financement du groupe",
-        "fineExtra": 1500,
+        "fineExtra": 5000,
         "custodyMinutesExtra": 10
       },
       {
@@ -2059,7 +2077,7 @@
         "infractionId": "ART602",
         "article": "602 Cir.Agg",
         "label": "Préparation de crimes violents",
-        "fineExtra": 2500,
+        "fineExtra": 7500,
         "custodyMinutesExtra": 10
       }
     ]
@@ -2069,44 +2087,8 @@
     "article": "Art. 701-3-3",
     "label": "Acquisition non réglementaire d’armes de catégorie A",
     "category": "Crime",
-    "fineBase": 4000,
+    "fineBase": 12500,
     "custodyMinutesBase": 4,
-    "aggravants": []
-  },
-  {
-    "id": "ART702",
-    "article": "Art. 702",
-    "label": "Trafic d’armes",
-    "category": "Crime",
-    "fineBase": 10000,
-    "custodyMinutesBase": 5,
-    "aggravants": [
-      {
-        "id": "ART702::Armes_de_catégorie_B",
-        "infractionId": "ART702",
-        "article": "702 Cir.Agg",
-        "label": "Armes de catégorie B",
-        "fineExtra": 6000,
-        "custodyMinutesExtra": 2
-      },
-      {
-        "id": "ART702::Armes_de_catégorie_A",
-        "infractionId": "ART702",
-        "article": "702 Cir.Agg",
-        "label": "Armes de catégorie A",
-        "fineExtra": 12000,
-        "custodyMinutesExtra": 5
-      }
-    ]
-  },
-  {
-    "id": "ART703_2",
-    "article": "Art. 703-2",
-    "label": "Non-respect des obligations des commerçants d’armes",
-    "category": "Crime",
-    "fineBase": 10000,
-    "custodyMinutesBase": 0,
-    "specialNote": "Suspension de licence ; amende maximale ; prison possible en cas de récidive",
     "aggravants": []
   }
 ]
