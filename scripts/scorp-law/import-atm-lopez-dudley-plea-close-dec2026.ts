@@ -12,6 +12,11 @@ import {
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { loadCorporaRegistry, repoRootDir } from "./load-corpora-registry.ts";
+import {
+  matterCommisLawyerIds,
+  PLEA_CLOSED_BILLING,
+  upsertCommisPresencesForMatter,
+} from "./lib/seed-commis-presence.ts";
 
 const PLEA_FINE = 300;
 const PLEA_MINUTES = 2;
@@ -29,6 +34,7 @@ type SevenInfraction = {
 
 type CloseSpec = {
   title: string;
+  presenceAt: Date;
   reportSuiteTitle: string;
   raSuite: string;
   procedureExtra: string;
@@ -62,6 +68,7 @@ Pas d'admission de braquage ATM.`;
 const SPECS: CloseSpec[] = [
   {
     title: "Braquage ATM · Ernestio LOPEZ · 15/12",
+    presenceAt: new Date("2026-12-15T00:30:00.000Z"),
     reportSuiteTitle: "RAP-2026-0074 · suite · plea",
     raSuite: SUITE_LOPEZ,
     procedureExtra: "Miranda 00h22 · droits non exercés au poste · silence conservé jusqu'au plea.",
@@ -69,6 +76,7 @@ const SPECS: CloseSpec[] = [
   },
   {
     title: "Braquage ATM · Percy DUDLEY · 15/12",
+    presenceAt: new Date("2026-12-15T00:45:00.000Z"),
     reportSuiteTitle: "RAP-2026-0075 · suite · plea",
     raSuite: SUITE_DUDLEY,
     procedureExtra: "Avocat demandé 00h22. GAV courte (~7 min cellule au RA).",
@@ -225,6 +233,17 @@ async function main() {
         },
       });
     }
+
+    const lawyers = await matterCommisLawyerIds(matter.id);
+    await upsertCommisPresencesForMatter({
+      matterId: matter.id,
+      startedAt: spec.presenceAt,
+      createdByUserId: userId,
+      leadLawyerUserId: lawyers.leadLawyerUserId,
+      associateLawyerUserId: lawyers.associateLawyerUserId,
+      notes: `Plea 301 MIN 2 · ${spec.title}`,
+      billing: PLEA_CLOSED_BILLING,
+    });
 
     console.log(`OK ${matter.number} · ${spec.title} · CLOSED`);
   }

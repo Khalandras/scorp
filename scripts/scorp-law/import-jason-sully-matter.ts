@@ -17,6 +17,11 @@ import { allocateMatterNumber } from "../../apps/web-scorp/src/lib/matter/alloca
 import { formatPersonName } from "../../apps/web-scorp/src/lib/client-record.ts";
 import { analyzePoliceReportV1 } from "../../apps/web-scorp/src/lib/legal/report-analyzer-v1.ts";
 import { loadCorporaRegistry, repoRootDir } from "./load-corpora-registry.ts";
+import {
+  matterCommisLawyerIds,
+  PLEA_CLOSED_BILLING,
+  upsertCommisPresencesForMatter,
+} from "./lib/seed-commis-presence.ts";
 
 const MATTER_TITLE = "Jason SULLY · Freeway EST · 13/12";
 const REPORT_MAIN = "RAP-2026-0070 · Jason SULLY · 13/12";
@@ -290,6 +295,17 @@ async function main() {
       },
     });
   }
+
+  const lawyers = await matterCommisLawyerIds(matter.id);
+  await upsertCommisPresencesForMatter({
+    matterId: matter.id,
+    startedAt: new Date("2026-12-13T02:00:00.000Z"),
+    createdByUserId: userId,
+    leadLawyerUserId: lawyers.leadLawyerUserId,
+    associateLawyerUserId: lawyers.associateLawyerUserId,
+    notes: "Comparution plea · Jason SULLY · Freeway EST",
+    billing: PLEA_CLOSED_BILLING,
+  });
 
   console.log(`OK ${matter.number} · ${MATTER_TITLE} · CLOSED · plea`);
 }

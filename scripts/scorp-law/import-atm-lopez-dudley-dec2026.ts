@@ -15,6 +15,10 @@ import { allocateMatterNumber } from "../../apps/web-scorp/src/lib/matter/alloca
 import { formatPersonName } from "../../apps/web-scorp/src/lib/client-record.ts";
 import { analyzePoliceReportV1 } from "../../apps/web-scorp/src/lib/legal/report-analyzer-v1.ts";
 import { loadCorporaRegistry, repoRootDir } from "./load-corpora-registry.ts";
+import {
+  PLEA_OPEN_BILLING,
+  upsertCommisPresencesForMatter,
+} from "./lib/seed-commis-presence.ts";
 
 const CHARGE_NOTE = "Chef issu du RA LSPD · Confirmation DOJ en attente.";
 const CO_NOTE = `Même épisode ATM 15/12 (parking rouge). Présents sur scène : Ernestio LOPEZ, Percy DUDLEY, Jade VOSS, 4e non identifié. Traitements séparés (RAP-0074 / 0075).`;
@@ -42,6 +46,7 @@ type MatterSpec = {
   place: string;
   factsAt: Date;
   openedAt: Date;
+  presenceAt: Date;
   procedureHint: string;
   clientNotes?: string;
   charges: { id: string; trialNotes: string }[];
@@ -84,6 +89,7 @@ const MATTERS: MatterSpec[] = [
     place: "Parking rouge / ATM",
     factsAt: new Date("2026-12-14T23:15:00.000Z"),
     openedAt: new Date("2026-12-14T23:33:00.000Z"),
+    presenceAt: new Date("2026-12-15T00:30:00.000Z"),
     procedureHint:
       "RA RAP-2026-0074. Braquage ATM + fuite. Miranda 00h22 · droits non exercés. Pied de biche saisi. Co-accusés Dudley, Jade Voss, 4e NNI.",
     clientNotes: "DL SA 00 000 999 · né 09/02/2000.",
@@ -109,6 +115,7 @@ const MATTERS: MatterSpec[] = [
     place: "Parking rouge / ATM",
     factsAt: new Date("2026-12-14T23:15:00.000Z"),
     openedAt: new Date("2026-12-14T23:34:00.000Z"),
+    presenceAt: new Date("2026-12-15T00:45:00.000Z"),
     procedureHint:
       "RA RAP-2026-0075. Titre RA : refus d'ob + braquage ATM. Miranda 00h22 · avocat demandé. GAV ~7 min cellule. Co-accusés Lopez, Jade Voss.",
     charges: [
@@ -298,6 +305,16 @@ async function main() {
       spec.place,
       staff,
     );
+
+    await upsertCommisPresencesForMatter({
+      matterId: matter.id,
+      startedAt: spec.presenceAt,
+      createdByUserId: staff,
+      leadLawyerUserId: zacharyId,
+      associateLawyerUserId: lazarusId,
+      notes: `ATM 15/12 · ${spec.clientName}`,
+      billing: PLEA_OPEN_BILLING,
+    });
   }
 }
 
