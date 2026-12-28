@@ -11,7 +11,7 @@ import {
 } from "@khalandras/db-scorp";
 import { getB2bTemplate, resolveB2bParams } from "@/lib/contracts/b2b/b2b-agreement-registry";
 import { normalizeOfferingKind, type SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
-import { enrichB2bAgreementParams } from "@/lib/b2b/b2b-enrich-params";
+import { b2bOrgSelect, enrichB2bAgreementParams } from "@/lib/b2b/b2b-enrich-params";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
 import { validateOfferingsForActivation } from "@/lib/b2b/b2b-activation-validation";
 import { newB2bReference } from "@/lib/b2b/b2b-reference";
@@ -27,16 +27,7 @@ import { ensureScorpArbitrationArticle } from "@/lib/b2b/b2b-scorp-arbitration-c
 import { isContractsStaff } from "@/lib/contracts/access";
 import { logB2bCrmForAuthor, logB2bCrmForCounterparty } from "@/lib/b2b/b2b-crm-events";
 
-const orgSelect = {
-  id: true,
-  legalName: true,
-  displayName: true,
-  representativeName: true,
-  defaultSectorId: true,
-  ownerUserId: true,
-  createdByUserId: true,
-  status: true,
-} as const;
+const orgSelect = b2bOrgSelect;
 
 export type CreateDraftInput = {
   authorOrgId: string;

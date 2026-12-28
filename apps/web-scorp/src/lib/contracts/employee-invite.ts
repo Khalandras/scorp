@@ -24,6 +24,7 @@ export const employeeInviteBodySchema = z.object({
   fullName: z.string().min(2).max(120),
   phoneRp: z.string().max(64).optional(),
   birthDate: z.string().max(32).optional(),
+  ibanPersonal: z.string().max(32).optional(),
 });
 
 export function mergeEmployeeFromInvite(
@@ -38,6 +39,7 @@ export function mergeEmployeeFromInvite(
       fullName: body.fullName,
       phoneRp: body.phoneRp?.trim() || payload.employee.phoneRp,
       birthDate: body.birthDate?.trim() || payload.employee.birthDate,
+      ibanPersonal: body.ibanPersonal?.trim() || payload.employee.ibanPersonal,
     },
   };
 }

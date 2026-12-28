@@ -16,6 +16,7 @@ import {
 } from "@khalandras/db-scorp";
 import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
 import { validateOrgThemeOverride } from "@/lib/contracts/org-theme-override";
+import { resolveOptionalIbanPro } from "@/lib/banking/iban-api";
 import { z } from "zod";
 
 const patchSchema = z.object({
@@ -30,6 +31,8 @@ const patchSchema = z.object({
   crmStage: z.nativeEnum(OrgCrmStage).optional(),
   accountTier: z.nativeEnum(OrgAccountTier).optional(),
   contractThemeJson: z.unknown().optional(),
+  ibanPro: z.string().max(32).optional().nullable(),
+  bankAccountHolder: z.string().max(200).optional().nullable(),
 });
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -56,6 +59,17 @@ export async function PATCH(request: Request, ctx: Ctx) {
     data.compensationPolicy = defaultPolicyForSector(data.defaultSectorId) as CompensationPolicy;
   }
 
+  if (parsed.data.ibanPro !== undefined) {
+    const resolved = resolveOptionalIbanPro(parsed.data.ibanPro);
+    if ("error" in resolved) {
+      return NextResponse.json({ error: "invalid_iban", message: resolved.error }, { status: 400 });
+    }
+    data.ibanPro = resolved.ibanPro;
+  }
+  if (parsed.data.bankAccountHolder !== undefined) {
+    data.bankAccountHolder = parsed.data.bankAccountHolder?.trim() || null;
+  }
+
   let contractThemeJson: object | undefined;
   if (parsed.data.contractThemeJson !== undefined) {
     const validated = validateOrgThemeOverride(parsed.data.contractThemeJson);
@@ -76,6 +90,8 @@ export async function PATCH(request: Request, ctx: Ctx) {
     status: data.status,
     crmStage: data.crmStage,
     accountTier: data.accountTier,
+    ...(data.ibanPro !== undefined ? { ibanPro: data.ibanPro } : {}),
+    ...(data.bankAccountHolder !== undefined ? { bankAccountHolder: data.bankAccountHolder } : {}),
     ...(contractThemeJson !== undefined ? { contractThemeJson } : {}),
   };
 

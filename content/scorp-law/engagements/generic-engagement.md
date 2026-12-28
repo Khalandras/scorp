@@ -117,6 +117,10 @@ Périodicité de facturation : **{{billingCadenceLabel}}**.
 Acompte à la signature : **{{echeancierAcomptePct}} %** du total. Solde : **{{echeancierSoldeLabel}}**.
 {{/module_echeancier}}
 
+{{#module_bankTransfer}}
+{{cabinetPaymentLine}}
+{{/module_bankTransfer}}
+
 {{#module_depassement}}
 Tout dépassement horaire convenu est facturé **{{amountDepassementHoraire}}** USD par heure sur justification.
 {{/module_depassement}}

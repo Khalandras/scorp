@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { SectorOfferingPreset } from "@/lib/b2b/sector-offerings-catalog";
+import { b2bCreditorIbanDisplay } from "@/lib/b2b/b2b-creditor-iban";
 import type { SelectedOfferingLine } from "@/lib/b2b/b2b-org-prefill";
 import { B2bCounterpartyPicker } from "@/components/portal/b2b/B2bCounterpartyPicker";
 import { B2bInvitePanel } from "@/components/portal/b2b/B2bInvitePanel";
@@ -144,6 +145,8 @@ export function B2bAgreementFormBuilder({
     return 4;
   });
   const [contractDate, setContractDate] = useState(String(initial?.params?.contractDate ?? ""));
+  const [partyAIban, setPartyAIban] = useState(String(initial?.params?.partyAIban ?? ""));
+  const [partyBIban, setPartyBIban] = useState(String(initial?.params?.partyBIban ?? ""));
   const [selected, setSelected] = useState<SelectedOfferingLine[]>(initial?.selectedOfferings ?? []);
   const [adHocDraft, setAdHocDraft] = useState({
     label: "",
@@ -420,6 +423,8 @@ export function B2bAgreementFormBuilder({
         ...(partyBRepresentativeName.trim()
           ? { partyBRepresentativeName: partyBRepresentativeName.trim() }
           : {}),
+        ...(partyAIban.trim() ? { partyAIban: partyAIban.trim() } : {}),
+        ...(partyBIban.trim() ? { partyBIban: partyBIban.trim() } : {}),
       },
       selectedOfferings: selected,
       customArticles: customArticles,
@@ -642,13 +647,21 @@ export function B2bAgreementFormBuilder({
   }
 
   function addQuickPayment30Article() {
+    const paramBag = agreement?.params ?? initial?.params ?? {};
+    const creditorIban = b2bCreditorIbanDisplay(payerOrgId, authorOrgId, {
+      ...paramBag,
+      partyAIban,
+      partyBIban,
+    });
+    const ibanBit = creditorIban
+      ? ` par virement sur l'IBAN **${creditorIban}**`
+      : " par virement sur l'IBAN de la partie créancière";
     setCustomArticles((prev) => [
       ...prev,
       {
         id: `art-pay-${Date.now()}`,
         title: "Délai de paiement",
-        body:
-          "Les factures liées aux prestations seront réglées sous trente (30) jours ouvrés à réception, par virement sur le compte désigné par la partie créancière.",
+        body: `Les factures liées aux prestations seront réglées sous trente (30) jours ouvrés à réception${ibanBit}.`,
         sortOrder: prev.length,
       },
     ]);
@@ -1443,6 +1456,29 @@ export function B2bAgreementFormBuilder({
                   ))}
                 </select>
               </label>
+            ) : null}
+            {partnerEditable && counterpartyId ? (
+              <div className="space-fib-3">
+                <p className="text-xs text-[var(--scorp-muted)]">{facadePortalB2b.b2bIbanHint}</p>
+                <label className="block text-xs text-[var(--scorp-muted)]">
+                  IBAN partie A (LS)
+                  <input
+                    className="scorp-field mt-1 w-full font-mono text-sm"
+                    placeholder="LS76 9659 9043"
+                    value={partyAIban}
+                    onChange={(e) => setPartyAIban(e.target.value)}
+                  />
+                </label>
+                <label className="block text-xs text-[var(--scorp-muted)]">
+                  IBAN partie B (LS)
+                  <input
+                    className="scorp-field mt-1 w-full font-mono text-sm"
+                    placeholder="LS76 9659 9043"
+                    value={partyBIban}
+                    onChange={(e) => setPartyBIban(e.target.value)}
+                  />
+                </label>
+              </div>
             ) : null}
           </div>
         </details>

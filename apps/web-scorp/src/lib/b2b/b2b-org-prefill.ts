@@ -1,3 +1,4 @@
+import { formatSaIbanDisplay, normalizeSaIban } from "@/lib/banking/sa-iban";
 import { lookupSector } from "@/lib/contracts/grille";
 import type { B2bParams } from "@/lib/contracts/b2b/b2b-params-base";
 import { defaultLineType } from "@/lib/b2b/b2b-line-types";
@@ -8,7 +9,17 @@ export type B2bOrgPrefillSource = {
   displayName: string;
   representativeName: string;
   defaultSectorId?: string;
+  ibanPro?: string | null;
 };
+
+function resolvePartyIban(
+  fromParams: unknown,
+  fromOrg: string | null | undefined,
+): string {
+  const explicit = normalizeSaIban(typeof fromParams === "string" ? fromParams : "");
+  if (explicit) return explicit;
+  return normalizeSaIban(fromOrg) ?? "";
+}
 
 export function applyOrgsToB2bParams(
   partyA: B2bOrgPrefillSource,
@@ -30,6 +41,14 @@ export function applyOrgsToB2bParams(
     partyBRepresentativeTitle: titleB,
     sectorLabel: sector?.labelFr ?? sectorId,
     billingFrequencyLabel: String(params.billingFrequencyLabel ?? "hebdomadaire"),
+    partyAIban: resolvePartyIban(params.partyAIban, partyA.ibanPro),
+    partyBIban: resolvePartyIban(params.partyBIban, partyB.ibanPro),
+    partyAIbanFormatted: formatSaIbanDisplay(
+      resolvePartyIban(params.partyAIban, partyA.ibanPro),
+    ),
+    partyBIbanFormatted: formatSaIbanDisplay(
+      resolvePartyIban(params.partyBIban, partyB.ibanPro),
+    ),
   };
 }
 

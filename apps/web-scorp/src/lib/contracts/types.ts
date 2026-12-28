@@ -9,12 +9,15 @@ export type ContractPayload = {
     addressBlock: string;
     representativeName: string;
     representativeTitle: string;
+    ibanPro?: string;
+    bankAccountHolder?: string;
   };
   employee: {
     civility: string;
     fullName: string;
     phoneRp?: string;
     birthDate?: string;
+    ibanPersonal?: string;
   };
   contract: {
     jobTitle: string;

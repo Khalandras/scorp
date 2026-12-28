@@ -6,6 +6,7 @@ import { OrgDocumentCreateChooser } from "@/components/portal/contracts/OrgDocum
 import { InboxThreadPanel } from "@/components/portal/inbox/InboxThreadPanel";
 import { OrgContractDossierWorkspace } from "@/components/portal/contracts/OrgContractDossierWorkspace";
 import { OrgIdentityPanel } from "@/components/portal/contracts/OrgIdentityPanel";
+import { EmployerOrgIbanWarning } from "@/components/portal/contracts/EmployerOrgIbanWarning";
 import { InviteWelcomeBanner } from "@/components/portal/InviteWelcomeBanner";
 import { OrgPatronInviteCard } from "@/components/portal/OrgPatronInviteCard";
 import { requireContractsPortalUser } from "@/lib/contracts/session-guard";
@@ -267,6 +268,7 @@ export default async function OrgContractDossierPage({
 
   const identityPanel = (
     <div className="space-y-4">
+      <EmployerOrgIbanWarning show={editableOrg && !org.ibanPro} />
       <div className="portal-card p-4">
         <OrgIdentityPanel
           org={org}

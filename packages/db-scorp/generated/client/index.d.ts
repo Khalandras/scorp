@@ -11216,6 +11216,7 @@ export namespace Prisma {
     signatureText: string | null
     signatureFont: string | null
     signatureTitle: string | null
+    ibanPersonal: string | null
     profileStatus: $Enums.ProfileStatus | null
     clientKind: $Enums.ClientKind | null
     updatedAt: Date | null
@@ -11231,6 +11232,7 @@ export namespace Prisma {
     signatureText: string | null
     signatureFont: string | null
     signatureTitle: string | null
+    ibanPersonal: string | null
     profileStatus: $Enums.ProfileStatus | null
     clientKind: $Enums.ClientKind | null
     updatedAt: Date | null
@@ -11246,6 +11248,7 @@ export namespace Prisma {
     signatureText: number
     signatureFont: number
     signatureTitle: number
+    ibanPersonal: number
     profileStatus: number
     clientKind: number
     updatedAt: number
@@ -11263,6 +11266,7 @@ export namespace Prisma {
     signatureText?: true
     signatureFont?: true
     signatureTitle?: true
+    ibanPersonal?: true
     profileStatus?: true
     clientKind?: true
     updatedAt?: true
@@ -11278,6 +11282,7 @@ export namespace Prisma {
     signatureText?: true
     signatureFont?: true
     signatureTitle?: true
+    ibanPersonal?: true
     profileStatus?: true
     clientKind?: true
     updatedAt?: true
@@ -11293,6 +11298,7 @@ export namespace Prisma {
     signatureText?: true
     signatureFont?: true
     signatureTitle?: true
+    ibanPersonal?: true
     profileStatus?: true
     clientKind?: true
     updatedAt?: true
@@ -11381,6 +11387,7 @@ export namespace Prisma {
     signatureText: string | null
     signatureFont: string | null
     signatureTitle: string | null
+    ibanPersonal: string | null
     profileStatus: $Enums.ProfileStatus
     clientKind: $Enums.ClientKind
     updatedAt: Date
@@ -11413,6 +11420,7 @@ export namespace Prisma {
     signatureText?: boolean
     signatureFont?: boolean
     signatureTitle?: boolean
+    ibanPersonal?: boolean
     profileStatus?: boolean
     clientKind?: boolean
     updatedAt?: boolean
@@ -11429,6 +11437,7 @@ export namespace Prisma {
     signatureText?: boolean
     signatureFont?: boolean
     signatureTitle?: boolean
+    ibanPersonal?: boolean
     profileStatus?: boolean
     clientKind?: boolean
     updatedAt?: boolean
@@ -11445,6 +11454,7 @@ export namespace Prisma {
     signatureText?: boolean
     signatureFont?: boolean
     signatureTitle?: boolean
+    ibanPersonal?: boolean
     profileStatus?: boolean
     clientKind?: boolean
     updatedAt?: boolean
@@ -11461,12 +11471,13 @@ export namespace Prisma {
     signatureText?: boolean
     signatureFont?: boolean
     signatureTitle?: boolean
+    ibanPersonal?: boolean
     profileStatus?: boolean
     clientKind?: boolean
     updatedAt?: boolean
   }
 
-  export type UserProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "displayName" | "avatarUrl" | "title" | "phoneRp" | "bio" | "signatureText" | "signatureFont" | "signatureTitle" | "profileStatus" | "clientKind" | "updatedAt", ExtArgs["result"]["userProfile"]>
+  export type UserProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "displayName" | "avatarUrl" | "title" | "phoneRp" | "bio" | "signatureText" | "signatureFont" | "signatureTitle" | "ibanPersonal" | "profileStatus" | "clientKind" | "updatedAt", ExtArgs["result"]["userProfile"]>
   export type UserProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -11492,6 +11503,7 @@ export namespace Prisma {
       signatureText: string | null
       signatureFont: string | null
       signatureTitle: string | null
+      ibanPersonal: string | null
       profileStatus: $Enums.ProfileStatus
       clientKind: $Enums.ClientKind
       updatedAt: Date
@@ -11928,6 +11940,7 @@ export namespace Prisma {
     readonly signatureText: FieldRef<"UserProfile", 'String'>
     readonly signatureFont: FieldRef<"UserProfile", 'String'>
     readonly signatureTitle: FieldRef<"UserProfile", 'String'>
+    readonly ibanPersonal: FieldRef<"UserProfile", 'String'>
     readonly profileStatus: FieldRef<"UserProfile", 'ProfileStatus'>
     readonly clientKind: FieldRef<"UserProfile", 'ClientKind'>
     readonly updatedAt: FieldRef<"UserProfile", 'DateTime'>
@@ -54741,6 +54754,8 @@ export namespace Prisma {
     lastInteractionAt: Date | null
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
+    ibanPro: string | null
+    bankAccountHolder: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -54764,6 +54779,8 @@ export namespace Prisma {
     lastInteractionAt: Date | null
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
+    ibanPro: string | null
+    bankAccountHolder: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -54788,6 +54805,8 @@ export namespace Prisma {
     logoStorageKey: number
     representativeSignatureStorageKey: number
     contractThemeJson: number
+    ibanPro: number
+    bankAccountHolder: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -54813,6 +54832,8 @@ export namespace Prisma {
     lastInteractionAt?: true
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
+    ibanPro?: true
+    bankAccountHolder?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -54836,6 +54857,8 @@ export namespace Prisma {
     lastInteractionAt?: true
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
+    ibanPro?: true
+    bankAccountHolder?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -54860,6 +54883,8 @@ export namespace Prisma {
     logoStorageKey?: true
     representativeSignatureStorageKey?: true
     contractThemeJson?: true
+    ibanPro?: true
+    bankAccountHolder?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -54957,6 +54982,8 @@ export namespace Prisma {
     logoStorageKey: string | null
     representativeSignatureStorageKey: string | null
     contractThemeJson: JsonValue | null
+    ibanPro: string | null
+    bankAccountHolder: string | null
     createdAt: Date
     updatedAt: Date
     _count: EmployerOrganizationCountAggregateOutputType | null
@@ -54998,6 +55025,8 @@ export namespace Prisma {
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
+    ibanPro?: boolean
+    bankAccountHolder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     ownerUser?: boolean | EmployerOrganization$ownerUserArgs<ExtArgs>
@@ -55041,6 +55070,8 @@ export namespace Prisma {
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
+    ibanPro?: boolean
+    bankAccountHolder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     ownerUser?: boolean | EmployerOrganization$ownerUserArgs<ExtArgs>
@@ -55068,6 +55099,8 @@ export namespace Prisma {
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
+    ibanPro?: boolean
+    bankAccountHolder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     ownerUser?: boolean | EmployerOrganization$ownerUserArgs<ExtArgs>
@@ -55095,11 +55128,13 @@ export namespace Prisma {
     logoStorageKey?: boolean
     representativeSignatureStorageKey?: boolean
     contractThemeJson?: boolean
+    ibanPro?: boolean
+    bankAccountHolder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type EmployerOrganizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "legalName" | "addressRp" | "defaultSectorId" | "legalForm" | "compensationPolicy" | "representativeName" | "ownerUserId" | "createdByUserId" | "patronAssignedAt" | "clientRecordId" | "status" | "crmStage" | "accountTier" | "lastInteractionAt" | "logoStorageKey" | "representativeSignatureStorageKey" | "contractThemeJson" | "createdAt" | "updatedAt", ExtArgs["result"]["employerOrganization"]>
+  export type EmployerOrganizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "legalName" | "addressRp" | "defaultSectorId" | "legalForm" | "compensationPolicy" | "representativeName" | "ownerUserId" | "createdByUserId" | "patronAssignedAt" | "clientRecordId" | "status" | "crmStage" | "accountTier" | "lastInteractionAt" | "logoStorageKey" | "representativeSignatureStorageKey" | "contractThemeJson" | "ibanPro" | "bankAccountHolder" | "createdAt" | "updatedAt", ExtArgs["result"]["employerOrganization"]>
   export type EmployerOrganizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     ownerUser?: boolean | EmployerOrganization$ownerUserArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -55174,6 +55209,8 @@ export namespace Prisma {
       logoStorageKey: string | null
       representativeSignatureStorageKey: string | null
       contractThemeJson: Prisma.JsonValue | null
+      ibanPro: string | null
+      bankAccountHolder: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["employerOrganization"]>
@@ -55636,6 +55673,8 @@ export namespace Prisma {
     readonly logoStorageKey: FieldRef<"EmployerOrganization", 'String'>
     readonly representativeSignatureStorageKey: FieldRef<"EmployerOrganization", 'String'>
     readonly contractThemeJson: FieldRef<"EmployerOrganization", 'Json'>
+    readonly ibanPro: FieldRef<"EmployerOrganization", 'String'>
+    readonly bankAccountHolder: FieldRef<"EmployerOrganization", 'String'>
     readonly createdAt: FieldRef<"EmployerOrganization", 'DateTime'>
     readonly updatedAt: FieldRef<"EmployerOrganization", 'DateTime'>
   }
@@ -81225,6 +81264,7 @@ export namespace Prisma {
     signatureText: 'signatureText',
     signatureFont: 'signatureFont',
     signatureTitle: 'signatureTitle',
+    ibanPersonal: 'ibanPersonal',
     profileStatus: 'profileStatus',
     clientKind: 'clientKind',
     updatedAt: 'updatedAt'
@@ -81792,6 +81832,8 @@ export namespace Prisma {
     logoStorageKey: 'logoStorageKey',
     representativeSignatureStorageKey: 'representativeSignatureStorageKey',
     contractThemeJson: 'contractThemeJson',
+    ibanPro: 'ibanPro',
+    bankAccountHolder: 'bankAccountHolder',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -83331,6 +83373,7 @@ export namespace Prisma {
     signatureText?: StringNullableFilter<"UserProfile"> | string | null
     signatureFont?: StringNullableFilter<"UserProfile"> | string | null
     signatureTitle?: StringNullableFilter<"UserProfile"> | string | null
+    ibanPersonal?: StringNullableFilter<"UserProfile"> | string | null
     profileStatus?: EnumProfileStatusFilter<"UserProfile"> | $Enums.ProfileStatus
     clientKind?: EnumClientKindFilter<"UserProfile"> | $Enums.ClientKind
     updatedAt?: DateTimeFilter<"UserProfile"> | Date | string
@@ -83347,6 +83390,7 @@ export namespace Prisma {
     signatureText?: SortOrderInput | SortOrder
     signatureFont?: SortOrderInput | SortOrder
     signatureTitle?: SortOrderInput | SortOrder
+    ibanPersonal?: SortOrderInput | SortOrder
     profileStatus?: SortOrder
     clientKind?: SortOrder
     updatedAt?: SortOrder
@@ -83366,6 +83410,7 @@ export namespace Prisma {
     signatureText?: StringNullableFilter<"UserProfile"> | string | null
     signatureFont?: StringNullableFilter<"UserProfile"> | string | null
     signatureTitle?: StringNullableFilter<"UserProfile"> | string | null
+    ibanPersonal?: StringNullableFilter<"UserProfile"> | string | null
     profileStatus?: EnumProfileStatusFilter<"UserProfile"> | $Enums.ProfileStatus
     clientKind?: EnumClientKindFilter<"UserProfile"> | $Enums.ClientKind
     updatedAt?: DateTimeFilter<"UserProfile"> | Date | string
@@ -83382,6 +83427,7 @@ export namespace Prisma {
     signatureText?: SortOrderInput | SortOrder
     signatureFont?: SortOrderInput | SortOrder
     signatureTitle?: SortOrderInput | SortOrder
+    ibanPersonal?: SortOrderInput | SortOrder
     profileStatus?: SortOrder
     clientKind?: SortOrder
     updatedAt?: SortOrder
@@ -83403,6 +83449,7 @@ export namespace Prisma {
     signatureText?: StringNullableWithAggregatesFilter<"UserProfile"> | string | null
     signatureFont?: StringNullableWithAggregatesFilter<"UserProfile"> | string | null
     signatureTitle?: StringNullableWithAggregatesFilter<"UserProfile"> | string | null
+    ibanPersonal?: StringNullableWithAggregatesFilter<"UserProfile"> | string | null
     profileStatus?: EnumProfileStatusWithAggregatesFilter<"UserProfile"> | $Enums.ProfileStatus
     clientKind?: EnumClientKindWithAggregatesFilter<"UserProfile"> | $Enums.ClientKind
     updatedAt?: DateTimeWithAggregatesFilter<"UserProfile"> | Date | string
@@ -86391,6 +86438,8 @@ export namespace Prisma {
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
+    ibanPro?: StringNullableFilter<"EmployerOrganization"> | string | null
+    bankAccountHolder?: StringNullableFilter<"EmployerOrganization"> | string | null
     createdAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
     updatedAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
     ownerUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -86433,6 +86482,8 @@ export namespace Prisma {
     logoStorageKey?: SortOrderInput | SortOrder
     representativeSignatureStorageKey?: SortOrderInput | SortOrder
     contractThemeJson?: SortOrderInput | SortOrder
+    ibanPro?: SortOrderInput | SortOrder
+    bankAccountHolder?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     ownerUser?: UserOrderByWithRelationInput
@@ -86478,6 +86529,8 @@ export namespace Prisma {
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
+    ibanPro?: StringNullableFilter<"EmployerOrganization"> | string | null
+    bankAccountHolder?: StringNullableFilter<"EmployerOrganization"> | string | null
     createdAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
     updatedAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
     ownerUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -86520,6 +86573,8 @@ export namespace Prisma {
     logoStorageKey?: SortOrderInput | SortOrder
     representativeSignatureStorageKey?: SortOrderInput | SortOrder
     contractThemeJson?: SortOrderInput | SortOrder
+    ibanPro?: SortOrderInput | SortOrder
+    bankAccountHolder?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: EmployerOrganizationCountOrderByAggregateInput
@@ -86550,6 +86605,8 @@ export namespace Prisma {
     logoStorageKey?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableWithAggregatesFilter<"EmployerOrganization">
+    ibanPro?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
+    bankAccountHolder?: StringNullableWithAggregatesFilter<"EmployerOrganization"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"EmployerOrganization"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"EmployerOrganization"> | Date | string
   }
@@ -88958,6 +89015,7 @@ export namespace Prisma {
     signatureText?: string | null
     signatureFont?: string | null
     signatureTitle?: string | null
+    ibanPersonal?: string | null
     profileStatus?: $Enums.ProfileStatus
     clientKind?: $Enums.ClientKind
     updatedAt?: Date | string
@@ -88974,6 +89032,7 @@ export namespace Prisma {
     signatureText?: string | null
     signatureFont?: string | null
     signatureTitle?: string | null
+    ibanPersonal?: string | null
     profileStatus?: $Enums.ProfileStatus
     clientKind?: $Enums.ClientKind
     updatedAt?: Date | string
@@ -88988,6 +89047,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89004,6 +89064,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89019,6 +89080,7 @@ export namespace Prisma {
     signatureText?: string | null
     signatureFont?: string | null
     signatureTitle?: string | null
+    ibanPersonal?: string | null
     profileStatus?: $Enums.ProfileStatus
     clientKind?: $Enums.ClientKind
     updatedAt?: Date | string
@@ -89033,6 +89095,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89048,6 +89111,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -92203,6 +92267,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -92245,6 +92311,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -92281,6 +92349,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -92323,6 +92393,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -92362,6 +92434,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -92383,6 +92457,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -92407,6 +92483,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -95206,6 +95284,7 @@ export namespace Prisma {
     signatureText?: SortOrder
     signatureFont?: SortOrder
     signatureTitle?: SortOrder
+    ibanPersonal?: SortOrder
     profileStatus?: SortOrder
     clientKind?: SortOrder
     updatedAt?: SortOrder
@@ -95221,6 +95300,7 @@ export namespace Prisma {
     signatureText?: SortOrder
     signatureFont?: SortOrder
     signatureTitle?: SortOrder
+    ibanPersonal?: SortOrder
     profileStatus?: SortOrder
     clientKind?: SortOrder
     updatedAt?: SortOrder
@@ -95236,6 +95316,7 @@ export namespace Prisma {
     signatureText?: SortOrder
     signatureFont?: SortOrder
     signatureTitle?: SortOrder
+    ibanPersonal?: SortOrder
     profileStatus?: SortOrder
     clientKind?: SortOrder
     updatedAt?: SortOrder
@@ -97413,6 +97494,8 @@ export namespace Prisma {
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
     contractThemeJson?: SortOrder
+    ibanPro?: SortOrder
+    bankAccountHolder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -97436,6 +97519,8 @@ export namespace Prisma {
     lastInteractionAt?: SortOrder
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
+    ibanPro?: SortOrder
+    bankAccountHolder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -97459,6 +97544,8 @@ export namespace Prisma {
     lastInteractionAt?: SortOrder
     logoStorageKey?: SortOrder
     representativeSignatureStorageKey?: SortOrder
+    ibanPro?: SortOrder
+    bankAccountHolder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -108051,6 +108138,7 @@ export namespace Prisma {
     signatureText?: string | null
     signatureFont?: string | null
     signatureTitle?: string | null
+    ibanPersonal?: string | null
     profileStatus?: $Enums.ProfileStatus
     clientKind?: $Enums.ClientKind
     updatedAt?: Date | string
@@ -108065,6 +108153,7 @@ export namespace Prisma {
     signatureText?: string | null
     signatureFont?: string | null
     signatureTitle?: string | null
+    ibanPersonal?: string | null
     profileStatus?: $Enums.ProfileStatus
     clientKind?: $Enums.ClientKind
     updatedAt?: Date | string
@@ -109004,6 +109093,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutEmployerOrganizationsCreatedInput
@@ -109044,6 +109135,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -109090,6 +109183,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -109130,6 +109225,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -110649,6 +110746,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -110663,6 +110761,7 @@ export namespace Prisma {
     signatureText?: NullableStringFieldUpdateOperationsInput | string | null
     signatureFont?: NullableStringFieldUpdateOperationsInput | string | null
     signatureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    ibanPersonal?: NullableStringFieldUpdateOperationsInput | string | null
     profileStatus?: EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
     clientKind?: EnumClientKindFieldUpdateOperationsInput | $Enums.ClientKind
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -111394,6 +111493,8 @@ export namespace Prisma {
     logoStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     representativeSignatureStorageKey?: StringNullableFilter<"EmployerOrganization"> | string | null
     contractThemeJson?: JsonNullableFilter<"EmployerOrganization">
+    ibanPro?: StringNullableFilter<"EmployerOrganization"> | string | null
+    bankAccountHolder?: StringNullableFilter<"EmployerOrganization"> | string | null
     createdAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
     updatedAt?: DateTimeFilter<"EmployerOrganization"> | Date | string
   }
@@ -113999,6 +114100,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -114039,6 +114142,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -115069,6 +115174,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -115110,6 +115217,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -116223,6 +116332,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -116264,6 +116375,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -120292,6 +120405,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -120333,6 +120448,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -120536,6 +120653,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -120577,6 +120696,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -128786,6 +128907,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -128827,6 +128950,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -129024,6 +129149,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -129065,6 +129192,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -131323,6 +131452,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -131364,6 +131495,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -131708,6 +131841,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -131749,6 +131884,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -132188,6 +132325,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -132229,6 +132368,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -132824,6 +132965,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -132865,6 +133008,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -134144,6 +134289,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -134185,6 +134332,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -134389,6 +134538,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -134430,6 +134581,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -134624,6 +134777,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -134665,6 +134820,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     crmInteractionLogs?: CrmInteractionLogUncheckedCreateNestedManyWithoutOrganizationInput
@@ -135239,6 +135396,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -135280,6 +135439,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     crmInteractionLogs?: CrmInteractionLogUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -136010,6 +136171,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -136051,6 +136214,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -136588,6 +136753,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -136629,6 +136796,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -137444,6 +137613,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -137485,6 +137656,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -137689,6 +137862,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -137730,6 +137905,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -137924,6 +138101,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -137965,6 +138144,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -138005,6 +138186,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -138046,6 +138229,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -138086,6 +138271,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -138127,6 +138314,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -138968,6 +139157,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -139009,6 +139200,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -139055,6 +139248,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -139096,6 +139291,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -139142,6 +139339,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -139183,6 +139382,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -140012,6 +140213,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -140053,6 +140256,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -140824,6 +141029,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -140865,6 +141072,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -141683,6 +141892,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -141724,6 +141935,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -142130,6 +142343,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -142171,6 +142386,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -142724,6 +142941,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ownerUser?: UserCreateNestedOneWithoutEmployerOrganizationsOwnedInput
@@ -142765,6 +142984,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     contracts?: EmploymentContractUncheckedCreateNestedManyWithoutEmployerOrganizationInput
@@ -143181,6 +143402,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -143222,6 +143445,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -145337,6 +145562,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -145360,6 +145587,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146895,6 +147124,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutEmployerOrganizationsCreatedNestedInput
@@ -146935,6 +147166,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -146973,6 +147206,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -146994,6 +147229,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -147034,6 +147271,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -147072,6 +147311,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -148919,6 +149160,8 @@ export namespace Prisma {
     logoStorageKey?: string | null
     representativeSignatureStorageKey?: string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: string | null
+    bankAccountHolder?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -149158,6 +149401,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ownerUser?: UserUpdateOneWithoutEmployerOrganizationsOwnedNestedInput
@@ -149198,6 +149443,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contracts?: EmploymentContractUncheckedUpdateManyWithoutEmployerOrganizationNestedInput
@@ -149236,6 +149483,8 @@ export namespace Prisma {
     logoStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     representativeSignatureStorageKey?: NullableStringFieldUpdateOperationsInput | string | null
     contractThemeJson?: NullableJsonNullValueInput | InputJsonValue
+    ibanPro?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountHolder?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

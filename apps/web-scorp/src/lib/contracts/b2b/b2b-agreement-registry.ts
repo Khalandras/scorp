@@ -69,6 +69,18 @@ export function readB2bMarkdown(templateId: string): string {
   return fs.readFileSync(path.join(root, t.markdownFile), "utf8");
 }
 
+function buildB2bBankingCoordBlock(params: Record<string, unknown>): string {
+  const a = String(params.partyAIbanFormatted ?? "").trim();
+  const b = String(params.partyBIbanFormatted ?? "").trim();
+  const lines: string[] = [];
+  if (a) lines.push(`Partie A : **${a}**`);
+  if (b) lines.push(`Partie B : **${b}**`);
+  if (lines.length === 0) {
+    return "Les IBAN professionnels des parties seront communiqués pour le règlement par virement.";
+  }
+  return `${lines.join(" · ")}. Les sommes dues sont réglées par virement sur l'IBAN de la partie créancière.`;
+}
+
 export function resolveB2bParams(templateId: string, raw: Record<string, unknown>): B2bParams {
   const template = getB2bTemplate(templateId);
   const merged = mergeB2bParams(template.defaultParams, raw);
@@ -96,6 +108,15 @@ export function b2bTemplateVars(params: B2bParams): { vars: Record<string, strin
     packageTotal: String(params.packageTotal),
     lineItemsBlock:
       String(params.lineItemsBlock).trim() || "Prestations selon grille et offres convenues entre les parties.",
+    partyAIbanFormatted: String(
+      (params as Record<string, unknown>).partyAIbanFormatted ??
+        "",
+    ),
+    partyBIbanFormatted: String(
+      (params as Record<string, unknown>).partyBIbanFormatted ??
+        "",
+    ),
+    bankingCoordBlock: buildB2bBankingCoordBlock(params as Record<string, unknown>),
   };
   const modules: Record<string, boolean> = {};
   const mod = params.modules as Record<string, boolean> | undefined;

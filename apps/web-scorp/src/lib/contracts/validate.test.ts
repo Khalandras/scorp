@@ -47,6 +47,32 @@ describe("validateContractPayload", () => {
     assert.ok(errors.some((e) => e.field === "employee.fullName"));
   });
 
+  it("final sans IBAN salarié ni employeur (souplesse)", () => {
+    const errors = validateContractPayload(base, {
+      mode: "final",
+      actorRole: "MANAGER",
+      employerKind: "PRESET",
+      sectorId: "justice_mairie",
+      grade: "confirmed",
+    });
+    assert.equal(errors.length, 0);
+  });
+
+  it("refuse IBAN mal formé en final", () => {
+    const payload: ContractPayload = {
+      ...base,
+      employee: { ...base.employee, ibanPersonal: "XX00" },
+    };
+    const errors = validateContractPayload(payload, {
+      mode: "final",
+      actorRole: "MANAGER",
+      employerKind: "PRESET",
+      sectorId: "justice_mairie",
+      grade: "confirmed",
+    });
+    assert.ok(errors.some((e) => e.field === "employee.ibanPersonal"));
+  });
+
   it("accepte confirmé à 27000", () => {
     const errors = validateContractPayload(base, {
       mode: "final",

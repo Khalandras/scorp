@@ -1,0 +1,10 @@
+@import "../../../../packages/design-fibonacci/fibonacci.css";
+
+/* Tokens portail contrats : motion et radius alignés fib, sans refonte vitrine. */
+:root {
+  --motion-fast: var(--fib-duration-fast);
+  --motion-base: var(--fib-duration-base);
+  --motion-slow: var(--fib-duration-slow);
+  --scorp-radius: var(--fib-radius-1);
+  --scorp-shadow: 0 var(--fib-space-3) var(--fib-space-4) calc(-1 * var(--fib-space-3)) rgb(0 0 0 / 0.55);
+}

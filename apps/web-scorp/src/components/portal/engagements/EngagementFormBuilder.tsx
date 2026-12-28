@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { formatSaIbanDisplay } from "@/lib/banking/sa-iban";
+import { facadePortalContracts } from "@/content/facade";
 import { formatUsd } from "@/content/honoraires";
 import { inKindPresetsForSector } from "@/lib/contracts/engagements/engagement-inkind-sector-presets";
 import type {
@@ -204,6 +206,9 @@ export function EngagementFormBuilder({
   const computedTotal = computedGross;
 
   const isFinal = status === "FINAL";
+
+  const showEngagementIbanWarning =
+    !isFinal && !formatSaIbanDisplay(String(params.cabinetIban ?? ""));
 
   const paymentPercentWarn = useMemo(() => {
     const sum = paymentSchedulePercentSum(paramsForTotals);
@@ -1256,8 +1261,14 @@ export function EngagementFormBuilder({
         </p>
       ) : null}
 
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
+      {showEngagementIbanWarning ? (
+        <p className="rounded border border-amber-500/35 bg-amber-950/50 p-fib-2 text-xs text-amber-100/95">
+          {facadePortalContracts.engagementCabinetIbanMissingWarning}
+        </p>
+      ) : null}
+
+      <div className="space-fib-3">
+        <div className="flex flex-wrap items-center gap-fib-3">
           <button
             type="button"
             className="scorp-btn-primary px-4 py-2 text-sm"
@@ -1417,7 +1428,7 @@ export function EngagementFormBuilder({
   );
 
   return (
-    <div className="portal-card relative p-4">
+    <div className="portal-card relative p-fib-3">
       <PortalExportOverlay
         open={busy === "jpeg" || busy === "finalize"}
         label={busy === "finalize" ? "Validation du mandat" : "Génération JPEG du mandat"}
@@ -1427,7 +1438,7 @@ export function EngagementFormBuilder({
         pane={splitPane}
         onPaneChange={setSplitPane}
         previewLabel="Aperçu mandat"
-        gridClassName="lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6"
+        gridClassName="fib-split lg:items-start"
         form={formColumn}
         preview={
           <aside className="mt-6 lg:mt-0">

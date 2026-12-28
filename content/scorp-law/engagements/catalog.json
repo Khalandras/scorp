@@ -78,6 +78,16 @@
     "dureeMois": { "type": "number", "label": "Durée initiale (mois, legacy)" },
     "dureeSemaines": { "type": "number", "label": "Durée initiale (semaines)" },
     "confidentialiteSurvieAnnees": { "type": "number", "label": "Survie confidentialité (ans)" },
+    "cabinetIban": {
+      "type": "text",
+      "label": "IBAN cabinet (LS)",
+      "hint": "Virements honoraires vers S·CORP. (ex. LS76 9659 9043)."
+    },
+    "clientIban": {
+      "type": "text",
+      "label": "IBAN client (LS)",
+      "hint": "Optionnel : coordonnées bancaires du client si utile au mandat."
+    },
     "missionObject": {
       "type": "textarea",
       "label": "Objet de la mission",
@@ -483,6 +493,10 @@
           "fields": ["billingCadence", "paymentSchedule", "echeancierAcomptePct", "echeancierSoldeLabel"]
         },
         {
+          "label": "Virements",
+          "fields": ["cabinetIban", "clientIban"]
+        },
+        {
           "label": "Conditions",
           "fields": [
             "dureeSemaines",
@@ -499,6 +513,8 @@
         "clientRepresentativeTitle": "Représentant habilité",
         "cabinetRepresentativeName": "Zachary Sinclair",
         "cabinetRepresentativeTitle": "Maître · Associé",
+        "cabinetIban": "LS7696599043",
+        "clientIban": "",
         "missionObject": "Représentation devant les autorités de San Andreas et gestion des enjeux sensibles du Client.",
         "matterRef": "",
         "echeancierAcomptePct": 0,

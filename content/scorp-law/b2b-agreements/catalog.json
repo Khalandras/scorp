@@ -15,7 +15,17 @@
     "remisePercent": { "type": "percent", "label": "Remise (%)" },
     "remisePlafondUsd": { "type": "usd", "label": "Plafond remise (USD)" },
     "packageTotal": { "type": "usd", "label": "Total convenu" },
-    "lineItemsBlock": { "type": "textarea", "label": "Grille des prestations" }
+    "lineItemsBlock": { "type": "textarea", "label": "Grille des prestations" },
+    "partyAIban": {
+      "type": "text",
+      "label": "IBAN partie A (LS)",
+      "hint": "Prérempli depuis la fiche structure. Format LS76 9659 9043."
+    },
+    "partyBIban": {
+      "type": "text",
+      "label": "IBAN partie B (LS)",
+      "hint": "Prérempli depuis la fiche contrepartie."
+    }
   },
   "moduleDefs": {
     "remises": { "label": "Clause remises", "hint": "Remise en pourcentage avec plafond" }
@@ -36,7 +46,9 @@
             "partyARepresentativeTitle",
             "partyBLegalName",
             "partyBRepresentativeName",
-            "partyBRepresentativeTitle"
+            "partyBRepresentativeTitle",
+            "partyAIban",
+            "partyBIban"
           ]
         },
         {

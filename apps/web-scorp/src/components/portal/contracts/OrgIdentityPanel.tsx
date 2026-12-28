@@ -12,6 +12,7 @@ import { EmployerOrgSignatureUpload } from "@/components/portal/contracts/Employ
 import { EmployerOrgDeletePanel } from "@/components/portal/contracts/EmployerOrgDeletePanel";
 import { EmployerOrgThemeToggles } from "@/components/portal/contracts/EmployerOrgThemeToggles";
 import { EmployerOrgEditForm } from "@/components/portal/contracts/EmployerOrgEditForm";
+import { formatSaIbanDisplay } from "@/lib/banking/sa-iban";
 import type { User } from "@khalandras/db-scorp";
 
 type Sector = { id: string; labelFr: string };
@@ -32,6 +33,8 @@ type OrgRow = {
   representativeSignatureStorageKey: string | null;
   logoStorageKey: string | null;
   contractThemeJson: unknown;
+  ibanPro: string | null;
+  bankAccountHolder: string | null;
 };
 
 export function OrgIdentityPanel({
@@ -71,6 +74,8 @@ export function OrgIdentityPanel({
             legalForm: org.legalForm,
             compensationPolicy: org.compensationPolicy,
             representativeName: org.representativeName,
+            ibanPro: org.ibanPro ? formatSaIbanDisplay(org.ibanPro) : "",
+            bankAccountHolder: org.bankAccountHolder ?? "",
           }}
         />
       ) : (

@@ -15,6 +15,7 @@ export function EmployeeInviteCompleteForm({
   const [fullName, setFullName] = useState(initialFullName);
   const [phoneRp, setPhoneRp] = useState("");
   const [birthDate, setBirthDate] = useState("");
+  const [ibanPersonal, setIbanPersonal] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +32,7 @@ export function EmployeeInviteCompleteForm({
         fullName,
         phoneRp: phoneRp || undefined,
         birthDate: birthDate || undefined,
+        ibanPersonal: ibanPersonal || undefined,
       }),
     });
     setBusy(false);
@@ -50,7 +52,7 @@ export function EmployeeInviteCompleteForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded border border-neutral-200 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="space-fib-3 rounded border border-neutral-200 bg-white p-fib-4 shadow-sm">
       <p className="text-sm text-neutral-600">
         Complétez uniquement vos coordonnées. Le cabinet finalisera le contrat.
       </p>
@@ -81,6 +83,15 @@ export function EmployeeInviteCompleteForm({
           className="mt-1 w-full rounded border border-neutral-300 px-3 py-2"
           value={phoneRp}
           onChange={(e) => setPhoneRp(e.target.value)}
+        />
+      </label>
+      <label className="block text-sm">
+        IBAN personnel (optionnel, virements paie)
+        <input
+          className="mt-1 w-full rounded border border-neutral-300 px-3 py-2 font-mono text-sm"
+          placeholder="LS76 9659 9043"
+          value={ibanPersonal}
+          onChange={(e) => setIbanPersonal(e.target.value)}
         />
       </label>
       <label className="block text-sm">

@@ -8,6 +8,8 @@ Les parties conviennent d'un cadre de prestations réciproques ou unilatérales,
 
 La facturation s'effectue sur une base **{{billingFrequencyLabel}}**. La structure désignée comme **payeuse** au formulaire portail règle les montants dus selon les lignes convenues.
 
+{{bankingCoordBlock}}
+
 {{lineItemsBlock}}
 
 **Total indicatif convenu : {{packageTotal}}** (USD, Los Santos).

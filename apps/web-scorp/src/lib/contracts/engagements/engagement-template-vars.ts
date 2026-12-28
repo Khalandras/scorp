@@ -1,3 +1,4 @@
+import { formatSaIbanDisplay } from "@/lib/banking/sa-iban";
 import { formatUsd } from "@/content/honoraires";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
 import {
@@ -67,6 +68,12 @@ export function engagementTemplateVars(
   const paymentScheduleBlock = buildPaymentScheduleBlock(params, gross);
   const inKindCompensationBlock = buildInKindBenefitsBlock(params);
 
+  const cabinetIbanFormatted = formatSaIbanDisplay(String(params.cabinetIban ?? ""));
+  const clientIbanFormatted = formatSaIbanDisplay(String(params.clientIban ?? ""));
+  const cabinetPaymentLine = cabinetIbanFormatted
+    ? `Règlement par virement bancaire sur l'IBAN du Cabinet : **${cabinetIbanFormatted}**.`
+    : "Règlement par virement bancaire sur l'IBAN du Cabinet, communiqué sur demande écrite.";
+
   const vars: Record<string, string> = {
     documentTitle,
     clientLegalName: String(params.clientLegalName),
@@ -97,7 +104,12 @@ export function engagementTemplateVars(
     heuresInclusesMois: String(params.heuresInclusesMois ?? 0),
     latePaymentPercentPerDay: String(params.latePaymentPercentPerDay ?? 0),
     latePaymentGraceDays: String(params.latePaymentGraceDays ?? 0),
+    cabinetIbanFormatted,
+    clientIbanFormatted,
+    cabinetPaymentLine,
   };
+
+  modules.bankTransfer = !proBono && Boolean(cabinetIbanFormatted);
 
   return { vars, modules };
 }

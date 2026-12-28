@@ -9,6 +9,7 @@ import {
 import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
 import { upsertOrganizationMemberInTx } from "@/lib/org/membership-service";
 import { syncOrgPortalAccessForUser } from "@/lib/portal/sync-org-portal-access";
+import { resolveOptionalIbanPro } from "@/lib/banking/iban-api";
 
 export type CreateEmployerOrgInput = {
   displayName: string;
@@ -19,6 +20,8 @@ export type CreateEmployerOrgInput = {
   legalForm?: EmployerLegalForm;
   compensationPolicy?: CompensationPolicy;
   clientRecordId?: string;
+  ibanPro?: string;
+  bankAccountHolder?: string;
 };
 
 export async function createEmployerOrgSelfService(
@@ -27,6 +30,17 @@ export async function createEmployerOrgSelfService(
 ): Promise<{ organizationId: string } | { error: string }> {
   const compensationPolicy =
     input.compensationPolicy ?? defaultPolicyForSector(input.defaultSectorId);
+
+  let ibanPro: string | null = null;
+  let bankAccountHolder: string | null = null;
+  if (input.ibanPro) {
+    const resolved = resolveOptionalIbanPro(input.ibanPro);
+    if ("error" in resolved) return { error: resolved.error };
+    ibanPro = resolved.ibanPro;
+  }
+  if (input.bankAccountHolder?.trim()) {
+    bankAccountHolder = input.bankAccountHolder.trim();
+  }
 
   const profile = await scorpDb.userProfile.findUnique({
     where: { userId: user.id },
@@ -67,6 +81,8 @@ export async function createEmployerOrgSelfService(
         ownerUserId: null,
         createdByUserId: user.id,
         clientRecordId: resolvedClientRecordId,
+        ibanPro,
+        bankAccountHolder,
       },
     });
 

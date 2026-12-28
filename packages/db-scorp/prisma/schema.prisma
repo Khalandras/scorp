@@ -460,6 +460,7 @@ model UserProfile {
   signatureText    String?
   signatureFont    String?
   signatureTitle   String?
+  ibanPersonal     String?
   profileStatus    ProfileStatus @default(DRAFT)
   clientKind       ClientKind    @default(INDIVIDUAL)
   updatedAt        DateTime      @updatedAt
@@ -1134,6 +1135,8 @@ model EmployerOrganization {
   logoStorageKey        String?
   representativeSignatureStorageKey String?
   contractThemeJson     Json?
+  ibanPro               String?
+  bankAccountHolder     String?
   createdAt             DateTime                 @default(now())
   updatedAt             DateTime                 @updatedAt
 

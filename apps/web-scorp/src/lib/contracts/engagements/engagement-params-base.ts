@@ -114,6 +114,8 @@ export const engagementParamsInputSchema = z
     lineItems: z.array(engagementLineItemSchema).max(40).optional(),
     modules: z.record(z.string(), z.boolean()).optional(),
     templateExtras: z.record(z.string(), z.unknown()).optional(),
+    cabinetIban: z.string().max(32).optional(),
+    clientIban: z.string().max(32).optional(),
   })
   .passthrough();
 

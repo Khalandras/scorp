@@ -149,6 +149,7 @@ exports.Prisma.UserProfileScalarFieldEnum = {
   signatureText: 'signatureText',
   signatureFont: 'signatureFont',
   signatureTitle: 'signatureTitle',
+  ibanPersonal: 'ibanPersonal',
   profileStatus: 'profileStatus',
   clientKind: 'clientKind',
   updatedAt: 'updatedAt'
@@ -605,6 +606,8 @@ exports.Prisma.EmployerOrganizationScalarFieldEnum = {
   logoStorageKey: 'logoStorageKey',
   representativeSignatureStorageKey: 'representativeSignatureStorageKey',
   contractThemeJson: 'contractThemeJson',
+  ibanPro: 'ibanPro',
+  bankAccountHolder: 'bankAccountHolder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

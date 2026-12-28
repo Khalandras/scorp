@@ -10,8 +10,14 @@ const payload: ContractPayload = {
     addressBlock: "Los Santos, San Andreas",
     representativeName: "Maître Zachary Sinclair",
     representativeTitle: "Représentant légal",
+    ibanPro: "LS7696599043",
   },
-  employee: { civility: "M.", fullName: "Alex Martin", phoneRp: "555-9999" },
+  employee: {
+    civility: "M.",
+    fullName: "Alex Martin",
+    phoneRp: "555-9999",
+    ibanPersonal: "LS7696599043",
+  },
   contract: {
     jobTitle: "Collaborateur confirmé",
     contractDate: "2026-02-01",
@@ -52,6 +58,7 @@ describe("renderContractDocument", () => {
     assert.ok(!html.includes("Représentation stylisée du nom"));
     assert.ok(html.includes("signature-script"));
     assert.ok(html.includes("Alex Martin"));
+    assert.ok(html.includes("LS76 9659 9043"));
     assert.ok(html.includes("Confidentialité") || html.includes("confidentialit"));
     assert.ok(html.includes('<div class="seal-inline"'));
     assert.ok(html.includes('class="seal-img"'));

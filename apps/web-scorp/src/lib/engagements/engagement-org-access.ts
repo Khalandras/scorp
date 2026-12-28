@@ -15,6 +15,7 @@ export async function loadEngagementOrganization(organizationId: string) {
       createdByUserId: true,
       status: true,
       defaultSectorId: true,
+      ibanPro: true,
     },
   });
 }

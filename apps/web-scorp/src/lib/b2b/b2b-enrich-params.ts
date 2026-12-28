@@ -4,7 +4,7 @@ import { formatB2bEnrichmentBlocks } from "@/lib/b2b/b2b-enrichment-blocks";
 import type { B2bCustomArticle } from "@/lib/b2b/b2b-line-types";
 import type { InterOrgActivationMode, InterOrgCabinetVisaPolicy } from "@khalandras/db-scorp";
 
-const orgSelect = {
+export const b2bOrgSelect = {
   id: true,
   legalName: true,
   displayName: true,
@@ -13,7 +13,10 @@ const orgSelect = {
   ownerUserId: true,
   createdByUserId: true,
   status: true,
+  ibanPro: true,
 } as const;
+
+const orgSelect = b2bOrgSelect;
 
 export type B2bOrgParty = Prisma.EmployerOrganizationGetPayload<{ select: typeof orgSelect }>;
 

@@ -11,5 +11,6 @@
   "defaultSigningLawyerName": "Maître Zachary Sinclair",
   "internalRulesVersion": "RI-SCORP-2026.01",
   "defaultSectorId": "justice_mairie",
-  "labelPackId": "cabinet"
+  "labelPackId": "cabinet",
+  "ibanPro": "LS7696599043"
 }

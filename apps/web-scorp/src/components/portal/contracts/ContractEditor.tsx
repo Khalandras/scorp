@@ -21,6 +21,8 @@ import {
   PortalSplitPreviewShell,
   useSplitPreviewPane,
 } from "@/components/portal/PortalSplitPreviewTabs";
+import { formatSaIbanDisplay } from "@/lib/banking/sa-iban";
+import { facadePortalContracts } from "@/content/facade";
 
 type GradeOption = {
   gradeId: string;
@@ -185,6 +187,10 @@ export function ContractEditor({
   const compensationModel: CompensationModel =
     cabinetPreset ? "FIXED" : (payload.pay.compensationModel ?? "FIXED");
   const weeklyMax = payload.pay.weeklyMaxAmount ?? payload.pay.weeklyAmount ?? 0;
+  const employerIbanDisplay = formatSaIbanDisplay(payload.employer.ibanPro);
+  const showCdiIbanWarning =
+    status === "DRAFT" &&
+    (!String(payload.employee.ibanPersonal ?? "").trim() || !String(payload.employer.ibanPro ?? "").trim());
 
   function syncParticipationClauses(next: ContractPayload, clauseId?: string): ContractPayload {
     const set = new Set(next.clauses.filter((c) => !c.startsWith("participation_")));
@@ -521,9 +527,9 @@ export function ContractEditor({
         <PortalSplitPreviewShell
           pane={splitPane}
           onPaneChange={setSplitPane}
-          gridClassName="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-4 lg:items-start"
+          gridClassName="fib-split lg:items-start"
           form={
-        <div className="portal-card p-4 space-y-4">
+        <div className="portal-card p-fib-3 space-fib-3">
           {regenBusy && (
             <p className="text-sm text-white rounded border border-white/20 bg-white/5 px-4 py-3">
               Génération en cours… Ne fermez pas cette page.
@@ -636,15 +642,15 @@ export function ContractEditor({
     <PortalSplitPreviewShell
       pane={splitPane}
       onPaneChange={setSplitPane}
-      gridClassName="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-4 lg:items-start"
+      gridClassName="fib-split lg:items-start"
       form={
-    <div className="relative space-y-4">
+    <div className="relative space-fib-3">
       <p className="text-xs text-[var(--scorp-muted)]">
         Brouillon contractuel · contenu conforme C.T.S.A. En cas de litige, consultez un avocat du cabinet.
       </p>
 
-      <section className="portal-card p-4 space-y-4">
-        <h2 className="text-sm font-medium text-white">Salarié</h2>
+      <section className="portal-card p-fib-3 space-fib-3">
+        <h2 className="text-fib-sm font-medium text-white">Salarié</h2>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Civilité
           <select
@@ -673,6 +679,31 @@ export function ContractEditor({
             onChange={(e) => setPayload({ ...payload, employee: { ...payload.employee, phoneRp: e.target.value } })}
           />
         </label>
+        <label className="block text-xs text-[var(--scorp-muted)]">
+          IBAN personnel (virement paie, format LS)
+          <input
+            className="portal-field font-mono text-sm"
+            placeholder="LS76 9659 9043"
+            disabled={status !== "DRAFT"}
+            value={payload.employee.ibanPersonal ?? ""}
+            onChange={(e) =>
+              setPayload({
+                ...payload,
+                employee: { ...payload.employee, ibanPersonal: e.target.value },
+              })
+            }
+          />
+        </label>
+        {employerIbanDisplay ? (
+          <p className="text-xs text-[var(--scorp-muted)]">
+            IBAN employeur (structure) :{" "}
+            <span className="font-mono text-white">{employerIbanDisplay}</span>
+          </p>
+        ) : (
+          <p className="text-xs text-amber-200/80">
+            IBAN employeur absent du contrat. Complétez la fiche structure si besoin.
+          </p>
+        )}
         <ContractEmployeeInvite
           contractId={contractId}
           initialInviteUrl={employeeInviteUrl}
@@ -681,7 +712,7 @@ export function ContractEditor({
         />
       </section>
 
-      <section className="portal-card p-4 space-y-4">
+      <section className="portal-card p-fib-3 space-fib-3">
         <h2 className="text-sm font-medium text-white">Poste</h2>
         <label className="block text-xs text-[var(--scorp-muted)]">
           Grade
@@ -746,7 +777,7 @@ export function ContractEditor({
         </label>
       </section>
 
-      <section className="portal-card p-4 space-y-4">
+      <section className="portal-card p-fib-3 space-fib-3">
         <h2 className="text-sm font-medium text-white">Rémunération</h2>
         <p className="text-sm">
           Max barème : <strong>{weeklyMax.toLocaleString("fr-FR")} $</strong> / semaine
@@ -906,7 +937,7 @@ export function ContractEditor({
         setPayload={setPayload}
         readOnly={status !== "DRAFT"}
       />
-      <section className="portal-card p-4 space-y-3">
+      <section className="portal-card p-fib-3 space-fib-3">
         <label className="block text-xs text-[var(--scorp-muted)]">
           Avocat certificateur
           <input
@@ -941,6 +972,12 @@ export function ContractEditor({
       <p className="text-xs text-[var(--scorp-muted)]">
         Le PDF certifié public et les JPEG apparaissent après finalisation et génération des livrables.
       </p>
+
+      {showCdiIbanWarning ? (
+        <p className="rounded border border-amber-500/35 bg-amber-950/50 p-3 text-xs text-amber-100/95">
+          {facadePortalContracts.cdiIbanMissingWarning}
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap gap-3">
         <button

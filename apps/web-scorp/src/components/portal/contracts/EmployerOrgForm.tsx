@@ -39,6 +39,8 @@ export function EmployerOrgForm({
     compensationPolicy: (defaultPolicyBySector[initialSector] ?? "BASE_PLUS_PARTICIPATION") as
       (typeof COMPENSATION_POLICY_OPTIONS)[number]["value"],
     representativeName: "",
+    ibanPro: "",
+    bankAccountHolder: "",
   });
   const [error, setError] = useState<string | null>(null);
   const [skipPatronLater, setSkipPatronLater] = useState(staff && defaultSkipPatron);
@@ -78,11 +80,13 @@ export function EmployerOrgForm({
       compensationPolicy: (defaultPolicyBySector[initialSector] ?? "BASE_PLUS_PARTICIPATION") as
         (typeof COMPENSATION_POLICY_OPTIONS)[number]["value"],
       representativeName: "",
+      ibanPro: "",
+      bankAccountHolder: "",
     });
   }
 
   return (
-    <form onSubmit={submit} className="portal-card space-y-4 p-4">
+    <form onSubmit={submit} className="portal-card space-fib-3 p-fib-3">
       {staff && (
         <>
           <p className="text-xs text-[var(--scorp-muted)]">
@@ -189,6 +193,15 @@ export function EmployerOrgForm({
           className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
           value={form.representativeName}
           onChange={(e) => setForm({ ...form, representativeName: e.target.value })}
+        />
+      </label>
+      <label className="block text-xs text-[var(--scorp-muted)]">
+        IBAN professionnel (optionnel)
+        <input
+          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 font-mono text-sm"
+          placeholder="LS76 9659 9043"
+          value={form.ibanPro}
+          onChange={(e) => setForm({ ...form, ibanPro: e.target.value })}
         />
       </label>
       {error && <p className="text-sm text-red-300">{error}</p>}

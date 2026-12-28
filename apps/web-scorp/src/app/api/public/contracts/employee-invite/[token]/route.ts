@@ -5,6 +5,7 @@ import {
   isEmployeeInviteActive,
   mergeEmployeeFromInvite,
 } from "@/lib/contracts/employee-invite";
+import { resolveOptionalIbanPersonal } from "@/lib/banking/iban-api";
 import { scorpDb } from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ token: string }> };
@@ -31,8 +32,16 @@ export async function POST(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
 
+  const ibanResolved = resolveOptionalIbanPersonal(parsed.data.ibanPersonal);
+  if ("error" in ibanResolved) {
+    return NextResponse.json({ error: "invalid_iban" }, { status: 400 });
+  }
+
   const payload = payloadFromJson(contract.payloadJson);
-  const merged = mergeEmployeeFromInvite(payload, parsed.data);
+  const merged = mergeEmployeeFromInvite(payload, {
+    ...parsed.data,
+    ibanPersonal: ibanResolved.ibanPersonal ?? undefined,
+  });
   const fullName = merged.employee.fullName.trim();
 
   await scorpDb.employmentContract.update({

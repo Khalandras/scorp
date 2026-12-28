@@ -71,6 +71,7 @@ export type EmployerPreset = {
   internalRulesVersion: string;
   defaultSectorId: string;
   labelPackId: string;
+  ibanPro?: string;
 };
 
 export type SectorPack = {

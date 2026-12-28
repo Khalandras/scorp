@@ -6,4 +6,6 @@ Plafond barème : **{{pay.weeklyMaxAmountFormatted}}** / sem. (maximum réglemen
 
 {{pay.sheetPaySummaryLine}}
 
+{{pay.sheetIbanLine}}
+
 {{pay.sheetTrialLine}}

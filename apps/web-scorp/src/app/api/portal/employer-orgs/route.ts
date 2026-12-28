@@ -14,6 +14,7 @@ import { defaultPolicyForSector } from "@/lib/contracts/compensation-policies";
 import { upsertOrganizationMemberInTx } from "@/lib/org/membership-service";
 import { createEmployerOrgSelfService } from "@/lib/portal/create-employer-org-self-service";
 import { claimRateLimit } from "@/lib/portal/claim-rate-limit";
+import { resolveOptionalIbanPro } from "@/lib/banking/iban-api";
 import { z } from "zod";
 
 const createSchema = z.object({
@@ -27,6 +28,8 @@ const createSchema = z.object({
   ownerUserId: z.string().optional(),
   clientRecordId: z.string().optional(),
   skipOwner: z.boolean().optional(),
+  ibanPro: z.string().max(32).optional(),
+  bankAccountHolder: z.string().max(200).optional(),
 });
 
 export async function GET() {
@@ -106,6 +109,19 @@ export async function POST(request: Request) {
   const compensationPolicy =
     parsed.data.compensationPolicy ?? defaultPolicyForSector(parsed.data.defaultSectorId);
 
+  let ibanPro: string | null = null;
+  let bankAccountHolder: string | null = null;
+  if (parsed.data.ibanPro) {
+    const resolved = resolveOptionalIbanPro(parsed.data.ibanPro);
+    if ("error" in resolved) {
+      return NextResponse.json({ error: "invalid_iban", message: resolved.error }, { status: 400 });
+    }
+    ibanPro = resolved.ibanPro;
+  }
+  if (parsed.data.bankAccountHolder?.trim()) {
+    bankAccountHolder = parsed.data.bankAccountHolder.trim();
+  }
+
   const org = await scorpDb.$transaction(async (tx) => {
     const created = await tx.employerOrganization.create({
       data: {
@@ -119,6 +135,8 @@ export async function POST(request: Request) {
         ownerUserId: ownerUserId ?? null,
         createdByUserId: user.id,
         clientRecordId: parsed.data.clientRecordId,
+        ibanPro,
+        bankAccountHolder,
       },
     });
     if (ownerUserId) {

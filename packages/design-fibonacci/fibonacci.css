@@ -1,0 +1,83 @@
+/* Échelle Fibonacci Khalandras — voir docs/design-fibonacci.md */
+
+:root {
+  --fib-space-1: 8px;
+  --fib-space-2: 13px;
+  --fib-space-3: 21px;
+  --fib-space-4: 34px;
+  --fib-space-5: 55px;
+  --fib-space-6: 89px;
+  --fib-space-7: 144px;
+  --fib-space-8: 233px;
+
+  --fib-text-sm: 0.8125rem;
+  --fib-text-base: 1rem;
+  --fib-text-lg: 1.3125rem;
+  --fib-text-xl: 2.125rem;
+  --fib-text-2xl: 3.4375rem;
+
+  --fib-duration-fast: 144ms;
+  --fib-duration-base: 233ms;
+  --fib-duration-slow: 377ms;
+
+  --fib-radius-1: 8px;
+  --fib-radius-2: 13px;
+
+  --fib-ratio-major: 61.8%;
+  --fib-ratio-minor: 38.2%;
+
+  --fib-max-content: 987px;
+}
+
+@theme inline {
+  --spacing-fib-1: var(--fib-space-1);
+  --spacing-fib-2: var(--fib-space-2);
+  --spacing-fib-3: var(--fib-space-3);
+  --spacing-fib-4: var(--fib-space-4);
+  --spacing-fib-5: var(--fib-space-5);
+  --spacing-fib-6: var(--fib-space-6);
+  --spacing-fib-7: var(--fib-space-7);
+  --spacing-fib-8: var(--fib-space-8);
+
+  --text-fib-sm: var(--fib-text-sm);
+  --text-fib-base: var(--fib-text-base);
+  --text-fib-lg: var(--fib-text-lg);
+  --text-fib-xl: var(--fib-text-xl);
+  --text-fib-2xl: var(--fib-text-2xl);
+
+  --radius-fib-1: var(--fib-radius-1);
+  --radius-fib-2: var(--fib-radius-2);
+
+  --max-width-fib-content: var(--fib-max-content);
+
+  --width-fib-6: var(--fib-space-6);
+  --width-fib-7: var(--fib-space-7);
+
+  --transition-duration-fib-fast: var(--fib-duration-fast);
+  --transition-duration-fib-base: var(--fib-duration-base);
+  --transition-duration-fib-slow: var(--fib-duration-slow);
+}
+
+.fib-split {
+  display: grid;
+  grid-template-columns: var(--fib-ratio-major) var(--fib-ratio-minor);
+  gap: var(--fib-space-3);
+}
+
+.fib-split-major {
+  min-width: 0;
+}
+
+.fib-split-minor {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .fib-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fib-split-row-reverse {
+  grid-template-columns: var(--fib-ratio-minor) var(--fib-ratio-major);
+}

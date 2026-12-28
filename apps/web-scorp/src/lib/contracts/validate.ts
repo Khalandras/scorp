@@ -2,6 +2,7 @@ import { gradeRequiresManagerFinalization } from "@/lib/contracts/cabinet-execut
 import { lookupSectorGrade } from "@/lib/contracts/grille";
 import type { ContractPayload, ValidateOptions } from "@/lib/contracts/types";
 import { validateClauseParams } from "@/lib/contracts/clause-registry";
+import { parseSaIbanInput } from "@/lib/banking/sa-iban";
 import { normalizeContractPay, resolveCompensationModel } from "@/lib/contracts/enrich-payload";
 
 const MANAGER_PLUS = new Set(["MANAGER", "CEO"]);
@@ -46,6 +47,10 @@ export function validateContractPayload(
       push("contract.internalRulesVersion", "Version des RI requise");
     }
     if (!payload.sector?.packId) push("sector.packId", "Pack secteur requis");
+    const empIban = parseSaIbanInput(payload.employer?.ibanPro);
+    if (empIban.error) push("employer.ibanPro", empIban.error);
+    const salIban = parseSaIbanInput(payload.employee?.ibanPersonal);
+    if (salIban.error) push("employee.ibanPersonal", salIban.error);
     const model = resolveCompensationModel(payload as ContractPayload);
     if (options.employerKind === "PRESET" && model !== "FIXED") {
       push("pay.compensationModel", "Le cabinet impose une rémunération fixe");

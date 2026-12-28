@@ -15,6 +15,7 @@ import {
   defaultWeeklyBaseAmount,
 } from "@/lib/contracts/compensation-policies";
 import { normalizeClauseParams, resolveClauseParams } from "@/lib/contracts/clause-registry";
+import { formatSaIbanDisplay } from "@/lib/banking/sa-iban";
 import type { ContractDocStatus, ContractPayload } from "@/lib/contracts/types";
 
 const COMPENSATION_LABELS: Record<string, string> = {
@@ -183,6 +184,13 @@ export function buildRenderVars(
         ? `Convention : base + variable, plafond **${formatMoney(maxAmount)}** / sem.`
         : `Variable selon résultats, plafond **${formatMoney(maxAmount)}** / sem.`;
 
+  const ibanPersonalFormatted = formatSaIbanDisplay(normalized.employee.ibanPersonal);
+  const ibanProFormatted = formatSaIbanDisplay(normalized.employer.ibanPro);
+  const ibanPaymentLine = ibanPersonalFormatted
+    ? `Paiement par virement bancaire sur l'IBAN du salarié : **${ibanPersonalFormatted}**.`
+    : "Paiement par virement bancaire sur l'IBAN du salarié, à communiquer par écrit à l'employeur si absent de la fiche contractuelle.";
+  const sheetIbanLine = ibanPersonalFormatted ? `IBAN salarié : **${ibanPersonalFormatted}**.` : "";
+
   const draftVars: Record<string, unknown> = {
     employer: normalized.employer,
     employee: normalized.employee,
@@ -212,6 +220,7 @@ export function buildRenderVars(
     employer: {
       ...normalized.employer,
       addressBlock: normalized.employer.addressBlock,
+      ibanProFormatted,
       displayNameLine: employerDisplayNameLine(
         normalized.employer.tradeName,
         normalized.employer.legalName,
@@ -271,6 +280,10 @@ export function buildRenderVars(
       maxPlafondNote: MAX_PLAFOND_NOTE,
       sheetPaySummaryLine,
       overrideMention,
+      ibanPersonalFormatted,
+      ibanProFormatted,
+      ibanPaymentLine,
+      sheetIbanLine,
     },
     firm: normalized.firm,
     sector: {
@@ -304,6 +317,7 @@ export function defaultScorpPayload(): ContractPayload {
       addressBlock: preset.addressLines.join(", "),
       representativeName: preset.defaultRepresentativeName,
       representativeTitle: preset.representativeTitle,
+      ibanPro: preset.ibanPro,
     },
     employee: {
       civility: "M.",
@@ -350,6 +364,8 @@ export function organizationToEmployerPayload(org: {
   addressRp: string;
   representativeName: string;
   defaultSectorId: string;
+  ibanPro?: string | null;
+  bankAccountHolder?: string | null;
 }): ContractPayload["employer"] {
   return {
     organizationId: org.id,
@@ -358,5 +374,7 @@ export function organizationToEmployerPayload(org: {
     addressBlock: org.addressRp.replace(/\n/g, ", "),
     representativeName: org.representativeName,
     representativeTitle: "Représentant légal",
+    ibanPro: org.ibanPro ?? undefined,
+    bankAccountHolder: org.bankAccountHolder ?? undefined,
   };
 }

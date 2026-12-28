@@ -23,6 +23,8 @@ type Initial = {
   legalForm: string;
   compensationPolicy: string;
   representativeName: string;
+  ibanPro?: string;
+  bankAccountHolder?: string;
 };
 
 export function EmployerOrgEditForm({
@@ -64,6 +66,8 @@ export function EmployerOrgEditForm({
         legalForm: form.legalForm,
         compensationPolicy: form.compensationPolicy,
         representativeName: form.representativeName,
+        ibanPro: form.ibanPro || null,
+        bankAccountHolder: form.bankAccountHolder || null,
       }),
     });
     setSaving(false);
@@ -75,7 +79,7 @@ export function EmployerOrgEditForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 border-t border-white/10 pt-4">
+    <form onSubmit={submit} className="space-fib-3 border-t border-white/10 pt-fib-3">
       <p className="text-xs text-[var(--scorp-muted)]">
         Les prochains CDI utiliseront le secteur et la politique choisis ici. Les brouillons déjà ouverts ne
         changent pas automatiquement.
@@ -169,6 +173,23 @@ export function EmployerOrgEditForm({
           className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
           value={form.representativeName}
           onChange={(e) => setForm({ ...form, representativeName: e.target.value })}
+        />
+      </label>
+      <label className="block text-xs text-[var(--scorp-muted)]">
+        IBAN professionnel (virements)
+        <input
+          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 font-mono text-sm"
+          placeholder="LS76 9659 9043"
+          value={form.ibanPro ?? ""}
+          onChange={(e) => setForm({ ...form, ibanPro: e.target.value })}
+        />
+      </label>
+      <label className="block text-xs text-[var(--scorp-muted)]">
+        Titulaire du compte (si différent de la raison sociale)
+        <input
+          className="mt-1 w-full rounded border border-white/10 bg-black/30 px-3 py-2 text-sm"
+          value={form.bankAccountHolder ?? ""}
+          onChange={(e) => setForm({ ...form, bankAccountHolder: e.target.value })}
         />
       </label>
       {error && <p className="text-sm text-red-300">{error}</p>}

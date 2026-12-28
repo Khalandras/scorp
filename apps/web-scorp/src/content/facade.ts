@@ -399,6 +399,12 @@ export const facadePortalContracts = {
   newDocumentCdiTitle: "CDI salarié",
   newDocumentCdiText: "Contrat de travail pour un membre du personnel de la structure.",
   enterpriseDossierLink: "Dossier contrats cabinet (CDI et mandats cabinet)",
+  orgIbanMissingWarning:
+    "Aucun IBAN professionnel enregistré. Les virements paie et factures exigent un compte LS (ex. LS76 9659 9043).",
+  cdiIbanMissingWarning:
+    "IBAN salarié ou employeur non renseigné : le contrat pourra être finalisé, mais prévoyez les virements en jeu.",
+  engagementCabinetIbanMissingWarning:
+    "IBAN cabinet absent : le mandat pourra être validé, mais indiquez un compte LS pour les virements honoraires.",
   payModelIntro:
     "Le plafond indiqué pour le grade est un maximum barème S·CORP, pas un salaire imposé chaque semaine.",
   payModelFixed:
@@ -482,6 +488,8 @@ export const facadePortalB2b = {
   signBothPartiesButton: "Signer pour les deux parties",
   payerDefaultHint: "Facturation du forfait : votre structure (partie A).",
   payerAdvancedLabel: "Structure qui paie le forfait",
+  b2bIbanHint:
+    "IBAN professionnels (format LS). Préremplis depuis les fiches structure ; modifiables ici pour le texte du contrat.",
   wizardContinue: "Continuer",
   wizardBack: "Revenir",
   wizardStepLocked: "Complétez l'étape précédente pour débloquer celle-ci.",
