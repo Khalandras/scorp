@@ -106,10 +106,21 @@ export async function updateEngagementDraft(
 export async function renderEngagementHtmlForParams(
   templateId: string,
   paramsInput: Record<string, unknown>,
-  opts?: { userId?: string; engagementId?: string },
+  opts?: {
+    userId?: string;
+    engagementId?: string;
+    embedPreview?: boolean;
+    hideHud?: boolean;
+    draftWatermark?: boolean;
+  },
 ): Promise<string> {
   const params = await resolveEngagementParamsForRender(templateId, paramsInput, opts);
-  return renderEngagementDocument(templateId, params, { engagementId: opts?.engagementId });
+  return renderEngagementDocument(templateId, params, {
+    engagementId: opts?.engagementId,
+    embedPreview: opts?.embedPreview === true,
+    hideHud: opts?.hideHud === true,
+    draftWatermark: opts?.draftWatermark === true,
+  });
 }
 
 export async function generateEngagementRevision(input: {

@@ -12,6 +12,12 @@ import { readContractAssetDataUrl } from "@/lib/contracts/content-loader";
 
 export type EngagementDocumentRenderOptions = {
   engagementId?: string;
+  /** HTML embarqué (iframe aperçu), pas JPEG/PDF */
+  embedPreview?: boolean;
+  /** Aperçu public : métadonnées dans le shell, pas la bande HUD */
+  hideHud?: boolean;
+  /** Filigrane brouillon sur le papier */
+  draftWatermark?: boolean;
 };
 
 export function renderEngagementDocument(
@@ -32,7 +38,10 @@ export function renderEngagementDocument(
     ? `<img class="hud-logo" src="${logoData}" alt="" aria-hidden="true" />`
   : `<span class="hud-wordmark">${escapeHtml(theme.brand.cabinetName)}</span>`;
 
-  const hud = `<div class="hud-band">
+  const hideHud = opts?.hideHud === true;
+  const hud = hideHud
+    ? ""
+    : `<div class="hud-band">
   <div class="hud-brand">
     ${brandMark}
     <small>${escapeHtml(theme.brand.legalName)}</small>
@@ -44,9 +53,15 @@ export function renderEngagementDocument(
   </dl>
 </div>`;
 
+  const draftMark =
+    opts?.draftWatermark === true
+      ? `<div class="watermark-draft">${escapeHtml(theme.watermarkDraft)}</div>`
+      : "";
+
   const sigFonts = engagementSignatureFontFamilies(params);
   const css = buildThemeCss(theme, true, false, {
     engagementBody: true,
+    embedPreview: opts?.embedPreview === true,
     signatureFamilies: [sigFonts.client, sigFonts.cabinet],
   });
   const sigMeta = signatureFontMetaTags(
@@ -67,6 +82,7 @@ export function renderEngagementDocument(
 <body>
 <div class="doc">
 ${hud}
+${draftMark}
 <h1 class="doc-title">${escapeHtml(template.documentTitle)}</h1>
 <p class="lead">Los Santos, ${escapeHtml(dateLabel)} · San Andreas</p>
 <main>${articles}</main>

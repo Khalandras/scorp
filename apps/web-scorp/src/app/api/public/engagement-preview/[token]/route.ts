@@ -29,10 +29,18 @@ export async function GET(_request: Request, ctx: RouteCtx) {
     return new NextResponse(null, { status: 404 });
   }
 
+  const isDraft =
+    invite.engagement.status === "DRAFT" || invite.engagement.status === "NEGOTIATING";
+
   const html = await renderEngagementHtmlForParams(
     invite.engagement.templateId,
     invite.engagement.paramsJson as Record<string, unknown>,
-    { engagementId: invite.engagementId },
+    {
+      engagementId: invite.engagementId,
+      embedPreview: true,
+      hideHud: true,
+      draftWatermark: isDraft,
+    },
   );
 
   return new NextResponse(html, {

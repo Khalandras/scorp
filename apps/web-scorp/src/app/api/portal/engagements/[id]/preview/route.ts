@@ -31,6 +31,7 @@ export async function POST(request: Request, ctx: RouteCtx) {
   const html = await renderEngagementHtmlForParams(row.templateId, merged, {
     userId: user.id,
     engagementId: row.id,
+    embedPreview: true,
   });
 
   return new NextResponse(html, {
