@@ -234,8 +234,26 @@ export const facadeGate = {
     "Ouvrez un accès avec votre identité civile, ou activez une accréditation nominative transmise par le cabinet.",
   loginDiscordSectionTitle: "Discord",
   loginCredentialsCta: "Se connecter",
+  loginCardTitle: "Identification au portail",
   loginUsernameLabel: "Identifiant cabinet",
+  loginUsernamePlaceholder: "Identifiant de connexion (pas le nom affiché)",
+  loginCredentialsLead:
+    "Collaborateurs, clients et entreprises : un seul formulaire pour accéder à votre espace.",
   loginPasswordLabel: "Mot de passe",
+  loginTabletProcedureTitle: "Procédure terminal tablette",
+  loginTabletProcedureBody:
+    "Après identification, si l'écran du terminal reste vide alors que l'accès est validé : rangez l'appareil, attendez quelques secondes, puis ouvrez à nouveau le portail depuis la tablette. Ne relancez pas l'identification tant que le terminal n'a pas été refermé.",
+  loginTabletProcedureFooter:
+    "Si le terminal reste muet, utilisez « Réinitialiser la session » ci-dessous puis reprenez la procédure.",
+  loginErrorCredentials: "Identifiant ou mot de passe incorrect.",
+  loginErrorAuthConfig:
+    "Connexion temporairement indisponible. Réessaie dans un instant ou utilise Discord.",
+  loginLoggedOutBanner: "Vous êtes déconnecté. Reconnectez-vous pour accéder au portail.",
+  loginErrorSession:
+    "Session non retenue sur ce terminal. Rechargez la page de connexion, puis réessayez. Vous pouvez aussi réinitialiser la session ci-dessous.",
+  loginErrorCefForm: "Session de formulaire expirée. Rechargez la page puis réessayez.",
+  loginErrorRateLimit:
+    "Trop de tentatives. Attendez quelques minutes avant de réessayer.",
   loginDiscordDivider: "ou",
   loginDiscordCta: "Connexion via Discord",
   loginCta: "Se connecter avec Discord",

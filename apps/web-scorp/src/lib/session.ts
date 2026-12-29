@@ -1,14 +1,15 @@
-import { auth, type ScorpSession } from "@/auth";
+import type { ScorpSession } from "@/auth";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 import { notFound, redirect } from "next/navigation";
 import { hasMinRole } from "@/lib/site-role";
+import { getScorpServerSession } from "@/lib/portal/scorp-server-session";
 
-export async function getSession() {
-  return auth();
+export async function getSession(formData?: FormData | null) {
+  return getScorpServerSession(formData);
 }
 
-export async function requireUser() {
-  const session = await auth();
+export async function requireUser(formData?: FormData | null) {
+  const session = await getScorpServerSession(formData);
   if (!session?.user?.id) {
     redirect("/login");
   }

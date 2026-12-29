@@ -3728,3 +3728,238 @@ html.scorp-tablet-assist-keyboard .portal-legal-act-sticky-actions {
 .scorp-honoraires-table td {
   border-bottom: 1px solid color-mix(in srgb, var(--scorp-border) 60%, transparent);
 }
+/* Login tablette CEF : page légère (FiveM ne peint pas /login vitrine) */
+.cef-tablet-login-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 2rem;
+  min-height: min(100vh, 100dvh);
+  background: var(--scorp-bg);
+}
+
+.cef-tablet-login {
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.5rem;
+  border: 1px solid var(--scorp-border);
+  border-radius: var(--scorp-radius);
+  background: var(--scorp-bg-elevated);
+  color: var(--scorp-text);
+}
+
+.cef-tablet-login__kicker {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--scorp-gold);
+}
+
+.cef-tablet-login__title {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-scorp-display), serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.cef-tablet-login__lead {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--scorp-muted);
+}
+
+.cef-tablet-login__alert {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: calc(var(--scorp-radius) - 2px);
+  border: 1px solid color-mix(in srgb, #b91c1c 40%, transparent);
+  background: color-mix(in srgb, #450a0a 35%, transparent);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #fecaca;
+}
+
+.cef-tablet-login__hint {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.65rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: #fde68a;
+  border: 1px solid color-mix(in srgb, #d97706 35%, transparent);
+  background: color-mix(in srgb, #451a03 40%, transparent);
+}
+
+.cef-tablet-login__procedure {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: calc(var(--scorp-radius) - 2px);
+  border: 1px solid color-mix(in srgb, var(--scorp-gold) 22%, transparent);
+  background: color-mix(in srgb, var(--scorp-bg-elevated) 88%, black);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--scorp-muted);
+}
+
+.cef-tablet-login__procedure strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--scorp-gold);
+}
+
+.cef-tablet-login__procedure-footer {
+  margin: 0.65rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--scorp-muted) 90%, var(--scorp-text));
+}
+
+.cef-tablet-login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.cef-tablet-login__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--scorp-text);
+}
+
+.cef-tablet-login__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--scorp-radius);
+  border: 1px solid var(--scorp-border);
+  background: #0c0e12;
+  color: #f3efe6;
+  font-size: 1rem;
+}
+
+.cef-tablet-login__submit {
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: var(--scorp-radius);
+  background: var(--scorp-gold);
+  color: #0a0a0c;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cef-tablet-login__submit--pending {
+  cursor: wait;
+  opacity: 0.88;
+  animation: cef-tablet-login-submit-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes cef-tablet-login-submit-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(0.985);
+    filter: brightness(0.92);
+  }
+}
+
+.cef-tablet-login__footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--scorp-muted);
+}
+
+.cef-tablet-login__links {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--scorp-muted);
+}
+
+.cef-tablet-login__links a {
+  color: var(--scorp-gold);
+  text-decoration: none;
+}
+
+.cef-tablet-login__links a:hover {
+  text-decoration: underline;
+}
+
+.portal-cef-tablet-home {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1rem 0.5rem 2rem;
+}
+
+.portal-cef-tablet-home__kicker {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--scorp-gold);
+}
+
+.portal-cef-tablet-home__title {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-scorp-display), serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.portal-cef-tablet-home__lead {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--scorp-muted);
+}
+
+.portal-cef-tablet-home__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.portal-cef-tablet-home__link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: var(--scorp-radius);
+  border: 1px solid var(--scorp-border);
+  background: var(--scorp-bg-elevated);
+  color: var(--scorp-text);
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.portal-cef-tablet-home__link:hover {
+  border-color: color-mix(in srgb, var(--scorp-gold) 40%, var(--scorp-border));
+  color: var(--scorp-gold);
+}
+
+.portal-cef-tablet-home__link--muted {
+  font-size: 0.8rem;
+  color: var(--scorp-muted);
+  background: transparent;
+}

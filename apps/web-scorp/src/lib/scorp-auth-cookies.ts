@@ -2,15 +2,26 @@ import type { NextAuthConfig } from "next-auth";
 
 const production = process.env.NODE_ENV === "production";
 
+/** Navigateurs in-game (CEF FiveM) : souvent pas de cookies __Secure- ni domain=.parent */
+export function scorpAuthCefCompat(): boolean {
+  return process.env.SCORP_AUTH_CEF_COMPAT === "true";
+}
+
 function cookieDomain(): string | undefined {
+  if (scorpAuthCefCompat()) return undefined;
   const domain = process.env.AUTH_COOKIE_DOMAIN?.trim();
   return domain || undefined;
+}
+
+export function scorpAuthCookieTag(): string {
+  if (!production || scorpAuthCefCompat()) return "scorp";
+  return "__Secure-scorp";
 }
 
 /** Cookies Auth.js dédiés au produit scorp. */
 export function scorpAuthCookies(): NonNullable<NextAuthConfig["cookies"]> {
   const domain = cookieDomain();
-  const tag = production ? "__Secure-scorp" : "scorp";
+  const tag = scorpAuthCookieTag();
   const shared = {
     httpOnly: true,
     sameSite: "lax" as const,
@@ -37,7 +48,19 @@ export function scorpAuthCookies(): NonNullable<NextAuthConfig["cookies"]> {
 }
 
 export function scorpSessionCookieName(secure: boolean): string {
-  return secure ? "__Secure-scorp.session-token" : "scorp.session-token";
+  if (scorpAuthCefCompat() || !secure) return "scorp.session-token";
+  return "__Secure-scorp.session-token";
+}
+
+/** Noms session à tester (middleware + auth), du plus récent au legacy. */
+export function scorpSessionCookieNameCandidates(secure: boolean): string[] {
+  const names = [
+    scorpSessionCookieName(secure),
+    secure && !scorpAuthCefCompat() ? "scorp.session-token" : null,
+    secure ? "__Secure-scorp.session-token" : null,
+    legacyKingstonSessionCookieName(secure),
+  ];
+  return [...new Set(names.filter((n): n is string => Boolean(n)))];
 }
 
 /** Session émise avant le rename (lecture seule, ~30 jours). */

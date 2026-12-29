@@ -1,6 +1,11 @@
-import { auth } from "@/auth";
 import { PortalShellClient } from "@/components/portal/PortalShellClient";
+import { CefPortalSessionBridge } from "@/components/portal/CefPortalSessionBridge";
 import { redirect } from "next/navigation";
+import { getScorpServerSession } from "@/lib/portal/scorp-server-session";
+import { preferScorpTabletUiFromHeaders } from "@/lib/portal/scorp-tablet-request";
+import { scorpCefLoginPageUrl } from "@/lib/portal/cef-login-redirect-url";
+import { useCefLoginFlow } from "@/lib/scorp-cef-client";
+import { headers } from "next/headers";
 import { hasEmployerPortalAccess } from "@/lib/portal-employer-access";
 import { buildCommandPaletteTools, buildPortalNav } from "@/lib/portal-nav";
 import {
@@ -12,7 +17,19 @@ import { hasMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 export async function PortalShell({ children }: { children: React.ReactNode }) {
-  const session = await auth();
+  const session = await getScorpServerSession();
+  if (!session?.user?.id) {
+    const h = await headers();
+    const headerBag = new Headers();
+    h.forEach((value, key) => headerBag.set(key, value));
+    const cefFlow = useCefLoginFlow(headerBag, { tabletQuery: false });
+    const tabletUi = preferScorpTabletUiFromHeaders(headerBag);
+    if (cefFlow || tabletUi) {
+      const back = scorpCefLoginPageUrl("session");
+      redirect(`${back.pathname}${back.search}`);
+    }
+    redirect("/login?error=session");
+  }
   let account = null;
   let ledgerHudGateEnabled = false;
   let ledgerAccess = false;
@@ -51,7 +68,9 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <PortalShellClient
+    <>
+      <CefPortalSessionBridge />
+      <PortalShellClient
       navItems={navItems}
       account={account}
       ledgerHudGateEnabled={ledgerHudGateEnabled}
@@ -61,5 +80,6 @@ export async function PortalShell({ children }: { children: React.ReactNode }) {
     >
       {children}
     </PortalShellClient>
+    </>
   );
 }

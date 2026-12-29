@@ -7,6 +7,7 @@ import { isScorpAuthRedirect } from "@/lib/scorp-auth-redirect";
 import { scorpAuthBaseUrl } from "@/lib/scorp-auth-base-url";
 import { authenticateCredentials } from "@/lib/portal/authenticate-credentials";
 import { clearDiscordLinkCookie, readDiscordLinkUserId } from "@/lib/portal/discord-link-cookie";
+import { applyScorpUserToJwt } from "@/lib/portal/scorp-session-claims";
 
 const authBaseUrl = scorpAuthBaseUrl();
 
@@ -44,29 +45,6 @@ function discordProfileFields(profile: unknown) {
   const name = p?.global_name?.trim() || p?.username?.trim() || null;
   const picture = p?.image_url ?? null;
   return { name, picture };
-}
-
-function applyUserToToken(
-  token: Record<string, unknown>,
-  user: {
-    id: string;
-    siteRole: SiteRole;
-    ledgerAccess: boolean;
-    isBanned: boolean;
-    khandralasModerator: boolean;
-    isCeo: boolean;
-    profile: { displayName: string | null } | null;
-  },
-  discord?: { name: string | null; picture: string | null },
-) {
-  token.sub = user.id;
-  token.siteRole = user.siteRole;
-  token.ledgerAccess = user.ledgerAccess;
-  token.isBanned = user.isBanned;
-  token.isMod = user.khandralasModerator || user.isCeo;
-  token.displayName = user.profile?.displayName ?? discord?.name ?? null;
-  if (discord?.name) token.name = discord.name;
-  if (discord?.picture) token.picture = discord.picture;
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -158,7 +136,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (account?.provider === "discord" && account.providerAccountId) {
         const user = await loadUserForDiscord(account.providerAccountId);
         if (user) {
-          applyUserToToken(token as Record<string, unknown>, user, discord ?? undefined);
+          applyScorpUserToJwt(token as Record<string, unknown>, user, discord ?? undefined);
           const avatar = user.profile?.avatarUrl?.trim();
           if (avatar?.startsWith("https://") || avatar?.startsWith("/api/")) {
             (token as Record<string, unknown>).picture = avatar;
@@ -176,7 +154,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           include: { profile: true },
         });
         if (user) {
-          applyUserToToken(token as Record<string, unknown>, user);
+          applyScorpUserToJwt(token as Record<string, unknown>, user);
         } else {
           delete (token as Record<string, unknown>).sub;
         }
@@ -189,7 +167,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           include: { profile: true },
         });
         if (user) {
-          applyUserToToken(token as Record<string, unknown>, user, discord ?? undefined);
+          applyScorpUserToJwt(token as Record<string, unknown>, user, discord ?? undefined);
           const avatar = user.profile?.avatarUrl?.trim();
           if (avatar?.startsWith("https://") || avatar?.startsWith("/api/")) {
             (token as Record<string, unknown>).picture = avatar;
