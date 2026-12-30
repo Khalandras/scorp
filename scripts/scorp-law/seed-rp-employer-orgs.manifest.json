@@ -19,6 +19,14 @@
       "logoUrl": "https://media.discordapp.net/attachments/1488609652403863663/1571085574721241099/image.png?ex=6b0d3976&is=6b0be7f6&hm=1cca212a12e347f63e3e3515a885127eb515b6fe5d547138da3680170ffdc86d&format=webp&quality=lossless&width=384&height=368"
     },
     {
+      "displayName": "Kebab King",
+      "legalName": "Kebab King Los Santos LTD",
+      "addressRp": "Restauration rapide, Alta Street / Place des Cube, Los Santos, San Andreas",
+      "defaultSectorId": "restaurant",
+      "legalForm": "LTD",
+      "representativeName": "Direction générale"
+    },
+    {
       "displayName": "Al Dente's",
       "legalName": "Al Dente's Ristorante LTD",
       "addressRp": "Spécialités italiennes, Los Santos, San Andreas",
