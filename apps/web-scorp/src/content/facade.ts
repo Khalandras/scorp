@@ -358,6 +358,20 @@ export const facadeInvitation = {
     `Voici ton accès dirigeant pour ${orgName} sur le portail S·CORP. : ${url}\nUne fois le compte créé, tu arrives sur le dossier de la structure. Lien valable 14 jours, usage unique.`,
 } as const;
 
+export const facadePortalNotifications = {
+  bellAria: "Notifications cabinet",
+  panelTitle: "Signaux cabinet",
+  markAllRead: "Tout lu",
+  empty: "Aucun signal pour le moment.",
+  localDirty: "Modifications locales non enregistrées",
+  visitorAccessPending: "Accès en cours d'examen",
+  openMattersLabel: "{count} affaires ouvertes",
+  adminAccessPending: "{count} demandes d'accès en attente",
+  adminPatronPending: "{count} rattachements dirigeants en attente",
+  adminB2bPending: "{count} dossiers B2B à visaer",
+  adminPasswordPending: "{count} demandes mot de passe en attente",
+} as const;
+
 export const facadePortalNav = {
   home: "Accueil",
   account: "Mon compte",
@@ -381,6 +395,9 @@ export const facadePortalNav = {
 export const facadePortal = {
   visitorBanner:
     "Accès visiteur : rattachez un dossier client, une structure employeur ou transmettez une demande d'accréditation depuis Mon compte ou l'assistant d'entrée.",
+  visitorPendingCardTitle: "Compte en attente d'habilitation",
+  visitorPendingCardText:
+    "Complétez votre identité dans Mon compte ou contactez le secrétariat S·CORP.",
   patronWelcome: (orgName: string) =>
     `Compte activé. Vous êtes dirigeant de ${orgName}. Mandats, personnel et contrats B2B sont accessibles depuis ce dossier.`,
   patronWelcomeDismiss: "Fermer",
@@ -716,6 +733,7 @@ export const facadeCode = {
   seeAllResults: "Voir tous les résultats dans la bibliothèque",
   articlesFound: "articles trouvés",
   scopeAllLabel: "Toute la collection",
+  showTechnicalRowsLabel: "Afficher les lignes techniques d'import",
   expandAll: "Tout déplier",
   collapseAll: "Tout replier",
   expandArticleLabel: "Afficher tout l'article (+{n} alinéas)",

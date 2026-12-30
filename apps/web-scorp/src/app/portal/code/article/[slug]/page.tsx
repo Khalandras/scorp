@@ -2,8 +2,10 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { pinMatterArticle } from "@/app/actions";
-import { ArticleBodyWithCrossLinks } from "@/components/portal/ArticleCrossLinks";
-import { ScrollReveal } from "@/components/public/ScrollReveal";
+import { CodeArticleActions } from "@/components/portal/code/CodeArticleActions";
+import { CodeArticleBody } from "@/components/portal/code/CodeArticleBody";
+import { CodeArticleSections } from "@/components/portal/code/CodeArticleSections";
+import { CodePageHeading } from "@/components/portal/code/CodePageHeading";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeCode } from "@/content/facade";
 import { buildArticleHref } from "@/lib/legal/legal-ref-map";
@@ -97,12 +99,11 @@ export default async function LegalArticlePage({
         return p.toString();
       })();
 
+  const displayTitle =
+    article.title !== article.reference ? `${article.reference} · ${article.title}` : article.reference;
+
   return (
-    <PortalPageFrame
-      title={article.reference}
-      kicker={workLabel(article.workKey)}
-      subtitle={article.title !== article.reference ? article.title : undefined}
-    >
+    <PortalPageFrame title={article.title} kicker={workLabel(article.workKey)}>
       <nav className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
         {fromAsk ? (
           <Link href={`/portal/code/ask?${askBackParams.toString()}`} className="scorp-link">
@@ -117,7 +118,16 @@ export default async function LegalArticlePage({
         ) : null}
       </nav>
 
-      <p className="font-mono text-xs text-[var(--scorp-muted)] select-all">{article.reference}</p>
+      <CodePageHeading title={displayTitle} subtitle={workLabel(article.workKey)} />
+
+      <CodeArticleActions
+        item={{
+          slug: article.slug,
+          reference: article.reference,
+          title: article.title,
+          workKey: article.workKey,
+        }}
+      />
 
       {pinMatter ? (
         <form action={pinMatterArticle.bind(null, pinMatter)} className="portal-card mt-6 flex flex-wrap items-end gap-3 p-4">
@@ -133,17 +143,14 @@ export default async function LegalArticlePage({
       ) : null}
 
       <div className="portal-prose-surface mt-6">
-        <ScrollReveal>
-          <ArticleBodyWithCrossLinks
-            body={article.body}
-            workKey={article.workKey}
-            corpusKey={corpusKey}
-            pinMatter={pinMatter}
-          />
-        </ScrollReveal>
+        <CodeArticleSections body={article.body}>
+          {(sectionBody) => (
+            <CodeArticleBody body={sectionBody} workKey={article.workKey} pinMatter={pinMatter} />
+          )}
+        </CodeArticleSections>
       </div>
 
-      <nav className="mt-4 flex flex-wrap justify-between gap-4 border-t border-[var(--portal-border)] pt-6 text-sm">
+      <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[var(--portal-border)] pt-6 text-sm">
         {prev ? (
           <Link href={buildArticleHref(prev.slug, navQs)} className="scorp-link">
             ← {prev.reference}

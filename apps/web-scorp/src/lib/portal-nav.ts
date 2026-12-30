@@ -1,5 +1,9 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
-import { facadePortalContracts, facadePortalLegalActs, facadePortalNav } from "@/content/facade";
+import {
+  facadePortalContracts,
+  facadePortalLegalActs,
+  facadePortalNav,
+} from "@/content/facade";
 import { hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
 
@@ -21,9 +25,52 @@ export type PortalNavItem = {
   badge?: number;
 };
 
+export type PortalNavCategoryId = "operational" | "relational" | "tools" | "admin";
+
+export type PortalNavSection = {
+  id: PortalNavCategoryId;
+  label: string;
+  items: PortalNavItem[];
+};
+
+const CATEGORY_LABELS: Record<PortalNavCategoryId, string> = {
+  operational: "Opérationnel",
+  relational: "Relationnel",
+  tools: "Outils",
+  admin: "Administration",
+};
+
+function categoryForHref(href: string): PortalNavCategoryId {
+  if (href.startsWith("/admin")) return "admin";
+  if (
+    href === "/portal" ||
+    href.startsWith("/portal/matters") ||
+    href.startsWith("/portal/inbox") ||
+    href.startsWith("/portal/clients") ||
+    href.startsWith("/portal/tools/commis-bordereau")
+  ) {
+    return "operational";
+  }
+  if (
+    href.startsWith("/portal/compte") ||
+    href.startsWith("/portal/tools/contracts") ||
+    href.startsWith("/portal/conventions")
+  ) {
+    return "relational";
+  }
+  if (
+    href.startsWith("/portal/code") ||
+    href.startsWith("/portal/tools/sentence") ||
+    href.startsWith("/portal/tools/engagements")
+  ) {
+    return "tools";
+  }
+  return "operational";
+}
+
 export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions): PortalNavItem[] {
   const items: PortalNavItem[] = [
-    { href: "/portal", label: facadePortalNav.home, exact: true },
+    { href: "/portal", label: facadePortalNav.home, exact: true, tool: "home" },
     { href: "/portal/compte", label: facadePortalNav.account, tool: "account" },
   ];
 
@@ -51,12 +98,20 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
     });
   }
 
+  if (staff || employerAccess) {
+    items.push({
+      href: "/portal/conventions",
+      label: "Conventions B2B",
+      tool: "conventions",
+    });
+  }
+
   if (staff) {
     items.push({ href: "/portal/clients", label: "Clients", tool: "clients" });
     items.push({ href: "/portal/inbox", label: facadePortalNav.inboxStaff, tool: "inbox" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
     items.push({
-      href: "/portal/tools/legal-acts",
+      href: "/portal/tools/engagements",
       label: facadePortalLegalActs.navLabel,
       tool: "legalActs",
     });
@@ -75,6 +130,30 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
   }
 
   return items;
+}
+
+export function buildPortalNavSections(
+  user: PortalNavUser,
+  options?: PortalNavOptions,
+): PortalNavSection[] {
+  const items = buildPortalNav(user, options);
+  const buckets = new Map<PortalNavCategoryId, PortalNavItem[]>();
+
+  for (const item of items) {
+    const cat = categoryForHref(item.href);
+    const list = buckets.get(cat) ?? [];
+    list.push(item);
+    buckets.set(cat, list);
+  }
+
+  const order: PortalNavCategoryId[] = ["operational", "relational", "tools", "admin"];
+  const sections: PortalNavSection[] = [];
+  for (const id of order) {
+    const sectionItems = buckets.get(id);
+    if (!sectionItems?.length) continue;
+    sections.push({ id, label: CATEGORY_LABELS[id], items: sectionItems });
+  }
+  return sections;
 }
 
 export type CommandPaletteTool = {

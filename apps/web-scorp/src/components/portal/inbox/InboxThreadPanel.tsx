@@ -10,14 +10,6 @@ type ThreadRow = {
   updatedAt: string;
 };
 
-const POLL_MS = 5000;
-
-function mergeThreadsById(prev: ThreadRow[], next: ThreadRow[]): ThreadRow[] {
-  const map = new Map(prev.map((t) => [t.id, t]));
-  for (const t of next) map.set(t.id, t);
-  return [...map.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-}
-
 type Props = {
   matterId?: string;
   organizationId?: string;
@@ -25,6 +17,8 @@ type Props = {
   title?: string;
   allowCreate?: boolean;
   newThreadTitle?: string;
+  layout?: "default" | "cefTablet";
+  onThreadCount?: (count: number) => void;
 };
 
 export function InboxThreadPanel({
@@ -34,7 +28,10 @@ export function InboxThreadPanel({
   title = "Échanges",
   allowCreate = true,
   newThreadTitle = "Message au cabinet",
+  layout = "default",
+  onThreadCount,
 }: Props) {
+  const tablet = layout === "cefTablet";
   const [threads, setThreads] = useState<ThreadRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
@@ -46,36 +43,20 @@ export function InboxThreadPanel({
   if (organizationId) qs.set("organizationId", organizationId);
   if (clientRecordId) qs.set("clientRecordId", clientRecordId);
 
-  const query = qs.toString();
-
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/portal/inbox/threads?${query}`);
+    const res = await fetch(`/api/portal/inbox/threads?${qs.toString()}`);
     if (res.ok) {
       const data = (await res.json()) as { threads: ThreadRow[] };
       setThreads(data.threads);
+      onThreadCount?.(data.threads.length);
     }
     setLoading(false);
-  }, [query]);
-
-  const loadSilent = useCallback(async () => {
-    const res = await fetch(`/api/portal/inbox/threads?${query}`);
-    if (!res.ok) return;
-    const data = (await res.json()) as { threads: ThreadRow[] };
-    setThreads((prev) => mergeThreadsById(prev, data.threads));
-  }, [query]);
+  }, [matterId, organizationId, clientRecordId, onThreadCount]);
 
   useEffect(() => {
     void load();
   }, [load]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      void loadSilent();
-    }, POLL_MS);
-    return () => window.clearInterval(id);
-  }, [loadSilent]);
 
   async function createThread() {
     if (!body.trim()) return;
@@ -103,9 +84,13 @@ export function InboxThreadPanel({
   }
 
   return (
-    <section className="portal-card space-y-4 p-4">
+    <section
+      className={
+        tablet ? "portal-card portal-compte-echanges space-y-3 p-4" : "portal-card space-y-4 p-6"
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-lg text-white">{title}</h2>
+        <h2 className={`font-display text-white ${tablet ? "text-base" : "text-lg"}`}>{title}</h2>
         {allowCreate && (
           <button
             type="button"
@@ -134,9 +119,9 @@ export function InboxThreadPanel({
       {loading ? (
         <p className="text-sm text-[var(--scorp-muted)]">Chargement…</p>
       ) : threads.length === 0 ? (
-        <p className="text-sm text-[var(--scorp-muted)]">Aucun échange pour l&apos;instant.</p>
+        <p className="portal-compte-empty text-sm text-[var(--scorp-muted)]">Aucun échange pour l'instant.</p>
       ) : (
-        <ul className="divide-y divide-white/10">
+        <ul className={`divide-y divide-white/10 ${tablet ? "portal-compte-echanges__list max-h-[22rem] overflow-y-auto" : ""}`}>
           {threads.map((t) => (
             <li key={t.id} className="py-3">
               <Link href={`/portal/inbox/${t.id}`} className="scorp-link block text-sm text-white">

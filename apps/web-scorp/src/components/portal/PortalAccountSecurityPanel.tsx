@@ -11,6 +11,7 @@ import {
 import { facadeAccount } from "@/content/facade";
 
 type Props = {
+  layout?: "default" | "cefTablet";
   loginUsername: string | null;
   hasPassword: boolean;
   discordLinked: boolean;
@@ -28,6 +29,7 @@ function pickActionMessage(res: ActionResult, onError: Record<string, string>, s
 }
 
 export function PortalAccountSecurityPanel({
+  layout: _layout = "default",
   loginUsername,
   hasPassword,
   discordLinked,

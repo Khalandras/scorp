@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { facadeInvitation } from "@/content/facade";
+import { copyTextForScorpClient } from "@/lib/portal/copy-text-client";
 
 type InviteKind = "EMPLOYER_OWNER" | "CLIENT_RECORD" | "MATTER_CLIENT";
 
@@ -86,7 +87,7 @@ export function PortalInviteStaffPanel(props: Props) {
               type="button"
               className="scorp-btn-secondary text-sm"
               onClick={() => {
-                void navigator.clipboard.writeText(url).then(() => setCopied(true));
+                void copyTextForScorpClient(url!).then((ok) => ok && setCopied(true));
               }}
             >
               {copied ? "Copié" : facadeInvitation.staffPanelCopy}
@@ -96,7 +97,7 @@ export function PortalInviteStaffPanel(props: Props) {
                 type="button"
                 className="scorp-btn-secondary text-sm"
                 onClick={() => {
-                  void navigator.clipboard.writeText(inviteMessage).then(() => setCopiedMessage(true));
+                  void copyTextForScorpClient(inviteMessage).then((ok) => ok && setCopiedMessage(true));
                 }}
               >
                 {copiedMessage ? "Message copié" : facadeInvitation.staffPanelCopyMessage}

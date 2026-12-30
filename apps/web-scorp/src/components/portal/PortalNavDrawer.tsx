@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { PortalNavItem } from "@/lib/portal-nav";
+import type { PortalNavSection } from "@/lib/portal-nav";
 import { PortalSideNav } from "@/components/portal/PortalSideNav";
 
-export function PortalNavDrawer({ items }: { items: PortalNavItem[] }) {
+export function PortalNavDrawer({ sections }: { sections: PortalNavSection[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -28,10 +28,10 @@ export function PortalNavDrawer({ items }: { items: PortalNavItem[] }) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div>
       <button
         type="button"
-        className="scorp-focus-ring rounded border border-[var(--portal-border)] px-3 py-2 text-sm text-[var(--scorp-muted)]"
+        className="scorp-focus-ring min-h-[44px] rounded border border-[var(--portal-border)] px-3 py-2 text-sm text-[var(--scorp-muted)]"
         aria-expanded={open}
         aria-controls="portal-mobile-drawer"
         onClick={() => setOpen(!open)}
@@ -55,11 +55,11 @@ export function PortalNavDrawer({ items }: { items: PortalNavItem[] }) {
           <div className="scorp-drawer-panel relative mt-auto max-h-[85vh] border-t border-[var(--portal-border)] bg-[var(--portal-surface)] px-6 pb-10 pt-8">
             <p className="portal-signal-label text-[var(--portal-cyber-accent)]">Portail</p>
             <div className="mt-6" onClick={() => setOpen(false)} role="presentation">
-              <PortalSideNav items={items} />
+              <PortalSideNav sections={sections} />
             </div>
             <Link
               href="/"
-              className="scorp-focus-ring mt-4 inline-block text-sm text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+              className="scorp-focus-ring mt-8 inline-block text-sm text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
               onClick={() => setOpen(false)}
             >
               Retour vitrine

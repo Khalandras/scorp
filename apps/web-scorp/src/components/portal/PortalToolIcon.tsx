@@ -1,19 +1,26 @@
 import type { ReactNode } from "react";
 
 export type PortalToolKind =
+  | "home"
   | "code"
   | "matters"
+  | "inbox"
   | "sentence"
   | "contracts"
+  | "commis"
+  | "conventions"
+  | "legalActs"
+  | "clients"
   | "ledger"
   | "admin"
-  | "account"
-  | "clients"
-  | "inbox"
-  | "legalActs"
-  | "commis";
+  | "account";
 
 const paths: Record<PortalToolKind, ReactNode> = {
+  home: (
+    <>
+      <path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </>
+  ),
   code: (
     <>
       <path d="M8 18L2 12l6-6M16 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -24,6 +31,12 @@ const paths: Record<PortalToolKind, ReactNode> = {
     <>
       <path d="M6 4h12v16H6z" stroke="currentColor" strokeWidth="1.5" />
       <path d="M9 8h8M9 12h8M9 16h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  inbox: (
+    <>
+      <path d="M4 7h16v10H4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </>
   ),
   sentence: (
@@ -37,6 +50,37 @@ const paths: Record<PortalToolKind, ReactNode> = {
       <path d="M7 4h10v16H7z" stroke="currentColor" strokeWidth="1.5" />
       <path d="M10 8h7M10 12h7M10 16h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M9 4V2h6v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  commis: (
+    <>
+      <rect x="5" y="5" width="14" height="14" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 9h8M8 12h8M8 15h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  conventions: (
+    <>
+      <path d="M7 4h10v16H7z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M10 8h6M10 12h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12 4v-2M9 18h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+  legalActs: (
+    <>
+      <path d="M12 3v4M8 7h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M7 21h10M9 7v14M15 7v14" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </>
+  ),
+  clients: (
+    <>
+      <circle cx="9" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="16" cy="10" r="2" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M4 19c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5M13 19c0-1.8 1.6-3.2 3.5-3.2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </>
   ),
   ledger: (
@@ -62,40 +106,14 @@ const paths: Record<PortalToolKind, ReactNode> = {
       />
     </>
   ),
-  clients: (
-    <>
-      <circle cx="9" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="16" cy="9" r="2" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M4 19v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M15 14a3 3 0 0 1 3 3v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </>
-  ),
-  inbox: (
-    <>
-      <path d="M4 6h16v12H4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M4 8l8 5 8-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </>
-  ),
-  legalActs: (
-    <>
-      <path d="M8 3h8l4 4v14H8z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M16 3v4h4" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M11 13h6M11 17h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </>
-  ),
-  commis: (
-    <>
-      <rect x="5" y="4" width="14" height="16" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M12 4v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </>
-  ),
 };
 
 export function PortalToolIcon({ kind, className = "" }: { kind: PortalToolKind; className?: string }) {
   return (
     <svg
-      className={`h-4 w-4 shrink-0 text-[var(--scorp-gold)] ${className}`}
+      className={`shrink-0 text-[var(--scorp-gold)] ${className}`}
+      width="28"
+      height="28"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden

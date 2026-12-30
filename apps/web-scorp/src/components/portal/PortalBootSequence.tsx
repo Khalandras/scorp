@@ -9,12 +9,16 @@ import {
 } from "@/lib/portal-intro";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-export function PortalBootSequence() {
+export function PortalBootSequence({ skip = false }: { skip?: boolean }) {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [showGlitch, setShowGlitch] = useState(false);
 
   useEffect(() => {
+    if (skip) {
+      markPortalBootPlayed();
+      return;
+    }
     if (hasPortalBootPlayed()) return;
 
     if (reduce) {
@@ -36,7 +40,7 @@ export function PortalBootSequence() {
       window.clearTimeout(glitchAt);
       window.clearTimeout(hideAt);
     };
-  }, [reduce]);
+  }, [reduce, skip]);
 
   if (!visible) return null;
 
@@ -58,8 +62,8 @@ export function PortalBootSequence() {
           <div className="scorp-boot-glitch-overlay" />
         </div>
       ) : null}
-      <div className="portal-boot-sweep" aria-hidden />
-      <div className="portal-boot-overlay" role="status" aria-live="polite">
+      <div className="portal-boot-sweep pointer-events-none" aria-hidden />
+      <div className="portal-boot-overlay pointer-events-none" role="status" aria-live="polite">
         <div className="portal-boot-terminal">
           {facadePortalBoot.bootLines.map((line, i) => (
             <p

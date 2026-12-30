@@ -14,8 +14,13 @@ export type AdminNavCounts = {
 };
 
 export async function loadAdminNavCounts(): Promise<AdminNavCounts> {
-  const [pendingAccessRequests, pendingPatronRequests, pendingB2bAgreements, pendingOfferings, totalUsers] =
-    await Promise.all([
+  const [
+    pendingAccessRequests,
+    pendingPatronRequests,
+    pendingB2bAgreements,
+    pendingOfferings,
+    totalUsers,
+  ] = await Promise.all([
       scorpDb.accessRequest.count({ where: { status: RequestStatus.PENDING } }),
       scorpDb.patronAttachmentRequest.count({ where: { status: RequestStatus.PENDING } }),
       scorpDb.interOrgAgreement.count({

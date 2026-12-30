@@ -17,16 +17,18 @@ export function PortalPageFrame({
   proseSurface?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-6xl pb-6 pt-0">
-      {breadcrumb ? <nav className="mb-3 text-sm text-[var(--scorp-muted)]">{breadcrumb}</nav> : null}
+    <div className="portal-page-frame mx-auto w-full max-w-[1800px] px-fib-3 pb-fib-3 pt-0 md:pb-fib-4">
+      {breadcrumb ? (
+        <nav className="mb-fib-2 text-fib-sm text-[var(--scorp-muted)]">{breadcrumb}</nav>
+      ) : null}
       <ZoneEntryFade>
         <div className="portal-hud-bracket portal-page-title-scan">
-          <p className="portal-signal-label">{kicker}</p>
+          <p className="portal-signal-label mb-0">{kicker}</p>
           <h1 className="font-display mt-1.5 text-2xl text-white">{title}</h1>
           {subtitle ? <p className="mt-1 text-sm text-[var(--scorp-muted)]">{subtitle}</p> : null}
         </div>
       </ZoneEntryFade>
-      <div className={proseSurface ? "portal-prose-surface mt-4" : "mt-4"}>{children}</div>
+      <div className={proseSurface ? "portal-prose-surface mt-fib-2" : "mt-fib-2"}>{children}</div>
     </div>
   );
 }

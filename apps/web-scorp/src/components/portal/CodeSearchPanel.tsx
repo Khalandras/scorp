@@ -23,12 +23,14 @@ export function CodeSearchPanel({
   pinMatter,
   scopeAll: initialScopeAll = false,
   corpusKey,
+  embedded = false,
 }: {
   defaultQ?: string;
   work: LegalWorkKey;
   pinMatter?: string;
   scopeAll?: boolean;
   corpusKey: string;
+  embedded?: boolean;
 }) {
   const router = useRouter();
   const listId = useId();

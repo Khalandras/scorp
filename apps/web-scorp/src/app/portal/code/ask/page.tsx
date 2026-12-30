@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { AskSourceList } from "@/components/portal/AskSourceList";
+import { AskSourceList } from "@/components/portal/code/AskSourceList";
+import { CodeAskSteps } from "@/components/portal/code/CodeAskSteps";
+import { CodePageHeading } from "@/components/portal/code/CodePageHeading";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { CodeSearchPanel } from "@/components/portal/CodeSearchPanel";
+import { CodeWorkTabs } from "@/components/portal/CodeWorkTabs";
 import { facadeCode } from "@/content/facade";
 import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { buildExtractiveSummary, expandQueryTerms, searchArticles } from "@/lib/legal/legal-search";
@@ -52,6 +55,8 @@ export default async function CodeAskPage({
 
   const askReturnQs = { q: query, work: backWork, pinMatter, corpus: corpusKey };
 
+  const step: 1 | 2 | 3 = !query ? 1 : bullets.length > 0 ? 2 : 3;
+
   return (
     <PortalPageFrame
       title={facadeCode.askTitle}
@@ -62,38 +67,44 @@ export default async function CodeAskPage({
         </Link>
       }
     >
-      <p className="text-sm text-[var(--scorp-muted)]">{facadeCode.askIntro}</p>
+      <CodePageHeading title={facadeCode.askTitle} subtitle="Synthèse indicative à partir du corpus" />
 
-      <CodeSearchPanel
-        defaultQ={query}
-        work={tab}
-        pinMatter={pinMatter}
-        scopeAll={scopeAll}
-        corpusKey={corpusKey}
-      />
-
-      {query && bullets.length > 0 ? (
-        <section className="portal-card scorp-card-lift mt-4 p-4">
-          <h2 className="font-display text-lg text-[var(--scorp-gold)]">Synthèse indicative</h2>
-          <p className="mt-2 text-sm text-[var(--scorp-muted)]">D’après le corpus :</p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--scorp-text)]">
-            {bullets.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
+      <CodeAskSteps query={query} step={step}>
+        <section className="portal-card scorp-card-lift p-4">
+          <p className="text-sm text-[var(--scorp-muted)]">{facadeCode.askIntro}</p>
+          <CodeWorkTabs work={scopeAll ? WORK_ALL : tab} q={query || undefined} />
+          <CodeSearchPanel
+            defaultQ={query}
+            work={tab}
+            pinMatter={pinMatter}
+            scopeAll={scopeAll}
+            corpusKey={corpusKey}
+          />
         </section>
-      ) : null}
 
-      {query ? (
-        <section className="mt-4">
-          <h2 className="font-display text-lg text-[var(--scorp-gold)]">{facadeCode.askSources}</h2>
-          <AskSourceList hits={hits} terms={terms} askReturnQs={askReturnQs} corpusKey={corpusKey} />
-        </section>
-      ) : (
-        <p className="mt-4 text-sm text-[var(--scorp-muted)]">Saisissez une question ou un mot-clé.</p>
-      )}
+        {query && bullets.length > 0 ? (
+          <section className="portal-card scorp-card-lift p-6">
+            <h2 className="font-display text-lg text-[var(--scorp-gold)]">Synthèse indicative</h2>
+            <p className="mt-2 text-sm text-[var(--scorp-muted)]">D&apos;après le corpus :</p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--scorp-text)]">
+              {bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
-      <p className="mt-4 text-xs text-[var(--scorp-muted)]">{facadeCode.askDisclaimer}</p>
+        {query ? (
+          <section>
+            <h2 className="font-display text-lg text-[var(--scorp-gold)]">{facadeCode.askSources}</h2>
+            <AskSourceList hits={hits} terms={terms} askReturnQs={askReturnQs} />
+          </section>
+        ) : (
+          <p className="text-sm text-[var(--scorp-muted)]">Saisissez une question ou un mot-clé.</p>
+        )}
+      </CodeAskSteps>
+
+      <p className="mt-8 text-xs text-[var(--scorp-muted)]">{facadeCode.askDisclaimer}</p>
 
       <Link href={`/portal/code?${backParams.toString()}`} className="mt-6 inline-block text-sm scorp-link">
         {facadeCode.askBack}

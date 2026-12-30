@@ -3729,6 +3729,33 @@ html.scorp-tablet-assist-keyboard .portal-legal-act-sticky-actions {
   border-bottom: 1px solid color-mix(in srgb, var(--scorp-border) 60%, transparent);
 }
 /* Login tablette CEF : page légère (FiveM ne peint pas /login vitrine) */
+
+.portal-shell-main,
+.portal-shell-container {
+  min-width: 0;
+}
+
+.portal-shell--tablet .portal-shell-container {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.portal-shell--tablet .portal-shell-container > header,
+.portal-shell--tablet .portal-chrome-scanlines.border-b {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.portal-shell--tablet .portal-shell-main {
+  padding-bottom: 0.5rem;
+}
+
+@media (max-height: 850px) {
+  .portal-page-frame {
+    padding-bottom: 3.5rem;
+  }
+}
+
 .cef-tablet-login-wrap {
   flex: 1;
   display: flex;

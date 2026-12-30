@@ -1,33 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
-import { readPortalRecents, type PortalRecent } from "@/lib/portal/recents";
+import Link from "next/link";
+import { readPortalRecents, type PortalRecentEntry } from "@/lib/portal/portal-recents";
+import { pathWithCefSess } from "@/lib/portal/cef-sess-client";
 
 export function PortalRecentsBar() {
-  const [items, setItems] = useState<PortalRecent[]>([]);
+  const [items, setItems] = useState<PortalRecentEntry[]>([]);
 
   useEffect(() => {
-    const refresh = () => setItems(readPortalRecents());
-    refresh();
-    window.addEventListener("scorp-portal-recents", refresh);
-    return () => window.removeEventListener("scorp-portal-recents", refresh);
+    const sync = () => setItems(readPortalRecents().filter((e) => e.href !== "/portal").slice(0, 4));
+    sync();
+    window.addEventListener("portal-recents-change", sync);
+    return () => window.removeEventListener("portal-recents-change", sync);
   }, []);
 
   if (items.length === 0) return null;
 
   return (
-    <div className="flex min-w-0 snap-x snap-mandatory items-center gap-2 overflow-x-auto text-[10px] text-[var(--scorp-muted)] no-scrollbar">
-      <span className="shrink-0 uppercase tracking-wider">Récents</span>
-      {items.map((r) => (
-        <PortalTransitionLink
-          key={r.href}
-          href={r.href}
-          className="max-w-[8rem] shrink-0 snap-start truncate hover:text-[var(--scorp-gold)]"
-          title={r.label}
+    <div className="portal-recents-bar flex min-w-0 max-w-[40%] flex-1 items-center gap-1 overflow-x-auto max-[1180px]:max-w-[32%]">
+      {items.map((item) => (
+        <Link
+          key={item.href}
+          href={pathWithCefSess(item.href)}
+          className="max-w-[9rem] shrink-0 truncate rounded border border-[color-mix(in_srgb,var(--portal-border)_80%,transparent)] px-2 py-0.5 text-[10px] uppercase tracking-wide text-[var(--scorp-muted)] hover:border-[var(--portal-cyber-accent-dim)] hover:text-[var(--portal-cyber-accent)]"
         >
-          {r.label}
-        </PortalTransitionLink>
+          {item.label}
+        </Link>
       ))}
     </div>
   );

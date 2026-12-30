@@ -48,10 +48,12 @@ export default async function PortalLayout({ children }: { children: React.React
     );
   }
 
+  const skipPortalMotion = preferScorpTabletUiFromHeaders(headerBag);
+
   return (
     <PortalCyberEffects>
       <PortalCefHydrationFallback />
-      <PortalShell>{children}</PortalShell>
+      <PortalShell skipPortalMotion={skipPortalMotion}>{children}</PortalShell>
     </PortalCyberEffects>
   );
 }
