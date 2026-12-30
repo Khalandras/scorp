@@ -49,9 +49,10 @@ export function EngagementMandatPreviewFrame({ token }: { token: string }) {
   return (
     <AutoHeightIframe
       title="Aperçu mandat"
-      className="rounded border border-neutral-200 bg-white"
+      className="rounded border border-white/15 bg-white shadow-lg"
       srcDoc={html}
       sandbox=""
+      minHeightPx={560}
     />
   );
 }

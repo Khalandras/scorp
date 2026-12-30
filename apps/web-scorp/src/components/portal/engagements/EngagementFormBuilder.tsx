@@ -1442,20 +1442,23 @@ export function EngagementFormBuilder({
         form={formColumn}
         preview={
           <aside className="mt-6 lg:mt-0">
-            <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-auto rounded border border-[var(--scorp-border)] bg-black/30">
+            <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded border border-[color-mix(in_srgb,var(--scorp-gold)_22%,transparent)] bg-black/40">
               <p className="border-b border-[var(--scorp-border)] px-3 py-2 text-xs text-[var(--scorp-muted)]">
                 Aperçu officiel du mandat
               </p>
-              {previewHtml ? (
-                <AutoHeightIframe
-                  title="Aperçu mandat"
-                  className="bg-white"
-                  srcDoc={previewHtml}
-                  sandbox=""
-                />
-              ) : (
-                <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
-              )}
+              <div className="mx-auto w-full max-w-[min(220mm,100%)] p-2">
+                {previewHtml ? (
+                  <AutoHeightIframe
+                    title="Aperçu mandat"
+                    className="rounded bg-white shadow-sm"
+                    srcDoc={previewHtml}
+                    sandbox=""
+                    minHeightPx={560}
+                  />
+                ) : (
+                  <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
+                )}
+              </div>
             </div>
           </aside>
         }

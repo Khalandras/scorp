@@ -1,6 +1,7 @@
 "use client";
 
 import { AutoHeightIframe } from "@/components/portal/AutoHeightIframe";
+import type { MandatPublicPreviewSummary } from "@/lib/engagements/engagement-mandat-public-summary";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type MandatPublicPreviewMeta = {
@@ -25,7 +26,13 @@ function formatUpdatedAt(iso: string): string {
   }
 }
 
-export function EngagementMandatPublicPreview({ meta }: { meta: MandatPublicPreviewMeta }) {
+export function EngagementMandatPublicPreview({
+  meta,
+  summary,
+}: {
+  meta: MandatPublicPreviewMeta;
+  summary: MandatPublicPreviewSummary;
+}) {
   const { token } = meta;
   const [html, setHtml] = useState<string | null>(null);
   const updatedAtRef = useRef<string | null>(null);
@@ -82,6 +89,23 @@ export function EngagementMandatPublicPreview({ meta }: { meta: MandatPublicPrev
     }
   }
 
+  function scrollToSection(sectionId: string) {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe[title="Aperçu mandat"]');
+    const doc = frame?.contentDocument;
+    const target = doc?.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    frame?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function jumpSectionLabel(full: string): string {
+    const numbered = full.match(/^(\d+)\.\s*(.+)/);
+    if (numbered) return `${numbered[1]}. ${numbered[2].slice(0, 28)}${numbered[2].length > 28 ? "…" : ""}`;
+    return full.length > 32 ? `${full.slice(0, 30)}…` : full;
+  }
+
   return (
     <div className="space-y-4">
       <header className="space-y-3 border-b border-[var(--scorp-border)] pb-4">
@@ -120,6 +144,43 @@ export function EngagementMandatPublicPreview({ meta }: { meta: MandatPublicPrev
           {copyHint ? <span className="text-xs text-[var(--scorp-muted)]">{copyHint}</span> : null}
         </div>
       </header>
+
+      <aside className="mandat-public-preview__summary" aria-label="Résumé du mandat">
+        <div className="mandat-public-preview__summary-grid">
+          <div>
+            <p className="mandat-public-preview__summary-dt">Total convenu</p>
+            <p className="mandat-public-preview__summary-dd">{summary.totalLabel}</p>
+          </div>
+          <div>
+            <p className="mandat-public-preview__summary-dt">Facturation</p>
+            <p className="mandat-public-preview__summary-dd">{summary.billingLabel}</p>
+          </div>
+          {summary.durationLabel ? (
+            <div>
+              <p className="mandat-public-preview__summary-dt">Durée indicative</p>
+              <p className="mandat-public-preview__summary-dd">{summary.durationLabel}</p>
+            </div>
+          ) : null}
+        </div>
+        {summary.missionExcerpt ? (
+          <p className="mandat-public-preview__summary-mission">{summary.missionExcerpt}</p>
+        ) : null}
+        {summary.sections.length >= 3 ? (
+          <div className="mandat-public-preview__jump">
+            {summary.sections.map((section) => (
+              <button
+                key={section.id}
+                type="button"
+                className="mandat-public-preview__jump-btn"
+                disabled={!html}
+                onClick={() => scrollToSection(section.id)}
+              >
+                {jumpSectionLabel(section.label)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </aside>
 
       {error ? (
         <p className="text-sm text-red-300/90">{error}</p>

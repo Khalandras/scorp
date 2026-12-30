@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { EngagementMandatPublicPreview } from "@/components/portal/engagements/EngagementMandatPublicPreview";
-import { getTemplate, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
+import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
+import { getTemplate, readEngagementMarkdown, resolveEngagementParams } from "@/lib/contracts/engagements/engagement-registry";
+import { listEngagementSectionTitles } from "@/lib/contracts/engagements/engagement-markdown-html";
+import { interpolateEngagementTemplate } from "@/lib/contracts/engagements/engagement-interpolate";
+import { engagementTemplateVars } from "@/lib/contracts/engagements/engagement-template-vars";
+import { buildMandatPublicPreviewSummary } from "@/lib/engagements/engagement-mandat-public-summary";
 import {
   isEngagementPreviewInviteActive,
   publicEngagementMandatPreviewUrl,
@@ -47,9 +52,16 @@ export default async function EngagementMandatPreviewPage({ params }: Props) {
     String(eng.templateId).slice(0, 8).toUpperCase();
   const headline = eng.clientLabel?.trim() || eng.title;
   const base = scorpPublicBaseUrl();
+  const engagementParams = paramsResolved as EngagementParams;
+  const md = readEngagementMarkdown(eng.templateId);
+  const { vars, modules } = engagementTemplateVars(engagementParams, template.documentTitle);
+  const interpolated = interpolateEngagementTemplate(md, vars, modules);
+  const sectionTitles = listEngagementSectionTitles(interpolated);
+  const summary = buildMandatPublicPreviewSummary(engagementParams, sectionTitles);
 
   return (
     <EngagementMandatPublicPreview
+      summary={summary}
       meta={{
         token,
         headline,

@@ -161,6 +161,8 @@ export function buildThemeCss(
     sheetLayout?: boolean;
     employeeFiche?: boolean;
     engagementBody?: boolean;
+    /** Aperçu iframe : pas de marges négatives HUD, largeur fluide */
+    embedPreview?: boolean;
   },
 ): string {
   const c = theme.colors;
@@ -178,6 +180,7 @@ export function buildThemeCss(
   const employeeFiche = themeOpts?.employeeFiche === true;
   const pageMargin = employeeFiche ? "0 0 8mm 0" : "12mm";
   const engagementBody = themeOpts?.engagementBody === true;
+  const embedPreview = themeOpts?.embedPreview === true;
   const bodyFont = engagementBody ? serif : f.sans;
   return `
   ${buildFontFaceCss({ signatureFamilies: themeOpts?.signatureFamilies })}
@@ -373,9 +376,48 @@ export function buildThemeCss(
   }
   .logo-inline svg { height: 28px; width: auto; }
   .doc-toc { margin: 0 0 1.2em; padding: 0.75em 1em; border: 1px solid ${blockBorder}; background: color-mix(in srgb, ${c.payPanelBg} 80%, ${c.paper}); break-inside: avoid; }
-  .doc-toc h2 { font-size: 1rem; margin: 0 0 0.5em; font-family: ${serif}; }
+  .doc-toc h2, .doc-toc__title {
+    font-size: 1rem;
+    margin: 0 0 0.5em;
+    font-family: ${serif};
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: ${c.ink};
+  }
   .doc-toc ol { margin: 0; padding-left: 0; list-style: none; font-size: 0.92em; line-height: 1.45; }
-  .doc-toc li { margin: 0.2em 0; }
+  .doc-toc li { margin: 0.25em 0; }
+  .doc-toc a { color: color-mix(in srgb, ${c.gold} 65%, ${c.ink}); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, ${c.gold} 35%, transparent); }
+  .doc-toc a:hover { border-bottom-color: color-mix(in srgb, ${c.gold} 55%, transparent); }
+  ul.engagement-list {
+    margin: 0 0 10px 1.1em;
+    padding: 0;
+    list-style: disc;
+  }
+  ul.engagement-list li { margin: 0.35em 0; text-align: left; }
+  ul.line-items-block {
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    list-style: none;
+    border: 1px solid color-mix(in srgb, ${c.gold} 28%, transparent);
+    background: ${c.payPanelBg};
+    border-radius: 2px;
+  }
+  ul.line-items-block li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid color-mix(in srgb, ${c.ink} 8%, transparent);
+    text-align: left;
+  }
+  ul.line-items-block li:last-child { border-bottom: none; }
+  .line-items-block__label { flex: 1; min-width: 0; }
+  .line-items-block__amount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+  }
   .seal-inline { margin-top: 1em; text-align: center; break-inside: avoid; }
   .seal-inline .seal-img {
     width: ${sealSize}px;
@@ -501,6 +543,73 @@ export function buildThemeCss(
     .doc--sheet .seal-inline,
     .doc--sheet .fiche-hero { break-inside: avoid; }
     .doc--sheet .fiche-hero { width: 100%; margin-left: 0; margin-right: 0; }
+  }`
+      : ""
+  }
+  ${
+    embedPreview
+      ? `
+  html { overflow-x: hidden; }
+  body {
+    font-size: 12pt;
+    line-height: 1.66;
+  }
+  p { text-align: left; margin-bottom: 10px; }
+  .article { margin-bottom: 1.4rem; scroll-margin-top: 12px; }
+  .doc {
+    max-width: min(100%, 52rem);
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-title {
+    font-size: 15pt;
+    letter-spacing: 0.05em;
+  }
+  h2 { font-size: 12pt; }
+  .lead { font-size: 10.5pt; }
+  .hud-band {
+    margin: 0 0 16px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .watermark-draft--embed {
+    position: absolute;
+    z-index: 0;
+    top: 42%;
+    left: 50%;
+    width: max-content;
+    max-width: 95%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: clamp(1.75rem, 11vw, 3.5rem);
+    letter-spacing: 0.22em;
+    color: color-mix(in srgb, ${c.ink} 9%, transparent);
+    opacity: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .doc > :not(.watermark-draft--embed) {
+    position: relative;
+    z-index: 1;
+  }
+  @media print {
+    body { font-size: 10.5pt; line-height: 1.52; }
+    p { text-align: justify; }
+    .watermark-draft--embed {
+      font-size: 1.4rem;
+      transform: rotate(-6deg);
+      position: static;
+      border: 1px dashed color-mix(in srgb, ${c.inkMuted} 45%, transparent);
+      padding: 14px 0 20px;
+      margin-bottom: 8px;
+      color: ${c.inkMuted};
+    }
   }`
       : ""
   }

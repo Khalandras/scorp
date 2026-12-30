@@ -275,9 +275,14 @@ export function buildLineItemsBlock(params: EngagementParams): string {
     );
   }
   if (!params.lineItems.length) return "";
-  return params.lineItems
-    .map((row) => `- ${row.label} : **${formatUsd(row.amountUsd)}**`)
-    .join("\n\n");
+  const rows = params.lineItems
+    .map(
+      (row) =>
+        `<li><span class="line-items-block__label">${escapeHtmlText(row.label)}</span>` +
+        `<span class="line-items-block__amount">${escapeHtmlText(formatUsd(row.amountUsd))}</span></li>`,
+    )
+    .join("");
+  return `<ul class="line-items-block">${rows}</ul>`;
 }
 
 const BILLING_CADENCE_LABELS: Record<BillingCadence, string> = {

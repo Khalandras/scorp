@@ -2,7 +2,10 @@ import { loadContractTheme } from "@/lib/contracts/content-loader";
 import { escapeHtml, signatureFontMetaTags } from "@/lib/contracts/contract-signature-html";
 import { engagementSignatureFontFamilies } from "@/lib/contracts/engagements/engagement-params-base";
 import { interpolateEngagementTemplate } from "@/lib/contracts/engagements/engagement-interpolate";
-import { markdownSectionsToHtml } from "@/lib/contracts/engagements/engagement-markdown-html";
+import {
+  buildEngagementTocHtml,
+  markdownSectionsToHtml,
+} from "@/lib/contracts/engagements/engagement-markdown-html";
 import type { EngagementParams } from "@/lib/contracts/engagements/engagement-params-base";
 import { getTemplate, readEngagementMarkdown } from "@/lib/contracts/engagements/engagement-registry";
 import { renderEngagementSignaturesBlock } from "@/lib/contracts/engagements/engagement-signatures-html";
@@ -29,6 +32,8 @@ export function renderEngagementDocument(
   const md = readEngagementMarkdown(templateId);
   const { vars, modules } = engagementTemplateVars(params, template.documentTitle);
   const interpolated = interpolateEngagementTemplate(md, vars, modules);
+  const embedPreview = opts?.embedPreview === true;
+  const tocHtml = embedPreview ? buildEngagementTocHtml(interpolated) : "";
   const articles = markdownSectionsToHtml(interpolated);
   const dateLabel = vars.contractDate;
   const theme = loadContractTheme();
@@ -55,13 +60,13 @@ export function renderEngagementDocument(
 
   const draftMark =
     opts?.draftWatermark === true
-      ? `<div class="watermark-draft">${escapeHtml(theme.watermarkDraft)}</div>`
+      ? `<div class="watermark-draft${embedPreview ? " watermark-draft--embed" : ""}">${escapeHtml(theme.watermarkDraft)}</div>`
       : "";
 
   const sigFonts = engagementSignatureFontFamilies(params);
   const css = buildThemeCss(theme, true, false, {
     engagementBody: true,
-    embedPreview: opts?.embedPreview === true,
+    embedPreview,
     signatureFamilies: [sigFonts.client, sigFonts.cabinet],
   });
   const sigMeta = signatureFontMetaTags(
@@ -85,6 +90,7 @@ ${hud}
 ${draftMark}
 <h1 class="doc-title">${escapeHtml(template.documentTitle)}</h1>
 <p class="lead">Los Santos, ${escapeHtml(dateLabel)} · San Andreas</p>
+${tocHtml}
 <main>${articles}</main>
 ${renderEngagementSignaturesBlock(params, { engagementId: opts?.engagementId })}
 </div>
