@@ -11,13 +11,60 @@
 .mandat-public-preview__inner {
   margin-inline: auto;
   max-width: min(220mm + 2rem, 100%);
-  padding: 1.5rem 1rem 2.5rem;
+  padding: 1rem 1rem 2rem;
 }
 
 @media (min-width: 1024px) {
   .mandat-public-preview__inner {
-    padding-top: 2rem;
+    max-width: min(72rem, 100%);
+    padding: 1.25rem 1rem 2rem;
   }
+}
+
+.mandat-public-preview__body {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mandat-public-preview__body {
+    grid-template-columns: minmax(0, 1fr) min(18rem, 32%);
+    gap: 1.25rem;
+  }
+}
+
+.mandat-public-preview__summary--sidebar {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.mandat-public-preview__summary-collapse {
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--scorp-gold) 20%, transparent);
+  background: color-mix(in srgb, var(--scorp-surface, #0c0e14) 92%, var(--scorp-gold) 3%);
+  padding: 0.5rem 0.75rem;
+}
+
+.mandat-public-preview__summary-collapse-title {
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--scorp-gold) 88%, white);
+  list-style: none;
+}
+
+.mandat-public-preview__summary-collapse-title::-webkit-details-marker {
+  display: none;
+}
+
+.mandat-public-preview__summary-collapse[open] .mandat-public-preview__summary-collapse-title {
+  margin-bottom: 0.25rem;
 }
 
 .mandat-public-preview__kicker {

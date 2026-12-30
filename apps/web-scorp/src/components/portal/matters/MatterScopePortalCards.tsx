@@ -18,11 +18,13 @@ async function OrgScopeCardsInner({
   orgContext,
   orgs,
   staggerStart,
+  cardDensity = "default",
 }: {
   user: MatterAccessUser;
   orgContext: Awaited<ReturnType<typeof loadClientOrgContext>>;
   orgs: Awaited<ReturnType<typeof loadPortalOrgOptions>>;
   staggerStart: number;
+  cardDensity?: "default" | "compact";
 }) {
   const personalWhere = buildMatterListWhere(user, { scope: "personal" }, orgContext);
   const personalOpen = await countOpen(personalWhere);
@@ -40,6 +42,7 @@ async function OrgScopeCardsInner({
         text={`Dossiers qui vous concernent · ${personalOpen} ouverte${personalOpen === 1 ? "" : "s"}`}
         tool="matters"
         staggerIndex={staggerStart}
+        density={cardDensity}
       />
       <PortalCard
         href={`/portal/matters?scope=org&orgId=${encodeURIComponent(orgId ?? "")}`}
@@ -47,6 +50,7 @@ async function OrgScopeCardsInner({
         text={`Affaires de la structure · ${orgOpen} ouverte${orgOpen === 1 ? "" : "s"}`}
         tool="matters"
         staggerIndex={staggerStart + 1}
+        density={cardDensity}
       />
     </>
   );
@@ -55,9 +59,11 @@ async function OrgScopeCardsInner({
 export async function MatterScopePortalCards({
   user,
   staggerStart,
+  cardDensity = "default",
 }: {
   user: MatterAccessUser;
   staggerStart: number;
+  cardDensity?: "default" | "compact";
 }) {
   const staff = isStaffMatterUser(user);
   const orgContext = await loadClientOrgContext(user.id);
@@ -75,6 +81,7 @@ export async function MatterScopePortalCards({
           text={`Vos assignations · ${open} ouverte${open === 1 ? "" : "s"}`}
           tool="matters"
           staggerIndex={staggerStart}
+          density={cardDensity}
         />
         {orgs.length > 0 ? (
           <OrgScopeCardsInner
@@ -82,6 +89,7 @@ export async function MatterScopePortalCards({
             orgContext={orgContext}
             orgs={orgs}
             staggerStart={orgStagger}
+            cardDensity={cardDensity}
           />
         ) : null}
       </>
@@ -100,6 +108,7 @@ export async function MatterScopePortalCards({
           text={`Tout le cabinet · ${open} affaire${open === 1 ? "" : "s"} ouverte${open === 1 ? "" : "s"}`}
           tool="matters"
           staggerIndex={staggerStart}
+          density={cardDensity}
         />
         {orgs.length > 0 ? (
           <OrgScopeCardsInner
@@ -107,6 +116,7 @@ export async function MatterScopePortalCards({
             orgContext={orgContext}
             orgs={orgs}
             staggerStart={orgStagger}
+            cardDensity={cardDensity}
           />
         ) : null}
       </>
@@ -120,6 +130,7 @@ export async function MatterScopePortalCards({
         orgContext={orgContext}
         orgs={orgs}
         staggerStart={staggerStart}
+        cardDensity={cardDensity}
       />
     );
   }
@@ -133,6 +144,7 @@ export async function MatterScopePortalCards({
       text={`Suivi des affaires confiées · ${open} ouverte${open === 1 ? "" : "s"}`}
       tool="matters"
       staggerIndex={staggerStart}
+      density={cardDensity}
     />
   );
 }

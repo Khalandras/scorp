@@ -62,7 +62,7 @@ export default async function PortalHome() {
     : [];
 
   return (
-    <div className="mx-auto max-w-6xl pb-6 pt-0">
+    <div className="mx-auto w-full max-w-[1800px] px-fib-3 pb-fib-3 pt-0 md:pb-fib-4">
       <ZoneEntryFade>
         <p className="portal-signal-label">{facadeLabels.internalSpace}</p>
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>
@@ -86,12 +86,13 @@ export default async function PortalHome() {
           {facadePortal.visitorBanner}
         </VisitorStamp>
       )}
-      <PortalGridReveal className="mt-5 grid grid-flow-row-dense gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <PortalGridReveal className="mt-5 grid grid-flow-row-dense gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <PortalCard
           href="/portal/compte"
           title={facadePortal.accountCardTitle}
           text={facadePortal.accountCardText}
           tool="account"
+          density="compact"
           staggerIndex={stagger++}
         />
         {hasMinRole(user.siteRole, SiteRole.CLIENT) &&
@@ -99,7 +100,12 @@ export default async function PortalHome() {
             const mattersStagger = stagger;
             stagger += matterSpan;
             const cards = [
-              <MatterScopePortalCards key="matters" user={user} staggerStart={mattersStagger} />,
+              <MatterScopePortalCards
+                key="matters"
+                user={user}
+                staggerStart={mattersStagger}
+                cardDensity="compact"
+              />,
             ];
             if (!staff) {
               cards.push(
@@ -109,6 +115,7 @@ export default async function PortalHome() {
                   title={facadePortalNav.messagesCardTitle}
                   text={facadePortalNav.messagesCardText}
                   tool="inbox"
+                  density="compact"
                   staggerIndex={stagger++}
                 />,
               );
@@ -120,6 +127,7 @@ export default async function PortalHome() {
                 title={facadePortalNav.code}
                 text="Bibliothèque des codes de San Andreas (éditions cabinet)."
                 tool="code"
+                density="compact"
                 staggerIndex={stagger++}
               />,
             );
@@ -133,6 +141,7 @@ export default async function PortalHome() {
                     staff ? facadePortalContracts.listLeadStaff : facadePortalContracts.cardText
                   }
                   tool="contracts"
+                  density="compact"
                   staggerIndex={stagger++}
                 />,
               );
@@ -145,6 +154,7 @@ export default async function PortalHome() {
             title="Agenda"
             text="Tâches, échéances affaires et mandats sur 14 jours."
             tool="matters"
+            density="compact"
             staggerIndex={stagger++}
           />
         )}
@@ -154,6 +164,7 @@ export default async function PortalHome() {
             title="Calculateur de peine"
             text={sentencePortalTeaser}
             tool="sentence"
+            density="compact"
             staggerIndex={stagger++}
           />
         )}
@@ -163,6 +174,7 @@ export default async function PortalHome() {
             title={facadePortalCommisBordereau.cardTitle}
             text={facadePortalCommisBordereau.cardText}
             tool="matters"
+            density="compact"
             staggerIndex={stagger++}
           />
         )}
@@ -172,6 +184,7 @@ export default async function PortalHome() {
             title="Administration"
             text="Validation des accès Khalandras."
             tool="admin"
+            density="compact"
             staggerIndex={stagger++}
           />
         )}

@@ -49,7 +49,10 @@ export function CodeChapterSidebar({
   return (
     <>
       <div className="hidden lg:block">
-        <nav className="portal-card sticky top-20 max-h-[70vh] overflow-y-auto p-3" aria-label={facadeCode.chapterNavLabel}>
+        <nav
+          className="portal-card portal-doc-preview-sticky-nav p-3"
+          aria-label={facadeCode.chapterNavLabel}
+        >
           <p className="mb-2 text-xs font-medium text-white">{facadeCode.chapterNavTitle}</p>
           {list}
         </nav>

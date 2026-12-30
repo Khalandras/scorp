@@ -588,7 +588,7 @@ export function LegalActFormBuilder(props: Props) {
       </div>
         }
         preview={
-      <div className="sticky top-20 mt-6 h-auto overflow-visible rounded border border-[var(--scorp-border)] bg-[var(--scorp-panel)]/40 lg:mt-0">
+      <div className="portal-doc-preview-pane mt-6 h-auto overflow-visible border-[var(--scorp-border)] bg-[var(--scorp-panel)]/40 lg:mt-0">
         <LegalActPreviewPane html={previewHtml} jpegPages={jpegPages} />
       </div>
         }

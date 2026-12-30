@@ -644,7 +644,27 @@ body {
 }
 
 .portal-shell {
-  --portal-sticky-top: 3.25rem;
+  --portal-chrome-offset: 7.5rem;
+  --portal-sticky-top: var(--portal-chrome-offset);
+  --portal-preview-sticky-top: calc(var(--portal-chrome-offset) + 0.5rem);
+  --portal-preview-max-h: calc(100dvh - var(--portal-preview-sticky-top) - 1rem);
+}
+
+.portal-doc-preview-pane {
+  position: sticky;
+  top: var(--portal-preview-sticky-top);
+  max-height: var(--portal-preview-max-h);
+  overflow-y: auto;
+  border-radius: var(--scorp-radius);
+  border: 1px solid color-mix(in srgb, var(--scorp-gold) 22%, transparent);
+  background: color-mix(in srgb, black 40%, transparent);
+}
+
+.portal-doc-preview-sticky-nav {
+  position: sticky;
+  top: var(--portal-preview-sticky-top);
+  max-height: var(--portal-preview-max-h);
+  overflow-y: auto;
 }
 
 .portal-prose-surface {
