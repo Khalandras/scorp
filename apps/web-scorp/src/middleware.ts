@@ -5,7 +5,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getScorpAuthToken } from "@/lib/middleware-auth-token";
-import { MIN_CLIENT_RANK, MIN_LEDGER_RANK, SITE_ROLE_RANK } from "@/lib/site-role";
+import { appendClearScorpAuthCookies } from "@/lib/scorp-clear-auth-cookies";
+import { satisfiesClientPortalRank } from "@/lib/portal/middleware-client-rank";
+import { MIN_LEDGER_RANK, SITE_ROLE_RANK } from "@/lib/site-role";
 import { SCORP_LOGGED_OUT_COOKIE } from "@/lib/portal/scorp-clear-session-cookies";
 import {
   SCORP_CEF_HANDOFF_HEADER,
@@ -15,7 +17,7 @@ import {
 } from "@/lib/portal/scorp-cef-sess-constants";
 import { cefHandoffFromPathname } from "@/lib/portal/scorp-cef-handoff-resolve";
 import { preferScorpTabletUiFromSearchParams } from "@/lib/portal/scorp-tablet-request";
-import { preferScorpCefLoginFlow } from "@/lib/scorp-cef-client";
+import { preferScorpCefLoginFlow, preferScorpNuiEmbedContext } from "@/lib/scorp-cef-client";
 import { scorpCefLoginPageUrl } from "@/lib/portal/cef-login-redirect-url";
 import { scorpSessionCookieNameCandidates } from "@/lib/scorp-auth-cookies";
 import { scorpAuthSecureCookie } from "@/lib/portal/scorp-auth-secure-cookie";
@@ -49,8 +51,11 @@ function allowNuiEmbed(
   cefFlow: boolean,
 ): NextResponse {
   const tablet = request.nextUrl.searchParams.get("tablet") === "1";
-  const dest = request.headers.get("sec-fetch-dest");
-  const embed = cefFlow || tablet || dest === "iframe" || dest === "embed";
+  const embed =
+    preferScorpNuiEmbedContext(request.headers, {
+      tabletQuery: tablet,
+      cefLoginIntent: cefFlow,
+    }) || tablet;
   const apiCefLoginPost = pathname === "/api/portal/login/cef" && request.method === "POST";
   const frameablePath =
     pathname === "/login" ||
@@ -121,6 +126,12 @@ export async function middleware(request: NextRequest) {
   if (isLoginPath) {
     if (pathname === "/login/cef-probe") {
       return continueWithCarriedSess();
+    }
+
+    if (pathname === "/login" && request.nextUrl.searchParams.get("error") === "session_invalid") {
+      const res = NextResponse.next();
+      appendClearScorpAuthCookies(res);
+      return res;
     }
 
     const loggedOutHint =
@@ -223,14 +234,29 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/portal")) {
     if (!effectiveUserId && !cefSessTrimmed && !cefHandoffTrimmed) {
-      const loginFail = scorpCefLoginPageUrl("session");
-      return NextResponse.redirect(new URL(`${loginFail.pathname}${loginFail.search}`, request.url));
+      const loginFail = cefFlow
+        ? scorpCefLoginPageUrl("session")
+        : new URL("/login?error=session", request.url);
+      return NextResponse.redirect(withCefSessQuery(loginFail));
     }
-    const portalRankPath =
-      pathname !== "/portal" && !pathname.startsWith("/portal/cef-entry/");
-    if (portalRankPath && (SITE_ROLE_RANK[siteRole] ?? 0) < MIN_CLIENT_RANK) {
-      if (pathname.startsWith("/portal/tools") || pathname.startsWith("/portal/matters")) {
-        return NextResponse.redirect(withCefSessQuery(new URL("/onboarding", request.url)));
+    const rankUserId = effectiveUserId ?? userId;
+    if (rankUserId) {
+      const clientPortal = await satisfiesClientPortalRank(siteRole, rankUserId);
+      if (!clientPortal) {
+        if (pathname === "/portal" || pathname.startsWith("/portal?")) {
+          return NextResponse.redirect(withCefSessQuery(new URL("/onboarding", request.url)));
+        }
+        if (
+          pathname.startsWith("/portal/tools") ||
+          pathname.startsWith("/portal/matters") ||
+          pathname.startsWith("/portal/conventions") ||
+          pathname.startsWith("/portal/entreprise") ||
+          pathname.startsWith("/portal/inbox") ||
+          pathname.startsWith("/portal/code") ||
+          pathname.startsWith("/portal/clients")
+        ) {
+          return NextResponse.redirect(withCefSessQuery(new URL("/onboarding", request.url)));
+        }
       }
     }
   }

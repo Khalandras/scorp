@@ -33,9 +33,17 @@ export function preferScorpCefLoginFlow(headerList: Headers, opts?: CefLoginFlow
   if (opts?.tabletQuery) return true;
   if (isScorpCefUserAgent(headerList.get("user-agent"))) return true;
   if (headerList.get("x-scorp-client")?.toLowerCase() === "tablet") return true;
-  const dest = headerList.get("sec-fetch-dest");
-  if (dest === "iframe" || dest === "embed") return true;
   return false;
+}
+
+/** CSP frame-ancestors et embed NUI : inclut iframe sans forcer le redirect login PC. */
+export function preferScorpNuiEmbedContext(
+  headerList: Headers,
+  opts?: CefLoginFlowHints & { tabletQuery?: boolean },
+): boolean {
+  if (preferScorpCefLoginFlow(headerList, opts)) return true;
+  const dest = headerList.get("sec-fetch-dest");
+  return dest === "iframe" || dest === "embed";
 }
 
 /** Contexte CEF sur une Request HTTP (GET login, POST cef, cookies SameSite). */
