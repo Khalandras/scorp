@@ -568,6 +568,7 @@ model Matter {
   factsAt        DateTime?
   legalCorpusKey String?
   openedAt       DateTime              @default(now())
+  closedAt       DateTime?
   createdAt      DateTime              @default(now())
   updatedAt      DateTime              @updatedAt
 
@@ -600,6 +601,7 @@ model Matter {
   @@index([origin])
   @@index([status])
   @@index([openedAt])
+  @@index([closedAt])
 }
 
 model ProcedureAct {

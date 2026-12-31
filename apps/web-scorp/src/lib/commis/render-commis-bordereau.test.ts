@@ -22,6 +22,7 @@ const sampleRow: CommisBordereauRow = {
   matterNumber: "M-123",
   matterId: "m1",
   matterTitle: "Commis",
+  matterClosedAt: new Date("2026-01-07T12:00:00Z"),
   hasPending: true,
   breakdown: {
     comparution: 5000,

@@ -19,6 +19,7 @@ const row = (id: string, clientRecordId: string | null, clientName: string): Com
   matterNumber: "SCORP-1",
   matterId: "m",
   matterTitle: "x",
+  matterClosedAt: new Date("2026-01-07T12:00:00Z"),
   hasPending: false,
   breakdown: { comparution: 5000, plea: null, trial: null, total: 5000 },
 });

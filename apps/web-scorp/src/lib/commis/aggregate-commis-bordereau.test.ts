@@ -24,6 +24,7 @@ function baseRow(overrides: Partial<CommisBordereauRow> & { id: string }): Commi
     matterNumber: "M-1",
     matterId: "m1",
     matterTitle: "Commis",
+    matterClosedAt: new Date("2026-01-07T12:00:00Z"),
     hasPending: true,
     breakdown: { comparution: 5000, plea: 3000, trial: null, total: 8000 },
     ...overrides,

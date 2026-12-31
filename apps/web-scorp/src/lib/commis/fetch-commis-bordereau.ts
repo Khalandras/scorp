@@ -1,4 +1,4 @@
-import { MatterOrigin, type Prisma, scorpDb } from "@khalandras/db-scorp";
+import { MatterOrigin, MatterStatus, type Prisma, scorpDb } from "@khalandras/db-scorp";
 import {
   aggregateCommisBordereauActs,
   commisBordereauActsCabinetTotal,
@@ -19,7 +19,12 @@ import {
 export const commisBordereauInclude = {
   lawyerUser: { include: { profile: true } },
   matter: {
-    include: {
+    select: {
+      id: true,
+      number: true,
+      title: true,
+      clientRecordId: true,
+      closedAt: true,
       clientRecord: true,
     },
   },
@@ -43,6 +48,10 @@ function mapCommisBordereauRows(
     const lawyerName =
       row.lawyerUser.profile?.displayName ?? row.lawyerUser.discordUsername ?? row.lawyerUserId;
     const clientName = row.matter.clientRecord?.displayName ?? "—";
+    const matterClosedAt = row.matter.closedAt;
+    if (!matterClosedAt) {
+      throw new Error(`Matter ${row.matter.id} CLOSED sans closedAt`);
+    }
     return {
       id: row.id,
       primaryPresenceId: row.primaryPresenceId,
@@ -60,27 +69,48 @@ function mapCommisBordereauRows(
       matterNumber: row.matter.number,
       matterId: row.matter.id,
       matterTitle: row.matter.title,
+      matterClosedAt,
       breakdown,
       hasPending: row.pleaStatus === "PENDING" || row.trialStatus === "PENDING",
     };
   });
 }
 
-// Evol. prévue : bordereau limité aux affaires CLOSED, semaine calée sur matter.closedAt
-// (pas startedAt des présences sur dossiers encore OPEN).
+/** Affaires commis clôturées dans la semaine : toutes les présences du dossier y figurent. */
+export function commisBordereauPresenceWhereForWeek(weekStart: string): Prisma.CommisPresenceWhereInput {
+  const { gte, lt } = commisWeekRangeUtc(weekStart);
+  return {
+    matter: {
+      origin: MatterOrigin.COMMIS_OFFICE,
+      status: MatterStatus.CLOSED,
+      closedAt: { gte, lt },
+    },
+  };
+}
+
+export function commisBordereauPresenceWhereForRange(
+  weekFrom: string,
+  weekTo: string,
+): Prisma.CommisPresenceWhereInput {
+  const gte = commisWeekRangeUtc(weekFrom).gte;
+  const lt = commisWeekRangeUtc(weekTo).lt;
+  return {
+    matter: {
+      origin: MatterOrigin.COMMIS_OFFICE,
+      status: MatterStatus.CLOSED,
+      closedAt: { gte, lt },
+    },
+  };
+}
 
 export async function fetchCommisBordereauRows(
   weekStart: string,
   bareme: CommisBaremeAmounts = defaultCommisBaremeAmounts(),
 ) {
-  const { gte, lt } = commisWeekRangeUtc(weekStart);
   const rows = await scorpDb.commisPresence.findMany({
-    where: {
-      startedAt: { gte, lt },
-      matter: { origin: MatterOrigin.COMMIS_OFFICE },
-    },
+    where: commisBordereauPresenceWhereForWeek(weekStart),
     include: commisBordereauInclude,
-    orderBy: { startedAt: "asc" },
+    orderBy: [{ matter: { closedAt: "asc" } }, { startedAt: "asc" }],
   });
   return mapCommisBordereauRows(rows, bareme);
 }
@@ -93,25 +123,21 @@ export async function fetchCommisBordereauRowsForRange(
   const from = parseWeekStart(weekFrom);
   const to = parseWeekStart(weekTo);
   if (!from || !to) return [];
-  const gte = commisWeekRangeUtc(weekFrom).gte;
-  const lt = commisWeekRangeUtc(weekTo).lt;
   const rows = await scorpDb.commisPresence.findMany({
-    where: {
-      startedAt: { gte, lt },
-      matter: { origin: MatterOrigin.COMMIS_OFFICE },
-    },
+    where: commisBordereauPresenceWhereForRange(weekFrom, weekTo),
     include: commisBordereauInclude,
-    orderBy: { startedAt: "asc" },
+    orderBy: [{ matter: { closedAt: "asc" } }, { startedAt: "asc" }],
   });
   return mapCommisBordereauRows(rows, bareme);
 }
 
-export function groupBordereauRowsByWeek<T extends { startedAt: Date }>(
+export function groupBordereauRowsByWeek<T extends { startedAt: Date; matterClosedAt?: Date }>(
   rows: T[],
 ): { weekStart: string; rows: T[] }[] {
   const buckets = new Map<string, T[]>();
   for (const row of rows) {
-    const monday = mondayOfWeekParis(row.startedAt);
+    const anchor = row.matterClosedAt ?? row.startedAt;
+    const monday = mondayOfWeekParis(anchor);
     const list = buckets.get(monday) ?? [];
     list.push(row);
     buckets.set(monday, list);
@@ -123,15 +149,20 @@ export function groupBordereauRowsByWeek<T extends { startedAt: Date }>(
 
 export async function computeCommisCatchUpWeekRange(): Promise<{ weekFrom: string; weekTo: string }> {
   const weekTo = mondayOfWeekParis(new Date());
-  const oldest = await scorpDb.commisPresence.findFirst({
+  const oldest = await scorpDb.matter.findFirst({
     where: {
-      matter: { origin: MatterOrigin.COMMIS_OFFICE },
-      startedAt: { gte: commisWeekRangeUtc(addCalendarDaysIso(weekTo, -7 * 52)).gte },
+      origin: MatterOrigin.COMMIS_OFFICE,
+      status: MatterStatus.CLOSED,
+      closedAt: {
+        not: null,
+        gte: commisWeekRangeUtc(addCalendarDaysIso(weekTo, -7 * 52)).gte,
+      },
+      commisPresences: { some: {} },
     },
-    orderBy: { startedAt: "asc" },
-    select: { startedAt: true },
+    orderBy: { closedAt: "asc" },
+    select: { closedAt: true },
   });
-  const weekFrom = oldest ? mondayOfWeekParis(oldest.startedAt) : weekTo;
+  const weekFrom = oldest?.closedAt ? mondayOfWeekParis(oldest.closedAt) : weekTo;
   return { weekFrom, weekTo };
 }
 

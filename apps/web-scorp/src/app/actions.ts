@@ -482,7 +482,15 @@ export async function updateMatterMeta(matterId: string, formData: FormData) {
 
   const existing = await scorpDb.matter.findUnique({
     where: { id: matterId },
-    select: { openedAt: true, title: true, titleLocked: true, factsAt: true, number: true },
+    select: {
+      openedAt: true,
+      title: true,
+      titleLocked: true,
+      factsAt: true,
+      number: true,
+      status: true,
+      closedAt: true,
+    },
   });
   if (!existing) return;
 
@@ -510,6 +518,7 @@ export async function updateMatterMeta(matterId: string, formData: FormData) {
     titleLocked?: boolean;
     factsAt?: Date | null;
     legalCorpusKey?: string | null;
+    closedAt?: Date | null;
   } = { procedureHint, nextDeadlineAt, titleLocked };
 
   if (corpusRaw === "") {
@@ -527,8 +536,18 @@ export async function updateMatterMeta(matterId: string, formData: FormData) {
     });
     if (!clash) data.number = numberRaw;
   }
+  let nextStatus = existing.status;
   if (Object.values(MatterStatus).includes(statusRaw as MatterStatus)) {
     data.status = statusRaw as MatterStatus;
+    nextStatus = statusRaw as MatterStatus;
+  }
+
+  const { matterClosedAtPatchForStatusChange } = await import("@/lib/matter/matter-closed-at");
+  const closedAtPatch = matterClosedAtPatchForStatusChange(existing.status, nextStatus);
+  if (closedAtPatch !== undefined) {
+    data.closedAt = closedAtPatch;
+  } else if (nextStatus === MatterStatus.CLOSED && !existing.closedAt) {
+    data.closedAt = new Date();
   }
   if (openedRaw && !Number.isNaN(openedAt.getTime())) {
     data.openedAt = openedAt;

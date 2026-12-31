@@ -156,6 +156,8 @@ export default async function MatterDetailPage({
           isCommis ? (
             <CommisPresencesSection
               matterId={matter.id}
+              matterStatus={matter.status}
+              matterClosedAt={matter.closedAt?.toISOString() ?? null}
               highlightNew={highlightPresence}
               showBordereauLink={canSeeBordereau}
               staffOptions={staffOptions}

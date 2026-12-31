@@ -131,9 +131,14 @@ export default async function CommisBordereauPage({
           ) : null}
         </p>
       ) : null}
+      <p className="mt-2 text-xs text-[var(--scorp-muted)]">
+        Semaine calée sur la <strong className="font-normal text-[var(--scorp-fg)]">clôture</strong> du dossier
+        commis. Les affaires encore ouvertes n&apos;y figurent pas ; à la clôture, toutes les présences du dossier
+        sont prises en compte.
+      </p>
       {rawRows.length === 0 ? (
         <p className="mt-3 text-sm text-[var(--scorp-muted)]">
-          Seules les présences enregistrées sur un dossier commis comptent ici.{" "}
+          Aucun dossier commis clôturé sur cette période.{" "}
           <Link href="/portal/matters?origin=COMMIS_OFFICE&assigned=all" className="scorp-link">
             Dossiers commis
           </Link>

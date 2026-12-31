@@ -78,7 +78,7 @@ export function MatterMetaForm({
           </select>
         </label>
         <label className="block text-xs text-[var(--scorp-muted)]">
-          Date d&apos;ouverture (bordereau commis recalé si présences)
+          Date d&apos;ouverture (recale les présences commis si vous l&apos;ajustez)
           <input
             type="datetime-local"
             name="openedAt"

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { alignMatterOpenedToFirstPresence } from "@/app/actions";
-import type { CommisActBillingStatus } from "@khalandras/db-scorp";
+import { MatterStatus, type CommisActBillingStatus } from "@khalandras/db-scorp";
 import { commisPresenceLineBreakdown, formatCommisAmount } from "@/lib/commis/commis-billing";
 import { formatWeekLabelFr, mondayOfWeekParis } from "@/lib/commis/commis-week";
 
@@ -52,21 +52,27 @@ function toLocalInputValue(iso: string): string {
 
 type Props = {
   matterId: string;
+  matterStatus: MatterStatus;
+  matterClosedAt: string | null;
   highlightNew?: boolean;
   showBordereauLink?: boolean;
   staffOptions?: StaffOption[];
 };
 
-function weekHintFromLocalInput(localValue: string): string | null {
-  if (!localValue) return null;
-  const d = new Date(localValue);
-  if (Number.isNaN(d.getTime())) return null;
-  const monday = mondayOfWeekParis(d);
-  return formatWeekLabelFr(monday);
+function bordereauWeekHint(status: MatterStatus, closedAtIso: string | null): string {
+  if (status !== MatterStatus.CLOSED) {
+    return "Comptabilisé à la clôture (semaine du jour de clôture, pas la date de présence).";
+  }
+  if (!closedAtIso) return "Dossier clôturé : confirmez la date de clôture dans le méta-dossier.";
+  const d = new Date(closedAtIso);
+  if (Number.isNaN(d.getTime())) return "Date de clôture invalide.";
+  return `Semaine bordereau : ${formatWeekLabelFr(mondayOfWeekParis(d))}`;
 }
 
 export function CommisPresencesSection({
   matterId,
+  matterStatus,
+  matterClosedAt,
   highlightNew,
   showBordereauLink = false,
   staffOptions = [],
@@ -158,7 +164,10 @@ export function CommisPresencesSection({
   }
 
   const sectionTitle = useMemo(() => "Présences commis", []);
-  const weekHint = useMemo(() => weekHintFromLocalInput(startedAt), [startedAt]);
+  const bordereauHint = useMemo(
+    () => bordereauWeekHint(matterStatus, matterClosedAt),
+    [matterStatus, matterClosedAt],
+  );
 
   const primaryActs = useMemo(
     () => presences.filter((p) => !p.primaryPresenceId),
@@ -211,7 +220,7 @@ export function CommisPresencesSection({
       <div>
         <p className="portal-signal-label">{sectionTitle}</p>
         <p className="mt-1 text-xs text-[var(--scorp-muted)]">
-          Chaque déplacement alimente le bordereau hebdo cabinet.
+          Les présences s&apos;agrègent au bordereau à la clôture du dossier.
           {showBordereauLink ? (
             <>
               {" "}
@@ -244,9 +253,7 @@ export function CommisPresencesSection({
             onChange={(e) => setStartedAt(e.target.value)}
             required
           />
-          {weekHint ? (
-            <span className="text-[10px] text-[var(--scorp-muted)]">Bordereau : {weekHint}</span>
-          ) : null}
+          <span className="text-[10px] text-[var(--scorp-muted)]">{bordereauHint}</span>
         </label>
         <p className="text-xs text-[var(--scorp-muted)] sm:col-span-2">Lieu : MRPD (fixe)</p>
         <label className="flex flex-col gap-1 sm:col-span-2">
@@ -274,8 +281,8 @@ export function CommisPresencesSection({
         <p className="text-xs text-[var(--scorp-muted)]">Chargement…</p>
       ) : presences.length === 0 ? (
         <p className="text-xs text-[var(--scorp-gold)]">
-          Aucune présence : le dossier n&apos;apparaîtra pas au bordereau. Ajoutez une ligne ou
-          rouvrez le dossier commis.
+          Aucune présence : même après clôture, le dossier ne génèrera pas de ligne. Ajoutez au moins
+          un déplacement.
         </p>
       ) : (
         <ul className="space-y-3">

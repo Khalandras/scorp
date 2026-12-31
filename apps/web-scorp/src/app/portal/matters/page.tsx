@@ -178,7 +178,10 @@ export default async function MattersPage({
                 : undefined;
             const isCommis = m.origin === MatterOrigin.COMMIS_OFFICE;
             const bordereauLine = staff
-              ? formatMatterListBordereauLine(isCommis, commisPresencesRaw)
+              ? formatMatterListBordereauLine(isCommis, commisPresencesRaw, {
+                  status: m.status,
+                  closedAt: m.closedAt,
+                })
               : null;
             const firstCommisPresenceAt = commisPresencesWithStart?.[0]?.startedAt ?? null;
             const referenceAt = matterReferenceDate({

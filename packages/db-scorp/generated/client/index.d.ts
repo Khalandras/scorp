@@ -17232,6 +17232,7 @@ export namespace Prisma {
     factsAt: Date | null
     legalCorpusKey: string | null
     openedAt: Date | null
+    closedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -17254,6 +17255,7 @@ export namespace Prisma {
     factsAt: Date | null
     legalCorpusKey: string | null
     openedAt: Date | null
+    closedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -17277,6 +17279,7 @@ export namespace Prisma {
     factsAt: number
     legalCorpusKey: number
     openedAt: number
+    closedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -17301,6 +17304,7 @@ export namespace Prisma {
     factsAt?: true
     legalCorpusKey?: true
     openedAt?: true
+    closedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -17323,6 +17327,7 @@ export namespace Prisma {
     factsAt?: true
     legalCorpusKey?: true
     openedAt?: true
+    closedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -17346,6 +17351,7 @@ export namespace Prisma {
     factsAt?: true
     legalCorpusKey?: true
     openedAt?: true
+    closedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -17442,6 +17448,7 @@ export namespace Prisma {
     factsAt: Date | null
     legalCorpusKey: string | null
     openedAt: Date
+    closedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: MatterCountAggregateOutputType | null
@@ -17482,6 +17489,7 @@ export namespace Prisma {
     factsAt?: boolean
     legalCorpusKey?: boolean
     openedAt?: boolean
+    closedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clientRecord?: boolean | Matter$clientRecordArgs<ExtArgs>
@@ -17531,6 +17539,7 @@ export namespace Prisma {
     factsAt?: boolean
     legalCorpusKey?: boolean
     openedAt?: boolean
+    closedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clientRecord?: boolean | Matter$clientRecordArgs<ExtArgs>
@@ -17557,6 +17566,7 @@ export namespace Prisma {
     factsAt?: boolean
     legalCorpusKey?: boolean
     openedAt?: boolean
+    closedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clientRecord?: boolean | Matter$clientRecordArgs<ExtArgs>
@@ -17583,11 +17593,12 @@ export namespace Prisma {
     factsAt?: boolean
     legalCorpusKey?: boolean
     openedAt?: boolean
+    closedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type MatterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "title" | "type" | "clientRecordId" | "clientUserId" | "origin" | "status" | "procedureHint" | "nextDeadlineAt" | "parties" | "notes" | "organizationId" | "visibility" | "titleLocked" | "factsAt" | "legalCorpusKey" | "openedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["matter"]>
+  export type MatterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "title" | "type" | "clientRecordId" | "clientUserId" | "origin" | "status" | "procedureHint" | "nextDeadlineAt" | "parties" | "notes" | "organizationId" | "visibility" | "titleLocked" | "factsAt" | "legalCorpusKey" | "openedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["matter"]>
   export type MatterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clientRecord?: boolean | Matter$clientRecordArgs<ExtArgs>
     client?: boolean | Matter$clientArgs<ExtArgs>
@@ -17675,6 +17686,7 @@ export namespace Prisma {
       factsAt: Date | null
       legalCorpusKey: string | null
       openedAt: Date
+      closedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["matter"]>
@@ -18143,6 +18155,7 @@ export namespace Prisma {
     readonly factsAt: FieldRef<"Matter", 'DateTime'>
     readonly legalCorpusKey: FieldRef<"Matter", 'String'>
     readonly openedAt: FieldRef<"Matter", 'DateTime'>
+    readonly closedAt: FieldRef<"Matter", 'DateTime'>
     readonly createdAt: FieldRef<"Matter", 'DateTime'>
     readonly updatedAt: FieldRef<"Matter", 'DateTime'>
   }
@@ -81353,6 +81366,7 @@ export namespace Prisma {
     factsAt: 'factsAt',
     legalCorpusKey: 'legalCorpusKey',
     openedAt: 'openedAt',
+    closedAt: 'closedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -83821,6 +83835,7 @@ export namespace Prisma {
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
+    closedAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
@@ -83869,6 +83884,7 @@ export namespace Prisma {
     factsAt?: SortOrderInput | SortOrder
     legalCorpusKey?: SortOrderInput | SortOrder
     openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     clientRecord?: ClientRecordOrderByWithRelationInput
@@ -83920,6 +83936,7 @@ export namespace Prisma {
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
+    closedAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
     clientRecord?: XOR<ClientRecordNullableScalarRelationFilter, ClientRecordWhereInput> | null
@@ -83968,6 +83985,7 @@ export namespace Prisma {
     factsAt?: SortOrderInput | SortOrder
     legalCorpusKey?: SortOrderInput | SortOrder
     openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: MatterCountOrderByAggregateInput
@@ -83997,6 +84015,7 @@ export namespace Prisma {
     factsAt?: DateTimeNullableWithAggregatesFilter<"Matter"> | Date | string | null
     legalCorpusKey?: StringNullableWithAggregatesFilter<"Matter"> | string | null
     openedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
+    closedAt?: DateTimeNullableWithAggregatesFilter<"Matter"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Matter"> | Date | string
   }
@@ -89515,6 +89534,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -89563,6 +89583,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -89605,6 +89626,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -89653,6 +89675,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -89698,6 +89721,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -89718,6 +89742,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89741,6 +89766,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -95724,6 +95750,7 @@ export namespace Prisma {
     factsAt?: SortOrder
     legalCorpusKey?: SortOrder
     openedAt?: SortOrder
+    closedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -95746,6 +95773,7 @@ export namespace Prisma {
     factsAt?: SortOrder
     legalCorpusKey?: SortOrder
     openedAt?: SortOrder
+    closedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -95768,6 +95796,7 @@ export namespace Prisma {
     factsAt?: SortOrder
     legalCorpusKey?: SortOrder
     openedAt?: SortOrder
+    closedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -108272,6 +108301,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -108318,6 +108348,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -110882,6 +110913,7 @@ export namespace Prisma {
     factsAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     legalCorpusKey?: StringNullableFilter<"Matter"> | string | null
     openedAt?: DateTimeFilter<"Matter"> | Date | string
+    closedAt?: DateTimeNullableFilter<"Matter"> | Date | string | null
     createdAt?: DateTimeFilter<"Matter"> | Date | string
     updatedAt?: DateTimeFilter<"Matter"> | Date | string
   }
@@ -114001,6 +114033,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     client?: UserCreateNestedOneWithoutMattersAsClientInput
@@ -114047,6 +114080,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -116790,6 +116824,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -116837,6 +116872,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -117277,6 +117313,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -117324,6 +117361,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -118329,6 +118367,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -118376,6 +118415,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -118592,6 +118632,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -118639,6 +118680,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -118680,6 +118722,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -118727,6 +118770,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -119090,6 +119134,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -119137,6 +119182,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -119496,6 +119542,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -119543,6 +119590,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     favorites?: MatterUserFavoriteUncheckedCreateNestedManyWithoutMatterInput
@@ -119786,6 +119834,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -119833,6 +119882,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     favorites?: MatterUserFavoriteUncheckedUpdateManyWithoutMatterNestedInput
@@ -120072,6 +120122,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -120119,6 +120170,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -120176,6 +120228,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -120223,6 +120276,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -120264,6 +120318,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -120311,6 +120366,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -120500,6 +120556,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -120547,6 +120604,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -120732,6 +120790,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -120779,6 +120838,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -121014,6 +121074,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -121061,6 +121122,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -121292,6 +121354,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -121339,6 +121402,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -121797,6 +121861,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -121844,6 +121909,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -122270,6 +122336,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -122317,6 +122384,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -122407,6 +122475,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -122454,6 +122523,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -122918,6 +122988,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -122965,6 +123036,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -123240,6 +123312,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -123287,6 +123360,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -123567,6 +123641,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -123614,6 +123689,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -124016,6 +124092,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -124063,6 +124140,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -124422,6 +124500,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -124469,6 +124548,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -124832,6 +124912,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -124879,6 +124960,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -125238,6 +125320,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -125285,6 +125368,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -125495,6 +125579,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -125542,6 +125627,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -125742,6 +125828,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -125789,6 +125876,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -125999,6 +126087,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -126046,6 +126135,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -126246,6 +126336,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -126293,6 +126384,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -126503,6 +126595,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -126550,6 +126643,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -126934,6 +127028,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -126981,6 +127076,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -127191,6 +127287,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -127238,6 +127335,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -128991,6 +129089,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -129038,6 +129137,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -129239,6 +129339,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -129286,6 +129387,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -130096,6 +130198,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -130142,6 +130245,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -131583,6 +131687,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -131630,6 +131735,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -131984,6 +132090,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -132031,6 +132138,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -132231,6 +132339,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -132278,6 +132387,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -132865,6 +132975,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -132912,6 +133023,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -136255,6 +136367,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -136302,6 +136415,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -136843,6 +136957,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -136890,6 +137005,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -138355,6 +138471,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -138402,6 +138519,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -139429,6 +139547,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -139476,6 +139595,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -140433,6 +140553,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     clientRecord?: ClientRecordCreateNestedOneWithoutMattersInput
@@ -140480,6 +140601,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     events?: MatterEventUncheckedCreateNestedManyWithoutMatterInput
@@ -141267,6 +141389,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -141314,6 +141437,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -145306,6 +145430,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -146268,6 +146393,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -146314,6 +146440,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -146358,6 +146485,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -149137,6 +149265,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -149290,6 +149419,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: UserUpdateOneWithoutMattersAsClientNestedInput
@@ -149336,6 +149466,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -149380,6 +149511,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -151584,6 +151716,7 @@ export namespace Prisma {
     factsAt?: Date | string | null
     legalCorpusKey?: string | null
     openedAt?: Date | string
+    closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -151984,6 +152117,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clientRecord?: ClientRecordUpdateOneWithoutMattersNestedInput
@@ -152030,6 +152164,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     events?: MatterEventUncheckedUpdateManyWithoutMatterNestedInput
@@ -152074,6 +152209,7 @@ export namespace Prisma {
     factsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     legalCorpusKey?: NullableStringFieldUpdateOperationsInput | string | null
     openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

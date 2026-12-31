@@ -223,6 +223,7 @@ exports.Prisma.MatterScalarFieldEnum = {
   factsAt: 'factsAt',
   legalCorpusKey: 'legalCorpusKey',
   openedAt: 'openedAt',
+  closedAt: 'closedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
