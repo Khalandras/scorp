@@ -3,10 +3,19 @@
 import Link from "next/link";
 import { LEGAL_WORKS, WORK_ALL } from "@/lib/legal/works";
 
-export function CodeWorkTabs({ work, q }: { work: string; q?: string }) {
+export function CodeWorkTabs({
+  work,
+  q,
+  corpusKey,
+}: {
+  work: string;
+  q?: string;
+  corpusKey?: string;
+}) {
   const qs = (w: string) => {
     const p = new URLSearchParams();
     p.set("work", w);
+    if (corpusKey) p.set("corpus", corpusKey);
     if (q) p.set("q", q);
     const s = p.toString();
     return s ? `?${s}` : "";

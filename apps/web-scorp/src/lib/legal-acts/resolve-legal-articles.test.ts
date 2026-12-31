@@ -5,7 +5,7 @@ import { buildLegalBasisHtml, resolveLegalArticles } from "@/lib/legal-acts/reso
 describe("resolve-legal-articles", () => {
   it("résout des refs corpus et civiles pour mise en demeure", () => {
     const articles = resolveLegalArticles({
-      corpusKey: "seven-wl-thomas",
+      corpusKey: "seven-wl-legacy",
       actKey: "mise_en_demeure_civile",
       activeModules: {},
     });
@@ -15,7 +15,7 @@ describe("resolve-legal-articles", () => {
 
   it("buildLegalBasisHtml produit le visa structuré", () => {
     const html = buildLegalBasisHtml({
-      corpusKey: "seven-wl-thomas",
+      corpusKey: "seven-wl-legacy",
       actKey: "juge_incident",
       activeModules: { proc_191: true },
     });

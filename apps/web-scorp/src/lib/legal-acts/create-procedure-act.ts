@@ -5,6 +5,7 @@ import { prefillDeclarationFromChronologie } from "@/lib/legal-acts/prefill-from
 import { assertMatterAccess } from "@/lib/matter-access";
 import type { MatterAccessUser } from "@/lib/matter-access";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
+import { defaultCorpusKey, resolveCorpusKey } from "@/lib/legal/legal-corpus-shared";
 import { scorpDb } from "@khalandras/db-scorp";
 
 export type CreateProcedureActInput = {
@@ -22,7 +23,7 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
   let templateKey = input.templateKey?.trim();
   let copyParams: Record<string, unknown> | null = null;
   let copyTitle: string | null = null;
-  let copyCorpus = "seven-wl-thomas";
+  let copyCorpus = defaultCorpusKey();
 
   if (copyFromId) {
     const source = await scorpDb.procedureAct.findUnique({ where: { id: copyFromId } });
@@ -43,7 +44,7 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
 
   let matterId = input.matterId?.trim() || null;
   let clientRecordId = input.clientRecordId?.trim() || null;
-  let legalCorpusKey = "seven-wl-thomas";
+  let legalCorpusKey = defaultCorpusKey();
 
   if (matterId) {
     await assertMatterAccess(user, matterId);
@@ -54,7 +55,7 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
       where: { id: matterId },
       select: { legalCorpusKey: true },
     });
-    if (matter?.legalCorpusKey) legalCorpusKey = matter.legalCorpusKey;
+    legalCorpusKey = resolveCorpusKey({ matterCorpus: matter?.legalCorpusKey ?? null });
   }
 
   let params = matterId
@@ -71,7 +72,7 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
 
   if (copyFromId) {
     params.linkedChronologieActId = undefined;
-    legalCorpusKey = copyCorpus;
+    legalCorpusKey = resolveCorpusKey({ matterCorpus: copyCorpus });
   }
 
   const template = getLegalActTemplate(templateKey);

@@ -44,7 +44,13 @@ export function CodeLibraryToolbar({
         scopeAll={scopeAll}
         corpusKey={corpusKey}
       />
-      <CodeFacetChips work={workTab} pinMatter={pinMatter} currentQ={defaultQ} className="mt-4" />
+      <CodeFacetChips
+        work={workTab}
+        pinMatter={pinMatter}
+        corpusKey={corpusKey}
+        currentQ={defaultQ}
+        className="mt-4"
+      />
       <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-[var(--scorp-muted)]">
         <input type="checkbox" checked={showRaw} onChange={toggleRaw} />
         {facadeCode.showTechnicalRowsLabel}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { escapeHtml } from "@/lib/contracts/contract-signature-html";
+import { defaultCorpusKey } from "@/lib/legal/legal-corpus-shared";
 import { normalizeReferenceForMatch, parseLegalReference } from "@/lib/legal/legal-reference";
 import { collectArticleRefsForAct } from "@/lib/legal-acts/legal-act-article-map";
 import { legalActsContentRoot } from "@/lib/legal-acts/legal-act-paths";
@@ -53,7 +54,7 @@ function findInCorpus(corpusKey: string, refToken: string): CorpusArticle | null
   const norm = parsed ? normalizeReferenceForMatch(`Art. ${parsed}`) : normalizeReferenceForMatch(refToken);
   const preferred = articles.filter(
     (a) =>
-      (!a.corpusKey || a.corpusKey === corpusKey || a.corpusKey === "seven-wl-thomas") &&
+      (!a.corpusKey || a.corpusKey === corpusKey) &&
       (normalizeReferenceForMatch(a.reference) === norm ||
         a.reference.toLowerCase().includes(refToken.toLowerCase())),
   );
@@ -112,7 +113,7 @@ export function resolveLegalArticles(input: {
   activeModules: Record<string, boolean>;
 }): ResolvedArticle[] {
   const refs = collectArticleRefsForAct(input.actKey, input.activeModules);
-  return refs.map((r) => resolveOneRef(input.corpusKey || "seven-wl-thomas", r));
+  return refs.map((r) => resolveOneRef(input.corpusKey || defaultCorpusKey(), r));
 }
 
 export function buildLegalBasisHtml(input: {

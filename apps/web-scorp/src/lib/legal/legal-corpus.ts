@@ -19,7 +19,9 @@ export {
 
 export {
   getCorpusEntry,
+  listActiveCorpora,
   listCorpora,
   loadCorporaRegistry,
+  normalizePortalCorpusKey,
   type CorporaRegistry,
 } from "@/lib/legal/legal-corpus-registry";

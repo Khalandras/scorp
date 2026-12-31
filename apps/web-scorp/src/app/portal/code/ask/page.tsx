@@ -72,7 +72,11 @@ export default async function CodeAskPage({
       <CodeAskSteps query={query} step={step}>
         <section className="portal-card scorp-card-lift p-4">
           <p className="text-sm text-[var(--scorp-muted)]">{facadeCode.askIntro}</p>
-          <CodeWorkTabs work={scopeAll ? WORK_ALL : tab} q={query || undefined} />
+          <CodeWorkTabs
+            work={scopeAll ? WORK_ALL : tab}
+            q={query || undefined}
+            corpusKey={corpusKey}
+          />
           <CodeSearchPanel
             defaultQ={query}
             work={tab}

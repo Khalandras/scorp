@@ -17,8 +17,11 @@ export type CorpusRegistryEntry = {
 };
 
 export const LEGAL_CORPUS_COOKIE_NAME = "scorp_legal_corpus";
-export const LEGAL_DEFAULT_CORPUS_KEY = "seven-wl-thomas";
+export const LEGAL_DEFAULT_CORPUS_KEY = "seven-wl-legacy";
 export const LEGAL_KNOWN_CORPUS_KEYS = ["seven-wl-legacy", "seven-wl-thomas"] as const;
+
+/** Éditions retirées du portail ; rebond vers legacy dans resolveCorpusKey */
+export const LEGAL_INACTIVE_CORPUS_KEYS = ["seven-wl-thomas"] as const;
 
 export function isLegalCorpusKey(key: string | null | undefined): key is LegalCorpusKey {
   if (!key) return false;
@@ -43,13 +46,21 @@ export type ResolveCorpusInput = {
   matterCorpus?: string | null;
 };
 
-/** Priorité : affaire > query > cookie > défaut registry */
+function normalizePortalCorpusKey(key: LegalCorpusKey): LegalCorpusKey {
+  if ((LEGAL_INACTIVE_CORPUS_KEYS as readonly string[]).includes(key)) {
+    return LEGAL_DEFAULT_CORPUS_KEY;
+  }
+  return key;
+}
+
+/** Priorité : affaire > query > cookie > défaut ; inactive -> legacy */
 export function resolveCorpusKey(input: ResolveCorpusInput): LegalCorpusKey {
   const def = defaultCorpusKey();
-  if (input.matterCorpus && isLegalCorpusKey(input.matterCorpus)) return input.matterCorpus;
-  if (input.queryCorpus && isLegalCorpusKey(input.queryCorpus)) return input.queryCorpus;
-  if (input.cookieCorpus && isLegalCorpusKey(input.cookieCorpus)) return input.cookieCorpus;
-  return def;
+  let key: LegalCorpusKey = def;
+  if (input.matterCorpus && isLegalCorpusKey(input.matterCorpus)) key = input.matterCorpus;
+  else if (input.queryCorpus && isLegalCorpusKey(input.queryCorpus)) key = input.queryCorpus;
+  else if (input.cookieCorpus && isLegalCorpusKey(input.cookieCorpus)) key = input.cookieCorpus;
+  return normalizePortalCorpusKey(key);
 }
 
 export function appendCorpusToSearchParams(

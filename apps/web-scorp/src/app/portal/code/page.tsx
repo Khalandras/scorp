@@ -164,7 +164,7 @@ export default async function CodeLibraryPage({
       <PortalPageFrame title="Bibliothèque juridique" kicker="Code" headingLayout="inline">
         <CodePageHeading titleHidden subtitle="Résultats de recherche" />
         {pinBanner}
-        <CodeWorkTabs work={workTab} q={query} />
+        <CodeWorkTabs work={workTab} q={query} corpusKey={corpusKey} />
         <p className="mt-3 text-xs text-[var(--scorp-muted)]">
           {scopeAll ? "Toute la collection" : workLabel(tab)} · {pageHits.length} résultat
           {pageHits.length !== 1 ? "s" : ""} pour « {query} »
@@ -296,7 +296,7 @@ export default async function CodeLibraryPage({
   return (
     <PortalPageFrame title="Bibliothèque juridique" kicker="Code" headingLayout="inline">
       {pinBanner}
-      <CodeWorkTabs work={workTab} />
+      <CodeWorkTabs work={workTab} corpusKey={corpusKey} />
       <p className="mt-3 text-xs text-[var(--scorp-muted)]">
         {scopeAll ? "Toute la collection" : workLabel(tab)}
         {chapterFilter ? ` · ${chapterFilter}` : ""} · {total} article{total !== 1 ? "s" : ""} ·{" "}

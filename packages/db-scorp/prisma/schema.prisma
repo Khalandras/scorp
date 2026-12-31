@@ -614,7 +614,7 @@ model ProcedureAct {
   matter           Matter?             @relation(fields: [matterId], references: [id], onDelete: SetNull)
   clientRecordId   String?
   clientRecord     ClientRecord?       @relation(fields: [clientRecordId], references: [id], onDelete: SetNull)
-  legalCorpusKey   String              @default("seven-wl-thomas")
+  legalCorpusKey   String              @default("seven-wl-legacy")
   paramsJson       Json                @default("{}")
   lastRasterAt     DateTime?
   sheetPageCount   Int                 @default(0)

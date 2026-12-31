@@ -4,11 +4,13 @@ import { CODE_SEARCH_FACETS } from "@/lib/legal/code-facets";
 export function CodeFacetChips({
   work,
   pinMatter,
+  corpusKey,
   currentQ,
   className = "",
 }: {
   work: string;
   pinMatter?: string;
+  corpusKey?: string;
   currentQ?: string;
   className?: string;
 }) {
@@ -19,6 +21,7 @@ export function CodeFacetChips({
           const p = new URLSearchParams();
           p.set("work", work);
           p.set("q", f.q);
+          if (corpusKey) p.set("corpus", corpusKey);
           if (pinMatter) p.set("pinMatter", pinMatter);
           const active = currentQ?.toLowerCase() === f.q.toLowerCase();
           return (
