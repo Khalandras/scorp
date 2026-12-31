@@ -7,7 +7,7 @@ export function matterClosedAtPatchForStatusChange(
   now: Date = new Date(),
 ): Date | null | undefined {
   if (previous === next) return undefined;
-  if (next === MatterStatus.CLOSED) return now;
   if (previous === MatterStatus.CLOSED && next !== MatterStatus.CLOSED) return null;
+  if (next === MatterStatus.CLOSED) return now;
   return undefined;
 }
