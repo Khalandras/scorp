@@ -70,6 +70,7 @@ export function aggregateCommisBordereauActs(
       matterNumber: primary.matterNumber,
       matterId: primary.matterId,
       matterTitle: primary.matterTitle,
+      matterClosedAt: primary.matterClosedAt,
       breakdown,
       hasPending,
       lawyerNames,
