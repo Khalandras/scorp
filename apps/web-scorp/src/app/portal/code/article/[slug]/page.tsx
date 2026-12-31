@@ -3,12 +3,11 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { pinMatterArticle } from "@/app/actions";
 import { CodeArticleActions } from "@/components/portal/code/CodeArticleActions";
-import { CodeArticleBody } from "@/components/portal/code/CodeArticleBody";
-import { CodeArticleSections } from "@/components/portal/code/CodeArticleSections";
+import { CodeArticleContent } from "@/components/portal/code/CodeArticleContent";
 import { CodePageHeading } from "@/components/portal/code/CodePageHeading";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeCode } from "@/content/facade";
-import { buildArticleHref } from "@/lib/legal/legal-ref-map";
+import { buildArticleHref, buildRefSlugMap, loadLegalRefSlugMapCached } from "@/lib/legal/legal-ref-map";
 import { buildFromAskQs } from "@/lib/legal/legal-article-neighbors";
 import { buildCodeReturnQs } from "@/lib/legal/code-return-qs";
 import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
@@ -102,6 +101,9 @@ export default async function LegalArticlePage({
   const displayTitle =
     article.title !== article.reference ? `${article.reference} · ${article.title}` : article.reference;
 
+  const refRows = await loadLegalRefSlugMapCached();
+  const slugByRef = buildRefSlugMap(refRows, article.workKey);
+
   return (
     <PortalPageFrame title={article.title} kicker={workLabel(article.workKey)}>
       <nav className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -143,11 +145,12 @@ export default async function LegalArticlePage({
       ) : null}
 
       <div className="portal-prose-surface mt-6">
-        <CodeArticleSections body={article.body}>
-          {(sectionBody) => (
-            <CodeArticleBody body={sectionBody} workKey={article.workKey} pinMatter={pinMatter} />
-          )}
-        </CodeArticleSections>
+        <CodeArticleContent
+          body={article.body}
+          slugByRef={slugByRef}
+          pinMatter={pinMatter}
+          corpusKey={corpusKey}
+        />
       </div>
 
       <nav className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[var(--portal-border)] pt-6 text-sm">

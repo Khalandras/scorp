@@ -4,20 +4,29 @@ import {
   LEGAL_REF_SPLIT,
   buildRefSlugMap,
   loadLegalRefSlugMapCached,
+  type RefSlugMap,
 } from "@/lib/legal/legal-ref-map";
 
-export async function CodeArticleBody({
+function articleLinkQs(pinMatter?: string, corpusKey?: string): string {
+  const p = new URLSearchParams();
+  if (corpusKey) p.set("corpus", corpusKey);
+  if (pinMatter) p.set("pinMatter", pinMatter);
+  const s = p.toString();
+  return s ? `?${s}` : "";
+}
+
+export function CodeArticleBodySync({
   body,
-  workKey,
+  slugByRef,
   pinMatter,
+  corpusKey,
 }: {
   body: string;
-  workKey: string;
+  slugByRef: RefSlugMap;
   pinMatter?: string;
+  corpusKey?: string;
 }) {
-  const articles = await loadLegalRefSlugMapCached();
-  const slugByRef = buildRefSlugMap(articles, workKey);
-  const pinQs = pinMatter ? `?pinMatter=${encodeURIComponent(pinMatter)}` : "";
+  const pinQs = articleLinkQs(pinMatter, corpusKey);
   const parts = body.split(LEGAL_REF_SPLIT);
 
   return (
@@ -42,5 +51,23 @@ export async function CodeArticleBody({
         return <span key={i}>{part}</span>;
       })}
     </article>
+  );
+}
+
+export async function CodeArticleBody({
+  body,
+  workKey,
+  pinMatter,
+  corpusKey,
+}: {
+  body: string;
+  workKey: string;
+  pinMatter?: string;
+  corpusKey?: string;
+}) {
+  const articles = await loadLegalRefSlugMapCached();
+  const slugByRef = buildRefSlugMap(articles, workKey);
+  return (
+    <CodeArticleBodySync body={body} slugByRef={slugByRef} pinMatter={pinMatter} corpusKey={corpusKey} />
   );
 }
