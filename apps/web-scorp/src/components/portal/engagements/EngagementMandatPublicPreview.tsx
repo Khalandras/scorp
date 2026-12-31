@@ -167,7 +167,7 @@ export function EngagementMandatPublicPreview({
           className="bg-white"
           srcDoc={html}
           sandbox=""
-          minHeightPx={400}
+          minHeightPx={640}
         />
       </div>
     );

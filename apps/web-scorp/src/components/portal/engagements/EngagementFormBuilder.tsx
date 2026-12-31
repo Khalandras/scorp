@@ -57,6 +57,9 @@ type OrgLink = {
 
 type PackRow = { id: string; title: string; description?: string };
 
+/** Aligné sur --portal-preview-stage-min-h (viewport éditeur). */
+const ENGAGEMENT_PREVIEW_MIN_HEIGHT_PX = 560;
+
 const FINANCIAL_FIELDS_HIDDEN_FOR_PRO_BONO = new Set([
   "palierId",
   "lineItems",
@@ -1443,21 +1446,23 @@ export function EngagementFormBuilder({
         preview={
           <aside className="mt-6 lg:mt-0">
             <div className="portal-doc-preview-pane">
-              <p className="border-b border-[var(--scorp-border)] px-2 py-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--scorp-muted)]">
+              <p className="portal-doc-preview-pane__label border-b border-[var(--scorp-border)] px-2 py-1.5 font-mono text-[10px] uppercase tracking-wide text-[var(--scorp-muted)]">
                 Aperçu officiel du mandat
               </p>
-              <div className="mx-auto w-full max-w-[min(220mm,100%)] p-1.5">
-                {previewHtml ? (
-                  <AutoHeightIframe
-                    title="Aperçu mandat"
-                    className="rounded bg-white shadow-sm"
-                    srcDoc={previewHtml}
-                    sandbox=""
-                    minHeightPx={400}
-                  />
-                ) : (
-                  <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
-                )}
+              <div className="portal-doc-preview-pane__body">
+                <div className="portal-doc-preview-stage mx-auto w-full max-w-[min(220mm,100%)] p-1.5">
+                  {previewHtml ? (
+                    <AutoHeightIframe
+                      title="Aperçu mandat"
+                      className="rounded bg-white shadow-sm"
+                      srcDoc={previewHtml}
+                      sandbox=""
+                      minHeightPx={ENGAGEMENT_PREVIEW_MIN_HEIGHT_PX}
+                    />
+                  ) : (
+                    <p className="p-4 text-xs text-[var(--scorp-muted)]">Chargement de l&apos;aperçu…</p>
+                  )}
+                </div>
               </div>
             </div>
           </aside>

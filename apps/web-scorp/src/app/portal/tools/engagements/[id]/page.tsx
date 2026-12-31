@@ -92,7 +92,13 @@ export default async function EngagementEditorPage({ params }: { params: Promise
         {dossierMandatsHref ? "Retour au dossier · Mandats cabinet" : "Mandats clients"}
       </Link>
       <SignatureFontFaces />
-      <div className="mt-4">
+      <div
+        className={
+          row.templateId === "enterprise_mandate"
+            ? "portal-doc-preview-context--wizard mt-4"
+            : "mt-4"
+        }
+      >
         {row.templateId === "enterprise_mandate" ? (
           <EngagementMandateWizardShell
             organizationId={row.organizationId}

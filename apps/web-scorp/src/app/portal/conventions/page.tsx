@@ -18,7 +18,7 @@ export default async function ConventionsListPage({
   const selectedOrg = org?.trim() || orgs[0]?.id;
 
   return (
-    <PortalPageFrame title={facadePortalB2b.listTitle} kicker={facadePortalB2b.listKicker}>
+    <PortalPageFrame title={facadePortalB2b.listTitle} kicker={facadePortalB2b.listKicker} headingLayout="inline">
       <p className="text-sm text-[var(--scorp-muted)]">{facadePortalB2b.listLead}</p>
       <B2bConventionsHelp />
       {orgs.length > 0 ? (

@@ -83,7 +83,6 @@ export function PortalCompteWorkspace({
     <div className="portal-compte-workspace">
       {inviteBanner}
       <header className="portal-compte-head">
-        <h1 className="portal-compte-head__title">Mon compte</h1>
         <nav className="portal-compte-tabs" aria-label="Sections du compte">
           {TABS.map((t) => {
             const isActive = tab === t.id;

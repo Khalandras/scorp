@@ -66,7 +66,6 @@ export default async function PortalHome() {
       <ZoneEntryFade>
         <p className="portal-signal-label">{facadeLabels.internalSpace}</p>
         <h1 className="font-display mt-2 text-3xl text-white">Bienvenue, {name}</h1>
-        <p className="mt-2 text-sm text-[var(--scorp-muted)]">{facadePortal.welcomeSuffix}</p>
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} clientFacing={!staff} />
       {staff ? (

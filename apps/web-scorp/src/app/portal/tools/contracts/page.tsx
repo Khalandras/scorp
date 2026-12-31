@@ -182,7 +182,7 @@ export default async function ContractsHomePage({
   const pageLead = staff ? facadePortalContracts.listLeadStaff : facadePortalContracts.listLead;
 
   return (
-    <PortalPageFrame title={pageTitle} kicker={facadePortalContracts.kicker}>
+    <PortalPageFrame title={pageTitle} kicker={facadePortalContracts.kicker} headingLayout="inline">
       <p className="text-sm text-[var(--scorp-muted)]">{pageLead}</p>
       <p className="mt-4 text-xs text-[var(--scorp-muted)]">
         <Link href="/portal/conventions" className="scorp-link">

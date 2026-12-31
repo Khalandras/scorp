@@ -161,8 +161,8 @@ export default async function CodeLibraryPage({
       : [];
 
     return (
-      <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
-        <CodePageHeading title="Bibliothèque juridique" subtitle="Résultats de recherche" />
+      <PortalPageFrame title="Bibliothèque juridique" kicker="Code" headingLayout="inline">
+        <CodePageHeading titleHidden subtitle="Résultats de recherche" />
         {pinBanner}
         <CodeWorkTabs work={workTab} q={query} />
         <p className="mt-3 text-xs text-[var(--scorp-muted)]">
@@ -294,8 +294,7 @@ export default async function CodeLibraryPage({
   );
 
   return (
-    <PortalPageFrame title="Bibliothèque juridique" kicker="Code">
-      <CodePageHeading title="Bibliothèque juridique" />
+    <PortalPageFrame title="Bibliothèque juridique" kicker="Code" headingLayout="inline">
       {pinBanner}
       <CodeWorkTabs work={workTab} />
       <p className="mt-3 text-xs text-[var(--scorp-muted)]">

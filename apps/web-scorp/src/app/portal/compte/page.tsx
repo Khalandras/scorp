@@ -77,7 +77,7 @@ export default async function PortalComptePage({
   ) : null;
 
   return (
-    <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker}>
+    <PortalPageFrame title={facadeAccount.pageTitle} kicker={facadeAccount.kicker} headingLayout="inline">
       <PortalCompteWorkspace
         displayName={displayName}
         avatarUrl={avatarUrl}

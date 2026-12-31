@@ -38,7 +38,11 @@ export default async function LegalActsHubPage() {
   }
 
   return (
-    <PortalPageFrame title={facadePortalLegalActs.hubTitle} kicker={facadePortalLegalActs.hubKicker}>
+    <PortalPageFrame
+      title={facadePortalLegalActs.hubTitle}
+      kicker={facadePortalLegalActs.hubKicker}
+      headingLayout="inline"
+    >
       <p className="text-sm text-[var(--scorp-muted)]">{facadePortalLegalActs.hubLead}</p>
       <Suspense fallback={<p className="mt-6 text-sm text-[var(--scorp-muted)]">Chargement du classeur…</p>}>
         <LegalActsHubClient phaseLabels={catalog.phaseLabels ?? {}} templatesByPhase={templatesByPhase} />

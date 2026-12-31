@@ -1,6 +1,8 @@
 /* Lien public /a/mandat (hors chrome vitrine) */
 
 .mandat-public-preview {
+  --mandat-public-chrome-h: 12.5rem;
+  --mandat-public-stage-min-h: max(28rem, calc(100dvh - var(--mandat-public-chrome-h)));
   min-height: 100dvh;
   background:
     radial-gradient(ellipse 100% 60% at 50% -10%, color-mix(in srgb, var(--scorp-gold) 7%, transparent), transparent 55%),
@@ -15,8 +17,12 @@
 }
 
 @media (min-width: 1024px) {
+  .mandat-public-preview {
+    --mandat-public-chrome-h: 11rem;
+  }
+
   .mandat-public-preview__inner {
-    max-width: min(72rem, 100%);
+    max-width: min(80rem, 100%);
     padding: 1.25rem 1rem 2rem;
   }
 }
@@ -130,15 +136,30 @@
   background: color-mix(in srgb, var(--scorp-gold) 6%, var(--scorp-surface, #0c0e14));
 }
 
+.mandat-public-preview__stage-col {
+  display: flex;
+  min-height: var(--mandat-public-stage-min-h);
+  flex-direction: column;
+}
+
 .mandat-public-preview__stage {
   position: relative;
-  overflow: hidden;
+  display: flex;
+  min-height: var(--mandat-public-stage-min-h);
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: auto;
   border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--scorp-gold) 22%, transparent);
   background: #fff;
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--scorp-gold) 8%, transparent),
     0 18px 48px -20px rgb(0 0 0 / 0.65);
+}
+
+.mandat-public-preview__stage iframe {
+  display: block;
+  width: 100%;
 }
 
 .mandat-public-preview__stage::after {

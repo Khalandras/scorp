@@ -33,7 +33,7 @@ export default async function ClientsIndexPage() {
   }));
 
   return (
-    <PortalPageFrame title="Clients" kicker="Cabinet">
+    <PortalPageFrame title="Clients" kicker="Cabinet" headingLayout="inline">
       <ClientsListWorkspace clients={rows} />
       <p className="mt-6 text-xs text-[var(--scorp-muted)]">
         <Link href="/portal/matters" className="scorp-link">

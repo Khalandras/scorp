@@ -24,7 +24,11 @@ export default async function PortalInboxPage() {
   });
 
   return (
-    <PortalPageFrame title={staff ? "Boîte de réception" : "Mes échanges"} kicker={staff ? "Cabinet" : "Contact"}>
+    <PortalPageFrame
+      title={staff ? "Boîte de réception" : "Mes échanges"}
+      kicker={staff ? "Cabinet" : "Contact"}
+      headingLayout="inline"
+    >
       {staff ? (
         <p className="mb-6 max-w-2xl text-sm text-[var(--scorp-muted)]">
           Messages du formulaire vitrine et échanges portail. Assignez et répondez depuis le détail du fil.

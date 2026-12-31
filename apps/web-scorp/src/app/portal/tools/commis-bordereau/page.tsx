@@ -107,8 +107,12 @@ export default async function CommisBordereauPage({
   const defaultBaremeHref = `/portal/tools/commis-bordereau?${defaultBaremeHrefParams.toString()}`;
 
   return (
-    <PortalPageFrame title="Bordereau commis" kicker="Indemnités DOJ · cabinet">
-      <p className="text-sm text-[var(--scorp-muted)]">{periodLabel}</p>
+    <PortalPageFrame
+      title="Bordereau commis"
+      kicker="Cabinet"
+      headingLayout="inline"
+      subtitle={<span className="text-[var(--scorp-muted)]">Indemnités DOJ · {periodLabel}</span>}
+    >
       {rangeCoverageLabel ? (
         <p className="mt-1 text-xs text-[var(--scorp-muted)]">{rangeCoverageLabel}</p>
       ) : null}

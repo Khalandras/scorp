@@ -101,15 +101,22 @@ export default async function MattersPage({
 
   const staffCabinetView =
     staff && canViewAllMatters(user) && (!params.assigned || params.assigned === "all");
-  const kicker = staff ? (staffCabinetView ? "Affaires · cabinet" : "Affaires confiées") : "Dossier personnel";
-  const title = staff
+  const frameProps = staff
     ? staffCabinetView
-      ? "Tout le cabinet"
-      : "Affaires"
-    : facadePortalNav.mattersClient;
+      ? {
+          headingLayout: "inline" as const,
+          kicker: "Cabinet",
+          title: "Affaires · tout le cabinet",
+        }
+      : {
+          headingLayout: "inline" as const,
+          kicker: "Cabinet",
+          title: "Affaires confiées",
+        }
+    : { kicker: "Dossier personnel", title: facadePortalNav.mattersClient };
 
   return (
-    <PortalPageFrame title={title} kicker={kicker}>
+    <PortalPageFrame {...frameProps}>
       {!staff && portalOrgs.length > 0 ? (
         <MatterClientScopeNav params={params} orgs={portalOrgs} activeOrgId={activeOrgId} />
       ) : null}

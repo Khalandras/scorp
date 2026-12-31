@@ -41,7 +41,11 @@ export default async function EngagementsHubPage({
   });
 
   return (
-    <PortalPageFrame title={facadePortalEngagements.pageTitle} kicker={facadePortalEngagements.pageKicker}>
+    <PortalPageFrame
+      title={facadePortalEngagements.pageTitle}
+      kicker={facadePortalEngagements.pageKicker}
+      headingLayout="inline"
+    >
       <p className="text-sm text-[var(--scorp-muted)]">{facadePortalEngagements.pageLead}</p>
       <div className="mt-6">
         <EngagementsHub

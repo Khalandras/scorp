@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { SentenceCalculatorWorkspace } from "@/components/portal/sentence/SentenceCalculatorWorkspace";
-import { sentencePortalKicker } from "@/content/facade-sentence";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { corpusCookieName, resolveCorpusKey } from "@/lib/legal/legal-corpus";
 import { loadSentenceCorpus } from "@/lib/legal/seven-sentence/load-corpus";
@@ -33,7 +32,7 @@ export default async function SentenceToolPage({
   const { version } = loadSentenceCorpus(legalCorpusKey);
 
   return (
-    <PortalPageFrame title="Calculateur de peine" kicker={sentencePortalKicker}>
+    <PortalPageFrame title="Calculateur de peine" kicker="Outil collaborateur" headingLayout="inline">
       <SentenceCalculatorWorkspace
         matterId={matterId}
         corpusVersion={version}

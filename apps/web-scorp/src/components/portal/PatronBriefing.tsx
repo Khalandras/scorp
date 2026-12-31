@@ -21,14 +21,16 @@ export function PatronBriefing({ data }: { data: PatronBriefingData }) {
   const weekUsd = (data.treasury.weekTotalCents / 100).toLocaleString("fr-FR");
 
   return (
-    <section className="portal-card portal-corner-frame mb-5 p-4">
-      <h2 className="text-sm font-medium text-[var(--scorp-gold)]">Briefing du patron</h2>
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <div className="rounded border border-white/10 bg-black/15 p-3 text-sm">
+    <section className="portal-card portal-corner-frame mb-3 p-3">
+      <h2 className="text-xs font-medium uppercase tracking-wide text-[var(--scorp-gold)]">
+        Briefing du patron
+      </h2>
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <div className="rounded border border-white/10 bg-black/15 p-2.5 text-sm">
           <h3 className="text-xs uppercase tracking-wide text-[var(--scorp-muted)]">
             Trésorerie semaine
           </h3>
-          <p className="mt-2 font-display text-lg text-white">
+          <p className="mt-1.5 font-display text-base text-white">
             {data.treasury.weekTotalCents > 0 ? `${weekUsd} $ attendus` : "Aucun montant fixe cette semaine"}
           </p>
           <ul className="mt-3 space-y-2 text-xs">
@@ -50,11 +52,11 @@ export function PatronBriefing({ data }: { data: PatronBriefingData }) {
           </ul>
         </div>
 
-        <div className="rounded border border-white/10 bg-black/15 p-3 text-sm">
+        <div className="rounded border border-white/10 bg-black/15 p-2.5 text-sm">
           <h3 className="text-xs uppercase tracking-wide text-[var(--scorp-muted)]">
             Inactivité et renouvellements
           </h3>
-          <ul className="mt-3 space-y-2 text-xs">
+          <ul className="mt-2 max-h-36 space-y-1.5 overflow-y-auto text-xs">
             {data.radar.length === 0 ? (
               <li className="text-[var(--scorp-muted)]">Rien à signaler.</li>
             ) : (
@@ -70,11 +72,11 @@ export function PatronBriefing({ data }: { data: PatronBriefingData }) {
           </ul>
         </div>
 
-        <div className="rounded border border-white/10 bg-black/15 p-3 text-sm">
+        <div className="rounded border border-white/10 bg-black/15 p-2.5 text-sm">
           <h3 className="text-xs uppercase tracking-wide text-[var(--scorp-muted)]">
             Privilèges barter actifs
           </h3>
-          <ul className="mt-3 max-h-40 space-y-2 overflow-y-auto text-xs">
+          <ul className="mt-2 max-h-28 space-y-1.5 overflow-y-auto text-xs">
             {data.barter.length === 0 ? (
               <li className="text-[var(--scorp-muted)]">Aucun avantage en nature indexé.</li>
             ) : (

@@ -648,16 +648,37 @@ body {
   --portal-sticky-top: var(--portal-chrome-offset);
   --portal-preview-sticky-top: calc(var(--portal-chrome-offset) + 0.5rem);
   --portal-preview-max-h: calc(100dvh - var(--portal-preview-sticky-top) - 1rem);
+  --portal-preview-stage-min-h: min(70dvh, calc(var(--portal-preview-max-h) - 2.5rem));
+}
+
+.portal-doc-preview-context--wizard {
+  --portal-chrome-offset: 10rem;
 }
 
 .portal-doc-preview-pane {
   position: sticky;
   top: var(--portal-preview-sticky-top);
+  display: flex;
   max-height: var(--portal-preview-max-h);
-  overflow-y: auto;
+  flex-direction: column;
+  overflow: hidden;
   border-radius: var(--scorp-radius);
   border: 1px solid color-mix(in srgb, var(--scorp-gold) 22%, transparent);
   background: color-mix(in srgb, black 40%, transparent);
+}
+
+.portal-doc-preview-pane__label {
+  flex-shrink: 0;
+}
+
+.portal-doc-preview-pane__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.portal-doc-preview-stage {
+  min-height: var(--portal-preview-stage-min-h);
 }
 
 .portal-doc-preview-sticky-nav {
@@ -665,6 +686,11 @@ body {
   top: var(--portal-preview-sticky-top);
   max-height: var(--portal-preview-max-h);
   overflow-y: auto;
+}
+
+.portal-page-title-inline__sep {
+  font-size: 0.85rem;
+  opacity: 0.65;
 }
 
 .portal-prose-surface {
@@ -3748,6 +3774,222 @@ html.scorp-tablet-assist-keyboard .portal-legal-act-sticky-actions {
 .scorp-honoraires-table td {
   border-bottom: 1px solid color-mix(in srgb, var(--scorp-border) 60%, transparent);
 }
+
+/* Mon compte · tablette 1280×720 */
+.portal-compte-workspace {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.portal-compte-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.portal-compte-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.portal-compte-tabs__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--scorp-muted);
+  background: color-mix(in srgb, var(--scorp-surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--scorp-border) 80%, transparent);
+  border-radius: var(--scorp-radius, 4px);
+  cursor: pointer;
+}
+
+.portal-compte-tabs__btn--active {
+  color: var(--scorp-gold);
+  border-color: color-mix(in srgb, var(--scorp-gold) 45%, var(--scorp-border));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--scorp-gold) 55%, transparent);
+}
+
+.portal-compte-tabs__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--scorp-gold);
+  flex-shrink: 0;
+}
+
+.portal-compte-panel--profil {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 1.5rem;
+}
+
+.portal-compte-profil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.portal-compte-profil-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.portal-compte-mini-card {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--scorp-radius, 4px);
+  border: 1px solid color-mix(in srgb, var(--scorp-border) 85%, transparent);
+  background: color-mix(in srgb, #0b0d10 70%, var(--scorp-surface));
+  cursor: pointer;
+}
+
+.portal-compte-mini-card:hover {
+  border-color: color-mix(in srgb, var(--scorp-gold) 35%, var(--scorp-border));
+}
+
+.portal-compte-mini-card__kicker {
+  display: block;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--scorp-muted);
+}
+
+.portal-compte-mini-card__value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--scorp-text);
+}
+
+.portal-compte-mini-card__hint,
+.portal-compte-mini-card__link {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
+}
+
+.portal-compte-mini-card__link {
+  color: var(--scorp-gold);
+}
+
+.portal-compte-cabinet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.portal-compte-field {
+  border: 1px solid color-mix(in srgb, white 15%, transparent);
+  border-radius: var(--scorp-radius, 4px);
+  background: #0b0d10;
+  color: var(--scorp-text);
+  padding: 0.4rem 0.55rem;
+}
+
+.portal-compte-field:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--scorp-gold) 45%, white);
+}
+
+.portal-compte-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-family: var(--font-portal-mono, monospace);
+  color: var(--scorp-gold);
+  border: 1px solid color-mix(in srgb, var(--scorp-gold) 35%, transparent);
+  border-radius: 999px;
+}
+
+.portal-compte-badge--muted {
+  color: var(--scorp-text);
+  border-color: color-mix(in srgb, white 12%, transparent);
+}
+
+.portal-compte-avatar-source {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--scorp-muted);
+}
+
+.portal-compte-pw-toggle {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.15rem 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--scorp-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.portal-compte-inline-feedback {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.portal-compte-inline-feedback--ok {
+  color: color-mix(in srgb, var(--scorp-gold) 90%, white);
+}
+
+.portal-compte-inline-feedback--err {
+  color: #fca5a5;
+}
+
+.portal-compte-btn-destructive {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+  color: #fecaca;
+  background: color-mix(in srgb, #7f1d1d 35%, transparent);
+  border: 1px solid color-mix(in srgb, #f87171 40%, transparent);
+  border-radius: var(--scorp-radius, 4px);
+  cursor: pointer;
+}
+
+.portal-shell--tablet .portal-compte-workspace .portal-card {
+  min-height: 0;
+}
+
+@media (max-height: 760px) {
+  .portal-compte-panel--profil,
+  .portal-compte-panel--cabinet {
+    max-height: calc(100vh - 11.5rem);
+    overflow: hidden;
+  }
+
+  .portal-compte-profil-grid,
+  .portal-compte-cabinet-grid {
+    max-height: calc(100% - 4.5rem);
+    overflow: hidden;
+  }
+
+  .portal-compte-portrait,
+  .portal-compte-security,
+  .portal-compte-cabinet-form,
+  .portal-compte-access {
+    overflow-y: auto;
+    max-height: 100%;
+  }
+}
+
 /* Login tablette CEF : page légère (FiveM ne peint pas /login vitrine) */
 
 .portal-shell-main,

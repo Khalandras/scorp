@@ -48,7 +48,7 @@ export default async function PortalAgendaPage() {
   ]);
 
   return (
-    <PortalPageFrame title="Agenda cabinet" kicker="Docket">
+    <PortalPageFrame title="Agenda cabinet" kicker="Cabinet" headingLayout="inline">
       <div className="grid gap-4 lg:grid-cols-3">
       <section className="portal-card portal-card--holo p-4">
         <h2 className="text-sm text-[var(--scorp-gold)]">Tâches dossier</h2>
