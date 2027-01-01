@@ -74,21 +74,21 @@ describe("buildPortalNav", () => {
 });
 
 describe("buildCommandPaletteTools", () => {
-  it("client patron : palette sans entrée Conventions B2B séparée", () => {
+  it("client patron : palette avec une seule entrée Conventions B2B", () => {
     const tools = buildCommandPaletteTools(
       { ...base, siteRole: SiteRole.CLIENT },
       { employerPortalAccess: true },
     );
     const labels = tools.map((t) => t.label);
     assert.ok(labels.includes(facadePortalNav.structureHub));
-    assert.ok(!tools.some((t) => t.href === "/portal/conventions"));
+    assert.equal(tools.filter((t) => t.href === "/portal/conventions").length, 1);
   });
 
-  it("staff avec accès employeur : palette inclut lien conventions", () => {
+  it("staff avec accès employeur : palette avec une seule entrée conventions", () => {
     const tools = buildCommandPaletteTools(
       { ...base, siteRole: SiteRole.MANAGER },
       { employerPortalAccess: true },
     );
-    assert.ok(tools.some((t) => t.href === "/portal/conventions"));
+    assert.equal(tools.filter((t) => t.href === "/portal/conventions").length, 1);
   });
 });

@@ -1,6 +1,5 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
 import {
-  facadePortalContracts,
   facadePortalLegalActs,
   facadePortalNav,
 } from "@/content/facade";
@@ -167,8 +166,7 @@ export function buildCommandPaletteTools(
   user: PortalNavUser,
   options?: PortalNavOptions,
 ): CommandPaletteTool[] {
-  const staff = hasMinRole(user.siteRole, SiteRole.ASSISTANT);
-  const tools = buildPortalNav(user, options)
+  return buildPortalNav(user, options)
     .filter((i) => i.href !== "/portal" && i.href !== "/portal/compte")
     .map((i) => ({
       id: i.href.replace(/\//g, "-").replace(/^-/, ""),
@@ -176,13 +174,4 @@ export function buildCommandPaletteTools(
       href: i.href,
       group: "Outils",
     }));
-  if (staff && options?.employerPortalAccess === true) {
-    tools.push({
-      id: "b2b-conventions",
-      label: facadePortalContracts.interOrgContractLink,
-      href: "/portal/conventions",
-      group: "Outils",
-    });
-  }
-  return tools;
 }
