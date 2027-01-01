@@ -9,6 +9,8 @@ Modèle : **{{pay.compensationModelLabel}}**.
 
 **Plafond légal primes** : toute participation est versée **après impôts** et ne peut excéder **40 % du bénéfice net après impôts** de l'entreprise ({{legal.citationBonusCap}} et {{legal.citationBonusCapAlt}}).
 
+{{pay.ibanPaymentLine}}
+
 {{pay.maxPlafondNote}}
 
 {{pay.overrideMention}}

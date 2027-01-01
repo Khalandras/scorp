@@ -8,6 +8,8 @@ Modèle : **{{pay.compensationModelLabel}}**.
 
 **Montant convenu** à l'embauche : **{{pay.weeklyAmountFormatted}}**, versé {{pay.paymentFrequencyLabel}}. Ce montant est une convention forfaitaire : l'employeur peut rémunérer en deçà tant qu'il respecte les plafonds ci-dessus.
 
+{{pay.ibanPaymentLine}}
+
 {{pay.maxPlafondNote}}
 
 {{pay.overrideMention}}
