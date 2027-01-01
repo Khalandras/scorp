@@ -29,7 +29,7 @@ export default function HomePage() {
         id="competences"
         kicker="Compétences"
         title="Domaines d'intervention"
-        index="01"
+        index="02"
         hud
         scanOnEnter
         staggerIndex={0}
@@ -39,7 +39,7 @@ export default function HomePage() {
           Voir le détail des expertises
         </Link>
       </SectionShell>
-      <SectionShell id="presentation" kicker="Présentation" title="Un cabinet exigeant" index="02" hud>
+      <SectionShell id="presentation" kicker="Présentation" title="Un cabinet exigeant" index="03" hud>
         <ScrollReveal staggerIndex={1}>
           <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-[var(--scorp-muted)]">
             {facadeCabinet.intro.map((p) => (
@@ -52,7 +52,7 @@ export default function HomePage() {
         id="equipe"
         kicker="Collaborateurs"
         title="L'équipe"
-        index="03"
+        index="04"
         hud
         scanOnEnter
         staggerIndex={2}
@@ -63,7 +63,7 @@ export default function HomePage() {
         id="contact"
         kicker="Contact"
         title="Nous joindre"
-        index="04"
+        index="05"
         hud
         scanOnEnter
         staggerIndex={3}

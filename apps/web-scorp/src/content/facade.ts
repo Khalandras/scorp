@@ -123,7 +123,7 @@ export const facadeVitrineTeamBios: Record<string, string> = {
 
 export const facadeCabinet = {
   intro: [
-    `${brand.shortName} (${brand.legalName}) regroupe à Los Santos défense pénale, enquête privée et conseil stratégique pour une clientèle choisie.`,
+    `${brand.shortName} regroupe à Los Santos défense pénale, enquête privée et conseil stratégique pour une clientèle choisie.`,
     "Maître Zachary Sinclair assure la direction du groupe. Maître Lazarus Sinclair, associé et named partner, mène les dossiers avec la même exigence. La charte de confidentialité s'applique à l'ensemble de la structure.",
     "Chaque dossier fait l'objet d'une analyse documentée avant toute stratégie de plaidoirie, de terrain ou de transaction.",
   ],

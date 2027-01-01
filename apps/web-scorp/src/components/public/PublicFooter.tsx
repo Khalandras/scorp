@@ -13,10 +13,7 @@ export function PublicFooter() {
       </p>
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 md:py-7 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="font-display text-lg text-white">
-            {brand.shortName}
-            <span className="text-[var(--scorp-gold)]">.</span>
-          </p>
+          <p className="font-display text-lg text-white">{brand.shortName}</p>
           <p className="mt-2 max-w-xs text-sm text-[var(--scorp-muted)]">
             {brand.legalName} à Los Santos. Legal, Inquiry, Strategy.
           </p>
@@ -30,6 +27,9 @@ export function PublicFooter() {
           </Link>
           <Link href="/honoraires" className="hover:text-[var(--scorp-gold)]">
             Honoraires
+          </Link>
+          <Link href="/droit" className="hover:text-[var(--scorp-gold)]">
+            Recherche juridique
           </Link>
           <Link href="/contact" className="hover:text-[var(--scorp-gold)]">
             Contact

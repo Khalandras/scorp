@@ -67,9 +67,9 @@ export function HeroReadoutPanel({ className = "" }: { className?: string }) {
       const t = now.toLocaleTimeString("fr-FR", {
         hour: "2-digit",
         minute: "2-digit",
-        timeZoneName: "short",
+        timeZone: "America/Los_Angeles",
       });
-      setTimeLine(`HEURE LOCALE · ${t.toUpperCase()}`);
+      setTimeLine(`HEURE LOCALE · ${t}`);
       if (!reduce && prevMinuteRef.current !== null && prevMinuteRef.current !== minute) {
         setTimeGlitch(true);
         window.setTimeout(() => setTimeGlitch(false), TIME_GLITCH_MS);
