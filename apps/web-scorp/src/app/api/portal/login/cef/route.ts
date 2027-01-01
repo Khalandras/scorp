@@ -5,6 +5,7 @@ import { scorpAuthBaseUrl } from "@/lib/scorp-auth-base-url";
 import { scorpCsrfCookieName, verifyScorpAuthCsrf } from "@/lib/portal/scorp-auth-csrf-verify";
 import { verifyCefLoginFormProof } from "@/lib/portal/cef-form-proof";
 import { preferScorpCefLoginFlow } from "@/lib/scorp-cef-client";
+import { loginClientIp } from "@/lib/portal/login-failure-limit";
 import { checkCefLoginRateLimit } from "@/lib/portal/cef-login-rate-limit";
 import { scorpCefLoginPageUrl } from "@/lib/portal/cef-login-redirect-url";
 import {
@@ -70,10 +71,7 @@ export async function POST(request: Request) {
   const loginUsername = String(form.get("loginUsername") ?? "").trim();
   const password = String(form.get("password") ?? "");
 
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown";
+  const ip = loginClientIp(request.headers);
   if (!checkCefLoginRateLimit(ip, loginUsername)) {
     return cefLoginPostRedirect(
       scorpCefLoginPageUrl("rate_limit", { callbackUrl, hint: "rej:rate" }),

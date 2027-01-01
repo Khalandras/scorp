@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 import { authConfig } from "@/auth.config";
@@ -6,8 +6,18 @@ import { discordBootstrapForId } from "@/lib/scorp-discord-ids";
 import { isScorpAuthRedirect } from "@/lib/scorp-auth-redirect";
 import { scorpAuthBaseUrl } from "@/lib/scorp-auth-base-url";
 import { authenticateCredentials } from "@/lib/portal/authenticate-credentials";
+import {
+  clearLoginFailures,
+  isLoginBlocked,
+  loginClientIp,
+  recordLoginFailure,
+} from "@/lib/portal/login-failure-limit";
 import { clearDiscordLinkCookie, readDiscordLinkUserId } from "@/lib/portal/discord-link-cookie";
 import { applyScorpUserToJwt } from "@/lib/portal/scorp-session-claims";
+
+class LoginRateLimited extends CredentialsSignin {
+  code = "rate_limit";
+}
 
 const authBaseUrl = scorpAuthBaseUrl();
 
@@ -58,12 +68,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         loginUsername: { label: "Identifiant", type: "text" },
         password: { label: "Mot de passe", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const loginUsername = String(credentials?.loginUsername ?? "");
         const password = String(credentials?.password ?? "");
         if (!loginUsername || !password) return null;
+        const ip = loginClientIp(request.headers);
+        if (isLoginBlocked(ip, loginUsername)) throw new LoginRateLimited();
         const user = await authenticateCredentials(loginUsername, password);
-        if (!user) return null;
+        if (!user) {
+          recordLoginFailure(ip, loginUsername);
+          return null;
+        }
+        clearLoginFailures(ip, loginUsername);
         return { id: user.id, name: user.displayName };
       },
     }),

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
+import { facadeGate } from "@/content/facade";
 
 type Props = {
   callbackUrl?: string;
@@ -38,7 +39,11 @@ export function ScorpCredentialsSignInForm({
         })
           .then((res) => {
             if (res?.error) {
-              setError("Identifiant ou mot de passe incorrect.");
+              setError(
+        res.code === "rate_limit"
+          ? facadeGate.loginErrorRateLimit
+          : facadeGate.loginErrorCredentials,
+      );
               return;
             }
             if (res?.url) {

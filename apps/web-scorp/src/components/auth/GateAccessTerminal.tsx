@@ -72,7 +72,11 @@ export function GateAccessTerminal({
     });
     setPending(false);
     if (res?.error) {
-      setError("Identifiant ou mot de passe incorrect.");
+      setError(
+        res.code === "rate_limit"
+          ? facadeGate.loginErrorRateLimit
+          : facadeGate.loginErrorCredentials,
+      );
       return;
     }
     const sessionRes = await fetch("/api/auth/session", { credentials: "include" });
