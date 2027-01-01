@@ -18,6 +18,11 @@ export const facadeHero = {
   quote:
     "La défense ne commence pas à la barre. Elle commence quand le client confie les faits, et quand chaque pièce a été relue.",
   quoteAuthor: "Maître Zachary Sinclair",
+  poles: [
+    { title: "Legal", text: "Défense pénale" },
+    { title: "Inquiry", text: "Enquête privée" },
+    { title: "Strategy", text: "Conseil préventif" },
+  ],
   readout: [
     "BARREAU · LOS SANTOS",
     "JURIDICTION · SAN ANDREAS",

@@ -1683,6 +1683,11 @@ a.scorp-link:hover {
 .scorp-hero-perspective {
   position: relative;
   background-color: var(--scorp-bg);
+  background-image: radial-gradient(
+    60% 80% at 75% 35%,
+    color-mix(in srgb, var(--scorp-gold) 13%, transparent),
+    transparent 70%
+  );
 }
 
 .scorp-hero-perspective::before {
