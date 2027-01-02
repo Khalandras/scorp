@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import { MatterFavoriteToggle } from "@/components/portal/matters/MatterFavoriteToggle";
-import { AssignmentRole, MatterOrigin, type MatterStatus, type MatterType } from "@khalandras/db-scorp";
+import { AssignmentRole, MatterOrigin, MatterStatus, type MatterType } from "@khalandras/db-scorp";
 
 type RowMatter = {
   id: string;
@@ -120,7 +120,7 @@ export function MatterListCard({
           <Badge>{matterOriginLabel[matter.origin]}</Badge>
           <Badge muted>{matterStatusLabel[matter.status]}</Badge>
           {commis ? <Badge>Commis</Badge> : null}
-          {matter.nextDeadlineAt ? (
+          {matter.nextDeadlineAt && matter.status !== MatterStatus.CLOSED ? (
             <span className={`${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
               Éch. {new Date(matter.nextDeadlineAt).toLocaleDateString("fr-FR")}
             </span>

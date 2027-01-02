@@ -15,7 +15,7 @@ export function PortalShellHeaderActions({
 }) {
   return (
     <nav className="flex min-w-0 items-center gap-3 text-sm">
-      <Link href="/" className="text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]">
+      <Link href="/" className="text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)] max-sm:hidden">
         Vitrine
       </Link>
       <PortalNotificationBell />

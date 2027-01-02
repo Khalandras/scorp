@@ -3695,6 +3695,12 @@ a.scorp-link:hover {
   transition: color 0.15s ease;
 }
 
+@media (max-width: 639px) {
+  .portal-shell-container .scorp-header-account__name {
+    display: none;
+  }
+}
+
 .scorp-header-account__signout {
   display: inline-flex;
   align-items: center;

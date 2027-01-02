@@ -69,7 +69,13 @@ export default async function PortalHome() {
       </ZoneEntryFade>
       <PortalPriorityAlerts metrics={cockpitMetrics} clientFacing={!staff} />
       {staff ? (
-        <PortalCockpitMetricsBar metrics={cockpitMetrics} accountClaimsHref={accountClaimsHref} />
+        <PortalCockpitMetricsBar
+          metrics={cockpitMetrics}
+          accountClaimsHref={accountClaimsHref}
+          b2bHref={
+            user.khandralasModerator || user.isCeo ? "/admin/b2b-agreements" : "/portal/conventions"
+          }
+        />
       ) : null}
       {patronBriefing ? <PatronBriefing data={patronBriefing} /> : null}
       {!staff ? (

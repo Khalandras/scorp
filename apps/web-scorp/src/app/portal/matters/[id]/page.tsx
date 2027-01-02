@@ -38,7 +38,7 @@ import { hasLedgerGateCookie } from "@/lib/ledger-gate";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { PortalInviteStaffPanel } from "@/components/portal/PortalInviteStaffPanel";
 import { inboxListWhere } from "@/lib/inbox/inbox-access";
-import { AssignmentRole, MatterOrigin, SiteRole, scorpDb } from "@khalandras/db-scorp";
+import { AssignmentRole, MatterOrigin, MatterStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 export default async function MatterDetailPage({
   params,
@@ -114,7 +114,7 @@ export default async function MatterDetailPage({
         origin={matter.origin}
         status={matter.status}
         procedureHint={matter.procedureHint}
-        nextDeadlineAt={matter.nextDeadlineAt}
+        nextDeadlineAt={matter.status === MatterStatus.CLOSED ? null : matter.nextDeadlineAt}
         clientRecordId={matter.clientRecordId}
         clientDisplayName={matter.clientRecord?.displayName ?? null}
         organizationId={matter.organizationId}
@@ -189,7 +189,7 @@ export default async function MatterDetailPage({
               <MatterOverviewSection
                 matterId={matter.id}
                 legalCorpusKey={legalCorpusKey}
-                nextDeadlineAt={matter.nextDeadlineAt}
+                nextDeadlineAt={matter.status === MatterStatus.CLOSED ? null : matter.nextDeadlineAt}
                 events={matter.events}
                 pins={matter.pins}
                 lastReportTitle={lastReport?.title ?? null}

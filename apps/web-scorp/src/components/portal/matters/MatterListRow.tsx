@@ -3,7 +3,7 @@ import { matterOriginLabel, matterStatusLabel } from "@/lib/matter-labels";
 import {
   AssignmentRole,
   MatterOrigin,
-  type MatterStatus,
+  MatterStatus,
   type MatterType,
 } from "@khalandras/db-scorp";
 
@@ -58,7 +58,7 @@ export function MatterListRow({
       <p className="mt-1 text-sm text-[var(--scorp-muted)]">
         {matter.clientRecord?.displayName ?? "Personne assistée non renseignée"}
       </p>
-      {matter.nextDeadlineAt ? (
+      {matter.nextDeadlineAt && matter.status !== MatterStatus.CLOSED ? (
         <p className={`mt-2 text-xs ${urgent ? "text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)]"}`}>
           Échéance {matter.nextDeadlineAt.toLocaleDateString("fr-FR")}
           {urgent ? " · bientôt" : ""}

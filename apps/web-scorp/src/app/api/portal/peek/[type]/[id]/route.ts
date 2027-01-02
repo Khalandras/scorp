@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { assertMatterAccess } from "@/lib/matter-access";
 import { requireUser, hasMinRole } from "@/lib/session";
-import { SiteRole, scorpDb } from "@khalandras/db-scorp";
+import { MatterStatus, SiteRole, scorpDb } from "@khalandras/db-scorp";
 
 type Ctx = { params: Promise<{ type: string; id: string }> };
 
@@ -30,7 +30,10 @@ export async function GET(_req: Request, ctx: Ctx) {
       label: `${matter.number} · ${matter.title}`,
       status: matter.status,
       clientName: matter.clientRecord?.displayName ?? null,
-      nextDeadlineAt: matter.nextDeadlineAt?.toISOString() ?? null,
+      nextDeadlineAt:
+        matter.status === MatterStatus.CLOSED
+          ? null
+          : (matter.nextDeadlineAt?.toISOString() ?? null),
       events: matter.events,
     });
   }

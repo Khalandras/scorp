@@ -32,17 +32,19 @@ function Metric({
 export function PortalCockpitMetricsBar({
   metrics,
   accountClaimsHref,
+  b2bHref,
 }: {
   metrics: PortalCockpitMetrics;
   /** Revue cabinet des accréditations ; absent = tuile masquée */
   accountClaimsHref?: string | null;
+  b2bHref: string;
 }) {
   return (
     <div className="mb-5 grid grid-flow-row-dense gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <Metric href="/portal/inbox" label="Inbox en attente" value={metrics.waitingInboxCount} pulse />
       <Metric href="/portal/matters?status=OPEN" label="Échéances 7 j" value={metrics.urgentDeadlinesCount} />
       <Metric href="/portal/matters?assigned=all" label="Sans lead" value={metrics.unassignedMattersCount} />
-      <Metric href="/portal/tools/b2b" label="B2B en cours" value={metrics.pendingB2bCount} />
+      <Metric href={b2bHref} label="B2B en cours" value={metrics.pendingB2bCount} />
       {accountClaimsHref ? (
         <Metric
           href={accountClaimsHref}

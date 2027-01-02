@@ -173,7 +173,7 @@ export function LedgerCommandChrome({
         </p>
       ) : null}
 
-      <div className="ledger-command-row flex h-11 min-w-0 items-center justify-between gap-3 px-3">
+      <div className="ledger-command-row flex h-11 min-w-0 items-center justify-between gap-3 px-3 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1 max-sm:py-2">
         <div className="flex min-w-0 items-center gap-2">
           <h1 className="truncate font-display text-xs tracking-wide text-[var(--ledger-text)] sm:text-sm">
             <span className="text-[var(--ledger-muted)]">GRAND LIVRE //</span>{" "}
@@ -200,7 +200,7 @@ export function LedgerCommandChrome({
         </nav>
       </div>
 
-      <div className="ledger-command-row flex h-11 min-w-0 items-center gap-2 px-3">
+      <div className="ledger-command-row flex h-11 min-w-0 items-center gap-2 px-3 max-sm:h-auto max-sm:flex-wrap max-sm:pb-2">
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
@@ -222,7 +222,7 @@ export function LedgerCommandChrome({
           </button>
         </div>
 
-        <div className="relative min-w-[10rem] flex-1">
+        <div className="relative min-w-[10rem] flex-1 max-sm:order-last max-sm:basis-full">
           <input
             type="search"
             value={q}
@@ -235,7 +235,7 @@ export function LedgerCommandChrome({
               if (e.key === "Escape") setQ("");
             }}
             placeholder="Rechercher ou focaliser… (Entrée)"
-            className="font-portal-mono w-full rounded border border-[var(--ledger-border)] bg-black/35 py-1.5 pl-2 pr-14 text-xs text-[var(--ledger-text)] placeholder:text-[var(--ledger-muted)]"
+            className="font-portal-mono w-full rounded border border-[var(--ledger-border)] bg-black/35 py-1.5 pl-2 pr-14 text-xs text-ellipsis text-[var(--ledger-text)] placeholder:text-ellipsis placeholder:text-[var(--ledger-muted)]"
             aria-label="Rechercher ou focaliser"
           />
           <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[var(--ledger-muted)]">
@@ -328,7 +328,7 @@ export function LedgerCommandChrome({
           ) : null}
         </div>
 
-        <button type="button" className="ledger-btn shrink-0 text-[10px]" onClick={() => onExportPng?.()}>
+        <button type="button" className="ledger-btn shrink-0 text-[10px] max-sm:ml-auto" onClick={() => onExportPng?.()}>
           Export
         </button>
 
@@ -343,7 +343,7 @@ export function LedgerCommandChrome({
         ) : null}
       </div>
 
-      <div className="ledger-command-row flex h-9 min-w-0 items-center justify-between gap-2 border-t border-[var(--ledger-border)]/60 px-3">
+      <div className="ledger-command-row flex h-9 min-w-0 items-center justify-between max-sm:h-auto max-sm:py-1 gap-2 border-t border-[var(--ledger-border)]/60 px-3">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[10px] text-[var(--ledger-muted)]">
           <span className="shrink-0">Filtres rapides :</span>
           {filterKinds.map(({ kind, label }) => (
