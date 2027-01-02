@@ -28,6 +28,40 @@ export const LEGAL_ACT_CHECKLISTS: Record<string, Record<string, string>> = {
     restitution: "Ordonner la restitution des biens saisis (Proc. 197-4)",
     attenuation: "Retenir les circonstances atténuantes, à titre subsidiaire (Proc. 196-3)",
   },
+  detentionGrounds: {
+    base: "Absence de base légale ou de cause probable (Proc. 125-2, 218-3)",
+    duree: "Dépassement de la durée de 24 heures, sans prolongation régulière (Proc. 125-4, 126-1)",
+    prolongation: "Prolongation non motivée ou non consignée (Proc. 126-4)",
+    presentation: "Absence de présentation à l'autorité compétente dans les délais (Proc. 127-1)",
+    droits: "Absence de notification des droits (Proc. 120, 218-3)",
+    avocat: "Atteinte au droit à l'assistance d'un avocat (Proc. 130)",
+    soins: "Consultation médicale non accordée (Proc. 131-1)",
+    mandat: "Irrégularité d'un mandat (Proc. 218-3)",
+  },
+  detentionRequests: {
+    liberation: "Ordonner la libération immédiate (Proc. 219-3, 219-4)",
+    dossier: "Ordonner la production immédiate du dossier (Proc. 219-3)",
+    audition: "Entendre la personne détenue (Proc. 219-3)",
+    justification: "Exiger la justification de la mesure (Proc. 219-3)",
+    limitation: "Limiter la détention, à titre subsidiaire (Proc. 219-3)",
+    exclusion: "Écarter les actes réalisés hors délai (Proc. 127-4)",
+  },
+  restitutionGrounds: {
+    inutile: "Conservation devenue inutile à la procédure (Proc. 149-1)",
+    droit: "Propriété ou détention légitime du demandeur (Proc. 149-2)",
+    refus: "Aucun motif de refus de restitution établi (Proc. 149-3)",
+    mandat: "Mandat de saisie irrégulier ou dépassé (Proc. 159-3)",
+    inventaire: "Inventaire absent ou incomplet (Proc. 147-3)",
+    tracabilite: "Défaut de traçabilité des biens (Proc. 148-2)",
+    vehicule: "Immobilisation du véhicule sans motif légal (Proc. 141-4)",
+  },
+  assetRequests: {
+    restitution: "Ordonner la restitution des biens (Proc. 149-4)",
+    controle: "Contrôler la légalité de la saisie (Proc. 159-5)",
+    limitation: "Limiter la saisie, à titre subsidiaire (Proc. 159-5)",
+    inventaire: "Ordonner la communication de l'inventaire des scellés (Proc. 147-3)",
+    mesures: "Lever ou modifier les mesures contestées (Proc. 220-4)",
+  },
 };
 
 export const CHARGE_POSITION_LABELS: Record<string, string> = {

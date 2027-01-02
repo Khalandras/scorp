@@ -467,3 +467,66 @@ export function LegalActChargesEditor({
     </LegalActFormSection>
   );
 }
+
+const ASSET_FIELDS = [
+  ["item", "Bien saisi"],
+  ["place", "Lieu de saisie"],
+  ["right", "Droit invoqué : propriétaire, détenteur légitime…"],
+] as const;
+
+export function LegalActSeizedAssetsEditor({
+  params,
+  setParams,
+}: {
+  params: ProcedureActParams;
+  setParams: Dispatch<SetStateAction<ProcedureActParams>>;
+}) {
+  const assets = params.seizedAssets ?? [];
+
+  return (
+    <LegalActFormSection title="Biens concernés" count={assets.length}>
+      {assets.map((a, i) => (
+        <div key={i} className="space-y-2 border-b border-[var(--scorp-border)] pb-3 text-sm">
+          {ASSET_FIELDS.map(([field, label]) => (
+            <input
+              key={field}
+              className="w-full"
+              aria-label={`${label}, bien ${i + 1}`}
+              placeholder={label}
+              value={a[field] ?? ""}
+              onChange={(e) =>
+                setParams((p) => ({
+                  ...p,
+                  seizedAssets: (p.seizedAssets ?? []).map((x, j) =>
+                    j === i ? { ...x, [field]: e.target.value } : x,
+                  ),
+                }))
+              }
+            />
+          ))}
+          <button
+            type="button"
+            className="text-xs text-red-400 underline"
+            onClick={() =>
+              setParams((p) => ({ ...p, seizedAssets: (p.seizedAssets ?? []).filter((_, j) => j !== i) }))
+            }
+          >
+            Retirer ce bien
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="scorp-link text-xs"
+        onClick={() =>
+          setParams((p) => ({
+            ...p,
+            seizedAssets: [...(p.seizedAssets ?? []), { item: "", place: "", right: "" }],
+          }))
+        }
+      >
+        Ajouter un bien
+      </button>
+    </LegalActFormSection>
+  );
+}

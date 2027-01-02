@@ -51,6 +51,16 @@ describe("visa des textes", () => {
     assert.ok(titles("habeas_retention").includes("Proc. art. 219 Habeas corpus"));
   });
 
+  it("ne reprend que les alinéas choisis", () => {
+    const [article] = resolveLegalArticles({
+      corpusKey: "seven-wl-legacy",
+      actKey: "memoire_defense",
+      activeModules: {},
+    });
+    assert.match(article!.bodyHtml, /^<p><strong>185-3<\/strong> La défense peut contester/);
+    assert.doesNotMatch(article!.bodyHtml, /185-[124]/);
+  });
+
   it("les articles cités dans le corps des actes et les listes existent", () => {
     assertCitationsExist(Object.values(LEGAL_ACT_CHECKLISTS).flatMap(Object.values).join("\n"));
     for (const t of loadLegalActCatalog().templates) {
@@ -80,6 +90,23 @@ describe("modèles étoffés", () => {
     assert.match(html, /Requalification demandée/);
     assert.match(html, /II\. Par ces motifs/);
     assert.doesNotMatch(html, /Exposé des faits/);
+  });
+
+  it("habeas corpus : mesure, motifs et demandes", () => {
+    const html = body("habeas_retention", {
+      detentionPlace: "Mission Row",
+      detentionGrounds: { duree: true },
+      detentionRequests: { liberation: true },
+    });
+    assert.match(html, /Lieu de rétention :<\/strong> Mission Row/);
+    assert.match(html, /I\. Motifs de contestation/);
+    assert.match(html, /II\. Demandes/);
+  });
+
+  it("biens saisis : tableau échappé, lignes vides omises", () => {
+    const html = body("biens_mesures", { seizedAssets: [{ item: "<i>Berline</i>" }, { item: " " }] });
+    assert.match(html, /&lt;i&gt;Berline/);
+    assert.equal(html.match(/<tr>/g)?.length, 2);
   });
 
   it("date en français et référence stable", () => {

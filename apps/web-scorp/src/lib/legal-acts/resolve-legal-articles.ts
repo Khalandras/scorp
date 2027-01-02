@@ -47,6 +47,28 @@ function bodyToHtml(body: string): string {
     .join("");
 }
 
+/** Alinéas choisis d'un article (« 149-1 Principe : … »), sans leur intitulé. */
+function alineasToHtml(body: string, number: string, wanted: string[]): string {
+  const texts = new Map<string, string[]>();
+  let current: string[] | null = null;
+  for (const para of body.trim().split(/\n\s*\n/)) {
+    const head = new RegExp(`^${number}-(\\d+)(?![\\d-])[^:]*:?\\s*`).exec(para.trim());
+    if (head) {
+      current = [];
+      texts.set(head[1]!, current);
+    }
+    const rest = para.trim().slice(head?.[0].length ?? 0);
+    if (rest) current?.push(rest);
+  }
+  return wanted
+    .map((n) => {
+      const text = texts.get(n)?.join(" ");
+      if (!text) throw new Error(`legal_article_alinea_missing: ${number}-${n}`);
+      return `<p><strong>${number}-${n}</strong> ${escapeHtml(text)}</p>`;
+    })
+    .join("");
+}
+
 const WORKS: Record<string, { workKey: string; prefix: string }> = {
   const: { workKey: "seven-constitution", prefix: "Const." },
   proc: { workKey: "seven-code-procedure-criminelle", prefix: "Proc." },
@@ -89,14 +111,16 @@ function resolveOneRef(corpusKey: string, refToken: string): ResolvedArticle {
     };
   }
 
-  const [work = "", number = ""] = refToken.split(":");
+  const [work = "", number = "", alineas = ""] = refToken.split(":");
   const source = WORKS[work];
   const hit = source ? findInCorpus(corpusKey, source.workKey, number) : null;
   if (source && hit) {
     return {
       ref: `${source.prefix} art. ${number}`,
       title: hit.title,
-      bodyHtml: bodyToHtml(hit.body),
+      bodyHtml: alineas
+        ? alineasToHtml(hit.body, number, alineas.split(","))
+        : bodyToHtml(hit.body),
     };
   }
   return {

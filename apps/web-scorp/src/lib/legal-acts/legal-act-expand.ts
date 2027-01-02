@@ -41,6 +41,21 @@ export type ProcedureActParams = Record<string, unknown> & {
   defenseEvidence?: string;
   mainRequests?: Record<string, boolean>;
   otherRequests?: string;
+  detentionPlace?: string;
+  detentionAuthority?: string;
+  detentionStart?: string;
+  detentionFacts?: string;
+  detentionGrounds?: Record<string, boolean>;
+  detentionNote?: string;
+  detentionRequests?: Record<string, boolean>;
+  seizureDate?: string;
+  seizureAuthority?: string;
+  seizureFacts?: string;
+  seizedAssets?: { item?: string; place?: string; right?: string }[];
+  contestedMeasures?: string;
+  restitutionGrounds?: Record<string, boolean>;
+  restitutionNote?: string;
+  assetRequests?: Record<string, boolean>;
   ultimateDeadline?: string;
   civilMode?: string;
   amountDue?: string;
@@ -192,17 +207,37 @@ function communicationNoticeBody(intro: string, params: ProcedureActParams): str
     .join("");
 }
 
+const ROMAN = ["I", "II", "III", "IV", "V"];
+
+/** Sections vides omises, numérotation continue. */
+function numberedSections(sections: [string, string][]): string {
+  return sections
+    .filter(([, html]) => html.trim())
+    .map(([title, html], i) => section(`${ROMAN[i]}. ${title}`, html))
+    .join("");
+}
+
+function infoLine(label: string, value: unknown): string {
+  const text = String(value ?? "").trim();
+  return text ? `<p><strong>${esc(label)} :</strong> ${esc(text)}</p>` : "";
+}
+
+function groundsHtml(field: string, checked: unknown, note: unknown): string {
+  return listItems(checkedLabels(field, checked)) + freeTextToHtml(String(note ?? ""));
+}
+
+function requestsHtml(field: string, checked: unknown, others: unknown): string {
+  const items = orderedList([...checkedLabels(field, checked), ...lines(others)]);
+  return items ? `<p>La défense demande au juge de :</p>${items}` : "";
+}
+
+const TO_COMPLETE = `<p class="muted">Complétez les faits, les moyens et les demandes.</p>`;
+
 function defenseBriefBody(intro: string, params: ProcedureActParams): string {
-  const court = params.jurisdiction?.trim();
-  const hearing = formatActDate(params.hearingDate);
   const discussions = (params.chargeDiscussions ?? []).filter((c) => c.charge?.trim() || c.argument?.trim());
-  const sections: [string, string][] = [
+  const body = numberedSections([
     ["Exposé des faits", freeTextToHtml(params.defenseFacts ?? "")],
-    [
-      "Sur la procédure",
-      listItems(checkedLabels("proceduralGrounds", params.proceduralGrounds)) +
-        freeTextToHtml(params.proceduralNote ?? ""),
-    ],
+    ["Sur la procédure", groundsHtml("proceduralGrounds", params.proceduralGrounds, params.proceduralNote)],
     [
       "Discussion des chefs d'accusation",
       discussions
@@ -213,32 +248,57 @@ function defenseBriefBody(intro: string, params: ProcedureActParams): string {
         .join(""),
     ],
     ["Pièces et témoins de la défense", orderedList(lines(params.defenseEvidence))],
-    [
-      "Par ces motifs",
-      (() => {
-        const requests = orderedList([
-          ...checkedLabels("mainRequests", params.mainRequests),
-          ...lines(params.otherRequests),
-        ]);
-        return requests ? `<p>La défense demande au juge de :</p>${requests}` : "";
-      })(),
-    ],
-  ];
-  const body = sections
-    .filter(([, html]) => html.trim())
-    .map(([title, html], i) => section(`${ROMAN[i]}. ${title}`, html))
-    .join("");
+    ["Par ces motifs", requestsHtml("mainRequests", params.mainRequests, params.otherRequests)],
+  ]);
   return [
-    court ? `<p><strong>Juridiction :</strong> ${esc(court)}</p>` : "",
-    hearing ? `<p><strong>Audience du :</strong> ${esc(hearing)}</p>` : "",
+    infoLine("Juridiction", params.jurisdiction),
+    infoLine("Audience du", formatActDate(params.hearingDate)),
     intro,
-    body || `<p class="muted">Complétez les faits, la discussion et les demandes.</p>`,
-  ]
-    .filter(Boolean)
-    .join("");
+    body || TO_COMPLETE,
+  ].join("");
 }
 
-const ROMAN = ["I", "II", "III", "IV", "V"];
+function habeasBody(intro: string, params: ProcedureActParams): string {
+  const body = numberedSections([
+    ["Rappel des faits", freeTextToHtml(params.detentionFacts ?? "")],
+    ["Motifs de contestation", groundsHtml("detentionGrounds", params.detentionGrounds, params.detentionNote)],
+    ["Demandes", requestsHtml("detentionRequests", params.detentionRequests, params.otherRequests)],
+  ]);
+  return [
+    infoLine("Personne privée de liberté", params.clientDisplayName),
+    infoLine("Lieu de rétention", params.detentionPlace),
+    infoLine("Autorité détentrice", params.detentionAuthority),
+    infoLine("Début de la mesure", params.detentionStart),
+    intro,
+    "<p>La défense saisit le juge afin qu'il contrôle immédiatement la légalité de la privation de liberté (Proc. 219-1).</p>",
+    body || TO_COMPLETE,
+  ].join("");
+}
+
+function seizedAssetsBody(intro: string, params: ProcedureActParams): string {
+  const assets = (params.seizedAssets ?? []).filter((a) => a.item?.trim());
+  const rows = assets
+    .map((a, i) => `<tr><td>${i + 1}</td><td>${esc(a.item)}</td><td>${esc(a.place)}</td><td>${esc(a.right)}</td></tr>`)
+    .join("");
+  const body = numberedSections([
+    ["Rappel des faits", freeTextToHtml(params.seizureFacts ?? "")],
+    [
+      "Biens concernés",
+      rows
+        ? `<table class="grid"><tr><th>N°</th><th>Bien</th><th>Lieu de saisie</th><th>Droit invoqué</th></tr>${rows}</table>`
+        : "",
+    ],
+    ["Mesures de contrôle contestées", listItems(lines(params.contestedMeasures))],
+    ["Motifs", groundsHtml("restitutionGrounds", params.restitutionGrounds, params.restitutionNote)],
+    ["Demandes", requestsHtml("assetRequests", params.assetRequests, params.otherRequests)],
+  ]);
+  return [
+    infoLine("Date de la saisie", formatActDate(params.seizureDate)),
+    infoLine("Service à l'origine de la saisie", params.seizureAuthority),
+    intro,
+    body || TO_COMPLETE,
+  ].join("");
+}
 
 export function expandProcedureActBody(templateKey: string, params: ProcedureActParams): string {
   const intro = params.introNote?.trim() ? `<p>${esc(params.introNote)}</p>` : "";
@@ -340,7 +400,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
 <p>Observations et réserves sur PV (Proc. 130-4, 134-3).</p>
 <p>Demande de consultation médicale (Proc. 131).</p>`;
     case "habeas_retention":
-      return `${intro}<p>Contestations sur délais (Proc. 125-4, 218) et contrôle immédiat de la légalité (Proc. 219, habeas corpus).</p>`;
+      return habeasBody(intro, params);
     case "mise_en_demeure_42":
       return communicationNoticeBody(intro, params);
     case "pg_orientation": {
@@ -356,7 +416,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
       return `${intro}${section("Incident unique (Proc. 191)", rub ? `<ul>${rub}</ul>` : "<ul><li>Exclusion de preuve</li></ul>")}`;
     }
     case "biens_mesures":
-      return `${intro}<p>Restitution des biens saisis ; contestation des mesures de contrôle et saisie.</p>`;
+      return seizedAssetsBody(intro, params);
     case "memoire_defense":
       return defenseBriefBody(intro, params);
     case "attestation_temoin":

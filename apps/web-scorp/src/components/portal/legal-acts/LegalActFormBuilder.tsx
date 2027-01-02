@@ -43,6 +43,7 @@ import {
 import { ClientActReviewPanel } from "@/components/portal/client-acts/ClientActReviewPanel";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
+  LegalActSeizedAssetsEditor,
   LegalActChargesEditor,
   LegalActChronoEditor,
   LegalActDeclarationEditor,
@@ -623,6 +624,9 @@ export function LegalActFormBuilder(props: Props) {
         ) : null}
         {templateKey === "memoire_defense" ? (
           <LegalActChargesEditor params={params} setParams={setParams} />
+        ) : null}
+        {templateKey === "biens_mesures" ? (
+          <LegalActSeizedAssetsEditor params={params} setParams={setParams} />
         ) : null}
         {templateKey === "juge_incident" ? (
           <LegalActIncidentEditor params={params} setParams={setParams} />

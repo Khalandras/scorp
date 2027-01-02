@@ -195,6 +195,76 @@
       "label": "Autres demandes, une par ligne",
       "audience": "staff"
     },
+    "detentionPlace": {
+      "type": "text",
+      "label": "Lieu de rétention",
+      "audience": "staff"
+    },
+    "detentionAuthority": {
+      "type": "text",
+      "label": "Autorité détentrice",
+      "audience": "staff"
+    },
+    "detentionStart": {
+      "type": "text",
+      "label": "Début de la mesure (date et heure)",
+      "audience": "staff"
+    },
+    "detentionFacts": {
+      "type": "textarea",
+      "label": "Rappel des faits",
+      "audience": "staff"
+    },
+    "detentionGrounds": {
+      "type": "checklist",
+      "label": "Motifs de contestation",
+      "audience": "staff"
+    },
+    "detentionNote": {
+      "type": "textarea",
+      "label": "Développement des motifs",
+      "audience": "staff"
+    },
+    "detentionRequests": {
+      "type": "checklist",
+      "label": "Demandes au juge",
+      "audience": "staff"
+    },
+    "seizureDate": {
+      "type": "date",
+      "label": "Date de la saisie",
+      "audience": "staff"
+    },
+    "seizureAuthority": {
+      "type": "text",
+      "label": "Service à l'origine de la saisie",
+      "audience": "staff"
+    },
+    "seizureFacts": {
+      "type": "textarea",
+      "label": "Rappel des faits",
+      "audience": "staff"
+    },
+    "contestedMeasures": {
+      "type": "textarea",
+      "label": "Mesures de contrôle contestées, une par ligne",
+      "audience": "staff"
+    },
+    "restitutionGrounds": {
+      "type": "checklist",
+      "label": "Motifs",
+      "audience": "staff"
+    },
+    "restitutionNote": {
+      "type": "textarea",
+      "label": "Développement des motifs",
+      "audience": "staff"
+    },
+    "assetRequests": {
+      "type": "checklist",
+      "label": "Demandes au juge",
+      "audience": "staff"
+    },
     "senderMode": {
       "type": "select",
       "label": "Expéditeur",
@@ -545,6 +615,29 @@
             "attorneyName",
             "introNote"
           ]
+        },
+        {
+          "label": "Mesure contestée",
+          "fields": [
+            "detentionPlace",
+            "detentionAuthority",
+            "detentionStart"
+          ]
+        },
+        {
+          "label": "Faits et motifs",
+          "fields": [
+            "detentionFacts",
+            "detentionGrounds",
+            "detentionNote"
+          ]
+        },
+        {
+          "label": "Demandes",
+          "fields": [
+            "detentionRequests",
+            "otherRequests"
+          ]
         }
       ],
       "moduleKeys": [
@@ -555,14 +648,22 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
+        "detentionPlace": "",
+        "detentionAuthority": "",
+        "detentionStart": "",
+        "detentionFacts": "",
+        "detentionGrounds": {},
+        "detentionNote": "",
+        "detentionRequests": {},
+        "otherRequests": "",
         "clientDisplayName": "",
         "attorneyName": ""
       },
       "sortOrder": 60,
-      "summary": "Contestations de rétention et requête de contrôle de légalité.",
-      "guidanceTip": "Précisez les délais contestés dans l'introduction.",
+      "summary": "Requête au juge : mesure contestée, motifs d'illégalité et demandes de libération.",
+      "guidanceTip": "Indiquez l'heure de début de la mesure : la durée maximale est de 24 heures, prolongeable une fois.",
       "articleBadges": [
-        "Proc. 125-4",
+        "Proc. 125-127",
         "Proc. 218-219"
       ],
       "clientContribute": {
@@ -628,7 +729,6 @@
       "guidanceTip": "Cochez les pièces voulues, puis ajoutez les vôtres. Sans réponse, enchaînez avec une requête incidente.",
       "articleBadges": [
         "Const. art. 42",
-        "Const. art. 61",
         "Proc. 105, 165"
       ],
       "clientContribute": {
@@ -748,6 +848,24 @@
             "attorneyName",
             "introNote"
           ]
+        },
+        {
+          "label": "Saisie",
+          "fields": [
+            "seizureDate",
+            "seizureAuthority",
+            "seizureFacts",
+            "contestedMeasures"
+          ]
+        },
+        {
+          "label": "Motifs et demandes",
+          "fields": [
+            "restitutionGrounds",
+            "restitutionNote",
+            "assetRequests",
+            "otherRequests"
+          ]
         }
       ],
       "moduleKeys": [
@@ -758,16 +876,25 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
+        "seizureDate": "",
+        "seizureAuthority": "",
+        "seizureFacts": "",
+        "contestedMeasures": "",
+        "restitutionGrounds": {},
+        "restitutionNote": "",
+        "assetRequests": {},
+        "otherRequests": "",
+        "seizedAssets": [],
         "clientDisplayName": "",
         "attorneyName": ""
       },
       "sortOrder": 100,
-      "summary": "Restitution de biens saisis et contestation de mesures.",
-      "guidanceTip": "Listez les biens dans l'introduction si besoin.",
+      "summary": "Restitution de biens saisis, bien par bien, et contestation des mesures de contrôle.",
+      "guidanceTip": "Ajoutez chaque bien avec le lieu de saisie et le droit invoqué.",
       "articleBadges": [
         "Proc. 149",
-        "Proc. 1357",
-        "Proc. 179"
+        "Proc. 159",
+        "Proc. 220"
       ],
       "clientContribute": {
         "enabled": false,
