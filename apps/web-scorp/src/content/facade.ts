@@ -499,6 +499,14 @@ export const facadePortalLegalActs = {
   navLabel: "Atelier d'actes",
 } as const;
 
+export const facadeClientActs = {
+  navLabel: "Mes actes",
+  title: "Mes actes",
+  kicker: "Rédaction assistée",
+  lead: "Préparez votre acte, puis envoyez-le au cabinet. Un avocat le relit, le signe et le publie.",
+  homeTeaser: "Mise en demeure, plainte, déclaration : rédigez, le cabinet valide.",
+} as const;
+
 export const facadePortalB2b = {
   listTitle: "Contrats entre structures",
   listKicker: "Portail",

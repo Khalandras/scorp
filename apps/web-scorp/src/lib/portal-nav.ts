@@ -1,5 +1,6 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
 import {
+  facadeClientActs,
   facadePortalEngagements,
   facadePortalLegalActs,
   facadePortalNav,
@@ -87,6 +88,7 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
       tool: "matters",
     });
     if (!staff) {
+      items.push({ href: "/portal/actes", label: facadeClientActs.navLabel, tool: "legalActs" });
       items.push({ href: "/portal/inbox", label: facadePortalNav.inboxClient, tool: "inbox" });
     }
   }

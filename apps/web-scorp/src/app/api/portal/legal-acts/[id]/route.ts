@@ -3,7 +3,9 @@ import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import { prefillParamsFromMatter } from "@/lib/legal-acts/prefill-from-matter";
-import { assertMatterAccess } from "@/lib/matter-access";
+import { applyMatterPrefill } from "@/lib/legal-acts/apply-matter-prefill";
+import { isClientOriginAct } from "@/lib/legal-acts/client-act-state";
+import { assertMatterAccess, canViewAllMatters } from "@/lib/matter-access";
 import { legalActClientContributeMeta } from "@/lib/legal-acts/legal-act-client-contribute-meta";
 import { scorpDb } from "@khalandras/db-scorp";
 
@@ -85,7 +87,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
     });
     if (body.prefillFromMatter && matterId) {
       const prefilled = await prefillParamsFromMatter(act.templateKey, matterId);
-      merged = mergeLegalActParams(act.templateKey, { ...merged, ...prefilled });
+      merged = mergeLegalActParams(act.templateKey, applyMatterPrefill(merged, prefilled));
     }
     paramsJson = merged as object;
   }
@@ -121,6 +123,10 @@ export async function DELETE(_request: Request, ctx: Ctx) {
   const act = await scorpDb.procedureAct.findUnique({ where: { id } });
   if (!act) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (!(await canAccessProcedureAct(user, act))) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
+  if (isClientOriginAct(act) && !canViewAllMatters(user)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

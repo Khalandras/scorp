@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   const templateKey = url.searchParams.get("templateKey")?.trim() || undefined;
   const statusRaw = url.searchParams.get("status")?.trim().toLowerCase();
   const status =
-    statusRaw === "draft" || statusRaw === "final" ? (statusRaw as "draft" | "final") : undefined;
+    statusRaw === "draft" || statusRaw === "final" || statusRaw === "review" ? statusRaw : undefined;
   const q = url.searchParams.get("q")?.trim() || undefined;
   const linkedMatter = url.searchParams.get("linkedMatter") === "true";
   const take = Math.min(Math.max(Number(url.searchParams.get("take")) || 100, 1), 200);

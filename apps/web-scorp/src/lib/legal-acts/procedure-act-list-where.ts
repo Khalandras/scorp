@@ -1,6 +1,21 @@
-import type { Prisma } from "@khalandras/db-scorp";
-import { ProcedureActStatus } from "@khalandras/db-scorp";
+import { Prisma, ProcedureActStatus } from "@khalandras/db-scorp";
 import { canViewAllMatters, type MatterAccessUser } from "@/lib/matter-access";
+
+const CLIENT_ORIGIN_PATH = ["clientOrigin"];
+
+/** Acte ouvert par un client et remis au cabinet. */
+export const SUBMITTED_BY_CLIENT: Prisma.ProcedureActWhereInput = {
+  paramsJson: { path: CLIENT_ORIGIN_PATH, equals: true },
+  clientContributeClosedAt: { not: null },
+};
+
+/** Exclut les brouillons client non remis. DbNull : marqueur absent, un simple NOT écarterait ces actes. */
+export const VISIBLE_TO_STAFF: Prisma.ProcedureActWhereInput = {
+  OR: [
+    { clientContributeClosedAt: { not: null } },
+    { paramsJson: { path: CLIENT_ORIGIN_PATH, equals: Prisma.DbNull } },
+  ],
+};
 
 export function buildProcedureActListWhere(
   user: MatterAccessUser,
@@ -11,7 +26,7 @@ export function buildProcedureActListWhere(
     linkedMatter?: boolean;
     templateKey?: string;
     createdByUserId?: string;
-    status?: "draft" | "final";
+    status?: "draft" | "final" | "review";
     q?: string;
   },
 ): Prisma.ProcedureActWhereInput {
@@ -19,8 +34,9 @@ export function buildProcedureActListWhere(
 
   const scopeByMatter = Boolean(opts?.matterId);
   if (!canViewAllMatters(user) && !scopeByMatter) {
-    clauses.push({ createdByUserId: user.id });
+    clauses.push({ OR: [{ createdByUserId: user.id }, { AND: [SUBMITTED_BY_CLIENT, { matterId: null }] }] });
   }
+  clauses.push(VISIBLE_TO_STAFF);
 
   if (opts?.unassigned) {
     clauses.push({ matterId: null });
@@ -38,7 +54,9 @@ export function buildProcedureActListWhere(
     clauses.push({ templateKey: opts.templateKey });
   }
 
-  if (opts?.status === "draft") {
+  if (opts?.status === "review") {
+    clauses.push(SUBMITTED_BY_CLIENT, { status: ProcedureActStatus.DRAFT });
+  } else if (opts?.status === "draft") {
     clauses.push({
       status: ProcedureActStatus.DRAFT,
       sheetPageCount: 0,
@@ -72,7 +90,6 @@ export function buildProcedureActListWhere(
     });
   }
 
-  if (clauses.length === 0) return {};
   if (clauses.length === 1) return clauses[0]!;
   return { AND: clauses };
 }

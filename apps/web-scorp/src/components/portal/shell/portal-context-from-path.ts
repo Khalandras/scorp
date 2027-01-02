@@ -32,6 +32,9 @@ export function portalContextFromPathname(pathname: string): { sector: string; t
   if (pathname.startsWith("/portal/tools/sentence")) {
     return { sector: "Calculateur de peine", trail: ["Cabinet", "Peine"] };
   }
+  if (pathname.startsWith("/portal/actes")) {
+    return { sector: "Mes actes", trail: ["Espace client", "Actes"] };
+  }
   if (pathname.startsWith("/portal/tools/legal-acts")) {
     return { sector: "Atelier d'actes", trail: ["Cabinet", "Actes"] };
   }

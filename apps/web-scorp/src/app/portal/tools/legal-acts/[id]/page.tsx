@@ -7,6 +7,7 @@ import { loadLegalActCatalog, getLegalActTemplate } from "@/lib/legal-acts/legal
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import { buildFontFaceCss } from "@/lib/contracts/contract-signature-html";
 import { buildLegalBasisBlock } from "@/lib/legal-acts/legal-act-legal-basis";
+import { isClientOriginAct } from "@/lib/legal-acts/client-act-state";
 import { hasFreeSender, resolveSenderMode } from "@/lib/legal-acts/legal-act-sender";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
@@ -106,6 +107,7 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
           moduleKeys={template.moduleKeys}
           moduleDefs={catalog.moduleDefs ?? {}}
           signatureFonts={loadSignatureFontCatalog()}
+          clientSubmission={isClientOriginAct(row)}
           isDraftPreview={row.status !== ProcedureActStatus.FINAL}
         />
       </div>

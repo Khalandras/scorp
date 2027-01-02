@@ -3,6 +3,7 @@ import { MatterScopePortalCards } from "@/components/portal/matters/MatterScopeP
 import { PortalHomeToolGrid } from "@/components/portal/PortalHomeToolGrid";
 import { VisitorStamp } from "@/components/portal/VisitorStamp";
 import {
+  facadeClientActs,
   facadePortal,
   facadePortalB2b,
   facadePortalCommisBordereau,
@@ -70,6 +71,15 @@ export async function PortalHomeView() {
               </>
             );
           })()}
+        {user.siteRole === SiteRole.CLIENT ? (
+          <PortalCard
+            href="/portal/actes"
+            title={facadeClientActs.navLabel}
+            text={facadeClientActs.homeTeaser}
+            tool="legalActs"
+            staggerIndex={stagger++}
+          />
+        ) : null}
         {employerPortalAccess ? (
           <PortalCard
             href="/portal/tools/contracts"

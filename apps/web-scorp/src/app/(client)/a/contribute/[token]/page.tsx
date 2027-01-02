@@ -62,7 +62,7 @@ export default async function LegalActClientContributePage({ params }: Props) {
         editableKeys={getClientEditableKeys(act.templateKey)}
         readonlyFields={readonlyFields}
         fieldDefs={catalog.fieldDefs}
-        initialParams={merged}
+        initialParams={visible}
         signatureFonts={loadSignatureFontCatalog()}
         showClientSignature={showClientSignature}
       />

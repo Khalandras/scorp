@@ -32,6 +32,9 @@ export async function createProcedureAct(user: MatterAccessUser, input: CreatePr
     }
     templateKey = templateKey || source.templateKey;
     copyParams = source.paramsJson as Record<string, unknown>;
+    copyParams = { ...copyParams };
+    delete copyParams.clientOrigin;
+    delete copyParams.clientReturnNote;
     copyTitle = `${source.title} (copie)`;
     copyCorpus = source.legalCorpusKey;
   }

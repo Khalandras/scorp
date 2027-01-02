@@ -28,10 +28,11 @@ type TemplateCard = {
   phase: LegalActPhase;
 };
 
-type TabId = "all" | "draft" | "final" | "unassigned" | "linked";
+type TabId = "all" | "review" | "draft" | "final" | "unassigned" | "linked";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "all", label: "Tous" },
+  { id: "review", label: "À valider (clients)" },
   { id: "draft", label: "Brouillons" },
   { id: "final", label: "Finalisés" },
   { id: "unassigned", label: "Hors dossier" },
@@ -76,6 +77,7 @@ export function LegalActsHubClient({
     setLoading(true);
     const params = new URLSearchParams();
     if (debouncedQ) params.set("q", debouncedQ);
+    if (tab === "review") params.set("status", "review");
     if (tab === "draft") params.set("status", "draft");
     if (tab === "final") params.set("status", "final");
     if (tab === "unassigned") params.set("unassigned", "true");

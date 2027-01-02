@@ -39,6 +39,7 @@ import {
   PortalSplitPreviewShell,
   useSplitPreviewPane,
 } from "@/components/portal/PortalSplitPreviewTabs";
+import { ClientActReviewPanel } from "@/components/portal/client-acts/ClientActReviewPanel";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
   LegalActChronoEditor,
@@ -75,6 +76,7 @@ type Props = {
   moduleDefs: Record<string, ModuleDef>;
   signatureFonts: { family: string }[];
   isDraftPreview?: boolean;
+  clientSubmission?: boolean;
 };
 
 export function LegalActFormBuilder(props: Props) {
@@ -101,6 +103,7 @@ export function LegalActFormBuilder(props: Props) {
     moduleDefs,
     signatureFonts,
     isDraftPreview = true,
+    clientSubmission = false,
   } = props;
 
   const toast = useScorpToast();
@@ -271,7 +274,11 @@ export function LegalActFormBuilder(props: Props) {
     const res = await fetch(`/api/portal/legal-acts/${actId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ matterId: m.id, prefillFromMatter: true }),
+      body: JSON.stringify({
+        matterId: m.id,
+        prefillFromMatter: true,
+        params: { ...params, recipientLabel },
+      }),
     });
     setBusy(false);
     if (!res.ok) {
@@ -465,6 +472,9 @@ export function LegalActFormBuilder(props: Props) {
             void saveDraft({ matterId: null });
           }}
         />
+        {clientSubmission ? (
+          <ClientActReviewPanel actId={actId} canReturn={isDraftPreview} />
+        ) : (
         <LegalActStaffClientContributePanel
           actId={actId}
           templateKey={templateKey}
@@ -476,6 +486,7 @@ export function LegalActFormBuilder(props: Props) {
               });
           }}
         />
+        )}
         <LegalActFormSection title="Présentation">
           <label className="flex items-center gap-2 text-sm">
             <input
