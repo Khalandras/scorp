@@ -56,6 +56,10 @@ describe("buildPortalNav", () => {
     assert.ok(labels.includes("Atelier d'actes"));
     assert.ok(labels.includes("Clients"));
     assert.ok(hrefs.includes("/portal/tools/engagements"));
+    assert.equal(
+      items.find((i) => i.label === "Atelier d'actes")?.href,
+      "/portal/tools/legal-acts",
+    );
     assert.ok(labels.includes("Conventions B2B"));
   });
 

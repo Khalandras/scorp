@@ -21,7 +21,7 @@ describe("legal-act-expand", () => {
       factsSummary: "Facture impayée depuis mars.",
     });
     assert.match(body, /12 500/);
-    assert.match(body, /48h/);
+    assert.match(body, /48 heures/);
   });
 
   it("chronologie_factuelle génère tableau et certification", () => {

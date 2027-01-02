@@ -1,6 +1,7 @@
 import { AssignmentRole, scorpDb } from "@khalandras/db-scorp";
 import { resolveCorpusKey } from "@/lib/legal/legal-corpus-shared";
 import { defaultParamsForTemplate } from "@/lib/legal-acts/legal-act-params";
+import { hasFreeSender } from "@/lib/legal-acts/legal-act-sender";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 
 export async function prefillParamsFromMatter(
@@ -28,6 +29,7 @@ export async function prefillParamsFromMatter(
   params.matterTitle = matter.title;
   const clientName = matter.clientRecord?.displayName ?? "Client";
   params.clientDisplayName = clientName;
+  if (matter.clientRecord && hasFreeSender(templateKey)) params.senderMode = "represente";
   if (!String(params.clientSignatoryName ?? "").trim()) {
     params.clientSignatoryName = clientName;
   }

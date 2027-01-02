@@ -9,6 +9,7 @@ import {
 } from "@/lib/legal-acts/legal-act-expand";
 import { interpolateLegalActTemplate } from "@/lib/legal-acts/legal-act-interpolate";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
+import { legalActPartyLabel } from "@/lib/legal-acts/legal-act-sender";
 import {
   buildWatermarkOverlayHtml,
   resolveWatermarkLabel,
@@ -109,14 +110,16 @@ export function renderProcedureActHtmlFromBlocks(input: {
     String(params.clientDisplayName ?? "").trim();
   const fontCss = input.fontFaceCss ?? "";
 
+  const partyLabel = legalActPartyLabel(input.templateKey, params);
   const headerBlock = interpolateLegalActTemplate(
     input.blocks.headerMd,
     {
       matterDossierLine: matterDossierLine(params),
+      partyLine: partyLabel ? `${escapeHtml(partyLabel)} · ` : "",
       clientDisplayName: escapeHtml(String(params.clientDisplayName ?? "—")),
       actDate: escapeHtml(String(params.actDate ?? "")),
       attorneyName: escapeHtml(String(params.attorneyName ?? "Cabinet S·CORP.")),
-      recipientLabel: escapeHtml(String(params.recipientLabel ?? "Autorité compétente")),
+      recipientLabel: escapeHtml(String(params.recipientLabel ?? "").trim() || "Autorité compétente"),
     },
     modules,
   );

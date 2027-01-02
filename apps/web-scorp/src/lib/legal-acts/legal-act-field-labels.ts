@@ -9,6 +9,10 @@ export const ATTACHMENT_KIND_LABELS: Record<string, string> = {
 };
 
 const SELECT_LABELS: Record<string, Record<string, string>> = {
+  senderMode: {
+    cabinet: "Le cabinet S·CORP.",
+    represente: "Une personne représentée",
+  },
   timeCertification: {
     exact: "Horaires exacts vérifiés",
     approx: "Horaires approximatifs",

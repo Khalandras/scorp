@@ -6,6 +6,7 @@ import {
   listLegalActTemplates,
   type LegalActPhase,
 } from "@/lib/legal-acts/legal-act-registry";
+import { FREE_SENDER_TEMPLATES, hasFreeSender } from "@/lib/legal-acts/legal-act-sender";
 import { requireUser, hasMinRole } from "@/lib/session";
 import { SiteRole } from "@khalandras/db-scorp";
 import { notFound } from "next/navigation";
@@ -26,15 +27,18 @@ export default async function LegalActsHubPage() {
     LegalActPhase,
     { id: string; title: string; summary: string; articleBadges: string[]; phase: LegalActPhase }[]
   >;
+  const toCard = (t: (typeof templates)[number]) => ({
+    id: t.id,
+    title: t.title,
+    summary: t.summary,
+    articleBadges: t.articleBadges,
+    phase: t.phase,
+  });
+  const featured = FREE_SENDER_TEMPLATES.flatMap((id) => templates.filter((t) => t.id === id).map(toCard));
   for (const t of templates) {
+    if (hasFreeSender(t.id)) continue;
     if (!templatesByPhase[t.phase]) templatesByPhase[t.phase] = [];
-    templatesByPhase[t.phase]!.push({
-      id: t.id,
-      title: t.title,
-      summary: t.summary,
-      articleBadges: t.articleBadges,
-      phase: t.phase,
-    });
+    templatesByPhase[t.phase]!.push(toCard(t));
   }
 
   return (
@@ -45,7 +49,9 @@ export default async function LegalActsHubPage() {
     >
       <p className="text-sm text-[var(--scorp-muted)]">{facadePortalLegalActs.hubLead}</p>
       <Suspense fallback={<p className="mt-6 text-sm text-[var(--scorp-muted)]">Chargement du classeur…</p>}>
-        <LegalActsHubClient phaseLabels={catalog.phaseLabels ?? {}} templatesByPhase={templatesByPhase} />
+        <LegalActsHubClient
+          featured={featured}
+          phaseLabels={catalog.phaseLabels ?? {}} templatesByPhase={templatesByPhase} />
       </Suspense>
     </PortalPageFrame>
   );

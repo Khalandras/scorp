@@ -17,6 +17,7 @@ import {
   registerPrinterHostedUrl,
 } from "@/lib/exports/public-export-urls";
 import { procedureActPageStorageKey, parseJpegStorageKeys } from "@/lib/legal-acts/legal-act-storage";
+import { legalActPublishIssue } from "@/lib/legal-acts/legal-act-sender";
 import { getLegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
 
 export async function publishProcedureActJpeg(
@@ -45,6 +46,12 @@ export async function publishProcedureActJpeg(
     act.paramsJson as Record<string, unknown>,
   ) as ProcedureActParams;
   params = enrichParamsWithActContext(params, act);
+
+  if (!String(params.recipientLabel ?? "").trim() && act.recipientLabel) {
+    params.recipientLabel = act.recipientLabel;
+  }
+  const issue = legalActPublishIssue(act.templateKey, params);
+  if (issue) return { error: issue };
 
   const sig = await matterAttorneySignatureSection(user.id);
   const html = renderProcedureActHtml({

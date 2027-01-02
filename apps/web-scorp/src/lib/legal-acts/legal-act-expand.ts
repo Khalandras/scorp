@@ -1,4 +1,5 @@
 import { escapeHtml } from "@/lib/html-escape";
+import { legalActOptionLabel } from "@/lib/legal-acts/legal-act-field-labels";
 
 export type ProcedureActParams = Record<string, unknown> & {
   modules?: Record<string, boolean>;
@@ -22,6 +23,7 @@ export type ProcedureActParams = Record<string, unknown> & {
   agentTarget?: string;
   timeCertification?: string;
   deadlineHours?: string;
+  senderMode?: string;
   ultimateDeadline?: string;
   civilMode?: string;
   amountDue?: string;
@@ -254,7 +256,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
 <p class="muted">Tout faux témoignage expose à des sanctions pénales.</p>`;
     case "mise_en_demeure_civile": {
       const mode = CIVIL_MODE_LABELS[params.civilMode ?? "paiement"] ?? params.civilMode;
-      const delay = params.ultimateDeadline ?? "48h";
+      const delay = legalActOptionLabel("ultimateDeadline", params.ultimateDeadline || "48h");
       const amount = params.amountDue?.trim()
         ? `<p><strong>Montant réclamé :</strong> ${esc(params.amountDue)}</p>`
         : "";
@@ -263,7 +265,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
         : "";
       const facts = params.factsSummary?.trim() ? `<p>${esc(params.factsSummary)}</p>` : "";
       const disp =
-        params.dispositif?.trim() ||
+        freeTextToHtml(String(params.dispositif ?? "")) ||
         `<p>À défaut de régularisation dans le délai de ${esc(delay)}, saisine des juridictions civiles et, le cas échéant, mesure conservatoire.</p>`;
       return `${intro}
 <p><strong>Objet :</strong> ${esc(mode)}</p>

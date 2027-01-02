@@ -7,7 +7,7 @@ import {
   facadePortalB2b,
   facadePortalCommisBordereau,
   facadePortalContracts,
-  facadePortalEngagements,
+  facadePortalLegalActs,
 } from "@/content/facade";
 import { sentencePortalTeaser } from "@/content/facade-sentence";
 import { canViewAllMatters } from "@/lib/matter-access";
@@ -98,9 +98,9 @@ export async function PortalHomeView() {
               staggerIndex={stagger++}
             />
             <PortalCard
-              href="/portal/tools/engagements"
-              title="Atelier d'actes"
-              text={facadePortalEngagements.pageLead.slice(0, 120) + "…"}
+              href="/portal/tools/legal-acts"
+              title={facadePortalLegalActs.navLabel}
+              text={facadePortalLegalActs.homeTeaser}
               tool="legalActs"
               staggerIndex={stagger++}
             />

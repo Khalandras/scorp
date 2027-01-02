@@ -1,5 +1,6 @@
 import type { PortalToolKind } from "@/components/portal/PortalToolIcon";
 import {
+  facadePortalEngagements,
   facadePortalLegalActs,
   facadePortalNav,
 } from "@/content/facade";
@@ -60,6 +61,7 @@ function categoryForHref(href: string): PortalNavCategoryId {
   if (
     href.startsWith("/portal/code") ||
     href.startsWith("/portal/tools/sentence") ||
+    href.startsWith("/portal/tools/legal-acts") ||
     href.startsWith("/portal/tools/engagements")
   ) {
     return "tools";
@@ -110,9 +112,14 @@ export function buildPortalNav(user: PortalNavUser, options?: PortalNavOptions):
     items.push({ href: "/portal/inbox", label: facadePortalNav.inboxStaff, tool: "inbox" });
     items.push({ href: "/portal/tools/sentence", label: "Calculateur de peine", tool: "sentence" });
     items.push({
-      href: "/portal/tools/engagements",
+      href: "/portal/tools/legal-acts",
       label: facadePortalLegalActs.navLabel,
       tool: "legalActs",
+    });
+    items.push({
+      href: "/portal/tools/engagements",
+      label: facadePortalEngagements.navLabel,
+      tool: "contracts",
     });
   }
 

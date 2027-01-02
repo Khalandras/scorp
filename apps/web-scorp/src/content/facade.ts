@@ -461,6 +461,7 @@ export const facadePortalContracts = {
 } as const;
 
 export const facadePortalEngagements = {
+  navLabel: "Mandats cabinet",
   pageTitle: "Atelier mandats cabinet",
   pageKicker: "Brouillons",
   pageLead:
@@ -480,9 +481,11 @@ export const facadePortalEngagements = {
 
 export const facadePortalLegalActs = {
   hubTitle: "Atelier d'actes",
-  hubKicker: "Procédure pénale",
+  hubKicker: "Écrits du cabinet",
   hubLead:
-    "Rédaction d'écrits de procédure, chronologie, déclarations client et requêtes. Export d'un document JPEG unique pour Discord et MDT.",
+    "Rédigez seul, sans client, entreprise ni mandat : mises en demeure, écrits libres, déclarations et requêtes. Le dossier reste facultatif. Export d'un document JPEG pour Discord et MDT.",
+  homeTeaser: "Mises en demeure, écrits et requêtes, sans client ni mandat.",
+  featuredTitle: "À rédiger seul",
   newAct: "Nouveau acte",
   underElbow: "Sous le coude",
   recentActs: "Actes récents",

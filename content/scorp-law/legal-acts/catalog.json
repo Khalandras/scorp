@@ -130,6 +130,15 @@
       "label": "Corps de l'acte",
       "audience": "staff"
     },
+    "senderMode": {
+      "type": "select",
+      "label": "Expéditeur",
+      "options": [
+        "cabinet",
+        "represente"
+      ],
+      "audience": "staff"
+    },
     "clientDisplayName": {
       "type": "text",
       "label": "Client / représenté",
@@ -509,6 +518,7 @@
           "label": "En-tête",
           "fields": [
             "actDate",
+            "senderMode",
             "clientDisplayName",
             "attorneyName",
             "introNote"
@@ -791,6 +801,7 @@
           "label": "En-tête",
           "fields": [
             "actDate",
+            "senderMode",
             "clientDisplayName",
             "attorneyName"
           ]
@@ -852,6 +863,7 @@
           "label": "En-tête",
           "fields": [
             "actDate",
+            "senderMode",
             "clientDisplayName",
             "attorneyName"
           ]

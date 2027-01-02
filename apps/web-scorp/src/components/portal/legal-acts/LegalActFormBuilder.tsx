@@ -20,6 +20,12 @@ import { LegalActPreviewPane } from "@/components/portal/legal-acts/LegalActPrev
 import { cssFontFamily } from "@/lib/contracts/css-font-family";
 import { renderTypographicSignature } from "@/lib/contracts/signature-script-html";
 import { legalActOptionLabel } from "@/lib/legal-acts/legal-act-field-labels";
+import {
+  hasFreeSender,
+  LEGAL_ACT_PUBLISH_ISSUE_LABELS,
+  legalActPublishIssue,
+  resolveSenderMode,
+} from "@/lib/legal-acts/legal-act-sender";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import { WATERMARK_PRESET_LABELS } from "@/lib/legal-acts/legal-act-watermark";
 import {
@@ -219,7 +225,12 @@ export function LegalActFormBuilder(props: Props) {
   }
 
   async function publishJpeg() {
-    await saveDraft();
+    const issue = legalActPublishIssue(templateKey, previewParams);
+    if (issue) {
+      toast.error(LEGAL_ACT_PUBLISH_ISSUE_LABELS[issue]);
+      return;
+    }
+    if (!(await saveDraft())) return;
     setBusy(true);
     const res = await fetch(`/api/portal/legal-acts/${actId}/publish-jpeg`, { method: "POST" });
     setBusy(false);
@@ -289,8 +300,12 @@ export function LegalActFormBuilder(props: Props) {
 
   function renderField(key: string) {
     if (key === "recipientLabel") return null;
-    const def = fieldDefs[key];
-    if (!def) return null;
+    const freeSender = hasFreeSender(templateKey);
+    if (freeSender && key === "clientDisplayName" && resolveSenderMode(params) === "cabinet") return null;
+    const baseDef = fieldDefs[key];
+    if (!baseDef) return null;
+    const def =
+      freeSender && key === "clientDisplayName" ? { ...baseDef, label: "Personne représentée" } : baseDef;
     const val = params[key];
     if (def.type === "textarea") {
       return (
@@ -322,7 +337,7 @@ export function LegalActFormBuilder(props: Props) {
             value={String(val ?? "")}
             onChange={(e) => setField(key, e.target.value)}
           >
-            <option value="">—</option>
+            {key === "senderMode" ? null : <option value="">—</option>}
             {(def.options ?? []).map((o) => (
               <option key={o} value={o}>
                 {legalActOptionLabel(key, o)}
@@ -427,7 +442,9 @@ export function LegalActFormBuilder(props: Props) {
           <input className="mt-1 w-full text-sm" value={title} onChange={(e) => setTitle(e.target.value)} />
         </label>
         <label className="block text-sm">
-          <span className="text-[var(--scorp-muted)]">Destinataire</span>
+          <span className="text-[var(--scorp-muted)]">
+            {hasFreeSender(templateKey) ? "Destinataire (obligatoire pour publier)" : "Destinataire"}
+          </span>
           <input
             className="mt-1 w-full text-sm"
             value={recipientLabel}

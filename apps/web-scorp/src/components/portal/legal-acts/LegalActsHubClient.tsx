@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
+import { facadePortalLegalActs } from "@/content/facade";
 import type { LegalActPhase } from "@/lib/legal-acts/legal-act-registry";
 
 type ActRow = {
@@ -42,9 +43,11 @@ function isFinalized(a: ActRow): boolean {
 }
 
 export function LegalActsHubClient({
+  featured,
   phaseLabels,
   templatesByPhase,
 }: {
+  featured: TemplateCard[];
   phaseLabels: Record<string, string>;
   templatesByPhase: Record<string, TemplateCard[]>;
 }) {
@@ -117,6 +120,15 @@ export function LegalActsHubClient({
 
   return (
     <div className="space-y-4">
+      <section>
+        <h2 className="text-lg text-[var(--scorp-gold)]">{facadePortalLegalActs.featuredTitle}</h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((t) => (
+            <TemplateCardItem key={t.id} template={t} />
+          ))}
+        </ul>
+      </section>
+
       <WorkflowSections phaseLabels={phaseLabels} templatesByPhase={templatesByPhase} phases={phases} />
 
       <section className="portal-card space-y-4 p-4">
@@ -202,31 +214,37 @@ function WorkflowSections({
           <h2 className="text-lg text-[var(--scorp-gold)]">{phaseLabels[phase] ?? phase}</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {(templatesByPhase[phase] ?? []).map((t) => (
-              <li key={t.id}>
-                <Link
-                  href={`/portal/tools/legal-acts/new?templateKey=${encodeURIComponent(t.id)}`}
-                  className="block rounded border border-[var(--scorp-border)] p-3 text-sm hover:border-[var(--scorp-gold)]"
-                >
-                  <span className="text-white">{t.title}</span>
-                  <p className="mt-1 text-xs text-[var(--scorp-muted)]">{t.summary}</p>
-                  {t.articleBadges.length > 0 ? (
-                    <p className="mt-2 flex flex-wrap gap-1">
-                      {t.articleBadges.map((b) => (
-                        <span
-                          key={b}
-                          className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-[var(--scorp-gold)]"
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
-                </Link>
-              </li>
+              <TemplateCardItem key={t.id} template={t} />
             ))}
           </ul>
         </section>
       ))}
     </>
+  );
+}
+
+function TemplateCardItem({ template: t }: { template: TemplateCard }) {
+  return (
+    <li>
+      <Link
+        href={`/portal/tools/legal-acts/new?templateKey=${encodeURIComponent(t.id)}`}
+        className="block rounded border border-[var(--scorp-border)] p-3 text-sm hover:border-[var(--scorp-gold)]"
+      >
+        <span className="text-white">{t.title}</span>
+        <p className="mt-1 text-xs text-[var(--scorp-muted)]">{t.summary}</p>
+        {t.articleBadges.length > 0 ? (
+          <p className="mt-2 flex flex-wrap gap-1">
+            {t.articleBadges.map((b) => (
+              <span
+                key={b}
+                className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-[var(--scorp-gold)]"
+              >
+                {b}
+              </span>
+            ))}
+          </p>
+        ) : null}
+      </Link>
+    </li>
   );
 }

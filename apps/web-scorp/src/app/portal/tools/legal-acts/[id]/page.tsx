@@ -7,6 +7,7 @@ import { loadLegalActCatalog, getLegalActTemplate } from "@/lib/legal-acts/legal
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import { buildFontFaceCss } from "@/lib/contracts/contract-signature-html";
 import { buildLegalBasisBlock } from "@/lib/legal-acts/legal-act-legal-basis";
+import { hasFreeSender, resolveSenderMode } from "@/lib/legal-acts/legal-act-sender";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import { enrichParamsWithActContext, loadLegalActRenderBlocks } from "@/lib/legal-acts/legal-act-render";
@@ -52,6 +53,7 @@ export default async function LegalActEditorPage({ params }: { params: Promise<{
     "Cabinet S·CORP.";
   if (!String(initialParams.actDate ?? "").trim()) initialParams.actDate = today;
   if (!String(initialParams.attorneyName ?? "").trim()) initialParams.attorneyName = attorneyDisplay;
+  if (hasFreeSender(row.templateKey)) initialParams.senderMode = resolveSenderMode(initialParams);
   const clientName = String(initialParams.clientDisplayName ?? "").trim();
   if (clientName && !String(initialParams.clientSignatoryName ?? "").trim()) {
     initialParams.clientSignatoryName = clientName;
