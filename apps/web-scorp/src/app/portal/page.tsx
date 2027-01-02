@@ -22,6 +22,8 @@ import { loadPortalCockpitMetrics } from "@/lib/portal/cockpit-metrics";
 import { canReviewAccountClaimsAsCabinet } from "@/lib/portal/claim-review-access";
 import { PatronBriefing } from "@/components/portal/PatronBriefing";
 import { loadPatronBriefing } from "@/lib/portal/load-patron-briefing";
+import { RecentMattersStrip } from "@/components/portal/RecentMattersStrip";
+import { loadRecentMatters } from "@/lib/portal/load-recent-matters";
 import { PocketTerminalCard } from "@/components/portal/PocketTerminalCard";
 import { buildMatterListWhere } from "@/lib/matter-list-query";
 import { loadClientOrgContext } from "@/lib/org/client-org-context";
@@ -37,6 +39,7 @@ export default async function PortalHome() {
   const showPatronBriefing =
     staff && (hasMinRole(user.siteRole, SiteRole.MANAGER) || user.isCeo);
   const patronBriefing = showPatronBriefing ? await loadPatronBriefing() : null;
+  const recentMatters = staff ? await loadRecentMatters(user) : [];
   const name = resolveDisplayName(user, session);
   const matterSpan = hasMinRole(user.siteRole, SiteRole.CLIENT)
     ? await matterPortalCardSpan(user)
@@ -194,6 +197,7 @@ export default async function PortalHome() {
           />
         )}
       </PortalGridReveal>
+      {staff ? <RecentMattersStrip matters={recentMatters} /> : null}
     </div>
   );
 }

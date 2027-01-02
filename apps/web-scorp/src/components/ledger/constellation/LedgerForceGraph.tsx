@@ -62,6 +62,33 @@ const CATEGORY_COLORS: Record<string, string> = {
   OBSERVATION: "#5ec9a8",
 };
 
+/** Nom mis en avant (survol ou sélection), dessiné par-dessus tout le graphe. */
+type SpotlightLabel = { text: string; x: number; y: number; kind: LedgerNodeKind; color: string };
+
+function paintSpotlightLabel(ctx: CanvasRenderingContext2D, label: SpotlightLabel, globalScale: number) {
+  const unit = 1 / globalScale;
+  const glyph = 12 * unit;
+  const padX = 7 * unit;
+  const gap = 5 * unit;
+  const height = 22 * unit;
+  ctx.save();
+  ctx.font = `600 ${13 * unit}px "JetBrains Mono", ui-monospace, monospace`;
+  const width = padX * 2 + glyph + gap + ctx.measureText(label.text).width;
+  const left = label.x - width / 2;
+  const midY = label.y + height / 2;
+  ctx.fillStyle = "rgba(5, 5, 6, 0.94)";
+  ctx.fillRect(left, label.y, width, height);
+  ctx.strokeStyle = "rgba(201, 162, 39, 0.9)";
+  ctx.lineWidth = unit;
+  ctx.strokeRect(left, label.y, width, height);
+  drawLedgerKindGlyph(ctx, label.kind, left + padX + glyph / 2, midY, glyph, label.color, globalScale);
+  ctx.fillStyle = "#f2cf5b";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label.text, left + padX + glyph + gap, midY);
+  ctx.restore();
+}
+
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false });
 
 type GraphData = { nodes: LedgerGraphNode[]; links: LedgerGraphLink[]; revision?: string };
@@ -401,6 +428,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const viewportRef = useRef<CortexViewport>({ k: 1, x: 0, y: 0 });
   const labelPlacedRef = useRef<LabelRect[]>([]);
   const edgeLabelCountRef = useRef({ n: 0 });
+  const spotlightLabelsRef = useRef<SpotlightLabel[]>([]);
   const canvasSizeRef = useRef(canvasSize);
   canvasSizeRef.current = canvasSize;
 
@@ -1104,7 +1132,20 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         focusDepth,
       });
 
-      if (showLabel && n.label) {
+      const spotlightCenter = n.id === spotlightCenterId || isHovered;
+      if (spotlightCenter && n.label) {
+        // Sous le nœud : la fiche de survol occupe déjà le dessus.
+        spotlightLabelsRef.current.push({
+          text: n.label,
+          x: px,
+          y: py + r + 8 / globalScale,
+          kind: n.kind as LedgerNodeKind,
+          color: kindColor,
+        });
+      } else if (showLabel && n.label) {
+        // Au-delà des voisins directs, les noms s'effacent sans réserver de place.
+        const faded = spotlightActive && spotDist !== 1 && !emphasized;
+        const labelAlpha = (faded ? 0.15 : 1) * clarity;
         const fontSize = Math.min(13, Math.max(8, 10 / globalScale));
         ctx.font = `${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
         const cx = centroidRef.current.x;
@@ -1133,7 +1174,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         let labelY = baseLabelY - blockH / 2;
         let drawLabel = true;
 
-        if (!emphasized && !isHovered) {
+        if (!emphasized && !faded) {
           const resolved = resolveLabelOffset(
             labelX,
             labelY,
@@ -1159,12 +1200,12 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
             startX + glyphSize / 2,
             midY,
             glyphSize,
-            kindColor,
+            faded ? hexAlpha(kindColor, labelAlpha) : kindColor,
             globalScale,
           );
           ctx.shadowColor = "rgba(0,0,0,0.85)";
           ctx.shadowBlur = 4 / globalScale;
-          ctx.fillStyle = `rgba(240, 235, 227, ${0.92 * clarity})`;
+          ctx.fillStyle = `rgba(240, 235, 227, ${0.92 * labelAlpha})`;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillText(text, startX + glyphSize + 4 / globalScale, midY);
@@ -1173,7 +1214,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
             const sub = nodeSubMetaLine(n);
             if (sub && sub !== text) {
               ctx.font = `${Math.max(6, 7 / globalScale)}px "JetBrains Mono", ui-monospace, monospace`;
-              ctx.fillStyle = `rgba(180, 175, 168, ${0.85 * clarity})`;
+              ctx.fillStyle = `rgba(180, 175, 168, ${0.85 * labelAlpha})`;
               ctx.fillText(sub, startX + glyphSize + 4 / globalScale, midY + fontSize * 0.95);
             }
           }
@@ -1317,6 +1358,10 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         onRenderFramePre={() => {
           labelPlacedRef.current = [];
           edgeLabelCountRef.current.n = 0;
+          spotlightLabelsRef.current = [];
+        }}
+        onRenderFramePost={(ctx, globalScale) => {
+          for (const label of spotlightLabelsRef.current) paintSpotlightLabel(ctx, label, globalScale);
         }}
         onZoom={(transform: { k: number; x: number; y: number }) => {
           viewportRef.current = { k: transform.k, x: transform.x, y: transform.y };
