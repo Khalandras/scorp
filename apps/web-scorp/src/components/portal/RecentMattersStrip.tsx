@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
+import { shortMatterTitle } from "@/lib/portal/short-matter-title";
 import { matterStatusLabel } from "@/lib/matter-labels";
 import type { RecentMatter } from "@/lib/portal/load-recent-matters";
 import { MatterStatus } from "@khalandras/db-scorp";
@@ -25,7 +26,7 @@ export function RecentMattersStrip({ matters }: { matters: RecentMatter[] }) {
               className="scorp-card-lift scorp-focus-ring portal-card portal-card--holo flex h-full flex-col p-3"
             >
               <span className="font-portal-mono truncate text-xs text-[var(--scorp-muted)]">{m.number}</span>
-              <span className="mt-1.5 line-clamp-2 text-sm font-medium leading-snug text-white">{m.title}</span>
+              <span className="mt-1.5 line-clamp-2 text-sm font-medium leading-snug text-white">{shortMatterTitle(m.title, m.clientName)}</span>
               <span className="mt-1 truncate text-sm text-[var(--scorp-gold)]">
                 {m.clientName ?? "Client non renseigné"}
               </span>

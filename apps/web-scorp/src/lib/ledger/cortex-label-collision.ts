@@ -30,6 +30,7 @@ const OFFSETS: [number, number][] = [
 /**
  * Choisit un décalage pour éviter les collisions avec les boîtes déjà placées ce frame.
  * Retourne null si le libellé doit être masqué (priorité trop faible).
+ * `spreads` élargit la recherche : chaque facteur multiplie les décalages essayés.
  */
 export function resolveLabelOffset(
   baseX: number,
@@ -39,12 +40,17 @@ export function resolveLabelOffset(
   priority: number,
   placed: LabelRect[],
   minPriorityToHide: number,
+  spreads: readonly number[] = [1],
 ): { x: number; y: number } | null {
-  for (const [ox, oy] of OFFSETS) {
-    const candidate: LabelRect = { x: baseX + ox, y: baseY + oy, w, h, priority };
-    if (!placed.some((p) => overlaps(candidate, p, 2))) {
-      placed.push(candidate);
-      return { x: baseX + ox, y: baseY + oy };
+  for (const spread of spreads) {
+    for (const [ox, oy] of OFFSETS) {
+      const x = baseX + ox * spread;
+      const y = baseY + oy * spread;
+      const candidate: LabelRect = { x, y, w, h, priority };
+      if (!placed.some((p) => overlaps(candidate, p, 2))) {
+        placed.push(candidate);
+        return { x, y };
+      }
     }
   }
   if (priority < minPriorityToHide) return null;

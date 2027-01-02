@@ -29,6 +29,7 @@ import {
 } from "@/lib/ledger/cortex-layout-modes";
 import {
   isPointInGraphViewport,
+  MAX_EDGE_LABELS_PER_FRAME,
   resolveLabelOffset,
   tryPlaceEdgeLabelRect,
   type LabelRect,
@@ -65,16 +66,48 @@ const CATEGORY_COLORS: Record<string, string> = {
 /** Nom mis en avant (survol ou sélection), dessiné par-dessus tout le graphe. */
 type SpotlightLabel = { text: string; x: number; y: number; kind: LedgerNodeKind; color: string };
 
-function paintSpotlightLabel(ctx: CanvasRenderingContext2D, label: SpotlightLabel, globalScale: number) {
+/** Libellé d'un lien du nœud mis en avant, posé après les noms s'il reste de la place. */
+type SpotlightEdgeLabel = { text: string; x: number; y: number; color: string };
+
+function spotlightLabelBox(ctx: CanvasRenderingContext2D, label: SpotlightLabel, globalScale: number) {
   const unit = 1 / globalScale;
   const glyph = 12 * unit;
   const padX = 7 * unit;
   const gap = 5 * unit;
   const height = 22 * unit;
-  ctx.save();
   ctx.font = `600 ${13 * unit}px "JetBrains Mono", ui-monospace, monospace`;
   const width = padX * 2 + glyph + gap + ctx.measureText(label.text).width;
-  const left = label.x - width / 2;
+  return { unit, glyph, padX, gap, height, width, left: label.x - width / 2 };
+}
+
+function paintSpotlightEdgeLabels(
+  ctx: CanvasRenderingContext2D,
+  labels: SpotlightEdgeLabel[],
+  placed: LabelRect[],
+  globalScale: number,
+) {
+  ctx.save();
+  ctx.font = `${Math.max(7, 8 / globalScale)}px "JetBrains Mono", ui-monospace, monospace`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  let painted = 0;
+  for (const label of labels) {
+    if (painted >= MAX_EDGE_LABELS_PER_FRAME) break;
+    const w = ctx.measureText(label.text).width + 6 / globalScale;
+    const h = Math.max(8, 10 / globalScale);
+    // Seuil infini : sans place libre, le libellé est masqué plutôt que superposé.
+    const spot = resolveLabelOffset(label.x - w / 2, label.y - h / 2, w, h, 0, placed, Infinity);
+    if (!spot) continue;
+    ctx.fillStyle = hexAlpha(label.color, 0.88);
+    ctx.fillText(label.text, spot.x + w / 2, spot.y + h / 2);
+    painted += 1;
+  }
+  ctx.restore();
+}
+
+function paintSpotlightLabel(ctx: CanvasRenderingContext2D, label: SpotlightLabel, globalScale: number) {
+  ctx.save();
+  const { unit, glyph, padX, gap, height, width, left } = spotlightLabelBox(ctx, label, globalScale);
   const midY = label.y + height / 2;
   ctx.fillStyle = "rgba(5, 5, 6, 0.94)";
   ctx.fillRect(left, label.y, width, height);
@@ -428,7 +461,8 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
   const viewportRef = useRef<CortexViewport>({ k: 1, x: 0, y: 0 });
   const labelPlacedRef = useRef<LabelRect[]>([]);
   const edgeLabelCountRef = useRef({ n: 0 });
-  const spotlightLabelsRef = useRef<SpotlightLabel[]>([]);
+  const spotlightLabelsRef = useRef(new Map<string, SpotlightLabel>());
+  const spotlightEdgeLabelsRef = useRef<SpotlightEdgeLabel[]>([]);
   const canvasSizeRef = useRef(canvasSize);
   canvasSizeRef.current = canvasSize;
 
@@ -917,10 +951,17 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
       ctx.lineWidth = 0.5 / globalScale;
       strokeQuadratic(ctx, srcPt, dendCp, tgtPt);
 
-      const showEdgeSpotlight = spotlightActive && rank === "rank1";
+      if (linkIncidentsSpotlight && inViewport) {
+        spotlightEdgeLabelsRef.current.push({
+          text: l.label ?? shortEdgeLabel(l.category),
+          x: mid.x,
+          y: mid.y - 5 / globalScale,
+          color: catColor,
+        });
+      }
       const showEdgeZoom =
-        globalScale >= 2.2 && inViewport && zoomTier >= 3 && rank === "rest";
-      if (showEdgeSpotlight || showEdgeZoom) {
+        !spotlightActive && globalScale >= 2.2 && inViewport && zoomTier >= 3 && rank === "rest";
+      if (showEdgeZoom) {
         const edgeLabel = l.label ?? shortEdgeLabel(l.category);
         ctx.font = `${Math.max(7, 8 / globalScale)}px "JetBrains Mono", ui-monospace, monospace`;
         ctx.textAlign = "center";
@@ -928,28 +969,18 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         const metrics = ctx.measureText(edgeLabel);
         const blockW = metrics.width + 6 / globalScale;
         const blockH = Math.max(8, 10 / globalScale);
-        let drawX = mid.x;
-        let drawY = mid.y - 5 / globalScale;
-        let ok = true;
-        if (showEdgeZoom && !showEdgeSpotlight) {
-          const placed = tryPlaceEdgeLabelRect(
-            mid.x - blockW / 2,
-            mid.y - blockH / 2 - 5 / globalScale,
-            blockW,
-            blockH,
-            120,
-            labelPlacedRef.current,
-            edgeLabelCountRef.current,
-          );
-          if (!placed) ok = false;
-          else {
-            drawX = placed.x + blockW / 2;
-            drawY = placed.y + blockH / 2;
-          }
-        }
-        if (ok) {
-          ctx.fillStyle = hexAlpha(catColor, showEdgeSpotlight ? 0.88 : 0.72);
-          ctx.fillText(edgeLabel, drawX, drawY);
+        const placed = tryPlaceEdgeLabelRect(
+          mid.x - blockW / 2,
+          mid.y - blockH / 2 - 5 / globalScale,
+          blockW,
+          blockH,
+          120,
+          labelPlacedRef.current,
+          edgeLabelCountRef.current,
+        );
+        if (placed) {
+          ctx.fillStyle = hexAlpha(catColor, 0.72);
+          ctx.fillText(edgeLabel, placed.x + blockW / 2, placed.y + blockH / 2);
         }
         ctx.textAlign = "left";
       }
@@ -1132,16 +1163,10 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
         focusDepth,
       });
 
-      const spotlightCenter = n.id === spotlightCenterId || isHovered;
-      if (spotlightCenter && n.label) {
-        // Sous le nœud : la fiche de survol occupe déjà le dessus.
-        spotlightLabelsRef.current.push({
-          text: n.label,
-          x: px,
-          y: py + r + 8 / globalScale,
-          kind: n.kind as LedgerNodeKind,
-          color: kindColor,
-        });
+      const spotlightLabel = spotlightLabelsRef.current.get(n.id);
+      if (spotlightLabel) {
+        // Nom dessiné en fin d'image, avec la couleur du mode en cours.
+        spotlightLabel.color = kindColor;
       } else if (showLabel && n.label) {
         // Au-delà des voisins directs, les noms s'effacent sans réserver de place.
         const faded = spotlightActive && spotDist !== 1 && !emphasized;
@@ -1183,6 +1208,7 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
             priority,
             labelPlacedRef.current,
             minLabelPriorityToShow(zoomTier, degree),
+            spotlightActive ? [1, 2, 3] : undefined,
           );
           if (!resolved) drawLabel = false;
           else {
@@ -1355,13 +1381,35 @@ export const LedgerForceGraph = forwardRef(function LedgerForceGraph(
           if (coords) setHoverLink({ link: l, x: coords.x, y: coords.y });
         }}
         onEngineTick={onEngineTick}
-        onRenderFramePre={() => {
+        onRenderFramePre={(ctx, globalScale) => {
           labelPlacedRef.current = [];
           edgeLabelCountRef.current.n = 0;
-          spotlightLabelsRef.current = [];
+          spotlightEdgeLabelsRef.current = [];
+          spotlightLabelsRef.current.clear();
+          // Place du nom mis en avant réservée avant tout le reste, sous le nœud.
+          for (const id of new Set([spotlightCenterId, hoverNodeId])) {
+            const n = id ? nodeByIdRef.current.get(id) : undefined;
+            if (!n?.label || typeof n.x !== "number" || typeof n.y !== "number") continue;
+            const z = n.z ?? 0;
+            const ptr = pointerCurrentRef.current;
+            const r = somaRadius(degreeMap.get(n.id) ?? 0) * depthScaleFromZ(z);
+            const label: SpotlightLabel = {
+              text: n.label,
+              x: n.x + ptr.x * 8 * z,
+              y: n.y + ptr.y * 8 * z + r + 8 / globalScale,
+              kind: n.kind as LedgerNodeKind,
+              color: palette.nodes[n.kind] ?? "#b8860b",
+            };
+            ctx.save();
+            const box = spotlightLabelBox(ctx, label, globalScale);
+            ctx.restore();
+            spotlightLabelsRef.current.set(n.id, label);
+            labelPlacedRef.current.push({ x: box.left, y: label.y, w: box.width, h: box.height, priority: 1000 });
+          }
         }}
         onRenderFramePost={(ctx, globalScale) => {
-          for (const label of spotlightLabelsRef.current) paintSpotlightLabel(ctx, label, globalScale);
+          paintSpotlightEdgeLabels(ctx, spotlightEdgeLabelsRef.current, labelPlacedRef.current, globalScale);
+          for (const label of spotlightLabelsRef.current.values()) paintSpotlightLabel(ctx, label, globalScale);
         }}
         onZoom={(transform: { k: number; x: number; y: number }) => {
           viewportRef.current = { k: transform.k, x: transform.x, y: transform.y };
