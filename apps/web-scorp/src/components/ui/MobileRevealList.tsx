@@ -35,13 +35,16 @@ export function MobileRevealList({
         ))}
       </Tag>
       {remaining > 0 ? (
-        <button
-          type="button"
-          className="scorp-btn-ghost mt-4 w-full px-4 py-3 text-sm sm:hidden"
-          onClick={() => setReveal({ resetKey, limit: limit + STEP })}
-        >
-          Voir plus ({remaining} restant{remaining > 1 ? "s" : ""})
-        </button>
+        // Conteneur dédié : .scorp-btn-ghost impose son display et annulerait sm:hidden.
+        <div className="mt-4 sm:hidden">
+          <button
+            type="button"
+            className="scorp-btn-ghost w-full px-4 py-3 text-sm"
+            onClick={() => setReveal({ resetKey, limit: limit + STEP })}
+          >
+            Voir plus ({remaining} restant{remaining > 1 ? "s" : ""})
+          </button>
+        </div>
       ) : null}
     </>
   );
