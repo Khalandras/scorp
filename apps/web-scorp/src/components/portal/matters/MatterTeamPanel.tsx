@@ -54,7 +54,7 @@ export function MatterTeamPanel({ matterId, assignments, staffOptions, canManage
             ))}
           </select>
           <select name="role" defaultValue="ASSOCIATE" className="w-auto">
-            <option value="LEAD">En charge</option>
+            <option value="LEAD">Avocat référent</option>
             <option value="ASSOCIATE">Associé</option>
             <option value="REVIEWER">Relecteur</option>
           </select>

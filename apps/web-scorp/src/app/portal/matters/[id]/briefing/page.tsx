@@ -32,7 +32,7 @@ export default async function MatterBriefingPage({ params }: { params: Promise<{
       kicker="Briefing"
       subtitle={
         <>
-          Client : {clientName} · Lead : {leadName}
+          Client : {clientName} · Avocat référent : {leadName}
         </>
       }
     >

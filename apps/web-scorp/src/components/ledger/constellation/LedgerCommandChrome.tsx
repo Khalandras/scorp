@@ -293,7 +293,7 @@ export function LedgerCommandChrome({
             className="ledger-btn text-[10px]"
             onClick={() => setScopeOpen((v) => !v)}
           >
-            Scope ▾
+            Périmètre ▾
           </button>
           {scopeOpen ? (
             <div className="absolute right-0 top-full z-40 mt-1 min-w-[12rem] border border-[var(--ledger-border)] bg-[var(--ledger-surface)] p-2 shadow-lg">

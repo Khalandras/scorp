@@ -67,7 +67,7 @@ export function MattersToolbar({ user, params }: Props) {
         className="text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
         onClick={() => setAdvancedOpen((v) => !v)}
       >
-        {advancedOpen ? "Masquer les filtres serveur" : "Filtres avancés (serveur)"}
+        {advancedOpen ? "Masquer les filtres avancés" : "Filtres avancés"}
       </button>
 
       {advancedOpen ? (

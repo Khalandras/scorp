@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HealthDiamond } from "@/components/portal/crm/HealthDiamond";
 import { PortalTransitionLink } from "@/components/navigation/PortalTransitionLink";
 import { OrgDocumentCreateChooser } from "@/components/portal/contracts/OrgDocumentCreateChooser";
 
@@ -63,8 +64,6 @@ export function EmployerOrgCard({
   healthHint?: string;
   onQuickPreview?: () => void;
 }) {
-  const healthDot =
-    healthStatus === "red" ? "🔴" : healthStatus === "orange" ? "🟠" : "🟢";
   const logoUrl = logoStorageKey
     ? `/api/portal/employer-orgs/${id}/logo?v=${encodeURIComponent(logoStorageKey)}`
     : null;
@@ -80,7 +79,7 @@ export function EmployerOrgCard({
         <span className="sr-only">Ouvrir le dossier</span>
       </PortalTransitionLink>
       <span
-        className="pointer-events-none absolute right-3 top-3 z-[2] text-sm text-[var(--scorp-muted)] transition-colors group-hover:text-[var(--scorp-gold)]"
+        className="pointer-events-none !absolute right-3 top-3 z-[2] text-sm text-[var(--scorp-muted)] transition-colors group-hover:text-[var(--scorp-gold)]"
         aria-hidden
       >
         ↗
@@ -100,9 +99,7 @@ export function EmployerOrgCard({
           </div>
           <div className="min-w-0 flex-1 pr-6">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-sm" title={healthHint}>
-                {healthDot}
-              </span>
+              <HealthDiamond status={healthStatus} hint={healthHint} />
               <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
               {accountTier === "S" ? (
                 <span className="rounded border border-[var(--scorp-gold)]/50 px-1 py-0.5 font-portal-mono text-xs uppercase tracking-wide text-[var(--scorp-gold)]">

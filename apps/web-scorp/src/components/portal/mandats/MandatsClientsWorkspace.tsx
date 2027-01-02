@@ -10,6 +10,7 @@ import {
   useScrollActiveTabIntoView,
 } from "@/lib/portal/use-scroll-active-tab";
 import { EmployerOrgCard } from "@/components/portal/contracts/EmployerOrgCard";
+import { HealthDiamond } from "@/components/portal/crm/HealthDiamond";
 import { OrgQuickDrawer } from "@/components/portal/crm/OrgQuickDrawer";
 import { NewMandatPanel } from "@/components/portal/mandats/NewMandatPanel";
 import { StructuresToolbar, type StructuresQuickFilter } from "@/components/portal/mandats/StructuresToolbar";
@@ -100,16 +101,13 @@ function PipelineCard({
   onPreview: () => void;
   onStageChange: (orgId: string, stage: string) => void;
 }) {
-  const healthDot =
-    org.healthStatus === "red" ? "🔴" : org.healthStatus === "orange" ? "🟠" : "🟢";
-
   return (
     <div className="rounded border border-white/10 bg-black/20 p-2 text-xs">
       <div className="flex items-start justify-between gap-1">
         <button type="button" className="scorp-link text-left text-white" onClick={onPreview}>
           {org.displayName}
         </button>
-        <span title={org.healthHint}>{healthDot}</span>
+        <HealthDiamond status={org.healthStatus} hint={org.healthHint} />
       </div>
       {staff ? (
         <select

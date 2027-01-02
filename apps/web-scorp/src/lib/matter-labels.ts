@@ -15,7 +15,7 @@ export const matterStatusLabel: Record<MatterStatus, string> = {
 };
 
 export const assignmentRoleLabel: Record<AssignmentRole, string> = {
-  LEAD: "En charge",
+  LEAD: "Avocat référent",
   ASSOCIATE: "Associé",
   REVIEWER: "Relecteur",
 };

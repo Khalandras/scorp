@@ -41,9 +41,9 @@ export function PortalCockpitMetricsBar({
 }) {
   return (
     <div className="mb-5 grid grid-flow-row-dense gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <Metric href="/portal/inbox" label="Inbox en attente" value={metrics.waitingInboxCount} pulse />
+      <Metric href="/portal/inbox" label="Messages en attente" value={metrics.waitingInboxCount} pulse />
       <Metric href="/portal/agenda" label="Échéances 7 j" value={metrics.urgentDeadlinesCount} />
-      <Metric href="/portal/matters?assigned=all" label="Sans lead" value={metrics.unassignedMattersCount} />
+      <Metric href="/portal/matters?assigned=all" label="Sans référent" value={metrics.unassignedMattersCount} />
       <Metric href={b2bHref} label="B2B en cours" value={metrics.pendingB2bCount} />
       {accountClaimsHref ? (
         <Metric

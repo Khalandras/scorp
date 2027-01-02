@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AssignmentRole } from "@khalandras/db-scorp";
+import type { AssignmentRole } from "@khalandras/db-scorp";
+import { assignmentRoleLabel } from "@/lib/matter-labels";
 
 type Actor = {
   role: AssignmentRole;
@@ -25,7 +26,7 @@ export function MatterActorsBar({
       ) : null}
       {actors.map((a) => (
         <span key={a.userId} className="rounded border border-[var(--scorp-border)] px-2 py-1 text-white/90">
-          {a.role === AssignmentRole.LEAD ? "Lead" : a.role} · {a.name}
+          {assignmentRoleLabel[a.role]} · {a.name}
         </span>
       ))}
     </div>

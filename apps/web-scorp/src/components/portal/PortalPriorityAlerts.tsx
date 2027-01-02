@@ -55,7 +55,7 @@ export function PortalPriorityAlerts({
   if (metrics.unassignedMattersCount > 0) {
     tiles.push({
       href: "/portal/matters?assigned=all",
-      label: "Dossiers sans lead",
+      label: "Dossiers sans référent",
       detail: `${metrics.unassignedMattersCount} sans responsable`,
     });
   }
