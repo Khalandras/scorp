@@ -104,9 +104,12 @@ export function PortalNotificationBell() {
     const el = buttonRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const panelWidth = Math.min(20 * rem, window.innerWidth - 2 * rem);
     setPanelCoords({
       top: r.bottom + 8,
-      right: Math.max(8, window.innerWidth - r.right),
+      // Sur mobile, recale le panneau (20rem max) pour qu'il ne sorte pas à gauche.
+      right: Math.max(8, Math.min(window.innerWidth - r.right, window.innerWidth - panelWidth - 8)),
     });
   }, []);
 
