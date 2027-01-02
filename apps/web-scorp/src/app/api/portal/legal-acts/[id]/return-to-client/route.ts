@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ProcedureActStatus, scorpDb } from "@khalandras/db-scorp";
+import { notifyClientActAuthor } from "@/lib/legal-acts/client-act-alerts";
 import { clientActState, isClientOriginAct } from "@/lib/legal-acts/client-act-state";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
@@ -33,5 +34,6 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     },
   });
   if (res.count !== 1) return NextResponse.json({ error: "not_submitted" }, { status: 409 });
+  await notifyClientActAuthor(act, "returned");
   return NextResponse.json({ ok: true });
 }

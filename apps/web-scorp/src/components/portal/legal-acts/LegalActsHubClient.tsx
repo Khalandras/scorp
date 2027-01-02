@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
 import { facadePortalLegalActs } from "@/content/facade";
@@ -55,7 +55,9 @@ export function LegalActsHubClient({
   const toast = useScorpToast();
   const router = useRouter();
   const sp = useSearchParams();
-  const [tab, setTab] = useState<TabId>("all");
+  const reviewAsked = sp.get("status") === "review";
+  const listRef = useRef<HTMLElement>(null);
+  const [tab, setTab] = useState<TabId>(reviewAsked ? "review" : "all");
   const [q, setQ] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
   const [acts, setActs] = useState<ActRow[]>([]);
@@ -67,6 +69,16 @@ export function LegalActsHubClient({
       router.replace("/portal/tools/legal-acts");
     }
   }, [sp, toast, router]);
+
+  // Arrivée depuis une alerte : ouvrir directement la liste à valider.
+  const [lastAsked, setLastAsked] = useState(reviewAsked);
+  if (reviewAsked !== lastAsked) {
+    setLastAsked(reviewAsked);
+    if (reviewAsked) setTab("review");
+  }
+  useEffect(() => {
+    if (reviewAsked) listRef.current?.scrollIntoView({ block: "start" });
+  }, [reviewAsked]);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQ(q.trim()), 350);
@@ -133,7 +145,7 @@ export function LegalActsHubClient({
 
       <WorkflowSections phaseLabels={phaseLabels} templatesByPhase={templatesByPhase} phases={phases} />
 
-      <section className="portal-card space-y-4 p-4">
+      <section ref={listRef} className="portal-card space-y-4 p-4">
         <h2 className="text-lg text-[var(--scorp-gold)]">Classeur</h2>
         <p className="text-xs text-[var(--scorp-muted)]">
           Finalisé = statut FINAL ou au moins une planche JPEG générée.

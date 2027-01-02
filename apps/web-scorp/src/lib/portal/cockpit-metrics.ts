@@ -2,6 +2,7 @@ import { buildB2bCounterpartyAttentionWhere } from "@/lib/b2b/b2b-counterparty-a
 import { buildB2bAgreementListWhere } from "@/lib/b2b/b2b-agreement-list-where";
 import { orgIdsWithB2bPortalAccess } from "@/lib/b2b/b2b-membership-org-ids";
 import { isContractsStaff } from "@/lib/contracts/access";
+import { loadClientActNews, loadClientActReviewQueue } from "@/lib/legal-acts/client-act-alerts";
 import { inboxListWhere, isInboxStaff } from "@/lib/inbox/inbox-access";
 import {
   canViewAllMatters,
@@ -31,6 +32,10 @@ export type PortalCockpitMetrics = {
   pendingAccountClaimsCount: number;
   pendingPatronOrgClaimsCount: number;
   selfServiceOrgsUnacknowledged: number;
+  /** Actes remis par des clients, à valider (cabinet). */
+  clientActsReviewCount: number;
+  /** Actes validés ou renvoyés, pas encore ouverts (client). */
+  clientActsNewsCount: number;
 };
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -93,6 +98,8 @@ export async function loadPortalCockpitMetrics(
     pendingAccountClaimsCount,
     pendingPatronOrgClaimsCount,
     selfServiceOrgsUnacknowledged,
+    clientActsReview,
+    clientActsNews,
   ] =
     await Promise.all([
       scorpDb.inboxThread.count({
@@ -106,6 +113,8 @@ export async function loadPortalCockpitMetrics(
         ? countPendingEmployerClaimsForOrgs(manageableOrgs)
         : Promise.resolve(0),
       claimsReviewer ? countUnacknowledgedSelfServiceOrgs() : Promise.resolve(0),
+      loadClientActReviewQueue(user),
+      loadClientActNews(user),
     ]);
 
   return {
@@ -116,5 +125,7 @@ export async function loadPortalCockpitMetrics(
     pendingAccountClaimsCount,
     pendingPatronOrgClaimsCount,
     selfServiceOrgsUnacknowledged,
+    clientActsReviewCount: clientActsReview.count,
+    clientActsNewsCount: clientActsNews.length,
   };
 }

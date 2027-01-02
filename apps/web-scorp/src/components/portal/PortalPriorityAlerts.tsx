@@ -10,7 +10,9 @@ function hasAnyAlert(m: PortalCockpitMetrics): boolean {
     m.unassignedMattersCount > 0 ||
     m.pendingAccountClaimsCount > 0 ||
     m.pendingPatronOrgClaimsCount > 0 ||
-    m.selfServiceOrgsUnacknowledged > 0
+    m.selfServiceOrgsUnacknowledged > 0 ||
+    m.clientActsReviewCount > 0 ||
+    m.clientActsNewsCount > 0
   );
 }
 
@@ -36,6 +38,20 @@ export function PortalPriorityAlerts({
       href: "/portal/inbox",
       label: clientFacing ? facadePortalNav.inboxClient : facadePortalNav.inboxStaff,
       detail: `${metrics.waitingInboxCount} en attente de réponse`,
+    });
+  }
+  if (metrics.clientActsReviewCount > 0) {
+    tiles.push({
+      href: "/portal/tools/legal-acts?status=review",
+      label: "Actes clients",
+      detail: `${metrics.clientActsReviewCount} à valider`,
+    });
+  }
+  if (metrics.clientActsNewsCount > 0) {
+    tiles.push({
+      href: "/portal/actes",
+      label: "Mes actes",
+      detail: `Réponse du cabinet : ${metrics.clientActsNewsCount}`,
     });
   }
   if (metrics.urgentDeadlinesCount > 0) {

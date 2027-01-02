@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
+import { applyNavBadges, PORTAL_NAV_BADGES_EVENT, type PortalNavBadges } from "@/lib/portal/portal-nav-badges";
 import type { PortalNavSection } from "@/lib/portal-nav";
 import { PortalBootSequence } from "@/components/portal/PortalBootSequence";
 import { PortalNavDrawer } from "@/components/portal/PortalNavDrawer";
@@ -16,6 +18,13 @@ export function PortalShellChrome({
   skipPortalMotion?: boolean;
 }) {
   const { collapsed } = usePortalNavCollapse();
+  const [badges, setBadges] = useState<PortalNavBadges>({});
+  useEffect(() => {
+    const onBadges = (e: Event) => setBadges((e as CustomEvent<PortalNavBadges>).detail);
+    window.addEventListener(PORTAL_NAV_BADGES_EVENT, onBadges);
+    return () => window.removeEventListener(PORTAL_NAV_BADGES_EVENT, onBadges);
+  }, []);
+  const sections = useMemo(() => applyNavBadges(navSections, badges), [navSections, badges]);
   return (
     <>
       <PortalBootSequence skip={skipPortalMotion} />
@@ -25,11 +34,11 @@ export function PortalShellChrome({
             collapsed ? "w-fib-6" : "w-[14.5rem]"
           }`}
         >
-          <PortalSideNav sections={navSections} collapsed={collapsed} />
+          <PortalSideNav sections={sections} collapsed={collapsed} />
         </aside>
         <div className="min-w-0 flex-[1_1_var(--fib-ratio-major)] pt-fib-1 pb-fib-2 md:pt-fib-2 md:pb-fib-3">
           <div className="mb-fib-2 min-[901px]:hidden">
-            <PortalNavDrawer sections={navSections} />
+            <PortalNavDrawer sections={sections} />
           </div>
           {children}
         </div>

@@ -370,6 +370,7 @@ export const facadePortalNotifications = {
   empty: "Aucun signal pour le moment.",
   localDirty: "Modifications locales non enregistrées",
   visitorAccessPending: "Accès en cours d'examen",
+  clientActsReview: "Actes clients à valider : {count}",
   openMattersLabel: "{count} affaires ouvertes",
   adminAccessPending: "{count} demandes d'accès en attente",
   adminPatronPending: "{count} rattachements dirigeants en attente",

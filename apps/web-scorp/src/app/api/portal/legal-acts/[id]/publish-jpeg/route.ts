@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifyClientActAuthor } from "@/lib/legal-acts/client-act-alerts";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { publishProcedureActJpeg } from "@/lib/legal-acts/publish-procedure-act";
@@ -25,5 +26,6 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     return NextResponse.json({ error: result.error }, { status });
   }
 
+  await notifyClientActAuthor(act, "published");
   return NextResponse.json(result);
 }

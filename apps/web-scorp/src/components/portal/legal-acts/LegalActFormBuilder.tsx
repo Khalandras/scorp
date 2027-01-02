@@ -27,6 +27,7 @@ import {
   legalActPublishIssue,
   resolveSenderMode,
 } from "@/lib/legal-acts/legal-act-sender";
+import { PORTAL_ALERTS_REFRESH_EVENT } from "@/lib/portal/portal-nav-badges";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 import { WATERMARK_PRESET_LABELS } from "@/lib/legal-acts/legal-act-watermark";
 import {
@@ -244,6 +245,7 @@ export function LegalActFormBuilder(props: Props) {
       toast.error("Génération JPEG impossible.");
       return;
     }
+    window.dispatchEvent(new Event(PORTAL_ALERTS_REFRESH_EVENT));
     const data = (await res.json()) as {
       pageUrls: string[];
       discordMemo: string;

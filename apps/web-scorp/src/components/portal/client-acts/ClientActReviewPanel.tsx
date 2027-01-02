@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useScorpToast } from "@/components/motion/PortalMotionPrimitives";
 import { LegalActFormSection } from "@/components/portal/legal-acts/LegalActFormSection";
+import { PORTAL_ALERTS_REFRESH_EVENT } from "@/lib/portal/portal-nav-badges";
 
 export function ClientActReviewPanel({ actId, canReturn }: { actId: string; canReturn: boolean }) {
   const toast = useScorpToast();
@@ -24,6 +25,7 @@ export function ClientActReviewPanel({ actId, canReturn }: { actId: string; canR
       return;
     }
     toast.success("Acte renvoyé au client.");
+    window.dispatchEvent(new Event(PORTAL_ALERTS_REFRESH_EVENT));
     router.push("/portal/tools/legal-acts");
   }
 

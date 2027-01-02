@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clearClientActAlerts } from "@/lib/legal-acts/client-act-alerts";
 import { getLegalActApiUser } from "@/lib/legal-acts/legal-act-api-auth";
 import { canAccessProcedureAct } from "@/lib/legal-acts/procedure-act-access";
 import { mergeLegalActParams } from "@/lib/legal-acts/legal-act-params";
@@ -131,5 +132,6 @@ export async function DELETE(_request: Request, ctx: Ctx) {
   }
 
   await scorpDb.procedureAct.delete({ where: { id } });
+  if (isClientOriginAct(act)) await clearClientActAlerts(act.createdByUserId, id).catch(() => {});
   return NextResponse.json({ ok: true });
 }

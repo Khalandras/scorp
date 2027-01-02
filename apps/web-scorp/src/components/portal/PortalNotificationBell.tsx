@@ -8,9 +8,15 @@ import {
   PORTAL_DIRTY_CHANGE_EVENT,
   portalIsDirty,
 } from "@/lib/portal/portal-dirty-hold";
+import {
+  PORTAL_ALERTS_REFRESH_EVENT,
+  PORTAL_NAV_BADGES_EVENT,
+  type PortalNavBadges,
+} from "@/lib/portal/portal-nav-badges";
 import type { PortalNotificationItem } from "@/lib/portal/portal-notifications-summary";
 
 const READ_IDS_KEY = "scorp-portal-notif-read-ids";
+const POLL_MS = 60_000;
 const LOCAL_DIRTY_ID = "local-dirty";
 
 function loadReadIds(): Set<string> {
@@ -51,8 +57,12 @@ export function PortalNotificationBell() {
     try {
       const res = await fetch("/api/portal/notifications-summary", { credentials: "include" });
       if (!res.ok) return;
-      const body = (await res.json()) as { items?: PortalNotificationItem[] };
+      const body = (await res.json()) as {
+        items?: PortalNotificationItem[];
+        navBadges?: PortalNavBadges;
+      };
       setItems(Array.isArray(body.items) ? body.items : []);
+      window.dispatchEvent(new CustomEvent(PORTAL_NAV_BADGES_EVENT, { detail: body.navBadges ?? {} }));
     } catch {
       /* ignore */
     }
@@ -66,6 +76,18 @@ export function PortalNotificationBell() {
     window.addEventListener(PORTAL_DIRTY_CHANGE_EVENT, onDirty);
     return () => window.removeEventListener(PORTAL_DIRTY_CHANGE_EVENT, onDirty);
   }, [fetchSummary, refreshDirty]);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) void fetchSummary();
+    };
+    const id = window.setInterval(refresh, POLL_MS);
+    window.addEventListener(PORTAL_ALERTS_REFRESH_EVENT, refresh);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener(PORTAL_ALERTS_REFRESH_EVENT, refresh);
+    };
+  }, [fetchSummary]);
 
   useEffect(() => {
     if (open) void fetchSummary();

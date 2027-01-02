@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 import { ClientActForm } from "@/components/portal/client-acts/ClientActForm";
+import { ClientActSeen } from "@/components/portal/client-acts/ClientActSeen";
 import { PortalPageFrame } from "@/components/portal/PortalPageFrame";
 import { facadeClientActs } from "@/content/facade";
 import { buildFontFaceCss } from "@/lib/contracts/contract-signature-html";
@@ -88,6 +89,7 @@ export default async function ClientActPage({ params }: { params: Promise<{ id: 
 
   return (
     <PortalPageFrame title={template.title} kicker={facadeClientActs.kicker} subtitle={CLIENT_ACT_STATE_LABELS[state]}>
+      <ClientActSeen actId={act.id} />
       <Link href="/portal/actes" className="scorp-link text-xs">
         Retour à mes actes
       </Link>

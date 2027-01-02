@@ -42,8 +42,11 @@ function NavLinks({
                 : "text-[var(--scorp-muted)] hover:bg-[color-mix(in_srgb,var(--portal-cyber-accent)_6%,transparent)] hover:text-[var(--portal-cyber-accent)]"
             } ${pulse ? "portal-nav-link--pulse" : ""}`}
           >
-            <span className="shrink-0 text-[var(--portal-cyber-accent-dim)]">
+            <span className="relative shrink-0 text-[var(--portal-cyber-accent-dim)]">
               <PortalToolIcon kind={item.tool ?? "home"} className="h-4 w-4" />
+              {collapsed && item.badge ? (
+                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[var(--scorp-gold)]" aria-hidden />
+              ) : null}
             </span>
             {collapsed ? (
               <span className="sr-only">{item.label}</span>
@@ -52,6 +55,18 @@ function NavLinks({
                 {item.label}
               </span>
             )}
+            {item.badge ? (
+              <span
+                className={
+                  collapsed
+                    ? "sr-only"
+                    : "ml-auto flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-[var(--scorp-gold)] px-1 text-[10px] tabular-nums text-black"
+                }
+              >
+                {item.badge > 9 ? "9+" : item.badge}
+                <span className="sr-only"> à voir</span>
+              </span>
+            ) : null}
           </PortalTransitionLink>
         );
       })}
