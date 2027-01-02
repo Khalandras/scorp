@@ -38,7 +38,7 @@ export function CodeChapterSidebar({
               className={`block rounded px-2 py-1.5 ${active ? "bg-white/10 text-[var(--scorp-gold)]" : "text-[var(--scorp-muted)] hover:text-white"}`}
             >
               {ch.chapterPath}
-              <span className="ml-1 text-[10px] opacity-70">({ch.count})</span>
+              <span className="ml-1 text-xs opacity-70">({ch.count})</span>
             </Link>
           </li>
         );

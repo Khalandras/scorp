@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const COMPACT_CLASS =
-  "rounded border border-[var(--portal-border)] bg-transparent px-2 py-1 text-[10px] font-medium text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)] disabled:opacity-50";
+  "rounded border border-[var(--portal-border)] bg-transparent px-2 py-1 text-xs font-medium text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)] disabled:opacity-50";
 
 const DEFAULT_CLASS =
   "rounded bg-[var(--scorp-gold)]/90 px-4 py-2 text-sm font-medium text-black disabled:opacity-50";

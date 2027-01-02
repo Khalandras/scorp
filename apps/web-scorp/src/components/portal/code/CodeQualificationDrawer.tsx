@@ -63,7 +63,7 @@ export function CodeQualificationDrawer() {
             Fermer
           </button>
         </div>
-        <p className="mt-2 text-[10px] text-[var(--scorp-muted)]">
+        <p className="mt-2 text-xs text-[var(--scorp-muted)]">
           Stockage session uniquement. Épinglage dossier : ouvrir une fiche avec ?pinMatter= sur l&apos;URL affaire.
         </p>
         <ul className="mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto text-sm">
@@ -77,7 +77,7 @@ export function CodeQualificationDrawer() {
                 </Link>
                 <button
                   type="button"
-                  className="shrink-0 text-[10px] text-[var(--scorp-muted)] hover:text-red-400"
+                  className="shrink-0 text-xs text-[var(--scorp-muted)] hover:text-red-400"
                   onClick={() => removeFromCodeQualBasket(it.slug)}
                 >
                   Retirer

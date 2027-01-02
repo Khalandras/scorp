@@ -91,7 +91,7 @@ export function ClientPartyPicker({
         placeholder={searchPlaceholder}
         value={query}
         onChange={setQuery}
-        pendingHint={loading ? <span className="text-[10px] text-[var(--scorp-muted)]">…</span> : null}
+        pendingHint={loading ? <span className="text-xs text-[var(--scorp-muted)]">…</span> : null}
         suggestions={suggestRows}
         onPickSuggestion={(row) => {
           const org = items.find((o) => o.id === row.id);

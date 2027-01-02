@@ -128,7 +128,7 @@ export function StructuresToolbar({
 
   const pendingHint =
     urlSyncPending || remoteLoading ? (
-      <span className="text-[10px] text-[var(--scorp-muted)]">
+      <span className="text-xs text-[var(--scorp-muted)]">
         {urlSyncPending ? "Sync URL…" : "Suggestions…"}
       </span>
     ) : null;
@@ -169,7 +169,7 @@ export function StructuresToolbar({
             ))}
           </ul>
         ) : null}
-        <div className="font-portal-mono flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wider">
+        <div className="font-portal-mono flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider">
           <button type="button" className={chipClass(quickFilter === "all")} onClick={() => onQuickFilterChange("all")}>
             Toutes
           </button>
@@ -236,7 +236,7 @@ function StructuresKpiPanel({
           key={item.label}
           className="rounded border border-white/10 bg-black/20 px-2 py-2 text-center"
         >
-          <p className="font-portal-mono text-[9px] uppercase tracking-wider text-[var(--scorp-muted)]">
+          <p className="font-portal-mono text-xs uppercase tracking-wider text-[var(--scorp-muted)]">
             {item.label}
           </p>
           <p className="font-portal-mono mt-1 text-lg tabular-nums text-[var(--scorp-gold)]">{item.value}</p>

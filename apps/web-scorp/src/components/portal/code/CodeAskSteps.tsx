@@ -16,7 +16,7 @@ export function CodeAskSteps({
 
   return (
     <div className="portal-code-ask-steps min-w-0 space-y-8">
-      <ol className="flex flex-wrap gap-2 text-[10px] uppercase tracking-widest text-[var(--scorp-muted)]">
+      <ol className="flex flex-wrap gap-2 text-xs uppercase tracking-widest text-[var(--scorp-muted)]">
         <li className={step >= 1 ? "text-[var(--scorp-gold)]" : ""}>1 · Requête</li>
         <li className={step >= 2 ? "text-[var(--scorp-gold)]" : ""}>2 · Synthèse</li>
         <li className={step >= 3 ? "text-[var(--scorp-gold)]" : ""}>3 · Sources</li>

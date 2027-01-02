@@ -30,7 +30,7 @@ export function CodeArticleCard({
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <span className="font-mono text-[var(--scorp-gold)]">{reference}</span>
         {showWorkBadge ? (
-          <span className="rounded border border-[var(--portal-border)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--scorp-muted)]">
+          <span className="rounded border border-[var(--portal-border)] px-1.5 py-0.5 text-xs uppercase tracking-wide text-[var(--scorp-muted)]">
             {workShort(workKey)}
           </span>
         ) : null}

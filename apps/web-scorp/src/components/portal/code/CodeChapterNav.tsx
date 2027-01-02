@@ -60,7 +60,7 @@ export function CodeChapterNav({
               >
                 <button
                   type="button"
-                  className="scorp-focus-ring shrink-0 px-1 py-1.5 text-[10px] text-[var(--scorp-muted)]"
+                  className="scorp-focus-ring shrink-0 px-1 py-1.5 text-xs text-[var(--scorp-muted)]"
                   aria-expanded={expanded}
                   onClick={() => toggleChapter(ch.chapterPath)}
                 >
@@ -68,7 +68,7 @@ export function CodeChapterNav({
                 </button>
                 <Link href={chapterHref} className="portal-code-chapter-nav__link min-w-0 flex-1 py-1.5">
                   <span className="line-clamp-2 text-left">{ch.label}</span>
-                  <span className="ml-1 tabular-nums text-[10px] opacity-70">({ch.count})</span>
+                  <span className="ml-1 tabular-nums text-xs opacity-70">({ch.count})</span>
                 </Link>
               </div>
               {expanded && ch.articles.length > 0 ? (
@@ -77,7 +77,7 @@ export function CodeChapterNav({
                     <li key={a.slug}>
                       <Link
                         href={`/portal/code/article/${a.slug}${pinQs}`}
-                        className="portal-code-chapter-nav__article block rounded py-1 pr-1 text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-text)]"
+                        className="portal-code-chapter-nav__article block rounded py-1 pr-1 text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-text)]"
                       >
                         {a.reference.replace(/^Article\s+/i, "Art. ")}
                       </Link>

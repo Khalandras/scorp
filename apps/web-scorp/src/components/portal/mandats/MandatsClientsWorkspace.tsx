@@ -13,6 +13,7 @@ import { EmployerOrgCard } from "@/components/portal/contracts/EmployerOrgCard";
 import { OrgQuickDrawer } from "@/components/portal/crm/OrgQuickDrawer";
 import { NewMandatPanel } from "@/components/portal/mandats/NewMandatPanel";
 import { StructuresToolbar, type StructuresQuickFilter } from "@/components/portal/mandats/StructuresToolbar";
+import { MobileRevealList } from "@/components/ui/MobileRevealList";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { filterEmployerOrgs } from "@/lib/portal/filter-orgs-locally";
 import { mergeSearchParams } from "@/lib/portal/merge-search-params";
@@ -112,7 +113,7 @@ function PipelineCard({
       </div>
       {staff ? (
         <select
-          className="mt-2 w-full scorp-field text-[10px]"
+          className="mt-2 w-full scorp-field text-xs"
           value={org.crmStage}
           onChange={(e) => onStageChange(org.id, e.target.value)}
         >
@@ -256,7 +257,7 @@ export function MandatsClientsWorkspace({
                 const columnOrgs = filteredOrgs.filter((o) => col.stages.includes(o.crmStage));
                 return (
                   <div key={col.id}>
-                    <h3 className="font-portal-mono mb-2 text-[10px] uppercase tracking-wider text-[var(--scorp-muted)]">
+                    <h3 className="font-portal-mono mb-2 text-xs uppercase tracking-wider text-[var(--scorp-muted)]">
                       {col.label}
                     </h3>
                     <div className="space-y-2">
@@ -270,7 +271,7 @@ export function MandatsClientsWorkspace({
                         />
                       ))}
                       {columnOrgs.length === 0 ? (
-                        <p className="text-[10px] text-[var(--scorp-muted)]">Vide</p>
+                        <p className="text-xs text-[var(--scorp-muted)]">Vide</p>
                       ) : null}
                     </div>
                   </div>
@@ -278,17 +279,21 @@ export function MandatsClientsWorkspace({
               })}
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredOrgs.map((o) => (
-                <EmployerOrgCard
-                  key={o.id}
-                  staff={staff}
-                  canGenerateMandats={canGenerateMandats}
-                  onQuickPreview={() => setDrawerOrgId(o.id)}
-                  {...o}
-                />
-              ))}
-            </div>
+            <MobileRevealList
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              resetKey={`${quickFilter}|${debouncedFilter.trim()}`}
+              items={filteredOrgs.map((o) => ({
+                key: o.id,
+                node: (
+                  <EmployerOrgCard
+                    staff={staff}
+                    canGenerateMandats={canGenerateMandats}
+                    onQuickPreview={() => setDrawerOrgId(o.id)}
+                    {...o}
+                  />
+                ),
+              }))}
+            />
           )}
           {footerLinks}
           <OrgQuickDrawer

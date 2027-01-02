@@ -46,10 +46,10 @@ export function LiveSearchInput({
           onKeyDown={onKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className="font-portal-mono w-full rounded border border-[var(--portal-border)] bg-black/30 px-3 py-2 pr-16 text-sm text-white placeholder:text-[var(--scorp-muted)] focus:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]"
+          className="font-portal-mono w-full rounded border border-[var(--portal-border)] bg-black/30 px-3 py-2 pr-20 text-sm text-ellipsis text-white placeholder:text-[var(--scorp-muted)] focus:border-[color-mix(in_srgb,var(--scorp-gold)_40%,transparent)]"
           aria-label={label}
         />
-        <span className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 tabular-nums text-[10px] text-[var(--scorp-muted)]">
+        <span className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 tabular-nums text-xs text-[var(--scorp-muted)]">
           {matchCount} / {totalCount}
         </span>
         {value ? (

@@ -23,6 +23,7 @@ import {
   SEVEN_CODES_SHEET_LINK_LABEL,
   SEVEN_CODES_SPREADSHEET_URL,
 } from "@/content/seven-legal";
+import { MobileRevealList } from "@/components/ui/MobileRevealList";
 import { requireMinRole } from "@/lib/session";
 import { SiteRole, scorpDb } from "@khalandras/db-scorp";
 
@@ -259,17 +260,17 @@ export default async function CodeLibraryPage({
   const listContent = (
     <>
       <p className="portal-code-section-label">Articles</p>
-      <ul className="mt-2 space-y-3">
-        {articles.map((a) => (
-          <li key={a.id}>
-            <CodeArticleListItem
-              article={a}
-              href={articleHref(a.slug)}
-              pinMatter={pinMatter}
-            />
-          </li>
-        ))}
-      </ul>
+      <MobileRevealList
+        as="ul"
+        className="mt-2 space-y-3"
+        resetKey={`${workTab}|${chapterFilter}|${showRaw}|${page}`}
+        items={articles.map((a) => ({
+          key: a.id,
+          node: (
+            <CodeArticleListItem article={a} href={articleHref(a.slug)} pinMatter={pinMatter} />
+          ),
+        }))}
+      />
       {articles.length === 0 ? (
         <p className="mt-6 text-sm text-[var(--scorp-muted)]">Aucun article pour ces critères.</p>
       ) : null}

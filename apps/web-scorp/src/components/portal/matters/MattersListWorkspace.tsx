@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MatterListCard } from "@/components/portal/matters/MatterListCard";
 import { LiveSearchInput } from "@/components/ui/LiveSearchInput";
+import { MobileRevealList } from "@/components/ui/MobileRevealList";
 import { haystackIncludes } from "@/lib/portal/search-normalize";
 import { readSearchParam, replaceSearchParams } from "@/lib/portal/replace-search-params";
 import { MattersKanban } from "@/components/portal/matters/MattersKanban";
@@ -219,19 +220,23 @@ export function MattersListWorkspace({
       ) : viewMode === "kanban" && staffMode ? (
         <MattersKanban matters={filtered} staffMode={staffMode} />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((m) => (
-            <MatterListCard
-              key={m.id}
-              matter={{
-                ...m,
-                assignments: m.assignments.map(({ userId: _uid, ...rest }) => rest),
-              }}
-              organizationDisplayName={m.organizationDisplayName}
-              staffMode={staffMode}
-            />
-          ))}
-        </div>
+        <MobileRevealList
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          resetKey={`${tactical}|${sortQuick}|${q.trim()}`}
+          items={filtered.map((m) => ({
+            key: m.id,
+            node: (
+              <MatterListCard
+                matter={{
+                  ...m,
+                  assignments: m.assignments.map(({ userId: _uid, ...rest }) => rest),
+                }}
+                organizationDisplayName={m.organizationDisplayName}
+                staffMode={staffMode}
+              />
+            ),
+          }))}
+        />
       )}
     </div>
   );

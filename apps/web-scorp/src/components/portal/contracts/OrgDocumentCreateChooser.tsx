@@ -28,7 +28,7 @@ export function OrgDocumentCreateChooser({
     <>
       <button
         type="button"
-        className={compact ? "scorp-focus-ring rounded border border-[var(--portal-border)] px-2 py-1 text-[10px] text-white hover:border-[var(--scorp-gold)]" : "scorp-btn-primary text-sm"}
+        className={compact ? "scorp-focus-ring rounded border border-[var(--portal-border)] px-2 py-1 text-xs text-white hover:border-[var(--scorp-gold)]" : "scorp-btn-primary text-sm"}
         onClick={(e) => {
           if (compact) e.stopPropagation();
           setOpen(true);

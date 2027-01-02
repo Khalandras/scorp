@@ -14,7 +14,7 @@ function initialsFromName(name: string): string {
 function CountTile({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex-1 rounded border border-white/10 bg-black/15 px-2 py-1.5 text-center">
-      <p className="text-[9px] uppercase tracking-wide text-[var(--scorp-muted)]">{label}</p>
+      <p className="text-xs uppercase tracking-wide text-[var(--scorp-muted)]">{label}</p>
       <p
         className={`font-portal-mono mt-0.5 text-sm tabular-nums ${value > 0 ? "text-[var(--scorp-gold)]" : "text-white/70"}`}
       >
@@ -25,7 +25,7 @@ function CountTile({ label, value }: { label: string; value: number }) {
 }
 
 const footerActionClass =
-  "scorp-focus-ring relative rounded border border-[var(--portal-border)] px-2 py-1 text-[10px] text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)]";
+  "scorp-focus-ring relative rounded border border-[var(--portal-border)] px-2 py-1 text-xs text-white hover:border-[var(--scorp-gold)] hover:text-[var(--scorp-gold)]";
 
 export function EmployerOrgCard({
   id,
@@ -105,14 +105,14 @@ export function EmployerOrgCard({
               </span>
               <h3 className="truncate text-sm font-medium text-white">{displayName}</h3>
               {accountTier === "S" ? (
-                <span className="rounded border border-[var(--scorp-gold)]/50 px-1 py-0.5 font-portal-mono text-[8px] uppercase tracking-wide text-[var(--scorp-gold)]">
+                <span className="rounded border border-[var(--scorp-gold)]/50 px-1 py-0.5 font-portal-mono text-xs uppercase tracking-wide text-[var(--scorp-gold)]">
                   Tier S
                 </span>
               ) : null}
             </div>
             <p className="mt-0.5 truncate text-xs text-[var(--scorp-muted)]">{legalName}</p>
             {sectorLabel || legalFormLabel ? (
-              <p className="mt-1 text-[10px] text-[var(--scorp-muted)]">
+              <p className="mt-1 text-xs text-[var(--scorp-muted)]">
                 {sectorLabel}
                 {sectorLabel && legalFormLabel ? " · " : null}
                 {legalFormLabel}
@@ -121,18 +121,18 @@ export function EmployerOrgCard({
           </div>
         </div>
         {representativeName || (staff && !hasPatronAccount) ? (
-          <div className="text-[10px] text-[var(--scorp-muted)]">
+          <div className="text-xs text-[var(--scorp-muted)]">
             {representativeName ? (
               <span>
                 Dir. : {representativeName}
                 {staff && !hasPatronAccount ? (
-                  <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+                  <span className="ml-1.5 rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-xs text-amber-200/90">
                     Compte non rattaché
                   </span>
                 ) : null}
               </span>
             ) : (
-              <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-[9px] text-amber-200/90">
+              <span className="rounded border border-amber-500/40 bg-amber-950/40 px-1 py-0.5 text-xs text-amber-200/90">
                 Dirigeant à assigner
               </span>
             )}
@@ -166,7 +166,7 @@ export function EmployerOrgCard({
         ) : null}
         <Link
           href={dossierHref}
-          className="relative ml-auto text-[10px] text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
+          className="relative ml-auto text-xs text-[var(--scorp-muted)] hover:text-[var(--scorp-gold)]"
           onClick={(e) => e.stopPropagation()}
         >
           Dossier ↗
