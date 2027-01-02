@@ -219,7 +219,7 @@ export function EngagementsHub({
       ) : null}
 
       {packs.length > 0 ? (
-        <section className={!selectedOrgId ? "opacity-50 pointer-events-none" : undefined}>
+        <section>
           <h2 className="mb-1 text-sm font-medium text-white">Démarrage rapide par pack</h2>
           <p className="mb-3 text-xs text-[var(--scorp-muted)]">
             Brouillon prérempli en un clic.{" "}
@@ -227,13 +227,21 @@ export function EngagementsHub({
               <span className="text-[var(--scorp-gold)]">Pack suggéré selon le secteur de l&apos;entreprise.</span>
             ) : null}
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          {!selectedOrgId ? (
+            <p
+              role="status"
+              className="mb-3 border-l-2 border-[var(--scorp-gold)] bg-[color-mix(in_srgb,var(--scorp-gold)_8%,transparent)] px-3 py-2 text-sm text-[var(--scorp-gold)]"
+            >
+              Choisissez d&apos;abord une entreprise ci-dessus pour activer les packs.
+            </p>
+          ) : null}
+          <div className={`grid gap-3 transition-opacity sm:grid-cols-2 ${selectedOrgId ? "" : "opacity-60"}`}>
             {packs.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 disabled={creating !== null || !selectedOrgId}
-                className={`portal-card rounded-lg border p-4 text-left transition hover:border-[var(--scorp-gold)] disabled:cursor-not-allowed ${
+                className={`portal-card rounded-lg border p-4 text-left transition enabled:hover:border-[var(--scorp-gold)] disabled:cursor-not-allowed ${
                   p.id === suggestPackId
                     ? "border-[var(--scorp-gold)] bg-[var(--scorp-gold)]/5"
                     : "border-[var(--scorp-border)]"
@@ -253,7 +261,7 @@ export function EngagementsHub({
         </section>
       ) : null}
 
-      <section className={!selectedOrgId ? "opacity-50" : undefined}>
+      <section>
         <h2 className="mb-1 text-sm font-medium text-white">2. {facadePortalEngagements.newDocumentTitle}</h2>
         <p className="mb-3 text-xs text-[var(--scorp-muted)]">{facadePortalEngagements.newDocumentLead}</p>
         {!selectedOrgId ? (

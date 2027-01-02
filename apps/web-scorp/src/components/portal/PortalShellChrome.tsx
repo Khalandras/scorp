@@ -22,7 +22,7 @@ export function PortalShellChrome({
       <div className="portal-shell-container mx-auto flex w-full min-w-0 max-w-[1800px] flex-1 gap-0 px-fib-3 md:gap-fib-3">
         <aside
           className={`portal-chrome-scanlines relative hidden min-w-0 shrink-0 border-r border-[var(--portal-border)] pt-fib-2 pb-fib-3 min-[901px]:block ${
-            collapsed ? "w-fib-6" : "w-52 max-[1180px]:w-[14rem]"
+            collapsed ? "w-fib-6" : "w-[14.5rem]"
           }`}
         >
           <PortalSideNav sections={navSections} collapsed={collapsed} />

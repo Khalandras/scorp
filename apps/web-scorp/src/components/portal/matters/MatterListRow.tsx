@@ -75,7 +75,6 @@ export function MatterListRow({
         )}
         <Badge>{matterOriginLabel[matter.origin]}</Badge>
         <Badge muted>{matterStatusLabel[matter.status]}</Badge>
-        {commis ? <Badge>Commis</Badge> : null}
       </div>
       {matter.bordereauLine ? (
         <p className="mt-1.5 text-xs text-[var(--scorp-gold)]/90">{matter.bordereauLine}</p>
