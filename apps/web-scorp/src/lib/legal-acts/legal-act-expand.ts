@@ -79,6 +79,7 @@ export type ProcedureActParams = Record<string, unknown> & {
   watermarkEnabled?: boolean;
   watermarkPreset?: string;
   watermarkCustomText?: string;
+  watermarkOpacity?: number;
 };
 
 function esc(s: unknown): string {

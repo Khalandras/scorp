@@ -29,7 +29,11 @@ import {
 } from "@/lib/legal-acts/legal-act-sender";
 import { PORTAL_ALERTS_REFRESH_EVENT } from "@/lib/portal/portal-nav-badges";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
-import { WATERMARK_PRESET_LABELS } from "@/lib/legal-acts/legal-act-watermark";
+import {
+  resolveWatermarkOpacity,
+  WATERMARK_OPACITY,
+  WATERMARK_PRESET_LABELS,
+} from "@/lib/legal-acts/legal-act-watermark";
 import {
   renderProcedureActHtmlFromBlocks,
   type LegalActRenderBlocks,
@@ -516,7 +520,17 @@ export function LegalActFormBuilder(props: Props) {
             <input
               type="checkbox"
               checked={Boolean(params.watermarkEnabled)}
-              onChange={(e) => setField("watermarkEnabled", e.target.checked)}
+              onChange={(e) => {
+                const watermarkEnabled = e.target.checked;
+                setParams((p) => ({
+                  ...p,
+                  watermarkEnabled,
+                  // Cocher doit montrer un filigrane tout de suite.
+                  ...(watermarkEnabled && (p.watermarkPreset ?? "none") === "none"
+                    ? { watermarkPreset: "confidentiel" }
+                    : {}),
+                }));
+              }}
             />
             <span>Filigrane sur le document</span>
           </label>
@@ -553,6 +567,23 @@ export function LegalActFormBuilder(props: Props) {
               ) : null}
             </>
           ) : null}
+          <label className="mt-2 block text-sm">
+            <span className="flex justify-between text-[var(--scorp-muted)]">
+              <span>Opacité du filigrane</span>
+              <span className="tabular-nums text-[var(--scorp-gold)]">
+                {resolveWatermarkOpacity(params.watermarkOpacity)} %
+              </span>
+            </span>
+            <input
+              type="range"
+              className="mt-1 w-full accent-[var(--scorp-gold)]"
+              min={WATERMARK_OPACITY.min}
+              max={WATERMARK_OPACITY.max}
+              step={5}
+              value={resolveWatermarkOpacity(params.watermarkOpacity)}
+              onChange={(e) => setField("watermarkOpacity", Number(e.target.value))}
+            />
+          </label>
         </LegalActFormSection>
         {fieldGroups.map((g) => (
           <LegalActFormSection key={g.label} title={g.label}>

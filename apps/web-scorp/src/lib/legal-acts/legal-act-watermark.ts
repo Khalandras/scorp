@@ -12,7 +12,18 @@ export const WATERMARK_PRESET_LABELS: Record<string, string> = {
 };
 
 const DRAFT_AUTO_LABEL = "BROUILLON · NON CERTIFIÉ";
+/** Répété sur toute la hauteur ; le surplus est masqué par le cadre. */
+const REPEAT_TOPS_PX = Array.from({ length: 16 }, (_, i) => 330 + i * 400);
 const CUSTOM_MAX_LEN = 40;
+
+/** Opacité en pourcentage. */
+export const WATERMARK_OPACITY = { min: 10, max: 60, default: 30 } as const;
+
+export function resolveWatermarkOpacity(value: unknown): number {
+  const n = typeof value === "number" ? value : Number.NaN;
+  if (!Number.isFinite(n)) return WATERMARK_OPACITY.default;
+  return Math.round(Math.min(WATERMARK_OPACITY.max, Math.max(WATERMARK_OPACITY.min, n)));
+}
 
 export function resolveWatermarkLabel(
   params: ProcedureActParams,
@@ -20,18 +31,22 @@ export function resolveWatermarkLabel(
 ): string | null {
   if (params.watermarkEnabled) {
     const preset = String(params.watermarkPreset ?? "none");
-    if (preset === "none") return null;
-    if (preset === "personnalise") {
-      const custom = String(params.watermarkCustomText ?? "").trim().slice(0, CUSTOM_MAX_LEN);
-      return custom || null;
-    }
-    return WATERMARK_PRESET_LABELS[preset] ?? null;
+    const label =
+      preset === "personnalise"
+        ? String(params.watermarkCustomText ?? "").trim().slice(0, CUSTOM_MAX_LEN)
+        : preset === "none"
+          ? ""
+          : WATERMARK_PRESET_LABELS[preset];
+    if (label) return label;
   }
   if (options?.isDraftPreview) return DRAFT_AUTO_LABEL;
   return null;
 }
 
-export function buildWatermarkOverlayHtml(label: string): string {
+export function buildWatermarkOverlayHtml(label: string, opacity?: unknown): string {
   const text = escapeHtml(label.toUpperCase());
-  return `<div class="act-watermark" aria-hidden="true"><span class="act-watermark-text">${text}</span></div>`;
+  const marks = REPEAT_TOPS_PX.map(
+    (top) => `<span class="act-watermark-text" style="top:${top}px">${text}</span>`,
+  ).join("");
+  return `<div class="act-watermark" style="opacity:${resolveWatermarkOpacity(opacity) / 100}" aria-hidden="true">${marks}</div>`;
 }

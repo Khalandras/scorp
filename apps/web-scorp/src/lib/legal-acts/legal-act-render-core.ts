@@ -49,14 +49,13 @@ table.grid th, table.grid td { border: 1px solid #ccc; padding: 3px 5px; vertica
 .act-sheet { position: relative; }
 .act-watermark {
   position: absolute; left: 0; right: 0; top: 0; bottom: 0;
-  pointer-events: none; user-select: none; overflow: hidden; z-index: 0;
+  pointer-events: none; user-select: none; overflow: hidden; z-index: 2;
 }
-.act-sheet > *:not(.act-watermark) { position: relative; z-index: 1; }
 .act-watermark-text {
-  position: absolute; left: 50%; top: 45%;
-  transform: translate(-50%, -50%) rotate(-32deg);
-  font-size: 42px; font-weight: 600; letter-spacing: 0.35em;
-  color: rgba(80, 70, 60, 0.11); text-transform: uppercase;
+  position: absolute; left: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: 38px; font-weight: 600; letter-spacing: 0.25em;
+  color: rgb(80, 70, 60); text-transform: uppercase;
   white-space: nowrap;
 }
 `;
@@ -145,7 +144,7 @@ export function renderProcedureActHtmlFromBlocks(input: {
   const watermarkLabel = resolveWatermarkLabel(params, {
     isDraftPreview: input.isDraftPreview,
   });
-  const watermarkBlock = watermarkLabel ? buildWatermarkOverlayHtml(watermarkLabel) : "";
+  const watermarkBlock = watermarkLabel ? buildWatermarkOverlayHtml(watermarkLabel, params.watermarkOpacity) : "";
 
   const innerMd = interpolateLegalActTemplate(
     input.blocks.bodyMd,
