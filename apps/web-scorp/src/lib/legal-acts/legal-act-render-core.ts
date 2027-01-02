@@ -9,6 +9,7 @@ import {
 } from "@/lib/legal-acts/legal-act-expand";
 import { interpolateLegalActTemplate } from "@/lib/legal-acts/legal-act-interpolate";
 import type { LegalActTemplate } from "@/lib/legal-acts/legal-act-registry";
+import { formatActDate } from "@/lib/legal-acts/legal-act-date";
 import { legalActPartyLabel } from "@/lib/legal-acts/legal-act-sender";
 import {
   buildWatermarkOverlayHtml,
@@ -116,8 +117,9 @@ export function renderProcedureActHtmlFromBlocks(input: {
     {
       matterDossierLine: matterDossierLine(params),
       partyLine: partyLabel ? `${escapeHtml(partyLabel)} · ` : "",
+      referenceLine: params.actReference ? ` · Réf. ${escapeHtml(String(params.actReference))}` : "",
       clientDisplayName: escapeHtml(String(params.clientDisplayName ?? "—")),
-      actDate: escapeHtml(String(params.actDate ?? "")),
+      actDate: escapeHtml(formatActDate(params.actDate)),
       attorneyName: escapeHtml(String(params.attorneyName ?? "Cabinet S·CORP.")),
       recipientLabel: escapeHtml(String(params.recipientLabel ?? "").trim() || "Autorité compétente"),
     },
@@ -127,7 +129,7 @@ export function renderProcedureActHtmlFromBlocks(input: {
   const signaturesBlock = interpolateLegalActTemplate(
     input.blocks.signaturesMd,
     {
-      actDate: escapeHtml(String(params.actDate ?? "")),
+      actDate: escapeHtml(formatActDate(params.actDate)),
       clientSignatoryCaption: escapeHtml(captionName),
       clientSignatureHtml,
       attorneySignatureHtml: input.attorneySignatureHtml ?? "",

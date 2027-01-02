@@ -1,4 +1,6 @@
 import { escapeHtml } from "@/lib/html-escape";
+import { CHARGE_POSITION_LABELS, checkedLabels } from "@/lib/legal-acts/legal-act-checklists";
+import { formatActDate } from "@/lib/legal-acts/legal-act-date";
 import { legalActOptionLabel } from "@/lib/legal-acts/legal-act-field-labels";
 
 export type ProcedureActParams = Record<string, unknown> & {
@@ -24,6 +26,21 @@ export type ProcedureActParams = Record<string, unknown> & {
   timeCertification?: string;
   deadlineHours?: string;
   senderMode?: string;
+  actReference?: string;
+  proceedingRef?: string;
+  chargesNote?: string;
+  previousRequest?: string;
+  requestedPieces?: Record<string, boolean>;
+  requestedPiecesFree?: string;
+  jurisdiction?: string;
+  hearingDate?: string;
+  defenseFacts?: string;
+  proceduralGrounds?: Record<string, boolean>;
+  proceduralNote?: string;
+  chargeDiscussions?: { charge?: string; position?: string; argument?: string }[];
+  defenseEvidence?: string;
+  mainRequests?: Record<string, boolean>;
+  otherRequests?: string;
   ultimateDeadline?: string;
   civilMode?: string;
   amountDue?: string;
@@ -130,6 +147,99 @@ function collectAttachments(params: ProcedureActParams): string[] {
   return out;
 }
 
+function lines(raw: unknown): string[] {
+  return String(raw ?? "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
+function orderedList(items: string[]): string {
+  return items.length ? `<ol>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>` : "";
+}
+
+function communicationNoticeBody(intro: string, params: ProcedureActParams): string {
+  const proceeding = params.proceedingRef?.trim();
+  const previous = params.previousRequest?.trim();
+  const pieces = [
+    ...checkedLabels("requestedPieces", params.requestedPieces),
+    ...lines(params.requestedPiecesFree),
+  ];
+  const hours = params.deadlineHours || "48";
+  return [
+    intro,
+    proceeding ? `<p><strong>Procédure concernée :</strong> ${esc(proceeding)}</p>` : "",
+    section(
+      "I. Rappel de la procédure",
+      freeTextToHtml(params.chargesNote ?? "") +
+        (previous ? `<p>Demande antérieure restée sans réponse : ${esc(previous)}</p>` : ""),
+    ),
+    section(
+      "II. Obligation de communiquer",
+      `<p>L'accusation doit communiquer à la défense les éléments qu'elle entend utiliser au procès, ainsi que les éléments matériels susceptibles d'innocenter la personne poursuivie, de réduire sa responsabilité ou de diminuer la peine encourue (Const. 42). L'avocat peut demander l'accès aux éléments utiles du dossier (Proc. 105-2).</p>`,
+    ),
+    section(
+      "III. Pièces demandées",
+      orderedList(pieces) || "<p>Communication de l'ensemble du dossier transmis au Bureau du Procureur (Proc. 165-2).</p>",
+    ),
+    section(
+      "IV. Mise en demeure",
+      `<p>Vous êtes mis en demeure de communiquer ces pièces au cabinet dans un délai de <strong>${esc(hours)} heures</strong> à compter de la réception du présent acte. Toute pièce refusée ou inexistante devra être signalée par écrit, avec le motif.</p>
+<p>À défaut, la défense saisira le juge d'une demande de production de documents et, le cas échéant, d'exclusion de preuve (Proc. 191-2). Elle réserve l'ensemble de ses droits.</p>`,
+    ),
+  ]
+    .filter(Boolean)
+    .join("");
+}
+
+function defenseBriefBody(intro: string, params: ProcedureActParams): string {
+  const court = params.jurisdiction?.trim();
+  const hearing = formatActDate(params.hearingDate);
+  const discussions = (params.chargeDiscussions ?? []).filter((c) => c.charge?.trim() || c.argument?.trim());
+  const sections: [string, string][] = [
+    ["Exposé des faits", freeTextToHtml(params.defenseFacts ?? "")],
+    [
+      "Sur la procédure",
+      listItems(checkedLabels("proceduralGrounds", params.proceduralGrounds)) +
+        freeTextToHtml(params.proceduralNote ?? ""),
+    ],
+    [
+      "Discussion des chefs d'accusation",
+      discussions
+        .map((c, i) => {
+          const position = CHARGE_POSITION_LABELS[c.position || "contestation"] ?? "";
+          return `<h3>${i + 1}. ${esc(c.charge?.trim() || "Chef à préciser")}</h3><p><em>${esc(position)}</em></p>${freeTextToHtml(c.argument ?? "")}`;
+        })
+        .join(""),
+    ],
+    ["Pièces et témoins de la défense", orderedList(lines(params.defenseEvidence))],
+    [
+      "Par ces motifs",
+      (() => {
+        const requests = orderedList([
+          ...checkedLabels("mainRequests", params.mainRequests),
+          ...lines(params.otherRequests),
+        ]);
+        return requests ? `<p>La défense demande au juge de :</p>${requests}` : "";
+      })(),
+    ],
+  ];
+  const body = sections
+    .filter(([, html]) => html.trim())
+    .map(([title, html], i) => section(`${ROMAN[i]}. ${title}`, html))
+    .join("");
+  return [
+    court ? `<p><strong>Juridiction :</strong> ${esc(court)}</p>` : "",
+    hearing ? `<p><strong>Audience du :</strong> ${esc(hearing)}</p>` : "",
+    intro,
+    body || `<p class="muted">Complétez les faits, la discussion et les demandes.</p>`,
+  ]
+    .filter(Boolean)
+    .join("");
+}
+
+const ROMAN = ["I", "II", "III", "IV", "V"];
+
 export function expandProcedureActBody(templateKey: string, params: ProcedureActParams): string {
   const intro = params.introNote?.trim() ? `<p>${esc(params.introNote)}</p>` : "";
 
@@ -227,12 +337,12 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
       return `${intro}
 <p>Notification immédiate au détenteur et copie PG.</p>
 <p>Demande d'assistance immédiate aux interrogatoires (Proc. 130).</p>
-<p>Observations et réserves sur PV (Proc. 133, 819, 823).</p>
+<p>Observations et réserves sur PV (Proc. 130-4, 134-3).</p>
 <p>Demande de consultation médicale (Proc. 131).</p>`;
     case "habeas_retention":
       return `${intro}<p>Contestations sur délais (Proc. 125-4, 218) et contrôle immédiat de la légalité (Proc. 219, habeas corpus).</p>`;
     case "mise_en_demeure_42":
-      return `${intro}<p>Mise en demeure de communiquer sous délai strict avant incident devant le juge.</p>`;
+      return communicationNoticeBody(intro, params);
     case "pg_orientation": {
       const modeKey = params.pgMode || "classement";
       const label = PG_MODE_LABELS[modeKey] ?? modeKey;
@@ -248,7 +358,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
     case "biens_mesures":
       return `${intro}<p>Restitution des biens saisis ; contestation des mesures de contrôle et saisie.</p>`;
     case "memoire_defense":
-      return `${intro}<p>Mémoire de défense : discussion chef par chef, témoins, dispositif (Proc. 185, 187-188, 194).</p>`;
+      return defenseBriefBody(intro, params);
     case "attestation_temoin":
       return `${intro}
 <p><strong>Témoin :</strong> ${esc(params.witnessName)} · Lien : ${esc(params.witnessLink)}</p>
@@ -261,7 +371,7 @@ ${section("Réclamation", "<p>Demande de contrôle des atteintes, conservation d
         ? `<p><strong>Montant réclamé :</strong> ${esc(params.amountDue)}</p>`
         : "";
       const due = params.initialDueDate?.trim()
-        ? `<p><strong>Échéance initiale :</strong> ${esc(params.initialDueDate)}</p>`
+        ? `<p><strong>Échéance initiale :</strong> ${esc(formatActDate(params.initialDueDate))}</p>`
         : "";
       const facts = params.factsSummary?.trim() ? `<p>${esc(params.factsSummary)}</p>` : "";
       const disp =

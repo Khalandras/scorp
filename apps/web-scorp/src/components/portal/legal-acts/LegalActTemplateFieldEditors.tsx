@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { LegalActFormSection } from "@/components/portal/legal-acts/LegalActFormSection";
+import { CHARGE_POSITION_LABELS } from "@/lib/legal-acts/legal-act-checklists";
 import { ATTACHMENT_KIND_LABELS } from "@/lib/legal-acts/legal-act-field-labels";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
 
@@ -383,6 +384,86 @@ export function LegalActIncidentEditor({
           />
         </div>
       ))}
+    </LegalActFormSection>
+  );
+}
+
+export function LegalActChargesEditor({
+  params,
+  setParams,
+}: {
+  params: ProcedureActParams;
+  setParams: Dispatch<SetStateAction<ProcedureActParams>>;
+}) {
+  const charges = params.chargeDiscussions ?? [];
+
+  function update(index: number, patch: { charge?: string; position?: string; argument?: string }) {
+    setParams((p) => ({
+      ...p,
+      chargeDiscussions: (p.chargeDiscussions ?? []).map((c, i) => (i === index ? { ...c, ...patch } : c)),
+    }));
+  }
+
+  return (
+    <LegalActFormSection title="Discussion chef par chef" count={charges.length}>
+      {charges.map((c, i) => (
+        <div key={i} className="space-y-2 border-b border-[var(--scorp-border)] pb-3 text-sm">
+          <input
+            className="w-full"
+            aria-label={`Chef d'accusation ${i + 1}`}
+            placeholder="Chef d'accusation"
+            value={c.charge ?? ""}
+            onChange={(e) => update(i, { charge: e.target.value })}
+          />
+          <select
+            className="w-full"
+            aria-label={`Position sur le chef ${i + 1}`}
+            value={c.position || "contestation"}
+            onChange={(e) => update(i, { position: e.target.value })}
+          >
+            {Object.entries(CHARGE_POSITION_LABELS).map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <textarea
+            className="w-full"
+            rows={4}
+            aria-label={`Argumentation sur le chef ${i + 1}`}
+            placeholder="Argumentation"
+            value={c.argument ?? ""}
+            onChange={(e) => update(i, { argument: e.target.value })}
+          />
+          <button
+            type="button"
+            className="text-xs text-red-400 underline"
+            onClick={() =>
+              setParams((p) => ({
+                ...p,
+                chargeDiscussions: (p.chargeDiscussions ?? []).filter((_, j) => j !== i),
+              }))
+            }
+          >
+            Retirer ce chef
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="scorp-link text-xs"
+        onClick={() =>
+          setParams((p) => ({
+            ...p,
+            chargeDiscussions: [
+              ...(p.chargeDiscussions ?? []),
+              { charge: "", position: "contestation", argument: "" },
+            ],
+          }))
+        }
+      >
+        Ajouter un chef
+      </button>
     </LegalActFormSection>
   );
 }

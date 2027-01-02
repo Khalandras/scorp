@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { escapeHtml } from "@/lib/contracts/contract-signature-html";
 import { defaultCorpusKey } from "@/lib/legal/legal-corpus-shared";
-import { normalizeReferenceForMatch, parseLegalReference } from "@/lib/legal/legal-reference";
 import { collectArticleRefsForAct } from "@/lib/legal-acts/legal-act-article-map";
 import { legalActsContentRoot } from "@/lib/legal-acts/legal-act-paths";
 
@@ -48,19 +47,17 @@ function bodyToHtml(body: string): string {
     .join("");
 }
 
-function findInCorpus(corpusKey: string, refToken: string): CorpusArticle | null {
-  const articles = loadCorpusArticles();
-  const parsed = parseLegalReference(refToken);
-  const norm = parsed ? normalizeReferenceForMatch(`Art. ${parsed}`) : normalizeReferenceForMatch(refToken);
-  const preferred = articles.filter(
-    (a) =>
-      (!a.corpusKey || a.corpusKey === corpusKey) &&
-      (normalizeReferenceForMatch(a.reference) === norm ||
-        a.reference.toLowerCase().includes(refToken.toLowerCase())),
+const WORKS: Record<string, { workKey: string; prefix: string }> = {
+  const: { workKey: "seven-constitution", prefix: "Const." },
+  proc: { workKey: "seven-code-procedure-criminelle", prefix: "Proc." },
+  penal: { workKey: "seven-code-penal-crimes-et-peines", prefix: "Code pénal" },
+};
+
+function findInCorpus(corpusKey: string, workKey: string, number: string): CorpusArticle | null {
+  const hits = loadCorpusArticles().filter(
+    (a) => a.workKey === workKey && a.reference === `Article ${number}`,
   );
-  if (preferred.length > 0) return preferred[0]!;
-  const fallback = articles.find((a) => normalizeReferenceForMatch(a.reference) === norm);
-  return fallback ?? null;
+  return hits.find((a) => a.corpusKey === corpusKey) ?? hits[0] ?? null;
 }
 
 function loadCivilStatic(slug: string): { title: string; body: string } | null {
@@ -92,10 +89,12 @@ function resolveOneRef(corpusKey: string, refToken: string): ResolvedArticle {
     };
   }
 
-  const hit = findInCorpus(corpusKey, refToken);
-  if (hit) {
+  const [work = "", number = ""] = refToken.split(":");
+  const source = WORKS[work];
+  const hit = source ? findInCorpus(corpusKey, source.workKey, number) : null;
+  if (source && hit) {
     return {
-      ref: hit.reference,
+      ref: `${source.prefix} art. ${number}`,
       title: hit.title,
       bodyHtml: bodyToHtml(hit.body),
     };

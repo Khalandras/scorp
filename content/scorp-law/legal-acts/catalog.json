@@ -130,6 +130,71 @@
       "label": "Corps de l'acte",
       "audience": "staff"
     },
+    "proceedingRef": {
+      "type": "text",
+      "label": "Procédure ou personne concernée",
+      "audience": "staff"
+    },
+    "chargesNote": {
+      "type": "textarea",
+      "label": "Faits et chefs reprochés",
+      "audience": "staff"
+    },
+    "previousRequest": {
+      "type": "text",
+      "label": "Demande antérieure restée sans réponse (optionnel)",
+      "audience": "staff"
+    },
+    "requestedPieces": {
+      "type": "checklist",
+      "label": "Pièces demandées",
+      "audience": "staff"
+    },
+    "requestedPiecesFree": {
+      "type": "textarea",
+      "label": "Autres pièces, une par ligne",
+      "audience": "staff"
+    },
+    "jurisdiction": {
+      "type": "text",
+      "label": "Juridiction saisie",
+      "audience": "staff"
+    },
+    "hearingDate": {
+      "type": "date",
+      "label": "Date d'audience",
+      "audience": "staff"
+    },
+    "defenseFacts": {
+      "type": "textarea",
+      "label": "Exposé des faits",
+      "audience": "staff"
+    },
+    "proceduralGrounds": {
+      "type": "checklist",
+      "label": "Irrégularités soulevées",
+      "audience": "staff"
+    },
+    "proceduralNote": {
+      "type": "textarea",
+      "label": "Développement sur la procédure",
+      "audience": "staff"
+    },
+    "defenseEvidence": {
+      "type": "textarea",
+      "label": "Pièces et témoins de la défense, un par ligne",
+      "audience": "staff"
+    },
+    "mainRequests": {
+      "type": "checklist",
+      "label": "Demandes au juge",
+      "audience": "staff"
+    },
+    "otherRequests": {
+      "type": "textarea",
+      "label": "Autres demandes, une par ligne",
+      "audience": "staff"
+    },
     "senderMode": {
       "type": "select",
       "label": "Expéditeur",
@@ -523,6 +588,22 @@
             "attorneyName",
             "introNote"
           ]
+        },
+        {
+          "label": "Procédure concernée",
+          "fields": [
+            "proceedingRef",
+            "chargesNote",
+            "previousRequest"
+          ]
+        },
+        {
+          "label": "Communication demandée",
+          "fields": [
+            "requestedPieces",
+            "requestedPiecesFree",
+            "deadlineHours"
+          ]
         }
       ],
       "moduleKeys": [
@@ -533,15 +614,22 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
+        "proceedingRef": "",
+        "chargesNote": "",
+        "previousRequest": "",
+        "requestedPieces": { "preuves": true, "decharge": true },
+        "requestedPiecesFree": "",
+        "deadlineHours": "48",
         "clientDisplayName": "",
         "attorneyName": ""
       },
       "sortOrder": 70,
-      "summary": "Mise en demeure de communiquer le dossier (Const. 42).",
-      "guidanceTip": "À faire précéder ou suivre d'une requête incidente si silence.",
+      "summary": "Mise en demeure de communiquer le dossier, pièce par pièce, sous délai.",
+      "guidanceTip": "Cochez les pièces voulues, puis ajoutez les vôtres. Sans réponse, enchaînez avec une requête incidente.",
       "articleBadges": [
         "Const. art. 42",
-        "Const. arts. 61-62"
+        "Const. art. 61",
+        "Proc. 105, 165"
       ],
       "clientContribute": {
         "enabled": false,
@@ -703,6 +791,29 @@
             "attorneyName",
             "introNote"
           ]
+        },
+        {
+          "label": "Audience",
+          "fields": [
+            "jurisdiction",
+            "hearingDate"
+          ]
+        },
+        {
+          "label": "Faits et procédure",
+          "fields": [
+            "defenseFacts",
+            "proceduralGrounds",
+            "proceduralNote"
+          ]
+        },
+        {
+          "label": "Preuves et demandes",
+          "fields": [
+            "defenseEvidence",
+            "mainRequests",
+            "otherRequests"
+          ]
         }
       ],
       "moduleKeys": [
@@ -713,15 +824,25 @@
         "recipientLabel": "",
         "introNote": "",
         "modules": {},
+        "jurisdiction": "",
+        "hearingDate": "",
+        "defenseFacts": "",
+        "proceduralGrounds": {},
+        "proceduralNote": "",
+        "chargeDiscussions": [],
+        "defenseEvidence": "",
+        "mainRequests": {},
+        "otherRequests": "",
         "clientDisplayName": "",
         "attorneyName": ""
       },
       "sortOrder": 110,
-      "summary": "Mémoire de défense et conclusions pour l'audience.",
-      "guidanceTip": "Structurez chef par chef dans l'introduction ou pièces jointes.",
+      "summary": "Mémoire structuré : faits, procédure, discussion chef par chef, preuves et demandes.",
+      "guidanceTip": "Rattachez le dossier pour reprendre les chefs d'accusation, puis argumentez chacun.",
       "articleBadges": [
-        "Proc. 185-188",
-        "Proc. 194"
+        "Proc. 185",
+        "Proc. 191",
+        "Proc. 200"
       ],
       "clientContribute": {
         "enabled": false,

@@ -19,6 +19,7 @@ import { LegalActFormSection } from "@/components/portal/legal-acts/LegalActForm
 import { LegalActPreviewPane } from "@/components/portal/legal-acts/LegalActPreviewPane";
 import { cssFontFamily } from "@/lib/contracts/css-font-family";
 import { renderTypographicSignature } from "@/lib/contracts/signature-script-html";
+import { LEGAL_ACT_CHECKLISTS } from "@/lib/legal-acts/legal-act-checklists";
 import { legalActOptionLabel } from "@/lib/legal-acts/legal-act-field-labels";
 import {
   hasFreeSender,
@@ -42,6 +43,7 @@ import {
 import { ClientActReviewPanel } from "@/components/portal/client-acts/ClientActReviewPanel";
 import { LegalActStaffClientContributePanel } from "@/components/portal/legal-acts/LegalActStaffClientContributePanel";
 import {
+  LegalActChargesEditor,
   LegalActChronoEditor,
   LegalActDeclarationEditor,
   LegalActIncidentEditor,
@@ -327,6 +329,25 @@ export function LegalActFormBuilder(props: Props) {
         </label>
       );
     }
+    if (def.type === "checklist") {
+      const checked = (val && typeof val === "object" ? val : {}) as Record<string, boolean>;
+      return (
+        <fieldset key={key} className="space-y-1 text-sm">
+          <legend className="text-[var(--scorp-muted)]">{def.label}</legend>
+          {Object.entries(LEGAL_ACT_CHECKLISTS[key] ?? {}).map(([id, label]) => (
+            <label key={id} className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={Boolean(checked[id])}
+                onChange={(e) => setField(key, { ...checked, [id]: e.target.checked })}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
+      );
+    }
     if (def.type === "boolean") {
       return (
         <label key={key} className="flex items-center gap-2 text-sm">
@@ -599,6 +620,9 @@ export function LegalActFormBuilder(props: Props) {
         ) : null}
         {templateKey === "plainte_reclamation_331" ? (
           <LegalActPlainteEditor params={params} setParams={setParams} />
+        ) : null}
+        {templateKey === "memoire_defense" ? (
+          <LegalActChargesEditor params={params} setParams={setParams} />
         ) : null}
         {templateKey === "juge_incident" ? (
           <LegalActIncidentEditor params={params} setParams={setParams} />

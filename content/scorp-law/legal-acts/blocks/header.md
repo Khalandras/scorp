@@ -4,7 +4,7 @@
     <p class="cabinet-line"><strong>CABINET S·CORP.</strong> · DÉPARTEMENT CONTENTIEUX &amp; DÉFENSE PÉNALE</p>
     <div class="header-rule"></div>
     {{matterDossierLine}}
-    <p class="meta">{{partyLine}}Date : {{actDate}}</p>
+    <p class="meta">{{partyLine}}Date : {{actDate}}{{referenceLine}}</p>
     <p class="meta">Rédacteur : {{attorneyName}}</p>
   </div>
 </div>

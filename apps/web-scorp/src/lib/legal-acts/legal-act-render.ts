@@ -2,6 +2,7 @@ import { buildFontFaceCss } from "@/lib/contracts/contract-signature-html";
 import { readContractAssetDataUrl } from "@/lib/contracts/content-loader";
 import { loadSignatureFontCatalog } from "@/lib/contracts/signature-fonts";
 import type { ProcedureActParams } from "@/lib/legal-acts/legal-act-expand";
+import { legalActReference } from "@/lib/legal-acts/legal-act-date";
 import { buildLegalBasisBlock } from "@/lib/legal-acts/legal-act-legal-basis";
 import {
   renderProcedureActHtmlFromBlocks,
@@ -78,9 +79,10 @@ export function buildProcedureActDiscordMemo(input: {
 
 export function enrichParamsWithActContext(
   params: ProcedureActParams,
-  act: { legalCorpusKey?: string | null; recipientLabel?: string | null; matter?: { number: string; title: string } | null },
+  act: { id?: string; createdAt?: Date; legalCorpusKey?: string | null; recipientLabel?: string | null; matter?: { number: string; title: string } | null },
 ): ProcedureActParams {
   const out = { ...params };
+  if (act.id && act.createdAt) out.actReference = legalActReference({ id: act.id, createdAt: act.createdAt });
   if (!out.legalCorpusKey && act.legalCorpusKey) out.legalCorpusKey = act.legalCorpusKey;
   if (act.matter) {
     out.matterNumber = out.matterNumber ?? act.matter.number;

@@ -40,6 +40,14 @@ export async function prefillParamsFromMatter(
     params.denials = matter.charges.map((c) => `Je dénie le chef : ${c.label}`);
   }
 
+  if (templateKey === "memoire_defense") {
+    params.chargeDiscussions = matter.charges.map((c) => ({
+      charge: c.label,
+      position: "contestation",
+      argument: "",
+    }));
+  }
+
   return params;
 }
 
