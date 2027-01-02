@@ -96,7 +96,7 @@ function paintSpotlightEdgeLabels(
     const w = ctx.measureText(label.text).width + 6 / globalScale;
     const h = Math.max(8, 10 / globalScale);
     // Seuil infini : sans place libre, le libellé est masqué plutôt que superposé.
-    const spot = resolveLabelOffset(label.x - w / 2, label.y - h / 2, w, h, 0, placed, Infinity);
+    const spot = resolveLabelOffset(label.x - w / 2, label.y - h / 2, w, h, 0, placed, Infinity, [1, 2, 3]);
     if (!spot) continue;
     ctx.fillStyle = hexAlpha(label.color, 0.88);
     ctx.fillText(label.text, spot.x + w / 2, spot.y + h / 2);

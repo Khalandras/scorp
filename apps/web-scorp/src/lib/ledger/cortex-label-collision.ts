@@ -75,6 +75,7 @@ export function tryPlaceEdgeLabelRect(
   return resolved;
 }
 
+/** `transform.x/y` : point du graphe au centre de la vue, tel que fourni par `onZoom` de force-graph. */
 export function isPointInGraphViewport(
   gx: number,
   gy: number,
@@ -83,7 +84,7 @@ export function isPointInGraphViewport(
   height: number,
   margin = 48,
 ): boolean {
-  const sx = gx * transform.k + transform.x;
-  const sy = gy * transform.k + transform.y;
+  const sx = (gx - transform.x) * transform.k + width / 2;
+  const sy = (gy - transform.y) * transform.k + height / 2;
   return sx >= -margin && sx <= width + margin && sy >= -margin && sy <= height + margin;
 }
